@@ -1,0 +1,8 @@
+import type { Result } from "../../core/Result";
+import type { Session } from "../../entities/Session";
+import type { QRGenerateResult } from "../dto/QRGenerateResult";
+
+export interface ISessionService {
+  generateQR(assistantId: number, subjectId: number, sessionNumber: number): Promise<Result<QRGenerateResult>>;
+  getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>>;
+}

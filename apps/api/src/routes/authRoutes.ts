@@ -1,0 +1,81 @@
+import { Request, Response, Router, NextFunction } from "express";
+import { StudentRepository } from "../Database/repositories/StudentRepository";
+import { AssistantRepository } from "../Database/repositories/AssistantRepository";
+import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
+import { sendError } from "../middlewares/errorHandler";
+import { AuthService } from "../services";
+
+const router = Router();
+const authService = new AuthService(new StudentRepository(), new AssistantRepository());
+
+router.post("/register", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = req.body;
+    if (!smer || !indexNumber || !enrollmentYear || !lastName || !firstName || !email || !password) {
+      return sendError(res, "Sva polja su obavezna", 400);
+    }
+    const result = await authService.registerStudent({
+      smer, indexNumber: parseInt(indexNumber), enrollmentYear: parseInt(enrollmentYear),
+      lastName, firstName, email, password,
+    });
+    if (!result.ok) return sendError(res, result.error, result.statusCode);
+    res.status(201).json({ message: "Registracija uspešna" });
+  } catch (e) { next(e); }
+});
+
+router.post("/login", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) return sendError(res, "Email i lozinka su obavezni", 400);
+    const result = await authService.login(email, password);
+    if (!result.ok) return sendError(res, result.error, result.statusCode);
+    res.json(result.value);
+  } catch (e) { next(e); }
+});
+
+router.post("/seed-assistant", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { email, password, firstName, lastName, secretKey } = req.body;
+    const result = await authService.seedAssistant(email, password, firstName, lastName, secretKey);
+    if (!result.ok) return sendError(res, result.error, result.statusCode);
+    res.status(201).json({ message: "Asistent kreiran" });
+  } catch (e) { next(e); }
+});
+
+router.post("/reset-student-password", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { studentId } = req.body;
+      if (!studentId) return sendError(res, "studentId je obavezan", 400);
+      const result = await authService.resetStudentPassword(parseInt(studentId));
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: result.value });
+    } catch (e) { next(e); }
+  },
+);
+
+router.post("/change-password", authenticate, authorize("student"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      if (!currentPassword || !newPassword) return sendError(res, "Sva polja su obavezna", 400);
+      const result = await authService.changeStudentPassword(req.user!.sub, { currentPassword, newPassword });
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: "Lozinka je uspešno promenjena" });
+    } catch (e) { next(e); }
+  },
+);
+
+router.post("/change-password-assistant", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      if (!currentPassword || !newPassword) return sendError(res, "Sva polja su obavezna", 400);
+      const result = await authService.changeAssistantPassword(req.user!.sub, { currentPassword, newPassword });
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: "Lozinka je uspešno promenjena" });
+    } catch (e) { next(e); }
+  },
+);
+
+export default router;

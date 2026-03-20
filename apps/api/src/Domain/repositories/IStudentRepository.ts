@@ -1,0 +1,13 @@
+import { Result } from "../../core/Result";
+import { Student } from "../../entities/Student";
+
+export interface IStudentRepository {
+  findAll(): Promise<Result<Student[]>>;
+  findById(id: number): Promise<Result<Student>>;
+  findByIdFull(id: number): Promise<Result<Student>>;
+  findByEmail(email: string): Promise<Result<Student | null>>;
+  findByIndexNumber(indexNumber: number): Promise<Result<Student | null>>;
+  save(student: Partial<Student>): Promise<Result<Student>>;
+  update(student: Student): Promise<Result<Student>>;
+  count(): Promise<Result<number>>;
+}

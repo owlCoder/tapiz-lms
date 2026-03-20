@@ -1,0 +1,35 @@
+import {
+  Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
+  ManyToOne, OneToMany, JoinColumn,
+} from "typeorm";
+import { Assistant } from "./Assistant";
+import { Session } from "./Session";
+import { StudentSubject } from "./StudentSubject";
+
+@Entity("subjects")
+export class Subject {
+  @PrimaryGeneratedColumn()
+  id!: number;
+
+  @Column({ length: 200 })
+  name!: string;
+
+  @Column({ length: 20 })
+  code!: string;
+
+  @Column({ default: true })
+  isActive!: boolean;
+
+  @CreateDateColumn()
+  createdAt!: Date;
+
+  @ManyToOne(() => Assistant, { nullable: false })
+  @JoinColumn({ name: "assistant_id" })
+  assistant!: Assistant;
+
+  @OneToMany(() => Session, (s) => s.subject)
+  sessions!: Session[];
+
+  @OneToMany(() => StudentSubject, (ss) => ss.subject)
+  studentSubjects!: StudentSubject[];
+}

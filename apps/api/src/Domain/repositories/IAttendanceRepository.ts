@@ -1,0 +1,14 @@
+import type { Result } from "../../core/Result";
+import type { Attendance } from "../../entities/Attendance";
+import type { Student } from "../../entities/Student";
+import type { Session } from "../../entities/Session";
+import type { AttendanceStats, AttendanceMatrix } from "../dto/AttendanceStats";
+
+export interface IAttendanceRepository {
+  findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>>;
+  findAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;
+  findByStudentAndSession(studentId: number, sessionId: number): Promise<Result<Attendance | null>>;
+  save(student: Student, session: Session): Promise<Result<Attendance>>;
+  getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>>;
+  getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>>;
+}

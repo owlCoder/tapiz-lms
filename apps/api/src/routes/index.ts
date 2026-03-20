@@ -1,0 +1,4 @@
+export { default as authRoutes } from "./authRoutes";
+export { default as sessionRoutes } from "./sessionRoutes";
+export { default as attendanceRoutes } from "./attendanceRoutes";
+export { default as studentRoutes } from "./studentRoutes";
