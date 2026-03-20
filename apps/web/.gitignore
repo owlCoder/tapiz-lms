@@ -13,7 +13,7 @@ dist-ssr/
 # Logs
 *.log
 npm-debug.log*
-
+*lock.json
 # Editor
 .vscode/*
 !.vscode/settings.json
