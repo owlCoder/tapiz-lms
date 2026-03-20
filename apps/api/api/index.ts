@@ -4,8 +4,8 @@ import { app, AppDataSource } from "../src/app";
 
 // Initialize DB once (Vercel reuses function instances)
 if (!AppDataSource.isInitialized) {
-  AppDataSource.initialize().catch((err) => {
-    console.error("DB init failed:", err);
+  AppDataSource.initialize().catch(() => {
+    console.error("DB init failed");
   });
 }
 

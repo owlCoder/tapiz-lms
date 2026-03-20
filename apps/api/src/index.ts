@@ -6,12 +6,12 @@ const PORT = parseInt(process.env.PORT ?? "3001");
 
 AppDataSource.initialize()
   .then(() => {
-    console.log("✅ Database connected (TypeORM)");
+    console.log("Database connected (TypeORM)");
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}`);
     });
   })
-  .catch((err) => {
-    console.error("❌ Database connection failed:", err);
+  .catch(() => {
+    console.error("Database connection failed:");
     process.exit(1);
   });
