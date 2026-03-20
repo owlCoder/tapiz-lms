@@ -1,0 +1,23 @@
+export interface AttendanceStats {
+  totalStudents: number;
+  totalSessions: number;
+  totalAttendances: number;
+  perSession: { sessionNumber: string; count: string }[];
+  perStudent: { firstName: string; lastName: string; indexNumber: string; count: string }[];
+}
+
+export interface AttendanceMatrixRow {
+  studentId: number;
+  firstName: string;
+  lastName: string;
+  indexNumber: string;
+  sessions: Record<number, boolean>;
+  totalCount: number;
+}
+
+export interface AttendanceMatrix {
+  sessionNumbers: number[];
+  rows: AttendanceMatrixRow[];
+  totalSessions: number;
+  enrolledCount: number;
+}

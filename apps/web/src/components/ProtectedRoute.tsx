@@ -1,0 +1,18 @@
+import { ReactNode } from "react";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import type { UserRole } from "../types";
+
+interface Props {
+  children: ReactNode;
+  requiredRole: UserRole;
+}
+
+export default function ProtectedRoute({ children, requiredRole }: Props) {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (user?.role !== requiredRole) {
+    return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
+  }
+  return <>{children}</>;
+}
