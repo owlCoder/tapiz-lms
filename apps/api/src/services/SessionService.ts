@@ -6,6 +6,7 @@ import type { ISubjectRepository } from "../Domain/repositories/ISubjectReposito
 import type { Session } from "../entities/Session";
 import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { v4 as uuidv4 } from "uuid";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 
@@ -31,7 +32,6 @@ export class SessionService implements ISessionService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
     if (!deactivateResult.ok) return deactivateResult;
 
-    const { v4: uuidv4 } = await import("uuid");
     const token = uuidv4();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
 
