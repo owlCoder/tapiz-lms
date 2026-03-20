@@ -1,5 +1,4 @@
 import QRCode from "qrcode";
-import { v4 as uuidv4 } from "uuid";
 import type { ISessionService } from "../Domain/services/ISessionService";
 import type { QRGenerateResult } from "../Domain/dto/QRGenerateResult";
 import type { ISessionRepository } from "../Domain/repositories/ISessionRepository";
@@ -32,6 +31,7 @@ export class SessionService implements ISessionService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
     if (!deactivateResult.ok) return deactivateResult;
 
+    const { v4: uuidv4 } = await import("uuid");
     const token = uuidv4();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
 
