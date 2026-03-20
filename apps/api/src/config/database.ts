@@ -9,15 +9,21 @@ import { StudentSubject } from "../entities/StudentSubject";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
-  host: process.env.DB_HOST ?? "localhost",
+  host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT ?? "5432"),
-  username: process.env.DB_USER ?? "postgres",
-  password: process.env.DB_PASSWORD ?? "",
-  database: process.env.DB_NAME ?? "attendance_db",
+  username: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
-  synchronize: true,
+
+  synchronize: false,
   logging: false,
+
+  extra: {
+    max: 5,
+    min: 1,
+    idleTimeoutMillis: 10000,
+  },
+
   entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject],
-  migrations: [],
-  subscribers: [],
 });
