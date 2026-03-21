@@ -9,10 +9,9 @@ export default async function handler(req: Request, res: Response): Promise<void
   if (!initialized) {
     if (!AppDataSource.isInitialized) {
       await AppDataSource.initialize();
-      console.log("Database connected");
+      console.log("[DB] Connected");
     }
     initialized = true;
   }
-
   app(req, res);
 }

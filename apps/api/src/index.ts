@@ -2,16 +2,16 @@ import "reflect-metadata";
 import "dotenv/config";
 import { app, AppDataSource } from "./app";
 
-const PORT = parseInt(process.env.PORT ?? "3001");
+const PORT = parseInt(process.env.PORT ?? "3001", 10);
 
 AppDataSource.initialize()
   .then(() => {
-    console.log("Database connected (TypeORM)");
+    console.log("[DB] Connected via TypeORM (PostgreSQL)");
     app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`[Server] Running at http://localhost:${PORT}/api`);
     });
   })
-  .catch(() => {
-    console.error("Database connection failed:");
+  .catch((err) => {
+    console.error("[DB] Connection failed:", err);
     process.exit(1);
   });

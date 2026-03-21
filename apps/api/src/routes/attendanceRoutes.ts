@@ -63,8 +63,6 @@ router.get("/stats", authenticate, authorize("assistant"),
   },
 );
 
-export default router;
-
 // GET /api/attendance/matrix?subjectId=X
 router.get("/matrix", authenticate, authorize("assistant"),
   async (req: AuthRequest, res: Response, next: NextFunction) => {
@@ -77,3 +75,5 @@ router.get("/matrix", authenticate, authorize("assistant"),
     } catch (e) { next(e); }
   },
 );
+
+export default router;
