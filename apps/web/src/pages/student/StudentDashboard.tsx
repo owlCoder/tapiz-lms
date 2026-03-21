@@ -182,13 +182,19 @@ export default function StudentDashboard() {
                 <div className="card" style={{ animation: "var(--animate-slide-in-left)", animationDelay: "400ms" }}>
                   <h3 className="text-sm font-semibold text-gray-700 mb-1">Prisustvo po terminu</h3>
                   <p className="text-xs text-gray-400 mb-4">Obojena polja = prisutan</p>
-                  <Bar data={barData} options={{ responsive: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }} />
+                  <div className="w-full overflow-x-auto">
+                    <div style={{ minWidth: `${Math.max(totalSessions * 36, 200)}px`, minHeight: "160px" }}>
+                      <Bar data={barData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }} />
+                    </div>
+                  </div>
                 </div>
                 <div className="card flex flex-col items-center" style={{ animation: "var(--animate-slide-in-right)", animationDelay: "400ms" }}>
                   <h3 className="text-sm font-semibold text-gray-700 mb-1 self-start">Prisutan vs. Izostao</h3>
                   <p className="text-xs text-gray-400 mb-4 self-start">Ukupno {totalSessions} termina</p>
-                  <div className="w-44 h-44">
-                    <Doughnut data={doughnutData} options={{ plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: "65%" }} />
+                  <div className="w-full flex justify-center">
+                    <div className="w-40 h-40 sm:w-44 sm:h-44">
+                      <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: "65%" }} />
+                    </div>
                   </div>
                 </div>
               </div>

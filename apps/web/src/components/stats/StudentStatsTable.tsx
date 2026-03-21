@@ -63,7 +63,10 @@ export function StudentStatsTable({ stats }: { stats: AttendanceStats }) {
                 <tr key={i} className="hover:bg-gray-50/70 transition-all duration-150" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 20}ms` }}>
                   <td className="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
                   <td className="px-4 py-3 font-medium text-gray-900">{s.lastName} {s.firstName}</td>
-                  <td className="px-4 py-3 font-mono text-gray-500 text-xs">{s.indexNumber}</td>
+                  <td className="px-4 py-3 font-mono text-gray-500 text-xs">
+                    <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
+                    {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+                  </td>
                   <td className="px-4 py-3"><span className="text-xs text-gray-500 font-mono">{s.count}/{stats.totalSessions}</span></td>
                   <td className="px-4 py-3 font-mono text-xs font-semibold" style={{ color: ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626" }}>{s.ratio}%</td>
                   <td className="px-4 py-3">

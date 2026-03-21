@@ -309,7 +309,10 @@ export default function AttendancesPage() {
                     <tr key={a.id} className="hover:bg-gray-50/70 transition-colors group">
                       <td className="px-4 py-3">
                         <span className="font-medium text-gray-900">{a.student.lastName} {a.student.firstName}</span>
-                        <p className="text-xs text-gray-400 mt-0.5 font-mono">{a.student.indexNumber}</p>
+                        <p className="text-xs text-gray-400 mt-0.5 font-mono">
+                          <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{a.student.smer}</span>
+                          {a.student.indexNumber}<span className="text-gray-400">/{a.student.enrollmentYear}</span>
+                        </p>
                       </td>
                       <td className="px-4 py-3">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-medium">#{a.session.sessionNumber}</span>

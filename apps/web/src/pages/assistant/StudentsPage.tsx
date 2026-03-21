@@ -17,17 +17,30 @@ const ResetPasswordIcon = () => (
   </svg>
 );
 
+const RefreshIcon = ({ spinning }: { spinning: boolean }) => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+    className={spinning ? "animate-spin" : ""}>
+    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+  </svg>
+);
+
 export default function StudentsPage() {
   const [students, setStudents]         = useState<Student[]>([]);
   const [search, setSearch]             = useState("");
   const [loading, setLoading]           = useState(true);
+  const [refreshing, setRefreshing]     = useState(false);
   const [resetting, setResetting]       = useState<number | null>(null);
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const { toast, showToast }            = useToast();
 
-  useEffect(() => {
-    studentService.getAll().then((r) => setStudents(r.data)).finally(() => setLoading(false));
-  }, []);
+  const loadStudents = (isRefresh = false) => {
+    if (isRefresh) setRefreshing(true); else setLoading(true);
+    studentService.getAll()
+      .then((r) => setStudents(r.data))
+      .finally(() => { setLoading(false); setRefreshing(false); });
+  };
+
+  useEffect(() => { loadStudents(); }, []);
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
@@ -69,7 +82,20 @@ export default function StudentsPage() {
         <PageHeader
           title="Registrovani studenti"
           subtitle={`${students.length} studenata ukupno`}
-          action={<SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="sm:w-64" />}
+          action={
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => loadStudents(true)}
+                disabled={refreshing}
+                title="Osveži listu studenata"
+                className="inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:text-primary-700 hover:border-primary-300 hover:bg-primary-50 transition-colors disabled:opacity-50"
+              >
+                <RefreshIcon spinning={refreshing} />
+                Osveži
+              </button>
+              <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="sm:w-64" />
+            </div>
+          }
         />
 
         {loading ? (

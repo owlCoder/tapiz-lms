@@ -3,7 +3,7 @@ export interface AttendanceStats {
   totalSessions: number;
   totalAttendances: number;
   perSession: { sessionNumber: string; count: string }[];
-  perStudent: { firstName: string; lastName: string; indexNumber: string; count: string }[];
+  perStudent: { firstName: string; lastName: string; indexNumber: string; smer: string; enrollmentYear: string; count: string }[];
 }
 
 export interface AttendanceMatrixRow {

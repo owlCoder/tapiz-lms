@@ -22,7 +22,10 @@ export function PerformerTable({ stats }: { stats: AttendanceStats }) {
       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>{rank}</span>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 truncate">{s.lastName} {s.firstName}</p>
-        <p className="text-xs text-gray-400 font-mono">{s.indexNumber}</p>
+        <p className="text-xs text-gray-400 font-mono">
+          <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
+          {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+        </p>
       </div>
       <div className="text-right shrink-0">
         <p className={`text-sm font-bold ${good ? "text-emerald-600" : "text-red-500"}`}>{s.ratio}%</p>

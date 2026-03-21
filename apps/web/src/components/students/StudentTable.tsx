@@ -24,8 +24,6 @@ export function StudentTable({ students, resetting, onResetRequest }: Props) {
             <tr className="bg-gray-50 border-b border-gray-100">
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Indeks</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ime i prezime</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden sm:table-cell">Smer</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">Upis</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden lg:table-cell">Email</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
               <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
@@ -34,15 +32,14 @@ export function StudentTable({ students, resetting, onResetRequest }: Props) {
           <tbody className="divide-y divide-gray-50">
             {students.map((s) => (
               <tr key={s.id} className="hover:bg-gray-50/70 transition-colors">
-                <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700">{s.indexNumber}</td>
+                <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700">
+                  <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
+                  {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+                </td>
                 <td className="px-4 py-3">
                   <span className="font-medium text-gray-900">{s.lastName} {s.firstName}</span>
                   <p className="text-xs text-gray-400 lg:hidden mt-0.5">{s.email}</p>
                 </td>
-                <td className="px-4 py-3 hidden sm:table-cell">
-                  <span className="px-2 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-medium">{s.smer}</span>
-                </td>
-                <td className="px-4 py-3 text-gray-500 text-sm hidden md:table-cell">{s.enrollmentYear}</td>
                 <td className="px-4 py-3 text-gray-400 hidden lg:table-cell text-xs font-mono">{s.email}</td>
                 <td className="px-4 py-3">
                   <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />

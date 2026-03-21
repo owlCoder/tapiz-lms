@@ -34,6 +34,16 @@ function formatDateTime(iso: string) {
   return `${d.toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}`;
 }
 
+// Normalize Serbian Latin characters to ASCII equivalents for jsPDF compatibility
+function srl(text: string): string {
+  return text
+    .replace(/š/g, "s").replace(/Š/g, "S")
+    .replace(/đ/g, "dj").replace(/Đ/g, "Dj")
+    .replace(/č/g, "c").replace(/Č/g, "C")
+    .replace(/ć/g, "c").replace(/Ć/g, "C")
+    .replace(/ž/g, "z").replace(/Ž/g, "Z");
+}
+
 export function usePdfExport() {
   const exportStats = useCallback(async (
     stats: AttendanceStats,
@@ -54,16 +64,16 @@ export function usePdfExport() {
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(16);
       doc.setFont("helvetica", "bold");
-      doc.text("Statistike prisustva", 14, 13);
+      doc.text(srl("Statistike prisustva"), 14, 13);
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`${subject.name} (${subject.code})`, 14, 21);
+      doc.text(srl(`${subject.name} (${subject.code})`), 14, 21);
       doc.setTextColor(0, 0, 0);
 
       // Generated date
       doc.setFontSize(8);
       doc.setTextColor(120, 120, 120);
-      doc.text(`Generisano: ${formatDate(new Date().toISOString())}`, pageW - 14, 8, { align: "right" });
+      doc.text(srl(`Generisano: ${formatDate(new Date().toISOString())}`), pageW - 14, 8, { align: "right" });
       doc.setTextColor(0, 0, 0);
 
       let y = 36;
@@ -77,20 +87,20 @@ export function usePdfExport() {
 
       doc.setFontSize(10);
       doc.setFont("helvetica", "bold");
-      doc.text("Pregled", 14, y); y += 6;
+      doc.text(srl("Pregled"), 14, y); y += 6;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
 
       autoTable({
         startY: y,
-        head: [["Metrika", "Vrednost"]],
+        head: [[srl("Metrika"), srl("Vrednost")]],
         body: [
-          ["Upisanih studenata", matrix?.enrolledCount ?? stats.totalStudents],
-          ["Termina održano", stats.totalSessions],
-          ["Ukupno prisustva", stats.totalAttendances],
-          ["Prosečno prisustvo", `${avgPct}%`],
-          [`Ispunili normu (${attendanceRequired}%)`, `${passing} od ${stats.perStudent.length}`],
-          ["Prag izostanaka", `${subject.absenceThreshold}%`],
+          [srl("Upisanih studenata"), matrix?.enrolledCount ?? stats.totalStudents],
+          [srl("Termina odrzano"), stats.totalSessions],
+          [srl("Ukupno prisustva"), stats.totalAttendances],
+          [srl("Prosecno prisustvo"), `${avgPct}%`],
+          [srl(`Ispunili normu (${attendanceRequired}%)`), `${passing} od ${stats.perStudent.length}`],
+          [srl("Prag izostanaka"), `${subject.absenceThreshold}%`],
         ],
         theme: "striped",
         headStyles: { fillColor: primaryColor, textColor: 255, fontSize: 9 },
@@ -104,13 +114,13 @@ export function usePdfExport() {
       if (stats.perSession.length > 0) {
         doc.setFontSize(10);
         doc.setFont("helvetica", "bold");
-        doc.text("Prisustvo po terminu", 14, y); y += 4;
+        doc.text(srl("Prisustvo po terminu"), 14, y); y += 4;
 
         autoTable({
           startY: y,
-          head: [["Termin", "Prisutnih", "%"]],
+          head: [[srl("Termin"), srl("Prisutnih"), "%"]],
           body: stats.perSession.map((s) => [
-            `Termin ${s.sessionNumber}`,
+            srl(`Termin ${s.sessionNumber}`),
             s.count,
             `${stats.totalStudents > 0 ? Math.round(parseInt(s.count) / stats.totalStudents * 100) : 0}%`,
           ]),
@@ -127,19 +137,19 @@ export function usePdfExport() {
         if (y > 240) { doc.addPage(); y = 14; }
         doc.setFontSize(10);
         doc.setFont("helvetica", "bold");
-        doc.text("Prisustvo po studentu", 14, y); y += 4;
+        doc.text(srl("Prisustvo po studentu"), 14, y); y += 4;
 
         autoTable({
           startY: y,
-          head: [["Student", "Broj indeksa", "Prisustvo", "%", "Status"]],
+          head: [[srl("Student"), srl("Indeks"), srl("Prisustvo"), "%", "Status"]],
           body: stats.perStudent.map((s) => {
             const pct = stats.totalSessions > 0 ? Math.round(parseInt(s.count) / stats.totalSessions * 100) : 0;
             return [
-              `${s.lastName} ${s.firstName}`,
-              s.indexNumber,
+              srl(`${s.lastName} ${s.firstName}`),
+              `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
               `${s.count}/${stats.totalSessions}`,
               `${pct}%`,
-              pct >= attendanceRequired ? "✓ Ispunjeno" : "✗ Nije ispunjeno",
+              pct >= attendanceRequired ? "Ispunjeno" : "Nije ispunjeno",
             ];
           }),
           theme: "striped",
@@ -147,7 +157,7 @@ export function usePdfExport() {
           bodyStyles: { fontSize: 9 },
           didParseCell: (data: any) => {
             if (data.column.index === 4 && data.section === "body") {
-              data.cell.styles.textColor = data.cell.text[0]?.startsWith("✓") ? [22, 163, 74] : [239, 68, 68];
+              data.cell.styles.textColor = data.cell.text[0]?.startsWith("Ispunjeno") ? [22, 163, 74] : [239, 68, 68];
             }
           },
           margin: { left: 14, right: 14 },
@@ -160,13 +170,13 @@ export function usePdfExport() {
         doc.setPage(i);
         doc.setFontSize(7);
         doc.setTextColor(160, 160, 160);
-        doc.text(`Strana ${i} od ${totalPages} · Evidencija Prisustva`, pageW / 2, 290, { align: "center" });
+        doc.text(srl(`Strana ${i} od ${totalPages} · Evidencija Prisustva`), pageW / 2, 290, { align: "center" });
       }
 
       doc.save(`statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error("PDF export error:", err);
-      alert("Greška pri generisanju PDF-a. Pokušajte ponovo.");
+      alert(srl("Greška pri generisanju PDF-a. Pokušajte ponovo."));
     }
   }, []);
 
@@ -186,24 +196,24 @@ export function usePdfExport() {
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(16);
       doc.setFont("helvetica", "bold");
-      doc.text("Evidencija prisustva", 14, 13);
+      doc.text(srl("Evidencija prisustva"), 14, 13);
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`${subject.name} (${subject.code})`, 14, 21);
+      doc.text(srl(`${subject.name} (${subject.code})`), 14, 21);
       doc.setTextColor(0, 0, 0);
       doc.setFontSize(8);
       doc.setTextColor(120, 120, 120);
-      doc.text(`Generisano: ${formatDate(new Date().toISOString())}  ·  Ukupno: ${attendances.length} zapisa`, pageW - 14, 8, { align: "right" });
+      doc.text(srl(`Generisano: ${formatDate(new Date().toISOString())}  ·  Ukupno: ${attendances.length} zapisa`), pageW - 14, 8, { align: "right" });
       doc.setTextColor(0, 0, 0);
 
       autoTable({
         startY: 36,
-        head: [["Student", "Broj indeksa", "Termin", "Evidentirano"]],
+        head: [[srl("Student"), srl("Indeks"), srl("Termin"), srl("Evidentirano")]],
         body: [...attendances]
           .sort((a, b) => a.student.lastName.localeCompare(b.student.lastName))
           .map((a) => [
-            `${a.student.lastName} ${a.student.firstName}`,
-            a.student.indexNumber,
+            srl(`${a.student.lastName} ${a.student.firstName}`),
+            `${a.student.smer} ${a.student.indexNumber}/${a.student.enrollmentYear}`,
             `Termin #${a.session.sessionNumber}`,
             formatDateTime(a.recordedAt),
           ]),
@@ -219,13 +229,13 @@ export function usePdfExport() {
         doc.setPage(i);
         doc.setFontSize(7);
         doc.setTextColor(160, 160, 160);
-        doc.text(`Strana ${i} od ${totalPages} · Evidencija Prisustva`, pageW / 2, 290, { align: "center" });
+        doc.text(srl(`Strana ${i} od ${totalPages} · Evidencija Prisustva`), pageW / 2, 290, { align: "center" });
       }
 
       doc.save(`prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error("PDF export error:", err);
-      alert("Greška pri generisanju PDF-a. Pokušajte ponovo.");
+      alert(srl("Greška pri generisanju PDF-a. Pokušajte ponovo."));
     }
   }, []);
 
