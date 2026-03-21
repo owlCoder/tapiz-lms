@@ -88,11 +88,18 @@ export function NotificationBell() {
         <div
           ref={panelRef}
           className="fixed z-50 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden"
-          style={{
-            top: btnRect.bottom + 8,
-            right: Math.max(8, window.innerWidth - btnRect.right),
-            width: Math.min(360, window.innerWidth - 16),
-          }}
+          style={(() => {
+            const panelWidth = Math.min(360, window.innerWidth - 16);
+            // Try to align right edge of panel with right edge of button
+            let left = btnRect.right - panelWidth;
+            // Clamp so panel never goes off left or right edge
+            left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
+            return {
+              top: btnRect.bottom + 8,
+              left,
+              width: panelWidth,
+            };
+          })()}
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
