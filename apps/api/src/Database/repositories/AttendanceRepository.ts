@@ -125,25 +125,16 @@ export class AttendanceRepository implements IAttendanceRepository {
           .groupBy("s.sessionNumber")
           .orderBy("s.sessionNumber", "ASC")
           .getRawMany(),
-        this.repo
-          .createQueryBuilder("a")
-          .select("st.firstName", "firstName")
-          .addSelect("st.lastName", "lastName")
-          .addSelect("st.indexNumber", "indexNumber")
-          .addSelect("st.smer", "smer")
-          .addSelect("st.enrollmentYear", "enrollmentYear")
-          .addSelect("COUNT(a.id)", "count")
-          .innerJoin("a.student", "st")
-          .innerJoin("a.session", "s")
-          .where("s.subject_id = :subjectId", { subjectId })
-          .groupBy("st.id")
-          .addGroupBy("st.firstName")
-          .addGroupBy("st.lastName")
-          .addGroupBy("st.indexNumber")
-          .addGroupBy("st.smer")
-          .addGroupBy("st.enrollmentYear")
-          .orderBy("count", "DESC")
-          .getRawMany(),
+        AppDataSource.query(
+          `SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear", COUNT(a.id)::text AS count
+           FROM attendances a
+           INNER JOIN students st ON st.id = a.student_id
+           INNER JOIN sessions s ON s.id = a.session_id
+           WHERE s.subject_id = $1
+           GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+           ORDER BY COUNT(a.id) DESC`,
+          [subjectId],
+        ),
       ]);
 
       return Ok({ totalStudents, totalSessions, totalAttendances, perSession, perStudent });
