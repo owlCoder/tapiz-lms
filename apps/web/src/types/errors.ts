@@ -2,12 +2,18 @@ import type { AxiosError } from "axios";
 
 export interface ApiErrorBody {
   message?: string;
-  error?: string;
 }
 
 export type ApiAxiosError = AxiosError<ApiErrorBody>;
 
 export function getErrorMessage(error: unknown, fallback = "Greška"): string {
-  const axiosErr = error as ApiAxiosError;
-  return axiosErr?.response?.data?.message ?? fallback;
+  if (
+    error &&
+    typeof error === "object" &&
+    "response" in error &&
+    (error as ApiAxiosError).response?.data?.message
+  ) {
+    return (error as ApiAxiosError).response!.data!.message!;
+  }
+  return fallback;
 }

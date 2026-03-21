@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
-import type { AuthUser, UserRole } from "../types";
+import type { AuthUser } from "../models/AuthUser";
+import type { UserRole } from "../types/UserRole";
 
 interface JwtClaims {
   sub: number;
@@ -49,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  // Periodic token expiry check
+  // Periodic token expiry check every 60s
   useEffect(() => {
     if (!user) return;
     const interval = setInterval(() => {

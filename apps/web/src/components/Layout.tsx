@@ -14,16 +14,16 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { showModal, openModal, closeModal, handleSubmit } = useChangePassword();
 
   const studentNav: NavItem[] = [
-    { label: "Pregled",        to: "/dashboard",       icon: Icons.home      },
-    { label: "Skeniraj QR kod", to: "/dashboard/scan", icon: Icons.scan      },
+    { label: "Pregled",         to: "/dashboard",       icon: Icons.home },
+    { label: "Skeniraj QR kod", to: "/dashboard/scan",  icon: Icons.scan },
   ];
   const assistantNav: NavItem[] = [
-    { label: "Studenti",    to: "/assistant",              icon: Icons.users       },
-    { label: "Predmeti",    to: "/assistant/subjects",     icon: Icons.book        },
-    { label: "Termini",     to: "/assistant/sessions",     icon: Icons.calendar    },
-    { label: "Prisustva",   to: "/assistant/attendances",  icon: Icons.checkSquare },
-    { label: "Statistike",  to: "/assistant/stats",        icon: Icons.barChart    },
-    { label: "QR Kod",      to: "/assistant/qr",           icon: Icons.qrCode      },
+    { label: "Studenti",   to: "/assistant",              icon: Icons.users       },
+    { label: "Predmeti",   to: "/assistant/subjects",     icon: Icons.book        },
+    { label: "Termini",    to: "/assistant/sessions",     icon: Icons.calendar    },
+    { label: "Prisustva",  to: "/assistant/attendances",  icon: Icons.checkSquare },
+    { label: "Statistike", to: "/assistant/stats",        icon: Icons.barChart    },
+    { label: "QR Kod",     to: "/assistant/qr",           icon: Icons.qrCode      },
   ];
 
   const navItems = user?.role === "assistant" ? assistantNav : studentNav;
@@ -33,7 +33,6 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {showModal && <ChangePasswordModal onClose={closeModal} onSubmit={handleSubmit} />}
 
-      {/* Header — slides down on mount */}
       <header
         className="bg-white border-b border-gray-200 sticky top-0 z-30"
         style={{ animation: "var(--animate-fade-in-down)" }}
@@ -82,7 +81,6 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      {/* Nav tabs */}
       <nav className="bg-white border-b border-gray-200 overflow-x-auto">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex gap-0.5">
@@ -97,10 +95,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                       ? "border-primary-700 text-primary-700"
                       : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300"
                   }`}
-                  style={{
-                    animation: "var(--animate-fade-in-down)",
-                    animationDelay: `${i * 40}ms`,
-                  }}
+                  style={{ animation: "var(--animate-fade-in-down)", animationDelay: `${i * 40}ms` }}
                 >
                   <span className={`transition-transform duration-150 ${active ? "text-primary-700 scale-110" : "text-gray-400"}`}>
                     {item.icon}
@@ -113,7 +108,6 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </nav>
 
-      {/* Page content — fades in */}
       <main
         className="flex-1 max-w-6xl mx-auto w-full px-4 py-6"
         style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}

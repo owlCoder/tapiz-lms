@@ -1,5 +1,6 @@
 import apiClient from "./apiClient";
-import type { Subject, StudentSubject } from "../types";
+import type { Subject } from "../models/Subject";
+import type { StudentSubject } from "../models/StudentSubject";
 
 export const subjectService = {
   getAll: () => apiClient.get<Subject[]>("/subjects"),

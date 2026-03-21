@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { subjectService } from "../../services/subjectService";
-import type { Subject } from "../../types";
+import type { Subject } from "../../models/Subject";
 import { Spinner } from "./Spinner";
 
 interface SubjectSelectorProps {

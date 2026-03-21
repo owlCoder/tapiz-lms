@@ -1,17 +1,32 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./contexts/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { Spinner } from "./components/ui/Spinner";
 
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import StudentDashboard from "./pages/StudentDashboard";
-import ScanPage from "./pages/ScanPage";
-import AssistantStudentsPage from "./pages/AssistantStudentsPage";
-import AssistantSubjectsPage from "./pages/AssistantSubjectsPage";
-import AssistantSessionsPage from "./pages/AssistantSessionsPage";
-import AssistantAttendancesPage from "./pages/AssistantAttendancesPage";
-import AssistantStatsPage from "./pages/AssistantStatsPage";
-import AssistantQRPage from "./pages/AssistantQRPage";
+// Auth
+const LoginPage    = lazy(() => import("./pages/auth/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
+
+// Student
+const StudentDashboard = lazy(() => import("./pages/student/StudentDashboard"));
+const ScanPage         = lazy(() => import("./pages/student/ScanPage"));
+
+// Assistant
+const StudentsPage    = lazy(() => import("./pages/assistant/StudentsPage"));
+const SubjectsPage    = lazy(() => import("./pages/assistant/SubjectsPage"));
+const SessionsPage    = lazy(() => import("./pages/assistant/SessionsPage"));
+const AttendancesPage = lazy(() => import("./pages/assistant/AttendancesPage"));
+const StatsPage       = lazy(() => import("./pages/assistant/StatsPage"));
+const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
+
+function PageLoader() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <Spinner />
+    </div>
+  );
+}
 
 function HomeRedirect() {
   const { user, isAuthenticated } = useAuth();
@@ -21,24 +36,26 @@ function HomeRedirect() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomeRedirect />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<HomeRedirect />} />
+        <Route path="/login"    element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
-      {/* Student routes */}
-      <Route path="/dashboard" element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
-      <Route path="/dashboard/scan" element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
+        {/* Student */}
+        <Route path="/dashboard"      element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
+        <Route path="/dashboard/scan" element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
 
-      {/* Assistant routes */}
-      <Route path="/assistant" element={<ProtectedRoute requiredRole="assistant"><AssistantStudentsPage /></ProtectedRoute>} />
-      <Route path="/assistant/subjects" element={<ProtectedRoute requiredRole="assistant"><AssistantSubjectsPage /></ProtectedRoute>} />
-      <Route path="/assistant/sessions" element={<ProtectedRoute requiredRole="assistant"><AssistantSessionsPage /></ProtectedRoute>} />
-      <Route path="/assistant/attendances" element={<ProtectedRoute requiredRole="assistant"><AssistantAttendancesPage /></ProtectedRoute>} />
-      <Route path="/assistant/stats" element={<ProtectedRoute requiredRole="assistant"><AssistantStatsPage /></ProtectedRoute>} />
-      <Route path="/assistant/qr" element={<ProtectedRoute requiredRole="assistant"><AssistantQRPage /></ProtectedRoute>} />
+        {/* Assistant */}
+        <Route path="/assistant"             element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
+        <Route path="/assistant/subjects"    element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
+        <Route path="/assistant/sessions"    element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
+        <Route path="/assistant/attendances" element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
+        <Route path="/assistant/stats"       element={<ProtectedRoute requiredRole="assistant"><StatsPage /></ProtectedRoute>} />
+        <Route path="/assistant/qr"          element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }

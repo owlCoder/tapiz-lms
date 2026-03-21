@@ -1,0 +1,63 @@
+import { Bar } from "react-chartjs-2";
+import type { AttendanceStats } from "../../models/AttendanceStats";
+
+function getPrimary(shade: number) {
+  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
+}
+
+function pct(count: number, total: number) {
+  return total > 0 ? Math.round((count / total) * 100) : 0;
+}
+
+const THRESHOLD = 70;
+
+export function ComparisonBar({ stats }: { stats: AttendanceStats }) {
+  if (stats.perStudent.length === 0) return null;
+
+  const p700 = getPrimary(700);
+  const students = stats.perStudent.map((s) => ({
+    label: `${s.lastName} ${s.firstName[0]}.`,
+    count: parseInt(s.count),
+    ratio: pct(parseInt(s.count), stats.totalSessions),
+  })).sort((a, b) => b.ratio - a.ratio);
+
+  const above = students.filter((s) => s.ratio >= THRESHOLD).length;
+  const below = students.length - above;
+
+  return (
+    <>
+      <div className="flex gap-4 mb-4 text-sm">
+        <span className="flex items-center gap-1.5">
+          <span className="w-3 h-3 rounded-sm inline-block" style={{ backgroundColor: p700 }} />
+          <span className="text-gray-600">Ispunili normu: <strong>{above}</strong></span>
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-3 h-3 rounded-sm bg-red-300 inline-block" />
+          <span className="text-gray-600">Ispod 70%: <strong>{below}</strong></span>
+        </span>
+      </div>
+      <div style={{ height: Math.max(220, students.length * 22) }}>
+        <Bar
+          data={{
+            labels: students.map((s) => s.label),
+            datasets: [{ label: "Prisustvo (%)", data: students.map((s) => s.ratio), backgroundColor: students.map((s) => s.ratio >= THRESHOLD ? p700 : "#fca5a5"), borderRadius: 4 }],
+          }}
+          options={{
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.x}% (${students[ctx.dataIndex].count}/${stats.totalSessions} termina)` } },
+            },
+            scales: {
+              x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 } }, grid: { color: "#f1f5f9" } },
+              y: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            },
+          }}
+        />
+      </div>
+      <p className="text-xs text-gray-400 mt-2 text-center">Tamno = ispunio prag od 70% prisustva</p>
+    </>
+  );
+}

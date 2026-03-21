@@ -1,0 +1,134 @@
+import { useEffect, useState, useCallback } from "react";
+import {
+  Chart as ChartJS, CategoryScale, LinearScale, BarElement,
+  PointElement, LineElement, Title, Tooltip, Legend, Filler,
+} from "chart.js";
+import Layout from "../../components/Layout";
+import { SubjectSelector } from "../../components/ui/SubjectSelector";
+import { Spinner } from "../../components/ui/Spinner";
+import { PageHeader } from "../../components/shared/PageHeader";
+import { SectionTitle } from "../../components/shared/SectionTitle";
+import { KpiCard, HeatMap, TrendChart, DistributionChart, ComparisonBar, PerformerTable, StudentStatsTable } from "../../components/stats";
+import { attendanceService } from "../../services/attendanceService";
+import type { AttendanceStats, AttendanceMatrix } from "../../types";
+
+ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
+
+function pct(count: number, total: number) {
+  return total > 0 ? Math.round((count / total) * 100) : 0;
+}
+
+const tabs = [
+  { key: "overview", label: "Pregled" },
+  { key: "heatmap",  label: "Heat mapa" },
+  { key: "compare",  label: "Poređenje" },
+] as const;
+type Tab = typeof tabs[number]["key"];
+
+export default function StatsPage() {
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [stats, setStats]         = useState<AttendanceStats | null>(null);
+  const [matrix, setMatrix]       = useState<AttendanceMatrix | null>(null);
+  const [loading, setLoading]     = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
+
+  const load = useCallback(async (id: number) => {
+    setLoading(true); setStats(null); setMatrix(null);
+    try {
+      const [sRes, mRes] = await Promise.all([attendanceService.getStats(id), attendanceService.getMatrix(id)]);
+      setStats(sRes.data); setMatrix(mRes.data);
+    } catch { } finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => { if (subjectId) load(subjectId); }, [subjectId, load]);
+
+  const avgAttendance = stats && stats.totalSessions > 0 && stats.perStudent.length > 0
+    ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions) : 0;
+  const passing = stats ? stats.perStudent.filter((s) => pct(parseInt(s.count), stats.totalSessions) >= 70).length : 0;
+
+  return (
+    <Layout>
+      <div className="space-y-5">
+        <PageHeader
+          title="Statistike prisustva"
+          subtitle="Detaljna analiza po predmetu"
+          action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}
+        />
+
+        {!subjectId && (
+          <div className="text-center text-gray-400 py-16 card">
+            <svg className="mx-auto mb-3 opacity-30" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z" />
+            </svg>
+            Odaberite predmet da vidite statistike
+          </div>
+        )}
+
+        {subjectId && loading && (
+          <div className="text-center text-gray-400 py-16 card"><Spinner className="mx-auto mb-2" />Učitavanje statistika...</div>
+        )}
+
+        {subjectId && !loading && stats && (
+          <>
+            <div style={{ animation: "var(--animate-fade-in-up)" }}>
+              <StudentStatsTable stats={stats} />
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
+              <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
+              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= 70 ? "text-emerald-600" : "text-amber-600"} delay={160} />
+              <KpiCard label="Ispunili normu (70%)" value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
+            </div>
+
+            <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+              {tabs.map((t) => (
+                <button key={t.key} onClick={() => setActiveTab(t.key)}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === t.key ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {activeTab === "overview" && (
+              <div style={{ animation: "var(--animate-fade-in-up)" }} className="space-y-5">
+                {stats.perSession.length > 0 && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
+                    <div className="card">
+                      <SectionTitle>Distribucija prisustva studenata</SectionTitle>
+                      <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = ispunili 70%</p>
+                      {matrix && <DistributionChart matrix={matrix} />}
+                    </div>
+                  </div>
+                )}
+                {stats.perStudent.length > 0 && <PerformerTable stats={stats} />}
+              </div>
+            )}
+
+            {activeTab === "heatmap" && matrix && (
+              <div className="card" style={{ animation: "var(--animate-blur-in)" }}>
+                <SectionTitle>Matrica prisustva — student × termin</SectionTitle>
+                <p className="text-xs text-gray-400 mb-5">Zeleno = prisustvovao · Sivo = odsutan · % prikazan desno od svakog studenta</p>
+                <HeatMap matrix={matrix} />
+                {matrix.rows.length > 0 && (
+                  <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap gap-4 text-xs text-gray-500">
+                    <span className="flex items-center gap-1.5"><span className="w-4 h-4 rounded inline-block" style={{ background: "#16a34a" }} />Prisustvovao</span>
+                    <span className="flex items-center gap-1.5"><span className="w-4 h-4 rounded inline-block bg-slate-100 border border-slate-200" />Odsutan</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {activeTab === "compare" && (
+              <div className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
+                <SectionTitle>Poređenje studenata — prisustvo vs 70% prag</SectionTitle>
+                {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </Layout>
+  );
+}

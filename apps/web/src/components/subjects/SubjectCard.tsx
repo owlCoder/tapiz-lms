@@ -1,0 +1,38 @@
+import type { Subject } from "../../models/Subject";
+import { EditIcon, TrashIcon } from "../icons";
+
+interface Props {
+  subject: Subject;
+  isSelected: boolean;
+  onSelect: () => void;
+  onEdit: () => void;
+  onDeactivate: () => void;
+}
+
+export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate }: Props) {
+  return (
+    <div
+      onClick={onSelect}
+      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md ${
+        isSelected ? "border-2 border-primary-500" : ""
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs bg-primary-100 text-primary-700 px-2 py-0.5 rounded font-semibold">
+            {subject.code}
+          </span>
+          <span className="font-medium text-gray-900">{subject.name}</span>
+        </div>
+        <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
+          <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmeni">
+            <EditIcon />
+          </button>
+          <button onClick={onDeactivate} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors" title="Deaktiviraj">
+            <TrashIcon />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

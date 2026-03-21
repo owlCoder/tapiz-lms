@@ -1,5 +1,6 @@
 import apiClient from "./apiClient";
-import type { Attendance, AttendanceStats, AttendanceMatrix, MyAttendance } from "../types";
+import type { Attendance, MyAttendance } from "../models/Attendance";
+import type { AttendanceStats, AttendanceMatrix } from "../models/AttendanceStats";
 
 export const attendanceService = {
   scan: (sessionId: number, token: string) =>

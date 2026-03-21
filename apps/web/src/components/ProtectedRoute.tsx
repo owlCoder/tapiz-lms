@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import type { UserRole } from "../types";
+import type { UserRole } from "../types/UserRole";
 
 interface Props {
   children: ReactNode;
