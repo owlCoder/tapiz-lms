@@ -1,8 +1,8 @@
 import { AppDataSource } from "../../config/database";
 import { Student } from "../../entities/Student";
 import { IStudentRepository } from "../../Domain/repositories/IStudentRepository";
-import { Result, Ok, Err } from "../../core";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import { Result, Ok, Err } from "../../core/Result";
 
 export class StudentRepository implements IStudentRepository {
   private get repo() {

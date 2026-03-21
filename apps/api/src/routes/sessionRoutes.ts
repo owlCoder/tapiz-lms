@@ -3,7 +3,7 @@ import { SessionRepository } from "../Database/repositories/SessionRepository";
 import { SubjectRepository } from "../Database/repositories/SubjectRepository";
 import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
 import { sendError } from "../middlewares/errorHandler";
-import { SessionService } from "../services";
+import { SessionService } from "../services/SessionService";
 
 const router = Router();
 const sessionService = new SessionService(new SessionRepository(), new SubjectRepository());

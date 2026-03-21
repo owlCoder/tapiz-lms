@@ -3,9 +3,9 @@ import { Attendance } from "../../entities/Attendance";
 import { Student } from "../../entities/Student";
 import { Session } from "../../entities/Session";
 import { IAttendanceRepository } from "../../Domain/repositories/IAttendanceRepository";
-import { Result, Ok, Err } from "../../core";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { AttendanceMatrix, AttendanceStats } from "../../Domain/dto/AttendanceStats";
+import { Result, Ok, Err } from "../../core/Result";
 
 export class AttendanceRepository implements IAttendanceRepository {
   private get repo() {
@@ -119,7 +119,7 @@ export class AttendanceRepository implements IAttendanceRepository {
         where: { subject: { id: subjectId } },
         order: { sessionNumber: "ASC" },
       });
-      const sessionNumbers = sessions.map((s) => s.sessionNumber);
+      const sessionNumbers = sessions.map((s: Session) => s.sessionNumber);
 
       const enrolled: any[] = await AppDataSource.query(
         `SELECT s.id as "studentId", s."firstName", s."lastName", s."indexNumber"
@@ -143,7 +143,7 @@ export class AttendanceRepository implements IAttendanceRepository {
       const rows = enrolled.map((st) => {
         const sessionMap: Record<number, boolean> = {};
         let totalCount = 0;
-        sessions.forEach((sess) => {
+        sessions.forEach((sess: Session) => {
           const present = attended.has(`${st.studentId}-${sess.id}`);
           sessionMap[sess.sessionNumber] = present;
           if (present) totalCount++;
@@ -160,7 +160,6 @@ export class AttendanceRepository implements IAttendanceRepository {
 
       return Ok({ sessionNumbers, rows, totalSessions: sessions.length, enrolledCount: enrolled.length });
     } catch (e) {
-      console.log(e)
       return Err("Greška pri učitavanju matrice prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

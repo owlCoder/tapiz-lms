@@ -1,8 +1,8 @@
 import { AppDataSource } from "../../config/database";
 import { Session } from "../../entities/Session";
 import { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
-import { Result, Ok, Err } from "../../core";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import { Result, Ok, Err } from "../../core/Result";
 
 export class SessionRepository implements ISessionRepository {
   private get repo() {

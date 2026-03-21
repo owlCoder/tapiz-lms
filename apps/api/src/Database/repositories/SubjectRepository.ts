@@ -3,8 +3,8 @@ import { Subject } from "../../entities/Subject";
 import { StudentSubject } from "../../entities/StudentSubject";
 import { Student } from "../../entities/Student";
 import { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
-import { Result, Ok, Err } from "../../core";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import { Result, Ok, Err } from "../../core/Result";
 
 export class SubjectRepository implements ISubjectRepository {
   private get repo() {
@@ -92,7 +92,7 @@ export class SubjectRepository implements ISubjectRepository {
         where: { student: { id: studentId } },
         relations: ["subject"],
       });
-      return Ok(rows.map((r) => r.subject));
+      return Ok(rows.map((r: StudentSubject) => r.subject));
     } catch (e) {
       return Err("Greška pri učitavanju predmeta studenta", StatusByCode[ErrorCode.INTERNAL]);
     }

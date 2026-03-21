@@ -4,7 +4,7 @@ import { SessionRepository } from "../Database/repositories/SessionRepository";
 import { StudentRepository } from "../Database/repositories/StudentRepository";
 import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
 import { sendError } from "../middlewares/errorHandler";
-import { AttendanceService } from "../services";
+import { AttendanceService } from "../services/AttendanceService";
 
 const router = Router();
 const attendanceService = new AttendanceService(

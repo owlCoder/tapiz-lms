@@ -1,10 +1,9 @@
 import { Response, Router, NextFunction } from "express";
 import { SubjectRepository } from "../Database/repositories/SubjectRepository";
 import { AssistantRepository } from "../Database/repositories/AssistantRepository";
-import { StudentRepository } from "../Database/repositories/StudentRepository";
 import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
 import { sendError } from "../middlewares/errorHandler";
-import { SubjectService } from "../services";
+import { SubjectService } from "../services/SubjectService";
 
 const router = Router();
 

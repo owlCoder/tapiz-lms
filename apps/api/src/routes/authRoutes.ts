@@ -3,7 +3,7 @@ import { StudentRepository } from "../Database/repositories/StudentRepository";
 import { AssistantRepository } from "../Database/repositories/AssistantRepository";
 import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
 import { sendError } from "../middlewares/errorHandler";
-import { AuthService } from "../services";
+import { AuthService } from "../services/AuthService";
 
 const router = Router();
 const authService = new AuthService(new StudentRepository(), new AssistantRepository());

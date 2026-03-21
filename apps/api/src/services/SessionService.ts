@@ -4,9 +4,9 @@ import type { QRGenerateResult } from "../Domain/dto/QRGenerateResult";
 import type { ISessionRepository } from "../Domain/repositories/ISessionRepository";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { Session } from "../entities/Session";
-import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { v4 as uuidv4 } from "uuid";
+import { Result, Err, Ok } from "../core/Result";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 

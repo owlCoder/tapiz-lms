@@ -7,8 +7,8 @@ import type { ChangePasswordDto } from "../Domain/dto/ChangePasswordDto";
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { JwtPayload } from "../types";
-import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { Result, Err, Ok } from "../core/Result";
 
 const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";

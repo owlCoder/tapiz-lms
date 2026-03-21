@@ -6,8 +6,8 @@ import type { IAttendanceRepository } from "../Domain/repositories/IAttendanceRe
 import type { ISessionRepository } from "../Domain/repositories/ISessionRepository";
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
 import type { Attendance } from "../entities/Attendance";
-import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { Result, Err, Ok } from "../core/Result";
 
 export class AttendanceService implements IAttendanceService {
   constructor(

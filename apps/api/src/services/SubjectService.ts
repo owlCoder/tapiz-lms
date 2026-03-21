@@ -4,8 +4,8 @@ import type { ISubjectRepository } from "../Domain/repositories/ISubjectReposito
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { Subject } from "../entities/Subject";
 import type { StudentSubject } from "../entities/StudentSubject";
-import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { Result, Err, Ok } from "../core/Result";
 
 export class SubjectService implements ISubjectService {
   constructor(

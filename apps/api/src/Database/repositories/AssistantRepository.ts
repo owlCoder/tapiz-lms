@@ -1,8 +1,8 @@
 import { AppDataSource } from "../../config/database";
 import { Assistant } from "../../entities/Assistant";
 import { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
-import { Result, Ok, Err } from "../../core";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import { Result, Ok, Err } from "../../core/Result";
 
 export class AssistantRepository implements IAssistantRepository {
   private get repo() {

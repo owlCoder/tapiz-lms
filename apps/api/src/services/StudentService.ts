@@ -1,7 +1,7 @@
 import type { IStudentService } from "../Domain/services/IStudentService";
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
 import type { Student } from "../entities/Student";
-import type { Result } from "../core";
+import { Result } from "../core/Result";
 
 export class StudentService implements IStudentService {
   constructor(private readonly studentRepo: IStudentRepository) {}

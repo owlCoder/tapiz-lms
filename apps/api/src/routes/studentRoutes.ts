@@ -2,7 +2,7 @@ import { Response, Router, NextFunction } from "express";
 import { StudentRepository } from "../Database/repositories/StudentRepository";
 import { authenticate, authorize, AuthRequest } from "../middlewares/auth";
 import { sendError } from "../middlewares/errorHandler";
-import { StudentService } from "../services";
+import { StudentService } from "../services/StudentService";
 
 const router = Router();
 const studentService = new StudentService(new StudentRepository());
