@@ -55,7 +55,7 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
         responsive: true,
         plugins: {
           legend: { position: "bottom", labels: { font: { size: 11 }, boxWidth: 12 } },
-          tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y} (${pct(ctx.parsed.y, enrolled)}%)` } },
+          tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y} (${pct(ctx.parsed.y ?? 0, enrolled)}%)` } },
         },
         scales: {
           y: { beginAtZero: true, max: enrolled + 1, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } },

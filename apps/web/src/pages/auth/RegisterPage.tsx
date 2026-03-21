@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { LogoMark, AlertIcon, MailIcon, LockIcon, EyeOffIcon, EyeIcon, ArrowRightIcon, SpinnerIcon } from "../../components/icons";
-import { ChevronDownIcon, StepDoneIcon, HashIcon, CalendarIcon, UserIcon, ArrowLeftIcon, CheckCircleIcon } from "../../components/icons/AuthIcons";
+import { ChevronDownIcon, StepDoneIcon, HashIcon, CalendarIcon, UserIcon, ArrowLeftIcon, CheckCircleIcon, AlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon, LockIcon, LogoMark, MailIcon, SpinnerIcon } from "../../components/icons/AuthIcons";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 

@@ -8,8 +8,9 @@ import { attendanceService } from "../../services/attendanceService";
 import { studentService } from "../../services/studentService";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
-import { AttendanceHeatmap, RadialProgress } from "../../components/attendance";
 import type { MyAttendance, Student } from "../../types";
+import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
+import { RadialProgress } from "../../components/attendance/RadialProgress";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
@@ -31,11 +32,23 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     if (!subjectId) return;
-    setLoading(true);
-    attendanceService.getMy(subjectId)
-      .then((r) => { setAttendances(r.data.attendances); setTotalSessions(r.data.totalSessions); })
-      .catch(() => { setAttendances([]); setTotalSessions(0); })
-      .finally(() => setLoading(false));
+
+    const load = async () => {
+      try {
+        setLoading(true);
+        const r = await attendanceService.getMy(subjectId);
+
+        setAttendances(r.data.attendances);
+        setTotalSessions(r.data.totalSessions);
+      } catch {
+        setAttendances([]);
+        setTotalSessions(0);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    load();
   }, [subjectId]);
 
   const attended = attendances.length;

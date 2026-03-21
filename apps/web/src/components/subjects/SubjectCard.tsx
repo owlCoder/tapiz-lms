@@ -1,5 +1,5 @@
 import type { Subject } from "../../models/Subject";
-import { EditIcon, TrashIcon } from "../icons";
+import { EditIcon, TrashIcon } from "../icons/ActionIcons";
 
 interface Props {
   subject: Subject;

@@ -2,7 +2,7 @@ import type { Student } from "../../models/Student";
 import type { StudentSubject } from "../../models/StudentSubject";
 import { Spinner } from "../ui/Spinner";
 import { Pagination } from "../shared/Pagination";
-import { UserPlusIcon, UserMinusIcon } from "../icons";
+import { UserPlusIcon, UserMinusIcon } from "../icons/ActionIcons";
 
 const STUDENTS_PER_PAGE = 10;
 

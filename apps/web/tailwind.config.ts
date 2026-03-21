@@ -52,7 +52,7 @@ const config: Config = {
   },
   plugins: [
     plugin(({ addBase, addComponents }) => {
-      // Primary palette CSS variables — change ONLY here to retheme the whole UI
+      // Primary palette CSS variables
       addBase({
         ":root": {
           "--color-primary-50":  "#f5f3ff",

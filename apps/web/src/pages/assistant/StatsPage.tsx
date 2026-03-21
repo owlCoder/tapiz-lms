@@ -8,9 +8,15 @@ import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { Spinner } from "../../components/ui/Spinner";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
-import { KpiCard, HeatMap, TrendChart, DistributionChart, ComparisonBar, PerformerTable, StudentStatsTable } from "../../components/stats";
 import { attendanceService } from "../../services/attendanceService";
 import type { AttendanceStats, AttendanceMatrix } from "../../types";
+import { ComparisonBar } from "../../components/stats/ComparisonBar";
+import { DistributionChart } from "../../components/stats/DistributionChart";
+import { HeatMap } from "../../components/stats/HeatMap";
+import { KpiCard } from "../../components/stats/KpiCard";
+import { PerformerTable } from "../../components/stats/PerformerTable";
+import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
+import { TrendChart } from "../../components/stats/TrendChart";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -37,7 +43,9 @@ export default function StatsPage() {
     try {
       const [sRes, mRes] = await Promise.all([attendanceService.getStats(id), attendanceService.getMatrix(id)]);
       setStats(sRes.data); setMatrix(mRes.data);
-    } catch { } finally { setLoading(false); }
+    } catch { 
+      //
+    } finally { setLoading(false); }
   }, []);
 
   useEffect(() => { if (subjectId) load(subjectId); }, [subjectId, load]);

@@ -4,11 +4,13 @@ import { Toast } from "../../components/ui/Toast";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SubjectForm, SubjectCard, EnrollmentPanel } from "../../components/subjects";
 import { useToast } from "../../hooks/useToast";
 import { subjectService } from "../../services/subjectService";
 import { studentService } from "../../services/studentService";
 import type { Subject, Student, StudentSubject } from "../../types";
+import { SubjectForm } from "../../components/subjects/SubjectForm";
+import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
+import { SubjectCard } from "../../components/subjects/SubjectCard";
 
 export default function SubjectsPage() {
   const [subjects, setSubjects]               = useState<Subject[]>([]);
@@ -53,7 +55,7 @@ export default function SubjectsPage() {
       setSubjects((prev) => [...prev, res.data]);
       setShowCreateForm(false); setFormName(""); setFormCode("");
       showToast("Predmet kreiran", true);
-    } catch (e: unknown) {
+    } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       showToast(err.response?.data?.message ?? "Greška", false);
     } finally { setFormLoading(false); }

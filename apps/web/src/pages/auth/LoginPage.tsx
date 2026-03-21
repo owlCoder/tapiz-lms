@@ -2,10 +2,8 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../contexts/AuthContext";
-import {
-  LogoMark, DecorativeIllustration, MailIcon, LockIcon,
-  EyeIcon, EyeOffIcon, ArrowRightIcon, SpinnerIcon, AlertIcon,
-} from "../../components/icons";
+import { LogoMark, AlertIcon, MailIcon, LockIcon, EyeOffIcon, EyeIcon, SpinnerIcon, ArrowRightIcon } from "../../components/icons/AuthIcons";
+import { DecorativeIllustration } from "../../components/icons/DecorativeIllustration";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
