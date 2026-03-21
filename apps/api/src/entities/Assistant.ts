@@ -1,8 +1,9 @@
 import {
-  Entity, PrimaryGeneratedColumn, Column, CreateDateColumn
+  Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, Index,
 } from "typeorm";
 
 @Entity("assistants")
+@Index("idx_assistants_email", ["email"])
 export class Assistant {
   @PrimaryGeneratedColumn()
   id!: number;

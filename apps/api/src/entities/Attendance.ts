@@ -1,12 +1,14 @@
 import {
   Entity, PrimaryGeneratedColumn, ManyToOne, CreateDateColumn,
-  JoinColumn, Unique,
+  JoinColumn, Unique, Index,
 } from "typeorm";
 import { Student } from "./Student";
 import { Session } from "./Session";
 
 @Entity("attendances")
 @Unique(["student", "session"])
+@Index("idx_attendances_student_id", ["student"])
+@Index("idx_attendances_session_id", ["session"])
 export class Attendance {
   @PrimaryGeneratedColumn()
   id!: number;

@@ -10,7 +10,7 @@ import type { JwtPayload } from "../types";
 import { Result, Ok, Err } from "../core";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 
-const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "12");
+const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 const DEFAULT_STUDENT_PASSWORD = "***REMOVED***";
 
@@ -54,8 +54,14 @@ export class AuthService implements IAuthService {
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    const assistantResult = await this.assistantRepo.findByEmail(email);
+    // Paralelno učitaj i assistanta i studenta — uštedi jedan round-trip ka bazi
+    const [assistantResult, studentResult] = await Promise.all([
+      this.assistantRepo.findByEmail(email),
+      this.studentRepo.findByEmail(email),
+    ]);
+
     if (!assistantResult.ok) return assistantResult;
+    if (!studentResult.ok) return studentResult;
 
     const assistant = assistantResult.value;
     if (assistant && assistant.isActive) {
@@ -69,8 +75,6 @@ export class AuthService implements IAuthService {
       return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
     }
 
-    const studentResult = await this.studentRepo.findByEmail(email);
-    if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
     if (!student || !student.isActive) {
       return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);

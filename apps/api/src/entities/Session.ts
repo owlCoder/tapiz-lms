@@ -1,11 +1,14 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
-  OneToMany, ManyToOne, JoinColumn,
+  OneToMany, ManyToOne, JoinColumn, Index,
 } from "typeorm";
 import { Attendance } from "./Attendance";
 import { Subject } from "./Subject";
 
 @Entity("sessions")
+@Index("idx_sessions_subject_id", ["subject"])
+@Index("idx_sessions_is_active", ["isActive"])
+@Index("idx_sessions_qr_token", ["qrToken"])
 export class Session {
   @PrimaryGeneratedColumn()
   id!: number;

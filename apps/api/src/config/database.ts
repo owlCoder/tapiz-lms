@@ -16,13 +16,14 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
 
-  synchronize: false,
+  synchronize: true,
   logging: false,
 
   extra: {
-    max: 5,
-    min: 1,
-    idleTimeoutMillis: 10000,
+    max: 20,          // više konekcija za paralelne requeste
+    min: 2,           // drži minimalno 2 konekcije otvorene
+    idleTimeoutMillis: 30000,  // duži idle = ređi reconnect overhead
+    connectionTimeoutMillis: 3000,
   },
 
   entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject],
