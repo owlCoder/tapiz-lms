@@ -2,6 +2,14 @@ import apiClient from "./apiClient";
 import type { Subject } from "../models/Subject";
 import type { StudentSubject } from "../models/StudentSubject";
 
+export interface SubjectAssistant {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  isOwner: boolean;
+}
+
 export const subjectService = {
   getAll: () => apiClient.get<Subject[]>("/subjects"),
   getMy: () => apiClient.get<Subject[]>("/subjects/my"),
@@ -16,4 +24,11 @@ export const subjectService = {
     apiClient.post(`/subjects/${subjectId}/enroll`, { studentId }),
   unenrollStudent: (subjectId: number, studentId: number) =>
     apiClient.delete(`/subjects/${subjectId}/enroll/${studentId}`),
+  // Feature 4: multi-assistant management
+  getAssistants: (subjectId: number) =>
+    apiClient.get<SubjectAssistant[]>(`/subjects/${subjectId}/assistants`),
+  addAssistant: (subjectId: number, assistantId: number) =>
+    apiClient.post(`/subjects/${subjectId}/assistants`, { assistantId }),
+  removeAssistant: (subjectId: number, assistantId: number) =>
+    apiClient.delete(`/subjects/${subjectId}/assistants/${assistantId}`),
 };

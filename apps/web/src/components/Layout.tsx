@@ -1,8 +1,9 @@
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { ChangePasswordModal } from "./ui/ChangePasswordModal";
 import { useChangePassword } from "../hooks/useChangePassword";
+import { NotificationBell } from "./ui/NotificationBell";
 import { Icons } from "./icons/LayoutIcons";
 
 interface NavItem { label: string; to: string; icon: ReactNode; }
@@ -23,6 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     { label: "Termini",    to: "/assistant/sessions",     icon: Icons.calendar    },
     { label: "Prisustva",  to: "/assistant/attendances",  icon: Icons.checkSquare },
     { label: "Statistike", to: "/assistant/stats",        icon: Icons.barChart    },
+    { label: "Izveštaji",  to: "/assistant/reports",      icon: Icons.report      },
     { label: "QR Kod",     to: "/assistant/qr",           icon: Icons.qrCode      },
   ];
 
@@ -31,7 +33,6 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden">
-      {/* Modals rendered at root level — outside any stacking context */}
       {showModal && <ChangePasswordModal onClose={closeModal} onSubmit={handleSubmit} />}
 
       <header
@@ -62,6 +63,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <span className="text-gray-300">{Icons.user}</span>
                 <span>{user?.firstName} {user?.lastName}</span>
               </div>
+              {/* Feature 1: Notification bell — only for students */}
+              {user?.role === "student" && <NotificationBell />}
               <button
                 onClick={openModal}
                 title="Promena lozinke"

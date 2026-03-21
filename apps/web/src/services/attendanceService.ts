@@ -17,4 +17,9 @@ export const attendanceService = {
     apiClient.get<AttendanceStats>(`/attendance/stats?subjectId=${subjectId}`),
   getMatrix: (subjectId: number) =>
     apiClient.get<AttendanceMatrix>(`/attendance/matrix?subjectId=${subjectId}`),
+  // Feature 3: manual add/delete
+  manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
+    apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),
+  manualDelete: (attendanceId: number, subjectId: number) =>
+    apiClient.delete(`/attendance/${attendanceId}?subjectId=${subjectId}`),
 };

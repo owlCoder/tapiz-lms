@@ -17,6 +17,7 @@ import { KpiCard } from "../../components/stats/KpiCard";
 import { PerformerTable } from "../../components/stats/PerformerTable";
 import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
 import { TrendChart } from "../../components/stats/TrendChart";
+import { usePdfExport } from "../../hooks/usePdfExport";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -32,19 +33,21 @@ const tabs = [
 type Tab = typeof tabs[number]["key"];
 
 export default function StatsPage() {
-  const [subjectId, setSubjectId]           = useState<number | null>(null);
+  const [subjectId, setSubjectId]             = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [stats, setStats]                   = useState<AttendanceStats | null>(null);
-  const [matrix, setMatrix]                 = useState<AttendanceMatrix | null>(null);
-  const [loading, setLoading]               = useState(false);
-  const [activeTab, setActiveTab]           = useState<Tab>("overview");
+  const [stats, setStats]                     = useState<AttendanceStats | null>(null);
+  const [matrix, setMatrix]                   = useState<AttendanceMatrix | null>(null);
+  const [loading, setLoading]                 = useState(false);
+  const [activeTab, setActiveTab]             = useState<Tab>("overview");
+  const [exporting, setExporting]             = useState(false);
+  const { exportStats } = usePdfExport();
 
   const load = useCallback(async (id: number) => {
     setLoading(true); setStats(null); setMatrix(null);
     try {
       const [sRes, mRes] = await Promise.all([attendanceService.getStats(id), attendanceService.getMatrix(id)]);
       setStats(sRes.data); setMatrix(mRes.data);
-    } catch { 
+    } catch {
       //
     } finally { setLoading(false); }
   }, []);
@@ -58,13 +61,46 @@ export default function StatsPage() {
     ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions) : 0;
   const passing = stats ? stats.perStudent.filter((s) => pct(parseInt(s.count), stats.totalSessions) >= attendanceRequired).length : 0;
 
+  const handleExportPdf = async () => {
+    if (!stats || !selectedSubject) return;
+    setExporting(true);
+    await exportStats(stats, matrix, selectedSubject);
+    setExporting(false);
+  };
+
   return (
     <Layout>
       <div className="space-y-5">
         <PageHeader
           title="Statistike prisustva"
           subtitle="Detaljna analiza po predmetu"
-          action={<SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />}
+          action={
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* Feature 2: PDF export */}
+              {stats && selectedSubject && (
+                <button
+                  onClick={handleExportPdf}
+                  disabled={exporting}
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95 disabled:opacity-60"
+                >
+                  {exporting ? (
+                    <><Spinner size={14} /><span>Generisanje...</span></>
+                  ) : (
+                    <>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="12" y1="18" x2="12" y2="12" />
+                        <polyline points="9 15 12 18 15 15" />
+                      </svg>
+                      <span>Izvezi u PDF</span>
+                    </>
+                  )}
+                </button>
+              )}
+              <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
+            </div>
+          }
         />
 
         {!subjectId && (
