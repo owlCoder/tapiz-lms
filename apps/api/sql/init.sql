@@ -7,6 +7,17 @@
 --                       → sessions → attendances
 
 -- ------------------------------------------------------------
+-- DROP (obrnuti redosled zbog FK zavisnosti)
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS student_subjects CASCADE;
+DROP TABLE IF EXISTS attendances      CASCADE;
+DROP TABLE IF EXISTS sessions         CASCADE;
+DROP TABLE IF EXISTS student_subjects CASCADE;
+DROP TABLE IF EXISTS subjects         CASCADE;
+DROP TABLE IF EXISTS students         CASCADE;
+DROP TABLE IF EXISTS assistants       CASCADE;
+
+-- ------------------------------------------------------------
 -- 1. assistants
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS assistants (
