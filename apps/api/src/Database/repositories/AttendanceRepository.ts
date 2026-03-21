@@ -130,6 +130,8 @@ export class AttendanceRepository implements IAttendanceRepository {
           .select("st.firstName", "firstName")
           .addSelect("st.lastName", "lastName")
           .addSelect("st.indexNumber", "indexNumber")
+          .addSelect("st.smer", "smer")
+          .addSelect("st.enrollmentYear", "enrollmentYear")
           .addSelect("COUNT(a.id)", "count")
           .innerJoin("a.student", "st")
           .innerJoin("a.session", "s")
@@ -138,6 +140,8 @@ export class AttendanceRepository implements IAttendanceRepository {
           .addGroupBy("st.firstName")
           .addGroupBy("st.lastName")
           .addGroupBy("st.indexNumber")
+          .addGroupBy("st.smer")
+          .addGroupBy("st.enrollmentYear")
           .orderBy("count", "DESC")
           .getRawMany(),
       ]);
