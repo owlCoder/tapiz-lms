@@ -25,12 +25,13 @@ CREATE INDEX IF NOT EXISTS idx_assistants_email ON assistants (email);
 -- 2. subjects
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS subjects (
-  id            SERIAL        PRIMARY KEY,
-  name          VARCHAR(200)  NOT NULL,
-  code          VARCHAR(20)   NOT NULL,
-  "isActive"    BOOLEAN       NOT NULL DEFAULT TRUE,
-  "createdAt"   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  assistant_id  INTEGER       NOT NULL REFERENCES assistants(id)
+  id                  SERIAL        PRIMARY KEY,
+  name                VARCHAR(200)  NOT NULL,
+  code                VARCHAR(20)   NOT NULL,
+  "absenceThreshold"  INTEGER       NOT NULL DEFAULT 30,
+  "isActive"          BOOLEAN       NOT NULL DEFAULT TRUE,
+  "createdAt"         TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  assistant_id        INTEGER       NOT NULL REFERENCES assistants(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_subjects_assistant_id ON subjects (assistant_id);

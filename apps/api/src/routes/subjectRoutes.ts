@@ -60,9 +60,9 @@ router.post(
   authorize("assistant"),
   async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
-      const { name, code } = req.body;
+      const { name, code, absenceThreshold } = req.body;
       if (!name || !code) return sendError(res, "Naziv i šifra su obavezni", 400);
-      const result = await subjectService.create(req.user!.sub, { name, code });
+      const result = await subjectService.create(req.user!.sub, { name, code, absenceThreshold });
       if (!result.ok) return sendError(res, result.error, result.statusCode);
       res.status(201).json(result.value);
     } catch (e) { next(e); }

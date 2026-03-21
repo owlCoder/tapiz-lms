@@ -42,6 +42,7 @@ export class SubjectService implements ISubjectService {
     return this.subjectRepo.save({
       name: dto.name.trim(),
       code: dto.code.trim().toUpperCase(),
+      absenceThreshold: dto.absenceThreshold ?? 30,
       assistant: assistantResult.value,
     });
   }
@@ -56,6 +57,7 @@ export class SubjectService implements ISubjectService {
     }
     if (dto.name) subject.name = dto.name.trim();
     if (dto.code) subject.code = dto.code.trim().toUpperCase();
+    if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
     return this.subjectRepo.update(subject);
   }
 

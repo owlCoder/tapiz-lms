@@ -17,6 +17,9 @@ export class Subject {
   @Column({ length: 20 })
   code!: string;
 
+  @Column({ default: 30 })
+  absenceThreshold!: number;
+
   @Column({ default: true })
   isActive!: boolean;
 
