@@ -8,7 +8,7 @@ import { attendanceService } from "../../services/attendanceService";
 import { studentService } from "../../services/studentService";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
-import type { MyAttendance, Student } from "../../types";
+import type { MyAttendance, Student, Subject } from "../../types";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 
@@ -23,6 +23,7 @@ export default function StudentDashboard() {
   const [totalSessions, setTotalSessions]   = useState(0);
   const [profile, setProfile]               = useState<Student | null>(null);
   const [subjectId, setSubjectId]           = useState<number | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [loading, setLoading]               = useState(false);
   const [profileLoading, setProfileLoading] = useState(true);
 
@@ -54,8 +55,11 @@ export default function StudentDashboard() {
   const attended = attendances.length;
   const pct      = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
   const missing  = totalSessions - attended;
-  const meetsRequirement = pct >= 70;
-  const needed   = Math.max(0, Math.ceil(totalSessions * 0.7) - attended);
+  // absenceThreshold = max % of sessions a student can MISS (default 30 → must attend 70%)
+  const absenceThreshold    = selectedSubject?.absenceThreshold ?? 30;
+  const attendanceRequired  = 100 - absenceThreshold;
+  const meetsRequirement    = pct >= attendanceRequired;
+  const needed              = Math.max(0, Math.ceil(totalSessions * attendanceRequired / 100) - attended);
 
   const streak = (() => {
     if (!attendances.length) return 0;
@@ -111,7 +115,7 @@ export default function StudentDashboard() {
 
         <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
           <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Predmet</label>
-          <SubjectSelector value={subjectId} onChange={setSubjectId} role="student" className="w-full sm:w-80" />
+          <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full sm:w-80" />
         </div>
 
         {loading && (
@@ -163,10 +167,10 @@ export default function StudentDashboard() {
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
                       <div className="h-3 rounded-full"
-                        style={{ width: `${pct}%`, backgroundColor: pct >= 70 ? "var(--color-primary-700)" : pct >= 50 ? "#f59e0b" : "#ef4444", transition: "width 1.2s ease", animation: "var(--animate-progress-fill) 1.2s ease both" }} />
+                        style={{ width: `${pct}%`, backgroundColor: pct >= attendanceRequired ? "var(--color-primary-700)" : pct >= 50 ? "#f59e0b" : "#ef4444", transition: "width 1.2s ease", animation: "var(--animate-progress-fill) 1.2s ease both" }} />
                     </div>
                     <div className="flex justify-between text-xs text-gray-400 mt-1">
-                      <span>0%</span><span className="text-amber-600 font-medium">70% (prag)</span><span>100%</span>
+                      <span>0%</span><span className="text-amber-600 font-medium">{attendanceRequired}% (prag)</span><span>100%</span>
                     </div>
                   </div>
                 </div>

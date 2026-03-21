@@ -30,7 +30,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const handleLogout = () => { logout(); navigate("/login"); };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden">
+      {/* Modals rendered at root level — outside any stacking context */}
       {showModal && <ChangePasswordModal onClose={closeModal} onSubmit={handleSubmit} />}
 
       <header
@@ -108,11 +109,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </nav>
 
-      <main
-        className="flex-1 max-w-6xl mx-auto w-full px-4 py-6"
-        style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
-      >
-        {children}
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6 overflow-x-hidden">
+        <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+          {children}
+        </div>
       </main>
     </div>
   );

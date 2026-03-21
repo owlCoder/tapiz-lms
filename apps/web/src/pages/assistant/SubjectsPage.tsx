@@ -23,6 +23,7 @@ export default function SubjectsPage() {
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
   const [formName, setFormName]               = useState("");
   const [formCode, setFormCode]               = useState("");
+  const [formThreshold, setFormThreshold]     = useState(30);
   const [formLoading, setFormLoading]         = useState(false);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
   const [enrollLoading, setEnrollLoading]     = useState<number | null>(null);
@@ -51,9 +52,9 @@ export default function SubjectsPage() {
     if (!formName.trim() || !formCode.trim()) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.create(formName, formCode);
+      const res = await subjectService.create(formName, formCode, formThreshold);
       setSubjects((prev) => [...prev, res.data]);
-      setShowCreateForm(false); setFormName(""); setFormCode("");
+      setShowCreateForm(false); setFormName(""); setFormCode(""); setFormThreshold(30);
       showToast("Predmet kreiran", true);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -65,10 +66,10 @@ export default function SubjectsPage() {
     if (!editingSubject) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.update(editingSubject.id, { name: formName, code: formCode });
+      const res = await subjectService.update(editingSubject.id, { name: formName, code: formCode, absenceThreshold: formThreshold });
       setSubjects((prev) => prev.map((s) => s.id === editingSubject.id ? res.data : s));
       if (selectedSubject?.id === editingSubject.id) setSelectedSubject(res.data);
-      setEditingSubject(null); setFormName(""); setFormCode("");
+      setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30);
       showToast("Predmet ažuriran", true);
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -137,7 +138,7 @@ export default function SubjectsPage() {
           title="Predmeti"
           subtitle={`${subjects.length} predmeta`}
           action={
-            <button onClick={() => { setShowCreateForm(true); setEditingSubject(null); setFormName(""); setFormCode(""); }} className="btn-primary px-4 py-2 text-sm">
+            <button onClick={() => { setShowCreateForm(true); setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); }} className="btn-primary px-4 py-2 text-sm">
               + Novi predmet
             </button>
           }
@@ -146,8 +147,8 @@ export default function SubjectsPage() {
         {(showCreateForm || editingSubject) && (
           <SubjectForm
             mode={editingSubject ? "edit" : "create"}
-            name={formName} code={formCode} loading={formLoading}
-            onNameChange={setFormName} onCodeChange={setFormCode}
+            name={formName} code={formCode} absenceThreshold={formThreshold} loading={formLoading}
+            onNameChange={setFormName} onCodeChange={setFormCode} onThresholdChange={setFormThreshold}
             onSubmit={editingSubject ? handleUpdate : handleCreate}
             onCancel={() => { setShowCreateForm(false); setEditingSubject(null); }}
           />
@@ -164,7 +165,7 @@ export default function SubjectsPage() {
                   key={s.id} subject={s}
                   isSelected={selectedSubject?.id === s.id}
                   onSelect={() => loadEnrolled(s)}
-                  onEdit={() => { setEditingSubject(s); setFormName(s.name); setFormCode(s.code); setShowCreateForm(false); }}
+                  onEdit={() => { setEditingSubject(s); setFormName(s.name); setFormCode(s.code); setFormThreshold(s.absenceThreshold); setShowCreateForm(false); }}
                   onDeactivate={() => setConfirmDeactivate(s)}
                 />
               ))}

@@ -24,7 +24,10 @@ export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivat
           </span>
           <span className="font-medium text-gray-900">{subject.name}</span>
         </div>
-        <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full" title="Maksimalni % odsustva">
+            ≤{subject.absenceThreshold}% odsustva
+          </span>
           <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmeni">
             <EditIcon />
           </button>

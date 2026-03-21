@@ -6,11 +6,12 @@ import { Spinner } from "./Spinner";
 interface SubjectSelectorProps {
   value: number | null;
   onChange: (subjectId: number) => void;
+  onSubjectChange?: (subject: Subject) => void;
   role: "student" | "assistant";
   className?: string;
 }
 
-export function SubjectSelector({ value, onChange, role, className = "" }: SubjectSelectorProps) {
+export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,7 +20,10 @@ export function SubjectSelector({ value, onChange, role, className = "" }: Subje
     fetch()
       .then((r) => {
         setSubjects(r.data);
-        if (r.data.length > 0 && !value) onChange(r.data[0].id);
+        if (r.data.length > 0 && !value) {
+          onChange(r.data[0].id);
+          onSubjectChange?.(r.data[0]);
+        }
       })
       .finally(() => setLoading(false));
   }, [role]);
@@ -38,7 +42,12 @@ export function SubjectSelector({ value, onChange, role, className = "" }: Subje
     <select
       className={`input-field text-sm ${className}`}
       value={value ?? ""}
-      onChange={(e) => onChange(parseInt(e.target.value))}
+      onChange={(e) => {
+        const id = parseInt(e.target.value);
+        onChange(id);
+        const found = subjects.find((s) => s.id === id);
+        if (found) onSubjectChange?.(found);
+      }}
     >
       {subjects.map((s) => (
         <option key={s.id} value={s.id}>

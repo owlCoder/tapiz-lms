@@ -9,7 +9,7 @@ import { Spinner } from "../../components/ui/Spinner";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { attendanceService } from "../../services/attendanceService";
-import type { AttendanceStats, AttendanceMatrix } from "../../types";
+import type { AttendanceStats, AttendanceMatrix, Subject } from "../../types";
 import { ComparisonBar } from "../../components/stats/ComparisonBar";
 import { DistributionChart } from "../../components/stats/DistributionChart";
 import { HeatMap } from "../../components/stats/HeatMap";
@@ -32,11 +32,12 @@ const tabs = [
 type Tab = typeof tabs[number]["key"];
 
 export default function StatsPage() {
-  const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [stats, setStats]         = useState<AttendanceStats | null>(null);
-  const [matrix, setMatrix]       = useState<AttendanceMatrix | null>(null);
-  const [loading, setLoading]     = useState(false);
-  const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [subjectId, setSubjectId]           = useState<number | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [stats, setStats]                   = useState<AttendanceStats | null>(null);
+  const [matrix, setMatrix]                 = useState<AttendanceMatrix | null>(null);
+  const [loading, setLoading]               = useState(false);
+  const [activeTab, setActiveTab]           = useState<Tab>("overview");
 
   const load = useCallback(async (id: number) => {
     setLoading(true); setStats(null); setMatrix(null);
@@ -50,9 +51,12 @@ export default function StatsPage() {
 
   useEffect(() => { if (subjectId) load(subjectId); }, [subjectId, load]);
 
+  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 30;
+  const attendanceRequired = 100 - absenceThreshold;
+
   const avgAttendance = stats && stats.totalSessions > 0 && stats.perStudent.length > 0
     ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions) : 0;
-  const passing = stats ? stats.perStudent.filter((s) => pct(parseInt(s.count), stats.totalSessions) >= 70).length : 0;
+  const passing = stats ? stats.perStudent.filter((s) => pct(parseInt(s.count), stats.totalSessions) >= attendanceRequired).length : 0;
 
   return (
     <Layout>
@@ -60,7 +64,7 @@ export default function StatsPage() {
         <PageHeader
           title="Statistike prisustva"
           subtitle="Detaljna analiza po predmetu"
-          action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}
+          action={<SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />}
         />
 
         {!subjectId && (
@@ -85,8 +89,8 @@ export default function StatsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
               <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
-              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= 70 ? "text-emerald-600" : "text-amber-600"} delay={160} />
-              <KpiCard label="Ispunili normu (70%)" value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
+              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= attendanceRequired ? "text-emerald-600" : "text-amber-600"} delay={160} />
+              <KpiCard label={`Ispunili normu (${attendanceRequired}%)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
             </div>
 
             <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
@@ -105,7 +109,7 @@ export default function StatsPage() {
                     <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
                     <div className="card">
                       <SectionTitle>Distribucija prisustva studenata</SectionTitle>
-                      <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = ispunili 70%</p>
+                      <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = ispunili {attendanceRequired}%</p>
                       {matrix && <DistributionChart matrix={matrix} />}
                     </div>
                   </div>
@@ -130,7 +134,7 @@ export default function StatsPage() {
 
             {activeTab === "compare" && (
               <div className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
-                <SectionTitle>Poređenje studenata — prisustvo vs 70% prag</SectionTitle>
+                <SectionTitle>Poređenje studenata — prisustvo vs {attendanceRequired}% prag</SectionTitle>
                 {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
               </div>
             )}
