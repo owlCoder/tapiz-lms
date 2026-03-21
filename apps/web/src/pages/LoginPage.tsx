@@ -78,7 +78,7 @@ export default function LoginPage() {
           style={{ animation: "var(--animate-fade-in-up)", animationDelay: "300ms" }}
         >
           <p className="text-white text-xl font-semibold leading-snug mb-2">
-            Pracenje prisustva
+            Praćenje prisustva
             <br />
             bez papira.
           </p>
@@ -117,7 +117,7 @@ export default function LoginPage() {
         >
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodošli nazad</h1>
-            <p className="text-gray-400 mt-1 text-sm">Unesite vase podatke za prijavu</p>
+            <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
           </div>
 
           <div
