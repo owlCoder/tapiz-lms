@@ -6,6 +6,8 @@ import { Attendance } from "../entities/Attendance";
 import { Assistant } from "../entities/Assistant";
 import { Subject } from "../entities/Subject";
 import { StudentSubject } from "../entities/StudentSubject";
+import { SubjectAssistant } from "../entities/SubjectAssistant";
+import { Notification } from "../entities/Notification";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -20,11 +22,11 @@ export const AppDataSource = new DataSource({
   logging: false,
 
   extra: {
-    max: 20,          // više konekcija za paralelne requeste
-    min: 2,           // drži minimalno 2 konekcije otvorene
-    idleTimeoutMillis: 30000,  // duži idle = ređi reconnect overhead
+    max: 20,
+    min: 2,
+    idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 3000,
   },
 
-  entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject],
+  entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject, SubjectAssistant, Notification],
 });

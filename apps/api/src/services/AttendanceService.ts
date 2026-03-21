@@ -8,8 +8,13 @@ import type { IStudentRepository } from "../Domain/repositories/IStudentReposito
 import type { Attendance } from "../entities/Attendance";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
+import { NotificationRepository } from "../Database/repositories/NotificationRepository";
+import { SubjectRepository } from "../Database/repositories/SubjectRepository";
 
 export class AttendanceService implements IAttendanceService {
+  private notificationRepo = new NotificationRepository();
+  private subjectRepo = new SubjectRepository();
+
   constructor(
     private readonly attendanceRepo: IAttendanceRepository,
     private readonly sessionRepo: ISessionRepository,
@@ -37,7 +42,62 @@ export class AttendanceService implements IAttendanceService {
     }
     const saveResult = await this.attendanceRepo.save(studentResult.value, session);
     if (!saveResult.ok) return saveResult;
-    return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber: session.sessionNumber, recordedAt: saveResult.value.recordedAt });
+
+    // Feature 1: Trigger absence notification check (non-blocking)
+    const subjectId = (session as any).subject?.id;
+    if (subjectId) {
+      this.checkAndNotify(studentId, subjectId, studentResult.value).catch(() => {});
+    }
+
+    return Ok({
+      message: "Prisustvo je uspešno evidentirano!",
+      sessionNumber: session.sessionNumber,
+      recordedAt: saveResult.value.recordedAt,
+    });
+  }
+
+  private async checkAndNotify(studentId: number, subjectId: number, student: any): Promise<void> {
+    try {
+      const subjectResult = await this.subjectRepo.findById(subjectId);
+      if (!subjectResult.ok || !subjectResult.value) return;
+      const subject = subjectResult.value;
+
+      const totalSessionsResult = await this.sessionRepo.countBySubject(subjectId);
+      if (!totalSessionsResult.ok || totalSessionsResult.value === 0) return;
+      const totalSessions = totalSessionsResult.value;
+
+      const attendedResult = await this.attendanceRepo.countByStudentAndSubject(studentId, subjectId);
+      if (!attendedResult.ok) return;
+      const attended = attendedResult.value;
+
+      const absenceThreshold = subject.absenceThreshold;
+      const attendanceRequired = 100 - absenceThreshold;
+      const maxAbsences = Math.floor(totalSessions * absenceThreshold / 100);
+      const currentAbsences = totalSessions - attended;
+      const remainingAllowed = maxAbsences - currentAbsences;
+
+      let type: "ABSENCE_WARNING" | "THRESHOLD_EXCEEDED" | null = null;
+      let message = "";
+
+      if (remainingAllowed < 0) {
+        type = "THRESHOLD_EXCEEDED";
+        message = `Prekoračili ste dozvoljeni broj izostanaka na predmetu "${subject.name}". Prisustvo: ${attended}/${totalSessions} (${Math.round(attended / totalSessions * 100)}% od potrebnih ${attendanceRequired}%).`;
+      } else if (remainingAllowed <= 2) {
+        type = "ABSENCE_WARNING";
+        const wordMap: Record<number, string> = { 0: "izostanaka", 1: "izostanak", 2: "izostanka" };
+        const word = wordMap[remainingAllowed] ?? "izostanka";
+        message = `Pažnja! Na predmetu "${subject.name}" vam je ostalo još ${remainingAllowed} dozvoljeni ${word}. Prisustvo: ${attended}/${totalSessions}.`;
+      }
+
+      if (!type) return;
+
+      const existsResult = await this.notificationRepo.existsUnread(studentId, subjectId, type);
+      if (!existsResult.ok || existsResult.value) return;
+
+      await this.notificationRepo.create(student, subject, type, message);
+    } catch {
+      // swallow — notification failure must never break scan
+    }
   }
 
   async getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> {
@@ -58,5 +118,43 @@ export class AttendanceService implements IAttendanceService {
 
   async getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
     return this.attendanceRepo.getMatrixBySubject(subjectId);
+  }
+
+  async manualAdd(subjectId: number, studentId: number, sessionId: number): Promise<Result<Attendance>> {
+    const sessionResult = await this.sessionRepo.findById(sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    const session = sessionResult.value;
+    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const sessionSubjectId = (session as any).subject?.id;
+    if (sessionSubjectId !== subjectId) {
+      return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+    }
+
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return studentResult;
+    if (!studentResult.value) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const existingResult = await this.attendanceRepo.findByStudentAndSession(studentId, sessionId);
+    if (!existingResult.ok) return existingResult;
+    if (existingResult.value) {
+      return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+    }
+
+    return this.attendanceRepo.save(studentResult.value, session);
+  }
+
+  async manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>> {
+    const attendanceResult = await this.attendanceRepo.findById(attendanceId);
+    if (!attendanceResult.ok) return attendanceResult;
+    const attendance = attendanceResult.value;
+    if (!attendance) return Err("Prisustvo nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const sessionSubjectId = (attendance.session as any).subject?.id;
+    if (sessionSubjectId !== subjectId) {
+      return Err("Nemate pristup ovom prisustvu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+
+    return this.attendanceRepo.deleteById(attendanceId);
   }
 }

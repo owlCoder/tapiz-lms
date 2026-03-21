@@ -17,6 +17,19 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
+  async findAll(): Promise<Result<Assistant[]>> {
+    try {
+      const assistants = await this.repo.find({
+        where: { isActive: true },
+        order: { lastName: "ASC" },
+        select: ["id", "firstName", "lastName", "email"],
+      });
+      return Ok(assistants);
+    } catch (e) {
+      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findById(id: number): Promise<Result<Assistant>> {
     try {
       const assistant = await this.repo.findOneBy({ id });

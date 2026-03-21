@@ -57,6 +57,41 @@ export class AttendanceRepository implements IAttendanceRepository {
     }
   }
 
+  async findById(id: number): Promise<Result<Attendance | null>> {
+    try {
+      const attendance = await this.repo.findOne({
+        where: { id },
+        relations: ["student", "session", "session.subject"],
+      });
+      return Ok(attendance);
+    } catch {
+      return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteById(id: number): Promise<Result<void>> {
+    try {
+      await this.repo.delete({ id });
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri brisanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async countByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<number>> {
+    try {
+      const count = await this.repo
+        .createQueryBuilder("a")
+        .innerJoin("a.session", "s")
+        .where("a.student_id = :studentId", { studentId })
+        .andWhere("s.subject_id = :subjectId", { subjectId })
+        .getCount();
+      return Ok(count);
+    } catch {
+      return Err("Greška pri brojanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async save(student: Student, session: Session): Promise<Result<Attendance>> {
     try {
       const attendance = this.repo.create({ student, session });
