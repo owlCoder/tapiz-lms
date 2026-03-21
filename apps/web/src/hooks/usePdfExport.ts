@@ -1,26 +1,8 @@
 import { useCallback } from "react";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 import type { AttendanceStats, AttendanceMatrix, Subject } from "../types";
 import type { Attendance } from "../models/Attendance";
-
-// ─── CDN loader ───────────────────────────────────────────────────────────────
-async function loadJsPDF(): Promise<any> {
-  if ((window as any).jspdf?.jsPDF) return (window as any).jspdf.jsPDF;
-
-  await new Promise<void>((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-    s.onload = () => resolve(); s.onerror = reject;
-    document.head.appendChild(s);
-  });
-  await new Promise<void>((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
-    s.onload = () => resolve(); s.onerror = reject;
-    document.head.appendChild(s);
-  });
-
-  return (window as any).jspdf.jsPDF;
-}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function formatDate(iso: string) {
@@ -249,9 +231,8 @@ export function usePdfExport() {
     subject: Subject,
   ) => {
     try {
-      const JsPDF = await loadJsPDF();
-      const doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const at  = (doc as any).autoTable.bind(doc);
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const at  = (data: any) => autoTable(doc, data);
       const pageW = doc.internal.pageSize.getWidth();
 
       const attendanceRequired = 100 - subject.absenceThreshold;
@@ -363,9 +344,8 @@ export function usePdfExport() {
     subject: Subject,
   ) => {
     try {
-      const JsPDF = await loadJsPDF();
-      const doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const at  = (doc as any).autoTable.bind(doc);
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const at  = (data: any) => autoTable(doc, data);
       const pageW = doc.internal.pageSize.getWidth();
 
       const sessionCounts: Record<number, number> = {};
