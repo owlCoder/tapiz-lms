@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Spinner } from "./Spinner";
+import { Button } from "./Button";
 
 interface ConfirmDialogProps {
   title: string;
@@ -11,6 +11,7 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
   icon?: ReactNode;
+  danger?: boolean;
 }
 
 export function ConfirmDialog({
@@ -22,32 +23,31 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   icon,
+  danger = false,
 }: ConfirmDialogProps) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center px-4">
       <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
-      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-sm">
+      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-sm" style={{ animation: "var(--animate-scale-in)" }}>
         {icon && (
-          <div className="flex items-center justify-center w-12 h-12 bg-amber-50 rounded-xl mb-4 mx-auto">
+          <div className={`flex items-center justify-center w-12 h-12 rounded-xl mb-4 mx-auto ${danger ? "bg-red-50" : "bg-amber-50"}`}>
             {icon}
           </div>
         )}
         <h3 className="text-base font-semibold text-gray-900 text-center mb-1">{title}</h3>
         <div className="text-sm text-gray-500 text-center mb-5">{description}</div>
         <div className="flex gap-2">
-          <button onClick={onCancel} disabled={loading} className="btn-secondary flex-1 py-2">
+          <Button variant="secondary" fullWidth onClick={onCancel} disabled={loading}>
             {cancelLabel}
-          </button>
-          <button onClick={onConfirm} disabled={loading} className="btn-primary flex-1 py-2">
-            {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <Spinner size={14} />
-                Čekanje...
-              </span>
-            ) : (
-              confirmLabel
-            )}
-          </button>
+          </Button>
+          <Button
+            variant={danger ? "danger" : "primary"}
+            fullWidth
+            onClick={onConfirm}
+            loading={loading}
+          >
+            {confirmLabel}
+          </Button>
         </div>
       </div>
     </div>,

@@ -1,14 +1,11 @@
+import * as Icon from "../icons";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../hooks/useNotifications";
 
 function BellIcon({ hasUnread }: { hasUnread: boolean }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth={hasUnread ? "2.2" : "1.75"} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-    </svg>
+    <Icon.Bell size={18} />
   );
 }
 
@@ -125,11 +122,7 @@ export function NotificationBell() {
           <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
             {notifications.length === 0 ? (
               <div className="py-10 text-center text-gray-400 text-sm">
-                <svg className="mx-auto mb-2 opacity-40" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" strokeWidth="1.5">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                </svg>
+                <Icon.Bell size={28} className="mx-auto mb-2 opacity-40" />
                 Nema notifikacija
               </div>
             ) : (

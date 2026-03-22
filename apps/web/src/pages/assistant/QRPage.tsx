@@ -3,7 +3,9 @@ import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
+import { Button } from "../../components/ui/Button";
 import { sessionService } from "../../services/sessionService";
+import * as Icon from "../../components/icons";
 import type { QRGenerateResponse } from "../../types";
 
 // ─── QRCard is defined OUTSIDE QRPage so React never sees it as a new component type ───
@@ -110,7 +112,6 @@ export default function QRPage() {
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num);
-      // Replace any existing card for the same session number, add new one
       setActiveQRs((prev) => [
         ...prev.filter((q) => q.sessionNumber !== num),
         res.data,
@@ -124,30 +125,44 @@ export default function QRPage() {
   return (
     <Layout>
       <div className="max-w-lg mx-auto space-y-5">
-        <PageHeader title="Generiši QR kod" subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta`} />
+        <PageHeader
+          title="Generiši QR kod"
+          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta`}
+        />
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Predmet</label>
+            <label className="label">Predmet</label>
             <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="w-full" />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Broj termina</label>
-            <input type="number" min="1" className="input-field" placeholder="npr. 1, 2, 3..."
-              value={sessionNumber} onChange={(e) => setSessionNumber(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleGenerate()} />
+            <label className="label">Broj termina</label>
+            <input
+              type="number"
+              min="1"
+              className="input-field"
+              placeholder="npr. 1, 2, 3..."
+              value={sessionNumber}
+              onChange={(e) => setSessionNumber(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
+            />
           </div>
-          {error && <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg" style={{ animation: "var(--animate-shake)" }}>{error}</p>}
-          <button onClick={handleGenerate} disabled={loading || !subjectId} className="btn-primary w-full py-2.5 text-sm">
-            {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                </svg>
-                Generisanje...
-              </span>
-            ) : "Generiši QR kod"}
-          </button>
+          {error && (
+            <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2" style={{ animation: "var(--animate-shake)" }}>
+              <Icon.Alert size={13} className="text-red-500 shrink-0" /> {error}
+            </p>
+          )}
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={handleGenerate}
+            disabled={!subjectId}
+            loading={loading}
+            icon={<Icon.QrCode size={15} />}
+            size="lg"
+          >
+            {loading ? "Generisanje..." : "Generiši QR kod"}
+          </Button>
         </div>
 
         {subjectId && loadingActive && (
@@ -169,12 +184,8 @@ export default function QRPage() {
         )}
 
         {subjectId && !loadingActive && activeQRs.length === 0 && (
-          <div className="text-center text-gray-400 py-8 card">
-            <svg className="mx-auto mb-3 opacity-30" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-              <rect x="5" y="5" width="3" height="3" fill="currentColor"/><rect x="16" y="5" width="3" height="3" fill="currentColor"/>
-              <rect x="5" y="16" width="3" height="3" fill="currentColor"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 17v3"/>
-            </svg>
+          <div className="card text-center text-gray-400 py-8">
+            <Icon.QrCode size={40} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm">Nema aktivnih QR kodova</p>
             <p className="text-xs mt-1">Generiši novi kod gore</p>
           </div>

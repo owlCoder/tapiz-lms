@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { LogoMark, AlertIcon, MailIcon, LockIcon, EyeOffIcon, EyeIcon, SpinnerIcon, ArrowRightIcon } from "../../components/icons/AuthIcons";
-import { DecorativeIllustration } from "../../components/icons/DecorativeIllustration";
 import { useAuth } from "../../hooks/useAuth";
+import { DecorativeIllustration } from "../../components/icons/DecorativeIllustration";
+import { Button } from "../../components/ui/Button";
+import * as Icon from "../../components/icons";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
@@ -32,7 +33,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left panel */}
+      {/* Left decorative panel */}
       <div
         className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
         style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}
@@ -40,7 +41,7 @@ export default function LoginPage() {
         <div className="absolute inset-0 opacity-[0.04]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
         <div className="relative z-10 flex items-center gap-3" style={{ animation: "var(--animate-fade-in-down)" }}>
-          <LogoMark />
+          <Icon.LogoMark />
           <div>
             <p className="text-white font-semibold text-sm leading-tight">Evidentiraj</p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
@@ -57,12 +58,12 @@ export default function LoginPage() {
         <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
       </div>
 
-      {/* Right panel */}
+      {/* Right: login form */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
         <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3"
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-            <LogoMark />
+            <Icon.LogoMark />
           </div>
           <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
           <p className="text-xs text-gray-400">Fakultet tehnickih nauka, UNS</p>
@@ -77,38 +78,49 @@ export default function LoginPage() {
           <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
             {error && (
               <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
-                <div className="pt-0.5"><AlertIcon /></div>{error}
+                <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
+                {error}
               </div>
             )}
 
             <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
+              <label className="label">Email adresa</label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><MailIcon /></span>
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Mail /></span>
                 <input type="email" className="input-field pl-10" placeholder="prezime.pr.1.2026@uns.ac.rs"
                   value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
+                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                   required autoComplete="email" />
               </div>
             </div>
 
             <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Lozinka</label>
+              <label className="label">Lozinka</label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
                 <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="••••••••"
                   value={password} onChange={(e) => { setPassword(e.target.value); if (error) setError(""); }}
+                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                   required autoComplete="current-password" />
                 <button type="button" onClick={() => setShowPw((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-                  {showPw ? <EyeOffIcon /> : <EyeIcon />}
+                  {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
                 </button>
               </div>
             </div>
 
             <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "290ms" }}>
-              <button type="button" onClick={handleSubmit} disabled={loading} className="btn-primary w-full py-2.5 mt-2 gap-2 text-sm">
-                {loading ? (<><SpinnerIcon /> Prijavljivanje...</>) : (<><span>Prijava</span><ArrowRightIcon /></>)}
-              </button>
+              <Button
+                variant="primary"
+                fullWidth
+                size="lg"
+                onClick={handleSubmit}
+                loading={loading}
+                icon={<Icon.Lock size={15} />}
+                iconRight={!loading ? <Icon.ArrowRight size={15} /> : undefined}
+              >
+                {loading ? "Prijavljivanje..." : "Prijava"}
+              </Button>
             </div>
           </div>
 

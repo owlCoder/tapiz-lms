@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { ChevronDownIcon, StepDoneIcon, HashIcon, CalendarIcon, UserIcon, ArrowLeftIcon, CheckCircleIcon, AlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon, LockIcon, LogoMark, MailIcon, SpinnerIcon } from "../../components/icons/AuthIcons";
+import { Button } from "../../components/ui/Button";
+import * as Icon from "../../components/icons";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -36,7 +37,7 @@ function SelectWrapper({ icon, children }: { icon: React.ReactNode; children: Re
       </span>
       {children}
       <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-        <ChevronDownIcon />
+        <Icon.ChevronDown />
       </span>
     </div>
   );
@@ -132,10 +133,7 @@ export default function RegisterPage() {
             className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600"
             style={{ background: "var(--color-primary-50)" }}
           >
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-700)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-              <polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
+            <Icon.CheckCircle size={32} className="text-primary-700" />
           </div>
           <h2 className="text-xl font-bold text-gray-900 mb-2">Nalog kreiran!</h2>
           <p className="text-sm text-gray-500 mb-6">
@@ -170,7 +168,7 @@ export default function RegisterPage() {
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-3">
-          <LogoMark />
+          <Icon.LogoMark />
           <div>
             <p className="text-white font-semibold text-sm leading-tight">Evidentiraj</p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
@@ -191,7 +189,7 @@ export default function RegisterPage() {
                   : current ? "bg-white/20 border-2 border-white text-white"
                   : "bg-white/10 border border-white/20 text-white/40"
                 }`}>
-                  {done ? <StepDoneIcon /> : <span>{i + 1}</span>}
+                  {done ? <Icon.Check size={12} /> : <span>{i + 1}</span>}
                 </div>
                 <div>
                   <p className={`text-sm font-medium ${current || done ? "text-white" : "text-white/40"}`}>
@@ -245,7 +243,7 @@ export default function RegisterPage() {
               className="inline-flex items-center justify-center w-10 h-10 rounded-xl mb-3"
               style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}
             >
-              <LogoMark />
+              <Icon.LogoMark />
             </div>
             <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
           </div>
@@ -282,7 +280,7 @@ export default function RegisterPage() {
                 className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700"
                 style={{ animation: "fade-in-up 0.2s ease both" }}
               >
-                <span className="shrink-0 mt-0.5 text-red-400"><AlertIcon /></span>
+                <span className="shrink-0 mt-0.5 text-red-400"><Icon.Alert size={15} /></span>
                 {error}
               </div>
             )}
@@ -293,7 +291,7 @@ export default function RegisterPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">Smer</label>
-                    <SelectWrapper icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>}>
+                    <SelectWrapper icon={<Icon.Book size={16} />}>
                       <select
                         className="input-field pl-10 pr-8 appearance-none"
                         value={form.smer}
@@ -305,7 +303,7 @@ export default function RegisterPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">Broj indeksa</label>
-                    <FieldWrapper icon={<HashIcon />}>
+                    <FieldWrapper icon={<Icon.Hash />}>
                       <input
                         type="number"
                         className="input-field pl-10"
@@ -319,7 +317,7 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Godina upisa</label>
-                  <SelectWrapper icon={<CalendarIcon />}>
+                  <SelectWrapper icon={<Icon.Calendar />}>
                     <select
                       className="input-field pl-10 pr-8 appearance-none"
                       value={form.enrollmentYear}
@@ -338,7 +336,7 @@ export default function RegisterPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">Prezime</label>
-                    <FieldWrapper icon={<UserIcon />}>
+                    <FieldWrapper icon={<Icon.User />}>
                       <input
                         type="text"
                         className="input-field pl-10"
@@ -351,7 +349,7 @@ export default function RegisterPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">Ime</label>
-                    <FieldWrapper icon={<UserIcon />}>
+                    <FieldWrapper icon={<Icon.User />}>
                       <input
                         type="text"
                         className="input-field pl-10"
@@ -364,7 +362,7 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
-                  <FieldWrapper icon={<MailIcon />}>
+                  <FieldWrapper icon={<Icon.Mail />}>
                     <input
                       type="email"
                       className="input-field pl-10"
@@ -375,9 +373,7 @@ export default function RegisterPage() {
                     />
                   </FieldWrapper>
                   <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-                    </svg>
+                    <Icon.Info size={11} />
                     Koristite UNS institucionalnu adresu (@uns.ac.rs)
                   </p>
                 </div>
@@ -391,7 +387,7 @@ export default function RegisterPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Lozinka</label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                      <LockIcon />
+                      <Icon.Lock />
                     </span>
                     <input
                       type={showPw ? "text" : "password"}
@@ -404,7 +400,7 @@ export default function RegisterPage() {
                     />
                     <button type="button" onClick={() => setShowPw(v => !v)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-                      {showPw ? <EyeOffIcon /> : <EyeIcon />}
+                      {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
                     </button>
                   </div>
                   {/* Password strength bar */}
@@ -438,7 +434,7 @@ export default function RegisterPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Potvrda lozinke</label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                      <LockIcon />
+                      <Icon.Lock />
                     </span>
                     <input
                       type={showConfirm ? "text" : "password"}
@@ -456,7 +452,7 @@ export default function RegisterPage() {
                     />
                     <button type="button" onClick={() => setShowConfirm(v => !v)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-                      {showConfirm ? <EyeOffIcon /> : <EyeIcon />}
+                      {showConfirm ? <Icon.EyeOff /> : <Icon.Eye />}
                     </button>
                   </div>
                 </div>
@@ -466,23 +462,21 @@ export default function RegisterPage() {
             {/* Navigation buttons */}
             <div className={`mt-7 flex gap-3 ${step > 0 ? "justify-between" : "justify-end"}`}>
               {step > 0 && (
-                <button type="button" onClick={handleBack} className="btn-secondary gap-1.5 px-5 py-2.5 text-sm">
-                  <ArrowLeftIcon /> Nazad
-                </button>
+                <Button variant="secondary" onClick={handleBack} size="lg" icon={<Icon.ArrowLeft size={15} />}>Nazad</Button>
               )}
               {step < 2 ? (
-                <button type="button" onClick={handleNext} className="btn-primary gap-1.5 px-5 py-2.5 text-sm ml-auto">
-                  Dalje <ArrowRightIcon />
-                </button>
+                <Button variant="primary" onClick={handleNext} size="lg" iconRight={<Icon.ArrowRight size={15} />} className="ml-auto">Dalje</Button>
               ) : (
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                  size="lg"
                   onClick={() => handleSubmit({ preventDefault: () => undefined } as React.FormEvent)}
-                  disabled={loading}
-                  className="btn-primary gap-2 px-5 py-2.5 text-sm ml-auto"
+                  loading={loading}
+                  icon={<Icon.Check size={15} />}
+                  className="ml-auto"
                 >
-                  {loading ? <><SpinnerIcon /> Kreiranje naloga...</> : <><CheckCircleIcon /> Kreiraj nalog</>}
-                </button>
+                  {loading ? "Kreiranje naloga..." : "Kreiraj nalog"}
+                </Button>
               )}
             </div>
 

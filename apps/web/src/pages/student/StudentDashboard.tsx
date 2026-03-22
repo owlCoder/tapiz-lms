@@ -8,6 +8,7 @@ import { attendanceService } from "../../services/attendanceService";
 import { studentService } from "../../services/studentService";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
+import * as Icon from "../../components/icons";
 import type { MyAttendance, Student, Subject } from "../../types";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
@@ -120,9 +121,7 @@ export default function StudentDashboard() {
 
         {loading && (
           <div className="flex items-center justify-center h-24 text-gray-400" style={{ animation: "var(--animate-fade-in)" }}>
-            <svg className="animate-spin mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-            </svg>
+            <Icon.Spinner size={18} className="mr-2" />
             Učitavanje...
           </div>
         )}
@@ -155,12 +154,12 @@ export default function StudentDashboard() {
                       <span className="text-sm font-semibold text-gray-800">Ukupno prisustvo</span>
                       {meetsRequirement ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full" style={{ animation: "var(--animate-scale-in)" }}>
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+                          <Icon.Check size={12} />
                           Uslov ispunjen
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full" style={{ animation: "var(--animate-scale-in)" }}>
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                          <Icon.Alert size={12} />
                           Još {needed} do praga
                         </span>
                       )}

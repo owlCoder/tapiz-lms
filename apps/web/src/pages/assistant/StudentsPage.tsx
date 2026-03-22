@@ -8,21 +8,10 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { StudentTable } from "../../components/students/StudentTable";
+import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
+import * as Icon from "../../components/icons";
 import type { Student } from "../../types";
-
-const ResetPasswordIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="text-amber-600">
-    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
-  </svg>
-);
-
-const RefreshIcon = ({ spinning }: { spinning: boolean }) => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-    className={spinning ? "animate-spin" : ""}>
-    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
-  </svg>
-);
 
 export default function StudentsPage() {
   const [students, setStudents]         = useState<Student[]>([]);
@@ -73,7 +62,7 @@ export default function StudentsPage() {
           loading={resetting === confirmStudent.id}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
-          icon={<ResetPasswordIcon />}
+          icon={<Icon.Refresh size={22} className="text-amber-600" />}
         />
       )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
@@ -84,15 +73,14 @@ export default function StudentsPage() {
           subtitle={`${students.length} studenata ukupno`}
           action={
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="secondary"
                 onClick={() => loadStudents(true)}
-                disabled={refreshing}
-                title="Osveži listu studenata"
-                className="inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:text-primary-700 hover:border-primary-300 hover:bg-primary-50 transition-colors disabled:opacity-50"
+                loading={refreshing}
+                icon={<Icon.Refresh size={15} />}
               >
-                <RefreshIcon spinning={refreshing} />
                 Osveži
-              </button>
+              </Button>
               <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="sm:w-64" />
             </div>
           }

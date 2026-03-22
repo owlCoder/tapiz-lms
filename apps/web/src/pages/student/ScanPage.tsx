@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
 import Layout from "../../components/Layout";
+import { Button } from "../../components/ui/Button";
+import * as Icon from "../../components/icons";
 import { BrowserQRCodeReader } from "@zxing/browser";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
@@ -65,7 +67,7 @@ export default function ScanPage() {
               {scanState === "success" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-bounce-in)" }}>
                   <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+                    <Icon.Check size={32} className="text-white" />
                   </div>
                   <p className="text-white font-semibold text-base">{message}</p>
                   <p className="text-gray-400 text-sm mt-1">Preusmeravanje...</p>
@@ -74,20 +76,14 @@ export default function ScanPage() {
               {scanState === "error" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-shake)" }}>
                   <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-                      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
+                    <Icon.X size={32} className="text-white" />
                   </div>
                   <p className="text-white font-semibold text-base">{message}</p>
                 </div>
               )}
               {scanState === "idle" && (
                 <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mx-auto mb-2">
-                    <path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" />
-                    <path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-                    <line x1="7" y1="12" x2="17" y2="12" />
-                  </svg>
+                  <Icon.Scan size={48} className="mx-auto mb-2 opacity-40 text-gray-500" />
                   <p className="text-gray-400 text-sm">Kamera nije aktivna</p>
                 </div>
               )}
@@ -109,14 +105,13 @@ export default function ScanPage() {
 
         <div className="flex gap-3" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
           {scanState !== "scanning" ? (
-            <button onClick={startScan} className="btn-primary flex-1 py-3 text-sm gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>
+            <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Icon.Scan size={16} />}>
               {scanState === "error" ? "Pokušaj ponovo" : "Pokreni kameru"}
-            </button>
+            </Button>
           ) : (
-            <button onClick={() => { stopCamera(); setScanState("idle"); }} className="btn-secondary flex-1 py-3 text-sm">Zaustavi</button>
+            <Button variant="secondary" fullWidth size="lg" onClick={() => { stopCamera(); setScanState("idle"); }} icon={<Icon.X size={15} />}>Zaustavi</Button>
           )}
-          <button onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)} className="btn-secondary px-4 py-3 text-sm">Nazad</button>
+          <Button variant="secondary" size="lg" onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)} icon={<Icon.ArrowLeft size={15} />}>Nazad</Button>
         </div>
       </div>
 

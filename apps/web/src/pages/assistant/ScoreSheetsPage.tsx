@@ -7,6 +7,8 @@ import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
 import { scoreSheetService, type SheetFull, type SheetColumn, type SheetSummary } from "../../services/scoreSheetService";
+import { Button } from "../../components/ui/Button";
+import * as Icon from "../../components/icons";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -162,10 +164,8 @@ function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={danger ? "#dc2626" : "#d97706"} strokeWidth="2">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
+            <Icon.Alert size={18} style={{ color: danger ? "#dc2626" : "#d97706" }} />
+
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
@@ -258,9 +258,7 @@ const ColHeader = memo(({
             onClick={openMenu}
             className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
-            </svg>
+            <Icon.Info size={12} />
           </button>
           {menu && (
             <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl py-1 w-48 text-xs"
@@ -269,30 +267,21 @@ const ColHeader = memo(({
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-700"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                </svg>
+                <Icon.Edit size={13} />
                 Preimenuj
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-primary-50 flex items-center gap-2 text-primary-700"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                </svg>
+                <Icon.Hash size={13} />
                 Izmeni kolonu
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-amber-50 flex items-center gap-2 text-amber-700"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                  <line x1="1" y1="1" x2="23" y2="23"/>
-                </svg>
+                <Icon.EyeOff size={13} />
                 Sakrij kolonu
               </button>
               <hr className="my-1 border-gray-100" />
@@ -300,11 +289,7 @@ const ColHeader = memo(({
                 className="w-full text-left px-3 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                  <path d="M10 11v6M14 11v6"/>
-                </svg>
+                <Icon.Trash size={13} />
                 Obriši kolonu
               </button>
             </div>
@@ -414,15 +399,15 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: { sheet: SheetFul
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div><h2 className="text-base font-semibold text-gray-900">Prenos poena</h2><p className="text-xs text-gray-400 mt-0.5">Kopiraj poene iz prethodne akademske godine</p></div>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"><Icon.X size={16} /></button>
         </div>
         <div className="p-6 space-y-5">
           {result ? (
             <div className="text-center py-4">
-              <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3"><Icon.Check size={28} className="text-green-600" /></div>
               <p className="text-lg font-semibold text-gray-900">Prenos završen</p>
               <p className="text-sm text-gray-500 mt-1">Preneto <span className="font-bold text-emerald-600">{result.transferred}</span> vrednosti ćelija</p>
-              <button onClick={() => { onDone(); onClose(); }} className="btn-primary mt-4 px-6 py-2 text-sm">Gotovo</button>
+              <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Icon.Check size={14} />}>Gotovo</Button>
             </div>
           ) : (
             <>
@@ -431,14 +416,14 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: { sheet: SheetFul
               {sourceSheet && !loadingSrc && (
                 <div><p className="text-xs font-medium text-gray-600 mb-2">Mapiranje kolona</p>
                   {srcCols.length === 0 && <p className="text-xs text-gray-400">Nema numeričkih kolona.</p>}
-                  <div className="space-y-2">{srcCols.map(sc => (<div key={sc.id} className="flex items-center gap-3"><div className="flex-1 text-xs bg-gray-50 border border-gray-200 rounded px-2 py-1.5 truncate">{sc.name}</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><select className="flex-1 input-field text-xs py-1.5" value={mapping[sc.id] ?? ""} onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}><option value="">— Ne prenosi —</option>{tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>))}</div>
+                  <div className="space-y-2">{srcCols.map(sc => (<div key={sc.id} className="flex items-center gap-3"><div className="flex-1 text-xs bg-gray-50 border border-gray-200 rounded px-2 py-1.5 truncate">{sc.name}</div><Icon.ArrowRight size={16} className="text-gray-400 shrink-0" /><select className="flex-1 input-field text-xs py-1.5" value={mapping[sc.id] ?? ""} onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}><option value="">— Ne prenosi —</option>{tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>))}</div>
                 </div>
               )}
               <div className="flex gap-2 pt-2">
-                <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-                <button onClick={handleTransfer} disabled={loading || !sourceId || !Object.values(mapping).filter(Boolean).length} className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm">
-                  {loading ? <><Spinner size={14} />Prenos...</> : <>Prenesi poene</>}
-                </button>
+                <Button variant="secondary" fullWidth onClick={onClose} icon={<Icon.X size={14} />}>Otkaži</Button>
+                <Button variant="primary" fullWidth onClick={handleTransfer} disabled={!sourceId || !Object.values(mapping).filter(Boolean).length} loading={loading} icon={<Icon.Repeat size={14} />}>
+                  {loading ? "Prenos..." : "Prenesi poene"}
+                </Button>
               </div>
             </>
           )}
@@ -459,8 +444,8 @@ function NewSheetModal({ onClose, onCreate }: { onClose: () => void; onCreate: (
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Naziv tabele</label><input autoFocus className="input-field" placeholder="npr. Kolokvijum 1" value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === "Enter" && name.trim() && onCreate(name.trim(), year)} /></div>
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Akademska godina</label><input className="input-field" placeholder="npr. 2025-2026" value={year} onChange={e => setYear(e.target.value)} /></div>
         <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-          <button disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm">Kreiraj</button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<Icon.X size={14} />}>Otkaži</Button>
+          <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} icon={<Icon.Plus size={14} />}>Kreiraj</Button>
         </div>
       </div>
     </div>
@@ -561,13 +546,13 @@ function FormulaSection({ numCols, formula, formulaError, onChange }: {
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
       {formulaError && (
         <p className="text-[11px] text-red-600 flex items-center gap-1">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <Icon.Info size={10} />
           {formulaError}
         </p>
       )}
       {formula && !formulaError && (
         <p className="text-[11px] text-emerald-600 flex items-center gap-1">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <Icon.Check size={10} />
           Formula je validna
         </p>
       )}
@@ -635,10 +620,10 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
           />
         )}
         <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-          <button disabled={!isValid} onClick={handleAdd} className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Dodaj
-          </button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<Icon.X size={14} />}>Otkaži</Button>
+          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleAdd} icon={<Icon.Plus size={14} />}>
+            Dodaj
+          </Button>
         </div>
       </div>
     </div>
@@ -676,7 +661,7 @@ function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold text-gray-900">Izmeni kolonu</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <Icon.X size={14} />
           </button>
         </div>
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label><input autoFocus className="input-field" value={name} onChange={e => setName(e.target.value)} /></div>
@@ -701,7 +686,7 @@ function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
         )}
         <div className="flex gap-2 pt-1">
           <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-          <button disabled={!isValid} onClick={handleSave} className="flex-1 btn-primary py-2 text-sm">Sačuvaj izmene</button>
+          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleSave} icon={<Icon.Check size={14} />}>Sačuvaj izmene</Button>
         </div>
       </div>
     </div>
@@ -1004,15 +989,15 @@ export default function ScoreSheetsPage() {
               {sheet && (
                 <>
                   <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-all active:scale-95">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <Icon.Download size={14} />
                     Excel
                   </button>
                   <button onClick={handlePdfExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <Icon.FileText size={14} />
                     PDF
                   </button>
                   <button onClick={() => setShowTransfer(true)} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all active:scale-95">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    <Icon.Repeat size={14} />
                     Prenos poena
                   </button>
                 </>
@@ -1024,7 +1009,7 @@ export default function ScoreSheetsPage() {
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">
-            <svg className="mx-auto mb-3 opacity-30" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <Icon.Table size={40} className="mx-auto mb-3 opacity-30" />
             Odaberite predmet da vidite tabele poena
           </div>
         )}
@@ -1036,15 +1021,15 @@ export default function ScoreSheetsPage() {
                 <>
                   {sheets.map(s => (
                     <div key={s.id} className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${activeSheetId === s.id ? "bg-white border-gray-200 text-gray-900 shadow-sm" : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100"}`} onClick={() => setActiveSheetId(s.id)}>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                      <Icon.Table size={13} />
                       {s.name}<span className="text-[10px] text-gray-400">{s.academicYear}</span>
                       <button onClick={e => { e.stopPropagation(); handleDeleteSheet(s.id); }} className="hidden group-hover:flex w-4 h-4 items-center justify-center rounded text-gray-400 hover:text-red-500 hover:bg-red-50">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        <Icon.X size={10} />
                       </button>
                     </div>
                   ))}
                   <button onClick={() => setShowNewSheet(true)} className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm text-gray-400 hover:text-primary-700 hover:bg-primary-50 border border-dashed border-gray-200 hover:border-primary-300 transition-all whitespace-nowrap">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <Icon.Plus size={13} />
                     Nova tabela
                   </button>
                 </>
@@ -1068,20 +1053,20 @@ export default function ScoreSheetsPage() {
                       {savingCell && <span className="text-xs text-gray-400 flex items-center gap-1"><Spinner size={12} />Čuvanje...</span>}
                       {hiddenCount > 0 && (
                         <button onClick={handleUnhideAll} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                          <Icon.Eye size={12} />
                           Prikaži sve ({hiddenCount})
                         </button>
                       )}
                       <button onClick={handleImportStudents} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200 transition-all">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                        <Icon.UserPlus size={12} />
                         Uvezi studente
                       </button>
                       <button onClick={handleAddRow} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <Icon.Plus size={12} />
                         Red
                       </button>
                       <button onClick={() => setShowAddCol(true)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <Icon.Plus size={12} />
                         Kolona
                       </button>
                     </div>
@@ -1092,7 +1077,7 @@ export default function ScoreSheetsPage() {
                   <div className="card p-0 overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
                     {sheet.rows.length === 0 && sheet.columns.length === 0 ? (
                       <div className="text-center text-gray-400 py-12">
-                        <svg className="mx-auto mb-3 opacity-30" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                        <Icon.Table size={36} className="mx-auto mb-3 opacity-30" />
                         <p className="text-sm mb-1">Prazna tabela</p><p className="text-xs">Dodaj kolone i studente da počneš</p>
                       </div>
                     ) : (
@@ -1136,7 +1121,7 @@ export default function ScoreSheetsPage() {
                                 ))}
                                 <td className="border-b border-gray-100 px-2 py-2">
                                   <button onClick={() => handleDeleteRow(row.id)} className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all">
-                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                    <Icon.X size={11} />
                                   </button>
                                 </td>
                               </tr>
@@ -1158,9 +1143,9 @@ export default function ScoreSheetsPage() {
 
             {!loadingSheet && !sheet && !loading && sheets.length === 0 && (
               <div className="text-center text-gray-400 py-12 card">
-                <svg className="mx-auto mb-3 opacity-30" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <Icon.Table size={36} className="mx-auto mb-3 opacity-30" />
                 <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
-                <button onClick={() => setShowNewSheet(true)} className="btn-primary px-4 py-2 text-sm">Kreiraj prvu tabelu</button>
+                <Button variant="primary" onClick={() => setShowNewSheet(true)} icon={<Icon.Plus size={14} />}>Kreiraj prvu tabelu</Button>
               </div>
             )}
           </>

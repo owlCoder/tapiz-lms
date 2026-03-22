@@ -12,6 +12,8 @@ import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
+import { Button } from "../../components/ui/Button";
+import * as Icon from "../../components/icons";
 
 type PanelTab = "studenti" | "asistenti";
 
@@ -149,12 +151,13 @@ export default function SubjectsPage() {
           title="Predmeti"
           subtitle={`${subjects.length} predmeta`}
           action={
-            <button
+            <Button
+              variant="primary"
               onClick={() => { setShowCreateForm(true); setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); }}
-              className="btn-primary px-4 py-2 text-sm"
+              icon={<Icon.Plus size={14} />}
             >
-              + Novi predmet
-            </button>
+              Novi predmet
+            </Button>
           }
         />
 

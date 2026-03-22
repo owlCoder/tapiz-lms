@@ -5,6 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { Spinner } from "./Spinner";
 import apiClient from "../../services/apiClient";
 import { authService } from "../../services/authService";
+import * as Icon from "../icons";
 
 interface SettingsDialogProps { onClose: () => void; }
 type Section = "appearance" | "account" | "about";
@@ -14,27 +15,6 @@ interface AssistantProfile {
   email: string; firstName: string; lastName: string;
   lastLoginAt: string | null; createdAt: string;
 }
-
-// ─── Icons ────────────────────────────────────────────────────────────────────
-const Ic = {
-  brush: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.65 2.02 5 2.02 3.14 0 5-1.86 5-5.02 0-1.66-1.35-3.04-3-3.04z"/></svg>,
-  user:  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
-  info:  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>,
-  x:     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
-  lock:  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
-  mail:  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
-  clock: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
-  ban:   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>,
-  gear:  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>,
-  sun:   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
-  moon:  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
-  check: <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
-  checkBig: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
-  warn:  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
-  errCirc: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>,
-  back:  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>,
-  chev:  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>,
-};
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function hoverBtn(el: HTMLElement, bg: string, c?: string) { el.style.background = bg; if (c) el.style.color = c; }
@@ -69,7 +49,7 @@ function SRow({ icon, label, desc, onClick, danger = false, right, disabled = fa
         <div className="text-sm font-medium" style={{ color: danger ? "var(--s-danger)" : "var(--s-text)" }}>{label}</div>
         <div className="text-xs mt-0.5 leading-snug" style={{ color: "var(--s-muted)" }}>{desc}</div>
       </div>
-      {right ?? <span style={{ color: "var(--s-muted)", opacity: 0.5 }}>{Ic.chev}</span>}
+      {right ?? <span style={{ color: "var(--s-muted)", opacity: 0.5 }}>{<Icon.ChevronRight size={13} />}</span>}
     </button>
   );
 }
@@ -103,7 +83,7 @@ function ErrBanner({ msg }: { msg: string }) {
   return (
     <div className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs"
       style={{ background: "var(--s-danger-panel)", color: "var(--s-danger)", border: "1px solid var(--s-danger-border)" }}>
-      {Ic.errCirc} {msg}
+      {<Icon.Info size={12} />} {msg}
     </div>
   );
 }
@@ -151,7 +131,7 @@ function AppearanceSection() {
                 </div>
                 <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                   style={{ background: "var(--s-accent)", opacity: active ? 1 : 0, transform: active ? "scale(1)" : "scale(0.5)", transition: "opacity .15s, transform .15s" }}>
-                  {Ic.check}
+                  {<Icon.Check size={10} />}
                 </div>
               </div>
             </button>
@@ -162,7 +142,7 @@ function AppearanceSection() {
       <SLabel>Aktivna tema</SLabel>
       <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl"
         style={{ background: "var(--s-surface)", border: "1px solid var(--s-border)" }}>
-        <span style={{ color: "var(--s-accent)" }}>{theme === "light" ? Ic.sun : Ic.moon}</span>
+        <span style={{ color: "var(--s-accent)" }}>{theme === "light" ? <Icon.Sun /> : <Icon.Moon />}</span>
         <span className="text-sm font-medium" style={{ color: "var(--s-text)" }}>{theme === "light" ? "Svetla tema je aktivna" : "Tamna tema je aktivna"}</span>
         <div className="ml-auto w-2 h-2 rounded-full animate-pulse" style={{ background: "#22c55e" }}/>
       </div>
@@ -259,7 +239,7 @@ function AccountSection() {
           onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
           onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-text-soft)")}
           onClick={() => { setPwView("menu"); resetPwForm(); }}>
-          {Ic.back} Nazad
+          {<Icon.ChevronLeft size={14} />} Nazad
         </button>
         <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>Promena lozinke</h3>
       </div>
@@ -268,7 +248,7 @@ function AccountSection() {
       <div className="flex items-center gap-3 mb-5 px-1">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: "var(--s-icon-bg)", color: "var(--s-accent)" }}>
-          {Ic.lock}
+          <Icon.Lock />
         </div>
         <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
           Unesite trenutnu lozinku i izaberite novu. Preporučuje se kombinacija velikih i malih slova, brojeva i simbola.
@@ -306,7 +286,7 @@ function AccountSection() {
   if (pwView === "success") return (
     <div className="flex flex-col items-center gap-3 py-10" style={{ animation: "var(--animate-scale-in)" }}>
       <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "rgba(34,197,94,0.12)" }}>
-        {Ic.checkBig}
+        {<Icon.Check size={28} className="text-emerald-500" />}
       </div>
       <p className="text-sm font-semibold" style={{ color: "#22c55e" }}>Lozinka je uspešno promenjena!</p>
       <p className="text-xs" style={{ color: "var(--s-muted)" }}>Bićete vraćeni na pregled naloga.</p>
@@ -333,12 +313,12 @@ function AccountSection() {
             </span>
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span style={{ color: "var(--s-muted)" }}>{Ic.mail}</span>
+            <span style={{ color: "var(--s-muted)" }}>{<Icon.Mail size={13} />}</span>
             <span className="text-xs truncate" style={{ color: "var(--s-muted)" }}>{displayEmail}</span>
           </div>
           {isAssistant && profile?.lastLoginAt !== undefined && (
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span style={{ color: "var(--s-muted)" }}>{Ic.clock}</span>
+              <span style={{ color: "var(--s-muted)" }}><Icon.Clock /></span>
               <span className="text-xs" style={{ color: "var(--s-muted)" }}>
                 Poslednji pristup: <strong style={{ color: "var(--s-text-soft)" }}>{fmt(profile?.lastLoginAt ?? null)}</strong>
               </span>
@@ -357,7 +337,7 @@ function AccountSection() {
       {/* Security */}
       <SLabel>Bezbednost</SLabel>
       <SRow
-        icon={Ic.lock}
+        icon=<Icon.Lock />
         label="Promeni lozinku"
         desc="Ažuriraj lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom znakova."
         onClick={() => { resetPwForm(); setPwView("form"); }}
@@ -369,13 +349,13 @@ function AccountSection() {
           <SDivider />
           <SLabel>Opasna zona</SLabel>
           <SRow
-            icon={Ic.ban} danger
+            icon=<Icon.Ban /> danger
             label="Deaktiviraj nalog"
             desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećeš moći prijaviti."
             onClick={() => setShowDeact(v => !v)}
             right={
               <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
-                {Ic.chev}
+                {<Icon.ChevronRight size={13} />}
               </span>
             }
           />
@@ -385,7 +365,7 @@ function AccountSection() {
               <div className="flex items-start gap-2.5">
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                   style={{ background: "rgba(239,68,68,0.12)", color: "var(--s-danger)" }}>
-                  {Ic.warn}
+                  {<Icon.Alert size={13} />}
                 </div>
                 <div>
                   <p className="text-xs font-semibold" style={{ color: "var(--s-danger)" }}>Ova akcija se ne može poništiti</p>
@@ -440,7 +420,7 @@ function AboutSection() {
   if (loading) return <div className="flex justify-center py-10"><Spinner /></div>;
   if (error) return (
     <div className="flex flex-col items-center gap-3 py-10" style={{ color: "var(--s-muted)" }}>
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-40"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <Icon.Info size={32} className="opacity-40" />
       <p className="text-sm">Nije moguće učitati sadržaj.</p>
     </div>
   );
@@ -503,7 +483,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
         <div className="w-[200px] shrink-0 flex flex-col py-4 px-2.5"
           style={{ background: "var(--s-sidebar)", borderRight: "1px solid var(--s-border)" }}>
           <div className="flex items-center gap-2 px-2.5 pb-3 mb-1" style={{ borderBottom: "1px solid var(--s-border)" }}>
-            <span style={{ color: "var(--s-muted)" }}>{Ic.gear}</span>
+            <span style={{ color: "var(--s-muted)" }}><Icon.Gear /></span>
             <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--s-muted)" }}>Podešavanja</span>
           </div>
           <nav className="flex-1 space-y-0.5 pt-2">
@@ -527,7 +507,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
               style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
               onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-nav-hover)", "var(--s-text)")}
               onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
-              {Ic.x} Zatvori
+              <Icon.X /> Zatvori
             </button>
           </div>
         </div>
@@ -541,7 +521,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
               style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
               onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
               onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
-              {Ic.x}
+              <Icon.X />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-6 py-5" style={{ scrollbarWidth: "thin" as const }}>

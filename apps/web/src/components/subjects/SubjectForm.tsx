@@ -1,6 +1,5 @@
-import { Spinner } from "../ui/Spinner";
-import { CheckCircleIcon } from "../icons/AuthIcons";
-import { Icons } from "../icons/LayoutIcons";
+import { Button } from "../ui/Button";
+import * as Icon from "../icons";
 
 interface Props {
   mode: "create" | "edit";
@@ -23,17 +22,17 @@ export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNam
       </h3>
       <div className="grid sm:grid-cols-3 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv predmeta</label>
+          <label className="label">Naziv predmeta</label>
           <input className="input-field" placeholder="npr. Osnove programiranja"
             value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Šifra predmeta</label>
+          <label className="label">Šifra predmeta</label>
           <input className="input-field" placeholder="npr. ODP"
             value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">
+          <label className="label">
             Prag odsustva (%)
             <span className="ml-1 text-gray-400 font-normal">— maks. dozvoljeno odsustvo</span>
           </label>
@@ -47,13 +46,18 @@ export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNam
         </div>
       </div>
       <div className="flex gap-2 mt-3">
-        <button onClick={onSubmit} disabled={loading || !name.trim() || !code.trim()} className="btn-primary py-2 px-4 text-sm">
-          <CheckCircleIcon />&nbsp;&nbsp;
-          {loading ? <Spinner size={14} /> : mode === "edit" ? "Sačuvaj" : "Kreiraj"}
-        </button>
-        <button onClick={onCancel} className="btn-secondary py-2 px-4 text-sm">
-          {Icons.cancel}&nbsp; Odustani
-        </button>
+        <Button
+          variant="primary"
+          onClick={onSubmit}
+          disabled={!name.trim() || !code.trim()}
+          loading={loading}
+          icon={<Icon.Check size={14} />}
+        >
+          {mode === "edit" ? "Sačuvaj izmene" : "Kreiraj predmet"}
+        </Button>
+        <Button variant="secondary" onClick={onCancel} icon={<Icon.X size={14} />}>
+          Odustani
+        </Button>
       </div>
     </div>
   );

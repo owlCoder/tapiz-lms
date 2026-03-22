@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
-import { Spinner } from "../ui/Spinner";
+import { Button } from "../ui/Button";
+import * as Icon from "../icons";
 
 interface AssistantPanelProps {
   subjectId: number;
@@ -90,13 +91,15 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
                 {a.isOwner ? (
                   <span className="text-xs bg-primary-100 text-primary-700 font-semibold px-2 py-0.5 rounded-full">Vlasnik</span>
                 ) : isOwner ? (
-                  <button
+                  <Button
+                    variant="danger"
+                    size="sm"
                     onClick={() => handleRemove(a.id)}
-                    disabled={removeLoading === a.id}
-                    className="text-xs text-red-500 hover:text-red-700 hover:bg-red-50 px-2 py-1 rounded-lg transition-all disabled:opacity-60"
+                    loading={removeLoading === a.id}
+                    icon={<Icon.UserMinus size={12} />}
                   >
-                    {removeLoading === a.id ? <Spinner size={12} /> : "Ukloni"}
-                  </button>
+                    Ukloni
+                  </Button>
                 ) : (
                   <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Ko-asistent</span>
                 )}
@@ -118,15 +121,17 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
               onChange={(e) => setEmailInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleAdd()}
               placeholder="email@example.com"
-              className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="flex-1 input-field"
             />
-            <button
+            <Button
+              variant="primary"
               onClick={handleAdd}
-              disabled={!emailInput.trim() || addLoading}
-              className="btn-primary px-3 py-2 text-sm disabled:opacity-60"
+              disabled={!emailInput.trim()}
+              loading={addLoading}
+              icon={<Icon.Plus size={14} />}
             >
-              {addLoading ? <Spinner size={14} /> : "+ Dodaj"}
-            </button>
+              Dodaj
+            </Button>
           </div>
           <p className="text-xs text-gray-400 mt-1.5">
             Ko-asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati ili uklanjati druge asistente.
