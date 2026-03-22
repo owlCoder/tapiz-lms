@@ -53,8 +53,33 @@ const ColHeader = memo(({
     if (val.trim() && val !== col.name) onRename(col.id, val.trim());
   };
 
-  const typeColor = col.type === "formula" ? "text-violet-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
-  const typeBg    = col.type === "formula" ? "bg-violet-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
+  const typeColor = col.type === "formula" ? "text-blue-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
+  const typeBg    = col.type === "formula" ? "bg-blue-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
+
+  // Collapsed (hidden) column — show as narrow stub with expand button
+  if (col.isHidden) {
+    return (
+      <th
+        className="relative select-none border-b border-r border-gray-200 bg-gray-100 text-center align-middle"
+        style={{ width: 28, minWidth: 28, maxWidth: 28 }}
+        title={`Skrivena kolona: ${col.name} — klikni da prikažeš`}
+      >
+        <button
+          onClick={() => onToggleHide(col.id, false)}
+          className="w-full h-full flex flex-col items-center justify-center gap-0.5 py-2 text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+          style={{ writingMode: "vertical-rl", minHeight: 40 }}
+        >
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ transform: "rotate(90deg)" }}>
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          <span className="text-[9px] font-medium truncate" style={{ maxWidth: 60 }}>{col.name}</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ transform: "rotate(90deg)" }}>
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </th>
+    );
+  }
 
   return (
     <th
@@ -62,7 +87,7 @@ const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`relative select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""} ${col.isHidden ? "opacity-40" : ""}`}
+      className={`relative select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
       style={{ minWidth: 120, maxWidth: 180 }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
@@ -97,9 +122,9 @@ const ColHeader = memo(({
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 Preimenuj
               </button>
-              <button className="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center gap-2" onClick={() => { onToggleHide(col.id, !col.isHidden); setMenu(false); }}>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                {col.isHidden ? "Prikaži" : "Sakrij"}
+              <button className="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center gap-2" onClick={() => { onToggleHide(col.id, true); setMenu(false); }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                Sakrij kolonu
               </button>
               <hr className="my-1 border-gray-100"/>
               <button className="w-full text-left px-3 py-1.5 hover:bg-red-50 text-red-600 flex items-center gap-2" onClick={() => { onDelete(col.id); setMenu(false); }}>
@@ -135,8 +160,8 @@ const Cell = memo(({
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-violet-50/40">
-        <span className="font-semibold text-violet-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-blue-50/40">
+        <span className="font-semibold text-blue-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
       </td>
     );
   }
@@ -427,6 +452,53 @@ function NewSheetModal({ onClose, onCreate }: { onClose: () => void; onCreate: (
   , document.body);
 }
 
+// ─── Formula evaluator (client-side preview) ────────────────────────────────
+
+function evalFormula(formula: string, colValues: Record<number, number>): number | null {
+  try {
+    let expr = formula.trim();
+    // SUM(colX, colY, ...)
+    expr = expr.replace(/SUM\(([^)]+)\)/gi, (_m, args) => {
+      const vals = args.split(",").map((a: string) => {
+        const m = a.trim().match(/^col(\d+)$/i);
+        if (m) return colValues[Number(m[1])] ?? 0;
+        return parseFloat(a.trim()) || 0;
+      });
+      return String(vals.reduce((a: number, b: number) => a + b, 0));
+    });
+    // IF(condition, trueVal, falseVal)
+    expr = expr.replace(/IF\(([^,]+),([^,]+),([^)]+)\)/gi, (_m, cond, tv, fv) => {
+      try {
+        // eslint-disable-next-line no-new-func
+        const condResult = new Function(...Object.keys(colValues).map(k => `col${k}`), `return !!(${cond.trim()})`)(...Object.values(colValues));
+        return condResult ? tv.trim() : fv.trim();
+      } catch { return fv.trim(); }
+    });
+    // colX references
+    expr = expr.replace(/col(\d+)/gi, (_m: string, id: string) => String(colValues[Number(id)] ?? 0));
+    // empty string → 0
+    expr = expr.replace(/""/g, "0");
+    // eslint-disable-next-line no-new-func
+    const result = new Function(`return (${expr})`)();
+    return typeof result === "number" && isFinite(result) ? result : null;
+  } catch { return null; }
+}
+
+function validateFormula(formula: string, colIds: number[]): string | null {
+  if (!formula.trim()) return "Formula ne sme biti prazna.";
+  // Check referenced col IDs exist
+  const refs = [...formula.matchAll(/col(\d+)/gi)].map(m => Number(m[1]));
+  const missing = refs.filter(id => !colIds.includes(id));
+  if (missing.length > 0) return `Nepostojeće kolone: ${missing.map(id => `col${id}`).join(", ")}`;
+  // Try eval with dummy values
+  const dummyVals: Record<number, number> = {};
+  colIds.forEach(id => dummyVals[id] = 5);
+  try {
+    evalFormula(formula, dummyVals);
+    return null;
+  } catch { return "Formula je nevažeća — proveriti sintaksu."; }
+}
+
 // ─── Add column modal ────────────────────────────────────────────────────────
 
 function AddColumnModal({ sheetColumns, onClose, onAdd }: {
@@ -438,13 +510,31 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
   const [type, setType] = useState("number");
   const [maxPoints, setMaxPoints] = useState("");
   const [formula, setFormula] = useState("");
+  const [formulaError, setFormulaError] = useState<string | null>(null);
 
   const numCols = sheetColumns.filter((c) => c.type !== "text");
+  const colIds = numCols.map(c => c.id);
   const formulaHint = numCols.map((c) => `col${c.id} (${c.name})`).join(", ");
+
+  const handleFormulaChange = (val: string) => {
+    setFormula(val);
+    if (val.trim()) setFormulaError(validateFormula(val, colIds));
+    else setFormulaError(null);
+  };
+
+  const handleAdd = () => {
+    if (type === "formula") {
+      const err = validateFormula(formula, colIds);
+      if (err) { setFormulaError(err); return; }
+    }
+    onAdd(name.trim(), type, maxPoints ? Number(maxPoints) : null, formula.trim() || null);
+  };
+
+  const isValid = name.trim() && (type !== "formula" || (formula.trim() && !formulaError));
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <h2 className="text-base font-semibold text-gray-900">Dodaj kolonu</h2>
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
@@ -468,12 +558,24 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
           </div>
         )}
         {type === "formula" && (
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Formula</label>
-            <input className="input-field font-mono text-xs" placeholder={`SUM(col${numCols[0]?.id ?? 1},col${numCols[1]?.id ?? 2})`}
-              value={formula} onChange={(e) => setFormula(e.target.value)} />
-            {formulaHint && <p className="text-[10px] text-gray-400 mt-1">Dostupno: {formulaHint}</p>}
-            <p className="text-[10px] text-gray-400 mt-0.5">Operator: SUM(colX,colY), colX + colY * 0.5 ...</p>
+          <div className="space-y-2">
+            <label className="block text-xs font-medium text-gray-600">Formula</label>
+            <input
+              className={`input-field font-mono text-xs ${formulaError ? "border-red-400 bg-red-50" : formula && !formulaError ? "border-emerald-400 bg-emerald-50" : ""}`}
+              placeholder={`npr. IF(col${numCols[0]?.id ?? 1}<>"", IF(col${numCols[0]?.id ?? 1}>=91, 10, IF(col${numCols[0]?.id ?? 1}>=81, 9, "")), "")`}
+              value={formula}
+              onChange={(e) => handleFormulaChange(e.target.value)}
+            />
+            {formulaError && <p className="text-[11px] text-red-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{formulaError}</p>}
+            {formula && !formulaError && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>Formula je validna</p>}
+            <div className="bg-gray-50 rounded-lg p-3 text-[10px] text-gray-500 space-y-1">
+              <p className="font-semibold text-gray-600 mb-1">Sintaksa:</p>
+              <p><span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(colX, colY)</span> — zbir kolona</p>
+              <p><span className="font-mono bg-white px-1 rounded border border-gray-200">colX + colY * 0.5</span> — aritmetika</p>
+              <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(colX&gt;=91, 10, IF(colX&gt;=81, 9, ""))</span> — uslovne ocene</p>
+              <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(colX&lt;&gt;"", IF(colX&gt;=91, 10, ""), "")</span> — prazno ako nema unosa</p>
+              {formulaHint && <p className="pt-1 border-t border-gray-200 mt-1"><span className="font-semibold">Dostupno:</span> {formulaHint}</p>}
+            </div>
           </div>
         )}
         <div className="flex gap-2">
@@ -482,8 +584,8 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
             Otkaži
           </button>
           <button
-            disabled={!name.trim() || (type === "formula" && !formula.trim())}
-            onClick={() => onAdd(name.trim(), type, maxPoints ? Number(maxPoints) : null, formula.trim() || null)}
+            disabled={!isValid}
+            onClick={handleAdd}
             className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -538,15 +640,27 @@ export default function ScoreSheetsPage() {
 
   // ── Cell save (debounced queue) ──────────────────────────────────────────
   const handleCellSave = useCallback((rowId: number, colId: number, value: string) => {
-    // Optimistic update
+    // Optimistic update + recompute formulas
     setSheet((prev) => {
       if (!prev) return prev;
-      return {
-        ...prev,
-        rows: prev.rows.map((r) =>
-          r.id === rowId ? { ...r, computedCells: { ...r.computedCells, [colId]: value } } : r
-        ),
-      };
+      const updatedRows = prev.rows.map((r) => {
+        if (r.id !== rowId) return r;
+        const updatedCells = { ...r.computedCells, [colId]: value };
+        // Recompute all formula columns
+        const colValues: Record<number, number> = {};
+        prev.columns.forEach((c) => {
+          if (c.type !== "formula") {
+            const v = numVal(updatedCells[c.id]);
+            if (v !== null) colValues[c.id] = v;
+          }
+        });
+        prev.columns.filter(c => c.type === "formula" && c.formula).forEach((fc) => {
+          const computed = evalFormula(fc.formula!, colValues);
+          updatedCells[fc.id] = computed !== null ? String(computed) : "";
+        });
+        return { ...r, computedCells: updatedCells };
+      });
+      return { ...prev, rows: updatedRows };
     });
     saveQueue.current = saveQueue.current.then(async () => {
       setSavingCell(true);
@@ -576,10 +690,27 @@ export default function ScoreSheetsPage() {
 
   // ── Add column ───────────────────────────────────────────────────────────
   const handleAddColumn = async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
-    if (!activeSheetId) return;
+    if (!activeSheetId || !sheet) return;
     setShowAddCol(false);
     const res = await scoreSheetService.addColumn(activeSheetId, name, type, maxPoints, formula);
-    setSheet((prev) => prev ? { ...prev, columns: [...prev.columns, res.data] } : prev);
+    const newCol = res.data;
+
+    // Immediately compute formula values for all existing rows (client-side)
+    if (type === "formula" && formula) {
+      const updatedRows = sheet.rows.map((row) => {
+        const colValues: Record<number, number> = {};
+        sheet.columns.forEach((c) => {
+          const v = numVal(row.computedCells[c.id]);
+          if (v !== null) colValues[c.id] = v;
+        });
+        const computed = evalFormula(formula, colValues);
+        const computedStr = computed !== null ? String(computed) : "";
+        return { ...row, computedCells: { ...row.computedCells, [newCol.id]: computedStr } };
+      });
+      setSheet((prev) => prev ? { ...prev, columns: [...prev.columns, newCol], rows: updatedRows } : prev);
+    } else {
+      setSheet((prev) => prev ? { ...prev, columns: [...prev.columns, newCol] } : prev);
+    }
   };
 
   // ── Add empty row ─────────────────────────────────────────────────────────
@@ -647,13 +778,13 @@ export default function ScoreSheetsPage() {
   const handleExport = async () => {
     if (!sheet) return;
 
-    // ── Boje aplikacije (primary = ljubičasta) ──────────────────────────────
+    // ── Boje aplikacije (blue paleta) ──────────────────────────────────────
     const C = {
-      primaryDark:   "FF3B0764", // primary-900 — header tekst
-      primaryBg:     "FF6D28D9", // primary-700 — header pozadina
-      primaryLight:  "FFEDE9FE", // primary-100 — alt redovi
-      primaryMid:    "FFDDD6FE", // primary-200 — formula ćelije
-      formulaText:   "FF5B21B6", // primary-800 — formula vrednosti
+      primaryDark:   "FF1E3A5F", // blue-900 — header tekst
+      primaryBg:     "FF1D4ED8", // blue-700 — header pozadina
+      primaryLight:  "FFEFF6FF", // blue-50  — alt redovi
+      primaryMid:    "FFDBEAFE", // blue-100 — formula ćelije
+      formulaText:   "FF1E40AF", // blue-800 — formula vrednosti
       white:         "FFFFFFFF",
       gray50:        "FFF9FAFB",
       gray100:       "FFF3F4F6",
@@ -707,9 +838,9 @@ export default function ScoreSheetsPage() {
     ws.getRow(2).height = 32;
     hRow.eachCell((cell, ci) => {
       cell.font      = { name: "Calibri", size: 9, bold: true, color: { argb: C.white } };
-      cell.fill      = { type: "pattern", pattern: "solid", fgColor: { argb: "FF4C1D95" } }; // primary-900
+      cell.fill      = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E3A8A" } }; // blue-900
       cell.alignment = { vertical: "middle", horizontal: ci <= 1 ? "center" : "left", wrapText: true };
-      cell.border    = { right: { style: "thin", color: { argb: "FF7C3AED" } } };
+      cell.border    = { right: { style: "thin", color: { argb: "FF3B82F6" } } }; // blue-500
     });
 
     // ── Redovi podataka ───────────────────────────────────────────────────────
@@ -778,7 +909,7 @@ export default function ScoreSheetsPage() {
       const sumRow = ws.addRow(sumLabels);
       sumRow.eachCell({ includeEmpty: true }, (cell) => {
         cell.font  = { name: "Calibri", size: 10, bold: true, color: { argb: C.primaryDark } };
-        cell.fill  = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEEF2FF" } };
+        cell.fill  = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEFF6FF" } }; // blue-50
         cell.border = { top: { style: "medium", color: { argb: C.primaryBg } } };
         if (typeof cell.value === "number") cell.alignment = { horizontal: "right" };
       });
@@ -853,10 +984,11 @@ export default function ScoreSheetsPage() {
     showToast("Excel fajl je preuzet.", true);
   };
 
+  const allCols     = sheet?.columns ?? [];
   const visibleCols = sheet?.columns.filter((c) => !c.isHidden) ?? [];
 
   return (
-    <Layout>
+    <Layout wide>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
       <div className="space-y-5">
         {showNewSheet   && <NewSheetModal onClose={() => setShowNewSheet(false)} onCreate={handleCreateSheet} />}
@@ -968,13 +1100,13 @@ export default function ScoreSheetsPage() {
                       </div>
                     ) : (
                       <div className="overflow-auto">
-                        <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}>
+                        <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140 + (allCols.length - visibleCols.length) * 28) }}>
                           <thead>
                             <tr>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">#</th>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider" style={{ minWidth: 160 }}>Student</th>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider" style={{ minWidth: 100 }}>Indeks</th>
-                              {visibleCols.map((col) => (
+                              {allCols.map((col) => (
                                 <ColHeader
                                   key={col.id}
                                   col={col}
@@ -1003,17 +1135,21 @@ export default function ScoreSheetsPage() {
                                   </div>
                                 </td>
                                 <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">{row.indexNumber || <span className="text-gray-300">—</span>}</td>
-                                {visibleCols.map((col) => (
-                                  <Cell
-                                    key={col.id}
-                                    rowId={row.id}
-                                    colId={col.id}
-                                    value={row.computedCells[col.id] ?? ""}
-                                    isFormula={col.type === "formula"}
-                                    isText={col.type === "text"}
-                                    onSave={handleCellSave}
-                                  />
-                                ))}
+                                {allCols.map((col) =>
+                                  col.isHidden ? (
+                                    <td key={col.id} className="border-b border-r border-gray-100 bg-gray-50" style={{ width: 28, minWidth: 28, maxWidth: 28 }} />
+                                  ) : (
+                                    <Cell
+                                      key={col.id}
+                                      rowId={row.id}
+                                      colId={col.id}
+                                      value={row.computedCells[col.id] ?? ""}
+                                      isFormula={col.type === "formula"}
+                                      isText={col.type === "text"}
+                                      onSave={handleCellSave}
+                                    />
+                                  )
+                                )}
                                 <td className="border-b border-gray-100 px-2 py-2">
                                   <button onClick={() => handleDeleteRow(row.id)} className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
