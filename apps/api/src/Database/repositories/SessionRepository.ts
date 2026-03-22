@@ -9,6 +9,22 @@ export class SessionRepository implements ISessionRepository {
     return AppDataSource.getRepository(Session);
   }
 
+  async findActiveBySubject(subjectId: number): Promise<Result<Session[]>> {
+    try {
+      const sessions = await this.repo
+        .createQueryBuilder("s")
+        .leftJoinAndSelect("s.subject", "subject")
+        .where("s.subject_id = :subjectId", { subjectId })
+        .andWhere("s.isActive = true")
+        .andWhere("s.qrExpiresAt > NOW()")
+        .orderBy("s.sessionNumber", "ASC")
+        .getMany();
+      return Ok(sessions);
+    } catch (e) {
+      return Err("Greška pri učitavanju aktivnih termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findAllBySubject(subjectId: number): Promise<Result<Session[]>> {
     try {
       const sessions = await this.repo.find({

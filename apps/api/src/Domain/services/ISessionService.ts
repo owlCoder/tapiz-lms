@@ -5,4 +5,5 @@ import type { QRGenerateResult } from "../dto/QRGenerateResult";
 export interface ISessionService {
   generateQR(assistantId: number, subjectId: number, sessionNumber: number): Promise<Result<QRGenerateResult>>;
   getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>>;
+  getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>>;
 }

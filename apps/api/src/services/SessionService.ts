@@ -64,6 +64,36 @@ export class SessionService implements ISessionService {
     });
   }
 
+  async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
+    const subjectResult = await this.subjectRepo.findById(subjectId);
+    if (!subjectResult.ok) return subjectResult;
+    const subject = subjectResult.value;
+    if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (subject.assistant.id !== assistantId) {
+      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+
+    const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
+    if (!sessionsResult.ok) return sessionsResult;
+
+    const results: QRGenerateResult[] = [];
+    for (const session of sessionsResult.value) {
+      const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
+      if (secondsLeft <= 0) continue;
+      const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
+      const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+      results.push({
+        sessionId: session.id,
+        sessionNumber: session.sessionNumber,
+        qrDataUrl,
+        expiresAt: session.qrExpiresAt.toISOString(),
+        expiresInSeconds: secondsLeft,
+      });
+    }
+
+    return Ok(results);
+  }
+
   async getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;

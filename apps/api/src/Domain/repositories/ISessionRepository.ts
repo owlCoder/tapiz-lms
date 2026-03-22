@@ -3,6 +3,7 @@ import { Session } from "../../entities/Session";
 
 export interface ISessionRepository {
   findAllBySubject(subjectId: number): Promise<Result<Session[]>>;
+  findActiveBySubject(subjectId: number): Promise<Result<Session[]>>;
   findById(id: number): Promise<Result<Session | null>>;
   findByNumberAndSubject(sessionNumber: number, subjectId: number): Promise<Result<Session | null>>;
   deactivateByNumberAndSubject(sessionNumber: number, subjectId: number): Promise<Result<void>>;

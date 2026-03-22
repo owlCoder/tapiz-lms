@@ -21,6 +21,19 @@ router.post("/generate", authenticate, authorize("assistant"),
   },
 );
 
+// GET /api/sessions/active?subjectId=X
+router.get("/active", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const subjectId = parseInt(req.query.subjectId as string);
+      if (!subjectId) return sendError(res, "subjectId je obavezan", 400);
+      const result = await sessionService.getActiveBySubject(req.user!.sub, subjectId);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json(result.value);
+    } catch (e) { next(e); }
+  },
+);
+
 // GET /api/sessions?subjectId=X
 router.get("/", authenticate, authorize("assistant"),
   async (req: AuthRequest, res: Response, next: NextFunction) => {
