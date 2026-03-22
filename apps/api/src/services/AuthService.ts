@@ -8,6 +8,8 @@ import type { IStudentRepository } from "../Domain/repositories/IStudentReposito
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { JwtPayload } from "../types";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { AppDataSource } from "../config/database";
+import { Assistant } from "../entities/Assistant";
 import { Result, Err, Ok } from "../core/Result";
 
 const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
@@ -67,6 +69,8 @@ export class AuthService implements IAuthService {
     if (assistant && assistant.isActive) {
       const match = await bcrypt.compare(password, assistant.passwordHash);
       if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      // Record last login
+      await AppDataSource.getRepository(Assistant).update(assistant.id, { lastLoginAt: new Date() });
       const payload: JwtPayload = {
         sub: assistant.id, email: assistant.email, role: "assistant",
         firstName: assistant.firstName, lastName: assistant.lastName,
@@ -150,6 +154,29 @@ export class AuthService implements IAuthService {
     assistant.passwordHash = await bcrypt.hash(dto.newPassword, SALT_ROUNDS);
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+
+  async getAssistantProfile(assistantId: number): Promise<Result<{ email: string; firstName: string; lastName: string; lastLoginAt: Date | null; createdAt: Date }>> {
+    const repo = AppDataSource.getRepository(Assistant);
+    const assistant = await repo.findOneBy({ id: assistantId });
+    if (!assistant) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    return Ok({
+      email: assistant.email,
+      firstName: assistant.firstName,
+      lastName: assistant.lastName,
+      lastLoginAt: assistant.lastLoginAt,
+      createdAt: assistant.createdAt,
+    });
+  }
+
+  async deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> {
+    const repo = AppDataSource.getRepository(Assistant);
+    const assistant = await repo.findOneBy({ id: assistantId });
+    if (!assistant) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const match = await bcrypt.compare(password, assistant.passwordHash);
+    if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    await repo.update(assistantId, { isActive: false });
     return Ok(undefined);
   }
 }

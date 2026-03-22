@@ -78,4 +78,26 @@ router.post("/change-password-assistant", authenticate, authorize("assistant"),
   },
 );
 
+router.get("/assistant-profile", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const result = await authService.getAssistantProfile(req.user!.sub);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json(result.value);
+    } catch (e) { next(e); }
+  },
+);
+
+router.post("/deactivate-account", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { password } = req.body;
+      if (!password) return sendError(res, "Lozinka je obavezna", 400);
+      const result = await authService.deactivateAssistant(req.user!.sub, password);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: "Nalog je deaktiviran" });
+    } catch (e) { next(e); }
+  },
+);
+
 export default router;

@@ -233,3 +233,6 @@ SELECT
 FROM pg_tables t
 WHERE schemaname = 'public'
 ORDER BY tablename;
+
+-- Migration: add lastLoginAt to assistants (run if column missing)
+ALTER TABLE assistants ADD COLUMN IF NOT EXISTS "lastLoginAt" TIMESTAMPTZ DEFAULT NULL;

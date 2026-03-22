@@ -5,15 +5,14 @@ import { ScoreRow } from "../entities/ScoreRow";
 import { ScoreCell } from "../entities/ScoreCell";
 import { Subject } from "../entities/Subject";
 import { Assistant } from "../entities/Assistant";
+import { SubjectAssistant } from "../entities/SubjectAssistant";
 import { Result, Ok, Err } from "../core/Result";
 
 function evalFormula(formula: string, colValues: Record<string, number>): number {
-  // Replace column names (by id as string) with their values
   let expr = formula;
   for (const [key, val] of Object.entries(colValues)) {
     expr = expr.replace(new RegExp(`\\bcol${key}\\b`, "g"), String(val));
   }
-  // SUM(col1,col2,...) → sum of values
   expr = expr.replace(/SUM\(([^)]+)\)/gi, (_m, inner) => {
     const parts = inner.split(",").map((s: string) => {
       const k = s.trim().replace("col", "");
@@ -22,7 +21,6 @@ function evalFormula(formula: string, colValues: Record<string, number>): number
     return String(parts.reduce((a: number, b: number) => a + b, 0));
   });
   try {
-    // Safe eval: only numbers and operators
     if (/^[\d\s+\-*/().]+$/.test(expr)) {
       // eslint-disable-next-line no-new-func
       return Number(new Function(`return ${expr}`)());
@@ -38,14 +36,27 @@ export class ScoreSheetService {
   private get cellRepo()   { return AppDataSource.getRepository(ScoreCell); }
   private get subjectRepo(){ return AppDataSource.getRepository(Subject); }
   private get assistantRepo(){ return AppDataSource.getRepository(Assistant); }
+  private get subjectAssistantRepo(){ return AppDataSource.getRepository(SubjectAssistant); }
+
+  /** Check if assistant has access to a subject (owner OR co-assistant) */
+  private async hasSubjectAccess(assistantId: number, subjectId: number): Promise<boolean> {
+    const ownerCount = await this.subjectRepo.count({
+      where: { id: subjectId, assistant: { id: assistantId } },
+    });
+    if (ownerCount > 0) return true;
+    const coCount = await this.subjectAssistantRepo.count({
+      where: { subject: { id: subjectId }, assistant: { id: assistantId } },
+    });
+    return coCount > 0;
+  }
 
   // ── List all sheets for a subject ──────────────────────────────────────────
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
     try {
       const subject = await this.subjectRepo.findOne({ where: { id: subjectId }, relations: ["assistant"] });
       if (!subject) return Err("Predmet nije pronađen", 404);
-      if (subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
-
+      const hasAccess = await this.hasSubjectAccess(assistantId, subjectId);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const sheets = await this.sheetRepo.find({
         where: { subject: { id: subjectId } },
         order: { createdAt: "DESC" },
@@ -63,25 +74,19 @@ export class ScoreSheetService {
         relations: ["subject", "subject.assistant", "columns", "rows", "rows.cells", "rows.cells.column"],
       });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
 
-      // Sort columns and rows by position
       sheet.columns.sort((a, b) => a.position - b.position);
       sheet.rows.sort((a, b) => a.position - b.position);
 
-      // Compute formula column values per row
       const rows = sheet.rows.map((row) => {
         const cellMap: Record<number, string | null> = {};
         for (const cell of row.cells) cellMap[cell.column.id] = cell.value;
-
         const computedCells: Record<number, string> = {};
-        // First pass: raw values
         for (const col of sheet.columns) {
-          if (col.type !== "formula") {
-            computedCells[col.id] = cellMap[col.id] ?? "";
-          }
+          if (col.type !== "formula") computedCells[col.id] = cellMap[col.id] ?? "";
         }
-        // Second pass: formula columns
         for (const col of sheet.columns) {
           if (col.type === "formula" && col.formula) {
             const numericVals: Record<string, number> = {};
@@ -93,7 +98,6 @@ export class ScoreSheetService {
         }
         return { ...row, computedCells };
       });
-
       return Ok({ ...sheet, rows });
     } catch (e) { console.error(e); return Err("Greška pri učitavanju tabele", 500); }
   }
@@ -103,22 +107,22 @@ export class ScoreSheetService {
     try {
       const subject = await this.subjectRepo.findOne({ where: { id: subjectId }, relations: ["assistant"] });
       if (!subject) return Err("Predmet nije pronađen", 404);
-      if (subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, subjectId);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const assistant = await this.assistantRepo.findOne({ where: { id: assistantId } });
       if (!assistant) return Err("Asistent nije pronađen", 404);
-
       const sheet = this.sheetRepo.create({ name, academicYear, subject, assistant, isActive: true });
-      const saved = await this.sheetRepo.save(sheet);
-      return Ok(saved);
+      return Ok(await this.sheetRepo.save(sheet));
     } catch { return Err("Greška pri kreiranju tabele", 500); }
   }
 
   // ── Delete sheet ───────────────────────────────────────────────────────────
   async deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
     try {
-      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "subject.assistant"] });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await this.sheetRepo.delete(sheetId);
       return Ok(undefined);
     } catch { return Err("Greška pri brisanju", 500); }
@@ -127,9 +131,10 @@ export class ScoreSheetService {
   // ── Rename sheet ───────────────────────────────────────────────────────────
   async renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> {
     try {
-      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "subject.assistant"] });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await this.sheetRepo.update(sheetId, { name });
       return Ok(undefined);
     } catch { return Err("Greška pri preimenovanju", 500); }
@@ -138,9 +143,10 @@ export class ScoreSheetService {
   // ── Add column ─────────────────────────────────────────────────────────────
   async addColumn(assistantId: number, sheetId: number, name: string, type: string, maxPoints: number | null, formula: string | null): Promise<Result<ScoreColumn>> {
     try {
-      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "subject.assistant", "columns"] });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "columns"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const position = sheet.columns.length;
       const col = this.colRepo.create({ name, type: type as any, maxPoints, formula, position, sheet });
       return Ok(await this.colRepo.save(col));
@@ -150,9 +156,10 @@ export class ScoreSheetService {
   // ── Update column ──────────────────────────────────────────────────────────
   async updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> {
     try {
-      const col = await this.colRepo.findOne({ where: { id: colId }, relations: ["sheet", "sheet.subject", "sheet.subject.assistant"] });
+      const col = await this.colRepo.findOne({ where: { id: colId }, relations: ["sheet", "sheet.subject"] });
       if (!col) return Err("Kolona nije pronađena", 404);
-      if (col.sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, col.sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await this.colRepo.update(colId, updates);
       return Ok(undefined);
     } catch { return Err("Greška pri ažuriranju kolone", 500); }
@@ -161,9 +168,10 @@ export class ScoreSheetService {
   // ── Reorder columns ────────────────────────────────────────────────────────
   async reorderColumns(assistantId: number, sheetId: number, orderedIds: number[]): Promise<Result<void>> {
     try {
-      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "subject.assistant"] });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await Promise.all(orderedIds.map((id, position) => this.colRepo.update(id, { position })));
       return Ok(undefined);
     } catch { return Err("Greška pri preuređivanju kolona", 500); }
@@ -172,9 +180,10 @@ export class ScoreSheetService {
   // ── Delete column ──────────────────────────────────────────────────────────
   async deleteColumn(assistantId: number, colId: number): Promise<Result<void>> {
     try {
-      const col = await this.colRepo.findOne({ where: { id: colId }, relations: ["sheet", "sheet.subject", "sheet.subject.assistant"] });
+      const col = await this.colRepo.findOne({ where: { id: colId }, relations: ["sheet", "sheet.subject"] });
       if (!col) return Err("Kolona nije pronađena", 404);
-      if (col.sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, col.sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await this.colRepo.delete(colId);
       return Ok(undefined);
     } catch { return Err("Greška pri brisanju kolone", 500); }
@@ -183,9 +192,10 @@ export class ScoreSheetService {
   // ── Add row ────────────────────────────────────────────────────────────────
   async addRow(assistantId: number, sheetId: number, studentId: number | null, studentName: string | null, indexNumber: string | null): Promise<Result<ScoreRow>> {
     try {
-      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "subject.assistant", "rows"] });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "rows"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const position = sheet.rows.length;
       const row = this.rowRepo.create({ sheet, studentId, studentName, indexNumber, position });
       return Ok(await this.rowRepo.save(row));
@@ -195,9 +205,10 @@ export class ScoreSheetService {
   // ── Delete row ─────────────────────────────────────────────────────────────
   async deleteRow(assistantId: number, rowId: number): Promise<Result<void>> {
     try {
-      const row = await this.rowRepo.findOne({ where: { id: rowId }, relations: ["sheet", "sheet.subject", "sheet.subject.assistant"] });
+      const row = await this.rowRepo.findOne({ where: { id: rowId }, relations: ["sheet", "sheet.subject"] });
       if (!row) return Err("Red nije pronađen", 404);
-      if (row.sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const hasAccess = await this.hasSubjectAccess(assistantId, row.sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       await this.rowRepo.delete(rowId);
       return Ok(undefined);
     } catch { return Err("Greška pri brisanju reda", 500); }
@@ -206,10 +217,10 @@ export class ScoreSheetService {
   // ── Upsert cell value ──────────────────────────────────────────────────────
   async setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> {
     try {
-      const row = await this.rowRepo.findOne({ where: { id: rowId }, relations: ["sheet", "sheet.subject", "sheet.subject.assistant"] });
+      const row = await this.rowRepo.findOne({ where: { id: rowId }, relations: ["sheet", "sheet.subject"] });
       if (!row) return Err("Red nije pronađen", 404);
-      if (row.sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
-
+      const hasAccess = await this.hasSubjectAccess(assistantId, row.sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const existing = await this.cellRepo.findOne({ where: { row: { id: rowId }, column: { id: columnId } } });
       if (existing) {
         await this.cellRepo.update(existing.id, { value });
@@ -225,16 +236,11 @@ export class ScoreSheetService {
   // ── Bulk import rows from enrolled students ────────────────────────────────
   async importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> {
     try {
-      const sheet = await this.sheetRepo.findOne({
-        where: { id: sheetId },
-        relations: ["subject", "subject.assistant", "rows"],
-      });
+      const sheet = await this.sheetRepo.findOne({ where: { id: sheetId }, relations: ["subject", "rows"] });
       if (!sheet) return Err("Tabela nije pronađena", 404);
-      if (sheet.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
-
+      const hasAccess = await this.hasSubjectAccess(assistantId, sheet.subject.id);
+      if (!hasAccess) return Err("Nemate pristup", 403);
       const existingIds = new Set(sheet.rows.map((r) => r.studentId).filter(Boolean));
-
-      // Load enrolled students
       const enrolled = await AppDataSource.query(
         `SELECT s.id, s."firstName", s."lastName", s."indexNumber", s.smer, s."enrollmentYear"
          FROM students s
@@ -242,7 +248,6 @@ export class ScoreSheetService {
          WHERE ss.subject_id = $1`,
         [sheet.subject.id],
       );
-
       let added = 0;
       for (const s of enrolled) {
         if (existingIds.has(s.id)) continue;
@@ -259,7 +264,7 @@ export class ScoreSheetService {
     } catch (e) { console.error(e); return Err("Greška pri uvozu studenata", 500); }
   }
 
-  // ── Transfer points: copy selected columns from old sheet to new sheet ─────
+  // ── Transfer points ────────────────────────────────────────────────────────
   async transferPoints(
     assistantId: number,
     sourceSheetId: number,
@@ -268,18 +273,21 @@ export class ScoreSheetService {
   ): Promise<Result<{ transferred: number }>> {
     try {
       const [src, tgt] = await Promise.all([
-        this.sheetRepo.findOne({ where: { id: sourceSheetId }, relations: ["subject", "subject.assistant", "rows", "rows.cells", "rows.cells.column"] }),
-        this.sheetRepo.findOne({ where: { id: targetSheetId }, relations: ["subject", "subject.assistant", "rows", "rows.cells", "rows.cells.column"] }),
+        this.sheetRepo.findOne({ where: { id: sourceSheetId }, relations: ["subject", "rows", "rows.cells", "rows.cells.column"] }),
+        this.sheetRepo.findOne({ where: { id: targetSheetId }, relations: ["subject", "rows", "rows.cells", "rows.cells.column"] }),
       ]);
       if (!src || !tgt) return Err("Tabela nije pronađena", 404);
-      if (src.subject.assistant.id !== assistantId || tgt.subject.assistant.id !== assistantId) return Err("Nemate pristup", 403);
+      const [srcAccess, tgtAccess] = await Promise.all([
+        this.hasSubjectAccess(assistantId, src.subject.id),
+        this.hasSubjectAccess(assistantId, tgt.subject.id),
+      ]);
+      if (!srcAccess || !tgtAccess) return Err("Nemate pristup", 403);
 
       let transferred = 0;
       for (const srcRow of src.rows) {
         if (!srcRow.studentId) continue;
         const tgtRow = tgt.rows.find((r) => r.studentId === srcRow.studentId);
         if (!tgtRow) continue;
-
         for (const { sourceColId, targetColId } of columnMapping) {
           const srcCell = srcRow.cells.find((c) => c.column.id === sourceColId);
           if (!srcCell || !srcCell.value) continue;

@@ -23,6 +23,9 @@ export class Assistant {
   @Column({ default: true })
   isActive!: boolean;
 
+  @Column({ type: "timestamptz", nullable: true, default: null })
+  lastLoginAt!: Date | null;
+
   @CreateDateColumn()
   createdAt!: Date;
 }
