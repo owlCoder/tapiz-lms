@@ -1,6 +1,5 @@
 // LayoutIcons - backwards-compat object for Layout.tsx
 import * as Icon from "./index";
-import React from "react";
 
 export const Icons = {
   clipboard: <Icon.Clipboard size={18} />,

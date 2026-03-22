@@ -71,7 +71,7 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-4"><Spinner /></div>
+        <div className="flex justify-center py-4"><Icon.Spinner size={18} /></div>
       ) : (
         <div className="space-y-2">
           {assistants.map((a) => (

@@ -164,7 +164,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
-            <Icon.Alert size={18} style={{ color: danger ? "#dc2626" : "#d97706" }} />
+            <Icon.Alert size={18} className={danger ? "text-red-600" : "text-amber-600"} />
 
           </div>
           <div>
@@ -873,7 +873,7 @@ export default function ScoreSheetsPage() {
   const handleExport = async () => {
     if (!sheet) return;
     try {
-      const EXCEL_API = (import.meta as any).env?.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
+      const EXCEL_API = (import.meta).env?.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
       const payload = {
         sheetName: sheet.name,
         subjectName: sheet.name,
@@ -946,7 +946,7 @@ export default function ScoreSheetsPage() {
         headStyles: { fillColor: [23, 94, 141], textColor: 255, fontSize: 8, fontStyle: "bold", halign: "center" },
         columnStyles: { 0: { halign: "center", cellWidth: 8 }, 1: { cellWidth: 42 }, 2: { cellWidth: 28, halign: "center" } },
         alternateRowStyles: { fillColor: [242, 248, 253] },
-        didParseCell: (data: any) => {
+        didParseCell: (data) => {
           if (data.section === "body" && data.column.index > 2) {
             const col = visCols[data.column.index - 3];
             if (col?.type === "formula") {

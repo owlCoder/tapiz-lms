@@ -92,7 +92,7 @@ function ErrBanner({ msg }: { msg: string }) {
 function AppearanceSection() {
   const { theme, setTheme } = useTheme();
   const themes = [
-    { id: "light" as const, label: "Svetla", desc: "Podrazumevano", icon: Ic.sun,
+    { id: "light" as const, label: "Svetla", desc: "Podrazumevano", icon: <Icon.Sun />,
       preview: (
         <div style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }} className="rounded-lg p-2 h-[62px] flex flex-col gap-1.5 overflow-hidden">
           <div className="flex gap-1.5 items-center"><div style={{ background: "#175e8d" }} className="w-3 h-3 rounded-sm shrink-0"/><div style={{ background: "#e5e7eb" }} className="h-1.5 w-10 rounded"/></div>
@@ -101,7 +101,7 @@ function AppearanceSection() {
         </div>
       ),
     },
-    { id: "dark" as const, label: "Tamna", desc: "Noćni mod", icon: Ic.moon,
+    { id: "dark" as const, label: "Tamna", desc: "Noćni mod", icon: <Icon.Moon />,
       preview: (
         <div style={{ background: "#111827", border: "1px solid #374151" }} className="rounded-lg p-2 h-[62px] flex flex-col gap-1.5 overflow-hidden">
           <div className="flex gap-1.5 items-center"><div style={{ background: "#3b82f6" }} className="w-3 h-3 rounded-sm shrink-0"/><div style={{ background: "#374151" }} className="h-1.5 w-10 rounded"/></div>
@@ -465,9 +465,9 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
   } as React.CSSProperties;
 
   const nav: { id: Section; label: string; icon: React.ReactNode }[] = [
-    { id: "appearance", label: "Izgled",       icon: Ic.brush },
-    { id: "account",    label: "Nalog",        icon: Ic.user  },
-    { id: "about",      label: "O aplikaciji", icon: Ic.info  },
+    { id: "appearance", label: "Izgled",       icon: <Icon.Brush /> },
+    { id: "account",    label: "Nalog",        icon: <Icon.User />  },
+    { id: "about",      label: "O aplikaciji", icon: <Icon.Info />  },
   ];
   const titles: Record<Section, string> = { appearance: "Izgled", account: "Nalog", about: "O aplikaciji" };
 

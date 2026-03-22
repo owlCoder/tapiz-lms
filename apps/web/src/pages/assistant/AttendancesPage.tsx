@@ -134,12 +134,13 @@ export default function AttendancesPage() {
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
   const [deleting, setDeleting]           = useState(false);
   const { toast, showToast }              = useToast();
-  const { exportPdf, exporting }          = usePdfExport();
+  const { exportAttendances }              = usePdfExport();
+  const [exporting, setExporting]         = useState(false);
 
   useEffect(() => {
     if (!subjectId) { setAttendances([]); return; }
     setLoading(true);
-    attendanceService.getBySubject(subjectId)
+    attendanceService.getAll(subjectId)
       .then((r) => setAttendances(r.data))
       .catch(() => setAttendances([]))
       .finally(() => setLoading(false));
@@ -165,7 +166,7 @@ export default function AttendancesPage() {
 
   const handleManualAdd = async (studentId: number, sessionId: number) => {
     try {
-      const res = await attendanceService.addManual(studentId, sessionId);
+      const res = await attendanceService.manualAdd(subjectId!, studentId, sessionId);
       setAttendances((prev) => [res.data, ...prev]);
       showToast("Prisustvo dodato", true);
     } catch (err: unknown) {
@@ -178,7 +179,7 @@ export default function AttendancesPage() {
     if (!confirmDelete) return;
     setDeleting(true);
     try {
-      await attendanceService.delete(confirmDelete.id);
+      await attendanceService.manualDelete(confirmDelete.id, subjectId!);
       setAttendances((prev) => prev.filter((a) => a.id !== confirmDelete.id));
       showToast("Prisustvo obrisano", true);
     } catch {
@@ -189,9 +190,14 @@ export default function AttendancesPage() {
     }
   };
 
-  const handleExportPdf = () => {
+  const handleExportPdf = async () => {
     if (!selectedSubject) return;
-    exportPdf(attendances, selectedSubject);
+    setExporting(true);
+    try {
+      await exportAttendances(attendances, selectedSubject);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const filtered = attendances.filter((a) => {
