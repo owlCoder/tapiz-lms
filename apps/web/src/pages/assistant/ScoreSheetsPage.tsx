@@ -112,21 +112,38 @@ function validateFormula(formula: string, colIds: number[]): string | null {
 }
 
 // ─── Recompute all formula columns for one row ───────────────────────────────
+// Multi-pass: formula cols can reference other formula cols.
+// We run up to N passes until no values change (handles dependency chains).
 
 function applyFormulas(cells: Record<number, string>, columns: SheetColumn[]): Record<number, string> {
   const result = { ...cells };
-  const colValues: Record<number, number> = {};
-  // Only non-formula cols as inputs
-  columns.forEach(c => {
-    if (c.type !== "formula") {
+  const formulaCols = columns.filter(c => c.type === "formula" && c.formula);
+  if (formulaCols.length === 0) return result;
+
+  // Build colValues from ALL columns including already-computed formula cols
+  const buildColValues = () => {
+    const cv: Record<number, number> = {};
+    columns.forEach(c => {
       const v = numVal(result[c.id]);
-      if (v !== null) colValues[c.id] = v;
-    }
-  });
-  columns.filter(c => c.type === "formula" && c.formula).forEach(fc => {
-    const computed = evalFormula(fc.formula!, colValues);
-    result[fc.id] = computed !== null ? String(computed) : "";
-  });
+      if (v !== null) cv[c.id] = v;
+    });
+    return cv;
+  };
+
+  // Up to 5 passes to resolve chains (A→B→C etc.)
+  for (let pass = 0; pass < 5; pass++) {
+    let changed = false;
+    const colValues = buildColValues();
+    formulaCols.forEach(fc => {
+      const computed = evalFormula(fc.formula!, colValues);
+      const newVal = computed !== null ? String(computed) : "";
+      if (newVal !== result[fc.id]) {
+        result[fc.id] = newVal;
+        changed = true;
+      }
+    });
+    if (!changed) break;
+  }
   return result;
 }
 
@@ -141,7 +158,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true
   onCancel: () => void;
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
@@ -205,7 +222,7 @@ const ColHeader = memo(({
       const rect = menuRef.current.getBoundingClientRect();
       setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
     }
-    setMenu(v => !v);
+    setMenu(true);
   };
 
   const commit = () => {
@@ -458,18 +475,122 @@ function NewSheetModal({ onClose, onCreate }: { onClose: () => void; onCreate: (
   , document.body);
 }
 
-// ─── Formula help box ─────────────────────────────────────────────────────────
+// ─── Formula builder ─────────────────────────────────────────────────────────
+// Clickable column chips + operator buttons that insert into the formula input.
 
-function FormulaHelp({ numCols }: { numCols: SheetColumn[] }) {
-  const hint = numCols.map(c => `col${c.id} (${c.name})`).join(", ");
+function FormulaBuilder({ numCols, formula, onChange }: {
+  numCols: SheetColumn[];
+  formula: string;
+  onChange: (v: string) => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const insert = (text: string) => {
+    const el = inputRef.current;
+    if (!el) { onChange(formula + text); return; }
+    const start = el.selectionStart ?? formula.length;
+    const end   = el.selectionEnd   ?? formula.length;
+    const next  = formula.slice(0, start) + text + formula.slice(end);
+    onChange(next);
+    // Restore cursor after React re-render
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start + text.length, start + text.length);
+    });
+  };
+
+  const ops = ["+", "-", "*", "/", ">=", "<=", "<>\"\"", "SUM()", "IF(,,)"];
+
   return (
-    <div className="bg-gray-50 rounded-lg p-3 text-[10px] text-gray-500 space-y-1.5">
-      <p className="font-semibold text-gray-600">Sintaksa:</p>
-      <p><span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(colX, colY)</span> — zbir kolona</p>
-      <p><span className="font-mono bg-white px-1 rounded border border-gray-200">colX + colY * 0.5</span> — aritmetika</p>
-      <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(colX&gt;=91, 10, IF(colX&gt;=81, 9, ""))</span> — uslovne ocene</p>
-      <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(colX&lt;&gt;"", IF(colX&gt;=91, 10, ""), "")</span> — preskoči prazne</p>
-      {hint && <p className="pt-1 border-t border-gray-200"><span className="font-semibold">Dostupno:</span> {hint}</p>}
+    <div className="space-y-2">
+      {/* Column chips */}
+      {numCols.length > 0 && (
+        <div>
+          <p className="text-[10px] font-medium text-gray-500 mb-1.5">Klikni kolonu da je dodaš u formulu:</p>
+          <div className="flex flex-wrap gap-1.5">
+            {numCols.map(c => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => insert(`col${c.id}`)}
+                className={`px-2 py-1 rounded text-[11px] font-medium border transition-all hover:scale-105 active:scale-95 ${
+                  c.type === "formula"
+                    ? "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
+                    : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                }`}
+                title={`Umetni col${c.id} (${c.name})`}
+              >
+                <span className="opacity-60 text-[9px] mr-0.5">{c.type === "formula" ? "fx" : "#"}</span>
+                {c.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {/* Operator chips */}
+      <div>
+        <p className="text-[10px] font-medium text-gray-500 mb-1.5">Operatori:</p>
+        <div className="flex flex-wrap gap-1">
+          {ops.map(op => (
+            <button
+              key={op}
+              type="button"
+              onClick={() => insert(op === "SUM()" ? "SUM(" : op === "IF(,,)" ? "IF(" : op)}
+              className="px-2 py-0.5 rounded text-[11px] font-mono bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-200 transition-colors"
+            >
+              {op}
+            </button>
+          ))}
+        </div>
+      </div>
+      {/* Text input */}
+      <input
+        ref={inputRef}
+        className={`input-field font-mono text-xs w-full`}
+        placeholder={'npr. col7 + col8 ili IF(col7<>"", col7, "")'}
+        value={formula}
+        onChange={e => onChange(e.target.value)}
+      />
+    </div>
+  );
+}
+
+// ─── Shared formula section (builder + validation feedback + syntax ref) ─────
+
+function FormulaSection({ numCols, formula, formulaError, onChange }: {
+  numCols: SheetColumn[];
+  formula: string;
+  formulaError: string | null;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-xs font-medium text-gray-600">Formula</label>
+      <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
+      {formulaError && (
+        <p className="text-[11px] text-red-600 flex items-center gap-1">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          {formulaError}
+        </p>
+      )}
+      {formula && !formulaError && (
+        <p className="text-[11px] text-emerald-600 flex items-center gap-1">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Formula je validna
+        </p>
+      )}
+      <details className="group">
+        <summary className="text-[10px] text-gray-400 cursor-pointer hover:text-gray-600 select-none">
+          Primeri sintakse ▸
+        </summary>
+        <div className="mt-1.5 bg-gray-50 rounded-lg p-2.5 text-[10px] text-gray-500 space-y-1">
+          <p><span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> — sabiranje</p>
+          <p><span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> — isto, zbir</p>
+          <p><span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 * 0.5</span> — sa koeficijentom</p>
+          <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — ocene</p>
+          <p><span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&lt;&gt;"", col7 + col8, "")</span> — preskoči prazne</p>
+        </div>
+      </details>
     </div>
   );
 }
@@ -489,7 +610,6 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
 
   const numCols = sheetColumns.filter(c => c.type !== "text");
   const colIds  = numCols.map(c => c.id);
-  const ex      = numCols[0]?.id ?? 1;
 
   const handleFormulaChange = (v: string) => { setFormula(v); setFormulaError(v.trim() ? validateFormula(v, colIds) : null); };
   const handleAdd = () => {
@@ -515,14 +635,12 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
         </div>
         {type === "number" && <div><label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label><input type="number" className="input-field" placeholder="npr. 20" value={maxPoints} onChange={e => setMaxPoints(e.target.value)} /></div>}
         {type === "formula" && (
-          <div className="space-y-2">
-            <label className="block text-xs font-medium text-gray-600">Formula</label>
-            <input className={`input-field font-mono text-xs ${formulaError ? "border-red-400 bg-red-50" : formula && !formulaError ? "border-emerald-400 bg-emerald-50" : ""}`}
-              placeholder={`IF(col${ex}<>"", IF(col${ex}>=91, 10, ""), "")`} value={formula} onChange={e => handleFormulaChange(e.target.value)} />
-            {formulaError && <p className="text-[11px] text-red-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{formulaError}</p>}
-            {formula && !formulaError && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>Formula je validna</p>}
-            <FormulaHelp numCols={numCols} />
-          </div>
+          <FormulaSection
+            numCols={numCols}
+            formula={formula}
+            formulaError={formulaError}
+            onChange={handleFormulaChange}
+          />
         )}
         <div className="flex gap-2">
           <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
@@ -582,14 +700,12 @@ function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
         </div>
         {type === "number" && <div><label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label><input type="number" className="input-field" placeholder="npr. 20" value={maxPoints} onChange={e => setMaxPoints(e.target.value)} /></div>}
         {type === "formula" && (
-          <div className="space-y-2">
-            <label className="block text-xs font-medium text-gray-600">Formula</label>
-            <input className={`input-field font-mono text-xs ${formulaError ? "border-red-400 bg-red-50" : formula && !formulaError ? "border-emerald-400 bg-emerald-50" : ""}`}
-              placeholder="npr. col7 + col8 + col9" value={formula} onChange={e => handleFormulaChange(e.target.value)} />
-            {formulaError && <p className="text-[11px] text-red-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{formulaError}</p>}
-            {formula && !formulaError && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>Formula je validna</p>}
-            <FormulaHelp numCols={numCols} />
-          </div>
+          <FormulaSection
+            numCols={numCols}
+            formula={formula}
+            formulaError={formulaError}
+            onChange={handleFormulaChange}
+          />
         )}
         <div className="flex gap-2 pt-1">
           <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
