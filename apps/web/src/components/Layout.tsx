@@ -24,6 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     { label: "Termini",    to: "/assistant/sessions",     icon: Icons.calendar    },
     { label: "Prisustva",  to: "/assistant/attendances",  icon: Icons.checkSquare },
     { label: "Statistike", to: "/assistant/stats",        icon: Icons.barChart    },
+    { label: "Poeni",      to: "/assistant/score-sheets", icon: Icons.table       },
     { label: "Izveštaji",  to: "/assistant/reports",      icon: Icons.report      },
     { label: "QR Kod",     to: "/assistant/qr",           icon: Icons.qrCode      },
   ];

@@ -18,6 +18,7 @@ const SubjectsPage    = lazy(() => import("./pages/assistant/SubjectsPage"));
 const SessionsPage    = lazy(() => import("./pages/assistant/SessionsPage"));
 const AttendancesPage = lazy(() => import("./pages/assistant/AttendancesPage"));
 const StatsPage       = lazy(() => import("./pages/assistant/StatsPage"));
+const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
 const ReportPage      = lazy(() => import("./pages/assistant/ReportPage"));
 
@@ -48,13 +49,14 @@ export default function App() {
         <Route path="/dashboard/scan" element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
 
         {/* Assistant */}
-        <Route path="/assistant"             element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
-        <Route path="/assistant/subjects"    element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
-        <Route path="/assistant/sessions"    element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
-        <Route path="/assistant/attendances" element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
-        <Route path="/assistant/stats"       element={<ProtectedRoute requiredRole="assistant"><StatsPage /></ProtectedRoute>} />
-        <Route path="/assistant/reports"     element={<ProtectedRoute requiredRole="assistant"><ReportPage /></ProtectedRoute>} />
-        <Route path="/assistant/qr"          element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
+        <Route path="/assistant"              element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
+        <Route path="/assistant/subjects"     element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
+        <Route path="/assistant/sessions"     element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
+        <Route path="/assistant/attendances"  element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
+        <Route path="/assistant/stats"        element={<ProtectedRoute requiredRole="assistant"><StatsPage /></ProtectedRoute>} />
+        <Route path="/assistant/score-sheets" element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
+        <Route path="/assistant/reports"      element={<ProtectedRoute requiredRole="assistant"><ReportPage /></ProtectedRoute>} />
+        <Route path="/assistant/qr"           element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
