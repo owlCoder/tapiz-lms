@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTheme } from "../../contexts/ThemeContext";
 import { useAuth } from "../../hooks/useAuth";
 import { Spinner } from "./Spinner";
+import { Button } from "./Button";
 import apiClient from "../../services/apiClient";
 import { authService } from "../../services/authService";
 import * as Icon from "../icons";
@@ -131,7 +132,7 @@ function AppearanceSection() {
                 </div>
                 <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                   style={{ background: "var(--s-accent)", opacity: active ? 1 : 0, transform: active ? "scale(1)" : "scale(0.5)", transition: "opacity .15s, transform .15s" }}>
-                  {<Icon.Check size={10} />}
+                  {<Icon.Check size={10} className="text-white" />}
                 </div>
               </div>
             </button>
@@ -144,7 +145,6 @@ function AppearanceSection() {
         style={{ background: "var(--s-surface)", border: "1px solid var(--s-border)" }}>
         <span style={{ color: "var(--s-accent)" }}>{theme === "light" ? <Icon.Sun /> : <Icon.Moon />}</span>
         <span className="text-sm font-medium" style={{ color: "var(--s-text)" }}>{theme === "light" ? "Svetla tema je aktivna" : "Tamna tema je aktivna"}</span>
-        <div className="ml-auto w-2 h-2 rounded-full animate-pulse" style={{ background: "#22c55e" }}/>
       </div>
     </div>
   );
@@ -155,9 +155,9 @@ function AccountSection() {
   const { user } = useAuth();
   const isAssistant = user?.role === "assistant";
 
-  // Profile state
-  const [profile, setProfile]     = useState<AssistantProfile | null>(null);
-  const [profileLoading, setProfileLoading] = useState(isAssistant);
+  // Profile state (both roles)
+  const [profile, setProfile]           = useState<AssistantProfile | null>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
 
   // Password view: "menu" | "form" | "success"
   const [pwView, setPwView]             = useState<PwView>("menu");
@@ -167,7 +167,7 @@ function AccountSection() {
   const [pwLoading, setPwLoading]       = useState(false);
   const [pwError, setPwError]           = useState<string | null>(null);
 
-  // Deactivate (assistant only)
+  // Deactivate (both roles)
   const [showDeact, setShowDeact]       = useState(false);
   const [deactPw, setDeactPw]           = useState("");
   const [deactErr, setDeactErr]         = useState<string | null>(null);
@@ -175,8 +175,8 @@ function AccountSection() {
   const deactRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!isAssistant) return;
-    apiClient.get<AssistantProfile>("/auth/assistant-profile")
+    const endpoint = isAssistant ? "/auth/assistant-profile" : "/auth/student-profile";
+    apiClient.get<AssistantProfile>(endpoint)
       .then(r => setProfile(r.data)).catch(() => {}).finally(() => setProfileLoading(false));
   }, [isAssistant]);
 
@@ -206,7 +206,8 @@ function AccountSection() {
     if (!deactPw) { setDeactErr("Unesite lozinku za potvrdu"); return; }
     setDeactLoading(true); setDeactErr(null);
     try {
-      await apiClient.post("/auth/deactivate-account", { password: deactPw });
+      const endpoint = isAssistant ? "/auth/deactivate-account" : "/auth/deactivate-student-account";
+      await apiClient.post(endpoint, { password: deactPw });
       localStorage.removeItem("token"); localStorage.removeItem("user");
       window.location.href = "/login";
     } catch (err: unknown) {
@@ -239,7 +240,7 @@ function AccountSection() {
           onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
           onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-text-soft)")}
           onClick={() => { setPwView("menu"); resetPwForm(); }}>
-          {<Icon.ChevronLeft size={14} />} Nazad
+          <Icon.ChevronLeft size={14} /> Nazad
         </button>
         <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>Promena lozinke</h3>
       </div>
@@ -261,22 +262,14 @@ function AccountSection() {
         <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="••••••••" disabled={pwLoading} />
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
-          <button
-            onClick={() => { setPwView("menu"); resetPwForm(); }}
-            className="flex-1 py-2 text-sm font-medium rounded-lg"
-            style={{ border: "1px solid var(--s-border)", color: "var(--s-text-soft)", background: "transparent", transition: "background .1s" }}
-            onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)")}
-            onMouseLeave={e => leaveBtn(e.currentTarget)}>
+          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />}
+            onClick={() => { setPwView("menu"); resetPwForm(); }}>
             Otkaži
-          </button>
-          <button
-            onClick={handlePasswordSave} disabled={pwLoading}
-            className="flex-1 py-2 text-sm font-semibold rounded-lg text-white disabled:opacity-50 flex items-center justify-center gap-2"
-            style={{ background: "var(--s-accent)", transition: "filter .1s" }}
-            onMouseEnter={e => { if (!pwLoading) (e.currentTarget as HTMLElement).style.filter = "brightness(1.12)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.filter = "none"; }}>
-            {pwLoading ? <><Spinner size={14} /> Čuvanje...</> : "Sačuvaj lozinku"}
-          </button>
+          </Button>
+          <Button variant="primary" fullWidth loading={pwLoading} icon={<Icon.Check size={14} />}
+            onClick={handlePasswordSave}>
+            Sačuvaj lozinku
+          </Button>
         </div>
       </div>
     </div>
@@ -313,7 +306,7 @@ function AccountSection() {
             </span>
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span style={{ color: "var(--s-muted)" }}>{<Icon.Mail size={13} />}</span>
+            <span style={{ color: "var(--s-muted)" }}><Icon.Mail size={13} /></span>
             <span className="text-xs truncate" style={{ color: "var(--s-muted)" }}>{displayEmail}</span>
           </div>
           {isAssistant && profile?.lastLoginAt !== undefined && (
@@ -321,6 +314,14 @@ function AccountSection() {
               <span style={{ color: "var(--s-muted)" }}><Icon.Clock /></span>
               <span className="text-xs" style={{ color: "var(--s-muted)" }}>
                 Poslednji pristup: <strong style={{ color: "var(--s-text-soft)" }}>{fmt(profile?.lastLoginAt ?? null)}</strong>
+              </span>
+            </div>
+          )}
+          {!isAssistant && profile?.createdAt && (
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span style={{ color: "var(--s-muted)" }}><Icon.Calendar size={13} /></span>
+              <span className="text-xs" style={{ color: "var(--s-muted)" }}>
+                Nalog kreiran: <strong style={{ color: "var(--s-text-soft)" }}>{fmt(profile.createdAt as unknown as string)}</strong>
               </span>
             </div>
           )}
@@ -343,66 +344,56 @@ function AccountSection() {
         onClick={() => { resetPwForm(); setPwView("form"); }}
       />
 
-      {/* Danger zone — assistant only */}
-      {isAssistant && (
-        <>
-          <SDivider />
-          <SLabel>Opasna zona</SLabel>
-          <SRow
-            icon=<Icon.Ban /> danger
-            label="Deaktiviraj nalog"
-            desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećeš moći prijaviti."
-            onClick={() => setShowDeact(v => !v)}
-            right={
-              <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
-                {<Icon.ChevronRight size={13} />}
-              </span>
-            }
-          />
-          {showDeact && (
-            <div className="mt-1.5 rounded-xl p-4 space-y-3"
-              style={{ animation: "var(--animate-fade-in-up)", background: "var(--s-danger-panel)", border: "1px solid var(--s-danger-border)" }}>
-              <div className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                  style={{ background: "rgba(239,68,68,0.12)", color: "var(--s-danger)" }}>
-                  {<Icon.Alert size={13} />}
-                </div>
-                <div>
-                  <p className="text-xs font-semibold" style={{ color: "var(--s-danger)" }}>Ova akcija se ne može poništiti</p>
-                  <p className="text-xs mt-0.5 leading-relaxed" style={{ color: "var(--s-danger-muted)" }}>
-                    Unesi svoju trenutnu lozinku da potvrdiš deaktivaciju naloga.
-                  </p>
-                </div>
-              </div>
-              <input
-                ref={deactRef} type="password" value={deactPw}
-                onChange={e => setDeactPw(e.target.value)} onKeyDown={e => e.key === "Enter" && handleDeactivate()}
-                placeholder="Trenutna lozinka"
-                className="block w-full px-3 py-2 rounded-lg text-sm"
-                style={{ background: "var(--s-input)", border: "1px solid var(--s-danger-border)", color: "var(--s-text)", outline: "none" }}
-                onFocus={e  => { e.currentTarget.style.boxShadow = "0 0 0 3px rgba(239,68,68,0.2)"; }}
-                onBlur={e   => { e.currentTarget.style.boxShadow = "none"; }}
-              />
-              {deactErr && <ErrBanner msg={deactErr} />}
-              <div className="flex gap-2">
-                <button onClick={() => { setShowDeact(false); setDeactPw(""); setDeactErr(null); }}
-                  className="flex-1 px-3 py-2 text-xs font-medium rounded-lg"
-                  style={{ border: "1px solid var(--s-border)", color: "var(--s-text-soft)", background: "transparent", transition: "background .1s" }}
-                  onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)")}
-                  onMouseLeave={e => leaveBtn(e.currentTarget)}>
-                  Otkaži
-                </button>
-                <button onClick={handleDeactivate} disabled={deactLoading}
-                  className="flex-1 px-3 py-2 text-xs font-semibold rounded-lg text-white disabled:opacity-50 flex items-center justify-center gap-1.5"
-                  style={{ background: "#dc2626", transition: "filter .1s" }}
-                  onMouseEnter={e => { if (!deactLoading) (e.currentTarget as HTMLElement).style.filter = "brightness(1.1)"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.filter = "none"; }}>
-                  {deactLoading ? <><Spinner size={12} /> Deaktivacija...</> : "Potvrdi deaktivaciju"}
-                </button>
-              </div>
+      {/* Danger zone — both roles */}
+      <SDivider />
+      <SLabel>Opasna zona</SLabel>
+      <SRow
+        icon=<Icon.Ban /> danger
+        label="Deaktiviraj nalog"
+        desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećeš moći prijaviti."
+        onClick={() => setShowDeact(v => !v)}
+        right={
+          <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
+            <Icon.ChevronRight size={13} />
+          </span>
+        }
+      />
+      {showDeact && (
+        <div className="mt-1.5 rounded-xl p-4 space-y-3"
+          style={{ animation: "var(--animate-fade-in-up)", background: "var(--s-danger-panel)", border: "1px solid var(--s-danger-border)" }}>
+          <div className="flex items-start gap-2.5">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+              style={{ background: "rgba(239,68,68,0.12)", color: "var(--s-danger)" }}>
+              <Icon.Alert size={13} />
             </div>
-          )}
-        </>
+            <div>
+              <p className="text-xs font-semibold" style={{ color: "var(--s-danger)" }}>Ova akcija se ne može poništiti</p>
+              <p className="text-xs mt-0.5 leading-relaxed" style={{ color: "var(--s-danger-muted)" }}>
+                Unesi svoju trenutnu lozinku da potvrdiš deaktivaciju naloga.
+              </p>
+            </div>
+          </div>
+          <input
+            ref={deactRef} type="password" value={deactPw}
+            onChange={e => setDeactPw(e.target.value)} onKeyDown={e => e.key === "Enter" && handleDeactivate()}
+            placeholder="Trenutna lozinka"
+            className="block w-full px-3 py-2 rounded-lg text-sm"
+            style={{ background: "var(--s-input)", border: "1px solid var(--s-danger-border)", color: "var(--s-text)", outline: "none" }}
+            onFocus={e  => { e.currentTarget.style.boxShadow = "0 0 0 3px rgba(239,68,68,0.2)"; }}
+            onBlur={e   => { e.currentTarget.style.boxShadow = "none"; }}
+          />
+          {deactErr && <ErrBanner msg={deactErr} />}
+          <div className="flex gap-2">
+            <Button variant="secondary" fullWidth icon={<Icon.X size={13} />}
+              onClick={() => { setShowDeact(false); setDeactPw(""); setDeactErr(null); }}>
+              Otkaži
+            </Button>
+            <Button variant="danger" fullWidth loading={deactLoading} icon={<Icon.Ban size={13} />}
+              onClick={handleDeactivate}>
+              Potvrdi deaktivaciju
+            </Button>
+          </div>
+        </div>
       )}
     </div>
   );
@@ -425,8 +416,8 @@ function AboutSection() {
     </div>
   );
   return (
-    <div className="ev-about-content overflow-y-auto max-h-[400px] text-sm leading-relaxed pr-1"
-      style={{ color: "var(--s-text-soft)", scrollbarWidth: "thin" as const }}
+    <div className="ev-about-content overflow-y-auto max-h-100 text-sm leading-relaxed pr-1 scroll-0"
+      style={{ color: "var(--s-text-soft)", scrollbarWidth: "none" as const }}
       dangerouslySetInnerHTML={{ __html: html ?? "" }}
     />
   );
@@ -469,7 +460,11 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
     { id: "account",    label: "Nalog",        icon: <Icon.User />  },
     { id: "about",      label: "O aplikaciji", icon: <Icon.Info />  },
   ];
-  const titles: Record<Section, string> = { appearance: "Izgled", account: "Nalog", about: "O aplikaciji" };
+  const titles: Record<Section, { label: string; icon: React.ReactNode }> = {
+    appearance: { label: "Izgled",       icon: <Icon.Brush /> },
+    account:    { label: "Nalog",        icon: <Icon.User />  },
+    about:      { label: "O aplikaciji", icon: <Icon.Info />  },
+  };
 
   return createPortal(
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-4"
@@ -515,7 +510,13 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
         {/* Content */}
         <div className="flex-1 flex flex-col min-w-0" style={{ background: "var(--s-content)" }}>
           <div className="flex items-center justify-between px-6 py-4 shrink-0" style={{ borderBottom: "1px solid var(--s-border)" }}>
-            <h2 className="text-base font-semibold" style={{ color: "var(--s-text)" }}>{titles[section]}</h2>
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 pt-1 rounded-lg flex items-center justify-center shrink-0"
+                style={{color: "var(--s-accent)" }}>
+                {titles[section].icon}
+              </div>
+              <h2 className="text-base font-semibold" style={{ color: "var(--s-text)" }}>{titles[section].label}</h2>
+            </div>
             <button onClick={onClose}
               className="w-7 h-7 flex items-center justify-center rounded-lg"
               style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
