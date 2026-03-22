@@ -158,7 +158,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true
   onCancel: () => void;
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
@@ -206,9 +206,7 @@ const ColHeader = memo(({
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(col.name);
   const [menu, setMenu] = useState(false);
-  const [menuPos, setMenuPos] = useState({ top: 0, left: 0 });
   const menuRef = useRef<HTMLDivElement>(null);
-  const btnRef  = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -218,16 +216,7 @@ const ColHeader = memo(({
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
-  const openMenu = () => {
-    if (btnRef.current) {
-      const rect = btnRef.current.getBoundingClientRect();
-      const menuWidth = 192; // w-48
-      // Align right edge of menu to right edge of button, but don't go off-screen left
-      const left = Math.max(8, rect.right - menuWidth);
-      setMenuPos({ top: 0, left });
-    }
-    setMenu(true);
-  };
+  const openMenu = () => setMenu(v => !v);
 
   const commit = () => {
     setEditing(false);
@@ -243,8 +232,8 @@ const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`relative select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
-      style={{ minWidth: 120, maxWidth: 200 }}
+      className={`select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
+      style={{ minWidth: 120, maxWidth: 200, overflow: "visible", position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
         <span className={`text-[10px] font-bold px-1 py-0.5 rounded ${typeBg} ${typeColor} shrink-0`}>
@@ -266,7 +255,6 @@ const ColHeader = memo(({
         )}
         <div className="relative shrink-0" ref={menuRef}>
           <button
-            ref={btnRef}
             onClick={openMenu}
             className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
           >
@@ -275,8 +263,7 @@ const ColHeader = memo(({
             </svg>
           </button>
           {menu && (
-            <div className="fixed z-50 bg-white border border-gray-200 rounded-lg shadow-xl py-1 w-48 text-xs"
-              style={{ top: menuPos.top, left: menuPos.left }}
+            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl py-1 w-48 text-xs"
             >
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-700"
