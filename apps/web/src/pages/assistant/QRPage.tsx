@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, memo } from "react";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -6,9 +6,75 @@ import { Spinner } from "../../components/ui/Spinner";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../types";
 
-interface ActiveQR extends QRGenerateResponse {
-  timeLeft: number;
-}
+// ─── QRCard is defined OUTSIDE QRPage so React never sees it as a new component type ───
+
+const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
+  const timerDisplayRef = useRef<HTMLParagraphElement>(null);
+  const progressBarRef  = useRef<HTMLDivElement>(null);
+  const wrapperRef      = useRef<HTMLDivElement>(null);
+  const intervalRef     = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+
+  useEffect(() => {
+    const totalSeconds = data.expiresInSeconds;
+    const startedAt    = Date.now();
+
+    const tick = () => {
+      const elapsed   = Math.floor((Date.now() - startedAt) / 1000);
+      const remaining = Math.max(0, totalSeconds - elapsed);
+
+      if (timerDisplayRef.current) {
+        timerDisplayRef.current.textContent =
+          `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        timerDisplayRef.current.className =
+          `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width     = `${(remaining / totalSeconds) * 100}%`;
+        progressBarRef.current.style.backgroundColor =
+          remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
+      }
+
+      if (remaining === 0) {
+        clearInterval(intervalRef.current);
+        if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+      }
+    };
+
+    tick();
+    intervalRef.current = setInterval(tick, 1000);
+    return () => clearInterval(intervalRef.current);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.sessionId]);
+
+  return (
+    <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
+      <div className="flex items-center justify-between mb-1">
+        <div className="text-left">
+          <p className="text-sm font-semibold text-gray-900">Termin #{data.sessionNumber}</p>
+          <p className="text-xs text-gray-400">ID sesije: {data.sessionId}</p>
+        </div>
+        <div className="text-right">
+          <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
+          <p className="text-xs text-gray-400">preostalo</p>
+        </div>
+      </div>
+
+      <div ref={wrapperRef} className="relative inline-block rounded-xl overflow-hidden">
+        <img src={data.qrDataUrl} alt="QR kod" className="w-64 h-64 mx-auto" />
+        <div className="absolute inset-0 rounded-xl pointer-events-none"
+          style={{ boxShadow: "0 0 0 3px var(--color-primary-20050)", animation: "var(--animate-pulse-soft)" }} />
+      </div>
+
+      <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+        <div ref={progressBarRef} className="h-1.5 rounded-full transition-all duration-1000"
+          style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }} />
+      </div>
+    </div>
+  );
+});
+
+// ─── Page ───────────────────────────────────────────────────────────────────
 
 export default function QRPage() {
   const [subjectId, setSubjectId]         = useState<number | null>(null);
@@ -16,45 +82,25 @@ export default function QRPage() {
   const [loading, setLoading]             = useState(false);
   const [loadingActive, setLoadingActive] = useState(false);
   const [error, setError]                 = useState<string | null>(null);
-  const [activeQRs, setActiveQRs]         = useState<ActiveQR[]>([]);
-  const tickerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-
-  const startActiveTicker = useCallback(() => {
-    clearInterval(tickerRef.current);
-    tickerRef.current = setInterval(() => {
-      setActiveQRs((prev) => {
-        const updated = prev
-          .map((q) => ({ ...q, timeLeft: q.timeLeft - 1 }))
-          .filter((q) => q.timeLeft > 0);
-        if (updated.length === 0) clearInterval(tickerRef.current);
-        return updated;
-      });
-    }, 1000);
-  }, []);
+  const [activeQRs, setActiveQRs]         = useState<QRGenerateResponse[]>([]);
 
   const loadActive = useCallback(async (id: number) => {
     setLoadingActive(true);
     try {
       const res = await sessionService.getActive(id);
-      const mapped: ActiveQR[] = res.data.map((q) => ({
-        ...q,
-        timeLeft: q.expiresInSeconds,
-      }));
-      setActiveQRs(mapped);
-      if (mapped.length > 0) startActiveTicker();
+      setActiveQRs(res.data);
     } catch {
       // silently ignore
     } finally {
       setLoadingActive(false);
     }
-  }, [startActiveTicker]);
+  }, []);
 
   useEffect(() => {
     if (subjectId) {
       setActiveQRs([]);
       loadActive(subjectId);
     }
-    return () => clearInterval(tickerRef.current);
   }, [subjectId, loadActive]);
 
   const handleGenerate = async () => {
@@ -64,49 +110,15 @@ export default function QRPage() {
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num);
-      const newQR: ActiveQR = { ...res.data, timeLeft: res.data.expiresInSeconds };
-      setActiveQRs((prev) => {
-        const filtered = prev.filter((q) => q.sessionNumber !== num);
-        return [...filtered, newQR];
-      });
-      startActiveTicker();
+      // Replace any existing card for the same session number, add new one
+      setActiveQRs((prev) => [
+        ...prev.filter((q) => q.sessionNumber !== num),
+        res.data,
+      ]);
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       setError(err.response?.data?.message ?? "Greška pri generisanju QR koda");
     } finally { setLoading(false); }
-  };
-
-  const QRCard = ({ data }: { data: ActiveQR }) => {
-    const tLeft = data.timeLeft;
-    const color = tLeft <= 60 ? "text-amber-600" : "text-emerald-600";
-    return (
-      <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
-        <div className="flex items-center justify-between mb-1">
-          <div className="text-left" style={{ animation: "var(--animate-slide-in-left)", animationDelay: "100ms" }}>
-            <p className="text-sm font-semibold text-gray-900">Termin #{data.sessionNumber}</p>
-            <p className="text-xs text-gray-400">ID sesije: {data.sessionId}</p>
-          </div>
-          <div className={`text-right ${color}`} style={{ animation: "var(--animate-slide-in-right)", animationDelay: "100ms" }}>
-            <p className="text-2xl font-bold font-mono">
-              {`${Math.floor(tLeft / 60)}:${String(tLeft % 60).padStart(2, "0")}`}
-            </p>
-            <p className="text-xs">preostalo</p>
-          </div>
-        </div>
-
-        <div className="relative inline-block rounded-xl overflow-hidden"
-          style={{ animation: "var(--animate-blur-in)", animationDelay: "150ms" }}>
-          <img src={data.qrDataUrl} alt="QR kod" className="w-64 h-64 mx-auto" />
-          <div className="absolute inset-0 rounded-xl pointer-events-none"
-            style={{ boxShadow: tLeft <= 60 ? "0 0 0 3px #f59e0b40" : "0 0 0 3px var(--color-primary-20050)", animation: "var(--animate-pulse-soft)" }} />
-        </div>
-
-        <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-          <div className="h-1.5 rounded-full transition-all duration-1000"
-            style={{ width: `${(tLeft / data.expiresInSeconds) * 100}%`, backgroundColor: tLeft <= 60 ? "#f59e0b" : "var(--color-primary-700)" }} />
-        </div>
-      </div>
-    );
   };
 
   return (
@@ -129,7 +141,9 @@ export default function QRPage() {
           <button onClick={handleGenerate} disabled={loading || !subjectId} className="btn-primary w-full py-2.5 text-sm">
             {loading ? (
               <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
                 Generisanje...
               </span>
             ) : "Generiši QR kod"}
