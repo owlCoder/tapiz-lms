@@ -6,18 +6,34 @@ function pct(count: number, total: number) {
   return total > 0 ? Math.round((count / total) * 100) : 0;
 }
 
-export function PerformerTable({ stats }: { stats: AttendanceStats }) {
+interface Props {
+  stats: AttendanceStats;
+  attendanceRequired: number;
+}
+
+export function PerformerTable({ stats, attendanceRequired }: Props) {
   if (stats.perStudent.length === 0) return null;
 
   const sorted = [...stats.perStudent].map((s) => ({
-    ...s, count: parseInt(s.count), ratio: pct(parseInt(s.count), stats.totalSessions),
-  })).sort((a, b) => b.ratio - a.ratio);
+    ...s,
+    count: parseInt(s.count),
+    ratio: pct(parseInt(s.count), stats.totalSessions),
+  }));
 
-  const top = sorted.slice(0, 5);
-  const bottom = sorted.slice(-5).reverse();
+  // Students who meet the threshold, sorted best first
+  const passing = sorted
+    .filter((s) => s.ratio >= attendanceRequired)
+    .sort((a, b) => b.ratio - a.ratio)
+    .slice(0, 5);
+
+  // Students who do NOT meet the threshold, sorted worst first
+  const failing = sorted
+    .filter((s) => s.ratio < attendanceRequired)
+    .sort((a, b) => a.ratio - b.ratio)
+    .slice(0, 5);
 
   type Row = typeof sorted[0];
-  const Row = ({ s, rank, good }: { s: Row; rank: number; good: boolean }) => (
+  const TableRow = ({ s, rank, good }: { s: Row; rank: number; good: boolean }) => (
     <div className="flex items-center gap-3 py-2.5 border-b border-gray-50 last:border-0">
       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>{rank}</span>
       <div className="flex-1 min-w-0">
@@ -38,11 +54,17 @@ export function PerformerTable({ stats }: { stats: AttendanceStats }) {
     <div className="grid sm:grid-cols-2 gap-4">
       <div className="card">
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} Najprisutniji studenti</span></SectionTitle>
-        {top.map((s, i) => <Row key={s.indexNumber} s={s} rank={i + 1} good />)}
+        {passing.length > 0
+          ? passing.map((s, i) => <TableRow key={s.indexNumber} s={s} rank={i + 1} good />)
+          : <p className="text-sm text-gray-400 text-center py-4">Nema studenata koji ispunjavaju normu ({attendanceRequired}%)</p>
+        }
       </div>
       <div className="card">
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Često odsutni studenti</span></SectionTitle>
-        {bottom.map((s, i) => <Row key={s.indexNumber} s={s} rank={i + 1} good={false} />)}
+        {failing.length > 0
+          ? failing.map((s, i) => <TableRow key={s.indexNumber} s={s} rank={i + 1} good={false} />)
+          : <p className="text-sm text-gray-400 text-center py-4">Svi studenti ispunjavaju normu ({attendanceRequired}%)</p>
+        }
       </div>
     </div>
   );

@@ -119,7 +119,7 @@ export default function StatsPage() {
         {subjectId && !loading && stats && (
           <>
             <div style={{ animation: "var(--animate-fade-in-up)" }}>
-              <StudentStatsTable stats={stats} />
+              <StudentStatsTable stats={stats} attendanceRequired={attendanceRequired} />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -150,7 +150,7 @@ export default function StatsPage() {
                     </div>
                   </div>
                 )}
-                {stats.perStudent.length > 0 && <PerformerTable stats={stats} />}
+                {stats.perStudent.length > 0 && <PerformerTable stats={stats} attendanceRequired={attendanceRequired} />}
               </div>
             )}
 

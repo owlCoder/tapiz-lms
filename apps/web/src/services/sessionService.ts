@@ -7,4 +7,6 @@ export const sessionService = {
     apiClient.post<QRGenerateResponse>("/sessions/generate", { subjectId, sessionNumber }),
   getAll: (subjectId: number) =>
     apiClient.get<Session[]>(`/sessions?subjectId=${subjectId}`),
+  getActive: (subjectId: number) =>
+    apiClient.get<QRGenerateResponse[]>(`/sessions/active?subjectId=${subjectId}`),
 };

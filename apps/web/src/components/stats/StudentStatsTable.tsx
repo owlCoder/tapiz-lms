@@ -8,10 +8,18 @@ function pct(count: number, total: number) {
 type SortKey = "name" | "count" | "ratio";
 type SortDir = "asc" | "desc";
 
-export function StudentStatsTable({ stats }: { stats: AttendanceStats }) {
+interface Props {
+  stats: AttendanceStats;
+  attendanceRequired: number;
+}
+
+export function StudentStatsTable({ stats, attendanceRequired }: Props) {
   const [sortKey, setSortKey] = useState<SortKey>("ratio");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [search, setSearch] = useState("");
+
+  // Warning zone: within 10 percentage points below the threshold
+  const warnThreshold = attendanceRequired - 10;
 
   const rows = stats.perStudent
     .map((s) => ({ ...s, count: parseInt(s.count), ratio: pct(parseInt(s.count), stats.totalSessions) }))
@@ -57,8 +65,8 @@ export function StudentStatsTable({ stats }: { stats: AttendanceStats }) {
           <tbody className="divide-y divide-gray-50">
             {rows.length === 0 && <tr><td colSpan={6} className="text-center py-8 text-gray-400 text-sm">Nema rezultata.</td></tr>}
             {rows.map((s, i) => {
-              const ok = s.ratio >= 70;
-              const warn = s.ratio >= 50 && !ok;
+              const ok   = s.ratio >= attendanceRequired;
+              const warn = !ok && s.ratio >= warnThreshold;
               return (
                 <tr key={i} className="hover:bg-gray-50/70 transition-all duration-150" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 20}ms` }}>
                   <td className="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
