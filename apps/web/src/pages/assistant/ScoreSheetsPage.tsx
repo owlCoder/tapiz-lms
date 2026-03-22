@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef, memo } from "react";
 import { createPortal } from "react-dom";
+import { useToast } from "../../hooks/useToast";
+import { Toast } from "../../components/ui/Toast";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -53,8 +55,8 @@ const ColHeader = memo(({
     if (val.trim() && val !== col.name) onRename(col.id, val.trim());
   };
 
-  const typeColor = col.type === "formula" ? "text-violet-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
-  const typeBg    = col.type === "formula" ? "bg-violet-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
+  const typeColor = col.type === "formula" ? "text-primary-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
+  const typeBg    = col.type === "formula" ? "bg-primary-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
 
   return (
     <th
@@ -135,8 +137,8 @@ const Cell = memo(({
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-violet-50/40">
-        <span className="font-semibold text-violet-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-primary-50/40">
+        <span className="font-semibold text-primary-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
       </td>
     );
   }
@@ -158,7 +160,7 @@ const Cell = memo(({
           style={{ minWidth: 80 }}
         />
       ) : (
-        <div className={`px-3 py-2 cursor-default min-h-[32px] ${!value ? "text-gray-300" : "text-gray-800"}`}>
+        <div className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-gray-300" : "text-gray-800"}`}>
           {value || "—"}
         </div>
       )}
@@ -499,7 +501,7 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId]       = useState<number | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [, setSelectedSubject] = useState<Subject | null>(null);
   const [sheets, setSheets]             = useState<SheetSummary[]>([]);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [sheet, setSheet]               = useState<SheetFull | null>(null);
@@ -513,6 +515,7 @@ export default function ScoreSheetsPage() {
   const [dragColId, setDragColId]       = useState<number | null>(null);
   const [dragOverColId, setDragOverColId] = useState<number | null>(null);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const { toast, showToast } = useToast();
 
   const loadSheets = useCallback(async (id: number) => {
     setLoading(true);
@@ -596,9 +599,17 @@ export default function ScoreSheetsPage() {
   // ── Import students ───────────────────────────────────────────────────────
   const handleImportStudents = async () => {
     if (!activeSheetId) return;
-    const res = await scoreSheetService.importStudents(activeSheetId);
-    alert(`Uvezeno ${res.data.added} novih studenata.`);
-    loadSheet(activeSheetId);
+    try {
+      const res = await scoreSheetService.importStudents(activeSheetId);
+      if (res.data.added === 0) {
+        showToast("Svi studenti su već u tabeli.", false);
+      } else {
+        showToast(`Uvezeno ${res.data.added} ${res.data.added === 1 ? "student" : "studenata"}.`, true);
+      }
+      loadSheet(activeSheetId);
+    } catch {
+      showToast("Greška pri uvozu studenata.", false);
+    }
   };
 
   // ── Create sheet ──────────────────────────────────────────────────────────
@@ -636,83 +647,218 @@ export default function ScoreSheetsPage() {
   // ── Excel export ──────────────────────────────────────────────────────────
   const handleExport = async () => {
     if (!sheet) return;
-    const visibleCols = sheet.columns.filter((c) => !c.isHidden);
-    const header = ["#", "Student", "Indeks", ...visibleCols.map((c) => c.maxPoints ? `${c.name} (/${c.maxPoints})` : c.name)];
-    const rows = sheet.rows.map((r, i) => [
-      i + 1,
-      r.studentName ?? "",
-      r.indexNumber ?? "",
-      ...visibleCols.map((c) => {
-        const v = r.computedCells[c.id];
-        const n = numVal(v);
-        return n !== null ? n : (v ?? "");
-      }),
-    ]);
 
-    // Stats rows
-    const numCols = visibleCols.filter((c) => c.type !== "text");
-    const statsRows: any[][] = [];
-    if (numCols.length > 0) {
-      statsRows.push([]);
-      statsRows.push(["STATISTIKA"]);
-      const metrics = ["Prosek", "Maks", "Min", "Prošlo 50%"];
-      const colStats = numCols.map((col) => {
-        const vals = sheet.rows.map((r) => numVal(r.computedCells[col.id])).filter((v): v is number => v !== null);
-        if (vals.length === 0) return ["—", "—", "—", "—"];
-        const avg  = vals.reduce((a, b) => a + b, 0) / vals.length;
-        const max  = Math.max(...vals);
-        const min  = Math.min(...vals);
-        const pass = col.maxPoints != null ? vals.filter((v) => v >= col.maxPoints! * 0.5).length : "N/A";
-        return [avg.toFixed(2), max, min, pass];
-      });
-      metrics.forEach((m, mi) => {
-        statsRows.push([m, "", "", ...numCols.map((c) => {
-          const si = visibleCols.indexOf(c);
-          return si >= 0 ? colStats[numCols.indexOf(c)][mi] : "";
-        })]);
-      });
-    }
+    // ── Boje aplikacije (primary = ljubičasta) ──────────────────────────────
+    const C = {
+      primaryDark:   "FF3B0764", // primary-900 — header tekst
+      primaryBg:     "51aedf", // primary-700 — header pozadina
+      primaryLight:  "FFEDE9FE", // primary-100 — alt redovi
+      primaryMid:    "51aedf", // primary-200 — formula ćelije
+      formulaText:   "FF5B21B6", // primary-800 — formula vrednosti
+      white:         "FFFFFFFF",
+      gray50:        "FFF9FAFB",
+      gray100:       "FFF3F4F6",
+      gray400:       "FF9CA3AF",
+      gray600:       "FF4B5563",
+      gray700:       "FF374151",
+      emerald:       "FF059669", // za pozitivne stats
+      amber:         "FFD97706", // za upozorenja
+      red:           "FFDC2626", // za negativne stats
+      border:        "FFE5E7EB", // gray-200
+      borderDark:    "FFD1D5DB", // gray-300
+    };
+
+    const visibleCols = sheet.columns.filter((c) => !c.isHidden);
+    const numCols     = visibleCols.filter((c) => c.type !== "text");
 
     const ExcelJS = (await import("exceljs")).default;
     const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet(sheet.name.slice(0, 31));
+    wb.creator  = "Evidentiraj";
+    wb.created  = new Date();
+    wb.modified = new Date();
 
-    // Column widths
+    const ws = wb.addWorksheet(sheet.name.slice(0, 31), {
+      views: [{ state: "frozen", xSplit: 3, ySplit: 2 }], // zamrzni header + prve 3 kolone
+    });
+
+    // ── Širine kolona ────────────────────────────────────────────────────────
     ws.columns = [
-      { width: 4 }, { width: 24 }, { width: 16 },
-      ...visibleCols.map(() => ({ width: 14 })),
+      { width: 5  },  // #
+      { width: 26 },  // Student
+      { width: 18 },  // Indeks
+      ...visibleCols.map((c) => ({ width: Math.max(14, c.name.length + 4) })),
     ];
 
-    // Header row — bold + colored background
-    const headerRow = ws.addRow(header);
-    headerRow.font = { bold: true };
-    headerRow.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE8F0FE" } };
-    headerRow.eachCell((cell) => { cell.border = { bottom: { style: "thin", color: { argb: "FFBFCDE0" } } }; });
+    // ── Red 1: naslov tabele (merge) ─────────────────────────────────────────
+    const totalCols = 3 + visibleCols.length;
+    ws.addRow([`${sheet.name}  ·  ${sheet.academicYear}`]);
+    ws.mergeCells(1, 1, 1, totalCols);
+    const titleCell = ws.getCell(1, 1);
+    titleCell.font  = { name: "Calibri", size: 13, bold: true, color: { argb: C.white } };
+    titleCell.fill  = { type: "pattern", pattern: "solid", fgColor: { argb: C.primaryBg } };
+    titleCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+    ws.getRow(1).height = 28;
 
-    // Data rows
-    rows.forEach((r) => ws.addRow(r));
+    // ── Red 2: header kolona ─────────────────────────────────────────────────
+    const headerLabels = [
+      "#", "Student", "Indeks",
+      ...visibleCols.map((c) => c.maxPoints ? `${c.name}\n(max ${c.maxPoints})` : c.name),
+    ];
+    const hRow = ws.addRow(headerLabels);
+    ws.getRow(2).height = 32;
+    hRow.eachCell((cell, ci) => {
+      cell.font      = { name: "Calibri", size: 9, bold: true, color: { argb: C.white } };
+      cell.fill      = { type: "pattern", pattern: "solid", fgColor: { argb: C.primaryBg } }; // primary-900
+      cell.alignment = { vertical: "middle", horizontal: ci <= 1 ? "center" : "left", wrapText: true };
+      cell.border    = { right: { style: "thin", color: { argb: C.primaryBg } } };
+    });
 
-    // Stats rows
-    if (statsRows.length) {
+    // ── Redovi podataka ───────────────────────────────────────────────────────
+    sheet.rows.forEach((r, ri) => {
+      const isAlt = ri % 2 === 1;
+      const rowData = [
+        ri + 1,
+        r.studentName ?? "",
+        r.indexNumber ?? "",
+        ...visibleCols.map((c) => {
+          const v = r.computedCells[c.id];
+          const n = numVal(v);
+          return n !== null ? n : (v ?? "");
+        }),
+      ];
+      const dataRow = ws.addRow(rowData);
+      ws.getRow(ri + 3).height = 20;
+
+      dataRow.eachCell({ includeEmpty: true }, (cell, ci) => {
+        const col = visibleCols[ci - 4]; // offset: #, Student, Indeks
+        const isFormula = col?.type === "formula";
+
+        cell.font = {
+          name: "Calibri", size: 10,
+          color: { argb: isFormula ? C.formulaText : C.gray700 },
+          bold: isFormula,
+        };
+        cell.fill = {
+          type: "pattern", pattern: "solid",
+          fgColor: { argb: isFormula ? C.primaryMid : isAlt ? C.primaryLight : C.white },
+        };
+        cell.alignment = {
+          vertical: "middle",
+          horizontal: ci <= 1 ? "center" : (typeof cell.value === "number" ? "right" : "left"),
+        };
+        cell.border = {
+          bottom: { style: "hair",  color: { argb: C.border } },
+          right:  { style: "hair",  color: { argb: C.border } },
+        };
+
+        // Crveno za 0, zeleno za max ako postoji maxPoints
+        if (col?.maxPoints && typeof cell.value === "number") {
+          const pct = cell.value / col.maxPoints;
+          if (pct === 0)       cell.font = { ...cell.font, color: { argb: C.red } };
+          else if (pct >= 1.0) cell.font = { ...cell.font, color: { argb: C.emerald }, bold: true };
+        }
+      });
+    });
+
+    // ── Red sa sumama / prosecima ─────────────────────────────────────────────
+    if (sheet.rows.length > 0) {
+      ws.addRow([]); // prazan separator
+      const sumLabels = ["", "Σ / ⌀", "",
+        ...visibleCols.map((c) => {
+          if (c.type === "text") return "";
+          const vals = sheet.rows
+            .map((r) => numVal(r.computedCells[c.id]))
+            .filter((v): v is number => v !== null);
+          if (!vals.length) return "";
+          const sum = vals.reduce((a, b) => a + b, 0);
+          return c.type === "formula"
+            ? parseFloat((sum / vals.length).toFixed(2))
+            : parseFloat(sum.toFixed(2));
+        }),
+      ];
+      const sumRow = ws.addRow(sumLabels);
+      sumRow.eachCell({ includeEmpty: true }, (cell) => {
+        cell.font  = { name: "Calibri", size: 10, bold: true, color: { argb: C.primaryDark } };
+        cell.fill  = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEEF2FF" } };
+        cell.border = { top: { style: "medium", color: { argb: C.primaryBg } } };
+        if (typeof cell.value === "number") cell.alignment = { horizontal: "right" };
+      });
+      ws.getRow(ws.lastRow!.number).height = 22;
+    }
+
+    // ── Sekcija statistika ────────────────────────────────────────────────────
+    if (numCols.length > 0) {
       ws.addRow([]);
-      statsRows.forEach((r) => {
-        const row = ws.addRow(r);
-        row.font = { italic: true, color: { argb: "FF6B7280" } };
+
+      // Naslov sekcije
+      const statsTitleRow = ws.addRow(["STATISTIKA PO KOLONI"]);
+      ws.mergeCells(statsTitleRow.number, 1, statsTitleRow.number, totalCols);
+      statsTitleRow.getCell(1).font  = { name: "Calibri", size: 10, bold: true, color: { argb: C.white } };
+      statsTitleRow.getCell(1).fill  = { type: "pattern", pattern: "solid", fgColor: { argb: C.gray600 } };
+      statsTitleRow.getCell(1).alignment = { indent: 1, vertical: "middle" };
+      ws.getRow(statsTitleRow.number).height = 20;
+
+      // Header statistike
+      const statsHeader = ["Metrika", "", "",
+        ...visibleCols.map((c) => c.type !== "text" ? c.name : ""),
+      ];
+      const sHRow = ws.addRow(statsHeader);
+      sHRow.eachCell({ includeEmpty: true }, (cell) => {
+        if (cell.value) {
+          cell.font  = { name: "Calibri", size: 9, bold: true, color: { argb: C.gray600 } };
+          cell.fill  = { type: "pattern", pattern: "solid", fgColor: { argb: C.gray100 } };
+          cell.border = { bottom: { style: "thin", color: { argb: C.borderDark } } };
+          cell.alignment = { horizontal: "right" };
+        }
+      });
+
+      const metrics: [string, (vals: number[], col: typeof numCols[0]) => number | string][] = [
+        ["Prosek",    (v) => parseFloat((v.reduce((a,b)=>a+b,0)/v.length).toFixed(2))],
+        ["Maksimum",  (v) => Math.max(...v)],
+        ["Minimum",   (v) => Math.min(...v)],
+        ["Suma",      (v) => parseFloat(v.reduce((a,b)=>a+b,0).toFixed(2))],
+        ["Prošlo ≥50%", (v, c) => c.maxPoints ? `${v.filter(x=>x>=c.maxPoints!*0.5).length}/${v.length}` : "N/A"],
+      ];
+
+      metrics.forEach(([label, fn]) => {
+        const mData = ["", "", "",
+          ...visibleCols.map((c) => {
+            if (c.type === "text") return "";
+            const vals = sheet.rows
+              .map((r) => numVal(r.computedCells[c.id]))
+              .filter((v): v is number => v !== null);
+            if (!vals.length) return "—";
+            return fn(vals, c);
+          }),
+        ];
+        mData[0] = label;
+        const mRow = ws.addRow(mData);
+        mRow.eachCell({ includeEmpty: true }, (cell, ci) => {
+          cell.font = { name: "Calibri", size: 9, color: { argb: ci === 1 ? C.gray600 : C.gray700 }, italic: ci === 1, bold: ci > 3 };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C.gray50 } };
+          cell.border = { bottom: { style: "hair", color: { argb: C.border } } };
+          if (typeof cell.value === "number") cell.alignment = { horizontal: "right" };
+        });
       });
     }
 
-    const buf = await wb.xlsx.writeBuffer();
+    // ── Pisanje fajla ─────────────────────────────────────────────────────────
+    const buf  = await wb.xlsx.writeBuffer();
     const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `${sheet.name}_${sheet.academicYear}.xlsx`; a.click();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href = url;
+    a.download = `${sheet.name}_${sheet.academicYear}.xlsx`;
+    a.click();
     URL.revokeObjectURL(url);
+    showToast("Excel fajl je preuzet.", true);
   };
 
   const visibleCols = sheet?.columns.filter((c) => !c.isHidden) ?? [];
 
   return (
     <Layout>
+      {toast && <Toast message={toast.message} ok={toast.ok} />}
       <div className="space-y-5">
         {showNewSheet   && <NewSheetModal onClose={() => setShowNewSheet(false)} onCreate={handleCreateSheet} />}
         {showAddCol     && sheet && <AddColumnModal sheetColumns={sheet.columns} onClose={() => setShowAddCol(false)} onAdd={handleAddColumn} />}
