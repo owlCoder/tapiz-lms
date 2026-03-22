@@ -59,6 +59,7 @@ function evalFormula(formula: string, colValues: Record<number, number>): number
 
     // Fallback: JS arithmetic (no functions left at this point)
     try {
+      // eslint-disable-next-line no-new-func
       const r = new Function(`return (${expr})`)();
       return typeof r === "number" && isFinite(r) ? r : 0;
     } catch { return 0; }
@@ -74,6 +75,7 @@ function evalFormula(formula: string, colValues: Record<number, number>): number
     // <> → !==
     c = c.replace(/<>/g, "!==");
     try {
+      // eslint-disable-next-line no-new-func
       return !!new Function(`return (${c})`)();
     } catch { return false; }
   }
@@ -168,37 +170,7 @@ const ColHeader = memo(({
   const typeColor = col.type === "formula" ? "text-blue-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
   const typeBg    = col.type === "formula" ? "bg-blue-50"   : col.type === "text" ? "bg-sky-50"   : "bg-emerald-50";
 
-  // ── Collapsed / hidden column — narrow stub ───────────────────────────────
-  if (col.isHidden) {
-    return (
-      <th
-        className="relative select-none border-b border-r border-gray-200 bg-gray-100 align-top p-0"
-        style={{ width: 26, minWidth: 26, maxWidth: 26 }}
-        title={`Skrivena: "${col.name}" — klikni da prikažeš`}
-      >
-        <button
-          onClick={() => onToggleHide(col.id, false)}
-          className="w-full h-full flex flex-col items-center justify-start gap-0.5 pt-1.5 pb-1 text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
-          style={{ minHeight: 38 }}
-        >
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-          <span
-            className="text-[8px] font-medium leading-none"
-            style={{ writingMode: "vertical-rl", textOrientation: "mixed", maxHeight: 64, overflow: "hidden" }}
-          >
-            {col.name}
-          </span>
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-      </th>
-    );
-  }
-
-  // ── Normal column header ───────────────────────────────────────────────────
+  // Hidden columns are not rendered at all — filtered out before ColHeader is called
   return (
     <th
       draggable
@@ -650,8 +622,16 @@ export default function ScoreSheetsPage() {
 
   const loadSheet = useCallback(async (id: number) => {
     setLoadingSheet(true);
-    try { const res = await scoreSheetService.get(id); setSheet(res.data); }
-    finally { setLoadingSheet(false); }
+    try {
+      const res = await scoreSheetService.get(id);
+      const data = res.data;
+      // Recompute formulas on load in case server values are stale
+      const rows = data.rows.map((row) => ({
+        ...row,
+        computedCells: applyFormulas({ ...row.computedCells }, data.columns),
+      }));
+      setSheet({ ...data, rows });
+    } finally { setLoadingSheet(false); }
   }, []);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -881,11 +861,19 @@ export default function ScoreSheetsPage() {
     showToast("Excel fajl je preuzet.", true);
   };
 
+  const handleUnhideAll = useCallback(async () => {
+    if (!sheet) return;
+    const hiddenCols = sheet.columns.filter(c => c.isHidden);
+    await Promise.all(hiddenCols.map(c => scoreSheetService.updateColumn(c.id, { isHidden: false })));
+    setSheet(prev => prev ? { ...prev, columns: prev.columns.map(c => ({ ...c, isHidden: false })) } : prev);
+  }, [sheet]);
+
   const allCols     = sheet?.columns ?? [];
   const visibleCols = sheet?.columns.filter((c) => !c.isHidden) ?? [];
+  const hiddenCount = allCols.length - visibleCols.length;
 
   return (
-    <Layout>
+    <Layout wide>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
       <div className="space-y-5">
         {showNewSheet && <NewSheetModal onClose={() => setShowNewSheet(false)} onCreate={handleCreateSheet} />}
@@ -964,8 +952,14 @@ export default function ScoreSheetsPage() {
                     ))}
                   </div>
                   {activeTab === "grid" && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       {savingCell && <span className="text-xs text-gray-400 flex items-center gap-1"><Spinner size={12} />Čuvanje...</span>}
+                      {hiddenCount > 0 && (
+                        <button onClick={handleUnhideAll} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                          Prikaži sve ({hiddenCount})
+                        </button>
+                      )}
                       <button onClick={handleImportStudents} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200 transition-all">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                         Uvezi studente
@@ -992,13 +986,13 @@ export default function ScoreSheetsPage() {
                       </div>
                     ) : (
                       <div className="overflow-auto">
-                        <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140 + (allCols.length - visibleCols.length) * 26) }}>
+                        <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}>
                           <thead>
                             <tr>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">#</th>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider" style={{ minWidth: 160 }}>Student</th>
                               <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider" style={{ minWidth: 100 }}>Indeks</th>
-                              {allCols.map((col) => (
+                              {visibleCols.map((col) => (
                                 <ColHeader
                                   key={col.id} col={col}
                                   onRename={handleRenameCol}
@@ -1024,19 +1018,15 @@ export default function ScoreSheetsPage() {
                                   </div>
                                 </td>
                                 <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">{row.indexNumber || <span className="text-gray-300">—</span>}</td>
-                                {allCols.map((col) =>
-                                  col.isHidden ? (
-                                    <td key={col.id} className="border-b border-r border-gray-100 bg-gray-50/80 p-0" style={{ width: 26, minWidth: 26, maxWidth: 26 }} />
-                                  ) : (
-                                    <Cell
-                                      key={col.id} rowId={row.id} colId={col.id}
-                                      value={row.computedCells[col.id] ?? ""}
-                                      isFormula={col.type === "formula"}
-                                      isText={col.type === "text"}
-                                      onSave={handleCellSave}
-                                    />
-                                  )
-                                )}
+                                {visibleCols.map((col) => (
+                                  <Cell
+                                    key={col.id} rowId={row.id} colId={col.id}
+                                    value={row.computedCells[col.id] ?? ""}
+                                    isFormula={col.type === "formula"}
+                                    isText={col.type === "text"}
+                                    onSave={handleCellSave}
+                                  />
+                                ))}
                                 <td className="border-b border-gray-100 px-2 py-2">
                                   <button onClick={() => handleDeleteRow(row.id)} className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

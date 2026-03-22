@@ -8,7 +8,7 @@ import { Icons } from "./icons/LayoutIcons";
 
 interface NavItem { label: string; to: string; icon: ReactNode; }
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         className="bg-white border-b border-gray-200 sticky top-0 z-30"
         style={{ animation: "var(--animate-fade-in-down)" }}
       >
-        <div className="max-w-6xl mx-auto px-4">
+        <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-2.5">
               <div className="w-7 h-7 bg-primary-700 rounded-lg flex items-center justify-center text-white transition-transform hover:scale-110">
@@ -87,7 +87,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </header>
 
       <nav className="bg-white border-b border-gray-200 overflow-x-auto">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
           <div className="flex gap-0.5">
             {navItems.map((item, i) => {
               const active = location.pathname === item.to;
@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </nav>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
+      <main className={`flex-1 ${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto w-full px-4 py-6`}>
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>
