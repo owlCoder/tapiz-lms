@@ -1,18 +1,25 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { ChangePasswordModal } from "./ui/ChangePasswordModal";
-import { useChangePassword } from "../hooks/useChangePassword";
 import { NotificationBell } from "./ui/NotificationBell";
+import { SettingsDialog } from "./ui/SettingsDialog";
 import { Icons } from "./icons/LayoutIcons";
 
 interface NavItem { label: string; to: string; icon: ReactNode; }
+
+// Gear / settings icon
+const GearIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+);
 
 export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { showModal, openModal, closeModal, handleSubmit } = useChangePassword();
+  const [showSettings, setShowSettings] = useState(false);
 
   const studentNav: NavItem[] = [
     { label: "Pregled",         to: "/dashboard",       icon: Icons.home },
@@ -34,7 +41,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      {showModal && <ChangePasswordModal onClose={closeModal} onSubmit={handleSubmit} />}
+      {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
 
       <header
         className="bg-white border-b border-gray-200 sticky top-0 z-30"
@@ -64,15 +71,15 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
                 <span className="text-gray-300">{Icons.user}</span>
                 <span>{user?.firstName} {user?.lastName}</span>
               </div>
-              {/* Feature 1: Notification bell — only for students */}
               {user?.role === "student" && <NotificationBell />}
+              {/* Settings gear icon */}
               <button
-                onClick={openModal}
-                title="Promena lozinke"
+                onClick={() => setShowSettings(true)}
+                title="Podešavanja"
                 className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-primary-700 font-medium px-3 py-1.5 rounded-lg hover:bg-primary-50 transition-all duration-150 active:scale-95"
               >
-                {Icons.lock}
-                <span className="hidden sm:inline">Lozinka</span>
+                <GearIcon />
+                <span className="hidden sm:inline">Podešavanja</span>
               </button>
               <button
                 onClick={handleLogout}

@@ -884,54 +884,103 @@ export default function ScoreSheetsPage() {
     setSheet(prev => prev ? { ...prev, columns: prev.columns.map(c => ({ ...c, isHidden: false })) } : prev);
   }, [sheet]);
 
-  // ── Excel export ─────────────────────────────────────────────────────────
+  // ── Excel export (via Vercel API) ────────────────────────────────────────
   const handleExport = async () => {
     if (!sheet) return;
-    const C = { primaryDark:"FF1E3A5F", primaryBg:"FF1D4ED8", primaryLight:"FFEFF6FF", primaryMid:"FFDBEAFE", formulaText:"FF1E40AF", hdrDark:"FF1E3A8A", hdrBorder:"FF3B82F6", white:"FFFFFFFF", gray50:"FFF9FAFB", gray100:"FFF3F4F6", gray600:"FF4B5563", gray700:"FF374151", emerald:"FF059669", red:"FFDC2626", border:"FFE5E7EB", borderDark:"FFD1D5DB" };
-    const visCols = sheet.columns.filter(c => !c.isHidden);
-    const numCols = visCols.filter(c => c.type !== "text");
-    const ExcelJS = (await import("exceljs")).default;
-    const wb = new ExcelJS.Workbook(); wb.creator = "Evidentiraj"; wb.created = new Date(); wb.modified = new Date();
-    const ws = wb.addWorksheet(sheet.name.slice(0, 31), { views: [{ state: "frozen", xSplit: 3, ySplit: 2 }] });
-    ws.columns = [{ width: 5 }, { width: 26 }, { width: 18 }, ...visCols.map(c => ({ width: Math.max(14, c.name.length + 4) }))];
-    const totalCols = 3 + visCols.length;
-    ws.addRow([`${sheet.name}  ·  ${sheet.academicYear}`]); ws.mergeCells(1, 1, 1, totalCols);
-    const t = ws.getCell(1,1); t.font = { name:"Calibri", size:13, bold:true, color:{argb:C.white} }; t.fill = { type:"pattern", pattern:"solid", fgColor:{argb:C.primaryBg} }; t.alignment = { vertical:"middle", horizontal:"left", indent:1 }; ws.getRow(1).height = 28;
-    const hRow = ws.addRow(["#","Student","Indeks",...visCols.map(c => c.maxPoints ? `${c.name}\n(max ${c.maxPoints})` : c.name)]); ws.getRow(2).height = 32;
-    hRow.eachCell((cell, ci) => { cell.font={name:"Calibri",size:9,bold:true,color:{argb:C.white}}; cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.hdrDark}}; cell.alignment={vertical:"middle",horizontal:ci<=1?"center":"left",wrapText:true}; cell.border={right:{style:"thin",color:{argb:C.hdrBorder}}}; });
-    sheet.rows.forEach((r, ri) => {
-      const isAlt = ri%2===1;
-      const dRow = ws.addRow([ri+1, r.studentName??"", r.indexNumber??"", ...visCols.map(c => { const v=r.computedCells[c.id]; const n=numVal(v); return n!==null?n:(v??""); })]);
-      ws.getRow(ri+3).height = 20;
-      dRow.eachCell({ includeEmpty:true }, (cell, ci) => {
-        const col=visCols[ci-4]; const isFx=col?.type==="formula";
-        cell.font={name:"Calibri",size:10,color:{argb:isFx?C.formulaText:C.gray700},bold:isFx};
-        cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:isFx?C.primaryMid:isAlt?C.primaryLight:C.white}};
-        cell.alignment={vertical:"middle",horizontal:ci<=1?"center":(typeof cell.value==="number"?"right":"left")};
-        cell.border={bottom:{style:"hair",color:{argb:C.border}},right:{style:"hair",color:{argb:C.border}}};
-        if (col?.maxPoints && typeof cell.value==="number") { const pct=cell.value/col.maxPoints; if(pct===0) cell.font={...cell.font,color:{argb:C.red}}; else if(pct>=1) cell.font={...cell.font,color:{argb:C.emerald},bold:true}; }
+    try {
+      const EXCEL_API = (import.meta as any).env?.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
+      const payload = {
+        sheetName: sheet.name,
+        subjectName: sheet.name,
+        academicYear: sheet.academicYear,
+        columns: sheet.columns.filter(c => !c.isHidden).map(c => ({
+          id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, isHidden: c.isHidden,
+        })),
+        rows: sheet.rows.map(r => ({
+          studentName: r.studentName,
+          indexNumber: r.indexNumber,
+          computedCells: r.computedCells,
+        })),
+      };
+      const response = await fetch(`${EXCEL_API}/api/excel/score-sheet`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-    });
-    if (sheet.rows.length > 0) {
-      ws.addRow([]);
-      const sRow = ws.addRow(["","Σ / ⌀","",...visCols.map(c => { if(c.type==="text") return ""; const vals=sheet.rows.map(r=>numVal(r.computedCells[c.id])).filter((v):v is number=>v!==null); if(!vals.length) return ""; const s=vals.reduce((a,b)=>a+b,0); return parseFloat((c.type==="formula"?s/vals.length:s).toFixed(2)); })]);
-      sRow.eachCell({includeEmpty:true}, cell => { cell.font={name:"Calibri",size:10,bold:true,color:{argb:C.primaryDark}}; cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.primaryLight}}; cell.border={top:{style:"medium",color:{argb:C.primaryBg}}}; if(typeof cell.value==="number") cell.alignment={horizontal:"right"}; });
-      ws.getRow(ws.lastRow!.number).height = 22;
+      if (!response.ok) throw new Error("API greška");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${sheet.name}_${sheet.academicYear}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Excel fajl je preuzet.", true);
+    } catch {
+      showToast("Greška pri izvozu u Excel. Proverite vezu sa API-jem.", false);
     }
-    if (numCols.length > 0) {
-      ws.addRow([]);
-      const stRow = ws.addRow(["STATISTIKA PO KOLONI"]); ws.mergeCells(stRow.number,1,stRow.number,totalCols);
-      stRow.getCell(1).font={name:"Calibri",size:10,bold:true,color:{argb:C.white}}; stRow.getCell(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:C.gray600}}; stRow.getCell(1).alignment={indent:1,vertical:"middle"}; ws.getRow(stRow.number).height=20;
-      const shRow = ws.addRow(["Metrika","","",...visCols.map(c=>c.type!=="text"?c.name:"")]);
-      shRow.eachCell({includeEmpty:true}, cell => { if(cell.value){cell.font={name:"Calibri",size:9,bold:true,color:{argb:C.gray600}};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.gray100}};cell.border={bottom:{style:"thin",color:{argb:C.borderDark}}};cell.alignment={horizontal:"right"};} });
-      const metrics: [string, (v: number[], c: SheetColumn) => number | string][] = [["Prosek",(v)=>parseFloat((v.reduce((a,b)=>a+b,0)/v.length).toFixed(2))],["Maksimum",(v)=>Math.max(...v)],["Minimum",(v)=>Math.min(...v)],["Suma",(v)=>parseFloat(v.reduce((a,b)=>a+b,0).toFixed(2))],["Prošlo ≥50%",(v,c)=>c.maxPoints?`${v.filter(x=>x>=c.maxPoints!*0.5).length}/${v.length}`:"N/A"]];
-      metrics.forEach(([label,fn]) => {
-        const mData:(string|number)[]=[label,"",...["","",...visCols.map(c=>{if(c.type==="text")return"";const vals=sheet.rows.map(r=>numVal(r.computedCells[c.id])).filter((v):v is number=>v!==null);return vals.length?fn(vals,c):"—";})]];
-        const mRow=ws.addRow(mData); mRow.eachCell({includeEmpty:true},(cell,ci)=>{cell.font={name:"Calibri",size:9,color:{argb:ci===1?C.gray600:C.gray700},italic:ci===1,bold:ci>3};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.gray50}};cell.border={bottom:{style:"hair",color:{argb:C.border}}};if(typeof cell.value==="number")cell.alignment={horizontal:"right"};});
+  };
+
+  // ── PDF export ────────────────────────────────────────────────────────────
+  const handlePdfExport = async () => {
+    if (!sheet) return;
+    try {
+      const { jsPDF } = await import("jspdf");
+      const autoTable = (await import("jspdf-autotable")).default;
+
+      const visCols = sheet.columns.filter(c => !c.isHidden);
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const pageW = doc.internal.pageSize.getWidth();
+
+      // Header bar
+      doc.setFillColor(23, 94, 141);
+      doc.rect(0, 0, pageW, 22, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(sheet.name, 10, 10);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text(sheet.academicYear, 10, 17);
+      doc.text(`Generisano: ${new Date().toLocaleDateString("sr-RS")}`, pageW - 10, 17, { align: "right" });
+
+      const head = [["#", "Student", "Indeks", ...visCols.map(c => c.name + (c.maxPoints ? `\n(max ${c.maxPoints})` : ""))]];
+      const body = sheet.rows.map((r, i) => [
+        String(i + 1),
+        r.studentName ?? "",
+        r.indexNumber ?? "",
+        ...visCols.map(c => r.computedCells[c.id] ?? ""),
+      ]);
+
+      autoTable(doc, {
+        head,
+        body,
+        startY: 26,
+        theme: "grid",
+        styles: { font: "helvetica", fontSize: 8, cellPadding: 2, overflow: "linebreak" },
+        headStyles: { fillColor: [23, 94, 141], textColor: 255, fontSize: 8, fontStyle: "bold", halign: "center" },
+        columnStyles: { 0: { halign: "center", cellWidth: 8 }, 1: { cellWidth: 42 }, 2: { cellWidth: 28, halign: "center" } },
+        alternateRowStyles: { fillColor: [242, 248, 253] },
+        didParseCell: (data: any) => {
+          if (data.section === "body" && data.column.index > 2) {
+            const col = visCols[data.column.index - 3];
+            if (col?.type === "formula") {
+              data.cell.styles.fontStyle = "bold";
+              data.cell.styles.textColor = [23, 94, 141];
+              data.cell.styles.fillColor = [228, 240, 250];
+            }
+            data.cell.styles.halign = "center";
+          }
+        },
+        margin: { left: 10, right: 10 },
       });
+
+      doc.save(`${sheet.name}_${sheet.academicYear}.pdf`);
+      showToast("PDF fajl je preuzet.", true);
+    } catch (e) {
+      console.error(e);
+      showToast("Greška pri izvozu u PDF.", false);
     }
-    const buf=await wb.xlsx.writeBuffer(); const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=`${sheet.name}_${sheet.academicYear}.xlsx`; a.click(); URL.revokeObjectURL(url);
-    showToast("Excel fajl je preuzet.", true);
   };
 
   const visibleCols = sheet?.columns.filter(c => !c.isHidden) ?? [];
@@ -957,6 +1006,10 @@ export default function ScoreSheetsPage() {
                   <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-all active:scale-95">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Excel
+                  </button>
+                  <button onClick={handlePdfExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    PDF
                   </button>
                   <button onClick={() => setShowTransfer(true)} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all active:scale-95">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
