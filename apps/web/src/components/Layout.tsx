@@ -82,9 +82,9 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
               <button
                 onClick={() => setShowSettings(true)}
                 title="Podešavanja"
-                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50 border border-transparent hover:border-primary-200`}
+                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}
               >
-                <span className="text-gray-400 transition-colors">
+                <span className="text-primary-700 transition-colors">
                   {Icons.gear}
                 </span>
                 <span className="hidden sm:inline">Podešavanja</span>

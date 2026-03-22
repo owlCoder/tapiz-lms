@@ -2,17 +2,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #f2f8fd;
-  --color-primary-100: #e4f0fa;
-  --color-primary-200: #c3e1f4;
-  --color-primary-300: #8dcaec;
-  --color-primary-400: #51aedf;
-  --color-primary-500: #288cc2;
-  --color-primary-600: #1b76ae;
-  --color-primary-700: #175e8d;
-  --color-primary-800: #175075;
-  --color-primary-900: #194461;
-  --color-primary-950: #102b41;
+  --color-primary-50: #ffffff;
+  --color-primary-100: #ffffff;
+  --color-primary-200: #ffffff;
+  --color-primary-300: #d4e7ff;
+  --color-primary-400: #93c8ff;
+  --color-primary-500: #02a8ff;
+  --color-primary-600: #0087d1;
+  --color-primary-700: #0167a5;
+  --color-primary-800: #124772;
+  --color-primary-900: #0e2b47;
+  --color-primary-950: #0d1e32;
 
   /* ── Animations ─────────────────────────────────────────── */
   --animate-fade-in-up:       fade-in-up       0.4s ease both;
