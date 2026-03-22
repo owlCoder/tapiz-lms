@@ -158,7 +158,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true
   onCancel: () => void;
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
+    <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
@@ -206,8 +206,9 @@ const ColHeader = memo(({
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(col.name);
   const [menu, setMenu] = useState(false);
-  const [menuPos, setMenuPos] = useState({ top: 0, right: 0 });
+  const [menuPos, setMenuPos] = useState({ top: 0, left: 0 });
   const menuRef = useRef<HTMLDivElement>(null);
+  const btnRef  = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -218,9 +219,12 @@ const ColHeader = memo(({
   }, []);
 
   const openMenu = () => {
-    if (menuRef.current) {
-      const rect = menuRef.current.getBoundingClientRect();
-      setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
+    if (btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect();
+      const menuWidth = 192; // w-48
+      // Align right edge of menu to right edge of button, but don't go off-screen left
+      const left = Math.max(8, rect.right - menuWidth);
+      setMenuPos({ top: 0, left });
     }
     setMenu(true);
   };
@@ -262,6 +266,7 @@ const ColHeader = memo(({
         )}
         <div className="relative shrink-0" ref={menuRef}>
           <button
+            ref={btnRef}
             onClick={openMenu}
             className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
           >
@@ -271,7 +276,7 @@ const ColHeader = memo(({
           </button>
           {menu && (
             <div className="fixed z-50 bg-white border border-gray-200 rounded-lg shadow-xl py-1 w-48 text-xs"
-              style={{ top: menuPos.top, right: menuPos.right }}
+              style={{ top: menuPos.top, left: menuPos.left }}
             >
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-700"
