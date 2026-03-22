@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, memo } from "react";
-import * as XLSX from "xlsx";
+import { createPortal } from "react-dom";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -311,8 +311,8 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: {
     } finally { setLoading(false); }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div>
@@ -372,13 +372,19 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: {
                 </div>
               )}
               <div className="flex gap-2 pt-2">
-                <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">Otkaži</button>
+                <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Otkaži
+                </button>
                 <button
                   onClick={handleTransfer}
                   disabled={loading || !sourceId || Object.values(mapping).filter(Boolean).length === 0}
-                  className="flex-1 btn-primary py-2 text-sm"
+                  className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm"
                 >
-                  {loading ? <span className="flex items-center justify-center gap-2"><Spinner size={14} />Prenos...</span> : "Prenesi poene"}
+                  {loading
+                    ? <><Spinner size={14} />Prenos...</>
+                    : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Prenesi poene</>
+                  }
                 </button>
               </div>
             </>
@@ -386,7 +392,7 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: {
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }
 
 // ─── New sheet modal ─────────────────────────────────────────────────────────
@@ -394,8 +400,8 @@ function TransferWizard({ sheet, allSheets, onClose, onDone }: {
 function NewSheetModal({ onClose, onCreate }: { onClose: () => void; onCreate: (name: string, year: string) => void }) {
   const [name, setName] = useState("");
   const [year, setYear] = useState(currentAcademicYear());
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <h2 className="text-base font-semibold text-gray-900">Nova tabela</h2>
         <div>
@@ -407,12 +413,18 @@ function NewSheetModal({ onClose, onCreate }: { onClose: () => void; onCreate: (
           <input className="input-field" placeholder="npr. 2025-2026" value={year} onChange={(e) => setYear(e.target.value)} />
         </div>
         <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-          <button disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} className="flex-1 btn-primary py-2 text-sm">Kreiraj</button>
+          <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Otkaži
+          </button>
+          <button disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Kreiraj
+          </button>
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }
 
 // ─── Add column modal ────────────────────────────────────────────────────────
@@ -430,8 +442,8 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
   const numCols = sheetColumns.filter((c) => c.type !== "text");
   const formulaHint = numCols.map((c) => `col${c.id} (${c.name})`).join(", ");
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <h2 className="text-base font-semibold text-gray-900">Dodaj kolonu</h2>
         <div>
@@ -465,16 +477,22 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
           </div>
         )}
         <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
+          <button onClick={onClose} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Otkaži
+          </button>
           <button
             disabled={!name.trim() || (type === "formula" && !formula.trim())}
             onClick={() => onAdd(name.trim(), type, maxPoints ? Number(maxPoints) : null, formula.trim() || null)}
-            className="flex-1 btn-primary py-2 text-sm"
-          >Dodaj</button>
+            className="flex-1 flex items-center justify-center gap-1.5 btn-primary py-2 text-sm"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Dodaj
+          </button>
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }
 
 // ─── Main page ───────────────────────────────────────────────────────────────
@@ -616,7 +634,7 @@ export default function ScoreSheetsPage() {
   };
 
   // ── Excel export ──────────────────────────────────────────────────────────
-  const handleExport = () => {
+  const handleExport = async () => {
     if (!sheet) return;
     const visibleCols = sheet.columns.filter((c) => !c.isHidden);
     const header = ["#", "Student", "Indeks", ...visibleCols.map((c) => c.maxPoints ? `${c.name} (/${c.maxPoints})` : c.name)];
@@ -655,12 +673,40 @@ export default function ScoreSheetsPage() {
       });
     }
 
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.aoa_to_sheet([header, ...rows, ...statsRows]);
+    const ExcelJS = (await import("exceljs")).default;
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet(sheet.name.slice(0, 31));
+
     // Column widths
-    ws["!cols"] = [{ wch: 4 }, { wch: 24 }, { wch: 16 }, ...visibleCols.map(() => ({ wch: 14 }))];
-    XLSX.utils.book_append_sheet(wb, ws, sheet.name.slice(0, 31));
-    XLSX.writeFile(wb, `${sheet.name}_${sheet.academicYear}.xlsx`);
+    ws.columns = [
+      { width: 4 }, { width: 24 }, { width: 16 },
+      ...visibleCols.map(() => ({ width: 14 })),
+    ];
+
+    // Header row — bold + colored background
+    const headerRow = ws.addRow(header);
+    headerRow.font = { bold: true };
+    headerRow.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE8F0FE" } };
+    headerRow.eachCell((cell) => { cell.border = { bottom: { style: "thin", color: { argb: "FFBFCDE0" } } }; });
+
+    // Data rows
+    rows.forEach((r) => ws.addRow(r));
+
+    // Stats rows
+    if (statsRows.length) {
+      ws.addRow([]);
+      statsRows.forEach((r) => {
+        const row = ws.addRow(r);
+        row.font = { italic: true, color: { argb: "FF6B7280" } };
+      });
+    }
+
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `${sheet.name}_${sheet.academicYear}.xlsx`; a.click();
+    URL.revokeObjectURL(url);
   };
 
   const visibleCols = sheet?.columns.filter((c) => !c.isHidden) ?? [];

@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const handleLogout = () => { logout(); navigate("/login"); };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       {showModal && <ChangePasswordModal onClose={closeModal} onSubmit={handleSubmit} />}
 
       <header
@@ -47,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {Icons.clipboard}
               </div>
               <span className="font-semibold text-gray-900 hidden sm:block text-sm tracking-tight">
-                Evidencija Prisustva
+                Evidentiraj
               </span>
               <span
                 className={`text-xs px-2 py-0.5 rounded-full font-medium ml-0.5 ${
@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </nav>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6 overflow-x-hidden">
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>
