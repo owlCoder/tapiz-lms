@@ -179,4 +179,27 @@ export class AuthService implements IAuthService {
     await repo.update(assistantId, { isActive: false });
     return Ok(undefined);
   }
+
+  async getStudentProfile(studentId: number): Promise<Result<{ email: string; firstName: string; lastName: string; createdAt: Date }>> {
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const s = studentResult.value;
+    return Ok({
+      email: s.email,
+      firstName: s.firstName,
+      lastName: s.lastName,
+      createdAt: s.createdAt,
+    });
+  }
+
+  async deactivateStudent(studentId: number, password: string): Promise<Result<void>> {
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const student = studentResult.value;
+    const match = await bcrypt.compare(password, student.passwordHash);
+    if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    student.isActive = false;
+    await this.studentRepo.update(student);
+    return Ok(undefined);
+  }
 }

@@ -100,4 +100,26 @@ router.post("/deactivate-account", authenticate, authorize("assistant"),
   },
 );
 
+router.get("/student-profile", authenticate, authorize("student"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const result = await authService.getStudentProfile(req.user!.sub);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json(result.value);
+    } catch (e) { next(e); }
+  },
+);
+
+router.post("/deactivate-student-account", authenticate, authorize("student"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { password } = req.body;
+      if (!password) return sendError(res, "Lozinka je obavezna", 400);
+      const result = await authService.deactivateStudent(req.user!.sub, password);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: "Nalog je deaktiviran" });
+    } catch (e) { next(e); }
+  },
+);
+
 export default router;
