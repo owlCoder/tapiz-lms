@@ -14,8 +14,18 @@ export default function SessionsPage() {
 
   useEffect(() => {
     if (!subjectId) return;
-    setLoading(true);
-    sessionService.getAll(subjectId).then((r) => setSessions(r.data)).catch(() => setSessions([])).finally(() => setLoading(false));
+    const load = async () => {
+      setLoading(true);
+      try {
+        const r = await sessionService.getAll(subjectId);
+        setSessions(r.data);
+      } catch {
+        setSessions([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    void load();
   }, [subjectId]);
 
   return (

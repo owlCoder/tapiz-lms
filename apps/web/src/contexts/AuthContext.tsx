@@ -1,7 +1,8 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/AuthUser";
 import type { UserRole } from "../types/UserRole";
+import { AuthContext } from "../hooks/useAuth";
 
 interface JwtClaims {
   sub: number;
@@ -12,14 +13,13 @@ interface JwtClaims {
   exp: number;
 }
 
-interface AuthContextType {
+export interface AuthContextType {
   user: AuthUser | null;
   login: (token: string, role: string, firstName: string, lastName: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
 }
 
-const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
@@ -30,7 +30,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const decoded = jwtDecode<JwtClaims>(token);
         if (decoded.exp * 1000 > Date.now()) return JSON.parse(stored) as AuthUser;
       }
-    } catch {}
+    } catch {
+      //
+    }
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     return null;
@@ -69,10 +71,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
 }

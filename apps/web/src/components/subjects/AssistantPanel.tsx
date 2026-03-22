@@ -42,8 +42,8 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
       setAssistants((prev) => [...prev, { ...found, isOwner: false }]);
       setEmailInput("");
       onShowToast("Asistent dodat", true);
-    } catch (e: any) {
-      onShowToast(e?.response?.data?.message ?? "Greška pri dodavanju", false);
+    } catch {
+      onShowToast("Greška pri dodavanju", false);
     } finally {
       setAddLoading(false);
     }
@@ -55,8 +55,8 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
       await subjectService.removeAssistant(subjectId, assistantId);
       setAssistants((prev) => prev.filter((a) => a.id !== assistantId));
       onShowToast("Asistent uklonjen", true);
-    } catch (e: any) {
-      onShowToast(e?.response?.data?.message ?? "Greška pri uklanjanju", false);
+    } catch {
+      onShowToast("Greška pri uklanjanju", false);
     } finally {
       setRemoveLoading(null);
     }

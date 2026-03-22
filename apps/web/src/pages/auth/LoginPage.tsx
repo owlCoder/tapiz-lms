@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { useAuth } from "../../contexts/AuthContext";
 import { LogoMark, AlertIcon, MailIcon, LockIcon, EyeOffIcon, EyeIcon, SpinnerIcon, ArrowRightIcon } from "../../components/icons/AuthIcons";
 import { DecorativeIllustration } from "../../components/icons/DecorativeIllustration";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
@@ -42,7 +42,7 @@ export default function LoginPage() {
         <div className="relative z-10 flex items-center gap-3" style={{ animation: "var(--animate-fade-in-down)" }}>
           <LogoMark />
           <div>
-            <p className="text-white font-semibold text-sm leading-tight">Evidencija Prisustva</p>
+            <p className="text-white font-semibold text-sm leading-tight">Evidentiraj</p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
           </div>
         </div>
@@ -50,8 +50,8 @@ export default function LoginPage() {
           <DecorativeIllustration />
         </div>
         <div className="relative z-10" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "300ms" }}>
-          <p className="text-white text-xl font-semibold leading-snug mb-2">Praćenje prisustva<br />bez papira.</p>
-          <p className="text-white/50 text-sm leading-relaxed">QR skeniranje · Statistike u realnom vremenu · Evidencija po terminu</p>
+          <p className="text-white text-xl font-semibold leading-snug mb-2">Evidencija prisustva<br />i poena — bez papira.</p>
+          <p className="text-white/50 text-sm leading-relaxed">QR skeniranje · Bodovne tabele · Statistike u realnom vremenu</p>
         </div>
         <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
         <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
@@ -64,7 +64,7 @@ export default function LoginPage() {
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
             <LogoMark />
           </div>
-          <p className="text-sm font-semibold text-gray-900">Evidencija Prisustva</p>
+          <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
           <p className="text-xs text-gray-400">Fakultet tehnickih nauka, UNS</p>
         </div>
 

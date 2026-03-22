@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
+import { jsPDF, GState } from "jspdf";
+import autoTable, { type CellHookData, type UserOptions } from "jspdf-autotable";
 import type { AttendanceStats, AttendanceMatrix, Subject } from "../types";
 import type { Attendance } from "../models/Attendance";
 
@@ -23,7 +23,7 @@ function srl(text: string): string {
     .replace(/ž/g, "z").replace(/Ž/g, "Z");
 }
 
-// ─── Design tokens (mirrors index.css + Tailwind config) ─────────────────────
+// ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
   primary:    [23,  94,  141] as [number,number,number],
   primary50:  [242, 248, 253] as [number,number,number],
@@ -46,12 +46,12 @@ const C = {
 };
 
 // ─── Drawing primitives ───────────────────────────────────────────────────────
-function roundRect(doc: any, x: number, y: number, w: number, h: number, r: number, fill: [number,number,number]) {
+function roundRect(doc: jsPDF, x: number, y: number, w: number, h: number, r: number, fill: [number,number,number]) {
   doc.setFillColor(...fill);
   doc.roundedRect(x, y, w, h, r, r, "F");
 }
 
-function badge(doc: any, x: number, y: number, text: string, bg: [number,number,number], fg: [number,number,number], fontSize = 7) {
+function badge(doc: jsPDF, x: number, y: number, text: string, bg: [number,number,number], fg: [number,number,number], fontSize = 7) {
   doc.setFontSize(fontSize);
   const tw = doc.getTextWidth(text);
   const pw = tw + 5;
@@ -63,18 +63,22 @@ function badge(doc: any, x: number, y: number, text: string, bg: [number,number,
 }
 
 // ─── Page header ──────────────────────────────────────────────────────────────
-function drawPageHeader(doc: any, pageW: number, title: string, subtitle: string, dateLabel: string) {
+function drawPageHeader(doc: jsPDF, pageW: number, title: string, subtitle: string, dateLabel: string) {
   doc.setFillColor(...C.primary800);
   doc.rect(0, 0, pageW, 30, "F");
   doc.setFillColor(...C.primary);
   doc.rect(0, 0, pageW * 0.55, 30, "F");
 
-  // Decorative circles
+  // Decorative circles — optional GState for opacity
   doc.setFillColor(255, 255, 255);
-  doc.setGState && doc.setGState(doc.GState({ opacity: 0.07 }));
+  if (typeof doc.setGState === "function") {
+    doc.setGState(new GState({ opacity: 0.07 }));
+  }
   doc.circle(pageW - 8, -5, 22, "F");
   doc.circle(pageW - 2, 30, 14, "F");
-  doc.setGState && doc.setGState(doc.GState({ opacity: 1.0 }));
+  if (typeof doc.setGState === "function") {
+    doc.setGState(new GState({ opacity: 1.0 }));
+  }
 
   doc.setTextColor(...C.white);
   doc.setFontSize(15);
@@ -94,7 +98,7 @@ function drawPageHeader(doc: any, pageW: number, title: string, subtitle: string
 }
 
 // ─── Section title ────────────────────────────────────────────────────────────
-function sectionTitle(doc: any, text: string, y: number): number {
+function sectionTitle(doc: jsPDF, text: string, y: number): number {
   doc.setFillColor(...C.primary);
   doc.rect(14, y - 3.8, 2.5, 5.8, "F");
   doc.setFontSize(10);
@@ -105,7 +109,7 @@ function sectionTitle(doc: any, text: string, y: number): number {
 }
 
 // ─── KPI cards row ────────────────────────────────────────────────────────────
-function kpiCards(doc: any, pageW: number, y: number, cards: { label: string; value: string; sub?: string; color: [number,number,number] }[]): number {
+function kpiCards(doc: jsPDF, pageW: number, y: number, cards: { label: string; value: string; sub?: string; color: [number,number,number] }[]): number {
   const margin = 14;
   const gap = 3;
   const n = cards.length;
@@ -140,7 +144,7 @@ function kpiCards(doc: any, pageW: number, y: number, cards: { label: string; va
 }
 
 // ─── Progress bar ─────────────────────────────────────────────────────────────
-function progressBar(doc: any, x: number, y: number, w: number, pct: number, required: number) {
+function progressBar(doc: jsPDF, x: number, y: number, w: number, pct: number, required: number) {
   const h = 5;
   const color = pct >= required ? C.emerald : pct >= 50 ? C.amber : C.red;
 
@@ -163,7 +167,7 @@ function progressBar(doc: any, x: number, y: number, w: number, pct: number, req
 }
 
 // ─── Session bar chart ────────────────────────────────────────────────────────
-function sessionBars(doc: any, pageW: number, y: number, sessions: { sessionNumber: string; count: string }[], total: number): number {
+function sessionBars(doc: jsPDF, pageW: number, y: number, sessions: { sessionNumber: string; count: string }[], total: number): number {
   const margin = 19;
   const chartW = pageW - margin * 2;
   const maxH = 26;
@@ -202,8 +206,8 @@ function sessionBars(doc: any, pageW: number, y: number, sessions: { sessionNumb
 }
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
-function drawFooters(doc: any, pageW: number, label: string) {
-  const total = (doc.internal as any).getNumberOfPages();
+function drawFooters(doc: jsPDF, pageW: number, label: string) {
+  const total = (doc.internal as unknown as { getNumberOfPages: () => number }).getNumberOfPages();
   for (let i = 1; i <= total; i++) {
     doc.setPage(i);
     doc.setDrawColor(...C.gray200);
@@ -231,8 +235,8 @@ export function usePdfExport() {
     subject: Subject,
   ) => {
     try {
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const at  = (data: any) => autoTable(doc, data);
+      const doc   = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const at    = (data: UserOptions) => autoTable(doc, data);
       const pageW = doc.internal.pageSize.getWidth();
 
       const attendanceRequired = 100 - subject.absenceThreshold;
@@ -253,15 +257,13 @@ export function usePdfExport() {
 
       let y = 38;
 
-      // KPI cards
       y = kpiCards(doc, pageW, y, [
-        { label: "Upisanih studenata",      value: String(enrolledCount),           color: C.primary },
-        { label: "Termina odrzano",          value: String(stats.totalSessions),     color: [14, 165, 233] as [number,number,number] },
-        { label: "Prosecno prisustvo",       value: `${avgPct}%`,                   color: avgPct >= attendanceRequired ? C.emerald : C.amber },
-        { label: `Ispunili ${attendanceRequired}%`, value: `${passing}/${stats.perStudent.length}`, color: passing === stats.perStudent.length ? C.emerald : C.red },
+        { label: "Upisanih studenata",            value: String(enrolledCount),                              color: C.primary },
+        { label: "Termina odrzano",               value: String(stats.totalSessions),                        color: [14, 165, 233] as [number,number,number] },
+        { label: "Prosecno prisustvo",            value: `${avgPct}%`,                                      color: avgPct >= attendanceRequired ? C.emerald : C.amber },
+        { label: `Ispunili ${attendanceRequired}%`, value: `${passing}/${stats.perStudent.length}`,          color: passing === stats.perStudent.length ? C.emerald : C.red },
       ]);
 
-      // Attendance progress card
       y += 1;
       const okReq = avgPct >= attendanceRequired;
       roundRect(doc, 14, y, pageW - 28, 25, 3, C.white);
@@ -276,7 +278,6 @@ export function usePdfExport() {
       progressBar(doc, 19, y + 11, pageW - 42, avgPct, attendanceRequired);
       y += 33;
 
-      // Session bar chart
       if (stats.perSession.length > 0) {
         y = sectionTitle(doc, "Prisustvo po terminu", y) + 2;
         roundRect(doc, 14, y, pageW - 28, 46, 3, C.white);
@@ -287,7 +288,6 @@ export function usePdfExport() {
         y += 2;
       }
 
-      // Per-student table
       if (stats.perStudent.length > 0) {
         if (y > 200) { doc.addPage(); y = 16; }
         y = sectionTitle(doc, "Prisustvo po studentu", y) + 2;
@@ -315,7 +315,7 @@ export function usePdfExport() {
             3: { cellWidth: 14, halign: "center" as const, fontStyle: "bold" as const },
             4: { cellWidth: 30, halign: "center" as const },
           },
-          didParseCell: (data: any) => {
+          didParseCell: (data: CellHookData) => {
             if (data.column.index === 4 && data.section === "body") {
               const ok = data.cell.text[0]?.startsWith("Ispunjeno");
               data.cell.styles.textColor = ok ? C.emerald : C.red;
@@ -331,7 +331,7 @@ export function usePdfExport() {
         });
       }
 
-      drawFooters(doc, pageW, `Evidencija Prisustva · ${srl(subject.name)}`);
+      drawFooters(doc, pageW, `Evidentiraj · ${srl(subject.name)}`);
       doc.save(`statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error("PDF export error:", err);
@@ -344,20 +344,20 @@ export function usePdfExport() {
     subject: Subject,
   ) => {
     try {
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const at  = (data: any) => autoTable(doc, data);
+      const doc   = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const at    = (data: UserOptions) => autoTable(doc, data);
       const pageW = doc.internal.pageSize.getWidth();
 
       const sessionCounts: Record<number, number> = {};
       attendances.forEach((a) => {
         sessionCounts[a.session.sessionNumber] = (sessionCounts[a.session.sessionNumber] ?? 0) + 1;
       });
-      const sessionNums = Object.keys(sessionCounts).map(Number).sort((a, b) => a - b);
+      const sessionNums    = Object.keys(sessionCounts).map(Number).sort((a, b) => a - b);
       const uniqueStudents = new Set(attendances.map((a) => a.student.id)).size;
       const avgPerSession  = sessionNums.length > 0 ? Math.round(attendances.length / sessionNums.length) : 0;
 
       drawPageHeader(doc, pageW,
-        "Evidencija prisustva",
+        "Evidentiraj",
         `${subject.name} (${subject.code})`,
         `Generisano: ${formatDate(new Date().toISOString())}  ·  ${attendances.length} zapisa`,
       );
@@ -406,17 +406,17 @@ export function usePdfExport() {
           2: { cellWidth: 16, halign: "center" as const },
           3: { cellWidth: 50 },
         },
-        didParseCell: (data: any) => {
+        didParseCell: (data: CellHookData) => {
           if (data.column.index === 2 && data.section === "body") {
-            data.cell.styles.fillColor = C.primary50;
             data.cell.styles.textColor = C.primary;
+            data.cell.styles.fillColor = C.primary50;
             data.cell.styles.fontStyle = "bold";
           }
         },
         margin: { left: 14, right: 14 },
       });
 
-      drawFooters(doc, pageW, `Evidencija Prisustva · ${srl(subject.name)}`);
+      drawFooters(doc, pageW, `Evidentiraj · ${srl(subject.name)}`);
       doc.save(`prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`);
     } catch (err) {
       console.error("PDF export error:", err);

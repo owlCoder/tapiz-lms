@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { ChangePasswordModal } from "./ui/ChangePasswordModal";
 import { useChangePassword } from "../hooks/useChangePassword";
 import { NotificationBell } from "./ui/NotificationBell";

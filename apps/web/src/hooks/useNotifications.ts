@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { notificationService, AppNotification } from "../services/notificationService";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "./useAuth";
 
 export function useNotifications() {
   const { user } = useAuth();

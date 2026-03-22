@@ -172,7 +172,7 @@ export default function RegisterPage() {
         <div className="relative z-10 flex items-center gap-3">
           <LogoMark />
           <div>
-            <p className="text-white font-semibold text-sm leading-tight">Evidencija Prisustva</p>
+            <p className="text-white font-semibold text-sm leading-tight">Evidentiraj</p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function RegisterPage() {
             >
               <LogoMark />
             </div>
-            <p className="text-sm font-semibold text-gray-900">Evidencija Prisustva</p>
+            <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
           </div>
 
           <div className="w-full max-w-100">

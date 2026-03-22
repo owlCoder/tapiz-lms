@@ -9,11 +9,10 @@ import { Toast } from "../../components/ui/Toast";
 import { Spinner } from "../../components/ui/Spinner";
 import { attendanceService } from "../../services/attendanceService";
 import { subjectService } from "../../services/subjectService";
-import { studentService } from "../../services/studentService";
 import { sessionService } from "../../services/sessionService";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { useToast } from "../../hooks/useToast";
-import type { Attendance } from "../../types";
+import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/Session";
 import { createPortal } from "react-dom";
@@ -27,7 +26,7 @@ interface AddModalProps {
   onClose: () => void;
 }
 
-function AddAttendanceModal({ students, sessions, subjectId, onAdd, onClose }: AddModalProps) {
+function AddAttendanceModal({ students, sessions, onAdd, onClose }: AddModalProps) {
   const [selectedStudent, setSelectedStudent] = useState<number | "">("");
   const [selectedSession, setSelectedSession] = useState<number | "">("");
   const [loading, setLoading] = useState(false);
@@ -166,7 +165,7 @@ export default function AttendancesPage() {
         subjectService.getStudents(subjectId),
         sessionService.getAll(subjectId),
       ]);
-      setEnrolledStudents(ssRes.data.map((ss: any) => ss.student));
+      setEnrolledStudents(ssRes.data.map((ss: StudentSubject) => ss.student));
       setSessions(seRes.data);
       setShowAddModal(true);
     } catch {
@@ -182,10 +181,9 @@ export default function AttendancesPage() {
       await attendanceService.manualAdd(subjectId, studentId, sessionId);
       showToast("Prisustvo dodato", true);
       loadAttendances(subjectId);
-    } catch (e: any) {
-      const msg = e?.response?.data?.message ?? "Greška pri dodavanju";
+    } catch {
+      const msg = "Greška pri dodavanju";
       showToast(msg, false);
-      throw e;
     }
   };
 
@@ -196,8 +194,8 @@ export default function AttendancesPage() {
       await attendanceService.manualDelete(confirmDelete.id, subjectId);
       setAttendances((prev) => prev.filter((a) => a.id !== confirmDelete.id));
       showToast("Prisustvo obrisano", true);
-    } catch (e: any) {
-      showToast(e?.response?.data?.message ?? "Greška pri brisanju", false);
+    } catch {
+      showToast("Greška pri brisanju", false);
     } finally {
       setDeleting(false);
       setConfirmDelete(null);

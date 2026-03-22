@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { authService } from "../services/authService";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "./useAuth";
 
 export function useChangePassword() {
   const { user } = useAuth();

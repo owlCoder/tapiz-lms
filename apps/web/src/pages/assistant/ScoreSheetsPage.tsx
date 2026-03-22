@@ -5,10 +5,8 @@ import { Toast } from "../../components/ui/Toast";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SectionTitle } from "../../components/shared/SectionTitle";
 import { Spinner } from "../../components/ui/Spinner";
-import { scoreSheetService, type SheetFull, type SheetColumn, type SheetRow, type SheetSummary } from "../../services/scoreSheetService";
-import type { Subject } from "../../types";
+import { scoreSheetService, type SheetFull, type SheetColumn, type SheetSummary } from "../../services/scoreSheetService";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -55,8 +53,8 @@ const ColHeader = memo(({
     if (val.trim() && val !== col.name) onRename(col.id, val.trim());
   };
 
-  const typeColor = col.type === "formula" ? "text-primary-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
-  const typeBg    = col.type === "formula" ? "bg-primary-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
+  const typeColor = col.type === "formula" ? "text-violet-600" : col.type === "text" ? "text-sky-600" : "text-emerald-600";
+  const typeBg    = col.type === "formula" ? "bg-violet-50" : col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
 
   return (
     <th
@@ -137,8 +135,8 @@ const Cell = memo(({
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-primary-50/40">
-        <span className="font-semibold text-primary-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-violet-50/40">
+        <span className="font-semibold text-violet-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
       </td>
     );
   }
@@ -501,7 +499,6 @@ function AddColumnModal({ sheetColumns, onClose, onAdd }: {
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId]       = useState<number | null>(null);
-  const [, setSelectedSubject] = useState<Subject | null>(null);
   const [sheets, setSheets]             = useState<SheetSummary[]>([]);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [sheet, setSheet]               = useState<SheetFull | null>(null);
@@ -534,7 +531,9 @@ export default function ScoreSheetsPage() {
     } finally { setLoadingSheet(false); }
   }, []);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (subjectId) { setActiveSheetId(null); setSheet(null); loadSheets(subjectId); } }, [subjectId]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (activeSheetId) loadSheet(activeSheetId); }, [activeSheetId]);
 
   // ── Cell save (debounced queue) ──────────────────────────────────────────
@@ -651,9 +650,9 @@ export default function ScoreSheetsPage() {
     // ── Boje aplikacije (primary = ljubičasta) ──────────────────────────────
     const C = {
       primaryDark:   "FF3B0764", // primary-900 — header tekst
-      primaryBg:     "51aedf", // primary-700 — header pozadina
+      primaryBg:     "FF6D28D9", // primary-700 — header pozadina
       primaryLight:  "FFEDE9FE", // primary-100 — alt redovi
-      primaryMid:    "51aedf", // primary-200 — formula ćelije
+      primaryMid:    "FFDDD6FE", // primary-200 — formula ćelije
       formulaText:   "FF5B21B6", // primary-800 — formula vrednosti
       white:         "FFFFFFFF",
       gray50:        "FFF9FAFB",
@@ -708,9 +707,9 @@ export default function ScoreSheetsPage() {
     ws.getRow(2).height = 32;
     hRow.eachCell((cell, ci) => {
       cell.font      = { name: "Calibri", size: 9, bold: true, color: { argb: C.white } };
-      cell.fill      = { type: "pattern", pattern: "solid", fgColor: { argb: C.primaryBg } }; // primary-900
+      cell.fill      = { type: "pattern", pattern: "solid", fgColor: { argb: "FF4C1D95" } }; // primary-900
       cell.alignment = { vertical: "middle", horizontal: ci <= 1 ? "center" : "left", wrapText: true };
-      cell.border    = { right: { style: "thin", color: { argb: C.primaryBg } } };
+      cell.border    = { right: { style: "thin", color: { argb: "FF7C3AED" } } };
     });
 
     // ── Redovi podataka ───────────────────────────────────────────────────────
@@ -881,7 +880,7 @@ export default function ScoreSheetsPage() {
                   </button>
                 </>
               )}
-              <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
+              <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />
             </div>
           }
         />

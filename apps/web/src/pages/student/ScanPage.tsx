@@ -24,7 +24,7 @@ export default function ScanPage() {
     try {
       const reader = new BrowserQRCodeReader();
       readerRef.current = reader;
-      const controls = await reader.decodeFromVideoDevice(undefined, videoRef.current!, async (result, _err) => {
+      const controls = await reader.decodeFromVideoDevice(undefined, videoRef.current!, async (result, ) => {
         if (!result) return;
         stopCamera();
         try {

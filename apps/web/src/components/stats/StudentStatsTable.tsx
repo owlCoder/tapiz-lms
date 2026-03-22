@@ -8,6 +8,25 @@ function pct(count: number, total: number) {
 type SortKey = "name" | "count" | "ratio";
 type SortDir = "asc" | "desc";
 
+// ── Izvučeno van komponente da React ne kreira novi tip na svakom renderu ──
+function SortTh({ sortKey, sortDir, colKey, onToggle, children }: {
+  sortKey: SortKey;
+  sortDir: SortDir;
+  colKey: SortKey;
+  onToggle: (k: SortKey) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <th
+      className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider cursor-pointer select-none hover:text-gray-600"
+      onClick={() => onToggle(colKey)}
+    >
+      {children}{" "}
+      {sortKey === colKey ? (sortDir === "desc" ? "↓" : "↑") : ""}
+    </th>
+  );
+}
+
 interface Props {
   stats: AttendanceStats;
   attendanceRequired: number;
@@ -18,7 +37,6 @@ export function StudentStatsTable({ stats, attendanceRequired }: Props) {
   const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [search, setSearch] = useState("");
 
-  // Warning zone: within 10 percentage points below the threshold
   const warnThreshold = attendanceRequired - 10;
 
   const rows = stats.perStudent
@@ -37,12 +55,6 @@ export function StudentStatsTable({ stats, attendanceRequired }: Props) {
     else { setSortKey(key); setSortDir("desc"); }
   };
 
-  const Th = ({ k, children }: { k: SortKey; children: React.ReactNode }) => (
-    <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider cursor-pointer select-none hover:text-gray-600" onClick={() => toggle(k)}>
-      {children} {sortKey === k ? (sortDir === "desc" ? "↓" : "↑") : ""}
-    </th>
-  );
-
   return (
     <div className="card overflow-hidden p-0">
       <div className="px-4 py-3 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -55,20 +67,23 @@ export function StudentStatsTable({ stats, attendanceRequired }: Props) {
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">#</th>
-              <Th k="name">Student</Th>
+              <SortTh sortKey={sortKey} sortDir={sortDir} colKey="name"  onToggle={toggle}>Student</SortTh>
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Indeks</th>
-              <Th k="count">Prisustvo</Th>
-              <Th k="ratio">%</Th>
+              <SortTh sortKey={sortKey} sortDir={sortDir} colKey="count" onToggle={toggle}>Prisustvo</SortTh>
+              <SortTh sortKey={sortKey} sortDir={sortDir} colKey="ratio" onToggle={toggle}>%</SortTh>
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {rows.length === 0 && <tr><td colSpan={6} className="text-center py-8 text-gray-400 text-sm">Nema rezultata.</td></tr>}
+            {rows.length === 0 && (
+              <tr><td colSpan={6} className="text-center py-8 text-gray-400 text-sm">Nema rezultata.</td></tr>
+            )}
             {rows.map((s, i) => {
               const ok   = s.ratio >= attendanceRequired;
               const warn = !ok && s.ratio >= warnThreshold;
               return (
-                <tr key={i} className="hover:bg-gray-50/70 transition-all duration-150" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 20}ms` }}>
+                <tr key={i} className="hover:bg-gray-50/70 transition-all duration-150"
+                  style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 20}ms` }}>
                   <td className="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
                   <td className="px-4 py-3 font-medium text-gray-900">{s.lastName} {s.firstName}</td>
                   <td className="px-4 py-3 font-mono text-gray-500 text-xs">
@@ -76,9 +91,14 @@ export function StudentStatsTable({ stats, attendanceRequired }: Props) {
                     {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
                   </td>
                   <td className="px-4 py-3"><span className="text-xs text-gray-500 font-mono">{s.count}/{stats.totalSessions}</span></td>
-                  <td className="px-4 py-3 font-mono text-xs font-semibold" style={{ color: ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626" }}>{s.ratio}%</td>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold"
+                    style={{ color: ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626" }}>
+                    {s.ratio}%
+                  </td>
                   <td className="px-4 py-3">
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${ok ? "bg-emerald-50 text-emerald-700" : warn ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}`}>
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
+                      ok ? "bg-emerald-50 text-emerald-700" : warn ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"
+                    }`}>
                       {ok ? "✓ Ispunio" : warn ? "⚠ Rizik" : "✗ Nedovoljno"}
                     </span>
                   </td>

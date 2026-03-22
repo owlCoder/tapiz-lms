@@ -13,16 +13,6 @@ import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 
-// We need to know if the current user owns the selected subject
-// The assistant's id comes from the JWT; we read it from localStorage
-function getCurrentAssistantId(): number | null {
-  try {
-    const u = localStorage.getItem("user");
-    if (!u) return null;
-    return JSON.parse(u).sub ?? null;
-  } catch { return null; }
-}
-
 type PanelTab = "studenti" | "asistenti";
 
 export default function SubjectsPage() {
@@ -44,8 +34,6 @@ export default function SubjectsPage() {
   const [enrolledPage, setEnrolledPage]       = useState(1);
   const [panelTab, setPanelTab]               = useState<PanelTab>("studenti");
   const { toast, showToast }                  = useToast();
-
-  const myId = getCurrentAssistantId();
 
   useEffect(() => {
     Promise.all([subjectService.getMy(), studentService.getAll()])

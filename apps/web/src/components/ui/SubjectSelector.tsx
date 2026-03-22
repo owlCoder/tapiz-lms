@@ -26,6 +26,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
         }
       })
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role]);
 
   if (loading) return <Spinner size={16} className="text-gray-400" />;
