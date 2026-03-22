@@ -3,7 +3,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { AppDataSource } from "./config/database";
-import { authRoutes, sessionRoutes, attendanceRoutes, studentRoutes, subjectRoutes, notificationRoutes, reportRoutes, assistantRoutes } from "./routes";
+import { authRoutes, sessionRoutes, attendanceRoutes, studentRoutes, subjectRoutes, notificationRoutes, reportRoutes, assistantRoutes, scoreSheetRoutes } from "./routes";
 import { errorHandler } from "./middlewares/errorHandler";
 
 const app = express();
@@ -21,6 +21,7 @@ app.use("/api/subjects",      subjectRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/reports",       reportRoutes);
 app.use("/api/assistants",    assistantRoutes);
+app.use("/api/score-sheets",  scoreSheetRoutes);
 
 // Health endpoint
 app.get("/api/health", (_req, res) => res.json({ status: "ok", ts: new Date().toISOString() }));

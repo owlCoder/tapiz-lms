@@ -6,3 +6,4 @@ export { default as subjectRoutes } from "./subjectRoutes";
 export { default as notificationRoutes } from "./notificationRoutes";
 export { default as reportRoutes } from "./reportRoutes";
 export { default as assistantRoutes } from "./assistantRoutes";
+export { default as scoreSheetRoutes } from "./scoreSheetRoutes";
