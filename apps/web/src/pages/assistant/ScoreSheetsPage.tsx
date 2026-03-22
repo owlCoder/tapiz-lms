@@ -469,7 +469,6 @@ function evalFormula(formula: string, colValues: Record<number, number>): number
     // IF(condition, trueVal, falseVal)
     expr = expr.replace(/IF\(([^,]+),([^,]+),([^)]+)\)/gi, (_m, cond, tv, fv) => {
       try {
-        // eslint-disable-next-line no-new-func
         const condResult = new Function(...Object.keys(colValues).map(k => `col${k}`), `return !!(${cond.trim()})`)(...Object.values(colValues));
         return condResult ? tv.trim() : fv.trim();
       } catch { return fv.trim(); }
@@ -478,7 +477,6 @@ function evalFormula(formula: string, colValues: Record<number, number>): number
     expr = expr.replace(/col(\d+)/gi, (_m: string, id: string) => String(colValues[Number(id)] ?? 0));
     // empty string → 0
     expr = expr.replace(/""/g, "0");
-    // eslint-disable-next-line no-new-func
     const result = new Function(`return (${expr})`)();
     return typeof result === "number" && isFinite(result) ? result : null;
   } catch { return null; }
@@ -988,7 +986,7 @@ export default function ScoreSheetsPage() {
   const visibleCols = sheet?.columns.filter((c) => !c.isHidden) ?? [];
 
   return (
-    <Layout wide>
+    <Layout>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
       <div className="space-y-5">
         {showNewSheet   && <NewSheetModal onClose={() => setShowNewSheet(false)} onCreate={handleCreateSheet} />}
