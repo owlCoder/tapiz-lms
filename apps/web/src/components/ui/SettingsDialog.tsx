@@ -95,7 +95,7 @@ function AppearanceSection() {
   const themes = [
     { id: "light" as const, label: "Svetla", desc: "Podrazumevano", icon: <Icon.Sun />,
       preview: (
-        <div style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }} className="rounded-lg p-2 h-[62px] flex flex-col gap-1.5 overflow-hidden">
+        <div style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }} className="rounded-lg p-2 h-15.5 flex flex-col gap-1.5 overflow-hidden">
           <div className="flex gap-1.5 items-center"><div style={{ background: "#175e8d" }} className="w-3 h-3 rounded-sm shrink-0"/><div style={{ background: "#e5e7eb" }} className="h-1.5 w-10 rounded"/></div>
           <div style={{ background: "#e5e7eb" }} className="h-1.5 w-14 rounded"/>
           <div style={{ background: "#f3f4f6", border: "1px solid #e5e7eb" }} className="h-4 rounded mt-auto w-full"/>
@@ -104,7 +104,7 @@ function AppearanceSection() {
     },
     { id: "dark" as const, label: "Tamna", desc: "Noćni mod", icon: <Icon.Moon />,
       preview: (
-        <div style={{ background: "#111827", border: "1px solid #374151" }} className="rounded-lg p-2 h-[62px] flex flex-col gap-1.5 overflow-hidden">
+        <div style={{ background: "#111827", border: "1px solid #374151" }} className="rounded-lg p-2 h-15.5 flex flex-col gap-1.5 overflow-hidden">
           <div className="flex gap-1.5 items-center"><div style={{ background: "#3b82f6" }} className="w-3 h-3 rounded-sm shrink-0"/><div style={{ background: "#374151" }} className="h-1.5 w-10 rounded"/></div>
           <div style={{ background: "#374151" }} className="h-1.5 w-14 rounded"/>
           <div style={{ background: "#1f2937", border: "1px solid #374151" }} className="h-4 rounded mt-auto w-full"/>
@@ -416,7 +416,7 @@ function AboutSection() {
     </div>
   );
   return (
-    <div className="ev-about-content overflow-y-auto max-h-100 text-sm leading-relaxed pr-1 scroll-0"
+    <div className="ev-about-content text-sm leading-relaxed pr-1"
       style={{ color: "var(--s-text-soft)", scrollbarWidth: "none" as const }}
       dangerouslySetInnerHTML={{ __html: html ?? "" }}
     />
@@ -467,15 +467,15 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4"
+    <div className="fixed inset-0 z-150 flex items-end sm:items-center justify-center p-0 sm:p-4"
       style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="flex flex-col sm:flex-row w-full sm:max-w-[680px] rounded-t-2xl sm:rounded-2xl overflow-hidden"
+      <div className="flex flex-col sm:flex-row w-full sm:max-w-170 rounded-t-2xl sm:rounded-2xl overflow-hidden sm:min-h-130 sm:h-130"
         style={{ ...vars, animation: "var(--animate-scale-in)", maxHeight: "92vh",
           boxShadow: dark ? "0 25px 60px -12px rgba(0,0,0,0.85),0 0 0 1px rgba(255,255,255,0.06)" : "0 25px 60px -12px rgba(0,0,0,0.25),0 0 0 1px rgba(0,0,0,0.06)" }}>
 
         {/* Sidebar — horizontal tabs on mobile, vertical on sm+ */}
-        <div className="sm:w-[200px] shrink-0 flex flex-col sm:py-4 sm:px-2.5"
+        <div className="sm:w-50 shrink-0 flex flex-col sm:py-4 sm:px-2.5"
           style={{ background: "var(--s-sidebar)", borderRight: "none" }}>
           {/* Mobile: pill tab bar at the top */}
           <div className="flex sm:hidden items-center gap-1 px-3 pt-3 pb-2 overflow-x-auto" style={{ borderBottom: "1px solid var(--s-border)" }}>
@@ -498,7 +498,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
           </div>
 
           {/* Desktop: vertical sidebar */}
-          <div className="hidden sm:flex flex-col flex-1 py-4 px-2.5" style={{ borderRight: "1px solid var(--s-border)" }}>
+          <div className="hidden sm:flex flex-col flex-1 py-4 px-2.5">
             <div className="flex items-center gap-2 px-2.5 pb-3 mb-1" style={{ borderBottom: "1px solid var(--s-border)" }}>
               <span style={{ color: "var(--s-muted)" }}><Icon.Gear /></span>
               <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--s-muted)" }}>Podešavanja</span>
@@ -547,7 +547,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
               <Icon.X />
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5" style={{ scrollbarWidth: "thin" as const }}>
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 sm:min-h-0" style={{ scrollbarWidth: "none" as const }}>
             {section === "appearance" && <AppearanceSection />}
             {section === "account"    && <AccountSection />}
             {section === "about"      && <AboutSection />}
