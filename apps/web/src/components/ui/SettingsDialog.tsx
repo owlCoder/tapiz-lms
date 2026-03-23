@@ -149,7 +149,7 @@ function ProfileCard({ initials, displayName, roleLabel, displayEmail, lastLogin
             <div className="flex items-center gap-1.5">
               <span style={{ color: "var(--s-muted)" }}><Icon.Calendar size={12} /></span>
               <span className="text-xs" style={{ color: "var(--s-muted)" }}>
-                Nalog kreiran: <strong style={{ color: "var(--s-text-soft)" }}>{formatDate(createdAt)}</strong>
+                Nalog kreiran:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong style={{ color: "var(--s-text-soft)" }}>{formatDate(createdAt)}</strong>
               </span>
             </div>
           )}
