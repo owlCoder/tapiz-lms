@@ -71,7 +71,7 @@ export function EnrollmentPanel({
   const toggleAvailableSmer = (s: string) => {
     setAvailableFilterSmers(prev => {
       const next = new Set(prev);
-      next.has(s) ? next.delete(s) : next.add(s);
+      if (next.has(s)) { next.delete(s); } else { next.add(s); }
       onAvailablePageChange(1);
       return next;
     });
@@ -79,7 +79,7 @@ export function EnrollmentPanel({
   const toggleEnrolledSmer = (s: string) => {
     setEnrolledFilterSmers(prev => {
       const next = new Set(prev);
-      next.has(s) ? next.delete(s) : next.add(s);
+      if (next.has(s)) { next.delete(s); } else { next.add(s); }
       onEnrolledPageChange(1);
       return next;
     });

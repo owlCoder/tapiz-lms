@@ -29,8 +29,20 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     if (!subjectId) return;
-    setLoading(true);
-    attendanceService.getMy(subjectId).then(r => { setAttendances(r.data.attendances); setTotalSessions(r.data.totalSessions); }).catch(() => { setAttendances([]); setTotalSessions(0); }).finally(() => setLoading(false));
+    const load = async () => {
+      setLoading(true);
+      try {
+        const r = await attendanceService.getMy(subjectId);
+        setAttendances(r.data.attendances);
+        setTotalSessions(r.data.totalSessions);
+      } catch {
+        setAttendances([]);
+        setTotalSessions(0);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
   }, [subjectId]);
 
   const { attended, pct, missing, attendanceRequired, meetsRequirement, needed, streak } = computeStats(attendances, totalSessions, selectedSubject);

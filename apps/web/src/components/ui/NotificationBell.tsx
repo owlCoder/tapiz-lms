@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../hooks/useNotifications";
 
-function BellIcon(_props: { hasUnread: boolean }) {
+function BellIcon({ hasUnread: _hasUnread }: { hasUnread: boolean }) {
   return (
     <Icon.Bell size={18} />
   );

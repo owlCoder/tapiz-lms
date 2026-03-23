@@ -32,8 +32,6 @@ export function SheetGrid({
   onDragStart, onDragOver, onDrop, onDeleteRow,
   onUnhideAll, onImportStudents, onAddRow, onAddCol,
 }: Props) {
-  const { Spinner } = require("../ui/Spinner");
-
   return (
     <>
       <div className="flex items-center gap-2 flex-wrap justify-end">
