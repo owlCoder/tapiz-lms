@@ -111,6 +111,12 @@ export class AuthService implements IAuthService {
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 min
 
+    // Obriši stare (istekle ili upotrebljene) kodove za ovaj email pre slanja novog
+    await AppDataSource.query(
+      `DELETE FROM twofa_codes WHERE email = $1 AND ("expiresAt" < NOW() OR used = TRUE)`,
+      [email],
+    );
+
     // Store code in DB
     await AppDataSource.query(
       `INSERT INTO twofa_codes (email, code, "expiresAt") VALUES ($1, $2, $3)`,

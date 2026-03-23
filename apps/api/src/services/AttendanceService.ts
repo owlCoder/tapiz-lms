@@ -70,9 +70,7 @@ export class AttendanceService implements IAttendanceService {
       if (!attendedResult.ok) return;
       const attended = attendedResult.value;
 
-      const absenceThreshold = subject.absenceThreshold;
-      const attendanceRequired = 100 - absenceThreshold;
-      const maxAbsences = Math.floor(totalSessions * absenceThreshold / 100);
+      const maxAbsences = subject.absenceThreshold; // direktan broj dozvoljenih izostanaka
       const currentAbsences = totalSessions - attended;
       const remainingAllowed = maxAbsences - currentAbsences;
 
@@ -81,12 +79,12 @@ export class AttendanceService implements IAttendanceService {
 
       if (remainingAllowed < 0) {
         type = "THRESHOLD_EXCEEDED";
-        message = `Prekoračili ste dozvoljeni broj izostanaka na predmetu "${subject.name}". Prisustvo: ${attended}/${totalSessions} (${Math.round(attended / totalSessions * 100)}% od potrebnih ${attendanceRequired}%).`;
+        message = `Prekoračili ste dozvoljeni broj izostanaka na predmetu "${subject.name}". Izostanci: ${currentAbsences} od ${maxAbsences} dozvoljenih.`;
       } else if (remainingAllowed <= 2) {
         type = "ABSENCE_WARNING";
         const wordMap: Record<number, string> = { 0: "izostanaka", 1: "izostanak", 2: "izostanka" };
         const word = wordMap[remainingAllowed] ?? "izostanka";
-        message = `Pažnja! Na predmetu "${subject.name}" vam je ostalo još ${remainingAllowed} dozvoljeni ${word}. Prisustvo: ${attended}/${totalSessions}.`;
+        message = `Pažnja! Na predmetu "${subject.name}" vam je ostalo još ${remainingAllowed} dozvoljeni ${word}. Izostanci: ${currentAbsences}/${maxAbsences}.`;
       }
 
       if (!type) return;

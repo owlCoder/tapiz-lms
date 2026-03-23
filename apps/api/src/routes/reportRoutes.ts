@@ -83,8 +83,7 @@ async function buildReport(assistantId: number, periodDays: number): Promise<Rep
 
       const totalSessions = rows.length;
       const enrolledCount = enrolledRows.length;
-      const attendanceRequired = 100 - subject.absenceThreshold;
-      const maxAbsences = Math.floor(totalSessions * subject.absenceThreshold / 100);
+      const maxAbsences = subject.absenceThreshold; // direktan broj dozvoljenih izostanaka
 
       const studentsAtRisk = enrolledRows
         .map((s) => {
