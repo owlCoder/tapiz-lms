@@ -467,52 +467,74 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[150] flex items-center justify-center p-4"
+    <div className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4"
       style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="flex w-full max-w-[680px] rounded-2xl overflow-hidden"
-        style={{ ...vars, animation: "var(--animate-scale-in)", minHeight: 500, maxHeight: "88vh",
+      <div className="flex flex-col sm:flex-row w-full sm:max-w-[680px] rounded-t-2xl sm:rounded-2xl overflow-hidden"
+        style={{ ...vars, animation: "var(--animate-scale-in)", maxHeight: "92vh",
           boxShadow: dark ? "0 25px 60px -12px rgba(0,0,0,0.85),0 0 0 1px rgba(255,255,255,0.06)" : "0 25px 60px -12px rgba(0,0,0,0.25),0 0 0 1px rgba(0,0,0,0.06)" }}>
 
-        {/* Sidebar */}
-        <div className="w-[200px] shrink-0 flex flex-col py-4 px-2.5"
-          style={{ background: "var(--s-sidebar)", borderRight: "1px solid var(--s-border)" }}>
-          <div className="flex items-center gap-2 px-2.5 pb-3 mb-1" style={{ borderBottom: "1px solid var(--s-border)" }}>
-            <span style={{ color: "var(--s-muted)" }}><Icon.Gear /></span>
-            <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--s-muted)" }}>Podešavanja</span>
-          </div>
-          <nav className="flex-1 space-y-0.5 pt-2">
+        {/* Sidebar — horizontal tabs on mobile, vertical on sm+ */}
+        <div className="sm:w-[200px] shrink-0 flex flex-col sm:py-4 sm:px-2.5"
+          style={{ background: "var(--s-sidebar)", borderRight: "none" }}>
+          {/* Mobile: pill tab bar at the top */}
+          <div className="flex sm:hidden items-center gap-1 px-3 pt-3 pb-2 overflow-x-auto" style={{ borderBottom: "1px solid var(--s-border)" }}>
+            <button onClick={onClose}
+              className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-1"
+              style={{ color: "var(--s-muted)" }}>
+              <Icon.X size={16} />
+            </button>
             {nav.map(item => {
               const active = section === item.id;
               return (
                 <button key={item.id} onClick={() => setSection(item.id)}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium text-left"
-                  style={{ background: active ? "var(--s-nav-active)" : "transparent", color: active ? "var(--s-nav-active-text)" : "var(--s-nav-text)", transition: "background .1s, color .1s" }}
-                  onMouseEnter={e => { if (!active) hoverBtn(e.currentTarget, "var(--s-nav-hover)"); }}
-                  onMouseLeave={e => { if (!active) leaveBtn(e.currentTarget); }}>
-                  <span style={{ color: active ? "var(--s-accent)" : "var(--s-muted)", transition: "color .1s" }}>{item.icon}</span>
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all"
+                  style={{ background: active ? "var(--s-nav-active)" : "transparent", color: active ? "var(--s-nav-active-text)" : "var(--s-nav-text)" }}>
+                  <span style={{ color: active ? "var(--s-accent)" : "var(--s-muted)" }}>{item.icon}</span>
                   {item.label}
                 </button>
               );
             })}
-          </nav>
-          <div className="pt-2 mt-2" style={{ borderTop: "1px solid var(--s-border)" }}>
-            <button onClick={onClose}
-              className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm"
-              style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
-              onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-nav-hover)", "var(--s-text)")}
-              onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
-              <Icon.X /> Zatvori
-            </button>
+          </div>
+
+          {/* Desktop: vertical sidebar */}
+          <div className="hidden sm:flex flex-col flex-1 py-4 px-2.5" style={{ borderRight: "1px solid var(--s-border)" }}>
+            <div className="flex items-center gap-2 px-2.5 pb-3 mb-1" style={{ borderBottom: "1px solid var(--s-border)" }}>
+              <span style={{ color: "var(--s-muted)" }}><Icon.Gear /></span>
+              <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--s-muted)" }}>Podešavanja</span>
+            </div>
+            <nav className="flex-1 space-y-0.5 pt-2">
+              {nav.map(item => {
+                const active = section === item.id;
+                return (
+                  <button key={item.id} onClick={() => setSection(item.id)}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium text-left"
+                    style={{ background: active ? "var(--s-nav-active)" : "transparent", color: active ? "var(--s-nav-active-text)" : "var(--s-nav-text)", transition: "background .1s, color .1s" }}
+                    onMouseEnter={e => { if (!active) hoverBtn(e.currentTarget, "var(--s-nav-hover)"); }}
+                    onMouseLeave={e => { if (!active) leaveBtn(e.currentTarget); }}>
+                    <span style={{ color: active ? "var(--s-accent)" : "var(--s-muted)", transition: "color .1s" }}>{item.icon}</span>
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="pt-2 mt-2" style={{ borderTop: "1px solid var(--s-border)" }}>
+              <button onClick={onClose}
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm"
+                style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
+                onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-nav-hover)", "var(--s-text)")}
+                onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
+                <Icon.X /> Zatvori
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="flex-1 flex flex-col min-w-0" style={{ background: "var(--s-content)" }}>
-          <div className="flex items-center justify-between px-6 py-4 shrink-0" style={{ borderBottom: "1px solid var(--s-border)" }}>
+        <div className="flex-1 flex flex-col min-w-0 min-h-0" style={{ background: "var(--s-content)" }}>
+          <div className="hidden sm:flex items-center justify-between px-6 py-4 shrink-0" style={{ borderBottom: "1px solid var(--s-border)" }}>
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 pt-1 rounded-lg flex items-center justify-center shrink-0"
-                style={{color: "var(--s-accent)" }}>
+              <div className="w-7 h-7 pt-1 rounded-lg flex items-center justify-center shrink-0" style={{ color: "var(--s-accent)" }}>
                 {titles[section].icon}
               </div>
               <h2 className="text-base font-semibold" style={{ color: "var(--s-text)" }}>{titles[section].label}</h2>
@@ -525,7 +547,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
               <Icon.X />
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto px-6 py-5" style={{ scrollbarWidth: "thin" as const }}>
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5" style={{ scrollbarWidth: "thin" as const }}>
             {section === "appearance" && <AppearanceSection />}
             {section === "account"    && <AccountSection />}
             {section === "about"      && <AboutSection />}

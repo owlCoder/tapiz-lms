@@ -12,10 +12,11 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
   const navigate = useNavigate();
   const location = useLocation();
   const [showSettings, setShowSettings] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const studentNav: NavItem[] = [
-    { label: "Pregled",         to: "/dashboard",       icon: Icons.home },
-    { label: "Skeniraj QR kod", to: "/dashboard/scan",  icon: Icons.scan },
+    { label: "Pregled",         to: "/dashboard",      icon: Icons.home },
+    { label: "Skeniraj QR kod", to: "/dashboard/scan", icon: Icons.scan },
   ];
   const assistantNav: NavItem[] = [
     { label: "Studenti",   to: "/assistant",              icon: Icons.users       },
@@ -31,7 +32,6 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
   const navItems = user?.role === "assistant" ? assistantNav : studentNav;
   const handleLogout = () => { logout(); navigate("/login"); };
 
-  // Shared header button style — uses the same blue from Settings accent
   const headerBtnBase = [
     "inline-flex items-center gap-1.5",
     "text-sm font-medium px-3 py-1.5 rounded-lg",
@@ -43,10 +43,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
 
       {/* ── Top header ── */}
-      <header
-        className="bg-white border-b border-gray-200 sticky top-0 z-30"
-        style={{ animation: "var(--animate-fade-in-down)" }}
-      >
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-30" style={{ animation: "var(--animate-fade-in-down)" }}>
         <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
           <div className="flex items-center justify-between h-14">
 
@@ -55,57 +52,103 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
               <div className="w-7 h-7 bg-primary-700 rounded-lg flex items-center justify-center text-white transition-transform hover:scale-110 cursor-default">
                 {Icons.clipboard}
               </div>
-              <span className="font-semibold text-gray-900 hidden sm:block text-sm tracking-tight">
-                Evidentiraj
-              </span>
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ml-0.5 ${
-                user?.role === "assistant"
-                  ? "bg-primary-700 text-white"
-                  : "bg-primary-50 text-primary-700"
-              }`}>
+              <span className="font-semibold text-gray-900 hidden sm:block text-sm tracking-tight">Evidentiraj</span>
+              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ml-0.5 ${user?.role === "assistant" ? "bg-primary-700 text-white" : "bg-primary-50 text-primary-700"}`}>
                 {user?.role === "assistant" ? "Asistent" : "Student"}
               </span>
             </div>
 
             {/* Right side actions */}
             <div className="flex items-center gap-1.5">
-              {/* User name — non-interactive display */}
               <div className="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 px-2 select-none">
                 <span className="text-gray-300">{Icons.user}</span>
                 <span className="text-gray-600 font-medium">{user?.firstName} {user?.lastName}</span>
               </div>
 
-              {/* Notification bell — students only */}
               {user?.role === "student" && <NotificationBell />}
 
-              {/* Settings */}
-              <button
-                onClick={() => setShowSettings(true)}
-                title="Podešavanja"
-                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}
-              >
-                <span className="text-primary-700 transition-colors">
-                  {Icons.gear}
-                </span>
+              <button onClick={() => setShowSettings(true)} title="Podešavanja"
+                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}>
+                <span className="text-primary-700 transition-colors">{Icons.gear}</span>
                 <span className="hidden sm:inline">Podešavanja</span>
               </button>
 
-              {/* Logout */}
-              <button
-                onClick={handleLogout}
-                title="Odjava"
-                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200`}
-              >
+              <button onClick={handleLogout} title="Odjava"
+                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 hidden sm:inline-flex`}>
                 {Icons.logOut}
-                <span className="hidden sm:inline">Odjava</span>
+                <span>Odjava</span>
+              </button>
+
+              {/* Mobile hamburger */}
+              <button
+                onClick={() => setMobileMenuOpen(v => !v)}
+                className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
+                aria-label="Meni"
+              >
+                {mobileMenuOpen ? (
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+                )}
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* ── Navigation tabs ── */}
-      <nav className="bg-white border-b border-gray-200 overflow-x-auto">
+      {/* ── Mobile drawer menu ── */}
+      {mobileMenuOpen && (
+        <div className="sm:hidden fixed inset-0 z-40" onClick={() => setMobileMenuOpen(false)}>
+          <div className="absolute inset-0 bg-black/20" />
+          <div
+            className="absolute top-14 right-0 bottom-0 w-64 bg-white shadow-xl flex flex-col"
+            onClick={e => e.stopPropagation()}
+            style={{ animation: "var(--animate-slide-in-right)" }}
+          >
+            {/* User info */}
+            <div className="px-4 py-3 border-b border-gray-100">
+              <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
+              <p className="text-xs text-gray-400">{user?.role === "assistant" ? "Asistent" : "Student"}</p>
+            </div>
+
+            {/* Nav items */}
+            <nav className="flex-1 overflow-y-auto py-2">
+              {navItems.map((item) => {
+                const active = location.pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${active ? "text-primary-700 bg-primary-50" : "text-gray-600 hover:text-primary-700 hover:bg-gray-50"}`}
+                  >
+                    <span className={active ? "text-primary-700" : "text-gray-400"}>{item.icon}</span>
+                    {item.label}
+                    {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-700" />}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Bottom actions */}
+            <div className="border-t border-gray-100 p-3 space-y-1">
+              <button onClick={() => { setMobileMenuOpen(false); setShowSettings(true); }}
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
+                <span className="text-primary-700">{Icons.gear}</span>
+                Podešavanja
+              </button>
+              <button onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                {Icons.logOut}
+                Odjava
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Navigation tabs (desktop only) ── */}
+      <nav className="bg-white border-b border-gray-200 hidden sm:block">
         <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
           <div className="flex gap-0.5">
             {navItems.map((item, i) => {
@@ -119,17 +162,12 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
                     "border-b-2 rounded-t-lg mx-0.5",
                     "transition-all duration-150",
                     active
-                      ? "border-primary-700 text-primary-700 "
+                      ? "border-primary-700 text-primary-700"
                       : "border-transparent text-gray-500 hover:text-primary-700 hover:border-primary-300",
                   ].join(" ")}
                   style={{ animation: "var(--animate-fade-in-down)", animationDelay: `${i * 40}ms` }}
                 >
-                  <span className={[
-                    "transition-all duration-150",
-                    active
-                      ? "text-primary-700 scale-110"
-                      : "text-gray-400 group-hover:text-primary-600 group-hover:scale-105",
-                  ].join(" ")}>
+                  <span className={["transition-all duration-150", active ? "text-primary-700 scale-110" : "text-gray-400 group-hover:text-primary-600 group-hover:scale-105"].join(" ")}>
                     {item.icon}
                   </span>
                   {item.label}

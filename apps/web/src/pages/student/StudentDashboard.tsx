@@ -12,80 +12,30 @@ import * as Icon from "../../components/icons";
 import type { MyAttendance, Student, Subject } from "../../types";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
+import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
-function getPrimaryColor(shade: number): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#175e8d";
-}
-
 export default function StudentDashboard() {
-  const [attendances, setAttendances]       = useState<MyAttendance[]>([]);
-  const [totalSessions, setTotalSessions]   = useState(0);
-  const [profile, setProfile]               = useState<Student | null>(null);
-  const [subjectId, setSubjectId]           = useState<number | null>(null);
+  const [attendances, setAttendances]         = useState<MyAttendance[]>([]);
+  const [totalSessions, setTotalSessions]     = useState(0);
+  const [profile, setProfile]                 = useState<Student | null>(null);
+  const [subjectId, setSubjectId]             = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [loading, setLoading]               = useState(false);
-  const [profileLoading, setProfileLoading] = useState(true);
+  const [loading, setLoading]                 = useState(false);
+  const [profileLoading, setProfileLoading]   = useState(true);
 
-  useEffect(() => {
-    studentService.getMe().then((r) => setProfile(r.data)).finally(() => setProfileLoading(false));
-  }, []);
+  useEffect(() => { studentService.getMe().then(r => setProfile(r.data)).finally(() => setProfileLoading(false)); }, []);
 
   useEffect(() => {
     if (!subjectId) return;
-
-    const load = async () => {
-      try {
-        setLoading(true);
-        const r = await attendanceService.getMy(subjectId);
-
-        setAttendances(r.data.attendances);
-        setTotalSessions(r.data.totalSessions);
-      } catch {
-        setAttendances([]);
-        setTotalSessions(0);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    load();
+    setLoading(true);
+    attendanceService.getMy(subjectId).then(r => { setAttendances(r.data.attendances); setTotalSessions(r.data.totalSessions); }).catch(() => { setAttendances([]); setTotalSessions(0); }).finally(() => setLoading(false));
   }, [subjectId]);
 
-  const attended = attendances.length;
-  const pct      = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
-  const missing  = totalSessions - attended;
-  // absenceThreshold = max % of sessions a student can MISS (default 30 → must attend 70%)
-  const absenceThreshold    = selectedSubject?.absenceThreshold ?? 30;
-  const attendanceRequired  = 100 - absenceThreshold;
-  const meetsRequirement    = pct >= attendanceRequired;
-  const needed              = Math.max(0, Math.ceil(totalSessions * attendanceRequired / 100) - attended);
-
-  const streak = (() => {
-    if (!attendances.length) return 0;
-    const sorted = [...attendances].sort((a, b) => b.session.sessionNumber - a.session.sessionNumber);
-    let s = 0; let expected = sorted[0].session.sessionNumber;
-    for (const a of sorted) { if (a.session.sessionNumber === expected) { s++; expected--; } else break; }
-    return s;
-  })();
-
+  const { attended, pct, missing, attendanceRequired, meetsRequirement, needed, streak } = computeStats(attendances, totalSessions, selectedSubject);
   const p700 = getPrimaryColor(700);
-  const doughnutData = {
-    labels: ["Prisutan", "Izostao"],
-    datasets: [{ data: [attended, missing], backgroundColor: [p700, "#f3f4f6"], borderColor: [p700, "#e5e7eb"], borderWidth: 1 }],
-  };
-  const allSessionNums = Array.from({ length: totalSessions }, (_, i) => i + 1);
-  const attendedSet    = new Set(attendances.map((a) => a.session.sessionNumber));
-  const barData = {
-    labels: allSessionNums.map((n) => `T${n}`),
-    datasets: [{
-      label: "Prisustvo",
-      data: allSessionNums.map((n) => (attendedSet.has(n) ? 1 : 0)),
-      backgroundColor: allSessionNums.map((n) => (attendedSet.has(n) ? p700 : "#f3f4f6")),
-      borderRadius: 4, borderSkipped: false,
-    }],
-  };
+  const { doughnut: doughnutData, bar: barData } = buildChartData(attendances, totalSessions, p700);
 
   const statCards = [
     { label: "Stopa prisustva", value: `${pct}%`, sub: `${attended}/${totalSessions} termina`, color: "text-primary-700" },
@@ -98,14 +48,11 @@ export default function StudentDashboard() {
     <Layout>
       <div className="space-y-5">
         {!profileLoading && profile && (
-          <div className="rounded-2xl p-5 shadow-sm text-white overflow-hidden relative"
-            style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)", animation: "var(--animate-blur-in)" }}>
+          <div className="rounded-2xl p-5 shadow-sm text-white overflow-hidden relative" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)", animation: "var(--animate-blur-in)" }}>
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 bg-white" />
             <div className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full opacity-10 bg-white" />
             <p className="text-primary-200 text-xs uppercase tracking-wider mb-1">Dobrodošli</p>
-            <h2 className="text-xl font-bold" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
-              {profile.firstName} {profile.lastName}
-            </h2>
+            <h2 className="text-xl font-bold" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>{profile.firstName} {profile.lastName}</h2>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-primary-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
               <span>Smer: <span className="text-white font-medium">{profile.smer}</span></span>
               <span>Indeks: <span className="text-white font-medium">{profile.indexNumber}</span></span>
@@ -119,19 +66,13 @@ export default function StudentDashboard() {
           <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full sm:w-80" />
         </div>
 
-        {loading && (
-          <div className="flex items-center justify-center h-24 text-gray-400" style={{ animation: "var(--animate-fade-in)" }}>
-            <Icon.Spinner size={18} className="mr-2" />
-            Učitavanje...
-          </div>
-        )}
+        {loading && <div className="flex items-center justify-center h-24 text-gray-400" style={{ animation: "var(--animate-fade-in)" }}><Icon.Spinner size={18} className="mr-2" />Učitavanje...</div>}
 
         {!loading && subjectId && (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {statCards.map((k, i) => (
-                <div key={k.label} className="card text-center py-4 card-hover"
-                  style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 80}ms` }}>
+                <div key={k.label} className="card text-center py-4 card-hover" style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 80}ms` }}>
                   <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
                   <p className="text-xs text-gray-400 mt-1 uppercase tracking-wide">{k.label}</p>
                   <p className="text-xs text-gray-300 mt-0.5">{k.sub}</p>
@@ -153,20 +94,13 @@ export default function StudentDashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-semibold text-gray-800">Ukupno prisustvo</span>
                       {meetsRequirement ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full" style={{ animation: "var(--animate-scale-in)" }}>
-                          <Icon.Check size={12} />
-                          Uslov ispunjen
-                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><Icon.Check size={12} />Uslov ispunjen</span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full" style={{ animation: "var(--animate-scale-in)" }}>
-                          <Icon.Alert size={12} />
-                          Još {needed} do praga
-                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full"><Icon.Alert size={12} />Još {needed} do praga</span>
                       )}
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
-                      <div className="h-3 rounded-full"
-                        style={{ width: `${pct}%`, backgroundColor: pct >= attendanceRequired ? "var(--color-primary-700)" : pct >= 50 ? "#f59e0b" : "#ef4444", transition: "width 1.2s ease", animation: "var(--animate-progress-fill) 1.2s ease both" }} />
+                      <div className="h-3 rounded-full" style={{ width: `${pct}%`, backgroundColor: pct >= attendanceRequired ? "var(--color-primary-700)" : pct >= 50 ? "#f59e0b" : "#ef4444", transition: "width 1.2s ease" }} />
                     </div>
                     <div className="flex justify-between text-xs text-gray-400 mt-1">
                       <span>0%</span><span className="text-amber-600 font-medium">{attendanceRequired}% (prag)</span><span>100%</span>
@@ -215,8 +149,7 @@ export default function StudentDashboard() {
               ) : (
                 <div className="divide-y divide-gray-50">
                   {[...attendances].sort((a, b) => b.session.sessionNumber - a.session.sessionNumber).map((a, i) => (
-                    <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 rounded-lg px-1"
-                      style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
+                    <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 rounded-lg px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform hover:scale-110">
                           <span className="text-xs font-bold text-primary-700">#{a.session.sessionNumber}</span>

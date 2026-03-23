@@ -7,6 +7,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { Toast } from "../../components/ui/Toast";
 import { Button } from "../../components/ui/Button";
+import { AddAttendanceModal } from "../../components/attendance/AddAttendanceModal";
 import { attendanceService } from "../../services/attendanceService";
 import { subjectService } from "../../services/subjectService";
 import { sessionService } from "../../services/sessionService";
@@ -16,126 +17,22 @@ import * as Icon from "../../components/icons";
 import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/Session";
-import { createPortal } from "react-dom";
 
-// ── Manual-add modal ─────────────────────────────────────────────────────────
-interface AddModalProps {
-  students: Student[];
-  sessions: Session[];
-  subjectId: number;
-  onAdd: (studentId: number, sessionId: number) => Promise<void>;
-  onClose: () => void;
-}
-
-function AddAttendanceModal({ students, sessions, onAdd, onClose }: AddModalProps) {
-  const [selectedStudent, setSelectedStudent] = useState<number | "">("");
-  const [selectedSession, setSelectedSession] = useState<number | "">("");
-  const [loading, setLoading] = useState(false);
-  const [searchStudent, setSearchStudent] = useState("");
-
-  const filtered = students.filter((s) => {
-    const q = searchStudent.toLowerCase();
-    return s.lastName.toLowerCase().includes(q) || s.firstName.toLowerCase().includes(q) || String(s.indexNumber).includes(q);
-  });
-
-  const handleSubmit = async () => {
-    if (!selectedStudent || !selectedSession) return;
-    setLoading(true);
-    try {
-      await onAdd(Number(selectedStudent), Number(selectedSession));
-      onClose();
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-md" style={{ animation: "var(--animate-scale-in)" }}>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-gray-900">Ručno dodaj prisustvo</h3>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 transition-colors">
-            <Icon.X size={14} />
-          </button>
-        </div>
-
-        <div className="space-y-4">
-          <div>
-            <label className="label">Pretraži studenta</label>
-            <input
-              type="text"
-              value={searchStudent}
-              onChange={(e) => setSearchStudent(e.target.value)}
-              placeholder="Ime, prezime ili indeks..."
-              className="input-field"
-            />
-          </div>
-
-          <div>
-            <label className="label">Student</label>
-            <select
-              value={selectedStudent}
-              onChange={(e) => setSelectedStudent(e.target.value ? Number(e.target.value) : "")}
-              className="input-field"
-            >
-              <option value="">— Izaberi studenta —</option>
-              {filtered.map((s) => (
-                <option key={s.id} value={s.id}>{s.lastName} {s.firstName} ({s.indexNumber})</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="label">Termin</label>
-            <select
-              value={selectedSession}
-              onChange={(e) => setSelectedSession(e.target.value ? Number(e.target.value) : "")}
-              className="input-field"
-            >
-              <option value="">— Izaberi termin —</option>
-              {sessions.map((s) => (
-                <option key={s.id} value={s.id}>Termin #{s.sessionNumber}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex gap-2 pt-1">
-            <Button variant="secondary" fullWidth onClick={onClose}>Odustani</Button>
-            <Button
-              variant="primary"
-              fullWidth
-              onClick={handleSubmit}
-              loading={loading}
-              disabled={!selectedStudent || !selectedSession}
-              icon={<Icon.Plus size={14} />}
-            >
-              Dodaj prisustvo
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-// ── Page ─────────────────────────────────────────────────────────────────────
 export default function AttendancesPage() {
-  const [subjectId, setSubjectId]         = useState<number | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [attendances, setAttendances]     = useState<Attendance[]>([]);
+  const [subjectId, setSubjectId]               = useState<number | null>(null);
+  const [selectedSubject, setSelectedSubject]   = useState<Subject | null>(null);
+  const [attendances, setAttendances]           = useState<Attendance[]>([]);
   const [enrolledStudents, setEnrolledStudents] = useState<Student[]>([]);
-  const [sessions, setSessions]           = useState<Session[]>([]);
-  const [search, setSearch]               = useState("");
-  const [loading, setLoading]             = useState(false);
-  const [loadingModal, setLoadingModal]   = useState(false);
-  const [showAddModal, setShowAddModal]   = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
-  const [deleting, setDeleting]           = useState(false);
-  const { toast, showToast }              = useToast();
-  const { exportAttendances }              = usePdfExport();
-  const [exporting, setExporting]         = useState(false);
+  const [sessions, setSessions]                 = useState<Session[]>([]);
+  const [search, setSearch]                     = useState("");
+  const [loading, setLoading]                   = useState(false);
+  const [loadingModal, setLoadingModal]         = useState(false);
+  const [showAddModal, setShowAddModal]         = useState(false);
+  const [confirmDelete, setConfirmDelete]       = useState<Attendance | null>(null);
+  const [deleting, setDeleting]                 = useState(false);
+  const [exporting, setExporting]               = useState(false);
+  const { toast, showToast }                    = useToast();
+  const { exportAttendances }                   = usePdfExport();
 
   useEffect(() => {
     if (!subjectId) { setAttendances([]); return; }
@@ -157,11 +54,8 @@ export default function AttendancesPage() {
       setEnrolledStudents(studRes.data.map((ss: StudentSubject) => ss.student));
       setSessions(sessRes.data);
       setShowAddModal(true);
-    } catch {
-      showToast("Greška pri učitavanju podataka", false);
-    } finally {
-      setLoadingModal(false);
-    }
+    } catch { showToast("Greška pri učitavanju podataka", false); }
+    finally { setLoadingModal(false); }
   };
 
   const handleManualAdd = async (studentId: number, sessionId: number) => {
@@ -182,80 +76,46 @@ export default function AttendancesPage() {
       await attendanceService.manualDelete(confirmDelete.id, subjectId!);
       setAttendances((prev) => prev.filter((a) => a.id !== confirmDelete.id));
       showToast("Prisustvo obrisano", true);
-    } catch {
-      showToast("Greška pri brisanju", false);
-    } finally {
-      setDeleting(false);
-      setConfirmDelete(null);
-    }
+    } catch { showToast("Greška pri brisanju", false); }
+    finally { setDeleting(false); setConfirmDelete(null); }
   };
 
   const handleExportPdf = async () => {
     if (!selectedSubject) return;
     setExporting(true);
-    try {
-      await exportAttendances(attendances, selectedSubject);
-    } finally {
-      setExporting(false);
-    }
+    try { await exportAttendances(attendances, selectedSubject); }
+    finally { setExporting(false); }
   };
 
   const filtered = attendances.filter((a) => {
     const q = search.toLowerCase();
-    return (
-      a.student.lastName.toLowerCase().includes(q) ||
-      a.student.firstName.toLowerCase().includes(q) ||
-      String(a.student.indexNumber).includes(q)
-    );
+    return a.student.lastName.toLowerCase().includes(q) || a.student.firstName.toLowerCase().includes(q) || String(a.student.indexNumber).includes(q);
   });
 
   return (
     <Layout>
-      {showAddModal && (
-        <AddAttendanceModal
-          students={enrolledStudents}
-          sessions={sessions}
-          subjectId={subjectId!}
-          onAdd={handleManualAdd}
-          onClose={() => setShowAddModal(false)}
-        />
-      )}
+      {showAddModal && <AddAttendanceModal students={enrolledStudents} sessions={sessions} subjectId={subjectId!} onAdd={handleManualAdd} onClose={() => setShowAddModal(false)} />}
       {confirmDelete && (
         <ConfirmDialog
           title="Obriši prisustvo"
           description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> biće trajno obrisano.</>}
-          confirmLabel="Obriši"
-          loading={deleting}
-          onConfirm={handleDelete}
-          onCancel={() => setConfirmDelete(null)}
+          confirmLabel="Obriši" loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
           icon={<Icon.Trash size={22} className="text-red-500" />}
         />
       )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader
-          title="Prisustva"
-          subtitle={`${attendances.length} evidentiranih prisustva`}
+        <PageHeader title="Prisustva" subtitle={`${attendances.length} evidentiranih prisustva`}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {attendances.length > 0 && selectedSubject && (
-                <Button
-                  variant="secondary"
-                  onClick={handleExportPdf}
-                  loading={exporting}
-                  icon={<Icon.Download size={14} />}
-                >
+                <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
                   {exporting ? "Generisanje..." : "Izvezi PDF"}
                 </Button>
               )}
               {subjectId && (
-                <Button
-                  variant="primary"
-                  onClick={openAddModal}
-                  loading={loadingModal}
-                  icon={<Icon.Plus size={14} />}
-                >
+                <Button variant="primary" onClick={openAddModal} loading={loadingModal} icon={<Icon.Plus size={14} />}>
                   Dodaj prisustvo
                 </Button>
               )}
@@ -264,15 +124,9 @@ export default function AttendancesPage() {
           }
         />
 
-        {subjectId && (
-          <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />
-        )}
+        {subjectId && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
 
-        {loading ? <EmptyState loading /> : !subjectId ? (
-          <EmptyState message="Odaberite predmet" />
-        ) : filtered.length === 0 ? (
-          <EmptyState message="Nema evidentiranih prisustva." />
-        ) : (
+        {loading ? <EmptyState loading /> : !subjectId ? <EmptyState message="Odaberite predmet" /> : filtered.length === 0 ? <EmptyState message="Nema evidentiranih prisustva." /> : (
           <div className="card overflow-hidden p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -302,11 +156,8 @@ export default function AttendancesPage() {
                         {" "}{new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <button
-                          onClick={() => setConfirmDelete(a)}
-                          title="Obriši prisustvo"
-                          className="opacity-0 group-hover:opacity-100 inline-flex items-center justify-center w-7 h-7 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
-                        >
+                        <button onClick={() => setConfirmDelete(a)} title="Obriši prisustvo"
+                          className="opacity-0 group-hover:opacity-100 inline-flex items-center justify-center w-7 h-7 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all">
                           <Icon.Trash size={14} />
                         </button>
                       </td>

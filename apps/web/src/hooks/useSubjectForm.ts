@@ -1,0 +1,64 @@
+import { useState } from "react";
+import { subjectService } from "../services/subjectService";
+import type { Subject } from "../types";
+
+interface UseSubjectFormReturn {
+  formName: string; setFormName: (v: string) => void;
+  formCode: string; setFormCode: (v: string) => void;
+  formThreshold: number; setFormThreshold: (v: number) => void;
+  formLoading: boolean;
+  showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
+  editingSubject: Subject | null;
+  startCreate: () => void;
+  startEdit: (s: Subject) => void;
+  cancelForm: () => void;
+  handleCreate: (onDone: (s: Subject) => void, onError: (msg: string) => void) => Promise<void>;
+  handleUpdate: (
+    selectedSubjectId: number | undefined,
+    onDone: (updated: Subject, wasSelected: boolean) => void,
+    onError: (msg: string) => void,
+  ) => Promise<void>;
+}
+
+export function useSubjectForm(): UseSubjectFormReturn {
+  const [formName, setFormName]           = useState("");
+  const [formCode, setFormCode]           = useState("");
+  const [formThreshold, setFormThreshold] = useState(30);
+  const [formLoading, setFormLoading]     = useState(false);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
+
+  const cancelForm = () => { setShowCreateForm(false); setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); };
+  const startCreate = () => { setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); setShowCreateForm(true); };
+  const startEdit   = (s: Subject) => { setEditingSubject(s); setFormName(s.name); setFormCode(s.code); setFormThreshold(s.absenceThreshold); setShowCreateForm(false); };
+
+  const handleCreate = async (onDone: (s: Subject) => void, onError: (msg: string) => void) => {
+    if (!formName.trim() || !formCode.trim()) return;
+    setFormLoading(true);
+    try {
+      const res = await subjectService.create(formName, formCode, formThreshold);
+      cancelForm(); onDone(res.data);
+    } catch (e) {
+      const err = e as import("axios").AxiosError<{ message?: string }>;
+      onError(err.response?.data?.message ?? "Greška");
+    } finally { setFormLoading(false); }
+  };
+
+  const handleUpdate = async (
+    selectedSubjectId: number | undefined,
+    onDone: (updated: Subject, wasSelected: boolean) => void,
+    onError: (msg: string) => void,
+  ) => {
+    if (!editingSubject) return;
+    setFormLoading(true);
+    try {
+      const res = await subjectService.update(editingSubject.id, { name: formName, code: formCode, absenceThreshold: formThreshold });
+      cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
+    } catch (e) {
+      const err = e as import("axios").AxiosError<{ message?: string }>;
+      onError(err.response?.data?.message ?? "Greška");
+    } finally { setFormLoading(false); }
+  };
+
+  return { formName, setFormName, formCode, setFormCode, formThreshold, setFormThreshold, formLoading, showCreateForm, setShowCreateForm, editingSubject, startCreate, startEdit, cancelForm, handleCreate, handleUpdate };
+}
