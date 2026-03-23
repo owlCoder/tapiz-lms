@@ -33,15 +33,15 @@ export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNam
         </div>
         <div>
           <label className="label">
-            Prag odsustva (%)
-            <span className="ml-1 text-gray-400 font-normal">— maks. dozvoljeno odsustvo</span>
+            Maks. broj izostanaka
+            <span className="ml-1 text-gray-400 font-normal">— dozvoljeni izostanci</span>
           </label>
           <input
             className="input-field"
-            type="number" min={0} max={100} step={5}
-            placeholder="npr. 30"
+            type="number" min={0} max={999} step={1}
+            placeholder="npr. 5"
             value={absenceThreshold}
-            onChange={(e) => onThresholdChange(Math.min(100, Math.max(0, Number(e.target.value))))}
+            onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))}
           />
         </div>
       </div>

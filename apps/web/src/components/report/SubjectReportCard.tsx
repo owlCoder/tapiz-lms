@@ -13,14 +13,14 @@ function TrendMini({ report }: { report: SubjectReport }) {
   if (report.sessionAttendance.length === 0) {
     return <p className="text-xs text-gray-400 text-center py-4">Nema termina u ovom periodu.</p>;
   }
-  const attendanceRequired = 100 - report.absenceThreshold;
+  // Per-session attendance pct colored green if >= 50% (individual session odaziv, not student threshold)
   const data = {
     labels: report.sessionAttendance.map((s) => `T${s.sessionNumber}`),
     datasets: [{
       label: "Odaziv (%)",
       data: report.sessionAttendance.map((s) => s.pct),
       backgroundColor: report.sessionAttendance.map((s) =>
-        s.pct >= attendanceRequired ? "rgba(22,163,74,0.7)" : "rgba(245,158,11,0.7)"
+        s.pct >= 50 ? "rgba(22,163,74,0.7)" : "rgba(245,158,11,0.7)"
       ),
       borderRadius: 4,
       borderSkipped: false as const,
@@ -41,7 +41,6 @@ function TrendMini({ report }: { report: SubjectReport }) {
 export function SubjectReportCard({ report, expanded, onToggle }: {
   report: SubjectReport; expanded: boolean; onToggle: () => void;
 }) {
-  const attendanceRequired = 100 - report.absenceThreshold;
   const atRiskCount = report.studentsAtRisk.length;
   const thresholdExceeded = report.studentsAtRisk.filter((s) => s.remainingAllowed < 0).length;
   const nearLimit = atRiskCount - thresholdExceeded;
@@ -62,7 +61,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden sm:flex items-center gap-3 text-center">
             <div>
-              <p className={`text-base font-bold ${report.avgAttendancePct >= attendanceRequired ? "text-emerald-600" : "text-amber-600"}`}>{report.avgAttendancePct}%</p>
+              <p className={`text-base font-bold ${report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600"}`}>{report.avgAttendancePct}%</p>
               <p className="text-xs text-gray-400">prosek</p>
             </div>
             {atRiskCount > 0 && (
@@ -80,7 +79,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
         <div className="mt-5 space-y-5 border-t border-gray-100 pt-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: "Prosečno prisustvo", value: `${report.avgAttendancePct}%`, color: report.avgAttendancePct >= attendanceRequired ? "text-emerald-600" : "text-amber-600" },
+              { label: "Prosečno prisustvo", value: `${report.avgAttendancePct}%`, color: report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600" },
               { label: "Na ivici praga", value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
               { label: "Prekoračili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
               { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
@@ -96,7 +95,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
             <div>
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                 Trend odziva po terminu
-                <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ {attendanceRequired}% · žuto ispod praga</span>
+                <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ 50% odziva · žuto ispod</span>
               </p>
               <TrendMini report={report} />
             </div>

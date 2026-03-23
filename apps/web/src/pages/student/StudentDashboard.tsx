@@ -45,7 +45,7 @@ export default function StudentDashboard() {
     load();
   }, [subjectId]);
 
-  const { attended, pct, missing, attendanceRequired, meetsRequirement, needed, streak } = computeStats(attendances, totalSessions, selectedSubject);
+  const { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, streak } = computeStats(attendances, totalSessions, selectedSubject);
   const p700 = getPrimaryColor(700);
   const { doughnut: doughnutData, bar: barData } = buildChartData(attendances, totalSessions, p700);
 
@@ -108,14 +108,14 @@ export default function StudentDashboard() {
                       {meetsRequirement ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><Icon.Check size={12} />Uslov ispunjen</span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full"><Icon.Alert size={12} />Još {needed} do praga</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full"><Icon.Alert size={12} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih izost.` : "Prekoračen prag!"}</span>
                       )}
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
-                      <div className="h-3 rounded-full" style={{ width: `${pct}%`, backgroundColor: pct >= attendanceRequired ? "var(--color-primary-700)" : pct >= 50 ? "#f59e0b" : "#ef4444", transition: "width 1.2s ease" }} />
+                      <div className="h-3 rounded-full" style={{ width: `${pct}%`, backgroundColor: meetsRequirement ? "var(--color-primary-700)" : missing > absenceThreshold + 2 ? "#ef4444" : "#f59e0b", transition: "width 1.2s ease" }} />
                     </div>
                     <div className="flex justify-between text-xs text-gray-400 mt-1">
-                      <span>0%</span><span className="text-amber-600 font-medium">{attendanceRequired}% (prag)</span><span>100%</span>
+                      <span>0 izost.</span><span className="text-amber-600 font-medium">{absenceThreshold} izost. (prag)</span><span>{totalSessions} izost.</span>
                     </div>
                   </div>
                 </div>

@@ -32,10 +32,10 @@ export function computeStats(attendances: MyAttendance[], totalSessions: number,
   const attended           = attendances.length;
   const pct                = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
   const missing            = totalSessions - attended;
-  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 30;
-  const attendanceRequired = 100 - absenceThreshold;
-  const meetsRequirement   = pct >= attendanceRequired;
-  const needed             = Math.max(0, Math.ceil(totalSessions * attendanceRequired / 100) - attended);
+  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 5; // broj dozvoljenih izostanaka
+  const remainingAbsences  = Math.max(0, absenceThreshold - missing); // preostali dozvoljeni izostanci
+  const meetsRequirement   = missing <= absenceThreshold;
+  const needed             = Math.max(0, missing - absenceThreshold); // izostanci iznad praga
   const streak             = computeStreak(attendances);
-  return { attended, pct, missing, absenceThreshold, attendanceRequired, meetsRequirement, needed, streak };
+  return { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, needed, streak };
 }

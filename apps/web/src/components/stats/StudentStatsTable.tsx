@@ -29,18 +29,16 @@ function SortTh({ sortKey, sortDir, colKey, onToggle, children }: {
 
 interface Props {
   stats: AttendanceStats;
-  attendanceRequired: number;
+  absenceThreshold: number; // direktan broj dozvoljenih izostanaka
 }
 
-export function StudentStatsTable({ stats, attendanceRequired }: Props) {
+export function StudentStatsTable({ stats, absenceThreshold }: Props) {
   const [sortKey, setSortKey] = useState<SortKey>("ratio");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [search, setSearch] = useState("");
 
-  const warnThreshold = attendanceRequired - 10;
-
   const rows = stats.perStudent
-    .map((s) => ({ ...s, count: parseInt(s.count), ratio: pct(parseInt(s.count), stats.totalSessions) }))
+    .map((s) => ({ ...s, count: parseInt(s.count), ratio: pct(parseInt(s.count), stats.totalSessions), absences: stats.totalSessions - parseInt(s.count) }))
     .filter((s) => !search || `${s.lastName} ${s.firstName}`.toLowerCase().includes(search.toLowerCase()) || s.indexNumber.includes(search))
     .sort((a, b) => {
       let v = 0;
@@ -79,8 +77,8 @@ export function StudentStatsTable({ stats, attendanceRequired }: Props) {
               <tr><td colSpan={6} className="text-center py-8 text-gray-400 text-sm">Nema rezultata.</td></tr>
             )}
             {rows.map((s, i) => {
-              const ok   = s.ratio >= attendanceRequired;
-              const warn = !ok && s.ratio >= warnThreshold;
+              const ok   = s.absences <= absenceThreshold;
+              const warn = !ok && s.absences <= absenceThreshold + 2;
               return (
                 <tr key={i} className="hover:bg-gray-50/70 transition-all duration-150"
                   style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 20}ms` }}>

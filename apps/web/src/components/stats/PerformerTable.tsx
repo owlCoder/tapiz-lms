@@ -8,27 +8,28 @@ function pct(count: number, total: number) {
 
 interface Props {
   stats: AttendanceStats;
-  attendanceRequired: number;
+  absenceThreshold: number; // direktan broj dozvoljenih izostanaka
 }
 
-export function PerformerTable({ stats, attendanceRequired }: Props) {
+export function PerformerTable({ stats, absenceThreshold }: Props) {
   if (stats.perStudent.length === 0) return null;
 
   const sorted = [...stats.perStudent].map((s) => ({
     ...s,
     count: parseInt(s.count),
     ratio: pct(parseInt(s.count), stats.totalSessions),
+    absences: stats.totalSessions - parseInt(s.count),
   }));
 
-  // Students who meet the threshold, sorted best first
+  // Students who meet the threshold (absences within limit), sorted best first
   const passing = sorted
-    .filter((s) => s.ratio >= attendanceRequired)
+    .filter((s) => s.absences <= absenceThreshold)
     .sort((a, b) => b.ratio - a.ratio)
     .slice(0, 5);
 
   // Students who do NOT meet the threshold, sorted worst first
   const failing = sorted
-    .filter((s) => s.ratio < attendanceRequired)
+    .filter((s) => s.absences > absenceThreshold)
     .sort((a, b) => a.ratio - b.ratio)
     .slice(0, 5);
 
@@ -56,14 +57,14 @@ export function PerformerTable({ stats, attendanceRequired }: Props) {
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} Najprisutniji studenti</span></SectionTitle>
         {passing.length > 0
           ? passing.map((s, i) => <TableRow key={s.indexNumber} s={s} rank={i + 1} good />)
-          : <p className="text-sm text-gray-400 text-center py-4">Nema studenata koji ispunjavaju normu ({attendanceRequired}%)</p>
+          : <p className="text-sm text-gray-400 text-center py-4">Nema studenata koji ispunjavaju normu (≤{absenceThreshold} izost.)</p>
         }
       </div>
       <div className="card">
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Često odsutni studenti</span></SectionTitle>
         {failing.length > 0
           ? failing.map((s, i) => <TableRow key={s.indexNumber} s={s} rank={i + 1} good={false} />)
-          : <p className="text-sm text-gray-400 text-center py-4">Svi studenti ispunjavaju normu ({attendanceRequired}%)</p>
+          : <p className="text-sm text-gray-400 text-center py-4">Svi studenti ispunjavaju normu (≤{absenceThreshold} izost.)</p>
         }
       </div>
     </div>

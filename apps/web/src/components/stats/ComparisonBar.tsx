@@ -9,19 +9,18 @@ function pct(count: number, total: number) {
   return total > 0 ? Math.round((count / total) * 100) : 0;
 }
 
-const THRESHOLD = 70;
-
-export function ComparisonBar({ stats }: { stats: AttendanceStats }) {
+export function ComparisonBar({ stats, absenceThreshold }: { stats: AttendanceStats; absenceThreshold: number }) {
   if (stats.perStudent.length === 0) return null;
 
   const p700 = getPrimary(700);
   const students = stats.perStudent.map((s) => ({
     label: `${s.lastName} ${s.firstName[0]}.`,
     count: parseInt(s.count),
+    absences: stats.totalSessions - parseInt(s.count),
     ratio: pct(parseInt(s.count), stats.totalSessions),
   })).sort((a, b) => b.ratio - a.ratio);
 
-  const above = students.filter((s) => s.ratio >= THRESHOLD).length;
+  const above = students.filter((s) => s.absences <= absenceThreshold).length;
   const below = students.length - above;
 
   return (
@@ -33,14 +32,14 @@ export function ComparisonBar({ stats }: { stats: AttendanceStats }) {
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-sm bg-red-300 inline-block" />
-          <span className="text-gray-600">Ispod 70%: <strong>{below}</strong></span>
+          <span className="text-gray-600">Prekoračili prag: <strong>{below}</strong></span>
         </span>
       </div>
       <div style={{ height: Math.max(220, students.length * 22) }}>
         <Bar
           data={{
             labels: students.map((s) => s.label),
-            datasets: [{ label: "Prisustvo (%)", data: students.map((s) => s.ratio), backgroundColor: students.map((s) => s.ratio >= THRESHOLD ? p700 : "#fca5a5"), borderRadius: 4 }],
+            datasets: [{ label: "Prisustvo (%)", data: students.map((s) => s.ratio), backgroundColor: students.map((s) => s.absences <= absenceThreshold ? p700 : "#fca5a5"), borderRadius: 4 }],
           }}
           options={{
             indexAxis: "y",
@@ -57,7 +56,7 @@ export function ComparisonBar({ stats }: { stats: AttendanceStats }) {
           }}
         />
       </div>
-      <p className="text-xs text-gray-400 mt-2 text-center">Tamno = ispunio prag od 70% prisustva</p>
+      <p className="text-xs text-gray-400 mt-2 text-center">Tamno = u normi (≤{absenceThreshold} izostanaka)</p>
     </>
   );
 }

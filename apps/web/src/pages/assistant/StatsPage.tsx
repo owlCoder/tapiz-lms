@@ -55,12 +55,12 @@ export default function StatsPage() {
 
   useEffect(() => { if (subjectId) load(subjectId); }, [subjectId, load]);
 
-  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 30;
-  const attendanceRequired = 100 - absenceThreshold;
+  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 5; // broj dozvoljenih izostanaka
 
   const avgAttendance = stats && stats.totalSessions > 0 && stats.perStudent.length > 0
     ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions) : 0;
-  const passing = stats ? stats.perStudent.filter((s) => pct(parseInt(s.count), stats.totalSessions) >= attendanceRequired).length : 0;
+  // Student "prolazi" ako je broj izostanaka <= prag
+  const passing = stats ? stats.perStudent.filter((s) => (stats.totalSessions - parseInt(s.count)) <= absenceThreshold).length : 0;
 
   const handleExportPdf = async () => {
     if (!stats || !selectedSubject) return;
@@ -113,14 +113,14 @@ export default function StatsPage() {
         {subjectId && !loading && stats && (
           <>
             <div style={{ animation: "var(--animate-fade-in-up)" }}>
-              <StudentStatsTable stats={stats} attendanceRequired={attendanceRequired} />
+              <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
               <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
-              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= attendanceRequired ? "text-emerald-600" : "text-amber-600"} delay={160} />
-              <KpiCard label={`Ispunili normu (${attendanceRequired}%)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
+              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= (stats && stats.totalSessions > 0 ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100) : 70) ? "text-emerald-600" : "text-amber-600"} delay={160} />
+              <KpiCard label={`U normi (≤${absenceThreshold} izost.)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
             </div>
 
             <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
@@ -139,12 +139,12 @@ export default function StatsPage() {
                     <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
                     <div className="card">
                       <SectionTitle>Distribucija prisustva studenata</SectionTitle>
-                      <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = ispunili {attendanceRequired}%</p>
+                      <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = u normi (≤{absenceThreshold} izostanaka)</p>
                       {matrix && <DistributionChart matrix={matrix} />}
                     </div>
                   </div>
                 )}
-                {stats.perStudent.length > 0 && <PerformerTable stats={stats} attendanceRequired={attendanceRequired} />}
+                {stats.perStudent.length > 0 && <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />}
               </div>
             )}
 
@@ -164,8 +164,8 @@ export default function StatsPage() {
 
             {activeTab === "compare" && (
               <div className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
-                <SectionTitle>Poređenje studenata — prisustvo vs {attendanceRequired}% prag</SectionTitle>
-                {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
+                <SectionTitle>Poređenje studenata — izostanci vs prag ({absenceThreshold})</SectionTitle>
+                {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} absenceThreshold={absenceThreshold} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
               </div>
             )}
           </>

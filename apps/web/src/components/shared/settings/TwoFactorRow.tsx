@@ -48,7 +48,7 @@ export function TwoFactorRow() {
           icon=
           {<Icon.Shield />}
           label="Dvofaktorska autentifikacija"
-          desc="Svaki put pri prijavi biće poslat verifikacioni kod na vaš email. Ako mail servis nije dostupan, kod se preskače."
+          desc="Svaki put pri prijavi biće poslat verifikacioni kod na vaš email. Ako kod nije vidljiv u primljenim porukama, proverite Spam folder."
           right={toggleEl}
           onClick={toggle}
           disabled={enabled === null || loading}
