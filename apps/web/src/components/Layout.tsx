@@ -58,40 +58,46 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
               </span>
             </div>
 
-            {/* Right side actions */}
-            <div className="flex items-center gap-1.5">
-              <div className="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 px-2 select-none">
-                <span className="text-gray-300">{Icons.user}</span>
-                <span className="text-gray-600 font-medium">{user?.firstName} {user?.lastName}</span>
-              </div>
+           {/* Right side actions */}
+          <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 px-2 select-none">
+              <span className="text-gray-300">{Icons.user}</span>
+              <span className="text-gray-600 font-medium">{user?.firstName} {user?.lastName}</span>
+            </div>
 
-              {user?.role === "student" && <NotificationBell />}
+            {user?.role === "student" && <NotificationBell />}
 
-              <button onClick={() => setShowSettings(true)} title="Podešavanja"
-                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}>
-                <span className="text-primary-700 transition-colors">{Icons.gear}</span>
-                <span className="hidden sm:inline">Podešavanja</span>
+            {/* Desktop dugmad - vidljiva samo na većim ekranima */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              <button
+                onClick={() => setShowSettings(true)}
+                title="Podešavanja"
+                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}
+              >
+                {Icons.gear}
+                <span>Podešavanja</span>
               </button>
 
               <button onClick={handleLogout} title="Odjava"
-                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 hidden sm:inline-flex`}>
+                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200`}>
                 {Icons.logOut}
                 <span>Odjava</span>
               </button>
-
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setMobileMenuOpen(v => !v)}
-                className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
-                aria-label="Meni"
-              >
-                {mobileMenuOpen ? (
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                ) : (
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                )}
-              </button>
             </div>
+
+            {/* Mobile hamburger - samo meni ikonica */}
+            <button
+              onClick={() => setMobileMenuOpen(v => !v)}
+              className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
+              aria-label="Meni"
+            >
+              {mobileMenuOpen ? (
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+              )}
+            </button>
+          </div>
           </div>
         </div>
       </header>

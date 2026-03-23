@@ -66,7 +66,7 @@ export default function LoginPage() {
             <Icon.LogoMark />
           </div>
           <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
-          <p className="text-xs text-gray-400">Fakultet tehnickih nauka, UNS</p>
+          <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
         </div>
 
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>

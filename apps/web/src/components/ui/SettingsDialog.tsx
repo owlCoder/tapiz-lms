@@ -416,10 +416,25 @@ function AboutSection() {
     </div>
   );
   return (
-    <div className="ev-about-content text-sm leading-relaxed pr-1"
-      style={{ color: "var(--s-text-soft)", scrollbarWidth: "none" as const }}
-      dangerouslySetInnerHTML={{ __html: html ?? "" }}
-    />
+    <div 
+      className="ev-about-content text-sm leading-relaxed overflow-x-auto"
+      style={{ 
+        color: "var(--s-text-soft)",
+        maxWidth: "100%",
+        wordBreak: "break-word",
+      }}
+    >
+      <div 
+        className="mx-auto"
+        style={{ 
+          maxWidth: "min(100%, 48rem)", // 48rem = 768px
+          marginLeft: "auto",
+          marginRight: "auto",
+        }}
+      >
+        <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />
+      </div>
+    </div>
   );
 }
 
@@ -554,16 +569,6 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
           </div>
         </div>
       </div>
-
-      <style>{`
-        .ev-about-content h1,.ev-about-content h2,.ev-about-content h3{font-weight:600;margin-top:1rem;margin-bottom:.4rem;color:var(--s-text)}
-        .ev-about-content h1{font-size:1.05rem}.ev-about-content h2{font-size:.95rem}.ev-about-content h3{font-size:.875rem}
-        .ev-about-content p{margin-bottom:.5rem}
-        .ev-about-content ul{padding-left:1.2rem;list-style:disc;margin-bottom:.5rem}
-        .ev-about-content li{margin-bottom:.25rem}
-        .ev-about-content a{color:#3b82f6;text-decoration:underline}
-        .ev-about-content code{font-family:ui-monospace,monospace;font-size:.8em;padding:.1em .35em;border-radius:4px;background:var(--s-surface);border:1px solid var(--s-border);color:var(--s-accent)}
-      `}</style>
     </div>,
     document.body,
   );
