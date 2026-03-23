@@ -41,6 +41,13 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
     "transition-all duration-150 active:scale-95",
   ].join(" ");
 
+  // Get user initials
+  const getUserInitials = () => {
+    const firstNameInitial = user?.firstName?.charAt(0) || "";
+    const lastNameInitial = user?.lastName?.charAt(0) || "";
+    return `${firstNameInitial}${lastNameInitial}`.toUpperCase();
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
@@ -64,7 +71,10 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
            {/* Right side actions */}
           <div className="flex items-center gap-1.5">
             <div className="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 px-2 select-none">
-              <span className="text-gray-300">{Icons.user}</span>
+              {/* Avatar with initials instead of SVG icon */}
+              <div className="w-7 h-7 bg-primary-600 rounded-full flex items-center justify-center text-white font-medium text-xs">
+                {getUserInitials()}
+              </div>
               <span className="text-gray-600 font-medium">{user?.firstName} {user?.lastName}</span>
             </div>
 
@@ -113,10 +123,15 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
             onClick={e => e.stopPropagation()}
             style={{ animation: "var(--animate-slide-in-right)" }}
           >
-            {/* User info */}
-            <div className="px-4 py-3 border-b border-gray-100">
-              <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
-              <p className="text-xs text-gray-400">{user?.role === "assistant" ? "Asistent" : "Student"}</p>
+            {/* User info with avatar */}
+            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-3">
+              <div className="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center text-white font-medium text-sm">
+                {getUserInitials()}
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
+                <p className="text-xs text-gray-400">{user?.role === "assistant" ? "Asistent" : "Student"}</p>
+              </div>
             </div>
 
             {/* Nav items */}
