@@ -419,7 +419,7 @@ function AboutSection() {
     <div 
       className="ev-about-content"
       style={{ 
-        height: "90%",
+        height: "100%",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -497,7 +497,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
       style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
       onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="flex flex-col sm:flex-row w-full sm:max-w-170 rounded-t-2xl sm:rounded-2xl overflow-hidden sm:min-h-130 sm:h-130"
-        style={{ ...vars, animation: "var(--animate-scale-in)", maxHeight: "92vh",
+        style={{ ...vars, animation: "var(--animate-scale-in)", maxHeight: "80vh",
           boxShadow: dark ? "0 25px 60px -12px rgba(0,0,0,0.85),0 0 0 1px rgba(255,255,255,0.06)" : "0 25px 60px -12px rgba(0,0,0,0.25),0 0 0 1px rgba(0,0,0,0.06)" }}>
 
         {/* Sidebar — horizontal tabs on mobile, vertical on sm+ */}
