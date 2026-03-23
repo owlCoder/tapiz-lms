@@ -419,7 +419,7 @@ function AboutSection() {
     <div 
       className="ev-about-content"
       style={{ 
-        height: "100%",
+        height: "90%",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
