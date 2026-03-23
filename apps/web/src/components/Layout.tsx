@@ -4,6 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { NotificationBell } from "./ui/NotificationBell";
 import { SettingsDialog } from "./ui/SettingsDialog";
 import { Icons } from "./icons/LayoutIcons";
+import { useTheme } from "../hooks/useTheme";
 
 interface NavItem { label: string; to: string; icon: ReactNode; }
 
@@ -31,6 +32,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
 
   const navItems = user?.role === "assistant" ? assistantNav : studentNav;
   const handleLogout = () => { logout(); navigate("/login"); };
+  const { theme } = useTheme();
 
   const headerBtnBase = [
     "inline-flex items-center gap-1.5",
@@ -53,8 +55,8 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
                 {Icons.clipboard}
               </div>
               <span className="font-semibold text-gray-900 hidden sm:block text-sm tracking-tight">Evidentiraj</span>
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ml-0.5 ${user?.role === "assistant" ? "bg-primary-700 text-white" : "bg-primary-50 text-primary-700"}`}>
-                {user?.role === "assistant" ? "Asistent" : "Student"}
+              <span className={`shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${theme === "dark" ? "bg-primary-500" : "bg-primary-300"} text-primary-700`}> 
+                {user?.role === "assistant" ? "Nastavno Osoblje" : "Student"}
               </span>
             </div>
 
@@ -72,14 +74,13 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
               <button
                 onClick={() => setShowSettings(true)}
                 title="Podešavanja"
-                className={`${headerBtnBase} text-gray-500 hover:text-primary-700 hover:bg-primary-50`}
-              >
+               className={` ${headerBtnBase} flex text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors`}>
                 {Icons.gear}
                 <span>Podešavanja</span>
               </button>
 
               <button onClick={handleLogout} title="Odjava"
-                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200`}>
+                className={`${headerBtnBase} text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent`}>
                 {Icons.logOut}
                 <span>Odjava</span>
               </button>

@@ -102,7 +102,7 @@ function AppearanceSection() {
         </div>
       ),
     },
-    { id: "dark" as const, label: "Tamna", desc: "Noćni mod", icon: <Icon.Moon />,
+    { id: "dark" as const, label: "Tamna", desc: "Tamni režim rada", icon: <Icon.Moon />,
       preview: (
         <div style={{ background: "#111827", border: "1px solid #374151" }} className="rounded-lg p-2 h-15.5 flex flex-col gap-1.5 overflow-hidden">
           <div className="flex gap-1.5 items-center"><div style={{ background: "#3b82f6" }} className="w-3 h-3 rounded-sm shrink-0"/><div style={{ background: "#374151" }} className="h-1.5 w-10 rounded"/></div>
@@ -174,6 +174,8 @@ function AccountSection() {
   const [deactLoading, setDeactLoading] = useState(false);
   const deactRef = useRef<HTMLInputElement>(null);
 
+  const { theme } = useTheme();
+
   useEffect(() => {
     const endpoint = isAssistant ? "/auth/assistant-profile" : "/auth/student-profile";
     apiClient.get<AssistantProfile>(endpoint)
@@ -225,7 +227,7 @@ function AccountSection() {
   const displayName  = profile ? `${profile.firstName} ${profile.lastName}` : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
   const displayEmail = profile?.email ?? "—";
   const initials     = `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${(profile?.lastName ?? user?.lastName ?? "")[0] ?? ""}`.toUpperCase() || "??";
-  const roleLabel    = isAssistant ? "Asistent" : "Student";
+  const roleLabel    = isAssistant ? "Nastavno Osoblje" : "Student";
 
   if (profileLoading) return <div className="flex justify-center py-10"><Spinner /></div>;
 
@@ -300,8 +302,7 @@ function AccountSection() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold truncate" style={{ color: "var(--s-text)" }}>{displayName}</span>
-            <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md"
-              style={{ background: "var(--s-icon-bg)", color: "var(--s-accent)" }}>
+            <span className={`shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${theme === "dark" ? "bg-primary-500" : "bg-primary-300"} text-primary-700`}> 
               {roleLabel}
             </span>
           </div>
@@ -346,7 +347,7 @@ function AccountSection() {
 
       {/* Danger zone — both roles */}
       <SDivider />
-      <SLabel>Opasna zona</SLabel>
+      <SLabel>Lični podaci</SLabel>
       <SRow
         icon=<Icon.Ban /> danger
         label="Deaktiviraj nalog"
