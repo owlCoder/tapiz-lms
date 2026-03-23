@@ -6,8 +6,11 @@ import type { Subject } from "../entities/Subject";
 import type { StudentSubject } from "../entities/StudentSubject";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
+import { SubjectAssistantRepository } from "../Database/repositories/SubjectAssistantRepository";
 
 export class SubjectService implements ISubjectService {
+  private readonly subjectAssistantRepo = new SubjectAssistantRepository();
+
   constructor(
     private readonly subjectRepo: ISubjectRepository,
     private readonly assistantRepo: IAssistantRepository,
@@ -47,6 +50,7 @@ export class SubjectService implements ISubjectService {
     });
   }
 
+  // update and deactivate remain owner-only (intentional — only owner can edit/delete a subject)
   async update(assistantId: number, subjectId: number, dto: Partial<CreateSubjectDto>): Promise<Result<Subject>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
@@ -88,9 +92,13 @@ export class SubjectService implements ISubjectService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) {
+
+    // Allow owner OR co-assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value) {
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
+
     const enrollResult = await this.subjectRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
     return Ok(undefined);
@@ -101,9 +109,13 @@ export class SubjectService implements ISubjectService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) {
+
+    // Allow owner OR co-assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value) {
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
+
     return this.subjectRepo.unenrollStudent(studentId, subjectId);
   }
 }

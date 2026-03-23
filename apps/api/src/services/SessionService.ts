@@ -7,10 +7,13 @@ import type { Session } from "../entities/Session";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { v4 as uuidv4 } from "uuid";
 import { Result, Err, Ok } from "../core/Result";
+import { SubjectAssistantRepository } from "../Database/repositories/SubjectAssistantRepository";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 
 export class SessionService implements ISessionService {
+  private readonly subjectAssistantRepo = new SubjectAssistantRepository();
+
   constructor(
     private readonly sessionRepo: ISessionRepository,
     private readonly subjectRepo: ISubjectRepository,
@@ -25,7 +28,10 @@ export class SessionService implements ISessionService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) {
+
+    // Allow owner OR co-assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value) {
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
@@ -69,7 +75,10 @@ export class SessionService implements ISessionService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) {
+
+    // Allow owner OR co-assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value) {
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
@@ -99,9 +108,13 @@ export class SessionService implements ISessionService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) {
+
+    // Allow owner OR co-assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value) {
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
+
     return this.sessionRepo.findAllBySubject(subjectId);
   }
 }
