@@ -89,7 +89,7 @@ export default function StatsPage() {
                   ) : (
                     <>
                       <Icon.Download size={14} />
-                      <span>Izvezi u PDF</span>
+                      <span>Izvoz u PDF</span>
                     </>
                   )}
                 </button>
