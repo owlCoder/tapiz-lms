@@ -1,4 +1,4 @@
-import type { SheetColumn } from "../../services/scoreSheetService";
+import type { SheetColumn } from "../services/scoreSheetService";
 
 export function currentAcademicYear(): string {
   const now = new Date();

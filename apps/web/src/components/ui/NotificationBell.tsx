@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../hooks/useNotifications";
 
-function BellIcon({ hasUnread: _hasUnread }: { hasUnread: boolean }) {
+function BellIcon() {
   return (
     <Icon.Bell size={18} />
   );
@@ -70,7 +70,7 @@ export function NotificationBell() {
             : "text-gray-500 hover:text-primary-700 hover:bg-primary-50"
         }`}
       >
-        <BellIcon hasUnread={unreadCount > 0} />
+        <BellIcon />
         {unreadCount > 0 && (
           <span
             className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-0.5"

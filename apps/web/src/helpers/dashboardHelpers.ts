@@ -1,4 +1,4 @@
-import type { MyAttendance, Subject } from "../../types";
+import type { MyAttendance, Subject } from "../types";
 
 export function getPrimaryColor(shade: number): string {
   return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#175e8d";
