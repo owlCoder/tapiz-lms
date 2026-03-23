@@ -180,31 +180,31 @@ function TwoFactorRow() {
   }, []);
 
   const toggle = async () => {
-    if (enabled === null) return;
-    setLoading(true); setError(null);
+    if (enabled === null || loading) return;
+    setLoading(true);
+    setError(null);
     try {
       await apiClient.post("/auth/toggle-2fa", { enabled: !enabled });
-      setEnabled(v => !v);
+      setEnabled((prev: boolean | null) => prev !== null ? !prev : prev);
     } catch {
       setError("Greška pri promeni podešavanja");
     } finally { setLoading(false); }
   };
 
   const toggleEl = (
-    <button
-      onClick={toggle}
-      disabled={enabled === null || loading}
-      className="relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 focus:outline-none"
+    <div
+      className="relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200"
       style={{
         background: enabled ? "var(--s-accent)" : "var(--s-border)",
         opacity: enabled === null || loading ? 0.5 : 1,
+        cursor: enabled === null || loading ? "not-allowed" : "pointer",
       }}
     >
       <span
         className="inline-block w-4 h-4 rounded-full bg-white shadow transition-transform duration-200"
         style={{ transform: enabled ? "translateX(18px)" : "translateX(2px)" }}
       />
-    </button>
+    </div>
   );
 
   return (
@@ -215,6 +215,7 @@ function TwoFactorRow() {
         desc="Svaki put pri prijavi biće poslat verifikacioni kod na vaš email. Ako mail servis nije dostupan, kod se preskače."
         right={toggleEl}
         onClick={toggle}
+        disabled={enabled === null || loading}
       />
       {error && <ErrBanner msg={error} />}
     </>
