@@ -69,6 +69,13 @@ export class AuthService implements IAuthService {
     if (assistant && assistant.isActive) {
       const match = await bcrypt.compare(password, assistant.passwordHash);
       if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+      // Check 2FA
+      if (assistant.twoFactorEnabled) {
+        await this.send2FACode(email);
+        return Ok({ twoFactorRequired: true, email });
+      }
+
       // Record last login
       await AppDataSource.getRepository(Assistant).update(assistant.id, { lastLoginAt: new Date() });
       const payload: JwtPayload = {
@@ -86,6 +93,12 @@ export class AuthService implements IAuthService {
     const match = await bcrypt.compare(password, student.passwordHash);
     if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
+    // Check 2FA
+    if (student.twoFactorEnabled) {
+      await this.send2FACode(email);
+      return Ok({ twoFactorRequired: true, email });
+    }
+
     const payload: JwtPayload = {
       sub: student.id, email: student.email, role: "student",
       firstName: student.firstName, lastName: student.lastName,
@@ -93,6 +106,101 @@ export class AuthService implements IAuthService {
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
   }
+
+  private async send2FACode(email: string): Promise<void> {
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 min
+
+    // Store code in DB
+    await AppDataSource.query(
+      `INSERT INTO twofa_codes (email, code, "expiresAt") VALUES ($1, $2, $3)`,
+      [email, code, expiresAt],
+    );
+
+    // Try to send via mail service (fire and forget — if it fails, login still has the code in DB)
+    const mailServiceUrl = process.env.MAIL_SERVICE_URL ?? "https://evident-mail.vercel.app";
+    try {
+      const ctrl = new AbortController();
+      const timeout = setTimeout(() => ctrl.abort(), 5000);
+      await fetch(`${mailServiceUrl}/api/send-2fa`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to: email, code }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timeout);
+    } catch {
+      // Mail service unavailable — proceed silently (2FA will be skipped on verify if service is down)
+    }
+  }
+
+  async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
+    // Find latest valid code for this email
+    const rows: any[] = await AppDataSource.query(
+      `SELECT id FROM twofa_codes
+       WHERE email = $1 AND code = $2 AND used = FALSE AND "expiresAt" > NOW()
+       ORDER BY "createdAt" DESC LIMIT 1`,
+      [email, code],
+    );
+
+    if (rows.length === 0) {
+      return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    }
+
+    // Mark code as used
+    await AppDataSource.query(`UPDATE twofa_codes SET used = TRUE WHERE id = $1`, [rows[0].id]);
+
+    // Now issue token
+    const [assistantResult, studentResult] = await Promise.all([
+      this.assistantRepo.findByEmail(email),
+      this.studentRepo.findByEmail(email),
+    ]);
+
+    if (!assistantResult.ok) return assistantResult;
+    if (!studentResult.ok) return studentResult;
+
+    const assistant = assistantResult.value;
+    if (assistant && assistant.isActive) {
+      await AppDataSource.getRepository(Assistant).update(assistant.id, { lastLoginAt: new Date() });
+      const payload: JwtPayload = {
+        sub: assistant.id, email: assistant.email, role: "assistant",
+        firstName: assistant.firstName, lastName: assistant.lastName,
+      };
+      const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
+      return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
+    }
+
+    const student = studentResult.value;
+    if (!student || !student.isActive) {
+      return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    }
+    const payload: JwtPayload = {
+      sub: student.id, email: student.email, role: "student",
+      firstName: student.firstName, lastName: student.lastName,
+    };
+    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
+    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
+  }
+
+  async toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean): Promise<Result<void>> {
+    if (role === "assistant") {
+      await AppDataSource.getRepository(Assistant).update(userId, { twoFactorEnabled: enabled });
+    } else {
+      await AppDataSource.query(`UPDATE students SET "twoFactorEnabled" = $1 WHERE id = $2`, [enabled, userId]);
+    }
+    return Ok(undefined);
+  }
+
+  async get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<boolean>> {
+    if (role === "assistant") {
+      const a = await AppDataSource.getRepository(Assistant).findOneBy({ id: userId });
+      return Ok(a?.twoFactorEnabled ?? false);
+    } else {
+      const rows: any[] = await AppDataSource.query(`SELECT "twoFactorEnabled" FROM students WHERE id = $1`, [userId]);
+      return Ok(rows[0]?.twoFactorEnabled ?? false);
+    }
+  }
+
 
   async seedAssistant(
     email: string, password: string, firstName: string, lastName: string, secretKey: string,

@@ -26,6 +26,9 @@ export class Assistant {
   @Column({ type: "timestamptz", nullable: true, default: null })
   lastLoginAt!: Date | null;
 
+  @Column({ default: false })
+  twoFactorEnabled!: boolean;
+
   @CreateDateColumn()
   createdAt!: Date;
 }

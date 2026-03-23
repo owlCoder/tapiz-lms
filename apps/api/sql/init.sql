@@ -237,3 +237,62 @@ SELECT
 FROM pg_tables t
 WHERE schemaname = 'public'
 ORDER BY tablename;
+
+-- ------------------------------------------------------------
+-- 2FA: add twoFactorEnabled columns + twofa_codes table
+-- (run separately as migration if DB already initialized)
+-- ------------------------------------------------------------
+ALTER TABLE assistants ADD COLUMN IF NOT EXISTS "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE students   ADD COLUMN IF NOT EXISTS "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT FALSE;
+
+DROP TABLE IF EXISTS twofa_codes CASCADE;
+CREATE TABLE twofa_codes (
+  id          SERIAL       PRIMARY KEY,
+  email       VARCHAR(150) NOT NULL,
+  code        VARCHAR(6)   NOT NULL,
+  "expiresAt" TIMESTAMPTZ  NOT NULL,
+  used        BOOLEAN      NOT NULL DEFAULT FALSE,
+  "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_twofa_email ON twofa_codes (email);
+
+-- ------------------------------------------------------------
+-- FORMS feature
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS form_responses   CASCADE;
+DROP TABLE IF EXISTS form_questions   CASCADE;
+DROP TABLE IF EXISTS forms            CASCADE;
+
+CREATE TABLE forms (
+  id           SERIAL        PRIMARY KEY,
+  title        VARCHAR(200)  NOT NULL,
+  description  TEXT,
+  "publicToken" VARCHAR(64)  NOT NULL UNIQUE,
+  "isActive"   BOOLEAN       NOT NULL DEFAULT TRUE,
+  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  "createdAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  "updatedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_forms_assistant  ON forms (assistant_id);
+CREATE INDEX idx_forms_token      ON forms ("publicToken");
+
+CREATE TABLE form_questions (
+  id         SERIAL        PRIMARY KEY,
+  form_id    INTEGER       NOT NULL REFERENCES forms(id) ON DELETE CASCADE,
+  label      VARCHAR(300)  NOT NULL,
+  type       VARCHAR(20)   NOT NULL DEFAULT 'text',  -- text | number | select | checkbox | radio | textarea
+  required   BOOLEAN       NOT NULL DEFAULT FALSE,
+  options    TEXT,          -- JSON array for select/radio/checkbox options
+  position   INTEGER       NOT NULL DEFAULT 0,
+  "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_form_questions_form ON form_questions (form_id);
+
+CREATE TABLE form_responses (
+  id          SERIAL       PRIMARY KEY,
+  form_id     INTEGER      NOT NULL REFERENCES forms(id) ON DELETE CASCADE,
+  answers     JSONB        NOT NULL DEFAULT '{}',
+  "submittedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ip          VARCHAR(45)
+);
+CREATE INDEX idx_form_responses_form ON form_responses (form_id);

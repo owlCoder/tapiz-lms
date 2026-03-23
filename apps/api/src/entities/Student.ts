@@ -36,6 +36,9 @@ export class Student {
   @Column({ default: true })
   isActive!: boolean;
 
+  @Column({ default: false })
+  twoFactorEnabled!: boolean;
+
   @CreateDateColumn()
   createdAt!: Date;
 

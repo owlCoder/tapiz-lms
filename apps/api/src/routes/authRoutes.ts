@@ -33,6 +33,40 @@ router.post("/login", async (req: Request, res: Response, next: NextFunction) =>
   } catch (e) { next(e); }
 });
 
+router.post("/verify-2fa", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { email, code } = req.body;
+    if (!email || !code) return sendError(res, "Email i kod su obavezni", 400);
+    const result = await authService.verify2FA(email, code);
+    if (!result.ok) return sendError(res, result.error, 403);
+    res.json(result.value);
+  } catch (e) { next(e); }
+});
+
+router.get("/2fa-status", authenticate,
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const role = req.user!.role as "assistant" | "student";
+      const result = await authService.get2FAStatus(req.user!.sub, role);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ enabled: result.value });
+    } catch (e) { next(e); }
+  },
+);
+
+router.post("/toggle-2fa", authenticate,
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const { enabled } = req.body;
+      if (typeof enabled !== "boolean") return sendError(res, "enabled mora biti boolean", 400);
+      const role = req.user!.role as "assistant" | "student";
+      const result = await authService.toggle2FA(req.user!.sub, role, enabled);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
+    } catch (e) { next(e); }
+  },
+);
+
 router.post("/seed-assistant", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password, firstName, lastName, secretKey } = req.body;

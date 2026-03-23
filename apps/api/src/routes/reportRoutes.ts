@@ -20,6 +20,8 @@ interface ReportData {
     firstName: string;
     lastName: string;
     indexNumber: number;
+    smer: string;
+    enrollmentYear: number;
     attended: number;
     totalSessions: number;
     attendancePct: number;
@@ -62,17 +64,19 @@ async function buildReport(assistantId: number, periodDays: number): Promise<Rep
 
       const enrolledRows: any[] = await AppDataSource.query(
         `SELECT
-           st.id            AS "studentId",
+           st.id                AS "studentId",
            st."firstName",
            st."lastName",
            st."indexNumber",
-           COUNT(a.id)      AS "attended"
+           st."smer",
+           st."enrollmentYear",
+           COUNT(a.id)          AS "attended"
          FROM student_subjects ss
          JOIN students st ON st.id = ss.student_id
          LEFT JOIN attendances a ON a.student_id = st.id
            AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = $1)
          WHERE ss.subject_id = $1
-         GROUP BY st.id, st."firstName", st."lastName", st."indexNumber"
+         GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
          ORDER BY COUNT(a.id) ASC`,
         [subject.id],
       );
@@ -93,6 +97,8 @@ async function buildReport(assistantId: number, periodDays: number): Promise<Rep
             firstName: s.firstName,
             lastName: s.lastName,
             indexNumber: parseInt(s.indexNumber),
+            smer: s.smer,
+            enrollmentYear: parseInt(s.enrollmentYear),
             attended,
             totalSessions,
             attendancePct,
