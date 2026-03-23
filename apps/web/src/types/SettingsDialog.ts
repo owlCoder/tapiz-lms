@@ -1,0 +1,21 @@
+export type Section = "appearance" | "account" | "about";
+export type PwView = "menu" | "form" | "success";
+
+export interface AssistantProfile {
+  email: string;
+  firstName: string;
+  lastName: string;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface ProfileCardProps {
+  initials: string;
+  displayName: string;
+  roleLabel: string;
+  displayEmail: string;
+  lastLoginAt: string | null;
+  createdAt: string | null;
+  isActive: boolean;
+  isAssistant: boolean;
+}
