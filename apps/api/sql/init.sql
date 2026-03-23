@@ -17,6 +17,9 @@
 --       → student_subjects   (student_id)
 --       → attendances        (student_id)
 --       → notifications      (student_id)
+--     → forms                (assistant_id)
+--       → form_questions     (form_id)
+--       → form_responses     (form_id)
 --
 -- Pokretanje: psql -U <user> -d <dbname> -f init.sql
 -- ============================================================
@@ -24,31 +27,36 @@
 -- ------------------------------------------------------------
 -- DROP — obrnuti redosled zbog FK zavisnosti
 -- ------------------------------------------------------------
-DROP TABLE IF EXISTS score_cells         CASCADE;
-DROP TABLE IF EXISTS score_rows          CASCADE;
-DROP TABLE IF EXISTS score_columns       CASCADE;
-DROP TABLE IF EXISTS score_sheets        CASCADE;
-DROP TABLE IF EXISTS notifications       CASCADE;
-DROP TABLE IF EXISTS subject_assistants  CASCADE;
-DROP TABLE IF EXISTS student_subjects    CASCADE;
-DROP TABLE IF EXISTS attendances         CASCADE;
-DROP TABLE IF EXISTS sessions            CASCADE;
-DROP TABLE IF EXISTS subjects            CASCADE;
-DROP TABLE IF EXISTS students            CASCADE;
-DROP TABLE IF EXISTS assistants          CASCADE;
+DROP TABLE IF EXISTS form_responses   CASCADE;
+DROP TABLE IF EXISTS form_questions   CASCADE;
+DROP TABLE IF EXISTS forms            CASCADE;
+DROP TABLE IF EXISTS twofa_codes      CASCADE;
+DROP TABLE IF EXISTS score_cells      CASCADE;
+DROP TABLE IF EXISTS score_rows       CASCADE;
+DROP TABLE IF EXISTS score_columns    CASCADE;
+DROP TABLE IF EXISTS score_sheets     CASCADE;
+DROP TABLE IF EXISTS notifications    CASCADE;
+DROP TABLE IF EXISTS subject_assistants CASCADE;
+DROP TABLE IF EXISTS student_subjects CASCADE;
+DROP TABLE IF EXISTS attendances      CASCADE;
+DROP TABLE IF EXISTS sessions         CASCADE;
+DROP TABLE IF EXISTS subjects         CASCADE;
+DROP TABLE IF EXISTS students         CASCADE;
+DROP TABLE IF EXISTS assistants       CASCADE;
 
 -- ------------------------------------------------------------
 -- 1. assistants
 -- ------------------------------------------------------------
 CREATE TABLE assistants (
-  id             SERIAL        PRIMARY KEY,
-  email          VARCHAR(150)  NOT NULL UNIQUE,
-  "passwordHash" TEXT          NOT NULL,
-  "firstName"    VARCHAR(100)  NOT NULL,
-  "lastName"     VARCHAR(100)  NOT NULL DEFAULT '',
-  "isActive"     BOOLEAN       NOT NULL DEFAULT TRUE,
-  "lastLoginAt"  TIMESTAMPTZ            DEFAULT NULL,
-  "createdAt"    TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  id                SERIAL        PRIMARY KEY,
+  email             VARCHAR(150)  NOT NULL UNIQUE,
+  "passwordHash"    TEXT          NOT NULL,
+  "firstName"       VARCHAR(100)  NOT NULL,
+  "lastName"        VARCHAR(100)  NOT NULL DEFAULT '',
+  "isActive"        BOOLEAN       NOT NULL DEFAULT TRUE,
+  "twoFactorEnabled" BOOLEAN      NOT NULL DEFAULT FALSE,
+  "lastLoginAt"     TIMESTAMPTZ   DEFAULT NULL,
+  "createdAt"       TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_assistants_email ON assistants (email);
@@ -86,16 +94,17 @@ CREATE INDEX idx_subject_assistants_assistant ON subject_assistants (assistant_i
 -- 4. students
 -- ------------------------------------------------------------
 CREATE TABLE students (
-  id               SERIAL        PRIMARY KEY,
-  smer             VARCHAR(10)   NOT NULL DEFAULT 'PR',
-  "indexNumber"    INTEGER       NOT NULL UNIQUE,
-  "enrollmentYear" INTEGER       NOT NULL,
-  "lastName"       VARCHAR(100)  NOT NULL,
-  "firstName"      VARCHAR(100)  NOT NULL,
-  email            VARCHAR(150)  NOT NULL UNIQUE,
-  "passwordHash"   TEXT          NOT NULL,
-  "isActive"       BOOLEAN       NOT NULL DEFAULT TRUE,
-  "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  id                SERIAL        PRIMARY KEY,
+  smer              VARCHAR(10)   NOT NULL DEFAULT 'PR',
+  "indexNumber"     INTEGER       NOT NULL UNIQUE,
+  "enrollmentYear"  INTEGER       NOT NULL,
+  "lastName"        VARCHAR(100)  NOT NULL,
+  "firstName"       VARCHAR(100)  NOT NULL,
+  email             VARCHAR(150)  NOT NULL UNIQUE,
+  "passwordHash"    TEXT          NOT NULL,
+  "isActive"        BOOLEAN       NOT NULL DEFAULT TRUE,
+  "twoFactorEnabled" BOOLEAN      NOT NULL DEFAULT FALSE,
+  "createdAt"       TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_students_email        ON students (email);
@@ -227,25 +236,8 @@ CREATE INDEX idx_score_cells_row    ON score_cells (row_id);
 CREATE INDEX idx_score_cells_column ON score_cells (column_id);
 
 -- ------------------------------------------------------------
--- Provera — lista tabela sa brojem kolona
+-- 13. twofa_codes (2FA kodovi)
 -- ------------------------------------------------------------
-SELECT
-  tablename,
-  (SELECT COUNT(*)
-   FROM information_schema.columns
-   WHERE table_name = t.tablename AND table_schema = 'public') AS broj_kolona
-FROM pg_tables t
-WHERE schemaname = 'public'
-ORDER BY tablename;
-
--- ------------------------------------------------------------
--- 2FA: add twoFactorEnabled columns + twofa_codes table
--- (run separately as migration if DB already initialized)
--- ------------------------------------------------------------
-ALTER TABLE assistants ADD COLUMN IF NOT EXISTS "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT FALSE;
-ALTER TABLE students   ADD COLUMN IF NOT EXISTS "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT FALSE;
-
-DROP TABLE IF EXISTS twofa_codes CASCADE;
 CREATE TABLE twofa_codes (
   id          SERIAL       PRIMARY KEY,
   email       VARCHAR(150) NOT NULL,
@@ -254,15 +246,12 @@ CREATE TABLE twofa_codes (
   used        BOOLEAN      NOT NULL DEFAULT FALSE,
   "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
 CREATE INDEX idx_twofa_email ON twofa_codes (email);
 
 -- ------------------------------------------------------------
--- FORMS feature
+-- 14. forms (Forme za prikupljanje podataka)
 -- ------------------------------------------------------------
-DROP TABLE IF EXISTS form_responses   CASCADE;
-DROP TABLE IF EXISTS form_questions   CASCADE;
-DROP TABLE IF EXISTS forms            CASCADE;
-
 CREATE TABLE forms (
   id           SERIAL        PRIMARY KEY,
   title        VARCHAR(200)  NOT NULL,
@@ -273,9 +262,13 @@ CREATE TABLE forms (
   "createdAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
-CREATE INDEX idx_forms_assistant  ON forms (assistant_id);
-CREATE INDEX idx_forms_token      ON forms ("publicToken");
 
+CREATE INDEX idx_forms_assistant ON forms (assistant_id);
+CREATE INDEX idx_forms_token     ON forms ("publicToken");
+
+-- ------------------------------------------------------------
+-- 15. form_questions (Pitanja u formama)
+-- ------------------------------------------------------------
 CREATE TABLE form_questions (
   id         SERIAL        PRIMARY KEY,
   form_id    INTEGER       NOT NULL REFERENCES forms(id) ON DELETE CASCADE,
@@ -286,8 +279,12 @@ CREATE TABLE form_questions (
   position   INTEGER       NOT NULL DEFAULT 0,
   "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
 CREATE INDEX idx_form_questions_form ON form_questions (form_id);
 
+-- ------------------------------------------------------------
+-- 16. form_responses (Odgovori na forme)
+-- ------------------------------------------------------------
 CREATE TABLE form_responses (
   id          SERIAL       PRIMARY KEY,
   form_id     INTEGER      NOT NULL REFERENCES forms(id) ON DELETE CASCADE,
@@ -295,4 +292,17 @@ CREATE TABLE form_responses (
   "submittedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   ip          VARCHAR(45)
 );
+
 CREATE INDEX idx_form_responses_form ON form_responses (form_id);
+
+-- ------------------------------------------------------------
+-- Provera — lista tabela sa brojem kolona
+-- ------------------------------------------------------------
+SELECT
+  tablename,
+  (SELECT COUNT(*)
+   FROM information_schema.columns
+   WHERE table_name = t.tablename AND table_schema = 'public') AS broj_kolona
+FROM pg_tables t
+WHERE schemaname = 'public'
+ORDER BY tablename;
