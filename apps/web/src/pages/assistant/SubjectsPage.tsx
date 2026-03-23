@@ -79,7 +79,7 @@ export default function SubjectsPage() {
     try {
       await subjectService.unenrollStudent(selectedSubject.id, studentId);
       setEnrolledStudents(p => p.filter(ss => ss.student.id !== studentId));
-      showToast("Student otpisan", true);
+      showToast("Student ispisan", true);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       showToast(err.response?.data?.message ?? "Greška", false);

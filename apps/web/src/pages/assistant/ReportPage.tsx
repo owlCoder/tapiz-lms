@@ -90,10 +90,10 @@ export default function ReportPage() {
               <div className="flex items-start gap-3 px-4 py-3.5 bg-amber-50 border border-amber-200 rounded-2xl" style={{ animation: "var(--animate-scale-in)" }}>
                 <Icon.Alert size={18} className="shrink-0 mt-0.5 text-amber-500" />
                 <div>
-                  <p className="text-sm font-semibold text-amber-800">
-                    {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoračilo dozvoljeni broj izostanaka
+                  <p className="text-sm font-semibold text-yellow-600">
+                    {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoračilo dozvoljeni broj izostanaka!
                   </p>
-                  <p className="text-xs text-amber-600 mt-0.5">Predmeti sa ugroženim studentima su automatski otvoreni ispod.</p>
+                  <p className="text-xs text-amber-600 mt-0.5">Predmeti sa rizičnim studentima su automatski prikazani ispod.</p>
                 </div>
               </div>
             )}

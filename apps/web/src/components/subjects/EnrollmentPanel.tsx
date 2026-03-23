@@ -4,6 +4,7 @@ import type { StudentSubject } from "../../models/StudentSubject";
 import { Spinner } from "../ui/Spinner";
 import { Pagination } from "../shared/Pagination";
 import { UserPlusIcon, UserMinusIcon } from "../icons/ActionIcons";
+import { useTheme } from "../../hooks/useTheme";
 
 const STUDENTS_PER_PAGE = 10;
 
@@ -45,7 +46,7 @@ function SmerFilterBar({ smers, active, onToggle }: { smers: string[]; active: S
           <button
             key={s}
             onClick={() => onToggle(s)}
-            className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-all ${isActive ? `${bg} ${text} border-transparent` : "bg-white text-gray-400 border-gray-200 hover:border-gray-300"}`}
+            className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-all ${isActive ? `${bg} ${text} border-transparent` : "bg-white text-gray-400 border-gray-500 hover:border-gray-300"}`}
           >
             {s}
           </button>
@@ -67,6 +68,7 @@ export function EnrollmentPanel({
   // Unique smers
   const availableSmers = useMemo(() => [...new Set(availableStudents.map(s => s.smer))].sort(), [availableStudents]);
   const enrolledSmers  = useMemo(() => [...new Set(enrolledStudents.map(ss => ss.student.smer))].sort(), [enrolledStudents]);
+  const { theme } = useTheme();
 
   const toggleAvailableSmer = (s: string) => {
     setAvailableFilterSmers(prev => {
@@ -117,8 +119,7 @@ export function EnrollmentPanel({
           </p>
         ) : (
           <>
-            <div className="divide-y divide-gray-50">
-              {availablePageStudents.map((s) => {
+            <div className={`divide-y ${theme === "dark" ? " divide-gray-700" : " divide-gray-200"}`}>              {availablePageStudents.map((s) => {
                 const { bg, text } = smerStyle(s.smer);
                 return (
                   <div key={s.id} className="flex items-center justify-between py-2.5">
@@ -158,7 +159,7 @@ export function EnrollmentPanel({
           </p>
         ) : (
           <>
-            <div className="divide-y divide-gray-50">
+            <div className={`divide-y ${theme === "dark" ? " divide-gray-700" : " divide-gray-200"}`}>
               {enrolledPageStudents.map((ss) => {
                 const { bg, text } = smerStyle(ss.student.smer);
                 return (
@@ -171,7 +172,7 @@ export function EnrollmentPanel({
                     <button onClick={() => onUnenroll(ss.student.id)} disabled={enrollLoading === ss.student.id}
                       className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
                       {enrollLoading === ss.student.id ? <Spinner size={12} /> : <UserMinusIcon />}
-                      <span>Otpiši</span>
+                      <span>Ispiši</span>
                     </button>
                   </div>
                 );

@@ -5,6 +5,7 @@ import {
 } from "chart.js";
 import type { SubjectReport } from "../../services/reportService";
 import * as Icon from "../icons";
+import { useTheme } from "../../hooks/useTheme";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -44,13 +45,14 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
   const atRiskCount = report.studentsAtRisk.length;
   const thresholdExceeded = report.studentsAtRisk.filter((s) => s.remainingAllowed < 0).length;
   const nearLimit = atRiskCount - thresholdExceeded;
+  const { theme } = useTheme();
 
   return (
     <div className="card overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
       <button onClick={onToggle} className="w-full flex items-center justify-between text-left gap-4 group">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center shrink-0">
-            <span className="text-xs font-bold text-primary-700">{report.subjectCode}</span>
+          <div className="p-2 bg-primary-800/90 rounded-xl flex items-center justify-center shrink-0">
+            <span className={`text-xs font-bold text-gray-700 ${theme === "dark" ? "text-primary-800" : "text-white"} `}>{report.subjectCode}</span>
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName}</p>
@@ -93,7 +95,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
           {report.sessionAttendance.length > 0 && (
             <div>
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                Trend odaziva po terminu
+                Trend odziva po terminu
                 <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ {attendanceRequired}% · žuto ispod praga</span>
               </p>
               <TrendMini report={report} />
@@ -102,7 +104,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
 
           {report.lowestSessions.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Termini sa najnižim odazivom</p>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
               <div className="flex flex-wrap gap-2">
                 {report.lowestSessions.map((s) => (
                   <div key={s.sessionNumber} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">

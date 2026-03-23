@@ -95,7 +95,7 @@ export default function ScoreSheetsPage() {
       if (!r.ok) throw new Error();
       const url = URL.createObjectURL(await r.blob()); const a = document.createElement("a"); a.href = url; a.download = `${sheet.name}_${sheet.academicYear}.xlsx`; a.click(); URL.revokeObjectURL(url);
       showToast("Excel fajl je preuzet.", true);
-    } catch { showToast("Greška pri izvozu u Excel.", false); }
+    } catch { showToast("Greška pri izvozu u Excel! Proverite vezu sa Evident-API servisom.", false); }
   };
 
   const visibleCols = sheet?.columns.filter(c => !c.isHidden) ?? [];
@@ -115,7 +115,7 @@ export default function ScoreSheetsPage() {
           action={<div className="flex items-center gap-2 flex-wrap">
             {sheet && (<>
               <button onClick={handleExcelExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-all active:scale-95"><Icon.Download size={14} />Excel</button>
-              <button onClick={async () => { if (!sheet) return; try { await exportScoreSheetPdf(sheet, PDF_API); showToast("PDF preuzet.", true); } catch { showToast("Greška pri izvozu.", false); } }} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95"><Icon.FileText size={14} />PDF</button>
+              <button onClick={async () => { if (!sheet) return; try { await exportScoreSheetPdf(sheet, PDF_API); showToast("PDF preuzet.", true); } catch { showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false); } }} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95"><Icon.FileText size={14} />PDF</button>
               <button onClick={() => setShowTransfer(true)} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all active:scale-95"><Icon.Repeat size={14} />Prenos poena</button>
             </>)}
             <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />

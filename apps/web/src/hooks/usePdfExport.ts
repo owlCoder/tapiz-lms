@@ -34,9 +34,8 @@ export function usePdfExport() {
     try {
       const filename = `statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
       await callPdfApi("stats", { stats, matrix, subject }, filename);
-    } catch (err) {
-      console.error("PDF export error:", err);
-      alert("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
+    } catch {
+      console.error("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
     }
   }, []);
 
@@ -47,9 +46,8 @@ export function usePdfExport() {
     try {
       const filename = `prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
       await callPdfApi("attendances", { attendances, subject }, filename);
-    } catch (err) {
-      console.error("PDF export error:", err);
-      alert("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
+    } catch {
+      console.error("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
     }
   }, []);
 
