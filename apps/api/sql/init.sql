@@ -17,6 +17,9 @@
 --       → student_subjects   (student_id)
 --       → attendances        (student_id)
 --       → notifications      (student_id)
+--
+-- Pokretanje: psql -U <user> -d <dbname> -f init.sql
+-- ============================================================
 
 -- ------------------------------------------------------------
 -- DROP — obrnuti redosled zbog FK zavisnosti
@@ -44,6 +47,7 @@ CREATE TABLE assistants (
   "firstName"    VARCHAR(100)  NOT NULL,
   "lastName"     VARCHAR(100)  NOT NULL DEFAULT '',
   "isActive"     BOOLEAN       NOT NULL DEFAULT TRUE,
+  "lastLoginAt"  TIMESTAMPTZ            DEFAULT NULL,
   "createdAt"    TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
@@ -145,7 +149,7 @@ CREATE INDEX idx_student_subjects_student_id ON student_subjects (student_id);
 CREATE INDEX idx_student_subjects_subject_id ON student_subjects (subject_id);
 
 -- ------------------------------------------------------------
--- 8. notifications — in-app upozorenja za studente
+-- 8. notifications
 -- ------------------------------------------------------------
 CREATE TABLE notifications (
   id          SERIAL      PRIMARY KEY,
@@ -161,7 +165,7 @@ CREATE INDEX idx_notifications_student_id ON notifications (student_id);
 CREATE INDEX idx_notifications_unread     ON notifications (student_id, "isRead");
 
 -- ------------------------------------------------------------
--- 9. score_sheets — tabele poena
+-- 9. score_sheets
 -- ------------------------------------------------------------
 CREATE TABLE score_sheets (
   id             SERIAL        PRIMARY KEY,
@@ -233,6 +237,3 @@ SELECT
 FROM pg_tables t
 WHERE schemaname = 'public'
 ORDER BY tablename;
-
--- Migration: add lastLoginAt to assistants (run if column missing)
-ALTER TABLE assistants ADD COLUMN IF NOT EXISTS "lastLoginAt" TIMESTAMPTZ DEFAULT NULL;
