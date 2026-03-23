@@ -417,22 +417,33 @@ function AboutSection() {
   );
   return (
     <div 
-      className="ev-about-content text-sm leading-relaxed overflow-x-auto"
+      className="ev-about-content"
       style={{ 
-        color: "var(--s-text-soft)",
-        maxWidth: "100%",
-        wordBreak: "break-word",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
       }}
     >
       <div 
-        className="mx-auto"
+        className="ev-about-scroll"
         style={{ 
-          maxWidth: "min(100%, 48rem)", // 48rem = 768px
-          marginLeft: "auto",
-          marginRight: "auto",
+          flex: 1,
+          overflowY: "auto",
+          overflowX: "hidden",
+          paddingRight: "4px",
         }}
       >
-        <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />
+        <div 
+          className="ev-about-inner"
+          style={{ 
+            maxWidth: "min(100%, 48rem)",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}
+        >
+          <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />
+        </div>
       </div>
     </div>
   );
