@@ -124,10 +124,10 @@ export class AuthService implements IAuthService {
     );
 
     // Try to send via mail service (fire and forget — if it fails, login still has the code in DB)
-    const mailServiceUrl = process.env.MAIL_SERVICE_URL ?? "https://evident-mail.vercel.app";
+    const mailServiceUrl = process.env.MAIL_SERVICE_URL ?? "https://evident-mail-service.vercel.app";
     try {
       const ctrl = new AbortController();
-      const timeout = setTimeout(() => ctrl.abort(), 5000);
+      const timeout = setTimeout(() => ctrl.abort(), 15000);
       await fetch(`${mailServiceUrl}/api/send-2fa`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
