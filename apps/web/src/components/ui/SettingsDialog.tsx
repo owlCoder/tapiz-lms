@@ -151,6 +151,61 @@ function AppearanceSection() {
 }
 
 // ─── ACCOUNT ──────────────────────────────────────────────────────────────────
+// ─── 2FA toggle row ──────────────────────────────────────────────────────────
+function TwoFactorRow() {
+  const [enabled, setEnabled]   = useState<boolean | null>(null);
+  const [loading, setLoading]   = useState(false);
+  const [error, setError]       = useState<string | null>(null);
+
+  useEffect(() => {
+    apiClient.get<{ enabled: boolean }>("/auth/2fa-status")
+      .then(r => setEnabled(r.data.enabled))
+      .catch(() => setEnabled(false));
+  }, []);
+
+  const toggle = async () => {
+    if (enabled === null) return;
+    setLoading(true); setError(null);
+    try {
+      await apiClient.post("/auth/toggle-2fa", { enabled: !enabled });
+      setEnabled(v => !v);
+    } catch {
+      setError("Greška pri promeni podešavanja");
+    } finally { setLoading(false); }
+  };
+
+  const toggleEl = (
+    <button
+      onClick={toggle}
+      disabled={enabled === null || loading}
+      className="relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 focus:outline-none"
+      style={{
+        background: enabled ? "var(--s-accent)" : "var(--s-border)",
+        opacity: enabled === null || loading ? 0.5 : 1,
+      }}
+    >
+      <span
+        className="inline-block w-4 h-4 rounded-full bg-white shadow transition-transform duration-200"
+        style={{ transform: enabled ? "translateX(18px)" : "translateX(2px)" }}
+      />
+    </button>
+  );
+
+  return (
+    <>
+      <SRow
+        icon=<Icon.Shield />
+        label="Dvofaktorska autentifikacija"
+        desc="Svaki put pri prijavi biće poslat verifikacioni kod na vaš email. Ako mail servis nije dostupan, kod se preskače."
+        right={toggleEl}
+        onClick={toggle}
+      />
+      {error && <ErrBanner msg={error} />}
+    </>
+  );
+}
+
+// ─── ACCOUNT ─────────────────────────────────────────────────────────────────
 function AccountSection() {
   const { user } = useAuth();
   const isAssistant = user?.role === "assistant";
@@ -344,6 +399,7 @@ function AccountSection() {
         desc="Ažuriraj lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom znakova."
         onClick={() => { resetPwForm(); setPwView("form"); }}
       />
+      <TwoFactorRow />
 
       {/* Danger zone — both roles */}
       <SDivider />

@@ -21,6 +21,10 @@ const StatsPage       = lazy(() => import("./pages/assistant/StatsPage"));
 const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
 const ReportPage      = lazy(() => import("./pages/assistant/ReportPage"));
+const FormsPage       = lazy(() => import("./pages/assistant/FormsPage"));
+
+// Public
+const PublicFormPage = lazy(() => import("./pages/public/PublicFormPage"));
 
 function PageLoader() {
   return (
@@ -44,6 +48,9 @@ export default function App() {
         <Route path="/login"    element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
+        {/* Public form — no auth */}
+        <Route path="/forms/:token" element={<PublicFormPage />} />
+
         {/* Student */}
         <Route path="/dashboard"      element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
         <Route path="/dashboard/scan" element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
@@ -57,6 +64,7 @@ export default function App() {
         <Route path="/assistant/score-sheets" element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
         <Route path="/assistant/reports"      element={<ProtectedRoute requiredRole="assistant"><ReportPage /></ProtectedRoute>} />
         <Route path="/assistant/qr"           element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
+        <Route path="/assistant/forms"        element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

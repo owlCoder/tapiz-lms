@@ -376,3 +376,41 @@ export const Bell = ({ size = 18, className, style }: IconProps) => (
     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
   </svg>
 );
+export const Shield = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+  </svg>
+);
+export const FormIcon = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M8 7h8M8 11h8M8 15h5" />
+  </svg>
+);
+export const Link2 = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
+export const Copy = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="9" y="9" width="13" height="13" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+);
+export const GripVertical = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <circle cx="9" cy="5" r="1" fill="currentColor" stroke="none" />
+    <circle cx="9" cy="12" r="1" fill="currentColor" stroke="none" />
+    <circle cx="9" cy="19" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="5" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="19" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+export const ChevronUp = ({ size = 15, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);

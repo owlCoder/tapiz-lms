@@ -13,20 +13,51 @@ export default function LoginPage() {
   const [loading, setLoading]   = useState(false);
   const [shake, setShake]       = useState(false);
   const [error, setError]       = useState("");
-  const { login }               = useAuth();
-  const navigate                = useNavigate();
+
+  // 2FA state
+  const [twoFactorPending, setTwoFactorPending] = useState(false);
+  const [twoFactorEmail, setTwoFactorEmail]     = useState("");
+  const [twoFactorCode, setTwoFactorCode]       = useState("");
+
+  const { login }  = useAuth();
+  const navigate   = useNavigate();
+
+  const triggerShake = (msg: string) => {
+    setError(msg);
+    setShake(true);
+    setTimeout(() => setShake(false), 450);
+  };
 
   const handleSubmit = async () => {
     setLoading(true);
     setError("");
     try {
       const res = await authService.login(email, password);
-      login(res.data.token, res.data.role, res.data.firstName, res.data.lastName);
+      if (res.data.twoFactorRequired) {
+        setTwoFactorPending(true);
+        setTwoFactorEmail(res.data.email!);
+        setLoading(false);
+        return;
+      }
+      login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(res.data.role === "assistant" ? "/assistant" : "/dashboard", { replace: true });
     } catch {
-      setError("Pogrešan email ili lozinka");
-      setShake(true);
-      setTimeout(() => setShake(false), 450);
+      triggerShake("Pogrešan email ili lozinka");
+      setLoading(false);
+    }
+  };
+
+  const handle2FASubmit = async () => {
+    if (twoFactorCode.length !== 6) { triggerShake("Unesite 6-cifreni kod"); return; }
+    setLoading(true);
+    setError("");
+    try {
+      const res = await authService.verify2FA(twoFactorEmail, twoFactorCode);
+      
+      login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
+      navigate(res.data.role === "assistant" ? "/assistant" : "/dashboard", { replace: true });
+    } catch {
+      triggerShake("Pogrešan ili istekao kod");
       setLoading(false);
     }
   };
@@ -70,66 +101,129 @@ export default function LoginPage() {
         </div>
 
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodošli nazad</h1>
-            <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
-          </div>
-
-          <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
-            {error && (
-              <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
-                <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
-                {error}
+          {!twoFactorPending ? (
+            <>
+              <div className="mb-8">
+                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodošli nazad</h1>
+                <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
               </div>
-            )}
 
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-              <label className="label">Email adresa</label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Mail /></span>
-                <input type="email" className="input-field pl-10" placeholder="prezime.pr.1.2026@uns.ac.rs"
-                  value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
-                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                  required autoComplete="email" />
+              <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
+                {error && (
+                  <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
+                    <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
+                    {error}
+                  </div>
+                )}
+
+                <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
+                  <label className="label">Email adresa</label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Mail /></span>
+                    <input type="email" className="input-field pl-10" placeholder="prezime.pr.1.2026@uns.ac.rs"
+                      value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
+                      onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+                      required autoComplete="email" />
+                  </div>
+                </div>
+
+                <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
+                  <label className="label">Lozinka</label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
+                    <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="••••••••"
+                      value={password} onChange={(e) => { setPassword(e.target.value); if (error) setError(""); }}
+                      onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+                      required autoComplete="current-password" />
+                    <button type="button" onClick={() => setShowPw((v) => !v)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
+                      {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
+                    </button>
+                  </div>
+                </div>
+
+                <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "290ms" }}>
+                  <Button
+                    variant="primary"
+                    fullWidth
+                    size="lg"
+                    onClick={handleSubmit}
+                    loading={loading}
+                    icon={<Icon.Lock size={15} />}
+                    iconRight={!loading ? <Icon.ArrowRight size={15} /> : undefined}
+                  >
+                    {loading ? "Prijavljivanje..." : "Prijava"}
+                  </Button>
+                </div>
               </div>
-            </div>
 
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-              <label className="label">Lozinka</label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
-                <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="••••••••"
-                  value={password} onChange={(e) => { setPassword(e.target.value); if (error) setError(""); }}
-                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                  required autoComplete="current-password" />
-                <button type="button" onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-                  {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
+              <p className="mt-6 text-center text-sm text-gray-400" style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}>
+                Nemate nalog?{" "}
+                <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">Registrujte se</Link>
+              </p>
+            </>
+          ) : (
+            /* ── 2FA Step ── */
+            <>
+              <div className="mb-8">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+                  style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
+                  <Icon.Lock size={20} className="text-white" />
+                </div>
+                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dvofaktorska provera</h1>
+                <p className="text-gray-400 mt-1 text-sm">
+                  Poslali smo 6-cifreni kod na <strong className="text-gray-600">{twoFactorEmail}</strong>. Kod važi 15 minuta.
+                </p>
+              </div>
+
+              <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
+                {error && (
+                  <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
+                    <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
+                    {error}
+                  </div>
+                )}
+
+                <div>
+                  <label className="label">Verifikacioni kod</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={6}
+                    className="input-field text-center text-2xl font-mono tracking-[0.4em] letter-spacing-widest"
+                    placeholder="000000"
+                    value={twoFactorCode}
+                    onChange={(e) => { setTwoFactorCode(e.target.value.replace(/\D/g, "").slice(0, 6)); if (error) setError(""); }}
+                    onKeyDown={(e) => e.key === "Enter" && handle2FASubmit()}
+                    autoFocus
+                  />
+                </div>
+
+                <Button
+                  variant="primary"
+                  fullWidth
+                  size="lg"
+                  onClick={handle2FASubmit}
+                  loading={loading}
+                  icon={<Icon.Check size={15} />}
+                >
+                  {loading ? "Proveravanje..." : "Potvrdi kod"}
+                </Button>
+
+                <button
+                  onClick={() => { setTwoFactorPending(false); setTwoFactorCode(""); setError(""); }}
+                  className="w-full text-center text-sm text-gray-400 hover:text-gray-600 transition-colors mt-2"
+                >
+                  ← Nazad na prijavu
                 </button>
               </div>
-            </div>
-
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "290ms" }}>
-              <Button
-                variant="primary"
-                fullWidth
-                size="lg"
-                onClick={handleSubmit}
-                loading={loading}
-                icon={<Icon.Lock size={15} />}
-                iconRight={!loading ? <Icon.ArrowRight size={15} /> : undefined}
-              >
-                {loading ? "Prijavljivanje..." : "Prijava"}
-              </Button>
-            </div>
-          </div>
-
-          <p className="mt-6 text-center text-sm text-gray-400" style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}>
-            Nemate nalog?{" "}
-            <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">Registrujte se</Link>
-          </p>
+            </>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+

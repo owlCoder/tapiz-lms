@@ -1,0 +1,243 @@
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { formService, type Form, type FormQuestion } from "../../services/formService";
+import { Button } from "../../components/ui/Button";
+import { Spinner } from "../../components/ui/Spinner";
+import * as Icon from "../../components/icons";
+
+type Answers = Record<string, string | string[]>;
+
+export default function PublicFormPage() {
+  const { token }           = useParams<{ token: string }>();
+  const [form, setForm]     = useState<Form | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const [answers, setAnswers] = useState<Answers>({});
+  const [errors, setErrors]  = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted]   = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    if (!token) { setNotFound(true); setLoading(false); return; }
+    formService.getPublic(token)
+      .then(r => setForm(r.data))
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false));
+  }, [token]);
+
+  const setAnswer = (qId: number, val: string | string[]) => {
+    setAnswers(a => ({ ...a, [qId]: val }));
+    if (errors[qId]) setErrors(e => { const n = { ...e }; delete n[qId]; return n; });
+  };
+
+  const toggleCheckbox = (qId: number, opt: string) => {
+    const current = (answers[qId] as string[] | undefined) ?? [];
+    const next = current.includes(opt)
+      ? current.filter(x => x !== opt)
+      : [...current, opt];
+    setAnswer(qId, next);
+  };
+
+  const validate = () => {
+    if (!form) return false;
+    const errs: Record<string, string> = {};
+    for (const q of form.questions ?? []) {
+      if (!q.required) continue;
+      const v = answers[q.id!];
+      if (!v || (Array.isArray(v) ? v.length === 0 : v.trim() === "")) {
+        errs[q.id!] = "Ovo polje je obavezno";
+      }
+    }
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const handleSubmit = async () => {
+    if (!validate() || !token) return;
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await formService.submitPublic(token, answers);
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Greška pri slanju odgovora. Pokušajte ponovo.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <Spinner size={32} className="text-primary-600" />
+    </div>
+  );
+
+  if (notFound) return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="text-center">
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
+          style={{ background: "linear-gradient(135deg, #e0eeff, #c7dcff)" }}>
+          <Icon.Alert size={28} className="text-primary-600" />
+        </div>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Forma nije dostupna</h1>
+        <p className="text-gray-400 text-sm">Ova forma ne postoji ili je deaktivirana.</p>
+      </div>
+    </div>
+  );
+
+  if (submitted) return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
+        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+          style={{ background: "rgba(34,197,94,0.12)" }}>
+          <Icon.Check size={32} className="text-emerald-500" />
+        </div>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Hvala!</h1>
+        <p className="text-gray-400 text-sm">Vaš odgovor je uspešno poslat.</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-10 px-4">
+      <div className="max-w-xl mx-auto space-y-4">
+        {/* Form header card */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="h-2" style={{ background: "linear-gradient(90deg, var(--color-primary-700), var(--color-primary-500))" }} />
+          <div className="px-6 py-5">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
+                <Icon.FormIcon size={16} className="text-white" />
+              </div>
+              <div>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Evidentiraj · Forma</p>
+              </div>
+            </div>
+            <h1 className="text-xl font-bold text-gray-900">{form!.title}</h1>
+            {form!.description && (
+              <p className="text-sm text-gray-500 mt-1.5 leading-relaxed">{form!.description}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Questions */}
+        {(form!.questions ?? []).map((q: FormQuestion, idx) => (
+          <div key={q.id ?? idx} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
+            <label className="block">
+              <span className="text-sm font-semibold text-gray-800">
+                {idx + 1}. {q.label}
+                {q.required && <span className="text-red-500 ml-1">*</span>}
+              </span>
+            </label>
+
+            {q.type === "text" && (
+              <input
+                className="input-field w-full"
+                placeholder="Vaš odgovor..."
+                value={(answers[q.id!] as string) ?? ""}
+                onChange={e => setAnswer(q.id!, e.target.value)}
+              />
+            )}
+
+            {q.type === "textarea" && (
+              <textarea
+                className="input-field w-full resize-none"
+                rows={3}
+                placeholder="Vaš odgovor..."
+                value={(answers[q.id!] as string) ?? ""}
+                onChange={e => setAnswer(q.id!, e.target.value)}
+              />
+            )}
+
+            {q.type === "number" && (
+              <input
+                type="number"
+                className="input-field w-full"
+                placeholder="0"
+                value={(answers[q.id!] as string) ?? ""}
+                onChange={e => setAnswer(q.id!, e.target.value)}
+              />
+            )}
+
+            {q.type === "select" && (
+              <select
+                className="input-field w-full"
+                value={(answers[q.id!] as string) ?? ""}
+                onChange={e => setAnswer(q.id!, e.target.value)}
+              >
+                <option value="">— Izaberite opciju —</option>
+                {q.options.map((opt, i) => (
+                  <option key={i} value={opt}>{opt}</option>
+                ))}
+              </select>
+            )}
+
+            {q.type === "radio" && (
+              <div className="space-y-2">
+                {q.options.map((opt, i) => (
+                  <label key={i} className="flex items-center gap-2.5 cursor-pointer group">
+                    <input
+                      type="radio"
+                      name={`q_${q.id}`}
+                      value={opt}
+                      checked={(answers[q.id!] as string) === opt}
+                      onChange={() => setAnswer(q.id!, opt)}
+                      className="text-primary-600"
+                    />
+                    <span className="text-sm text-gray-700 group-hover:text-gray-900 transition-colors">{opt}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {q.type === "checkbox" && (
+              <div className="space-y-2">
+                {q.options.map((opt, i) => (
+                  <label key={i} className="flex items-center gap-2.5 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      checked={((answers[q.id!] as string[]) ?? []).includes(opt)}
+                      onChange={() => toggleCheckbox(q.id!, opt)}
+                      className="rounded text-primary-600"
+                    />
+                    <span className="text-sm text-gray-700 group-hover:text-gray-900 transition-colors">{opt}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {errors[q.id!] && (
+              <p className="text-xs text-red-500 flex items-center gap-1">
+                <Icon.Alert size={11} /> {errors[q.id!]}
+              </p>
+            )}
+          </div>
+        ))}
+
+        {/* Submit */}
+        {submitError && (
+          <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
+            <Icon.Alert size={14} className="shrink-0 mt-0.5" /> {submitError}
+          </div>
+        )}
+
+        <Button
+          variant="primary"
+          fullWidth
+          size="lg"
+          loading={submitting}
+          onClick={handleSubmit}
+          icon={<Icon.Check size={15} />}
+        >
+          {submitting ? "Slanje..." : "Pošalji odgovore"}
+        </Button>
+
+        <p className="text-center text-xs text-gray-300 pb-6">
+          Evidentiraj · FTN UNS
+        </p>
+      </div>
+    </div>
+  );
+}

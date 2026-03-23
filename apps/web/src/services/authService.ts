@@ -1,10 +1,12 @@
 import apiClient from "./apiClient";
 
 export interface LoginResult {
-  token: string;
-  role: string;
-  firstName: string;
-  lastName: string;
+  token?: string;
+  role?: string;
+  firstName?: string;
+  lastName?: string;
+  twoFactorRequired?: boolean;
+  email?: string;
 }
 
 export interface RegisterDto {
@@ -20,6 +22,15 @@ export interface RegisterDto {
 export const authService = {
   login: (email: string, password: string) =>
     apiClient.post<LoginResult>("/auth/login", { email, password }),
+
+  verify2FA: (email: string, code: string) =>
+    apiClient.post<LoginResult>("/auth/verify-2fa", { email, code }),
+
+  get2FAStatus: () =>
+    apiClient.get<{ enabled: boolean }>("/auth/2fa-status"),
+
+  toggle2FA: (enabled: boolean) =>
+    apiClient.post<{ message: string }>("/auth/toggle-2fa", { enabled }),
 
   register: (data: RegisterDto) =>
     apiClient.post<{ message: string }>("/auth/register", data),

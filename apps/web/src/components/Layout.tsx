@@ -27,6 +27,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
     { label: "Statistike", to: "/assistant/stats",        icon: Icons.barChart    },
     { label: "Tabele",      to: "/assistant/score-sheets", icon: Icons.table       },
     { label: "Izveštaji",  to: "/assistant/reports",      icon: Icons.report      },
+    { label: "Forme",      to: "/assistant/forms",        icon: Icons.formIcon    },
     { label: "QR Kod",     to: "/assistant/qr",           icon: Icons.qrCode      },
   ];
 

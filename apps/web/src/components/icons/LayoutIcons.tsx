@@ -19,4 +19,5 @@ export const Icons = {
   report:    <Icon.Report size={18} />,
   table:     <Icon.Table size={18} />,
   gear:      <Icon.Gear size={16} />,
+  formIcon:  <Icon.FormIcon size={18} />,
 };

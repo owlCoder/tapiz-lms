@@ -136,7 +136,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
                         <tr key={s.studentId} className="hover:bg-gray-50/70">
                           <td className="px-4 py-2.5">
                             <p className="font-medium text-gray-900 text-sm">{s.lastName} {s.firstName}</p>
-                            <p className="text-xs text-gray-400 font-mono">{s.indexNumber}</p>
+                            <p className="text-xs text-gray-400 font-mono">{s.smer} {s.indexNumber}/{s.enrollmentYear}</p>
                           </td>
                           <td className="px-3 py-2.5 text-center">
                             <span className="text-sm font-semibold text-gray-700">{s.attended}/{s.totalSessions}</span>
