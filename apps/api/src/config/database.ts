@@ -25,11 +25,13 @@ export const AppDataSource = new DataSource({
   synchronize: false,
   logging: false,
 
-  extra: {
-    max: 1,
-    min: 0,
-    idleTimeoutMillis: 5000,
+   extra: {
+    max: 1,                    // MORA biti 1 za Free plan
+    min: 0,                    // Ne drži minimalne konekcije
+    idleTimeoutMillis: 3000,   // Brzo oslobađanje idle konekcija
     connectionTimeoutMillis: 10000,
+    query_timeout: 5000,       // Timeout za upite
+    statement_timeout: 5000,   // Timeout za statemente
   },
 
   entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject, SubjectAssistant, Notification, ScoreSheet, ScoreColumn, ScoreRow, ScoreCell],
