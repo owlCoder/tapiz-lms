@@ -17,7 +17,7 @@ import * as Icon from "../../components/icons";
 import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/Session";
-import { SkeletonTable } from "../../components/ui/Skeleton";
+import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
 
 export default function AttendancesPage() {
   const [subjectId, setSubjectId]               = useState<number | null>(null);
@@ -107,15 +107,15 @@ export default function AttendancesPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader title="Prisustva" subtitle={`${attendances.length} evidentiranih prisustva`}
+        <PageHeader title="Prisustva" subtitle={loading ? "" : `${attendances.length} evidentiranih prisustva`}
           action={
             <div className="flex items-center gap-2 flex-wrap">
-              {attendances.length > 0 && selectedSubject && (
+              {!loading && attendances.length > 0 && selectedSubject && (
                 <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
                   {exporting ? "Generisanje..." : "Izvezi PDF"}
                 </Button>
               )}
-              {subjectId && (
+              {!loading && subjectId && (
                 <Button variant="primary" onClick={openAddModal} loading={loadingModal} icon={<Icon.Plus size={14} />}>
                   Dodaj prisustvo
                 </Button>
@@ -125,7 +125,7 @@ export default function AttendancesPage() {
           }
         />
 
-        {subjectId && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
+        {subjectId && !loading && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
 
         {loading ? <SkeletonTable rows={8} cols={5} /> : !subjectId ? <EmptyState message="Odaberite predmet" /> : filtered.length === 0 ? <EmptyState message="Nema evidentiranih prisustva." /> : (
           <div className="card overflow-hidden p-0">

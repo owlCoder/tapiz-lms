@@ -8,7 +8,7 @@ import { formService, type Form } from "../../services/formService";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
 import { useToast } from "../../hooks/useToast";
-import { SkeletonCard } from "../../components/ui/Skeleton";
+import { SkeletonCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
 
 type View = "list" | "builder" | "edit" | "responses";
 
@@ -106,6 +106,15 @@ export default function FormsPage() {
   return (
     <Layout>
       <div className="space-y-5">
+        {loading ? (
+          <>
+            <SkeletonPageHeader />
+            <div className="space-y-3">
+              {[0, 1, 2].map(i => <SkeletonCard key={i} className="py-6" />)}
+            </div>
+          </>
+        ) : (
+        <>
         <PageHeader
           title="Forme"
           subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
@@ -115,12 +124,7 @@ export default function FormsPage() {
             </Button>
           }
         />
-
-        {loading ? (
-          <div className="space-y-3">
-            {[0, 1, 2].map(i => <SkeletonCard key={i} className="py-6" />)}
-          </div>
-        ) : forms.length === 0 ? (
+        {forms.length === 0 ? (
           <div className="card text-center py-16 text-gray-400">
             <div className="mb-3 opacity-30 flex justify-center"><Icon.FormIcon size={44} /></div>
             <p className="text-sm font-medium">Nema formi</p>
@@ -205,6 +209,8 @@ export default function FormsPage() {
               </div>
             ))}
           </div>
+        )}
+        </>
         )}
       </div>
       

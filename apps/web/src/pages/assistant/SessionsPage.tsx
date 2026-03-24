@@ -6,7 +6,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { sessionService } from "../../services/sessionService";
 import type { Session } from "../../types";
-import { SkeletonTable } from "../../components/ui/Skeleton";
+import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
 
 export default function SessionsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -34,11 +34,13 @@ export default function SessionsPage() {
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           title="Termini"
-          subtitle={`${sessions.length} termina`}
+          subtitle={loading ? "" : `${sessions.length} termina`}
           action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}
         />
 
-        {loading ? <SkeletonTable rows={5} cols={4} /> : !subjectId ? (
+        {loading ? (
+          <SkeletonTable rows={5} cols={4} />
+        ) : !subjectId ? (
           <EmptyState message="Odaberite predmet" />
         ) : sessions.length === 0 ? (
           <EmptyState message="Nema kreiranih termina za ovaj predmet." />
