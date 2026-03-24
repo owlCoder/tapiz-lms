@@ -17,7 +17,7 @@ import * as Icon from "../../components/icons";
 import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/Session";
-import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { SkeletonTable } from "../../components/ui/Skeleton";
 
 export default function AttendancesPage() {
   const [subjectId, setSubjectId]               = useState<number | null>(null);

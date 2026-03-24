@@ -171,7 +171,6 @@ export default function SubjectsPage() {
               </div>
             )}
           </div>
-        )}
           </>
         )}
       </div>

@@ -6,7 +6,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { sessionService } from "../../services/sessionService";
 import type { Session } from "../../types";
-import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { SkeletonTable } from "../../components/ui/Skeleton";
 
 export default function SessionsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
