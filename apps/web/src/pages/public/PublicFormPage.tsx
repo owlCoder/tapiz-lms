@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { formService, type Form, type FormQuestion } from "../../services/formService";
 import { Button } from "../../components/ui/Button";
-import { Spinner } from "../../components/ui/Spinner";
+import { Skeleton } from "../../components/ui/Skeleton";
 import * as Icon from "../../components/icons";
 
 type Answers = Record<string, string | string[]>;
@@ -68,8 +68,31 @@ export default function PublicFormPage() {
   };
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Spinner size={32} className="text-primary-600" />
+    <div className="min-h-screen bg-gray-50 py-10 px-4">
+      <div className="max-w-xl mx-auto space-y-4">
+        {/* Header card skeleton */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="h-2 skeleton rounded-none" />
+          <div className="px-6 py-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <Skeleton className="w-9 h-9 rounded-xl shrink-0" />
+              <Skeleton className="h-3 w-24" />
+            </div>
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-2/3" />
+          </div>
+        </div>
+        {/* Question card skeletons */}
+        {[0, 1, 2].map(i => (
+          <div key={i} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-10 w-full rounded-lg" />
+          </div>
+        ))}
+        {/* Submit button skeleton */}
+        <Skeleton className="h-11 w-full rounded-xl" />
+      </div>
     </div>
   );
 

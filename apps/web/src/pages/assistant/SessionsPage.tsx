@@ -6,6 +6,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { sessionService } from "../../services/sessionService";
 import type { Session } from "../../types";
+import { SkeletonTable } from "../../components/ui/Skeleton";
 
 export default function SessionsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -37,7 +38,7 @@ export default function SessionsPage() {
           action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}
         />
 
-        {loading ? <EmptyState loading /> : !subjectId ? (
+        {loading ? <SkeletonTable rows={5} cols={4} /> : !subjectId ? (
           <EmptyState message="Odaberite predmet" />
         ) : sessions.length === 0 ? (
           <EmptyState message="Nema kreiranih termina za ovaj predmet." />

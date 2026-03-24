@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import * as Icon from "../../icons";
-import { Spinner } from "../../ui/Spinner";
+import { Skeleton } from "../../ui/Skeleton";
 
 export function AboutSection() {
   const [html, setHtml] = useState<string | null>(null);
@@ -15,7 +15,19 @@ export function AboutSection() {
       .finally(() => setLoading(false));
   }, []);
   
-  if (loading) return <div className="flex justify-center py-10"><Spinner /></div>;
+  if (loading) return (
+    <div className="space-y-4 py-4">
+      <Skeleton className="h-5 w-32" />
+      {[0, 1, 2].map(i => (
+        <div key={i} className="space-y-2">
+          <Skeleton className="h-4 w-48" />
+          <Skeleton className="h-3 w-full" />
+          <Skeleton className="h-3 w-5/6" />
+          <Skeleton className="h-3 w-4/6" />
+        </div>
+      ))}
+    </div>
+  );
   if (error) return (
     <div className="flex flex-col items-center gap-3 py-10" style={{ color: "var(--s-muted)" }}>
       <Icon.Info size={32} className="opacity-40" />

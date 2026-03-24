@@ -15,6 +15,7 @@ import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
+import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
 
 type PanelTab = "studenti" | "asistenti";
 
@@ -118,7 +119,19 @@ export default function SubjectsPage() {
           />
         )}
 
-        {loading ? <EmptyState loading /> : (
+        {loading ? (
+          <>
+            <SkeletonPageHeader />
+            <div className="grid md:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                {[0, 1, 2].map(i => <SkeletonSubjectCard key={i} />)}
+              </div>
+              <div className="card">
+                <div className="h-full flex items-center justify-center py-12" />
+              </div>
+            </div>
+          </>
+        ) : (
           <div className="grid md:grid-cols-2 gap-5">
             <div className="space-y-2">
               {subjects.length === 0 && <EmptyState message="Nemate kreiranih predmeta." />}

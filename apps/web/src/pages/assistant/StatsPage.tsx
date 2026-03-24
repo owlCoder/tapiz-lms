@@ -19,6 +19,7 @@ import { PerformerTable } from "../../components/stats/PerformerTable";
 import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
 import { TrendChart } from "../../components/stats/TrendChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
+import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -107,7 +108,20 @@ export default function StatsPage() {
         )}
 
         {subjectId && loading && (
-          <div className="text-center text-gray-400 py-16 card"><Spinner className="mx-auto mb-2" />Učitavanje statistika...</div>
+          <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+            <SkeletonTable rows={6} cols={5} />
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 80} />)}
+            </div>
+            <div className="card">
+              <Skeleton className="h-4 w-32 mb-4" />
+              <div className="flex items-end gap-2 h-40">
+                {[60, 80, 45, 90, 70, 55, 85, 40, 75, 65].map((h, i) => (
+                  <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </div>
+          </div>
         )}
 
         {subjectId && !loading && stats && (

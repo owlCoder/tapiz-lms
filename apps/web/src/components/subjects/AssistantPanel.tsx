@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
 import { Button } from "../ui/Button";
+import { Skeleton } from "../ui/Skeleton";
 import * as Icon from "../icons";
 
 interface AssistantPanelProps {
@@ -71,7 +72,20 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-4"><Icon.Spinner size={18} /></div>
+        <div className="space-y-2">
+          {[0, 1, 2].map(i => (
+            <div key={i} className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl">
+              <div className="flex items-center gap-3">
+                <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
+                <div className="space-y-1.5">
+                  <Skeleton className="h-3.5 w-36" />
+                  <Skeleton className="h-3 w-24" />
+                </div>
+              </div>
+              <Skeleton className="h-7 w-16 rounded-lg" />
+            </div>
+          ))}
+        </div>
       ) : (
         <div className="space-y-2">
           {assistants.map((a) => (

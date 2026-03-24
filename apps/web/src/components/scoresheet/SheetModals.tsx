@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
 import { Spinner } from "../ui/Spinner";
+import { Skeleton } from "../ui/Skeleton";
 import * as Icon from "../icons";
 import { scoreSheetService, type SheetFull, type SheetSummary } from "../../services/scoreSheetService";
 import { currentAcademicYear } from "../../helpers/scoreSheetHelpers";
@@ -114,7 +115,17 @@ export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
                   {otherSheets.map(s => <option key={s.id} value={s.id}>{s.name} ({s.academicYear})</option>)}
                 </select>
               </div>
-              {loadingSrc && <div className="text-center py-4"><Spinner className="mx-auto" /></div>}
+              {loadingSrc && (
+                <div className="space-y-2 py-2">
+                  {[0, 1, 2].map(i => (
+                    <div key={i} className="flex items-center gap-3">
+                      <Skeleton className="h-8 flex-1 rounded-lg" />
+                      <Skeleton className="h-4 w-6" />
+                      <Skeleton className="h-8 flex-1 rounded-lg" />
+                    </div>
+                  ))}
+                </div>
+              )}
               {sourceSheet && !loadingSrc && (
                 <div>
                   <p className="text-xs font-medium text-gray-600 mb-2">Mapiranje kolona</p>

@@ -13,6 +13,7 @@ import type { MyAttendance, Student, Subject } from "../../types";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
+import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/Skeleton";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
@@ -59,7 +60,9 @@ export default function StudentDashboard() {
   return (
     <Layout>
       <div className="space-y-5">
-        {!profileLoading && profile && (
+        {profileLoading ? (
+          <SkeletonBanner />
+        ) : !profileLoading && profile && (
           <div className="rounded-2xl p-5 shadow-sm text-white overflow-hidden relative" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)", animation: "var(--animate-blur-in)" }}>
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 bg-white" />
             <div className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full opacity-10 bg-white" />
@@ -78,7 +81,29 @@ export default function StudentDashboard() {
           <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full sm:w-80" />
         </div>
 
-        {loading && <div className="flex items-center justify-center h-24 text-gray-400" style={{ animation: "var(--animate-fade-in)" }}><Icon.Spinner size={18} className="mr-2" />Učitavanje...</div>}
+        {loading && (
+          <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 80} />)}
+            </div>
+            <div className="card flex flex-col sm:flex-row gap-6 items-center py-8">
+              <Skeleton className="h-32 w-32 rounded-full shrink-0" />
+              <div className="flex-1 space-y-2 w-full">
+                <Skeleton className="h-4 w-48" />
+                <Skeleton className="h-3 w-64" />
+                <Skeleton className="h-3 w-40" />
+              </div>
+            </div>
+            <div className="card">
+              <Skeleton className="h-4 w-32 mb-4" />
+              <div className="flex items-end gap-1.5 h-32">
+                {[50,70,40,85,60,75,45,90,55,65].map((h,i) => (
+                  <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         {!loading && subjectId && (
           <>

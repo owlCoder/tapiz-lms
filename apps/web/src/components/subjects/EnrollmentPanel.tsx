@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import type { Student } from "../../models/Student";
 import type { StudentSubject } from "../../models/StudentSubject";
 import { Spinner } from "../ui/Spinner";
+import { Skeleton } from "../ui/Skeleton";
 import { Pagination } from "../shared/Pagination";
 import { UserPlusIcon, UserMinusIcon } from "../icons/ActionIcons";
 import { useTheme } from "../../hooks/useTheme";
@@ -112,7 +113,18 @@ export function EnrollmentPanel({
         </div>
         <SmerFilterBar smers={availableSmers} active={availableFilterSmers} onToggle={toggleAvailableSmer} />
         {loadingEnrolled ? (
-          <div className="text-center py-6"><Spinner className="mx-auto" /></div>
+          <div className="space-y-2 py-2">
+            {[0, 1, 2, 3].map(i => (
+              <div key={i} className="flex items-center justify-between py-2">
+                <div className="flex items-center gap-2 flex-1">
+                  <Skeleton className="h-5 w-10 rounded-full shrink-0" />
+                  <Skeleton className="h-3 w-12 shrink-0" />
+                  <Skeleton className="h-4 w-32" />
+                </div>
+                <Skeleton className="h-7 w-14 rounded-lg shrink-0" />
+              </div>
+            ))}
+          </div>
         ) : filteredAvailable.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-4">
             {availableFilterSmers.size > 0 ? "Nema studenata za izabrani smer." : "Svi aktivni studenti su već upisani."}
@@ -152,7 +164,18 @@ export function EnrollmentPanel({
         </div>
         <SmerFilterBar smers={enrolledSmers} active={enrolledFilterSmers} onToggle={toggleEnrolledSmer} />
         {loadingEnrolled ? (
-          <div className="text-center py-6"><Spinner className="mx-auto" /></div>
+          <div className="space-y-2 py-2">
+            {[0, 1, 2, 3].map(i => (
+              <div key={i} className="flex items-center justify-between py-2">
+                <div className="flex items-center gap-2 flex-1">
+                  <Skeleton className="h-5 w-10 rounded-full shrink-0" />
+                  <Skeleton className="h-3 w-12 shrink-0" />
+                  <Skeleton className="h-4 w-36" />
+                </div>
+                <Skeleton className="h-7 w-14 rounded-lg shrink-0" />
+              </div>
+            ))}
+          </div>
         ) : filteredEnrolled.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-4">
             {enrolledFilterSmers.size > 0 ? "Nema studenata za izabrani smer." : "Nema upisanih studenata."}

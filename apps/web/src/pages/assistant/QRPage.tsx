@@ -2,11 +2,11 @@ import { useState, useRef, useEffect, useCallback, memo } from "react";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { Spinner } from "../../components/ui/Spinner";
 import { Button } from "../../components/ui/Button";
 import { sessionService } from "../../services/sessionService";
 import * as Icon from "../../components/icons";
 import type { QRGenerateResponse } from "../../types";
+import { Skeleton } from "../../components/ui/Skeleton";
 
 // ─── QRCard is defined OUTSIDE QRPage so React never sees it as a new component type ───
 
@@ -166,9 +166,15 @@ export default function QRPage() {
         </div>
 
         {subjectId && loadingActive && (
-          <div className="text-center py-6 text-gray-400">
-            <Spinner className="mx-auto mb-2" />
-            <p className="text-xs">Učitavanje aktivnih kodova...</p>
+          <div className="space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
+            <Skeleton className="h-3 w-36" />
+            {[0, 1].map(i => (
+              <div key={i} className="card flex flex-col items-center gap-4 py-8">
+                <Skeleton className="h-48 w-48 rounded-xl" />
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-3 w-24" />
+              </div>
+            ))}
           </div>
         )}
 

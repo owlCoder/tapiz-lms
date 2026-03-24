@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { subjectService } from "../../services/subjectService";
 import type { Subject } from "../../models/Subject";
-import { Spinner } from "./Spinner";
+import { Skeleton } from "./Skeleton";
 
 interface SubjectSelectorProps {
   value: number | null;
@@ -29,7 +29,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role]);
 
-  if (loading) return <Spinner size={16} className="text-gray-400" />;
+  if (loading) return <Skeleton className={`h-9 w-48 ${className}`} />;
 
   if (subjects.length === 0) {
     return (

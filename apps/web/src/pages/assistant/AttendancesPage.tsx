@@ -17,6 +17,7 @@ import * as Icon from "../../components/icons";
 import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/Session";
+import { SkeletonTable } from "../../components/ui/Skeleton";
 
 export default function AttendancesPage() {
   const [subjectId, setSubjectId]               = useState<number | null>(null);
@@ -126,7 +127,7 @@ export default function AttendancesPage() {
 
         {subjectId && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
 
-        {loading ? <EmptyState loading /> : !subjectId ? <EmptyState message="Odaberite predmet" /> : filtered.length === 0 ? <EmptyState message="Nema evidentiranih prisustva." /> : (
+        {loading ? <SkeletonTable rows={8} cols={5} /> : !subjectId ? <EmptyState message="Odaberite predmet" /> : filtered.length === 0 ? <EmptyState message="Nema evidentiranih prisustva." /> : (
           <div className="card overflow-hidden p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

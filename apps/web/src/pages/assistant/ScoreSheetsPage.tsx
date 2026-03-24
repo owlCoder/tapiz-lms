@@ -4,7 +4,6 @@ import { Toast } from "../../components/ui/Toast";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { Spinner } from "../../components/ui/Spinner";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
 import { scoreSheetService, type SheetFull, type SheetColumn, type SheetSummary } from "../../services/scoreSheetService";
@@ -13,6 +12,7 @@ import { StatsPanel } from "../../components/scoresheet/StatsPanel";
 import { SheetGrid } from "../../components/scoresheet/SheetGrid";
 import { AddColumnModal, EditColumnModal } from "../../components/scoresheet/ColumnModals";
 import { ConfirmDialog, NewSheetModal, TransferWizard } from "../../components/scoresheet/SheetModals";
+import { Skeleton, SkeletonTable } from "../../components/ui/Skeleton";
 
 const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
@@ -126,7 +126,11 @@ export default function ScoreSheetsPage() {
 
         {subjectId && <>
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {loading ? <Spinner size={16} /> : <>
+            {loading ? (
+              <div className="flex gap-2">
+                {[0, 1, 2].map(i => <Skeleton key={i} className="h-8 w-24 rounded-lg" />)}
+              </div>
+            ) : <>
               {sheets.map(s => (
                 <div key={s.id} className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${activeSheetId === s.id ? "bg-white border-gray-200 text-gray-900 shadow-sm" : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100"}`} onClick={() => setActiveSheetId(s.id)}>
                   <Icon.Table size={13} />{s.name}<span className="text-[10px] text-gray-400">{s.academicYear}</span>
@@ -137,7 +141,7 @@ export default function ScoreSheetsPage() {
             </>}
           </div>
 
-          {loadingSheet && <div className="text-center py-12"><Spinner className="mx-auto mb-2" /><p className="text-xs text-gray-400">Učitavanje tabele...</p></div>}
+          {loadingSheet && <SkeletonTable rows={7} cols={5} />}
 
           {!loadingSheet && sheet && <>
             <div className="flex items-center justify-between gap-3 flex-wrap">

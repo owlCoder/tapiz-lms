@@ -8,6 +8,7 @@ import { formService, type Form } from "../../services/formService";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
 import { useToast } from "../../hooks/useToast";
+import { SkeletonCard } from "../../components/ui/Skeleton";
 
 type View = "list" | "builder" | "edit" | "responses";
 
@@ -116,9 +117,8 @@ export default function FormsPage() {
         />
 
         {loading ? (
-          <div className="card text-center py-16">
-            <Spinner className="mx-auto mb-3" />
-            <p className="text-sm text-gray-400">Učitavanje formi...</p>
+          <div className="space-y-3">
+            {[0, 1, 2].map(i => <SkeletonCard key={i} className="py-6" />)}
           </div>
         ) : forms.length === 0 ? (
           <div className="card text-center py-16 text-gray-400">

@@ -336,6 +336,18 @@ html.dark {
   html.dark ::-webkit-scrollbar-track      { background: var(--dm-base); }
   html.dark ::-webkit-scrollbar-thumb      { background: var(--dm-border); border-radius: 3px; }
   html.dark ::-webkit-scrollbar-thumb:hover { background: var(--dm-hover); }
+
+  /* ── Skeleton dark mode ── */
+  html.dark .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%) !important;
+    background-size: 800px 100% !important;
+  }
+}
+
+/* ─── Skeleton shimmer ──────────────────────────────────────────────────── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
 }
 
 /* ─── Utility classes ───────────────────────────────────────────────────── */
@@ -368,6 +380,13 @@ html.dark {
          text-sm text-gray-900 placeholder-gray-400
          focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
          transition-all duration-200;
+}
+
+@utility skeleton {
+  @apply rounded-md;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.5s infinite linear;
 }
 
 @utility card {

@@ -1,11 +1,11 @@
 import { useState, useCallback } from "react";
 import Layout from "../../components/Layout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { Spinner } from "../../components/ui/Spinner";
 import { reportService, type SubjectReport } from "../../services/reportService";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
 import { SubjectReportCard } from "../../components/report/SubjectReportCard";
+import { Skeleton } from "../../components/ui/Skeleton";
 
 type Period = "weekly" | "monthly";
 
@@ -78,9 +78,21 @@ export default function ReportPage() {
         )}
 
         {loading && (
-          <div className="card text-center py-16">
-            <Spinner className="mx-auto mb-3" />
-            <p className="text-sm text-gray-400">Generisanje izveštaja...</p>
+          <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+            {[0, 1, 2].map(i => (
+              <div key={i} className="card space-y-3">
+                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-3 w-72" />
+                <div className="grid grid-cols-3 gap-3 pt-1">
+                  {[0, 1, 2].map(j => (
+                    <div key={j} className="space-y-2">
+                      <Skeleton className="h-3 w-20" />
+                      <Skeleton className="h-6 w-12" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         )}
 

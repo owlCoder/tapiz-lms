@@ -12,6 +12,7 @@ import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
 import type { Student } from "../../types";
+import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
 
 export default function StudentsPage() {
   const [students, setStudents]         = useState<Student[]>([]);
@@ -68,6 +69,13 @@ export default function StudentsPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+        {loading ? (
+          <>
+            <SkeletonPageHeader />
+            <SkeletonTable rows={8} cols={5} />
+          </>
+        ) : (
+        <>
         <PageHeader
           title="Registrovani studenti"
           subtitle={`${students.length} studenata ukupno`}
@@ -86,12 +94,12 @@ export default function StudentsPage() {
           }
         />
 
-        {loading ? (
-          <EmptyState loading />
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
         ) : (
           <StudentTable students={filtered} resetting={resetting} onResetRequest={setConfirmStudent} />
+        )}
+        </>
         )}
       </div>
     </Layout>
