@@ -101,95 +101,129 @@ export class AttendanceRepository implements IAttendanceRepository {
     }
   }
 
-  /**
-   * Sve 4 agregacije se izvršavaju paralelno — 4x brže od sekvencijalnih awaita.
-   */
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
-      const [totalStudents, totalSessions, totalAttendances, perSession, perStudent] = await Promise.all([
-        AppDataSource.getRepository(Student).count(),
-        AppDataSource.getRepository(Session).count({
-          where: { subject: { id: subjectId } },
-        }),
-        this.repo
-          .createQueryBuilder("a")
-          .innerJoin("a.session", "session")
-          .where("session.subject_id = :subjectId", { subjectId })
-          .getCount(),
-        this.repo
-          .createQueryBuilder("a")
-          .select("s.sessionNumber", "sessionNumber")
-          .addSelect("COUNT(a.id)", "count")
-          .innerJoin("a.session", "s")
-          .where("s.subject_id = :subjectId", { subjectId })
-          .groupBy("s.sessionNumber")
-          .orderBy("s.sessionNumber", "ASC")
-          .getRawMany(),
-        AppDataSource.query(
-          `SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear", COUNT(a.id)::text AS count
-           FROM attendances a
-           INNER JOIN students st ON st.id = a.student_id
-           INNER JOIN sessions s ON s.id = a.session_id
-           WHERE s.subject_id = $1
-           GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-           ORDER BY COUNT(a.id) DESC`,
-          [subjectId],
+      // Koristi CTE (Common Table Expression)
+      const result = await AppDataSource.query(`
+        WITH subject_stats AS (
+          SELECT 
+            COUNT(DISTINCT s.id) as total_sessions,
+            COUNT(DISTINCT ss.student_id) as total_enrolled_students,
+            COUNT(a.id) as total_attendances
+          FROM subjects sub
+          LEFT JOIN sessions s ON s.subject_id = sub.id
+          LEFT JOIN student_subjects ss ON ss.subject_id = sub.id
+          LEFT JOIN attendances a ON a.session_id = s.id
+          WHERE sub.id = $1
         ),
-      ]);
+        session_breakdown AS (
+          SELECT 
+            s.session_number,
+            COUNT(a.id) as attendance_count
+          FROM sessions s
+          LEFT JOIN attendances a ON a.session_id = s.id
+          WHERE s.subject_id = $1
+          GROUP BY s.id, s.session_number
+          ORDER BY s.session_number ASC
+        ),
+        student_breakdown AS (
+          SELECT 
+            st.id,
+            st.first_name,
+            st.last_name,
+            st.index_number,
+            st.smer,
+            st.enrollment_year,
+            COUNT(a.id)::text as attendance_count
+          FROM students st
+          INNER JOIN student_subjects ss ON ss.student_id = st.id
+          LEFT JOIN attendances a ON a.student_id = st.id
+          LEFT JOIN sessions s ON s.id = a.session_id AND s.subject_id = $1
+          WHERE ss.subject_id = $1
+          GROUP BY st.id, st.first_name, st.last_name, st.index_number, st.smer, st.enrollment_year
+          ORDER BY COUNT(a.id) DESC
+        )
+        SELECT 
+          (SELECT COUNT(*) FROM students) as total_students,
+          ss.total_sessions,
+          ss.total_attendances,
+          (SELECT json_agg(row_to_json(sb)) FROM session_breakdown sb) as per_session,
+          (SELECT json_agg(row_to_json(stb)) FROM student_breakdown stb) as per_student
+        FROM subject_stats ss
+      `, [subjectId]);
 
-      return Ok({ totalStudents, totalSessions, totalAttendances, perSession, perStudent });
-    } catch (e) {
+      const stats = result[0];
+      
+      return Ok({
+        totalStudents: parseInt(stats.total_students),
+        totalSessions: parseInt(stats.total_sessions),
+        totalAttendances: parseInt(stats.total_attendances),
+        perSession: stats.per_session || [],
+        perStudent: stats.per_student || [],
+      });
+    } catch {
       return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
-    try {
-      const sessions = await AppDataSource.getRepository(Session).find({
-        where: { subject: { id: subjectId } },
-        order: { sessionNumber: "ASC" },
+      try {
+      // JEDAN upit za sve podatke!
+      const result = await AppDataSource.query(`
+        WITH sessions_info AS (
+          SELECT 
+            id,
+            session_number,
+            ROW_NUMBER() OVER (ORDER BY session_number ASC) as idx
+          FROM sessions
+          WHERE subject_id = $1
+          ORDER BY session_number ASC
+        ),
+        enrolled_students AS (
+          SELECT 
+            s.id as student_id,
+            s.first_name,
+            s.last_name,
+            s.index_number
+          FROM students s
+          INNER JOIN student_subjects ss ON ss.student_id = s.id
+          WHERE ss.subject_id = $1
+          ORDER BY s.last_name ASC, s.first_name ASC
+        ),
+        attendance_matrix AS (
+          SELECT 
+            es.student_id,
+            es.first_name,
+            es.last_name,
+            es.index_number,
+            jsonb_object_agg(
+              si.session_number,
+              CASE WHEN a.id IS NOT NULL THEN true ELSE false END
+            ) as sessions_present,
+            COUNT(a.id) as total_count
+          FROM enrolled_students es
+          CROSS JOIN sessions_info si
+          LEFT JOIN attendances a ON a.student_id = es.student_id AND a.session_id = si.id
+          GROUP BY es.student_id, es.first_name, es.last_name, es.index_number
+          ORDER BY es.last_name ASC, es.first_name ASC
+        )
+        SELECT 
+          (SELECT json_agg(session_number ORDER BY session_number ASC) 
+          FROM sessions_info) as session_numbers,
+          (SELECT json_agg(row_to_json(am)) FROM attendance_matrix am) as rows,
+          (SELECT COUNT(*) FROM sessions_info) as total_sessions,
+          (SELECT COUNT(*) FROM enrolled_students) as enrolled_count
+      `, [subjectId]);
+
+      const data = result[0];
+      
+      return Ok({
+        sessionNumbers: data.session_numbers || [],
+        rows: data.rows || [],
+        totalSessions: parseInt(data.total_sessions),
+        enrolledCount: parseInt(data.enrolled_count),
       });
-      const sessionNumbers = sessions.map((s: Session) => s.sessionNumber);
-
-      const enrolled: any[] = await AppDataSource.query(
-        `SELECT s.id as "studentId", s."firstName", s."lastName", s."indexNumber"
-         FROM student_subjects ss
-         JOIN students s ON s.id = ss.student_id
-         WHERE ss.subject_id = $1
-         ORDER BY s."lastName" ASC, s."firstName" ASC`,
-        [subjectId],
-      );
-
-      const raw: any[] = await this.repo
-        .createQueryBuilder("a")
-        .select("a.student_id", "studentId")
-        .addSelect("s.id", "sessionId")
-        .innerJoin("a.session", "s")
-        .where("s.subject_id = :subjectId", { subjectId })
-        .getRawMany();
-
-      const attended = new Set<string>(raw.map((r) => `${r.studentId}-${r.sessionId}`));
-
-      const rows = enrolled.map((st) => {
-        const sessionMap: Record<number, boolean> = {};
-        let totalCount = 0;
-        sessions.forEach((sess: Session) => {
-          const present = attended.has(`${st.studentId}-${sess.id}`);
-          sessionMap[sess.sessionNumber] = present;
-          if (present) totalCount++;
-        });
-        return {
-          studentId: parseInt(st.studentId),
-          firstName: st.firstName,
-          lastName: st.lastName,
-          indexNumber: st.indexNumber,
-          sessions: sessionMap,
-          totalCount,
-        };
-      });
-
-      return Ok({ sessionNumbers, rows, totalSessions: sessions.length, enrolledCount: enrolled.length });
-    } catch (e) {
+    } catch {
       return Err("Greška pri učitavanju matrice prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
