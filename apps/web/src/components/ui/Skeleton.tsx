@@ -5,7 +5,7 @@ interface SkeletonProps {
 export function Skeleton({ className = "" }: SkeletonProps) {
   return (
     <div
-      className={`skeleton ${className}`}
+      className={`skeleton animate-pulse bg-gray-200 rounded ${className}`}
     />
   );
 }
@@ -24,7 +24,7 @@ export function SkeletonCard({ className = "" }: SkeletonProps) {
 /** Skeleton for a subject card row */
 export function SkeletonSubjectCard() {
   return (
-    <div className="card">
+    <div className="card animate-pulse">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 flex-1">
           <Skeleton className="h-5 w-14 rounded" />
@@ -43,7 +43,7 @@ export function SkeletonSubjectCard() {
 /** Skeleton for a KPI stat card */
 export function SkeletonKpiCard({ delay = 0 }: { delay?: number }) {
   return (
-    <div className="card text-center py-5" style={{ animationDelay: `${delay}ms` }}>
+    <div className="card text-center py-5 animate-pulse" style={{ animationDelay: `${delay}ms` }}>
       <Skeleton className="h-9 w-16 mx-auto mb-1 rounded-lg" />
       <Skeleton className="h-3 w-20 mx-auto mb-2" />
       <Skeleton className="h-2.5 w-24 mx-auto" />
@@ -94,7 +94,7 @@ export function SkeletonTable({ rows = 6, cols = 4 }: { rows?: number; cols?: nu
 /** Skeleton for PageHeader */
 export function SkeletonPageHeader() {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between animate-pulse">
       <div>
         <Skeleton className="h-7 w-40 mb-2" />
         <Skeleton className="h-4 w-24" />
@@ -107,7 +107,7 @@ export function SkeletonPageHeader() {
 /** Skeleton for a profile/welcome banner */
 export function SkeletonBanner() {
   return (
-    <div className="rounded-2xl p-5 shadow-sm overflow-hidden" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)" }}>
+    <div className="rounded-2xl p-5 shadow-sm overflow-hidden animate-pulse" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)" }}>
       <Skeleton className="h-3 w-24 mb-2 opacity-40" />
       <Skeleton className="h-6 w-48 mb-3 opacity-40" />
       <div className="flex gap-4">
@@ -122,12 +122,12 @@ export function SkeletonBanner() {
 /** Skeleton for a chart area */
 export function SkeletonChart({ height = "h-48" }: { height?: string }) {
   return (
-    <div className={`card ${height} flex items-end gap-2 px-6 pb-6 pt-4`}>
+    <div className={`card ${height} flex items-end gap-2 px-6 pb-6 pt-4 relative animate-pulse`}>
       <Skeleton className="h-3 w-20 absolute top-4 left-5" />
       {[60, 80, 45, 90, 70, 55, 85, 40, 75, 65].map((h, i) => (
         <div
           key={i}
-          className="skeleton flex-1 rounded-t"
+          className="skeleton flex-1 rounded-t bg-gray-200"
           style={{ height: `${h}%` }}
         />
       ))}
