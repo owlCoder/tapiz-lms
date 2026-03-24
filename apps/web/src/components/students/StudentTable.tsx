@@ -31,8 +31,8 @@ export function StudentTable({ students, resetting, onResetRequest }: Props) {
             {students.map((s) => (
               <tr key={s.id} className="hover:bg-gray-50/70 transition-colors">
                 <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700">
-                  <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
-                  {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+                  <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}&nbsp;
+                  {s.indexNumber}/{s.enrollmentYear}</span>
                 </td>
                 <td className="px-4 py-3">
                   <span className="font-medium text-gray-900">{s.lastName} {s.firstName}</span>

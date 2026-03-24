@@ -11,7 +11,7 @@ const STUDENTS_PER_PAGE = 10;
 
 // Smer color map — extend freely
 const SMER_COLORS: Record<string, { bg: string; text: string }> = {
-  PR:  { bg: "bg-blue-100",   text: "text-blue-700"   },
+  PR:  { bg: "bg-primary-100",   text: "text-primary-700"   },
   SI:  { bg: "bg-purple-100", text: "text-purple-700" },
   IE:  { bg: "bg-emerald-100",text: "text-emerald-700"},
   RT:  { bg: "bg-orange-100", text: "text-orange-700" },
@@ -32,7 +32,7 @@ interface Props {
   subjectName: string;
   onAvailablePageChange: (p: number) => void;
   onEnrolledPageChange: (p: number) => void;
-  onEnroll: (studentId: number) => void;
+  onEnroll: (studentId: number) => Promise<void> | void;
   onUnenroll: (studentId: number) => void;
 }
 
@@ -65,11 +65,13 @@ export function EnrollmentPanel({
 }: Props) {
   const [availableFilterSmers, setAvailableFilterSmers] = useState<Set<string>>(new Set());
   const [enrolledFilterSmers, setEnrolledFilterSmers]   = useState<Set<string>>(new Set());
+  const [batchLoading, setBatchLoading] = useState(false); // for "enroll all"
+  const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false); // for "unenroll all"
+  const { theme } = useTheme();
 
   // Unique smers
   const availableSmers = useMemo(() => [...new Set(availableStudents.map(s => s.smer))].sort(), [availableStudents]);
   const enrolledSmers  = useMemo(() => [...new Set(enrolledStudents.map(ss => ss.student.smer))].sort(), [enrolledStudents]);
-  const { theme } = useTheme();
 
   const toggleAvailableSmer = (s: string) => {
     setAvailableFilterSmers(prev => {
@@ -101,6 +103,40 @@ export function EnrollmentPanel({
   const availablePageStudents = filteredAvailable.slice((availablePage - 1) * STUDENTS_PER_PAGE, availablePage * STUDENTS_PER_PAGE);
   const enrolledPageStudents  = filteredEnrolled.slice((enrolledPage - 1) * STUDENTS_PER_PAGE, enrolledPage * STUDENTS_PER_PAGE);
 
+  // Batch enroll: enroll all students currently shown on the available page
+  const handleBatchEnroll = async () => {
+    const studentIds = availablePageStudents.map(s => s.id);
+    if (studentIds.length === 0) return;
+
+    setBatchLoading(true);
+    try {
+      for (const id of studentIds) {
+        await onEnroll(id); // sequential to avoid overwhelming the backend
+      }
+    } catch (error) {
+      console.error("Batch enroll failed", error);
+    } finally {
+      setBatchLoading(false);
+    }
+  };
+
+  // Batch unenroll: unenroll all students currently shown on the enrolled page
+  const handleBatchUnenroll = async () => {
+    const studentIds = enrolledPageStudents.map(ss => ss.student.id);
+    if (studentIds.length === 0) return;
+
+    setBatchUnenrollLoading(true);
+    try {
+      for (const id of studentIds) {
+        await onUnenroll(id); // sequential to avoid overwhelming the backend
+      }
+    } catch (error) {
+      console.error("Batch unenroll failed", error);
+    } finally {
+      setBatchUnenrollLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-4">
       {/* Available students */}
@@ -110,6 +146,16 @@ export function EnrollmentPanel({
             Dostupni studenti
             <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredAvailable.length}</span>
           </h3>
+          {availablePageStudents.length > 0 && (
+            <button
+              onClick={handleBatchEnroll}
+              disabled={batchLoading || loadingEnrolled}
+              className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+            >
+              {batchLoading ? <Spinner size={12} /> : <UserPlusIcon />}
+              <span>Upiši sve</span>
+            </button>
+          )}
         </div>
         <SmerFilterBar smers={availableSmers} active={availableFilterSmers} onToggle={toggleAvailableSmer} />
         {loadingEnrolled ? (
@@ -131,17 +177,17 @@ export function EnrollmentPanel({
           </p>
         ) : (
           <>
-            <div className={`divide-y ${theme === "dark" ? " divide-gray-700" : " divide-gray-200"}`}>              {availablePageStudents.map((s) => {
+            <div className={`divide-y ${theme === "dark" ? " divide-gray-700" : " divide-gray-200"}`}>
+              {availablePageStudents.map((s) => {
                 const { bg, text } = smerStyle(s.smer);
                 return (
                   <div key={s.id} className="flex items-center justify-between py-2.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded-full ${bg} ${text}`}>{s.smer}</span>
-                      <span className="font-mono text-xs text-gray-400 shrink-0 w-14">{s.indexNumber}</span>
+                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>{s.smer}&nbsp;{s.indexNumber}/{s.enrollmentYear}</span>
                       <span className="text-sm text-gray-900 truncate">{s.lastName} {s.firstName}</span>
                     </div>
-                    <button onClick={() => onEnroll(s.id)} disabled={enrollLoading === s.id}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
+                    <button onClick={() => onEnroll(s.id)} disabled={enrollLoading === s.id || batchLoading}
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
                       {enrollLoading === s.id ? <Spinner size={12} /> : <UserPlusIcon />}
                       <span>Upiši</span>
                     </button>
@@ -161,6 +207,17 @@ export function EnrollmentPanel({
             Upisani — <span className="text-primary-700">{subjectName}</span>
             <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredEnrolled.length}</span>
           </h3>
+          {/* Unenroll All button */}
+          {enrolledPageStudents.length > 0 && (
+            <button
+              onClick={handleBatchUnenroll}
+              disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
+              className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+            >
+              {batchUnenrollLoading ? <Spinner size={12} /> : <UserMinusIcon />}
+              <span>Ispiši sve</span>
+            </button>
+          )}
         </div>
         <SmerFilterBar smers={enrolledSmers} active={enrolledFilterSmers} onToggle={toggleEnrolledSmer} />
         {loadingEnrolled ? (
@@ -188,7 +245,7 @@ export function EnrollmentPanel({
                 return (
                   <div key={ss.id} className="flex items-center justify-between py-2.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded-full ${bg} ${text}`}>{ss.student.smer}</span>
+                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>{ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}</span>
                       <span className="font-mono text-xs text-gray-400 shrink-0 w-14">{ss.student.indexNumber}</span>
                       <span className="text-sm font-medium text-gray-900 truncate">{ss.student.lastName} {ss.student.firstName}</span>
                     </div>
