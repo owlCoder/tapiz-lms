@@ -40,8 +40,8 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 truncate">{s.lastName} {s.firstName}</p>
         <p className="text-xs text-gray-400 font-mono">
-          <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
-          {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+          <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer} 
+          {s.indexNumber}/{s.enrollmentYear}</span>
         </p>
       </div>
       <div className="text-right shrink-0">

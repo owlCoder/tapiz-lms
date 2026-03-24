@@ -85,8 +85,8 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
                   <td className="px-4 py-3 text-gray-400 text-xs">{i + 1}</td>
                   <td className="px-4 py-3 font-medium text-gray-900">{s.lastName} {s.firstName}</td>
                   <td className="px-4 py-3 font-mono text-gray-500 text-xs">
-                    <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer}</span>
-                    {s.indexNumber}<span className="text-gray-400">/{s.enrollmentYear}</span>
+                    <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">{s.smer} 
+                    {s.indexNumber}/{s.enrollmentYear}</span>
                   </td>
                   <td className="px-4 py-3"><span className="text-xs text-gray-500 font-mono">{s.count}/{stats.totalSessions}</span></td>
                   <td className="px-4 py-3 font-mono text-xs font-semibold"
@@ -97,7 +97,7 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
                       ok ? "bg-emerald-50 text-emerald-700" : warn ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"
                     }`}>
-                      {ok ? "✓ Ispunio" : warn ? "⚠ Rizik" : "✗ Nedovoljno"}
+                      {ok ? "Ispunio" : warn ? "Rizik" : "Nedovoljno"}
                     </span>
                   </td>
                 </tr>

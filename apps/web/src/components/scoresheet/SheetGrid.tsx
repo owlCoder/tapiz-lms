@@ -3,6 +3,7 @@ import { Cell } from "./Cell";
 import { Spinner } from "../ui/Spinner";
 import * as Icon from "../icons";
 import type { SheetFull, SheetColumn } from "../../services/scoreSheetService";
+import { Button } from "../ui/Button";
 
 interface Props {
   sheet: SheetFull;
@@ -41,9 +42,9 @@ export function SheetGrid({
             <Icon.Eye size={12} />Prikaži sve ({hiddenCount})
           </button>
         )}
-        <button onClick={onImportStudents} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200 transition-all">
+        <Button variant="secondary" onClick={onImportStudents} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all">
           <Icon.UserPlus size={12} />Uvezi studente
-        </button>
+        </Button>
         <button onClick={onAddRow} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all">
           <Icon.Plus size={12} />Red
         </button>

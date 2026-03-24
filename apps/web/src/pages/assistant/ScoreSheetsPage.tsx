@@ -137,7 +137,7 @@ export default function ScoreSheetsPage() {
                   <button onClick={e => { e.stopPropagation(); setConfirm({ title: "Obriši tabelu", message: "Biće obrisana cela tabela. Ova akcija je trajna.", onConfirm: async () => { setConfirm(null); await scoreSheetService.delete(s.id); setSheets(p => p.filter(x => x.id !== s.id)); if (activeSheetId === s.id) { setActiveSheetId(sheets.find(x => x.id !== s.id)?.id ?? null); setSheet(null); } } }); }} className="hidden group-hover:flex w-4 h-4 items-center justify-center rounded text-gray-400 hover:text-red-500 hover:bg-red-50"><Icon.X size={10} /></button>
                 </div>
               ))}
-              <button onClick={() => setShowNewSheet(true)} className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm text-gray-400 hover:text-primary-700 hover:bg-primary-50 border border-dashed border-gray-200 hover:border-primary-300 transition-all whitespace-nowrap"><Icon.Plus size={13} />Nova tabela</button>
+              <Button variant="primary" onClick={() => setShowNewSheet(true)}><Icon.Plus size={13} />Nova tabela</Button>
             </>}
           </div>
 
