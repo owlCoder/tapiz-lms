@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
-import { Spinner } from "../ui/Spinner";
 import { Skeleton } from "../ui/Skeleton";
 import * as Icon from "../icons";
 import { scoreSheetService, type SheetFull, type SheetSummary } from "../../services/scoreSheetService";
