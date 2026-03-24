@@ -114,9 +114,9 @@ export default function ScoreSheetsPage() {
         <PageHeader title="Tabele poena" subtitle="Spreadsheet editor za evidenciju i analizu poena"
           action={<div className="flex items-center gap-2 flex-wrap">
             {sheet && (<>
-              <button onClick={handleExcelExport} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-all active:scale-95"><Icon.Download size={14} />Izvoz u Excel</button>
-              <button onClick={async () => { if (!sheet) return; try { await exportScoreSheetPdf(sheet, PDF_API); showToast("PDF preuzet.", true); } catch { showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false); } }} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95"><Icon.FileText size={14} />Izvoz u PDF</button>
-              <button onClick={() => setShowTransfer(true)} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all active:scale-95"><Icon.Repeat size={14} />Prenos poena</button>
+            <Button variant="secondary" onClick={handleExcelExport} icon={<Icon.Download size={14} />}>Izvoz u Excel</Button>
+            <Button variant="secondary" onClick={async () => { if (!sheet) return; try { await exportScoreSheetPdf(sheet, PDF_API); showToast("PDF preuzet.", true); } catch { showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false); } }} icon={<Icon.Download size={14} />}>Izvoz u PDF</Button>
+            <Button variant="secondary" onClick={() => setShowTransfer(true)} icon={<Icon.Repeat size={14} />}>Prenos poena</Button>
             </>)}
             <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />
           </div>}

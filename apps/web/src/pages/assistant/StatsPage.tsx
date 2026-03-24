@@ -6,7 +6,6 @@ import {
 import Layout from "../../components/Layout";
 import * as Icon from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
-import { Spinner } from "../../components/ui/Spinner";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { attendanceService } from "../../services/attendanceService";
@@ -20,6 +19,7 @@ import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
 import { TrendChart } from "../../components/stats/TrendChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
+import { Button } from "../../components/ui/Button";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -80,20 +80,9 @@ export default function StatsPage() {
             <div className="flex items-center gap-2 flex-wrap">
               {/* Feature 2: PDF export */}
               {stats && selectedSubject && (
-                <button
-                  onClick={handleExportPdf}
-                  disabled={exporting}
-                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-all active:scale-95 disabled:opacity-60"
-                >
-                  {exporting ? (
-                    <><Spinner size={14} /><span>Generisanje...</span></>
-                  ) : (
-                    <>
-                      <Icon.Download size={14} />
-                      <span>Izvoz u PDF</span>
-                    </>
-                  )}
-                </button>
+               <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
+                       {exporting ? "Generisanje..." : "Izvoz u PDF"}
+               </Button>
               )}
               <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
             </div>

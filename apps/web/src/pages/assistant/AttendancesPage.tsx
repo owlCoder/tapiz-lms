@@ -112,7 +112,7 @@ export default function AttendancesPage() {
             <div className="flex items-center gap-2 flex-wrap">
               {!loading && attendances.length > 0 && selectedSubject && (
                 <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
-                  {exporting ? "Generisanje..." : "Izvezi PDF"}
+                  {exporting ? "Generisanje..." : "Izvoz u PDF"}
                 </Button>
               )}
               {!loading && subjectId && (
