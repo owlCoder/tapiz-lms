@@ -28,7 +28,7 @@ export const AppDataSource = new DataSource({
   extra: {
     max: 1,
     min: 0,
-    idleTimeoutMillis: 10000,
+    idleTimeoutMillis: 5000,
     connectionTimeoutMillis: 10000,
   },
 
