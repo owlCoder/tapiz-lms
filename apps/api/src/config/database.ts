@@ -26,10 +26,10 @@ export const AppDataSource = new DataSource({
   logging: false,
 
   extra: {
-    max: 20,
-    min: 2,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 3000,
+    max: 3,
+    min: 0,
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000,
   },
 
   entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject, SubjectAssistant, Notification, ScoreSheet, ScoreColumn, ScoreRow, ScoreCell],
