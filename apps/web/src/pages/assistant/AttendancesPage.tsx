@@ -35,8 +35,26 @@ export default function AttendancesPage() {
   const { toast, showToast }                    = useToast();
   const { exportAttendances }                   = usePdfExport();
 
+  // Funkcija koja se poziva pri promeni ID-ja predmeta – odmah postavlja loading i čisti podatke
+  const handleSubjectIdChange = (newSubjectId: number | null) => {
+    setSubjectId(newSubjectId);
+    if (newSubjectId === null) {
+      // Ako nema izabranog predmeta, resetujemo sve
+      setAttendances([]);
+      setLoading(false);
+    } else {
+      // Odmah pokazujemo skeleton i brišemo stare prisustva
+      setAttendances([]);
+      setLoading(true);
+    }
+  };
+
+  // Učitavanje prisustva kada se subjectId promeni
   useEffect(() => {
-    if (!subjectId) { setAttendances([]); return; }
+    if (!subjectId) return;
+
+    // Napomena: loading je već postavljen na true u handleSubjectIdChange,
+    // ali dodatno postavljamo i ovde za svaki slučaj (ne šteti).
     setLoading(true);
     attendanceService.getAll(subjectId)
       .then((r) => setAttendances(r.data))
@@ -120,14 +138,26 @@ export default function AttendancesPage() {
                   Dodaj prisustvo
                 </Button>
               )}
-              <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
+              <SubjectSelector
+                value={subjectId}
+                onChange={handleSubjectIdChange}
+                onSubjectChange={setSelectedSubject}
+                role="assistant"
+                className="sm:w-64"
+              />
             </div>
           }
         />
 
         {subjectId && !loading && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
 
-        {loading ? <SkeletonTable rows={8} cols={5} /> : !subjectId ? <EmptyState message="Odaberite predmet" /> : filtered.length === 0 ? <EmptyState message="Nema evidentiranih prisustva." /> : (
+        {loading ? (
+          <SkeletonTable rows={8} cols={5} />
+        ) : !subjectId ? (
+          <EmptyState message="Odaberite predmet" />
+        ) : filtered.length === 0 ? (
+          <EmptyState message="Nema evidentiranih prisustva." />
+        ) : (
           <div className="card overflow-hidden p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -137,7 +167,7 @@ export default function AttendancesPage() {
                     <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Termin</th>
                     <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">Evidentirano</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
-                  </tr>
+                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {filtered.map((a) => (
