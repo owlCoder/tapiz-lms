@@ -1,0 +1,197 @@
+import { useState } from "react";
+import { createPortal } from "react-dom";
+import { Button } from "../ui/Button";
+import * as Icon from "../icons";
+import type { Student } from "../../models/Student";
+
+interface Props {
+  student: Student;
+  saving: boolean;
+  onSave: (data: Partial<Student>) => void;
+  onCancel: () => void;
+}
+
+export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
+  const [form, setForm] = useState({
+    firstName: student.firstName,
+    lastName: student.lastName,
+    email: student.email,
+    smer: student.smer,
+    indexNumber: student.indexNumber,
+    enrollmentYear: student.enrollmentYear,
+    isActive: student.isActive,
+  });
+
+  const [error, setError] = useState<string | null>(null);
+
+  const set = (field: keyof typeof form, value: string | number | boolean) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  const validate = (): string | null => {
+    if (!form.firstName.trim()) return "Ime je obavezno.";
+    if (!form.lastName.trim()) return "Prezime je obavezno.";
+    if (!form.email.trim()) return "Email je obavezan.";
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) return "Email nije ispravnog formata.";
+    if (!form.smer.trim()) return "Smer je obavezan.";
+    if (!form.indexNumber) return "Broj indeksa je obavezan.";
+    if (Number.isNaN(Number(form.indexNumber))) return "Broj indeksa mora biti broj.";
+    if (!form.enrollmentYear) return "Godina upisa je obavezna.";
+    if (Number.isNaN(Number(form.enrollmentYear))) return "Godina upisa mora biti broj.";
+    const year = Number(form.enrollmentYear);
+    if (year < 2000 || year > new Date().getFullYear()) return "Godina upisa nije validna.";
+    return null;
+  };
+
+  const handleSubmit = () => {
+    const validationError = validate();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError(null);
+    onSave({
+      firstName: form.firstName.trim(),
+      lastName: form.lastName.trim(),
+      email: form.email.trim(),
+      smer: form.smer.trim(),
+      indexNumber: Number(form.indexNumber),
+      enrollmentYear: Number(form.enrollmentYear),
+      isActive: form.isActive,
+    });
+  };
+
+  return createPortal(
+    <div className="fixed inset-0 z-300 flex items-center justify-center px-4">
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
+      <div
+        className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-md"
+        style={{ animation: "var(--animate-scale-in)" }}
+      >
+        {/* Header */}
+        <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+            <Icon.Edit size={18} className="text-primary-600" />
+          </div>
+          <div>
+            <h3 className="text-base font-semibold text-gray-900">Izmeni podatke studenta</h3>
+            <p className="text-xs text-gray-400 mt-0.5">
+              {student.lastName} {student.firstName}
+            </p>
+          </div>
+        </div>
+
+        {/* Error message */}
+        {error && (
+          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+            {error}
+          </div>
+        )}
+
+        {/* Form grid */}
+        <div className="space-y-3">
+          {/* Name row */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Ime</label>
+              <input
+                className="input-field w-full"
+                value={form.firstName}
+                onChange={(e) => set("firstName", e.target.value)}
+                placeholder="Ime"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Prezime</label>
+              <input
+                className="input-field w-full"
+                value={form.lastName}
+                onChange={(e) => set("lastName", e.target.value)}
+                placeholder="Prezime"
+              />
+            </div>
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1">Email</label>
+            <input
+              className="input-field w-full font-mono text-sm"
+              value={form.email}
+              onChange={(e) => set("email", e.target.value)}
+              placeholder="email@example.com"
+              type="email"
+            />
+          </div>
+
+          {/* Index row */}
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Smer</label>
+              <input
+                className="input-field w-full uppercase"
+                value={form.smer}
+                onChange={(e) => set("smer", e.target.value.toUpperCase())}
+                placeholder="PR"
+                maxLength={10}
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Broj indeksa</label>
+              <input
+                className="input-field w-full"
+                value={form.indexNumber}
+                onChange={(e) => set("indexNumber", e.target.value)}
+                type="number"
+                placeholder="123"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">God. upisa</label>
+              <input
+                className="input-field w-full"
+                value={form.enrollmentYear}
+                onChange={(e) => set("enrollmentYear", e.target.value)}
+                type="number"
+                placeholder="2023"
+              />
+            </div>
+          </div>
+
+          {/* Status toggle */}
+          <div className="flex items-center justify-between py-2.5 px-3 bg-gray-50 rounded-xl">
+            <div>
+              <p className="text-sm font-medium text-gray-700">Status naloga</p>
+              <p className="text-xs text-gray-400 mt-0.5">
+                {form.isActive ? "Student može da se prijavi" : "Pristup je blokiran"}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => set("isActive", !form.isActive)}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                form.isActive ? "bg-primary-600" : "bg-gray-300"
+              }`}
+            >
+              <span
+                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 ${
+                  form.isActive ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex gap-2 mt-5">
+          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<Icon.X size={14} />}>
+            Odustani
+          </Button>
+          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Icon.Check size={14} />}>
+            Sačuvaj izmene
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

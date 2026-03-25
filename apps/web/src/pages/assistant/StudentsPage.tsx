@@ -8,6 +8,7 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { StudentTable } from "../../components/students/StudentTable";
+import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
@@ -20,7 +21,9 @@ export default function StudentsPage() {
   const [loading, setLoading]           = useState(true);
   const [refreshing, setRefreshing]     = useState(false);
   const [resetting, setResetting]       = useState<number | null>(null);
+  const [saving, setSaving]             = useState(false);
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
+  const [editStudent, setEditStudent]   = useState<Student | null>(null);
   const { toast, showToast }            = useToast();
 
   const loadStudents = (isRefresh = false) => {
@@ -47,6 +50,22 @@ export default function StudentsPage() {
     }
   };
 
+  const handleEditSave = async (data: Partial<Student>) => {
+    if (!editStudent) return;
+    setSaving(true);
+    try {
+      const res = await studentService.update(editStudent.id, data);
+      setStudents((prev) => prev.map((s) => s.id === editStudent.id ? { ...s, ...res.data } : s));
+      showToast("Podaci studenta su uspešno ažurirani", true);
+      setEditStudent(null);
+    } catch (err: unknown) {
+      const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+      showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const filtered = students.filter((s) => {
     const q = search.toLowerCase();
     return s.lastName.toLowerCase().includes(q) || s.firstName.toLowerCase().includes(q) ||
@@ -64,6 +83,14 @@ export default function StudentsPage() {
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
           icon={<Icon.Refresh size={22} className="text-amber-600" />}
+        />
+      )}
+      {editStudent && (
+        <EditStudentModal
+          student={editStudent}
+          saving={saving}
+          onSave={handleEditSave}
+          onCancel={() => setEditStudent(null)}
         />
       )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
@@ -97,7 +124,12 @@ export default function StudentsPage() {
         {filtered.length === 0 ? (
           <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
         ) : (
-          <StudentTable students={filtered} resetting={resetting} onResetRequest={setConfirmStudent} />
+          <StudentTable
+            students={filtered}
+            resetting={resetting}
+            onResetRequest={setConfirmStudent}
+            onEditRequest={setEditStudent}
+          />
         )}
         </>
         )}

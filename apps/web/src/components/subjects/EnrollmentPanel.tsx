@@ -246,6 +246,7 @@ export function EnrollmentPanel({
                   <div key={ss.id} className="flex items-center justify-between py-2.5">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>{ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}</span>
+                      <span className="font-mono text-xs text-gray-400 shrink-0 w-14">{ss.student.indexNumber}</span>
                       <span className="text-sm font-medium text-gray-900 truncate">{ss.student.lastName} {ss.student.firstName}</span>
                     </div>
                     <button onClick={() => onUnenroll(ss.student.id)} disabled={enrollLoading === ss.student.id}

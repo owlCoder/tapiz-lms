@@ -4,4 +4,5 @@ import type { Student } from "../models/Student";
 export const studentService = {
   getAll: () => apiClient.get<Student[]>("/students"),
   getMe: () => apiClient.get<Student>("/students/me"),
+  update: (id: number, data: Partial<Student>) => apiClient.put<Student>(`/students/${id}`, data),
 };

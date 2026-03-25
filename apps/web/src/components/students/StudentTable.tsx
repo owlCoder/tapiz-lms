@@ -11,9 +11,10 @@ interface Props {
   students: Student[];
   resetting: number | null;
   onResetRequest: (student: Student) => void;
+  onEditRequest: (student: Student) => void;
 }
 
-export function StudentTable({ students, resetting, onResetRequest }: Props) {
+export function StudentTable({ students, resetting, onResetRequest, onEditRequest }: Props) {
   return (
     <div className="card overflow-hidden p-0">
       <div className="overflow-x-auto">
@@ -43,12 +44,22 @@ export function StudentTable({ students, resetting, onResetRequest }: Props) {
                   <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <button onClick={() => onResetRequest(s)} disabled={resetting === s.id}
-                    title="Resetuj lozinku na ***REMOVED***"
-                    className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40">
-                    {resetting === s.id ? <Spinner size={13} /> : <ResetIcon />}
-                    Reset lozinke
-                  </button>
+                  <div className="inline-flex items-center gap-1">
+                    <button
+                      onClick={() => onEditRequest(s)}
+                      title="Izmeni podatke studenta"
+                      className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-blue-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors"
+                    >
+                      <Icon.Edit size={13} />
+                      Izmeni
+                    </button>
+                    <button onClick={() => onResetRequest(s)} disabled={resetting === s.id}
+                      title="Resetuj lozinku na ***REMOVED***"
+                      className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40">
+                      {resetting === s.id ? <Spinner size={13} /> : <ResetIcon />}
+                      Reset lozinke
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
