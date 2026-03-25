@@ -74,7 +74,7 @@ export default function LoginPage() {
         <div className="relative z-10 flex items-center gap-3" style={{ animation: "var(--animate-fade-in-down)" }}>
           <Icon.LogoMark />
           <div>
-            <p className="text-white font-semibold text-sm leading-tight">Evidentiraj</p>
+            <p className="text-white font-semibold text-sm leading-tight">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function LoginPage() {
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
             <Icon.LogoMark />
           </div>
-          <p className="text-sm font-semibold text-gray-900">Evidentiraj</p>
+          <p className="text-sm font-semibold text-gray-900">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p>
           <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
         </div>
 
