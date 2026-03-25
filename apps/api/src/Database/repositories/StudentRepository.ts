@@ -52,13 +52,14 @@ export class StudentRepository implements IStudentRepository {
     }
   }
 
-  async findByIndexNumber(indexNumber: number): Promise<Result<Student | null>> {
-    try {
-      return Ok(await this.repo.findOneBy({ indexNumber }));
-    } catch (e) {
-      return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  async findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>> {
+  try {
+    const student = await this.repo.findOneBy({ smer, indexNumber, enrollmentYear });
+    return Ok(student);
+  } catch (e) {
+    return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
   }
+}
 
   async save(student: Partial<Student>): Promise<Result<Student>> {
     try {

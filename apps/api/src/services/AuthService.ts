@@ -43,7 +43,7 @@ export class AuthService implements IAuthService {
     if (!emailResult.ok) return emailResult;
     if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 
-    const indexResult = await this.studentRepo.findByIndexNumber(indexNumber);
+    const indexResult = await this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear);
     if (!indexResult.ok) return indexResult;
     if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 

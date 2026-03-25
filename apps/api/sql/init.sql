@@ -96,7 +96,7 @@ CREATE INDEX idx_subject_assistants_assistant ON subject_assistants (assistant_i
 CREATE TABLE students (
   id                SERIAL        PRIMARY KEY,
   smer              VARCHAR(10)   NOT NULL DEFAULT 'PR',
-  "indexNumber"     INTEGER       NOT NULL UNIQUE,
+  "indexNumber"     INTEGER       NOT NULL,
   "enrollmentYear"  INTEGER       NOT NULL,
   "lastName"        VARCHAR(100)  NOT NULL,
   "firstName"       VARCHAR(100)  NOT NULL,
@@ -104,7 +104,8 @@ CREATE TABLE students (
   "passwordHash"    TEXT          NOT NULL,
   "isActive"        BOOLEAN       NOT NULL DEFAULT TRUE,
   "twoFactorEnabled" BOOLEAN      NOT NULL DEFAULT FALSE,
-  "createdAt"       TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  "createdAt"       TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  UNIQUE (smer, "indexNumber", "enrollmentYear")
 );
 
 CREATE INDEX idx_students_email        ON students (email);

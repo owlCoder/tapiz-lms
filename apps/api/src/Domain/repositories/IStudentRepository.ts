@@ -6,7 +6,7 @@ export interface IStudentRepository {
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;
   findByEmail(email: string): Promise<Result<Student | null>>;
-  findByIndexNumber(indexNumber: number): Promise<Result<Student | null>>;
+  findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>>;
   save(student: Partial<Student>): Promise<Result<Student>>;
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
