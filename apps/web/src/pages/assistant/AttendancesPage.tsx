@@ -35,15 +35,20 @@ export default function AttendancesPage() {
   const { toast, showToast }                    = useToast();
   const { exportAttendances }                   = usePdfExport();
 
-  // Funkcija koja se poziva pri promeni ID-ja predmeta – odmah postavlja loading i čisti podatke
+  // New filter states
+  const [filterDate, setFilterDate] = useState<string>("");
+  const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
+
+  // Funkcija koja se poziva pri promeni ID-ja predmeta – odmah postavlja loading i čisti podatke i filtere
   const handleSubjectIdChange = (newSubjectId: number | null) => {
     setSubjectId(newSubjectId);
+    setSearch("");               // reset search
+    setFilterDate("");           // reset date filter
+    setFilterSessionNumber(null); // reset session filter
     if (newSubjectId === null) {
-      // Ako nema izabranog predmeta, resetujemo sve
       setAttendances([]);
       setLoading(false);
     } else {
-      // Odmah pokazujemo skeleton i brišemo stare prisustva
       setAttendances([]);
       setLoading(true);
     }
@@ -53,8 +58,6 @@ export default function AttendancesPage() {
   useEffect(() => {
     if (!subjectId) return;
 
-    // Napomena: loading je već postavljen na true u handleSubjectIdChange,
-    // ali dodatno postavljamo i ovde za svaki slučaj (ne šteti).
     setLoading(true);
     attendanceService.getAll(subjectId)
       .then((r) => setAttendances(r.data))
@@ -62,16 +65,25 @@ export default function AttendancesPage() {
       .finally(() => setLoading(false));
   }, [subjectId]);
 
+  // Učitavanje svih termina za odabrani predmet (za filter i modal)
+  useEffect(() => {
+    if (!subjectId) {
+      setSessions([]);
+      return;
+    }
+    sessionService.getAll(subjectId)
+      .then((r) => setSessions(r.data))
+      .catch(() => setSessions([]));
+  }, [subjectId]);
+
   const openAddModal = async () => {
     if (!subjectId) return;
     setLoadingModal(true);
     try {
-      const [studRes, sessRes] = await Promise.all([
-        subjectService.getStudents(subjectId),
-        sessionService.getAll(subjectId),
-      ]);
+      const studRes = await subjectService.getStudents(subjectId);
       setEnrolledStudents(studRes.data.map((ss: StudentSubject) => ss.student));
-      setSessions(sessRes.data);
+      // Sessions are already loaded in state, but we can also refresh them if needed
+      // (optional) await sessionService.getAll(subjectId).then(r => setSessions(r.data));
       setShowAddModal(true);
     } catch { showToast("Greška pri učitavanju podataka", false); }
     finally { setLoadingModal(false); }
@@ -106,10 +118,44 @@ export default function AttendancesPage() {
     finally { setExporting(false); }
   };
 
+  // Primer filtriranja po datumu i terminu
   const filtered = attendances.filter((a) => {
+    // Search filter (student name/index)
     const q = search.toLowerCase();
-    return a.student.lastName.toLowerCase().includes(q) || a.student.firstName.toLowerCase().includes(q) || String(a.student.indexNumber).includes(q);
+    const matchesSearch = 
+      a.student.lastName.toLowerCase().includes(q) ||
+      a.student.firstName.toLowerCase().includes(q) ||
+      String(a.student.indexNumber).includes(q);
+
+    if (!matchesSearch) return false;
+
+    // Date filter (compare YYYY-MM-DD)
+    if (filterDate) {
+      const attendanceDate = new Date(a.recordedAt).toISOString().split("T")[0];
+      if (attendanceDate !== filterDate) return false;
+    }
+
+    // Session number filter
+    if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) {
+      return false;
+    }
+
+    return true;
   });
+
+  // Opcije za padajuću listu termina
+  const sessionOptions = sessions
+    .map(s => s.sessionNumber)
+    .filter((value, index, self) => self.indexOf(value) === index) // unique
+    .sort((a, b) => a - b);
+
+  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null;
+
+  const clearFilters = () => {
+    setSearch("");
+    setFilterDate("");
+    setFilterSessionNumber(null);
+  };
 
   return (
     <Layout>
@@ -125,10 +171,10 @@ export default function AttendancesPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader title="Prisustva" subtitle={loading ? "" : `${attendances.length} evidentiranih prisustva`}
+        <PageHeader title="Prisustva" subtitle={loading ? "" : `${filtered.length} evidentiranih prisustva`}
           action={
             <div className="flex items-center gap-2 flex-wrap">
-              {!loading && attendances.length > 0 && selectedSubject && (
+              {!loading && filtered.length > 0 && selectedSubject && (
                 <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
                   {exporting ? "Generisanje..." : "Izvoz u PDF"}
                 </Button>
@@ -149,7 +195,35 @@ export default function AttendancesPage() {
           }
         />
 
-        {subjectId && !loading && <SearchInput value={search} onChange={setSearch} placeholder="Pretraži..." className="w-full sm:w-64" />}
+        {subjectId && !loading && (
+          <div className="flex flex-wrap items-center gap-2">
+            <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="w-full sm:w-64" />
+            <input
+              type="date"
+              value={filterDate}
+              onChange={(e) => setFilterDate(e.target.value)}
+              className="input-field text-sm w-40"
+              placeholder="Datum"
+            />
+            <select
+              className="input-field text-sm w-40"
+              value={filterSessionNumber ?? ""}
+              onChange={(e) => setFilterSessionNumber(e.target.value ? Number(e.target.value) : null)}
+              disabled={sessions.length === 0}
+            >
+              <option value="">Svi termini</option>
+              {sessionOptions.map(num => (
+                <option key={num} value={num}>Termin #{num}</option>
+              ))}
+            </select>
+            {hasActiveFilters && (
+              <Button variant="ghost" onClick={clearFilters} className="text-sm">
+                <Icon.X size={14} className="mr-1" />
+                Obriši filtere
+              </Button>
+            )}
+          </div>
+        )}
 
         {loading ? (
           <SkeletonTable rows={8} cols={5} />
@@ -167,7 +241,7 @@ export default function AttendancesPage() {
                     <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Termin</th>
                     <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">Evidentirano</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
-                   </tr>
+                  </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {filtered.map((a) => (
