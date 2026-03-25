@@ -13,4 +13,14 @@ export class StudentService implements IStudentService {
   async getProfile(studentId: number): Promise<Result<Student>> {
     return this.studentRepo.findById(studentId);
   }
+
+  async updateStudent(id: number, data: Partial<Student>): Promise<Result<Student>> {
+    const found = await this.studentRepo.findByIdFull(id);
+    if (!found.ok) return found;
+    const allowed: (keyof Student)[] = ["firstName", "lastName", "email", "smer", "indexNumber", "enrollmentYear", "isActive"];
+    const updated = Object.assign(found.value, Object.fromEntries(
+      Object.entries(data).filter(([k]) => allowed.includes(k as keyof Student))
+    ));
+    return this.studentRepo.update(updated);
+  }
 }

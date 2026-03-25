@@ -27,4 +27,15 @@ router.get("/me", authenticate, authorize("student"),
   },
 );
 
+router.put("/:id", authenticate, authorize("assistant"),
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      const id = Number(req.params.id);
+      const result = await studentService.updateStudent(id, req.body);
+      if (!result.ok) return sendError(res, result.error, result.statusCode);
+      res.json(result.value);
+    } catch (e) { next(e); }
+  },
+);
+
 export default router;
