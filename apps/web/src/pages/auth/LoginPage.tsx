@@ -120,7 +120,7 @@ export default function LoginPage() {
                   <label className="label">Email adresa</label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Mail /></span>
-                    <input type="email" className="input-field pl-10" placeholder="prezime.pr.1.2026@uns.ac.rs"
+                    <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs"
                       value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                       required autoComplete="email" />
