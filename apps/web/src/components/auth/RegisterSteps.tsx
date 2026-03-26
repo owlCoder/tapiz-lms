@@ -70,7 +70,7 @@ export function Step1({ form, set }: { form: RegisterForm; set: (k: string, v: s
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
         <FieldWrapper icon={<Icon.Mail />}>
-          <input type="email" className="input-field pl-10" placeholder="prezime.pr.1.2026@uns.ac.rs" value={form.email} onChange={e => set("email", e.target.value)} autoComplete="email" />
+          <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs" value={form.email} onChange={e => set("email", e.target.value)} autoComplete="email" />
         </FieldWrapper>
         <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1"><Icon.Info size={11} />Koristite UNS institucionalnu adresu (@uns.ac.rs)</p>
       </div>
