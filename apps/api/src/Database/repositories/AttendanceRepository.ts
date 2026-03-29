@@ -107,7 +107,7 @@ export class AttendanceRepository implements IAttendanceRepository {
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
       const [totalStudents, totalSessions, totalAttendances, perSession, perStudent] = await Promise.all([
-        AppDataSource.getRepository(Student).count(),
+        AppDataSource.query(`SELECT COUNT(*) FROM student_subjects WHERE subject_id = $1`, [subjectId]),
         AppDataSource.getRepository(Session).count({
           where: { subject: { id: subjectId } },
         }),
@@ -125,16 +125,13 @@ export class AttendanceRepository implements IAttendanceRepository {
           .groupBy("s.sessionNumber")
           .orderBy("s.sessionNumber", "ASC")
           .getRawMany(),
-        AppDataSource.query(
-          `SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear", COUNT(a.id)::text AS count
-           FROM attendances a
-           INNER JOIN students st ON st.id = a.student_id
-           INNER JOIN sessions s ON s.id = a.session_id
-           WHERE s.subject_id = $1
-           GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-           ORDER BY COUNT(a.id) DESC`,
-          [subjectId],
-        ),
+        AppDataSource.query(`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear", COALESCE(COUNT(a.id),0)::text AS count FROM student_subjects ss
+          JOIN students st ON st.id = ss.student_id
+          LEFT JOIN sessions s ON s.subject_id = ss.subject_id
+          LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id WHERE ss.subject_id = $1
+          GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+          ORDER BY st."indexNumber" ASC`, [subjectId],
+          )
       ]);
 
       return Ok({ totalStudents, totalSessions, totalAttendances, perSession, perStudent });
