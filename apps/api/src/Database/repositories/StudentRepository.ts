@@ -13,7 +13,7 @@ export class StudentRepository implements IStudentRepository {
     try {
       const students = await this.repo.find({
         select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt"],
-        order: { lastName: "ASC", firstName: "ASC" },
+        order: { indexNumber: "ASC", lastName: "ASC", firstName: "ASC" },
       });
       return Ok(students);
     } catch (e) {
