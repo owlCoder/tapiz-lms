@@ -115,10 +115,6 @@ export default function StatsPage() {
 
         {subjectId && !loading && stats && (
           <>
-            <div style={{ animation: "var(--animate-fade-in-up)" }}>
-              <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
-            </div>
-
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
               <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
@@ -171,6 +167,10 @@ export default function StatsPage() {
                 {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} absenceThreshold={absenceThreshold} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
               </div>
             )}
+
+            <div style={{ animation: "var(--animate-fade-in-up)" }}>
+              <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
+            </div>
           </>
         )}
       </div>

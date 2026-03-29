@@ -68,9 +68,7 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
       } else {
         status = "Nedovoljno";
       }
-
-      console.log(absences,  absenceThreshold)
-
+      
       const ok = status === "Ispunio";
       const warn = status === "Rizik";
 
