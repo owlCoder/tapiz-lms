@@ -114,7 +114,7 @@ export default function AttendancesPage() {
   const handleExportPdf = async () => {
     if (!selectedSubject) return;
     setExporting(true);
-    try { await exportAttendances(attendances, selectedSubject); }
+    try { await exportAttendances(filtered, selectedSubject); }
     finally { setExporting(false); }
   };
 
