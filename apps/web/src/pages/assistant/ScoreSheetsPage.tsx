@@ -318,8 +318,23 @@ export default function ScoreSheetsPage() {
         aVal = a.studentName ?? "";
         bVal = b.studentName ?? "";
       } else if (sortConfig.colId === "indexNumber") {
-        aVal = a.indexNumber ?? "";
-        bVal = b.indexNumber ?? "";
+        // Format "GODINA/BROJ" npr. "2021/0123"
+        // Primarno: po broju (deo posle "/"), sekundarno: po godini upisa
+        const parseIndex = (idx: string | null | undefined) => {
+          // Format: "PR 55/2020" → prefix="PR", num=55, year=2020
+          const match = (idx ?? "").match(/(\d+)\/(\d+)/);
+          return match
+            ? { num: parseInt(match[1], 10), year: parseInt(match[2], 10) }
+            : { num: 0, year: 0 };
+        };
+        const ap = parseIndex(a.indexNumber);
+        const bp = parseIndex(b.indexNumber);
+
+        const numCmp = ap.num - bp.num;
+        if (numCmp !== 0) return sortConfig.dir === "asc" ? numCmp : -numCmp;
+
+        const yearCmp = ap.year - bp.year;
+        return sortConfig.dir === "asc" ? yearCmp : -yearCmp;
       } else {
         aVal = a.computedCells[sortConfig.colId] ?? "";
         bVal = b.computedCells[sortConfig.colId] ?? "";
