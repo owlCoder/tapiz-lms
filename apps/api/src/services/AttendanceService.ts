@@ -19,7 +19,7 @@ export class AttendanceService implements IAttendanceService {
     private readonly attendanceRepo: IAttendanceRepository,
     private readonly sessionRepo: ISessionRepository,
     private readonly studentRepo: IStudentRepository,
-  ) {}
+  ) { }
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
     if (!dto.sessionId || !dto.token) {
@@ -35,6 +35,16 @@ export class AttendanceService implements IAttendanceService {
     }
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
+
+    const subjectId = session.subject?.id;
+    if (subjectId) {
+      const enrolledResult = await this.attendanceRepo.isStudentEnrolled(studentId, subjectId);
+      if (!enrolledResult.ok) return enrolledResult;
+      if (!enrolledResult.value) {
+        return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
+      }
+    }
+
     const existingResult = await this.attendanceRepo.findByStudentAndSession(studentId, session.id);
     if (!existingResult.ok) return existingResult;
     if (existingResult.value) {
@@ -44,9 +54,8 @@ export class AttendanceService implements IAttendanceService {
     if (!saveResult.ok) return saveResult;
 
     // Feature 1: Trigger absence notification check (non-blocking)
-    const subjectId = (session as any).subject?.id;
     if (subjectId) {
-      this.checkAndNotify(studentId, subjectId, studentResult.value).catch(() => {});
+      this.checkAndNotify(studentId, subjectId, studentResult.value).catch(() => { });
     }
 
     return Ok({

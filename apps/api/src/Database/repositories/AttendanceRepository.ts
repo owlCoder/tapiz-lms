@@ -92,6 +92,18 @@ export class AttendanceRepository implements IAttendanceRepository {
     }
   }
 
+  async isStudentEnrolled(studentId: number, subjectId: number): Promise<Result<boolean>> {
+  try {
+    const count = await AppDataSource.query(
+      `SELECT COUNT(*) FROM student_subjects WHERE student_id = $1 AND subject_id = $2`,
+      [studentId, subjectId],
+    );
+    return Ok(parseInt(count[0].count) > 0);
+  } catch {
+    return Err("Greška pri proveri upisa", StatusByCode[ErrorCode.INTERNAL]);
+  }
+}
+
   async save(student: Student, session: Session): Promise<Result<Attendance>> {
     try {
       const attendance = this.repo.create({ student, session });

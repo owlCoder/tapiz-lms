@@ -9,6 +9,7 @@ export interface IAttendanceRepository {
   findAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;
   findByStudentAndSession(studentId: number, sessionId: number): Promise<Result<Attendance | null>>;
   findById(id: number): Promise<Result<Attendance | null>>;
+  isStudentEnrolled(studentId: number, subjectId: number): Promise<Result<boolean>>;
   save(student: Student, session: Session): Promise<Result<Attendance>>;
   deleteById(id: number): Promise<Result<void>>;
   countByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<number>>;
