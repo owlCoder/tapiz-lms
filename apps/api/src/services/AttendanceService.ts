@@ -67,6 +67,10 @@ export class AttendanceService implements IAttendanceService {
 
   private async checkAndNotify(studentId: number, subjectId: number, student: any): Promise<void> {
     try {
+      // Provera upisa — neupisani studenti ne dobijaju obaveštenja
+      const enrolledResult = await this.attendanceRepo.isStudentEnrolled(studentId, subjectId);
+      if (!enrolledResult.ok || !enrolledResult.value) return;
+
       const subjectResult = await this.subjectRepo.findById(subjectId);
       if (!subjectResult.ok || !subjectResult.value) return;
       const subject = subjectResult.value;
@@ -79,7 +83,7 @@ export class AttendanceService implements IAttendanceService {
       if (!attendedResult.ok) return;
       const attended = attendedResult.value;
 
-      const maxAbsences = subject.absenceThreshold; // direktan broj dozvoljenih izostanaka
+      const maxAbsences = subject.absenceThreshold;
       const currentAbsences = totalSessions - attended;
       const remainingAllowed = maxAbsences - currentAbsences;
 
