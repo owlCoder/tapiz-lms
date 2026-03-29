@@ -23,6 +23,8 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const [title, setTitle]             = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
   const [questions, setQuestions]     = useState<FormQuestion[]>(
+    // Preserve existing question IDs so backend can UPDATE instead of DELETE+INSERT.
+    // New questions added during editing will have no id (undefined), signalling INSERT.
     initialForm?.questions ?? [],
   );
   const [saving, setSaving]           = useState(false);
@@ -30,6 +32,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
   const addQuestion = () => {
     setQuestions(q => [...q, {
+      // No `id` — backend will INSERT this as a new question
       label: "", type: "text", required: false, options: [],
     }]);
   };
@@ -130,7 +133,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
       {/* Questions */}
       <div className="space-y-3">
         {questions.map((q, idx) => (
-          <div key={idx} className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
+          <div key={q.id ?? `new-${idx}`} className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
             <div className="flex items-start gap-3">
               {/* Drag handle / position */}
               <div className="flex flex-col items-center gap-1 pt-1 shrink-0">
