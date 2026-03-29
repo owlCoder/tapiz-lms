@@ -287,6 +287,63 @@ export default function ScoreSheetsPage() {
     setSheet(p => p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
   }, [activeSheetId]);
 
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortConfig, setSortConfig] = useState<{ colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" }>({
+    colId: "indexNumber",
+    dir: "asc",
+  });
+
+  // Memoizovani sortirani+filtrirani redovi
+  const processedRows = useMemo(() => {
+    if (!sheet) return [];
+
+    let rows = [...sheet.rows];
+
+    // Pretraga
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      rows = rows.filter(r =>
+        r.studentName?.toLowerCase().includes(q) ||
+        r.indexNumber?.toLowerCase().includes(q) ||
+        visibleCols.some(c => (r.computedCells[c.id] ?? "").toString().toLowerCase().includes(q))
+      );
+    }
+
+    // Sortiranje
+    rows.sort((a, b) => {
+      let aVal: string | number = "";
+      let bVal: string | number = "";
+
+      if (sortConfig.colId === "studentName") {
+        aVal = a.studentName ?? "";
+        bVal = b.studentName ?? "";
+      } else if (sortConfig.colId === "indexNumber") {
+        aVal = a.indexNumber ?? "";
+        bVal = b.indexNumber ?? "";
+      } else {
+        aVal = a.computedCells[sortConfig.colId] ?? "";
+        bVal = b.computedCells[sortConfig.colId] ?? "";
+      }
+
+      // Pokušaj numeričko poređenje
+      const aNum = parseFloat(String(aVal));
+      const bNum = parseFloat(String(bVal));
+      const cmp = !isNaN(aNum) && !isNaN(bNum)
+        ? aNum - bNum
+        : String(aVal).localeCompare(String(bVal), "sr");
+
+      return sortConfig.dir === "asc" ? cmp : -cmp;
+    });
+
+    return rows;
+  }, [sheet, searchQuery, sortConfig, visibleCols]);
+
+  // Reset pretrage kad se promeni sheet
+  useEffect(() => {
+    setSearchQuery("");
+    setSortConfig({ colId: "indexNumber", dir: "asc" });
+  }, [activeSheetId]);
+
   // --- Render (unchanged, except using memoized values) ---
   return (
     <Layout wide>
@@ -453,6 +510,11 @@ export default function ScoreSheetsPage() {
                     onImportStudents={handleImportStudents}
                     onAddRow={handleAddRow}
                     onAddCol={() => setShowAddCol(true)}
+                    rows={processedRows}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    sortConfig={sortConfig}
+                    onSort={setSortConfig}
                   />
                 )}
                 {activeTab === "stats" && (
