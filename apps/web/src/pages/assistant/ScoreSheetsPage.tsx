@@ -14,25 +14,25 @@ import { AddColumnModal, EditColumnModal } from "../../components/scoresheet/Col
 import { ConfirmDialog, NewSheetModal, TransferWizard } from "../../components/scoresheet/SheetModals";
 import { Skeleton, SkeletonTable } from "../../components/ui/Skeleton";
 
-const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
+const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
 
 export default function ScoreSheetsPage() {
-  const [subjectId, setSubjectId]         = useState<number | null>(null);
-  const [sheets, setSheets]               = useState<SheetSummary[]>([]);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [sheets, setSheets] = useState<SheetSummary[]>([]);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
-  const [sheet, setSheet]                 = useState<SheetFull | null>(null);
-  const [loading, setLoading]             = useState(false);
-  const [loadingSheet, setLoadingSheet]   = useState(false);
-  const [activeTab, setActiveTab]         = useState<"grid" | "stats">("grid");
-  const [showNewSheet, setShowNewSheet]   = useState(false);
-  const [showAddCol, setShowAddCol]       = useState(false);
-  const [showTransfer, setShowTransfer]   = useState(false);
-  const [editingCol, setEditingCol]       = useState<SheetColumn | null>(null);
-  const [savingCell, setSavingCell]       = useState(false);
-  const [dragColId, setDragColId]         = useState<number | null>(null);
+  const [sheet, setSheet] = useState<SheetFull | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadingSheet, setLoadingSheet] = useState(false);
+  const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
+  const [showNewSheet, setShowNewSheet] = useState(false);
+  const [showAddCol, setShowAddCol] = useState(false);
+  const [showTransfer, setShowTransfer] = useState(false);
+  const [editingCol, setEditingCol] = useState<SheetColumn | null>(null);
+  const [savingCell, setSavingCell] = useState(false);
+  const [dragColId, setDragColId] = useState<number | null>(null);
   const [dragOverColId, setDragOverColId] = useState<number | null>(null);
-  const [confirm, setConfirm]             = useState<{ title: string; message: string; onConfirm: () => void } | null>(null);
+  const [confirm, setConfirm] = useState<{ title: string; message: string; onConfirm: () => void } | null>(null);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const { toast, showToast } = useToast();
   const [exportingPdf, setExportingPdf] = useState(false);
@@ -209,84 +209,6 @@ export default function ScoreSheetsPage() {
     setDragOverColId(null);
   }, [sheet, dragColId]);
 
-  // --- Exports ---
-  const handleExcelExport = useCallback(async () => {
-    if (!sheet) return;
-    setExportingExcel(true);
-    try {
-      const r = await fetch(`${EXCEL_API}/api/excel/score-sheet`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sheetName: sheet.name,
-          subjectName: sheet.name,
-          academicYear: sheet.academicYear,
-          columns: sheet.columns.filter(c => !c.isHidden).map(c => ({
-            id: c.id,
-            name: c.name,
-            type: c.type,
-            maxPoints: c.maxPoints,
-            isHidden: c.isHidden
-          })),
-          rows: sheet.rows.map(r => ({
-            studentName: r.studentName,
-            indexNumber: r.indexNumber,
-            computedCells: r.computedCells
-          }))
-        })
-      });
-      if (!r.ok) throw new Error();
-      const url = URL.createObjectURL(await r.blob());
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${sheet.name}_${sheet.academicYear}.xlsx`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Excel fajl je preuzet.", true);
-    } catch {
-      showToast("Greška pri izvozu u Excel! Proverite vezu sa Evident-API servisom.", false);
-    } finally {
-      setExportingExcel(false);
-    }
-  }, [sheet, showToast]);
-
-  const handlePdfExport = useCallback(async () => {
-    if (!sheet) return;
-    setExportingPdf(true);
-    try {
-      await exportScoreSheetPdf(sheet, PDF_API);
-      showToast("PDF preuzet.", true);
-    } catch {
-      showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false);
-    } finally {
-      setExportingPdf(false);
-    }
-  }, [sheet, showToast]);
-
-  // --- Other handlers ---
-  const handleUnhideAll = useCallback(async () => {
-    if (!sheet) return;
-    await Promise.all(sheet.columns.filter(c => c.isHidden).map(c => scoreSheetService.updateColumn(c.id, { isHidden: false })));
-    setSheet(p => p ? { ...p, columns: p.columns.map(c => ({ ...c, isHidden: false })) } : p);
-  }, [sheet]);
-
-  const handleImportStudents = useCallback(async () => {
-    if (!activeSheetId) return;
-    try {
-      const res = await scoreSheetService.importStudents(activeSheetId);
-      showToast(res.data.added === 0 ? "Svi studenti su već u tabeli." : `Uvezeno ${res.data.added} studenata.`, res.data.added > 0);
-      loadSheet(activeSheetId);
-    } catch {
-      showToast("Greška pri uvozu studenata.", false);
-    }
-  }, [activeSheetId, loadSheet, showToast]);
-
-  const handleAddRow = useCallback(async () => {
-    if (!activeSheetId) return;
-    const res = await scoreSheetService.addRow(activeSheetId);
-    setSheet(p => p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
-  }, [activeSheetId]);
-
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<{ colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" }>({
     colId: "indexNumber",
@@ -318,10 +240,8 @@ export default function ScoreSheetsPage() {
         aVal = a.studentName ?? "";
         bVal = b.studentName ?? "";
       } else if (sortConfig.colId === "indexNumber") {
-        // Format "GODINA/BROJ" npr. "2021/0123"
-        // Primarno: po broju (deo posle "/"), sekundarno: po godini upisa
+        // Format: "PR 55/2020" → num=55, year=2020
         const parseIndex = (idx: string | null | undefined) => {
-          // Format: "PR 55/2020" → prefix="PR", num=55, year=2020
           const match = (idx ?? "").match(/(\d+)\/(\d+)/);
           return match
             ? { num: parseInt(match[1], 10), year: parseInt(match[2], 10) }
@@ -357,6 +277,84 @@ export default function ScoreSheetsPage() {
   useEffect(() => {
     setSearchQuery("");
     setSortConfig({ colId: "indexNumber", dir: "asc" });
+  }, [activeSheetId]);
+
+  // --- Exports ---
+  const handleExcelExport = useCallback(async () => {
+    if (!sheet) return;
+    setExportingExcel(true);
+    try {
+      const r = await fetch(`${EXCEL_API}/api/excel/score-sheet`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sheetName: sheet.name,
+          subjectName: sheet.name,
+          academicYear: sheet.academicYear,
+          columns: sheet.columns.filter(c => !c.isHidden).map(c => ({
+            id: c.id,
+            name: c.name,
+            type: c.type,
+            maxPoints: c.maxPoints,
+            isHidden: c.isHidden
+          })),
+          rows: processedRows.map(r => ({
+            studentName: r.studentName,
+            indexNumber: r.indexNumber,
+            computedCells: r.computedCells
+          }))
+        })
+      });
+      if (!r.ok) throw new Error();
+      const url = URL.createObjectURL(await r.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${sheet.name}_${sheet.academicYear}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Excel fajl je preuzet.", true);
+    } catch {
+      showToast("Greška pri izvozu u Excel! Proverite vezu sa Evident-API servisom.", false);
+    } finally {
+      setExportingExcel(false);
+    }
+  }, [sheet, processedRows, showToast]);
+
+  const handlePdfExport = useCallback(async () => {
+    if (!sheet) return;
+    setExportingPdf(true);
+    try {
+      await exportScoreSheetPdf({ ...sheet, rows: processedRows }, PDF_API);
+      showToast("PDF preuzet.", true);
+    } catch {
+      showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false);
+    } finally {
+      setExportingPdf(false);
+    }
+  }, [sheet, processedRows, showToast]);
+
+  // --- Other handlers ---
+  const handleUnhideAll = useCallback(async () => {
+    if (!sheet) return;
+    await Promise.all(sheet.columns.filter(c => c.isHidden).map(c => scoreSheetService.updateColumn(c.id, { isHidden: false })));
+    setSheet(p => p ? { ...p, columns: p.columns.map(c => ({ ...c, isHidden: false })) } : p);
+  }, [sheet]);
+
+  const handleImportStudents = useCallback(async () => {
+    if (!activeSheetId) return;
+    try {
+      const res = await scoreSheetService.importStudents(activeSheetId);
+      showToast(res.data.added === 0 ? "Svi studenti su već u tabeli." : `Uvezeno ${res.data.added} studenata.`, res.data.added > 0);
+      loadSheet(activeSheetId);
+    } catch {
+      showToast("Greška pri uvozu studenata.", false);
+    }
+  }, [activeSheetId, loadSheet, showToast]);
+
+  const handleAddRow = useCallback(async () => {
+    if (!activeSheetId) return;
+    const res = await scoreSheetService.addRow(activeSheetId);
+    setSheet(p => p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
   }, [activeSheetId]);
 
   // --- Render (unchanged, except using memoized values) ---
@@ -441,11 +439,10 @@ export default function ScoreSheetsPage() {
                   {sheets.map(s => (
                     <div
                       key={s.id}
-                      className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${
-                        activeSheetId === s.id
+                      className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${activeSheetId === s.id
                           ? "bg-white border-gray-200 text-gray-900 shadow-sm"
                           : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100"
-                      }`}
+                        }`}
                       onClick={() => setActiveSheetId(s.id)}
                     >
                       <Icon.Table size={13} />
@@ -492,9 +489,8 @@ export default function ScoreSheetsPage() {
                       <button
                         key={t}
                         onClick={() => setActiveTab(t)}
-                        className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                          activeTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                        }`}
+                        className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                          }`}
                       >
                         {t === "grid" ? "Tabela" : "Statistike"}
                       </button>
