@@ -112,22 +112,54 @@ export function applyFormulas(
   return result;
 }
 
+// ─── PDF export ──────────────────────────────────────────────────────────────
+type ExportRow = {
+  studentName?: string | null;
+  indexNumber?: string | null;
+  computedCells: Record<number, string>;
+};
+
+type ExportSheet = {
+  name: string;
+  academicYear: string;
+  columns: SheetColumn[];
+  rows: ExportRow[];
+};
+
 export async function exportScoreSheetPdf(
-  sheet: { name: string; academicYear: string; columns: SheetColumn[]; rows: Array<{ studentName?: string | null; indexNumber?: string | null; computedCells: Record<number, string> }> },
+  sheet: ExportSheet,
   PDF_API: string,
 ): Promise<void> {
+  const visCols = sheet.columns.filter(c => !c.isHidden);
+
   const response = await fetch(`${PDF_API}/api/pdf/scoresheet`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: sheet.name,
       academicYear: sheet.academicYear,
-      columns: sheet.columns.filter(c => !c.isHidden),
-      rows: sheet.rows,
+      // Samo vidljive kolone, bez isHidden polja koja API ne treba
+      columns: visCols.map(c => ({
+        id: c.id,
+        name: c.name,
+        type: c.type,
+        maxPoints: c.maxPoints ?? null,
+        isHidden: false,
+      })),
+      // Redovi u formatu koji API očekuje, u redosledu kako su prosleđeni (već sortirani)
+      rows: sheet.rows.map(r => ({
+        studentName: r.studentName ?? "",
+        indexNumber: r.indexNumber ?? "",
+        computedCells: r.computedCells,
+      })),
     }),
   });
 
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
+  }
+
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
