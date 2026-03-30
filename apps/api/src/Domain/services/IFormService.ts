@@ -1,7 +1,9 @@
 import { Result } from "../../core/Result";
-import {
-  FormSummaryDto, FormDetailDto, CreateFormDto, UpdateFormDto, FormResponseDto, FormQuestionDto,
-} from "../repositories/IFormRepository";
+import { CreateFormDto } from "../dto/forms/CreateFormDto";
+import { FormDetailDto } from "../dto/forms/FormDetailDto";
+import { FormResponseDto } from "../dto/forms/FormResponseDto";
+import { FormSummaryDto } from "../dto/forms/FormSummaryDto";
+import { UpdateFormDto } from "../dto/forms/UpdateFormDto";
 
 export interface IFormService {
   listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>>;

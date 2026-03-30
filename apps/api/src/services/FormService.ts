@@ -1,5 +1,10 @@
+import { CreateFormDto } from "../Domain/dto/forms/CreateFormDto";
+import { FormDetailDto } from "../Domain/dto/forms/FormDetailDto";
+import { FormResponseDto } from "../Domain/dto/forms/FormResponseDto";
+import { FormSummaryDto } from "../Domain/dto/forms/FormSummaryDto";
+import { UpdateFormDto } from "../Domain/dto/forms/UpdateFormDto";
+import { IFormRepository } from "../Domain/repositories/IFormRepository";
 import type { IFormService } from "../Domain/services/IFormService";
-import type { IFormRepository, FormSummaryDto, FormDetailDto, FormResponseDto, CreateFormDto, UpdateFormDto } from "../Domain/repositories/IFormRepository";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 

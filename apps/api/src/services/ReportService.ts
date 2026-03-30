@@ -1,8 +1,9 @@
-import type { IReportService, ReportData } from "../Domain/services/IReportService";
+import type { IReportService } from "../Domain/services/IReportService";
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
 import { DataSource } from "typeorm";
 import { Result, Err, Ok } from "../core/Result";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
+import { ReportData } from "../Domain/dto/reports/ReportDataDto";
 
 export class ReportService implements IReportService {
   constructor(

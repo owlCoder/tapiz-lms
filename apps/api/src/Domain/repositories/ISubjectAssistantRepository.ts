@@ -1,13 +1,6 @@
 import { Result } from "../../core/Result";
 import { Subject } from "../../entities/Subject";
-
-export interface SubjectAssistantDto {
-  id: number;
-  firstName: string;
-  lastName: string;
-  email: string;
-  isOwner: boolean;
-}
+import { SubjectAssistantDto } from "../dto/SubjectAssistantDto";
 
 export interface ISubjectAssistantRepository {
   hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>>;

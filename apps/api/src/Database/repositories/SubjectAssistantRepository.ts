@@ -2,9 +2,10 @@ import { DataSource, Repository } from "typeorm";
 import { SubjectAssistant } from "../../entities/SubjectAssistant";
 import { Subject } from "../../entities/Subject";
 import { Assistant } from "../../entities/Assistant";
-import { ISubjectAssistantRepository, SubjectAssistantDto } from "../../Domain/repositories/ISubjectAssistantRepository";
+import { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
+import { SubjectAssistantDto } from "../../Domain/dto/SubjectAssistantDto";
 
 export class SubjectAssistantRepository implements ISubjectAssistantRepository {
   private readonly repo: Repository<SubjectAssistant>;

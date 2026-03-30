@@ -2,8 +2,8 @@ import type { Result } from "../../core/Result";
 import type { LoginResult } from "../dto/LoginResult";
 import type { RegisterStudentDto } from "../dto/RegisterStudentDto";
 import type { ChangePasswordDto } from "../dto/ChangePasswordDto";
-import type { AssistantProfileDto } from "../repositories/IAssistantRepository";
 import type { StudentProfileDto } from "../dto/StudentProfileDto";
+import { AssistantProfileDto } from "../dto/AssistantProfileDto";
 
 export interface IAuthService {
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>>;
