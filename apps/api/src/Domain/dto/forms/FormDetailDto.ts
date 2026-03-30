@@ -5,7 +5,6 @@ export interface FormDetailDto {
     title: string;
     description: string | null;
     publicToken: string;
-    slug: string | null;
     isActive: boolean;
     createdAt: Date;
     updatedAt: Date;

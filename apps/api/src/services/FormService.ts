@@ -52,13 +52,6 @@ export class FormService implements IFormService {
     return Ok(result.value);
   }
 
-  async getPublicFormBySlug(slug: string): Promise<Result<FormDetailDto>> {
-    const result = await this.formRepo.findPublicBySlug(slug);
-    if (!result.ok) return result;
-    if (!result.value) return Err("Forma nije dostupna", StatusByCode[ErrorCode.NOT_FOUND]);
-    return Ok(result.value);
-  }
-
   async submitResponse(token: string, answers: Record<string, any>, ip: string | null): Promise<Result<void>> {
     if (!answers || typeof answers !== "object") return Err("Odgovori su obavezni", StatusByCode[ErrorCode.VALIDATION]);
     return this.formRepo.submitResponse(token, answers, ip);

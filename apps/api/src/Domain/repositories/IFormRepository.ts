@@ -13,6 +13,5 @@ export interface IFormRepository {
   delete(formId: number, assistantId: number): Promise<Result<boolean>>;
   getResponses(formId: number, assistantId: number): Promise<Result<{ questions: any[]; responses: FormResponseDto[] } | null>>;
   findPublicByToken(token: string): Promise<Result<FormDetailDto | null>>;
-  findPublicBySlug(slug: string): Promise<Result<FormDetailDto | null>>;
   submitResponse(token: string, answers: Record<string, any>, ip: string | null): Promise<Result<void>>;
 }

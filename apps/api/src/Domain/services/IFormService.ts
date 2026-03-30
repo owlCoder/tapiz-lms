@@ -13,6 +13,5 @@ export interface IFormService {
   delete(formId: number, assistantId: number): Promise<Result<void>>;
   getResponses(formId: number, assistantId: number): Promise<Result<{ questions: any[]; responses: FormResponseDto[] }>>;
   getPublicForm(token: string): Promise<Result<FormDetailDto>>;
-  getPublicFormBySlug(slug: string): Promise<Result<FormDetailDto>>;
   submitResponse(token: string, answers: Record<string, any>, ip: string | null): Promise<Result<void>>;
 }
