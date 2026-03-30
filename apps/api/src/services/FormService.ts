@@ -9,7 +9,7 @@ import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 
 export class FormService implements IFormService {
-  constructor(private readonly formRepo: IFormRepository) {}
+  constructor(private readonly formRepo: IFormRepository) { }
 
   async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
     return this.formRepo.listByAssistant(assistantId);
@@ -47,6 +47,13 @@ export class FormService implements IFormService {
 
   async getPublicForm(token: string): Promise<Result<FormDetailDto>> {
     const result = await this.formRepo.findPublicByToken(token);
+    if (!result.ok) return result;
+    if (!result.value) return Err("Forma nije dostupna", StatusByCode[ErrorCode.NOT_FOUND]);
+    return Ok(result.value);
+  }
+
+  async getPublicFormBySlug(slug: string): Promise<Result<FormDetailDto>> {
+    const result = await this.formRepo.findPublicBySlug(slug);
     if (!result.ok) return result;
     if (!result.value) return Err("Forma nije dostupna", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok(result.value);

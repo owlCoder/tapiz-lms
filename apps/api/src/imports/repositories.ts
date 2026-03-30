@@ -1,0 +1,10 @@
+export { AssistantRepository } from "../Database/repositories/AssistantRepository";
+export { StudentRepository } from "../Database/repositories/StudentRepository";
+export { SubjectRepository } from "../Database/repositories/SubjectRepository";
+export { SessionRepository } from "../Database/repositories/SessionRepository";
+export { AttendanceRepository } from "../Database/repositories/AttendanceRepository";
+export { NotificationRepository } from "../Database/repositories/NotificationRepository";
+export { SubjectAssistantRepository } from "../Database/repositories/SubjectAssistantRepository";
+export { ScoreSheetRepository } from "../Database/repositories/ScoreSheetRepository";
+export { FormRepository } from "../Database/repositories/FormRepository";
+export { TwoFaRepository } from "../Database/repositories/TwoFaRepository";

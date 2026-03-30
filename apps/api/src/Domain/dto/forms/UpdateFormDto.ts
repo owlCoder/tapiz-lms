@@ -3,5 +3,12 @@ export interface UpdateFormDto {
   description?: string;
   isActive?: boolean;
   slug?: string;  
-  questions?: { label: string; type?: string; required?: boolean; options?: any[]; }[];
+  questions?: {
+    id?: number;
+    label: string;
+    type?: string;
+    required?: boolean;
+    options?: any[];
+    position?: number;
+  }[];
 }

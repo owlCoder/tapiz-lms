@@ -1,5 +1,5 @@
 // src/Database/repositories/FormRepository.ts
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, Not, Repository } from 'typeorm';
 import { randomBytes } from 'crypto';
 import { IFormRepository } from '../../Domain/repositories/IFormRepository';
 import { ErrorCode, StatusByCode } from '../../core/ErrorCode';
@@ -137,58 +137,119 @@ export class FormRepository implements IFormRepository {
     }
   }
 
-  async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
-    try {
-      const form = await this.formRepo.findOne({
-        where: { id: formId, assistantId },
-      });
+   async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
 
+    try {
+      const formRepo = queryRunner.manager.getRepository(Form);
+      const questionRepo = queryRunner.manager.getRepository(FormQuestion);
+      const responseRepo = queryRunner.manager.getRepository(FormResponse);
+
+      // 1. Učitaj formu sa pitanjima i proveri vlasništvo
+      const form = await formRepo.findOne({
+        where: { id: formId, assistant: { id: assistantId } },
+        relations: ["questions"]
+      });
       if (!form) {
-        return Err('Forma nije pronađena', StatusByCode[ErrorCode.NOT_FOUND]);
+        await queryRunner.rollbackTransaction();
+        return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       }
 
-      // Update fields
+      // 2. Ažuriranje osnovnih polja
       if (dto.title !== undefined) form.title = dto.title;
       if (dto.description !== undefined) form.description = dto.description;
       if (dto.isActive !== undefined) form.isActive = dto.isActive;
 
-      // Update slug if provided
+      // 3. Ažuriranje sluga (publicToken) uz proveru jedinstvenosti
       if (dto.slug !== undefined) {
-        if (dto.slug === null) {
-          // Allow clearing the slug
-          form.slug = null;
-        } else {
-          if (!/^[a-z0-9-]+$/.test(dto.slug) || dto.slug.length > 64) {
-            return Err('Slug može sadržavati samo mala slova, brojeve i crtice, max 64 karaktera', StatusByCode[ErrorCode.VALIDATION]);
+        if (dto.slug) {
+          const existing = await formRepo.findOne({
+            where: { publicToken: dto.slug, id: Not(formId) }
+          });
+          if (existing) {
+            await queryRunner.rollbackTransaction();
+            return Err("Slug je već zauzet", StatusByCode[ErrorCode.CONFLICT]);
           }
-          form.slug = await generateUniqueSlug(this.formRepo, dto.slug, form.id);
+          form.publicToken = dto.slug;
+        } else {
+          // Ako je slug prazan, generiši novi
+          form.publicToken = Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
         }
       }
 
-      form.updatedAt = new Date();
-      await this.formRepo.save(form);
+      // 4. Obrada pitanja
+      const existingQuestions = form.questions;
+      const newQuestions = dto.questions ?? [];
 
-      if (dto.questions !== undefined) {
-        await this.questionRepo.delete({ formId: form.id });
-        if (dto.questions.length > 0) {
-          const newQuestions = dto.questions.map((q, idx) =>
-            this.questionRepo.create({
-              formId: form.id,
-              label: q.label,
-              type: q.type ?? 'text',
-              required: q.required ?? false,
-              options: q.options ?? [],
-              position: idx,
-            }),
-          );
-          await this.questionRepo.save(newQuestions);
+      // Mapiranje ID-jeva (samo ako postoje)
+      const existingIds = new Set(existingQuestions.map(q => q.id));
+      const newIds = new Set(newQuestions.filter(q => q.id !== undefined).map(q => q.id as number));
+      const removedIds = [...existingIds].filter(id => !newIds.has(id));
+
+      // 5. Ako postoje uklonjena pitanja, izbriši odgovore koji se odnose na njih
+      if (removedIds.length > 0) {
+        const responses = await responseRepo.find({ where: { form: { id: formId } } });
+        for (const resp of responses) {
+          const answers = resp.answers as Record<string, any>;
+          let changed = false;
+          for (const id of removedIds) {
+            if (answers[id.toString()] !== undefined) {
+              delete answers[id.toString()];
+              changed = true;
+            }
+          }
+          if (changed) {
+            resp.answers = answers;
+            await responseRepo.save(resp);
+          }
         }
       }
 
+      // 6. Ažuriranje postojećih pitanja i brisanje onih koji su uklonjeni
+      for (const existingQ of existingQuestions) {
+        const matchingNew = newQuestions.find(nq => nq.id === existingQ.id);
+        if (matchingNew) {
+          // Ažuriraj postojeće pitanje
+          existingQ.label = matchingNew.label;
+          existingQ.type = matchingNew.type ?? existingQ.type;
+          existingQ.required = matchingNew.required ?? existingQ.required;
+          existingQ.options = matchingNew.options ?? existingQ.options;
+          existingQ.position = matchingNew.position ?? existingQ.position;
+          await questionRepo.save(existingQ);
+        } else {
+          // Ukloni pitanje
+          await questionRepo.remove(existingQ);
+        }
+      }
+
+      // 7. Dodavanje novih pitanja (bez ID-ja)
+      for (const newQ of newQuestions) {
+        if (newQ.id === undefined) {
+          const newQuestion = questionRepo.create({
+            formId: form.id,
+            label: newQ.label,
+            type: newQ.type ?? "text",
+            required: newQ.required ?? false,
+            options: newQ.options ?? [],
+            position: newQ.position ?? 0,
+          });
+          await questionRepo.save(newQuestion);
+        }
+      }
+
+      // 8. Sačuvaj formu
+      await formRepo.save(form);
+
+      // 9. Potvrdi transakciju
+      await queryRunner.commitTransaction();
       return Ok(undefined);
     } catch (error) {
-      console.error('Error in update:', error);
-      return Err('Greška pri ažuriranju forme', StatusByCode[ErrorCode.INTERNAL]);
+      await queryRunner.rollbackTransaction();
+      return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
+    } finally {
+      await queryRunner.release();
     }
   }
 

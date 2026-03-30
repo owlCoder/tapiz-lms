@@ -6,53 +6,29 @@ import { AppDataSource } from "./config/database";
 import { errorHandler } from "./middlewares/errorHandler";
 
 // ── Repozitorijumi ─────────────────────────────────────────────────────────────
-import { AssistantRepository } from "./Database/repositories/AssistantRepository";
-import { StudentRepository } from "./Database/repositories/StudentRepository";
-import { SubjectRepository } from "./Database/repositories/SubjectRepository";
-import { SessionRepository } from "./Database/repositories/SessionRepository";
-import { AttendanceRepository } from "./Database/repositories/AttendanceRepository";
-import { NotificationRepository } from "./Database/repositories/NotificationRepository";
-import { SubjectAssistantRepository } from "./Database/repositories/SubjectAssistantRepository";
-import { ScoreSheetRepository } from "./Database/repositories/ScoreSheetRepository";
-import { FormRepository } from "./Database/repositories/FormRepository";
-import { TwoFaRepository } from "./Database/repositories/TwoFaRepository";
+import {
+  AssistantRepository, AttendanceRepository, FormRepository, NotificationRepository, ScoreSheetRepository,
+  SessionRepository, StudentRepository, SubjectAssistantRepository, SubjectRepository, TwoFaRepository
+} from "./imports/repositories";
 
 // ── Servisi ───────────────────────────────────────────────────────────────────
-import { AuthService } from "./services/AuthService";
-import { SubjectService } from "./services/SubjectService";
-import { SessionService } from "./services/SessionService";
-import { AttendanceService } from "./services/AttendanceService";
-import { StudentService } from "./services/StudentService";
-import { NotificationService } from "./services/NotificationService";
-import { ScoreSheetService } from "./services/ScoreSheetService";
-import { FormService } from "./services/FormService";
-import { ReportService } from "./services/ReportService";
+import {
+  AttendanceService, AuthService, FormService, NotificationService, ReportService,
+  ScoreSheetService, SessionService, StudentService, SubjectService
+} from "./imports/services";
 
 // ── Rute ─────────────────────────────────────────────────────────────────────
 import {
   AuthRouter, SessionRouter, AttendanceRouter, StudentRouter, SubjectRouter,
   NotificationRouter, ReportRouter, AssistantRouter, ScoreSheetRouter, FormRouter,
-} from "./routes";
+} from "./imports/routes";
 
-import { IAssistantRepository } from "./Domain/repositories/IAssistantRepository";
-import { IStudentRepository } from "./Domain/repositories/IStudentRepository";
-import { ISubjectRepository } from "./Domain/repositories/ISubjectRepository";
-import { ISessionRepository } from "./Domain/repositories/ISessionRepository";
-import { IAttendanceRepository } from "./Domain/repositories/IAttendanceRepository";
-import { INotificationRepository } from "./Domain/repositories/INotificationRepository";
-import { ISubjectAssistantRepository } from "./Domain/repositories/ISubjectAssistantRepository";
-import { IScoreSheetRepository } from "./Domain/repositories/IScoreSheetRepository";
-import { IFormRepository } from "./Domain/repositories/IFormRepository";
-import { ITwoFaRepository } from "./Domain/repositories/ITwoFaRepository";
-import { IAuthService } from "./Domain/services/IAuthService";
-import { ISubjectService } from "./Domain/services/ISubjectService";
-import { ISessionService } from "./Domain/services/ISessionService";
-import { IAttendanceService } from "./Domain/services/IAttendanceService";
-import { IStudentService } from "./Domain/services/IStudentService";
-import { INotificationService } from "./Domain/services/INotificationService";
-import { IScoreSheetService } from "./Domain/services/IScoreSheetService";
-import { IFormService } from "./Domain/services/IFormService";
-import { IReportService } from "./Domain/services/IReportService";
+// ── Interfejsi ─────────────────────────────────────────────────────────────────────
+import {
+  IAssistantRepository, IAttendanceRepository, IFormRepository, INotificationRepository, IScoreSheetRepository, ISessionRepository, IStudentRepository, ISubjectAssistantRepository, ISubjectRepository, ITwoFaRepository,
+  IAttendanceService, IAuthService, IFormService, INotificationService, IReportService, IScoreSheetService, ISessionService, IStudentService, ISubjectService,
+   
+} from "./imports/interfaces";
 
 const app = express();
 

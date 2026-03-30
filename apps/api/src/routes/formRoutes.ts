@@ -84,5 +84,14 @@ export class FormRouter {
         res.status(201).json({ message: "Odgovor je sačuvan" });
       } catch (e) { next(e); }
     });
+
+    // Javni endpoint – preuzimanje forme po slugu
+    r.get("/public/:slug", async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const result = await svc.getPublicFormBySlug(req.params.slug as string);
+        if (!result.ok) return sendError(res, result.error, result.statusCode);
+        res.json(result.value);
+      } catch (e) { next(e); }
+    });
   }
 }

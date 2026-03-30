@@ -1,0 +1,10 @@
+export { AuthRouter } from "../routes/authRoutes";
+export { SessionRouter } from "../routes/sessionRoutes";
+export { AttendanceRouter } from "../routes/attendanceRoutes";
+export { StudentRouter } from "../routes/studentRoutes";
+export { SubjectRouter } from "../routes/subjectRoutes";
+export { NotificationRouter } from "../routes/notificationRoutes";
+export { ReportRouter } from "../routes/reportRoutes";
+export { AssistantRouter } from "../routes/assistantRoutes";
+export { ScoreSheetRouter } from "../routes/scoreSheetRoutes";
+export { FormRouter } from "../routes/formRoutes";
