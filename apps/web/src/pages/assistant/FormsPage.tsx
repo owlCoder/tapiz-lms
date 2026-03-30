@@ -25,7 +25,7 @@ export default function FormsPage() {
     try {
       const res = await formService.list();
       setForms(res.data);
-    } catch { showToast("Greška pri učitavanju formi",false); }
+    } catch { showToast("Greška pri učitavanju formi", false); }
     finally { setLoading(false); }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -39,7 +39,7 @@ export default function FormsPage() {
       await formService.delete(id);
       setForms(f => f.filter(x => x.id !== id));
       showToast("Forma obrisana", true);
-    } catch { showToast("Greška pri brisanju",false); }
+    } catch { showToast("Greška pri brisanju", false); }
     finally { setDeletingId(null); }
   };
 
@@ -48,7 +48,7 @@ export default function FormsPage() {
       await formService.update(form.id, { isActive: !form.isActive });
       setForms(f => f.map(x => x.id === form.id ? { ...x, isActive: !x.isActive } : x));
       showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
-    } catch { showToast("Greška",false); }
+    } catch { showToast("Greška", false); }
   };
 
   const copyLink = (token: string) => {
@@ -68,7 +68,6 @@ export default function FormsPage() {
           }}
           onCancel={() => setView("list")}
         />
-        
       </Layout>
     );
   }
@@ -86,7 +85,6 @@ export default function FormsPage() {
           }}
           onCancel={() => { setView("list"); setSelectedForm(null); }}
         />
-        
       </Layout>
     );
   }
@@ -98,7 +96,6 @@ export default function FormsPage() {
           form={selectedForm}
           onBack={() => { setView("list"); setSelectedForm(null); }}
         />
-        
       </Layout>
     );
   }
@@ -149,6 +146,9 @@ export default function FormsPage() {
                             : "bg-gray-100 text-gray-400"
                         }`}>
                           {form.isActive ? "Aktivna" : "Neaktivna"}
+                        </span>
+                        <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-mono">
+                          {form.publicToken}
                         </span>
                       </div>
                       {form.description && (
@@ -213,7 +213,6 @@ export default function FormsPage() {
         </>
         )}
       </div>
-      
     </Layout>
   );
 }

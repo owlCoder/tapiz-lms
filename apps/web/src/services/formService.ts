@@ -15,10 +15,11 @@ export interface Form {
   id: number;
   title: string;
   description: string | null;
-  publicToken: string;
+  publicToken: string;      // slug – jedinstveni javni identifikator
   isActive: boolean;
   createdAt: string;
-  responses?: number;
+  updatedAt?: string;
+  responses?: number;       // broj odgovora (dolazi sa bekenda)
   questions?: FormQuestion[];
 }
 
@@ -38,17 +39,30 @@ export const formService = {
 
   get: (id: number) => apiClient.get<Form>(`/forms/${id}`),
 
-  create: (data: { title: string; description?: string; questions: FormQuestion[] }) =>
+  // Kreiranje – sada uključuje i publicToken (opciono)
+  create: (data: { 
+    title: string; 
+    description?: string; 
+    publicToken?: string; 
+    questions: FormQuestion[] 
+  }) =>
     apiClient.post<{ id: number; publicToken: string }>("/forms", data),
 
-  update: (id: number, data: Partial<{ title: string; description: string; questions: FormQuestion[]; isActive: boolean }>) =>
+  // Ažuriranje – omogućava izmenu publicToken-a, naslova, opisa, pitanja, statusa
+  update: (id: number, data: Partial<{
+    title: string;
+    description: string;
+    publicToken: string;
+    questions: FormQuestion[];
+    isActive: boolean;
+  }>) =>
     apiClient.put<{ message: string }>(`/forms/${id}`, data),
 
   delete: (id: number) => apiClient.delete<{ message: string }>(`/forms/${id}`),
 
   getResponses: (id: number) => apiClient.get<FormResponsesData>(`/forms/${id}/responses`),
 
-  // Public (no auth)
+  // Javni endpointi
   getPublic: (token: string) =>
     apiClient.get<Form>(`/forms/public/${token}`),
 
