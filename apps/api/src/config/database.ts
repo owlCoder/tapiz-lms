@@ -12,6 +12,10 @@ import { ScoreSheet } from "../entities/ScoreSheet";
 import { ScoreColumn } from "../entities/ScoreColumn";
 import { ScoreRow } from "../entities/ScoreRow";
 import { ScoreCell } from "../entities/ScoreCell";
+import { Form } from "../entities/Form";
+import { FormQuestion } from "../entities/FormQuestion";
+import { FormResponse } from "../entities/FormResponse";
+import { TwoFaCode } from "../entities/TwoFaCode";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -32,5 +36,8 @@ export const AppDataSource = new DataSource({
     connectionTimeoutMillis: 10000
   },
 
-  entities: [Student, Session, Attendance, Assistant, Subject, StudentSubject, SubjectAssistant, Notification, ScoreSheet, ScoreColumn, ScoreRow, ScoreCell],
+  entities: [Student, Session, Attendance, Assistant, 
+             Subject, StudentSubject, SubjectAssistant, Notification, 
+             ScoreSheet, ScoreColumn, ScoreRow, ScoreCell, 
+             TwoFaCode, Form, FormQuestion, FormResponse],
 });
