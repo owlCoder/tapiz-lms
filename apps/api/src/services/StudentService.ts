@@ -6,13 +6,8 @@ import { Result } from "../core/Result";
 export class StudentService implements IStudentService {
   constructor(private readonly studentRepo: IStudentRepository) {}
 
-  async getAllStudents(): Promise<Result<Student[]>> {
-    return this.studentRepo.findAll();
-  }
-
-  async getProfile(studentId: number): Promise<Result<Student>> {
-    return this.studentRepo.findById(studentId);
-  }
+  async getAllStudents(): Promise<Result<Student[]>> { return this.studentRepo.findAll(); }
+  async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }
 
   async updateStudent(id: number, data: Partial<Student>): Promise<Result<Student>> {
     const found = await this.studentRepo.findByIdFull(id);

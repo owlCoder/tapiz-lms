@@ -1,4 +1,4 @@
-import { AppDataSource } from "../../config/database";
+import { DataSource, Repository } from "typeorm";
 import { Subject } from "../../entities/Subject";
 import { StudentSubject } from "../../entities/StudentSubject";
 import { Student } from "../../entities/Student";
@@ -7,45 +7,36 @@ import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
 
 export class SubjectRepository implements ISubjectRepository {
-  private get repo() {
-    return AppDataSource.getRepository(Subject);
-  }
-  private get ssRepo() {
-    return AppDataSource.getRepository(StudentSubject);
+  private readonly repo: Repository<Subject>;
+  private readonly ssRepo: Repository<StudentSubject>;
+  private readonly studentRepo: Repository<Student>;
+
+  constructor(dataSource: DataSource) {
+    this.repo = dataSource.getRepository(Subject);
+    this.ssRepo = dataSource.getRepository(StudentSubject);
+    this.studentRepo = dataSource.getRepository(Student);
   }
 
   async findAll(): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.repo.find({
-        order: { name: "ASC" },
-        relations: ["assistant"],
-      });
-      return Ok(subjects);
-    } catch (e) {
+      return Ok(await this.repo.find({ order: { name: "ASC" }, relations: ["assistant"] }));
+    } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findAllByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.repo.find({
-        where: { assistant: { id: assistantId } },
-        order: { name: "ASC" },
-      });
-      return Ok(subjects);
-    } catch (e) {
+      return Ok(await this.repo.find({ where: { assistant: { id: assistantId } }, order: { name: "ASC" } }));
+    } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findById(id: number): Promise<Result<Subject | null>> {
     try {
-      const subject = await this.repo.findOne({
-        where: { id },
-        relations: ["assistant"],
-      });
-      return Ok(subject);
-    } catch (e) {
+      return Ok(await this.repo.findOne({ where: { id }, relations: ["assistant"] }));
+    } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -53,16 +44,15 @@ export class SubjectRepository implements ISubjectRepository {
   async findByCode(code: string): Promise<Result<Subject | null>> {
     try {
       return Ok(await this.repo.findOneBy({ code }));
-    } catch (e) {
+    } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async save(subject: Partial<Subject>): Promise<Result<Subject>> {
     try {
-      const entity = this.repo.create(subject);
-      return Ok(await this.repo.save(entity));
-    } catch (e) {
+      return Ok(await this.repo.save(this.repo.create(subject)));
+    } catch {
       return Err("Greška pri čuvanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -70,74 +60,55 @@ export class SubjectRepository implements ISubjectRepository {
   async update(subject: Subject): Promise<Result<Subject>> {
     try {
       return Ok(await this.repo.save(subject));
-    } catch (e) {
+    } catch {
       return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findEnrollment(studentId: number, subjectId: number): Promise<Result<StudentSubject | null>> {
     try {
-      const enrollment = await this.ssRepo.findOne({
-        where: { student: { id: studentId }, subject: { id: subjectId } },
-      });
-      return Ok(enrollment);
-    } catch (e) {
+      return Ok(await this.ssRepo.findOne({ where: { student: { id: studentId }, subject: { id: subjectId } } }));
+    } catch {
       return Err("Greška pri proveri upisa", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
     try {
-      const rows = await this.ssRepo.find({
-        where: { student: { id: studentId } },
-        relations: ["subject"],
-      });
-      return Ok(rows.map((r: StudentSubject) => r.subject));
-    } catch (e) {
+      const rows = await this.ssRepo.find({ where: { student: { id: studentId } }, relations: ["subject"] });
+      return Ok(rows.map((r) => r.subject));
+    } catch {
       return Err("Greška pri učitavanju predmeta studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
     try {
-      const rows = await this.ssRepo.find({
-        where: { subject: { id: subjectId } },
-        relations: ["student"],
-        order: { enrolledAt: "ASC" },
-      });
-      return Ok(rows);
-    } catch (e) {
+      return Ok(await this.ssRepo.find({ where: { subject: { id: subjectId } }, relations: ["student"], order: { enrolledAt: "ASC" } }));
+    } catch {
       return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>> {
     try {
-      const studentRepo = AppDataSource.getRepository(Student);
-      const student = await studentRepo.findOneBy({ id: studentId });
+      const student = await this.studentRepo.findOneBy({ id: studentId });
       if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-
       const subject = await this.repo.findOneBy({ id: subjectId });
       if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-
       const entity = this.ssRepo.create({ student, subject });
       return Ok(await this.ssRepo.save(entity));
     } catch (e: any) {
-      if (e?.code === "23505") {
-        return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
-      }
+      if (e?.code === "23505") return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
     try {
-      await this.ssRepo.delete({
-        student: { id: studentId },
-        subject: { id: subjectId },
-      });
+      await this.ssRepo.delete({ student: { id: studentId }, subject: { id: subjectId } });
       return Ok(undefined);
-    } catch (e) {
+    } catch {
       return Err("Greška pri otpisu studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
