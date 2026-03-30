@@ -8,6 +8,9 @@ import { Form } from "../../models/forms/Form";
 import { FormResponsesData } from "../../models/forms/FormResponsesData";
 import { formService } from "../../services/formService";
 import { createPortal } from "react-dom";
+import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../helpers/useFormExportHelper";
+import { useToast } from "../../hooks/useToast";
+import { Toast } from "../ui/Toast";
 
 interface Props {
   form: Form;
@@ -129,6 +132,35 @@ export function FormResponsesView({ form, onBack }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
+  const [exportingExcel, setExportingExcel] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
+  const { toast, showToast } = useToast();
+
+  const handleExportExcel = async () => {
+    if (!data) return;
+    setExportingExcel(true);
+    try {
+      await exportFormResponsesExcel(form.title, data);
+      showToast("Excel fajl preuzet.", true);
+    } catch {
+      showToast("Greška pri izvozu u Excel!", false);
+    } finally {
+      setExportingExcel(false);
+    }
+  };
+
+  const handleExportPdf = async () => {
+    if (!data) return;
+    setExportingPdf(true);
+    try {
+      await exportFormResponsesPdf(form.title, data);
+      showToast("PDF preuzet.", true);
+    } catch {
+      showToast("Greška pri izvozu u PDF!", false);
+    } finally {
+      setExportingPdf(false);
+    }
+  };
 
   useEffect(() => {
     formService.getResponses(form.id)
@@ -142,28 +174,6 @@ export function FormResponsesView({ form, onBack }: Props) {
     navigator.clipboard.writeText(url);
   };
 
-  const exportCSV = () => {
-    if (!data) return;
-    const cols = data.questions.map(q => q.label);
-    const header = ["#", "Datum", ...cols].join(";");
-    const rows = data.responses.map((r, i) => {
-      const vals = data.questions.map(q => {
-        const v = r.answers[q.id];
-        if (Array.isArray(v)) return v.join(", ");
-        return v ?? "";
-      });
-      return [i + 1, new Date(r.submittedAt).toLocaleString("sr-RS"), ...vals].join(";");
-    });
-    const csv = [header, ...rows].join("\n");
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${form.title.replace(/\s+/g, "_")}_odgovori.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const responses = data?.responses ?? [];
   const questions = data?.questions ?? [];
 
@@ -173,6 +183,7 @@ export function FormResponsesView({ form, onBack }: Props) {
 
   return (
     <>
+      {toast && <Toast message={toast.message} ok={toast.ok} />}
       {/* Detail modal */}
       {detailIdx !== null && data && (
         <DetailModal
@@ -195,9 +206,24 @@ export function FormResponsesView({ form, onBack }: Props) {
                 Kopiraj link
               </Button>
               {data && data.responses.length > 0 && (
-                <Button variant="secondary" icon={<Icon.Download size={14} />} onClick={exportCSV}>
-                  Izvezi CSV
-                </Button>
+                <>
+                  <Button
+                    variant="secondary"
+                    icon={<Icon.Download size={14} />}
+                    onClick={handleExportExcel}
+                    loading={exportingExcel}
+                  >
+                    Izvoz u Excel
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    icon={<Icon.Download size={14} />}
+                    onClick={handleExportPdf}
+                    loading={exportingPdf}
+                  >
+                    Izvoz u PDF
+                  </Button>
+                </>
               )}
               <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
                 Nazad
