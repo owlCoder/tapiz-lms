@@ -201,20 +201,16 @@ export class ScoreSheetService implements IScoreSheetService {
     targetSheetId: number,
     columnMapping: { sourceColId: number; targetColId: number }[],
   ): Promise<Result<{ transferred: number }>> {
-    const [srcResult, tgtResult] = await Promise.all([
-      this.sheetRepo.getSheetFull(sourceSheetId),
-      this.sheetRepo.getSheetFull(targetSheetId),
-    ]);
+    const srcResult = await this.sheetRepo.getSheetFull(sourceSheetId);
+    const tgtResult = await this.sheetRepo.getSheetFull(targetSheetId);
     if (!srcResult.ok) return srcResult;
     if (!tgtResult.ok) return tgtResult;
     const src = srcResult.value;
     const tgt = tgtResult.value;
     if (!src || !tgt) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const [srcAccess, tgtAccess] = await Promise.all([
-      this.checkAccess(assistantId, src.subject.id),
-      this.checkAccess(assistantId, tgt.subject.id),
-    ]);
+    const srcAccess = await this.checkAccess(assistantId, src.subject.id);
+    const tgtAccess = await this.checkAccess(assistantId, tgt.subject.id);
     if (!srcAccess || !tgtAccess) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
 
     let transferred = 0;

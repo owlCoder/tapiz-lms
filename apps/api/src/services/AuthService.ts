@@ -6,11 +6,12 @@ import type { RegisterStudentDto } from "../Domain/dto/RegisterStudentDto";
 import type { ChangePasswordDto } from "../Domain/dto/ChangePasswordDto";
 import type { StudentProfileDto } from "../Domain/dto/StudentProfileDto";
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
-import type { IAssistantRepository, AssistantProfileDto } from "../Domain/repositories/IAssistantRepository";
+import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { ITwoFaRepository } from "../Domain/repositories/ITwoFaRepository";
 import type { JwtPayload } from "../types";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
+import { AssistantProfileDto } from "../Domain/dto/AssistantProfileDto";
 
 const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
@@ -21,7 +22,7 @@ export class AuthService implements IAuthService {
     private readonly studentRepo: IStudentRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly twoFaRepo: ITwoFaRepository,
-  ) { }
+  ) {}
 
   async registerStudent(dto: RegisterStudentDto): Promise<Result<void>> {
     const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = dto;
@@ -46,11 +47,9 @@ export class AuthService implements IAuthService {
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    const [assistantResult, studentResult] = await Promise.all([
-      this.assistantRepo.findByEmail(email),
-      this.studentRepo.findByEmail(email),
-    ]);
+    const assistantResult = await this.assistantRepo.findByEmail(email);
     if (!assistantResult.ok) return assistantResult;
+    const studentResult = await this.studentRepo.findByEmail(email);
     if (!studentResult.ok) return studentResult;
 
     const assistant = assistantResult.value;
@@ -101,11 +100,9 @@ export class AuthService implements IAuthService {
     if (!codeResult.value) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
     await this.twoFaRepo.markUsed(codeResult.value.id);
 
-    const [assistantResult, studentResult] = await Promise.all([
-      this.assistantRepo.findByEmail(email),
-      this.studentRepo.findByEmail(email),
-    ]);
+    const assistantResult = await this.assistantRepo.findByEmail(email);
     if (!assistantResult.ok) return assistantResult;
+    const studentResult = await this.studentRepo.findByEmail(email);
     if (!studentResult.ok) return studentResult;
 
     const assistant = assistantResult.value;

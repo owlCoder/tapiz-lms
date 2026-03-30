@@ -113,34 +113,35 @@ export class AttendanceRepository implements IAttendanceRepository {
 
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
-      const [totalStudents, totalSessions, totalAttendances, perSession, perStudent] = await Promise.all([
-        this.repo.manager.query(`SELECT COUNT(*) FROM student_subjects WHERE subject_id = $1`, [subjectId]),
-        this.sessionRepo.count({ where: { subject: { id: subjectId } } }),
-        this.repo.createQueryBuilder("a")
-          .innerJoin("a.session", "session")
-          .where("session.subject_id = :subjectId", { subjectId })
-          .getCount(),
-        this.repo.createQueryBuilder("a")
-          .select("s.sessionNumber", "sessionNumber")
-          .addSelect("COUNT(a.id)", "count")
-          .innerJoin("a.session", "s")
-          .where("s.subject_id = :subjectId", { subjectId })
-          .groupBy("s.sessionNumber")
-          .orderBy("s.sessionNumber", "ASC")
-          .getRawMany(),
-        this.repo.manager.query(
-          `SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
-                  COALESCE(COUNT(a.id),0)::text AS count
-           FROM student_subjects ss
-           JOIN students st ON st.id = ss.student_id
-           LEFT JOIN sessions s ON s.subject_id = ss.subject_id
-           LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
-           WHERE ss.subject_id = $1
-           GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-           ORDER BY st."indexNumber" ASC`,
-          [subjectId],
-        ),
-      ]);
+      // Sekvencijalni upiti — pool max:1 ne podržava paralelne konekcije
+      const totalStudents = await this.repo.manager.query(
+        `SELECT COUNT(*) FROM student_subjects WHERE subject_id = $1`, [subjectId],
+      );
+      const totalSessions = await this.sessionRepo.count({ where: { subject: { id: subjectId } } });
+      const totalAttendances = await this.repo.createQueryBuilder("a")
+        .innerJoin("a.session", "session")
+        .where("session.subject_id = :subjectId", { subjectId })
+        .getCount();
+      const perSession = await this.repo.createQueryBuilder("a")
+        .select("s.sessionNumber", "sessionNumber")
+        .addSelect("COUNT(a.id)", "count")
+        .innerJoin("a.session", "s")
+        .where("s.subject_id = :subjectId", { subjectId })
+        .groupBy("s.sessionNumber")
+        .orderBy("s.sessionNumber", "ASC")
+        .getRawMany();
+      const perStudent = await this.repo.manager.query(
+        `SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
+                COALESCE(COUNT(a.id),0)::text AS count
+         FROM student_subjects ss
+         JOIN students st ON st.id = ss.student_id
+         LEFT JOIN sessions s ON s.subject_id = ss.subject_id
+         LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+         WHERE ss.subject_id = $1
+         GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+         ORDER BY st."indexNumber" ASC`,
+        [subjectId],
+      );
       return Ok({ totalStudents, totalSessions, totalAttendances, perSession, perStudent });
     } catch {
       return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);

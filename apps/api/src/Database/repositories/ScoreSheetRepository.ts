@@ -88,7 +88,10 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
     try {
-      await Promise.all(orderedIds.map((id, position) => this.colRepo.update(id, { position })));
+      // Sekvencijalno — pool max:1
+      for (let i = 0; i < orderedIds.length; i++) {
+        await this.colRepo.update(orderedIds[i], { position: i });
+      }
       return Ok(undefined);
     } catch {
       return Err("Greška pri preuređivanju kolona", StatusByCode[ErrorCode.INTERNAL]);

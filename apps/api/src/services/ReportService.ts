@@ -19,8 +19,9 @@ export class ReportService implements IReportService {
     const periodStart = new Date(now.getTime() - periodDays * 24 * 60 * 60 * 1000);
 
     try {
-      const reports: ReportData[] = await Promise.all(
-        subjects.map(async (subject) => {
+      // Sekvencijalni loop — pool max:1 zabranjuje paralelne konekcije
+      const reports: ReportData[] = [];
+      for (const subject of subjects) {
           const rows: any[] = await this.dataSource.query(
             `SELECT se.id AS "sessionId", se."sessionNumber", se."createdAt" AS "sessionCreatedAt",
                     COUNT(a.id) AS "attendanceCount"
@@ -91,7 +92,7 @@ export class ReportService implements IReportService {
             .slice(0, 3)
             .map(({ sessionNumber, count, pct }) => ({ sessionNumber, count, pct }));
 
-          return {
+          reports.push({
             subjectId: subject.id,
             subjectName: subject.name,
             subjectCode: subject.code,
@@ -104,9 +105,8 @@ export class ReportService implements IReportService {
             lowestSessions,
             periodStart: periodStart.toISOString(),
             periodEnd: now.toISOString(),
-          };
-        }),
-      );
+          });
+      }
 
       return Ok(reports);
     } catch {

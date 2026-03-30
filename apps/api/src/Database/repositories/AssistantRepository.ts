@@ -1,8 +1,9 @@
 import { DataSource, Repository } from "typeorm";
 import { Assistant } from "../../entities/Assistant";
-import { IAssistantRepository, AssistantProfileDto } from "../../Domain/repositories/IAssistantRepository";
+import { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
+import { AssistantProfileDto } from "../../Domain/dto/AssistantProfileDto";
 
 export class AssistantRepository implements IAssistantRepository {
   private readonly repo: Repository<Assistant>;
