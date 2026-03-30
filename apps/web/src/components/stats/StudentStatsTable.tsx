@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import type { AttendanceStats } from "../../models/AttendanceStats";
+import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
 
 function pct(count: number, total: number) {
   return total > 0 ? Math.round((count / total) * 100) : 0;

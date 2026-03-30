@@ -1,6 +1,6 @@
 import apiClient from "./apiClient";
-import type { Session } from "../models/Session";
-import type { QRGenerateResponse } from "../models/QRGenerateResponse";
+import type { Session } from "../models/sessions/Session";
+import type { QRGenerateResponse } from "../models/qr/QRGenerateResponse";
 
 export const sessionService = {
   generate: (subjectId: number, sessionNumber: number) =>

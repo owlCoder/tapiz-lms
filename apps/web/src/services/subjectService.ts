@@ -1,5 +1,5 @@
 import apiClient from "./apiClient";
-import type { Subject } from "../models/Subject";
+import type { Subject } from "../models/subjects/Subject";
 import type { StudentSubject } from "../models/StudentSubject";
 
 export interface SubjectAssistant {

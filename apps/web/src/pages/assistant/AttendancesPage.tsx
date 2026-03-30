@@ -16,7 +16,7 @@ import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
 import type { Attendance, StudentSubject } from "../../types";
 import type { Subject, Student } from "../../types";
-import type { Session } from "../../models/Session";
+import type { Session } from "../../models/sessions/Session";
 import { SkeletonTable } from "../../components/ui/Skeleton";
 
 export default function AttendancesPage() {

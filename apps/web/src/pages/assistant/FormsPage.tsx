@@ -147,9 +147,6 @@ export default function FormsPage() {
                         }`}>
                           {form.isActive ? "Aktivna" : "Neaktivna"}
                         </span>
-                        <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-mono">
-                          {form.publicToken}
-                        </span>
                       </div>
                       {form.description && (
                         <p className="text-xs text-gray-400 mt-0.5 truncate">{form.description}</p>

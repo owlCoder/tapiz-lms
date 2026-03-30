@@ -1,5 +1,5 @@
 import { Line } from "react-chartjs-2";
-import type { AttendanceStats } from "../../models/AttendanceStats";
+import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
 
 function getPrimary(shade: number) {
   return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";

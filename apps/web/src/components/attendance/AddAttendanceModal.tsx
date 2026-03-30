@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
 import * as Icon from "../icons";
 import type { Student } from "../../models/Student";
-import type { Session } from "../../models/Session";
+import type { Session } from "../../models/sessions/Session";
 
 interface Props {
   students: Student[];

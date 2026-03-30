@@ -9,8 +9,6 @@ const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
   { value: "textarea", label: "Dugačak tekst" },
   { value: "number",   label: "Broj" },
   { value: "select",   label: "Padajuća lista" },
-  { value: "radio",    label: "Jedan odgovor" },
-  { value: "checkbox", label: "Više odgovora" },
 ];
 
 interface Props {
@@ -27,20 +25,12 @@ interface Props {
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
-  const [publicToken, setPublicToken] = useState(initialForm?.publicToken ?? "");
+  const [publicToken, ] = useState(initialForm?.publicToken ?? "");
   const [questions, setQuestions] = useState<FormQuestion[]>(
     initialForm?.questions?.map(q => ({ ...q, options: q.options ?? [] })) ?? []
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [slugError, setSlugError] = useState("");
-
-  // Funkcija za generisanje nasumičnog tokena (npr. koristiti nanoid)
-  const generateRandomToken = () => {
-    const random = Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
-    setPublicToken(random);
-    setSlugError("");
-  };
 
   const needsOptions = (type: QuestionType) => ["select","radio","checkbox"].includes(type);
 
@@ -82,18 +72,6 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
     updateQ(qIdx, { options: opts });
   };
 
-  const validateSlug = (slug: string) => {
-    if (!slug) return true; // prazno je dozvoljeno – backend će generisati
-    // Dozvoljeni karakteri: alfanumerički, crtica i donja crta
-    const slugRegex = /^[a-zA-Z0-9_-]{1,64}$/;
-    if (!slugRegex.test(slug)) {
-      setSlugError("Slug može da sadrži samo slova, brojeve, crticu i donju crtu (max 64 znaka)");
-      return false;
-    }
-    setSlugError("");
-    return true;
-  };
-
   const handleSave = async () => {
     if (!title.trim()) { setError("Naslov je obavezan"); return; }
     if (questions.some(q => !q.label.trim())) { setError("Svako pitanje mora imati tekst"); return; }
@@ -102,7 +80,6 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
       setError("Pitanje koje koristi opcije mora imati bar jednu opciju.");
       return;
     }
-    if (!validateSlug(publicToken)) return;
 
     setError("");
     setSaving(true);
@@ -164,36 +141,6 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
             value={description}
             onChange={e => setDescription(e.target.value)}
           />
-        </div>
-        <div>
-          <label className="label flex items-center gap-2">
-            Javni identifikator (slug)
-            <span className="text-gray-400 font-normal text-xs">(opciono)</span>
-            <button
-              type="button"
-              onClick={generateRandomToken}
-              className="text-primary-600 hover:text-primary-800 text-xs underline ml-2"
-            >
-              Generiši nasumično
-            </button>
-          </label>
-          <input
-            className={`input-field ${slugError ? "border-red-300" : ""}`}
-            placeholder="npr. anketa-2025"
-            value={publicToken}
-            onChange={e => {
-              setPublicToken(e.target.value);
-              validateSlug(e.target.value);
-            }}
-          />
-          {slugError && (
-            <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
-              <Icon.Alert size={11} /> {slugError}
-            </p>
-          )}
-          <p className="text-xs text-gray-400 mt-1">
-            Ostavite prazno da bi se automatski generisao. Link za popunjavanje: <span className="font-mono text-primary-600">/forms/{publicToken || "[generisano]"}</span>
-          </p>
         </div>
       </div>
 

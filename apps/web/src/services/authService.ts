@@ -1,23 +1,6 @@
+import { LoginResult } from "../models/auth/LoginResult";
+import { RegisterDto } from "../models/auth/RegisterDto";
 import apiClient from "./apiClient";
-
-export interface LoginResult {
-  token?: string;
-  role?: string;
-  firstName?: string;
-  lastName?: string;
-  twoFactorRequired?: boolean;
-  email?: string;
-}
-
-export interface RegisterDto {
-  smer: string;
-  indexNumber: number;
-  enrollmentYear: number;
-  lastName: string;
-  firstName: string;
-  email: string;
-  password: string;
-}
 
 export const authService = {
   login: (email: string, password: string) =>

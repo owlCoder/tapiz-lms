@@ -1,4 +1,4 @@
-import type { AttendanceMatrix } from "../../models/AttendanceStats";
+import type { AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 
 function heatColor(present: boolean) {
   return present ? "#16a34a" : "#f1f5f9";

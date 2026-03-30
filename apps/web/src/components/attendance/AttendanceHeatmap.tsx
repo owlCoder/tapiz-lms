@@ -1,4 +1,4 @@
-import type { MyAttendance } from "../../models/Attendance";
+import type { MyAttendance } from "../../models/attendance/Attendance";
 
 interface Props {
   attendances: MyAttendance[];

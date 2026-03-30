@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import type { AttendanceStats, AttendanceMatrix, Subject } from "../types";
-import type { Attendance } from "../models/Attendance";
+import type { Attendance } from "../models/attendance/Attendance";
 
 const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 

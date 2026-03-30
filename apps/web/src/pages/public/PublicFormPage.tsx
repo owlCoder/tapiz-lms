@@ -31,14 +31,6 @@ export default function PublicFormPage() {
     if (errors[qId]) setErrors(e => { const n = { ...e }; delete n[qId]; return n; });
   };
 
-  const toggleCheckbox = (qId: number, opt: string) => {
-    const current = (answers[qId] as string[] | undefined) ?? [];
-    const next = current.includes(opt)
-      ? current.filter(x => x !== opt)
-      : [...current, opt];
-    setAnswer(qId, next);
-  };
-
   const validate = () => {
     if (!form) return false;
     const errs: Record<string, string> = {};
@@ -195,40 +187,6 @@ export default function PublicFormPage() {
                   <option key={i} value={opt}>{opt}</option>
                 ))}
               </select>
-            )}
-
-            {q.type === "radio" && (
-              <div className="space-y-2">
-                {q.options.map((opt, i) => (
-                  <label key={i} className="flex items-center gap-2.5 cursor-pointer group">
-                    <input
-                      type="radio"
-                      name={`q_${q.id}`}
-                      value={opt}
-                      checked={(answers[q.id!] as string) === opt}
-                      onChange={() => setAnswer(q.id!, opt)}
-                      className="text-primary-600"
-                    />
-                    <span className="text-sm text-gray-700 group-hover:text-gray-900 transition-colors">{opt}</span>
-                  </label>
-                ))}
-              </div>
-            )}
-
-            {q.type === "checkbox" && (
-              <div className="space-y-2">
-                {q.options.map((opt, i) => (
-                  <label key={i} className="flex items-center gap-2.5 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      checked={((answers[q.id!] as string[]) ?? []).includes(opt)}
-                      onChange={() => toggleCheckbox(q.id!, opt)}
-                      className="rounded text-primary-600"
-                    />
-                    <span className="text-sm text-gray-700 group-hover:text-gray-900 transition-colors">{opt}</span>
-                  </label>
-                ))}
-              </div>
             )}
 
             {errors[q.id!] && (

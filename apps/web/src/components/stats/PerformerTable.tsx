@@ -1,4 +1,4 @@
-import type { AttendanceStats } from "../../models/AttendanceStats";
+import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
 import { SectionTitle } from "../shared/SectionTitle";
 import { Icons } from "../icons/LayoutIcons";
 
