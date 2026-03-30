@@ -6,13 +6,16 @@ import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
-import { scoreSheetService, type SheetFull, type SheetColumn, type SheetSummary } from "../../services/scoreSheetService";
 import { applyFormulas, exportScoreSheetPdf } from "../../helpers/scoreSheetHelpers";
 import { StatsPanel } from "../../components/scoresheet/StatsPanel";
 import { SheetGrid } from "../../components/scoresheet/SheetGrid";
 import { AddColumnModal, EditColumnModal } from "../../components/scoresheet/ColumnModals";
 import { ConfirmDialog, NewSheetModal, TransferWizard } from "../../components/scoresheet/SheetModals";
 import { Skeleton, SkeletonTable } from "../../components/ui/Skeleton";
+import { SheetFull } from "../../models/sheet/SheetFull";
+import { SheetSummary } from "../../models/sheet/SheetSummary";
+import { scoreSheetService } from "../../services/scoreSheetService";
+import { Column } from "../../models/sheet/Column";
 
 const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
@@ -28,7 +31,7 @@ export default function ScoreSheetsPage() {
   const [showNewSheet, setShowNewSheet] = useState(false);
   const [showAddCol, setShowAddCol] = useState(false);
   const [showTransfer, setShowTransfer] = useState(false);
-  const [editingCol, setEditingCol] = useState<SheetColumn | null>(null);
+  const [editingCol, setEditingCol] = useState<Column | null>(null);
   const [savingCell, setSavingCell] = useState(false);
   const [dragColId, setDragColId] = useState<number | null>(null);
   const [dragOverColId, setDragOverColId] = useState<number | null>(null);
@@ -158,7 +161,7 @@ export default function ScoreSheetsPage() {
     setSheet(prev => {
       if (!prev) return prev;
       const cols = prev.columns.map(c =>
-        c.id === colId ? { ...c, ...updates, type: updates.type as SheetColumn["type"] } : c
+        c.id === colId ? { ...c, ...updates, type: updates.type as Column["type"] } : c
       );
       return {
         ...prev,

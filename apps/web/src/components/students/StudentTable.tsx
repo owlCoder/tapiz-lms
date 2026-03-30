@@ -1,5 +1,5 @@
+import { Student } from "../../models/students/Student";
 import * as Icon from "../icons";
-import type { Student } from "../../models/Student";
 import { StatusBadge } from "../shared/StatusBadge";
 import { Spinner } from "../ui/Spinner";
 

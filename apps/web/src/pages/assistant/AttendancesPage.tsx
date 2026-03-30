@@ -14,10 +14,12 @@ import { sessionService } from "../../services/sessionService";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
-import type { Attendance, StudentSubject } from "../../types";
-import type { Subject, Student } from "../../types";
 import type { Session } from "../../models/sessions/Session";
 import { SkeletonTable } from "../../components/ui/Skeleton";
+import { Attendance } from "../../models/attendance/Attendance";
+import { Student } from "../../models/students/Student";
+import { StudentSubject } from "../../models/students/StudentSubject";
+import { Subject } from "../../models/subjects/Subject";
 
 export default function AttendancesPage() {
   const [subjectId, setSubjectId]               = useState<number | null>(null);

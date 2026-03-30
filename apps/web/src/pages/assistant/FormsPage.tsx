@@ -4,11 +4,12 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
-import { formService, type Form } from "../../services/formService";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
 import { useToast } from "../../hooks/useToast";
 import { SkeletonCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { Form } from "../../models/forms/Form";
+import { formService } from "../../services/formService";
 
 type View = "list" | "builder" | "edit" | "responses";
 

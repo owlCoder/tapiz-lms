@@ -2,12 +2,13 @@ import { ColHeader } from "./ColHeader";
 import { Cell } from "./Cell";
 import { Spinner } from "../ui/Spinner";
 import * as Icon from "../icons";
-import type { SheetFull, SheetColumn } from "../../services/scoreSheetService";
 import { Button } from "../ui/Button";
+import { Column } from "../../models/sheet/Column";
+import { SheetFull } from "../../models/sheet/SheetFull";
 
 interface Props {
   sheet: SheetFull;
-  visibleCols: SheetColumn[];
+  visibleCols: Column[];
   hiddenCount: number;
   savingCell: boolean;
   dragOverColId: number | null;
@@ -15,7 +16,7 @@ interface Props {
   onRenameCol: (id: number, name: string) => void;
   onDeleteCol: (id: number) => void;
   onToggleHide: (id: number, v: boolean) => void;
-  onEditCol: (col: SheetColumn) => void;
+  onEditCol: (col: Column) => void;
   onDragStart: (id: number) => void;
   onDragOver: (e: React.DragEvent, id: number) => void;
   onDrop: (id: number) => void;
@@ -31,7 +32,6 @@ interface Props {
   onSort: (cfg: { colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" }) => void;
 }
 
-// ✅ Izvučeno van komponente – sprečava "Components created during render" grešku
 interface SortIconProps {
   colId: number | "studentName" | "indexNumber";
   sortConfig: { colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" };

@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { formService, type Form, type FormQuestion } from "../../services/formService";
 import { Button } from "../../components/ui/Button";
 import { Skeleton } from "../../components/ui/Skeleton";
 import * as Icon from "../../components/icons";
+import { Form } from "../../models/forms/Form";
+import { FormQuestion } from "../../models/forms/FormQuestion";
+import { formService } from "../../services/formService";
 
 type Answers = Record<string, string | string[]>;
 

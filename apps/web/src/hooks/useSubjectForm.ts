@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { subjectService } from "../services/subjectService";
-import type { Subject } from "../types";
+import { Subject } from "../models/subjects/Subject";
 
 interface UseSubjectFormReturn {
   formName: string; setFormName: (v: string) => void;

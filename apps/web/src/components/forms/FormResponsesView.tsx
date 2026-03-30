@@ -3,7 +3,10 @@ import { PageHeader } from "../shared/PageHeader";
 import { Button } from "../ui/Button";
 import { Skeleton } from "../ui/Skeleton";
 import * as Icon from "../icons";
-import { formService, type Form, type FormResponsesData, type FormResponse } from "../../services/formService";
+import { FormResponse } from "../../models/forms/FormResponse";
+import { Form } from "../../models/forms/Form";
+import { FormResponsesData } from "../../models/forms/FormResponsesData";
+import { formService } from "../../services/formService";
 
 interface Props {
   form: Form;

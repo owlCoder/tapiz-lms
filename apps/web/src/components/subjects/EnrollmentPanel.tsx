@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
-import type { Student } from "../../models/Student";
-import type { StudentSubject } from "../../models/StudentSubject";
 import { Spinner } from "../ui/Spinner";
 import { Skeleton } from "../ui/Skeleton";
 import { Pagination } from "../shared/Pagination";
 import { UserPlusIcon, UserMinusIcon } from "../icons/ActionIcons";
 import { useTheme } from "../../hooks/useTheme";
+import { Student } from "../../models/students/Student";
+import { StudentSubject } from "../../models/students/StudentSubject";
 
 const STUDENTS_PER_PAGE = 10;
 

@@ -3,8 +3,10 @@ import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
 import { Skeleton } from "../ui/Skeleton";
 import * as Icon from "../icons";
-import { scoreSheetService, type SheetFull, type SheetSummary } from "../../services/scoreSheetService";
 import { currentAcademicYear } from "../../helpers/scoreSheetHelpers";
+import { SheetFull } from "../../models/sheet/SheetFull";
+import { SheetSummary } from "../../models/sheet/SheetSummary";
+import { scoreSheetService } from "../../services/scoreSheetService";
 
 // ─── Confirm dialog ───────────────────────────────────────────────────────────
 export function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true, onConfirm, onCancel }: {

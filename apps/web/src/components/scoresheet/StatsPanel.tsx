@@ -1,5 +1,5 @@
 import { numVal } from "../../helpers/scoreSheetHelpers";
-import type { SheetFull } from "../../services/scoreSheetService";
+import { SheetFull } from "../../models/sheet/SheetFull";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   const numCols = sheet.columns.filter((c) => c.type !== "text");

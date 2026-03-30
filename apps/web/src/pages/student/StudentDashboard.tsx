@@ -9,11 +9,13 @@ import { studentService } from "../../services/studentService";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
 import * as Icon from "../../components/icons";
-import type { MyAttendance, Student, Subject } from "../../types";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
 import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/Skeleton";
+import { MyAttendance } from "../../models/attendance/Attendance";
+import { Student } from "../../models/students/Student";
+import { Subject } from "../../models/subjects/Subject";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 

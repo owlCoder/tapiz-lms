@@ -2,12 +2,12 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
 import * as Icon from "../icons";
-import type { SheetColumn } from "../../services/scoreSheetService";
 import { validateFormula } from "../../helpers/scoreSheetHelpers";
+import { Column } from "../../models/sheet/Column";
 
 // ─── FormulaBuilder ───────────────────────────────────────────────────────────
 function FormulaBuilder({ numCols, formula, onChange }: {
-  numCols: SheetColumn[]; formula: string; onChange: (v: string) => void;
+  numCols: Column[]; formula: string; onChange: (v: string) => void;
 }) {
   const insert = (text: string) => {
     onChange(formula + text);
@@ -49,7 +49,7 @@ function FormulaBuilder({ numCols, formula, onChange }: {
 }
 
 function FormulaSection({ numCols, formula, formulaError, onChange }: {
-  numCols: SheetColumn[]; formula: string; formulaError: string | null; onChange: (v: string) => void;
+  numCols: Column[]; formula: string; formulaError: string | null; onChange: (v: string) => void;
 }) {
   return (
     <div className="space-y-2">
@@ -71,7 +71,7 @@ function FormulaSection({ numCols, formula, formulaError, onChange }: {
 
 // ─── AddColumnModal ───────────────────────────────────────────────────────────
 export function AddColumnModal({ sheetColumns, onClose, onAdd }: {
-  sheetColumns: SheetColumn[];
+  sheetColumns: Column[];
   onClose: () => void;
   onAdd: (name: string, type: string, maxPoints: number | null, formula: string | null) => void;
 }) {
@@ -120,8 +120,8 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: {
 
 // ─── EditColumnModal ──────────────────────────────────────────────────────────
 export function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
-  col: SheetColumn;
-  sheetColumns: SheetColumn[];
+  col: Column;
+  sheetColumns: Column[];
   onClose: () => void;
   onSave: (colId: number, updates: { name: string; type: string; maxPoints: number | null; formula: string | null }) => void;
 }) {

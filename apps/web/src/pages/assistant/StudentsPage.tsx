@@ -12,8 +12,8 @@ import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
-import type { Student } from "../../types";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { Student } from "../../models/students/Student";
 
 export default function StudentsPage() {
   const [students, setStudents]         = useState<Student[]>([]);

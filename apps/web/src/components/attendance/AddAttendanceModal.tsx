@@ -2,8 +2,8 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
 import * as Icon from "../icons";
-import type { Student } from "../../models/Student";
 import type { Session } from "../../models/sessions/Session";
+import { Student } from "../../models/students/Student";
 
 interface Props {
   students: Student[];

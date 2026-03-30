@@ -1,13 +1,14 @@
 import { memo, useState, useEffect, useRef } from "react";
 import * as Icon from "../../components/icons";
-import type { SheetColumn } from "../../services/scoreSheetService";
+import { Column } from "../../models/sheet/Column";
+
 
 interface Props {
-  col: SheetColumn;
+  col: Column;
   onRename: (id: number, name: string) => void;
   onDelete: (id: number) => void;
   onToggleHide: (id: number, v: boolean) => void;
-  onEdit: (col: SheetColumn) => void;
+  onEdit: (col: Column) => void;
   dragging: boolean;
   onDragStart: () => void;
   onDragOver: (e: React.DragEvent) => void;

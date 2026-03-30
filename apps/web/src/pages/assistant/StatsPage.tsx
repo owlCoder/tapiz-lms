@@ -9,7 +9,6 @@ import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { attendanceService } from "../../services/attendanceService";
-import type { AttendanceStats, AttendanceMatrix, Subject } from "../../types";
 import { ComparisonBar } from "../../components/stats/ComparisonBar";
 import { DistributionChart } from "../../components/stats/DistributionChart";
 import { HeatMap } from "../../components/stats/HeatMap";
@@ -20,6 +19,8 @@ import { TrendChart } from "../../components/stats/TrendChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
 import { Button } from "../../components/ui/Button";
+import { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
+import { Subject } from "../../models/subjects/Subject";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 

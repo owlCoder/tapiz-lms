@@ -5,10 +5,8 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";
 import { sessionService } from "../../services/sessionService";
 import * as Icon from "../../components/icons";
-import type { QRGenerateResponse } from "../../types";
 import { Skeleton } from "../../components/ui/Skeleton";
-
-// ─── QRCard is defined OUTSIDE QRPage so React never sees it as a new component type ───
+import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 
 const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);

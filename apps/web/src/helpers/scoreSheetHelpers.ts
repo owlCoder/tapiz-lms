@@ -1,4 +1,4 @@
-import type { SheetColumn } from "../services/scoreSheetService";
+import { Column } from "../models/sheet/Column";
 
 export function currentAcademicYear(): string {
   const now = new Date();
@@ -84,7 +84,7 @@ export function validateFormula(formula: string, colIds: number[]): string | nul
 
 export function applyFormulas(
   cells: Record<number, string>,
-  columns: SheetColumn[],
+  columns: Column[],
 ): Record<number, string> {
   const result = { ...cells };
   const formulaCols = columns.filter(c => c.type === "formula" && c.formula);
@@ -122,7 +122,7 @@ type ExportRow = {
 type ExportSheet = {
   name: string;
   academicYear: string;
-  columns: SheetColumn[];
+  columns: Column[];
   rows: ExportRow[];
 };
 

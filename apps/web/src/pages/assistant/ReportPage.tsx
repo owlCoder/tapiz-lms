@@ -1,11 +1,12 @@
 import { useState, useCallback } from "react";
 import Layout from "../../components/Layout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { reportService, type SubjectReport } from "../../services/reportService";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
 import { SubjectReportCard } from "../../components/report/SubjectReportCard";
 import { Skeleton } from "../../components/ui/Skeleton";
+import { SubjectReport } from "../../models/reports/SubjectReport";
+import { reportService } from "../../services/reportService";
 
 type Period = "weekly" | "monthly";
 

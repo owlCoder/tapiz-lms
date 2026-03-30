@@ -2,7 +2,9 @@ import { useState } from "react";
 import { PageHeader } from "../shared/PageHeader";
 import { Button } from "../ui/Button";
 import * as Icon from "../icons";
-import type { Form, FormQuestion, QuestionType } from "../../services/formService";
+import { Form } from "../../models/forms/Form";
+import { FormQuestion } from "../../models/forms/FormQuestion";
+import { QuestionType } from "../../types/question";
 
 const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
   { value: "text",     label: "Kratak tekst" },

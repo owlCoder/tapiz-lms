@@ -1,5 +1,5 @@
+import { Student } from "../models/students/Student";
 import apiClient from "./apiClient";
-import type { Student } from "../models/Student";
 
 export const studentService = {
   getAll: () => apiClient.get<Student[]>("/students"),

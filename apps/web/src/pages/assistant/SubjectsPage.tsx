@@ -8,7 +8,6 @@ import { useToast } from "../../hooks/useToast";
 import { useSubjectForm } from "../../hooks/useSubjectForm";
 import { subjectService } from "../../services/subjectService";
 import { studentService } from "../../services/studentService";
-import type { Subject, Student, StudentSubject } from "../../types";
 import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
@@ -16,6 +15,9 @@ import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
 import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { Student } from "../../models/students/Student";
+import { StudentSubject } from "../../models/students/StudentSubject";
+import { Subject } from "../../models/subjects/Subject";
 
 type PanelTab = "studenti" | "asistenti";
 
