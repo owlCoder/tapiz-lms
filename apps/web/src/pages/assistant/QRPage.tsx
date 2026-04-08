@@ -116,7 +116,7 @@ export default function QRPage() {
       ]);
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      setError(err.response?.data?.message ?? "Greška pri generisanju QR koda");
+      setError(err.response?.data?.message ?? "Greška pri kreiranju QR koda");
     } finally { setLoading(false); }
   };
 
@@ -124,7 +124,8 @@ export default function QRPage() {
     <Layout>
       <div className="max-w-lg mx-auto space-y-5">
         <PageHeader
-          title="Generiši QR kod"
+          icon={<Icon.QrCode size={18} className="text-primary-600 mt-1" />}
+          title="Kreiranje QR koda"
           subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta`}
         />
 
@@ -159,7 +160,7 @@ export default function QRPage() {
             icon={<Icon.QrCode size={15} />}
             size="lg"
           >
-            {loading ? "Generisanje..." : "Generiši QR kod"}
+            {loading ? "Kreiranje..." : "Kreiranje QR koda"}
           </Button>
         </div>
 
@@ -191,7 +192,7 @@ export default function QRPage() {
           <div className="card text-center text-gray-400 py-8">
             <Icon.QrCode size={40} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm">Nema aktivnih QR kodova</p>
-            <p className="text-xs mt-1">Generiši novi kod gore</p>
+            <p className="text-xs mt-1">Potrebno je kreirati novi kod</p>
           </div>
         )}
       </div>

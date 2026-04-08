@@ -75,6 +75,7 @@ export default function StatsPage() {
     <Layout>
       <div className="space-y-5">
         <PageHeader
+          icon={<Icon.BarChart size={18} className="text-primary-600 mt-1" />}
           title="Statistike prisustva"
           subtitle="Detaljna analiza po predmetu"
           action={

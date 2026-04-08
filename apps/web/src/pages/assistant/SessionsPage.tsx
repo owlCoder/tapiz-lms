@@ -7,6 +7,7 @@ import { StatusBadge } from "../../components/shared/StatusBadge";
 import { sessionService } from "../../services/sessionService";
 import { SkeletonTable } from "../../components/ui/Skeleton";
 import { Session } from "../../models/sessions/Session";
+import { Calendar } from "../../components/icons";
 
 export default function SessionsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -33,6 +34,7 @@ export default function SessionsPage() {
     <Layout>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
+          icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title="Termini"
           subtitle={loading ? "" : `${sessions.length} termina`}
           action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}

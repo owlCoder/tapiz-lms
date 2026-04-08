@@ -21,6 +21,7 @@ import type { Student } from "../../models/students/Student";
 import type { StudentSubject } from "../../models/students/StudentSubject";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
+import { CheckSquare } from "../../components/icons";
 
 export default function AttendancesPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -173,7 +174,7 @@ export default function AttendancesPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader title="Prisustva" subtitle={loading ? "" : `${filtered.length} evidentiranih prisustva`}
+        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title="Prisustva" subtitle={loading ? "" : `${filtered.length} evidentiranih prisustva`}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               <SubjectSelector

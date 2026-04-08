@@ -51,6 +51,7 @@ export default function ReportPage() {
     <Layout>
       <div className="space-y-5">
         <PageHeader
+          icon={<Icon.Report size={18} className="text-primary-600 mt-1" />}
           title="Izveštaji"
           subtitle={loaded ? `${reports.length} predmeta · ${formatPeriodLabel()}` : "Generišite izveštaj na zahtev"}
           action={

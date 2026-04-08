@@ -389,6 +389,7 @@ export default function ScoreSheetsPage() {
 
       <div className="space-y-5">
         <PageHeader
+          icon={<Icon.Table size={18} className="text-primary-600 mt-1" />}
           title="Tabele poena"
           subtitle="Spreadsheet editor za evidenciju i analizu poena"
           action={

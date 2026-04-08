@@ -14,6 +14,7 @@ import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
 import { Student } from "../../models/students/Student";
+import { Users } from "../../components/icons";
 
 export default function StudentsPage() {
   const [students, setStudents]         = useState<Student[]>([]);
@@ -105,6 +106,7 @@ export default function StudentsPage() {
         <>
         <PageHeader
           title="Registrovani studenti"
+          icon={<Users size={18} className="text-primary-600 mt-1" />}
           subtitle={`${students.length} studenata ukupno`}
           action={
             <div className="flex items-center gap-2">

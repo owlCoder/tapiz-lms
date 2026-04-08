@@ -55,6 +55,7 @@ export function FormList({
   return (
     <div className="space-y-5">
       <PageHeader
+        icon={<Icon.FormIcon size={18} className="text-primary-600 mt-1" />}
         title="Forme"
         subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
         action={

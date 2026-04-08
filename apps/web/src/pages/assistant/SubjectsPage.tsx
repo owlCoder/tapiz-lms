@@ -132,6 +132,7 @@ export default function SubjectsPage() {
         ) : (
           <>
         <PageHeader title="Predmeti" subtitle={`${subjects.length} predmeta`}
+          icon={<Icon.Book size={18} className="text-primary-600 mt-1" />}
           action={<Button variant="primary" onClick={form.startCreate} icon={<Icon.Plus size={14} />}>Novi predmet</Button>}
         />
 
