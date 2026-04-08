@@ -1,0 +1,33 @@
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
+import * as Icon from "../../components/icons";
+
+interface DeleteFormDialogProps {
+  open: boolean;
+  loading: boolean;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteFormDialogProps) {
+  if (!open) return null;
+
+  return (
+    <ConfirmDialog
+      title="Obriši formu"
+      description={
+        <>
+          Da li ste sigurni da želite da obrišete formu?
+          <br />
+          Ova akcija je nepovratna.
+        </>
+      }
+      confirmLabel="Obriši"
+      cancelLabel="Odustani"
+      loading={loading}
+      onConfirm={onConfirm}
+      onCancel={onCancel}
+      icon={<Icon.Trash size={20} />}
+      danger
+    />
+  );
+}
