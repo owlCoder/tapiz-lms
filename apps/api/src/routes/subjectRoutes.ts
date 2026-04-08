@@ -98,6 +98,22 @@ export class SubjectRouter {
       } catch (e) { next(e); }
     });
 
+    r.post("/:id/enroll-bulk", authenticate, authorize("assistant"), async (req: AuthRequest, res: Response, next: NextFunction) => {
+      try {
+        const subjectId = parseInt(req.params.id as string);
+        const { studentIds } = req.body;
+        if (!Array.isArray(studentIds) || studentIds.length === 0) return sendError(res, "studentIds mora biti neprazan niz", 400);
+        const accessResult = await saRepo.hasAccess(req.user!.sub, subjectId);
+        if (!accessResult.ok || !accessResult.value) return sendError(res, "Nemate pristup ovom predmetu", 403);
+        const results = await Promise.allSettled(
+          studentIds.map((id: number) => svc.enrollStudent(req.user!.sub, subjectId, id))
+        );
+        const enrolled = results.filter(r => r.status === "fulfilled" && (r as PromiseFulfilledResult<any>).value.ok).length;
+        const failed = results.length - enrolled;
+        res.json({ message: `Upisano ${enrolled} studenata${failed > 0 ? `, ${failed} neuspešno` : ""}`, enrolled, failed });
+      } catch (e) { next(e); }
+    });
+
     r.delete("/:id/enroll/:studentId", authenticate, authorize("assistant"), async (req: AuthRequest, res: Response, next: NextFunction) => {
       try {
         const subjectId = parseInt(req.params.id as string);

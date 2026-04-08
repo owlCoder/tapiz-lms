@@ -86,6 +86,24 @@ export class AttendanceRouter {
       } catch (e) { next(e); }
     });
 
+    r.post("/manual-bulk", authenticate, authorize("assistant"), async (req: AuthRequest, res: Response, next: NextFunction) => {
+      try {
+        const { subjectId, studentIds, sessionId } = req.body;
+        if (!subjectId || !sessionId || !Array.isArray(studentIds) || studentIds.length === 0)
+          return sendError(res, "subjectId, sessionId i studentIds (niz) su obavezni", 400);
+        const accessResult = await saRepo.hasAccess(req.user!.sub, parseInt(subjectId));
+        if (!accessResult.ok || !accessResult.value) return sendError(res, "Nemate pristup ovom predmetu", 403);
+        const results = await Promise.allSettled(
+          studentIds.map((id: number) => svc.manualAdd(parseInt(subjectId), id, parseInt(sessionId)))
+        );
+        const added = results
+          .filter(r => r.status === "fulfilled" && (r as PromiseFulfilledResult<any>).value.ok)
+          .map(r => (r as PromiseFulfilledResult<any>).value.value);
+        const failed = results.length - added.length;
+        res.status(201).json({ added, failed, message: `Dodato ${added.length} prisustva${failed > 0 ? `, ${failed} neuspešno` : ""}` });
+      } catch (e) { next(e); }
+    });
+
     r.delete("/:id", authenticate, authorize("assistant"), async (req: AuthRequest, res: Response, next: NextFunction) => {
       try {
         const subjectId = parseInt(req.query.subjectId as string);
