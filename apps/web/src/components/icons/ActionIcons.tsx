@@ -24,4 +24,7 @@ export {
   Plus as PlusIcon,
   Download as DownloadIcon,
   Refresh as RefreshIcon,
+  UserCheck as UserCheck,
+  CalendarWeek as CalendarWeek,
+  CalendarMonth as CalendarMonth
 } from "./index";

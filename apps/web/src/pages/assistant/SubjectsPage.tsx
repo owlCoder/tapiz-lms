@@ -163,15 +163,26 @@ export default function SubjectsPage() {
             {!selectedSubject ? (
               <EmptyState message="Izaberite predmet da vidite detalje." />
             ) : (
-              <div className="space-y-3">
-                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-                  {(["studenti", "asistenti"] as PanelTab[]).map(tab => (
-                    <button key={tab} onClick={() => setPanelTab(tab)}
-                      className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${panelTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                      {tab === "studenti" ? "Studenti" : "Asistenti"}
-                    </button>
-                  ))}
-                </div>
+                    <div className="space-y-3">
+                      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+                        {(["studenti", "asistenti"] as PanelTab[]).map(tab => (
+                          <button
+                            key={tab}
+                            onClick={() => setPanelTab(tab)}
+                            className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all flex items-center gap-1.5 ${panelTab === tab
+                                ? "bg-white text-gray-900 shadow-sm"
+                                : "text-gray-500 hover:text-gray-700"
+                              }`}
+                          >
+                            {tab === "studenti" ? (
+                              <Icon.Users size={14} />
+                            ) : (
+                              <Icon.UserCheck size={14} />
+                            )}
+                            {tab === "studenti" ? "Studenti" : "Asistenti"}
+                          </button>
+                        ))}
+                      </div>
                 {panelTab === "studenti" ? (
                   <EnrollmentPanel
                     availableStudents={availableStudents} enrolledStudents={enrolledStudents}

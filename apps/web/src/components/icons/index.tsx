@@ -414,3 +414,30 @@ export const ChevronUp = ({ size = 15, className, style }: IconProps) => (
     <polyline points="18 15 12 9 6 15" />
   </svg>
 );
+
+export const UserCheck = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <polyline points="16 11 18 13 22 9" />
+  </svg>
+);
+
+export const CalendarWeek = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4M8 2v4M3 10h18" />
+    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
+  </svg>
+);
+
+export const CalendarMonth = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4M8 2v4M3 10h18" />
+    <rect x="7" y="14" width="4" height="4" rx="0.5" />
+    <rect x="13" y="14" width="4" height="4" rx="0.5" />
+    <rect x="7" y="18" width="4" height="2" rx="0.5" />
+    <rect x="13" y="18" width="4" height="2" rx="0.5" />
+  </svg>
+);
