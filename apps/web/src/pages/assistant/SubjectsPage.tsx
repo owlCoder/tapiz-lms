@@ -76,6 +76,19 @@ export default function SubjectsPage() {
     } finally { setEnrollLoading(null); }
   };
 
+  const handleEnrollBulk = async (studentIds: number[]) => {
+    if (!selectedSubject) return;
+    try {
+      const res = await subjectService.enrollStudentBulk(selectedSubject.id, studentIds);
+      const enrolled = await subjectService.getStudents(selectedSubject.id);
+      setEnrolledStudents(enrolled.data);
+      showToast(res.data.message, true);
+    } catch (e) {
+      const err = e as import("axios").AxiosError<{ message?: string }>;
+      showToast(err.response?.data?.message ?? "Greška pri grupnom upisu", false);
+    }
+  };
+
   const handleUnenroll = async (studentId: number) => {
     if (!selectedSubject) return;
     setEnrollLoading(studentId);
@@ -165,7 +178,7 @@ export default function SubjectsPage() {
                     availablePage={availablePage} enrolledPage={enrolledPage}
                     subjectName={selectedSubject.name}
                     onAvailablePageChange={setAvailablePage} onEnrolledPageChange={setEnrolledPage}
-                    onEnroll={handleEnroll} onUnenroll={handleUnenroll}
+                    onEnroll={handleEnroll} onEnrollBulk={handleEnrollBulk} onUnenroll={handleUnenroll}
                   />
                 ) : (
                   <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />

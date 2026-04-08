@@ -22,6 +22,10 @@ export const subjectService = {
   deactivate: (id: number) => apiClient.delete(`/subjects/${id}`),
   enrollStudent: (subjectId: number, studentId: number) =>
     apiClient.post(`/subjects/${subjectId}/enroll`, { studentId }),
+  enrollStudentBulk: (subjectId: number, studentIds: number[]) =>
+    apiClient.post<{ enrolled: number; failed: number; message: string }>(
+      `/subjects/${subjectId}/enroll-bulk`, { studentIds }
+    ),
   unenrollStudent: (subjectId: number, studentId: number) =>
     apiClient.delete(`/subjects/${subjectId}/enroll/${studentId}`),
   // Feature 4: multi-assistant management

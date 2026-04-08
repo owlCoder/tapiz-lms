@@ -33,6 +33,7 @@ interface Props {
   onAvailablePageChange: (p: number) => void;
   onEnrolledPageChange: (p: number) => void;
   onEnroll: (studentId: number) => Promise<void> | void;
+  onEnrollBulk: (studentIds: number[]) => Promise<void>;
   onUnenroll: (studentId: number) => void;
 }
 
@@ -61,7 +62,7 @@ export function EnrollmentPanel({
   availableStudents, enrolledStudents, enrollLoading, loadingEnrolled,
   availablePage, enrolledPage, subjectName,
   onAvailablePageChange, onEnrolledPageChange,
-  onEnroll, onUnenroll,
+  onEnroll, onEnrollBulk, onUnenroll,
 }: Props) {
   const [availableFilterSmers, setAvailableFilterSmers] = useState<Set<string>>(new Set());
   const [enrolledFilterSmers, setEnrolledFilterSmers]   = useState<Set<string>>(new Set());
@@ -103,16 +104,14 @@ export function EnrollmentPanel({
   const availablePageStudents = filteredAvailable.slice((availablePage - 1) * STUDENTS_PER_PAGE, availablePage * STUDENTS_PER_PAGE);
   const enrolledPageStudents  = filteredEnrolled.slice((enrolledPage - 1) * STUDENTS_PER_PAGE, enrolledPage * STUDENTS_PER_PAGE);
 
-  // Batch enroll: enroll all students currently shown on the available page
+  // Batch enroll: send all IDs in a single request
   const handleBatchEnroll = async () => {
     const studentIds = availablePageStudents.map(s => s.id);
     if (studentIds.length === 0) return;
 
     setBatchLoading(true);
     try {
-      for (const id of studentIds) {
-        await onEnroll(id); // sequential to avoid overwhelming the backend
-      }
+      await onEnrollBulk(studentIds);
     } catch (error) {
       console.error("Batch enroll failed", error);
     } finally {

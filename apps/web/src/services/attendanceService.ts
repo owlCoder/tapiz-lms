@@ -20,6 +20,10 @@ export const attendanceService = {
   // Feature 3: manual add/delete
   manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
     apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),
+  manualAddBulk: (subjectId: number, studentIds: number[], sessionId: number) =>
+    apiClient.post<{ added: Attendance[]; failed: number; message: string }>(
+      "/attendance/manual-bulk", { subjectId, studentIds, sessionId }
+    ),
   manualDelete: (attendanceId: number, subjectId: number) =>
     apiClient.delete(`/attendance/${attendanceId}?subjectId=${subjectId}`),
 };
