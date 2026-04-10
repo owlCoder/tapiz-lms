@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Bar, Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
 } from "chart.js";
-import { attendanceService } from "../../services/attendanceService";
-import { studentService } from "../../services/studentService";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
 import * as Icon from "../../components/icons";
@@ -13,50 +11,32 @@ import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
 import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/Skeleton";
-import { MyAttendance } from "../../models/attendance/Attendance";
-import { Student } from "../../models/students/Student";
 import { Subject } from "../../models/subjects/Subject";
+import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
 export default function StudentDashboard() {
-  const [attendances, setAttendances]         = useState<MyAttendance[]>([]);
-  const [totalSessions, setTotalSessions]     = useState(0);
-  const [profile, setProfile]                 = useState<Student | null>(null);
   const [subjectId, setSubjectId]             = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [loading, setLoading]                 = useState(false);
-  const [profileLoading, setProfileLoading]   = useState(true);
 
-  useEffect(() => { studentService.getMe().then(r => setProfile(r.data)).finally(() => setProfileLoading(false)); }, []);
+  // Both queries are cached — profile never re-fetches on tab switch
+  const { data: profile, isLoading: profileLoading } = useStudentMe();
+  const { data: attendanceData, isLoading: loading }  = useMyAttendance(subjectId);
 
-  useEffect(() => {
-    if (!subjectId) return;
-    const load = async () => {
-      setLoading(true);
-      try {
-        const r = await attendanceService.getMy(subjectId);
-        setAttendances(r.data.attendances);
-        setTotalSessions(r.data.totalSessions);
-      } catch {
-        setAttendances([]);
-        setTotalSessions(0);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [subjectId]);
+  const attendances  = attendanceData?.attendances ?? [];
+  const totalSessions = attendanceData?.totalSessions ?? 0;
 
-  const { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, streak } = computeStats(attendances, totalSessions, selectedSubject);
+  const { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, streak } =
+    computeStats(attendances, totalSessions, selectedSubject);
   const p700 = getPrimaryColor(700);
   const { doughnut: doughnutData, bar: barData } = buildChartData(attendances, totalSessions, p700);
 
   const statCards = [
     { label: "Stopa prisustva", value: `${pct}%`, sub: `${attended}/${totalSessions} termina`, color: "text-primary-700" },
-    { label: "Prisutan",        value: attended,   sub: "termina",     color: "text-emerald-600" },
-    { label: "Izostao",         value: missing,    sub: "termina",     color: "text-red-500"     },
-    { label: "Streak",          value: streak,     sub: "uzastopnih",  color: "text-amber-600"   },
+    { label: "Prisutan",        value: attended,   sub: "termina",    color: "text-emerald-600" },
+    { label: "Izostao",         value: missing,    sub: "termina",    color: "text-red-500"     },
+    { label: "Streak",          value: streak,     sub: "uzastopnih", color: "text-amber-600"   },
   ];
 
   return (
@@ -64,7 +44,7 @@ export default function StudentDashboard() {
       <div className="space-y-5">
         {profileLoading ? (
           <SkeletonBanner />
-        ) : !profileLoading && profile && (
+        ) : profile && (
           <div className="rounded-2xl p-5 shadow-sm text-white overflow-hidden relative" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)", animation: "var(--animate-blur-in)" }}>
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 bg-white" />
             <div className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full opacity-10 bg-white" />
@@ -91,9 +71,7 @@ export default function StudentDashboard() {
             <div className="card flex flex-col sm:flex-row gap-6 items-center py-8">
               <Skeleton className="h-32 w-32 rounded-full shrink-0" />
               <div className="flex-1 space-y-2 w-full">
-                <Skeleton className="h-4 w-48" />
-                <Skeleton className="h-3 w-64" />
-                <Skeleton className="h-3 w-40" />
+                <Skeleton className="h-4 w-48" /><Skeleton className="h-3 w-64" /><Skeleton className="h-3 w-40" />
               </div>
             </div>
             <div className="card">

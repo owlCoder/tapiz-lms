@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Student } from "../../models/students/Student";
 import * as Icon from "../icons";
 import { StatusBadge } from "../shared/StatusBadge";
@@ -14,7 +15,7 @@ interface Props {
   onEditRequest: (student: Student) => void;
 }
 
-export function StudentTable({ students, resetting, onResetRequest, onEditRequest }: Props) {
+export const StudentTable = memo(function StudentTable({ students, resetting, onResetRequest, onEditRequest }: Props) {
   return (
     <div className="card overflow-hidden p-0">
       <div className="overflow-x-auto">
@@ -68,4 +69,4 @@ export function StudentTable({ students, resetting, onResetRequest, onEditReques
       </div>
     </div>
   );
-}
+});

@@ -1,21 +1,25 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useNotifications as useNotificationsQuery, useUnreadCount, qk } from "./useQueries";
+import {
+  useNotifications as useNotificationsQuery,
+  useUnreadCount,
+  qk,
+} from "./useQueries";
 import { notificationService } from "../services/notificationService";
 import { AppNotification } from "../models/notifications/AppNotification";
 import { useAuth } from "./useAuth";
 
 /**
  * Drop-in replacement for the old manual-polling useNotifications hook.
- * Now backed by React Query — caching, dedup, and 60s auto-refetch
- * are all handled by the QueryClient configured in main.tsx.
+ * Passes isStudent flag so queries are completely disabled for assistants —
+ * no network calls, no polling, no cache entries created.
  */
 export function useNotifications() {
   const { user } = useAuth();
   const isStudent = user?.role === "student";
   const qc = useQueryClient();
 
-  const { data: notifications = [], isLoading: loading } = useNotificationsQuery();
-  const { data: unreadCount = 0 } = useUnreadCount();
+  const { data: notifications = [], isLoading: loading } = useNotificationsQuery(isStudent);
+  const { data: unreadCount = 0 }                        = useUnreadCount(isStudent);
 
   const markAllRead = async () => {
     try {
@@ -40,8 +44,8 @@ export function useNotifications() {
   };
 
   return {
-    notifications: isStudent ? notifications : [],
-    unreadCount: isStudent ? unreadCount : 0,
+    notifications,
+    unreadCount,
     loading,
     markAllRead,
     markOneRead,

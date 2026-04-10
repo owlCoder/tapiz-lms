@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { subjectService } from "../../services/subjectService";
+import { useEffect } from "react";
+import { useMySubjects, useEnrolledSubjects } from "../../hooks/useQueries";
 import type { Subject } from "../../models/subjects/Subject";
 import { Skeleton } from "./Skeleton";
 
@@ -12,24 +12,21 @@ interface SubjectSelectorProps {
 }
 
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
-  const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [loading, setLoading] = useState(true);
+  const assistantQ = useMySubjects();
+  const studentQ   = useEnrolledSubjects();
+  const { data: subjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
 
+  // Auto-select first subject once data arrives
   useEffect(() => {
-    const fetch = role === "student" ? subjectService.getEnrolled : subjectService.getMy;
-    fetch()
-      .then((r) => {
-        setSubjects(r.data);
-        if (r.data.length > 0 && !value) {
-          onChange(r.data[0].id);
-          onSubjectChange?.(r.data[0]);
-        }
-      })
-      .finally(() => setLoading(false));
+    if (subjects.length > 0 && !value) {
+      onChange(subjects[0].id);
+      onSubjectChange?.(subjects[0]);
+    }
+  // Only run when subjects list first becomes available
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [role]);
+  }, [subjects.length]);
 
-  if (loading) return <Skeleton className={`h-9 w-48 ${className}`} />;
+  if (isLoading) return <Skeleton className={`h-9 w-48 ${className}`} />;
 
   if (subjects.length === 0) {
     return (

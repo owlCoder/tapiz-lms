@@ -124,10 +124,11 @@ export default function AttendancesPage() {
     return true;
   }), [attendances, deferredSearch, filterDate, filterSessionNumber]);
 
-  const sessionOptions = sessions
+  const sessionOptions = useMemo(() => sessions
     .map(s => s.sessionNumber)
     .filter((value, index, self) => self.indexOf(value) === index)
-    .sort((a, b) => a - b);
+    .sort((a, b) => a - b),
+  [sessions]);
 
   const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null;
   const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); };

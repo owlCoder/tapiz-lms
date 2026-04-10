@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 interface Props {
   label: string;
   value: string | number;
@@ -6,7 +8,7 @@ interface Props {
   delay?: number;
 }
 
-export function KpiCard({ label, value, sub, color, delay = 0 }: Props) {
+export const KpiCard = memo(function KpiCard({ label, value, sub, color, delay = 0 }: Props) {
   return (
     <div className="card card-hover text-center py-5" style={{ animation: "var(--animate-count-up)", animationDelay: `${delay}ms` }}>
       <p className={`text-3xl font-bold ${color}`}>{value}</p>
@@ -14,4 +16,4 @@ export function KpiCard({ label, value, sub, color, delay = 0 }: Props) {
       <p className="text-xs text-gray-500 mt-2 uppercase tracking-wider font-medium">{label}</p>
     </div>
   );
-}
+});

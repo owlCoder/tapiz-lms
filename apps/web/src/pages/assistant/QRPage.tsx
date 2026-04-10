@@ -1,4 +1,6 @@
-import { useState, useRef, useEffect, useCallback, memo } from "react";
+import { useState, useRef, useEffect, memo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useActiveSessions, qk } from "../../hooks/useQueries";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -7,6 +9,8 @@ import { sessionService } from "../../services/sessionService";
 import * as Icon from "../../components/icons";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
+
+// ─── QR Card (unchanged — already memo-wrapped) ─────────────────────────────
 
 const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);
@@ -28,13 +32,10 @@ const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
         timerDisplayRef.current.className =
           `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
       }
-
       if (progressBarRef.current) {
-        progressBarRef.current.style.width     = `${(remaining / totalSeconds) * 100}%`;
-        progressBarRef.current.style.backgroundColor =
-          remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
+        progressBarRef.current.style.width           = `${(remaining / totalSeconds) * 100}%`;
+        progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
-
       if (remaining === 0) {
         clearInterval(intervalRef.current);
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
@@ -59,13 +60,11 @@ const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
           <p className="text-xs text-gray-400">preostalo</p>
         </div>
       </div>
-
       <div ref={wrapperRef} className="relative inline-block rounded-xl overflow-hidden">
         <img src={data.qrDataUrl} alt="QR kod" className="w-64 h-64 mx-auto" />
         <div className="absolute inset-0 rounded-xl pointer-events-none"
           style={{ boxShadow: "0 0 0 3px var(--color-primary-20050)", animation: "var(--animate-pulse-soft)" }} />
       </div>
-
       <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
         <div ref={progressBarRef} className="h-1.5 rounded-full transition-all duration-1000"
           style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }} />
@@ -74,34 +73,17 @@ const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
   );
 });
 
-// ─── Page ───────────────────────────────────────────────────────────────────
+// ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function QRPage() {
+  const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
   const [loading, setLoading]             = useState(false);
-  const [loadingActive, setLoadingActive] = useState(false);
   const [error, setError]                 = useState<string | null>(null);
-  const [activeQRs, setActiveQRs]         = useState<QRGenerateResponse[]>([]);
 
-  const loadActive = useCallback(async (id: number) => {
-    setLoadingActive(true);
-    try {
-      const res = await sessionService.getActive(id);
-      setActiveQRs(res.data);
-    } catch {
-      // silently ignore
-    } finally {
-      setLoadingActive(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (subjectId) {
-      setActiveQRs([]);
-      loadActive(subjectId);
-    }
-  }, [subjectId, loadActive]);
+  // React Query handles polling every 30s automatically (configured in useQueries.ts)
+  const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(subjectId);
 
   const handleGenerate = async () => {
     if (!subjectId || !sessionNumber) return;
@@ -110,7 +92,8 @@ export default function QRPage() {
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num);
-      setActiveQRs((prev) => [
+      // Merge new QR into the cached active sessions list
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
         ...prev.filter((q) => q.sessionNumber !== num),
         res.data,
       ]);
@@ -137,10 +120,7 @@ export default function QRPage() {
           <div>
             <label className="label">Broj termina</label>
             <input
-              type="number"
-              min="1"
-              className="input-field"
-              placeholder="npr. 1, 2, 3..."
+              type="number" min="1" className="input-field" placeholder="npr. 1, 2, 3..."
               value={sessionNumber}
               onChange={(e) => setSessionNumber(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
@@ -151,15 +131,7 @@ export default function QRPage() {
               <Icon.Alert size={13} className="text-red-500 shrink-0" /> {error}
             </p>
           )}
-          <Button
-            variant="primary"
-            fullWidth
-            onClick={handleGenerate}
-            disabled={!subjectId}
-            loading={loading}
-            icon={<Icon.QrCode size={15} />}
-            size="lg"
-          >
+          <Button variant="primary" fullWidth onClick={handleGenerate} disabled={!subjectId} loading={loading} icon={<Icon.QrCode size={15} />} size="lg">
             {loading ? "Kreiranje..." : "Kreiranje QR koda"}
           </Button>
         </div>
@@ -170,8 +142,7 @@ export default function QRPage() {
             {[0, 1].map(i => (
               <div key={i} className="card flex flex-col items-center gap-4 py-8">
                 <Skeleton className="h-48 w-48 rounded-xl" />
-                <Skeleton className="h-4 w-32" />
-                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-24" />
               </div>
             ))}
           </div>
@@ -182,9 +153,7 @@ export default function QRPage() {
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-1">
               Aktivni QR kodovi ({activeQRs.length})
             </p>
-            {activeQRs.map((q) => (
-              <QRCard key={q.sessionId} data={q} />
-            ))}
+            {activeQRs.map((q) => <QRCard key={q.sessionId} data={q} />)}
           </div>
         )}
 

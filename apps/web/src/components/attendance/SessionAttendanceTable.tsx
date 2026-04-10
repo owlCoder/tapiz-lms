@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Trash } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 
@@ -7,7 +8,7 @@ interface AttendanceTableProps {
   deleting?: boolean;
 }
 
-export function AttendanceTable({ attendances, onDeleteClick, deleting = false }: AttendanceTableProps) {
+export const AttendanceTable = memo(function AttendanceTable({ attendances, onDeleteClick, deleting = false }: AttendanceTableProps) {
   if (attendances.length === 0) return null;
 
   return (
@@ -59,4 +60,4 @@ export function AttendanceTable({ attendances, onDeleteClick, deleting = false }
       </div>
     </div>
   );
-}
+});

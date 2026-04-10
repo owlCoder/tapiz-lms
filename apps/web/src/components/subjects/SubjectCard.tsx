@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Subject } from "../../models/subjects/Subject";
 import { EditIcon, TrashIcon } from "../icons/ActionIcons";
 
@@ -10,7 +11,7 @@ interface Props {
   onMouseEnter?: () => void;
 }
 
-export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onMouseEnter }: Props) {
+export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onMouseEnter }: Props) {
   return (
     <div
       onClick={onSelect}
@@ -40,4 +41,4 @@ export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivat
       </div>
     </div>
   );
-}
+});
