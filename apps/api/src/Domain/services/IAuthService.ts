@@ -19,4 +19,5 @@ export interface IAuthService {
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>>;
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>>;
   deactivateStudent(studentId: number, password: string): Promise<Result<void>>;
+  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>>;
 }

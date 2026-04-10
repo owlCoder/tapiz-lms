@@ -149,5 +149,15 @@ export class AuthRouter {
           res.json({ message: "Nalog je deaktiviran" });
         } catch (e) { next(e); }
       });
+
+    r.post("/refresh", authenticate,
+      async (req: AuthRequest, res: Response, next: NextFunction) => {
+        try {
+          const role = req.user!.role as "assistant" | "student";
+          const result = await svc.refreshToken(req.user!.sub, role);
+          if (!result.ok) return sendError(res, result.error, result.statusCode);
+          res.json(result.value);
+        } catch (e) { next(e); }
+      });
   }
 }

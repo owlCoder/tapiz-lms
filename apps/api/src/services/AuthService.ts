@@ -219,4 +219,46 @@ export class AuthService implements IAuthService {
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
   }
+
+  async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
+    if (role === "assistant") {
+      const result = await this.assistantRepo.findById(userId);
+      if (!result.ok) return result;
+      const assistant = result.value;
+      if (!assistant || !assistant.isActive)
+        return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      const payload: JwtPayload = {
+        sub: assistant.id,
+        email: assistant.email,
+        role: "assistant",
+        firstName: assistant.firstName,
+        lastName: assistant.lastName,
+      };
+      return Ok({
+        token: jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" }),
+        role: "assistant",
+        firstName: assistant.firstName,
+        lastName: assistant.lastName,
+      });
+    }
+
+    const result = await this.studentRepo.findByIdFull(userId);
+    if (!result.ok) return result;
+    const student = result.value;
+    if (!student || !student.isActive)
+      return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const payload: JwtPayload = {
+      sub: student.id,
+      email: student.email,
+      role: "student",
+      firstName: student.firstName,
+      lastName: student.lastName,
+    };
+    return Ok({
+      token: jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" }),
+      role: "student",
+      firstName: student.firstName,
+      lastName: student.lastName,
+    });
+  }
 }
