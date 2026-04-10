@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
 import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -10,83 +12,46 @@ import { SkeletonTable } from "../../components/ui/Skeleton";
 import { SessionAttendancePanel } from "../../components/attendance/SessionAttendancePanel";
 import { AttendanceFilters } from "../../components/attendance/AttendanceFilters";
 import { attendanceService } from "../../services/attendanceService";
-import { subjectService } from "../../services/subjectService";
-import { sessionService } from "../../services/sessionService";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { useToast } from "../../hooks/useToast";
 import * as Icon from "../../components/icons";
-import type { Session } from "../../models/sessions/Session";
 import type { Attendance } from "../../models/attendance/Attendance";
-import type { Student } from "../../models/students/Student";
-import type { StudentSubject } from "../../models/students/StudentSubject";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
 import { CheckSquare } from "../../components/icons";
 
 export default function AttendancesPage() {
-  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const qc = useQueryClient();
+  const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [attendances, setAttendances] = useState<Attendance[]>([]);
-  const [enrolledStudents, setEnrolledStudents] = useState<Student[]>([]);
-  const [sessions, setSessions] = useState<Session[]>([]);
-  const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [search, setSearch]               = useState("");
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const { toast, showToast } = useToast();
-  const { exportAttendances } = usePdfExport();
+  const [deleting, setDeleting]           = useState(false);
+  const [exporting, setExporting]         = useState(false);
+  const { toast, showToast }              = useToast();
+  const { exportAttendances }             = usePdfExport();
 
-  const [filterDate, setFilterDate] = useState<string>("");
-  const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
+  const [filterDate, setFilterDate]                     = useState<string>("");
+  const [filterSessionNumber, setFilterSessionNumber]   = useState<number | null>(null);
 
-  // --- data fetching (isti kao original) ---
+  const { data: attendances = [], isLoading } = useAttendances(subjectId);
+  const { data: sessions = [] }               = useSessions(subjectId);
+  const { data: enrolledRaw = [] }            = useSubjectStudents(subjectId);
+  const enrolledStudents = enrolledRaw.map((ss) => ss.student);
+
   const handleSubjectIdChange = (newSubjectId: number | null) => {
     setSubjectId(newSubjectId);
     setSearch("");
     setFilterDate("");
     setFilterSessionNumber(null);
-    if (newSubjectId === null) {
-      setAttendances([]);
-      setEnrolledStudents([]);
-      setSessions([]);
-      setLoading(false);
-    } else {
-      setAttendances([]);
-      setEnrolledStudents([]);
-      setSessions([]);
-      setLoading(true);
-    }
   };
 
-  useEffect(() => {
-    if (!subjectId) return;
-    setLoading(true);
-    attendanceService.getAll(subjectId)
-      .then((r) => setAttendances(r.data))
-      .catch(() => setAttendances([]))
-      .finally(() => setLoading(false));
-  }, [subjectId]);
-
-  useEffect(() => {
-    if (!subjectId) { setSessions([]); return; }
-    sessionService.getAll(subjectId)
-      .then((r) => setSessions(r.data))
-      .catch(() => setSessions([]));
-  }, [subjectId]);
-
-  useEffect(() => {
-    if (!subjectId) { setEnrolledStudents([]); return; }
-    subjectService.getStudents(subjectId)
-      .then((res) => setEnrolledStudents(res.data.map((ss: StudentSubject) => ss.student)))
-      .catch(() => setEnrolledStudents([]));
-  }, [subjectId]);
-
-  // --- CRUD (isti kao original) ---
   const handleManualAdd = async (studentId: number, sessionId: number) => {
     try {
       const res = await attendanceService.manualAdd(subjectId!, studentId, sessionId);
-      setAttendances((prev) => [res.data, ...prev]);
+      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
+        prev ? [res.data, ...prev] : [res.data],
+      );
       showToast("Prisustvo dodato", true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
@@ -97,7 +62,9 @@ export default function AttendancesPage() {
   const handleManualAddBulk = async (studentIds: number[], sessionId: number) => {
     try {
       const res = await attendanceService.manualAddBulk(subjectId!, studentIds, sessionId);
-      setAttendances((prev) => [...res.data.added, ...prev]);
+      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
+        prev ? [...res.data.added, ...prev] : res.data.added,
+      );
       showToast(res.data.message, true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
@@ -108,7 +75,9 @@ export default function AttendancesPage() {
   const handleDeleteById = async (attendanceId: number) => {
     try {
       await attendanceService.manualDelete(attendanceId, subjectId!);
-      setAttendances((prev) => prev.filter((a) => a.id !== attendanceId));
+      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
+        prev?.filter((a) => a.id !== attendanceId),
+      );
       showToast("Prisustvo obrisano", true);
     } catch { showToast("Greška pri brisanju", false); }
   };
@@ -131,7 +100,6 @@ export default function AttendancesPage() {
     finally { setExporting(false); }
   };
 
-  // --- filtriranje (isti kao original) ---
   const filtered = attendances.filter((a) => {
     const q = search.toLowerCase();
     const matchesSearch =
@@ -153,14 +121,8 @@ export default function AttendancesPage() {
     .sort((a, b) => a - b);
 
   const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null;
+  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); };
 
-  const clearFilters = () => {
-    setSearch("");
-    setFilterDate("");
-    setFilterSessionNumber(null);
-  };
-
-  // --- render ---
   return (
     <Layout>
       {confirmDelete && (
@@ -174,7 +136,7 @@ export default function AttendancesPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title="Prisustva" subtitle={loading ? "" : `${filtered.length} evidentiranih prisustva`}
+        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title="Prisustva" subtitle={isLoading ? "" : `${filtered.length} evidentiranih prisustva`}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               <SubjectSelector
@@ -188,7 +150,7 @@ export default function AttendancesPage() {
           }
         />
 
-        {subjectId && !loading && (
+        {subjectId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
             attendances={attendances}
@@ -199,7 +161,7 @@ export default function AttendancesPage() {
           />
         )}
 
-        {subjectId && !loading && ( 
+        {subjectId && !isLoading && (
           <div className="md:flex gap-x-2">
             <AttendanceFilters
               search={search}
@@ -213,15 +175,15 @@ export default function AttendancesPage() {
               onClearFilters={clearFilters}
             />
 
-            {!loading && filtered.length > 0 && selectedSubject && (
+            {!isLoading && filtered.length > 0 && selectedSubject && (
               <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
                 {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
               </Button>
-              )} 
+            )}
         </div>
         )}
 
-        {loading ? (
+        {isLoading ? (
           <SkeletonTable rows={8} cols={5} />
         ) : !subjectId ? (
           <EmptyState message="Odaberite predmet" />
@@ -238,3 +200,4 @@ export default function AttendancesPage() {
     </Layout>
   );
 }
+

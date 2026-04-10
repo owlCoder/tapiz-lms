@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import { ColHeader } from "./ColHeader";
 import { Cell } from "./Cell";
 import { Spinner } from "../ui/Spinner";
@@ -5,6 +7,11 @@ import * as Icon from "../icons";
 import { Button } from "../ui/Button";
 import { Column } from "../../models/sheet/Column";
 import { SheetFull } from "../../models/sheet/SheetFull";
+
+/** Height of each body row in px — must match the rendered height. */
+const ROW_HEIGHT = 41;
+/** Number of rows rendered outside the visible viewport (top + bottom). */
+const OVERSCAN = 10;
 
 interface Props {
   sheet: SheetFull;
@@ -60,6 +67,20 @@ export function SheetGrid({
       dir: sortConfig.colId === colId && sortConfig.dir === "asc" ? "desc" : "asc",
     });
   };
+
+  // The scrollable container that react-virtual measures
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => ROW_HEIGHT,
+    overscan: OVERSCAN,
+  });
+
+  const virtualRows = rowVirtualizer.getVirtualItems();
+  // Total height of all rows — used to reserve scroll space
+  const totalHeight = rowVirtualizer.getTotalSize();
 
   return (
     <>
@@ -131,12 +152,18 @@ export function SheetGrid({
             <p className="text-xs">Dodaj kolone i studente da počneš</p>
           </div>
         ) : (
-          <div className="overflow-auto">
+          /* Scrollable wrapper — react-virtual measures this element */
+          <div
+            ref={scrollRef}
+            className="overflow-auto"
+            style={{ maxHeight: "70vh" }}
+          >
             <table
               className="w-full text-sm border-collapse"
               style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}
             >
-              <thead>
+              {/* Sticky thead */}
+              <thead className="sticky top-0 z-10">
                 <tr>
                   {/* # */}
                   <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">
@@ -145,7 +172,7 @@ export function SheetGrid({
 
                   {/* Student */}
                   <th
-                    className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                    className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer select-none"
                     style={{ minWidth: 160 }}
                     onClick={() => handleSort("studentName")}
                   >
@@ -157,7 +184,7 @@ export function SheetGrid({
 
                   {/* Indeks */}
                   <th
-                    className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                    className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer select-none"
                     style={{ minWidth: 100 }}
                     onClick={() => handleSort("indexNumber")}
                   >
@@ -186,61 +213,92 @@ export function SheetGrid({
                     />
                   ))}
 
-                  {/* Akcije (delete dugme) */}
+                  {/* Akcije */}
                   <th className="border-b border-gray-200 bg-gray-50 w-8" />
                 </tr>
               </thead>
 
               <tbody>
-                {rows.map((row, ri) => (
-                  <tr
-                    key={row.id}
-                    className="group hover:bg-gray-50/60 transition-colors"
-                    style={{
-                      animation: "var(--animate-slide-in-right)",
-                      animationDelay: `${ri * 15}ms`,
-                    }}
-                  >
-                    <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-400">
-                      {ri + 1}
-                    </td>
-                    <td className="border-b border-r border-gray-100 px-3 py-2">
-                      <div className="flex items-center gap-1.5">
-                        {row.transferredFromYear && (
-                          <span
-                            title={`Poeni preneti iz ${row.transferredFromYear}`}
-                            className="w-2 h-2 rounded-full bg-amber-400 shrink-0"
-                          />
-                        )}
-                        <span className="text-xs font-medium text-gray-800 truncate">
-                          {row.studentName || <span className="text-gray-300 italic">—</span>}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">
-                      {row.indexNumber || <span className="text-gray-300">—</span>}
-                    </td>
-                    {visibleCols.map(col => (
-                      <Cell
-                        key={col.id}
-                        rowId={row.id}
-                        colId={col.id}
-                        value={row.computedCells[col.id] ?? ""}
-                        isFormula={col.type === "formula"}
-                        isText={col.type === "text"}
-                        onSave={onCellSave}
-                      />
-                    ))}
-                    <td className="border-b border-gray-100 px-2 py-2">
-                      <button
-                        onClick={() => onDeleteRow(row.id)}
-                        className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
-                      >
-                        <Icon.X size={11} />
-                      </button>
-                    </td>
+                {/*
+                 * Virtual spacer above rendered rows.
+                 * We render a single <tr> with the exact height of off-screen rows above
+                 * so the scrollbar thumb stays accurate.
+                 */}
+                {virtualRows.length > 0 && virtualRows[0].start > 0 && (
+                  <tr>
+                    <td
+                      colSpan={4 + visibleCols.length}
+                      style={{ height: virtualRows[0].start, padding: 0, border: 0 }}
+                    />
                   </tr>
-                ))}
+                )}
+
+                {virtualRows.map((vRow) => {
+                  const row = rows[vRow.index];
+                  return (
+                    <tr
+                      key={row.id}
+                      data-index={vRow.index}
+                      ref={rowVirtualizer.measureElement}
+                      className="group hover:bg-gray-50/60 transition-colors"
+                    >
+                      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-400">
+                        {vRow.index + 1}
+                      </td>
+                      <td className="border-b border-r border-gray-100 px-3 py-2">
+                        <div className="flex items-center gap-1.5">
+                          {row.transferredFromYear && (
+                            <span
+                              title={`Poeni preneti iz ${row.transferredFromYear}`}
+                              className="w-2 h-2 rounded-full bg-amber-400 shrink-0"
+                            />
+                          )}
+                          <span className="text-xs font-medium text-gray-800 truncate">
+                            {row.studentName || <span className="text-gray-300 italic">—</span>}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">
+                        {row.indexNumber || <span className="text-gray-300">—</span>}
+                      </td>
+                      {visibleCols.map(col => (
+                        <Cell
+                          key={col.id}
+                          rowId={row.id}
+                          colId={col.id}
+                          value={row.computedCells[col.id] ?? ""}
+                          isFormula={col.type === "formula"}
+                          isText={col.type === "text"}
+                          onSave={onCellSave}
+                        />
+                      ))}
+                      <td className="border-b border-gray-100 px-2 py-2">
+                        <button
+                          onClick={() => onDeleteRow(row.id)}
+                          className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
+                        >
+                          <Icon.X size={11} />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+
+                {/*
+                 * Virtual spacer below rendered rows — fills remaining scroll space.
+                 */}
+                {virtualRows.length > 0 && (() => {
+                  const lastVRow = virtualRows[virtualRows.length - 1];
+                  const remainingHeight = totalHeight - (lastVRow.start + lastVRow.size);
+                  return remainingHeight > 0 ? (
+                    <tr>
+                      <td
+                        colSpan={4 + visibleCols.length}
+                        style={{ height: remainingHeight, padding: 0, border: 0 }}
+                      />
+                    </tr>
+                  ) : null;
+                })()}
               </tbody>
             </table>
           </div>

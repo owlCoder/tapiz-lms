@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useStudents, qk } from "../../hooks/useQueries";
 import { studentService } from "../../services/studentService";
 import { authService } from "../../services/authService";
 import Layout from "../../components/Layout";
@@ -17,24 +19,15 @@ import { Student } from "../../models/students/Student";
 import { Users } from "../../components/icons";
 
 export default function StudentsPage() {
-  const [students, setStudents]         = useState<Student[]>([]);
-  const [search, setSearch]             = useState("");
-  const [loading, setLoading]           = useState(true);
-  const [refreshing, setRefreshing]     = useState(false);
-  const [resetting, setResetting]       = useState<number | null>(null);
-  const [saving, setSaving]             = useState(false);
+  const qc = useQueryClient();
+  const { data: students = [], isLoading, isFetching } = useStudents();
+
+  const [search, setSearch]           = useState("");
+  const [resetting, setResetting]     = useState<number | null>(null);
+  const [saving, setSaving]           = useState(false);
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
-  const [editStudent, setEditStudent]   = useState<Student | null>(null);
-  const { toast, showToast }            = useToast();
-
-  const loadStudents = (isRefresh = false) => {
-    if (isRefresh) setRefreshing(true); else setLoading(true);
-    studentService.getAll()
-      .then((r) => setStudents(r.data))
-      .finally(() => { setLoading(false); setRefreshing(false); });
-  };
-
-  useEffect(() => { loadStudents(); }, []);
+  const [editStudent, setEditStudent] = useState<Student | null>(null);
+  const { toast, showToast }          = useToast();
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
@@ -56,7 +49,9 @@ export default function StudentsPage() {
     setSaving(true);
     try {
       const res = await studentService.update(editStudent.id, data);
-      setStudents((prev) => prev.map((s) => s.id === editStudent.id ? { ...s, ...res.data } : s));
+      qc.setQueryData<Student[]>(qk.students(), (prev) =>
+        prev?.map((s) => s.id === editStudent.id ? { ...s, ...res.data } : s),
+      );
       showToast("Podaci studenta su uspešno ažurirani", true);
       setEditStudent(null);
     } catch (err: unknown) {
@@ -97,7 +92,7 @@ export default function StudentsPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        {loading ? (
+        {isLoading ? (
           <>
             <SkeletonPageHeader />
             <SkeletonTable rows={8} cols={5} />
@@ -112,8 +107,8 @@ export default function StudentsPage() {
             <div className="flex items-center gap-2">
               <Button
                 variant="secondary"
-                onClick={() => loadStudents(true)}
-                loading={refreshing}
+                onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                loading={isFetching}
                 icon={<Icon.Refresh size={15} />}
               >
                 Osveži
