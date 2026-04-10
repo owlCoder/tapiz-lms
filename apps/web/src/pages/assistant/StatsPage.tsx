@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, Filler,
@@ -8,7 +8,6 @@ import * as Icon from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
-import { attendanceService } from "../../services/attendanceService";
 import { ComparisonBar } from "../../components/stats/ComparisonBar";
 import { DistributionChart } from "../../components/stats/DistributionChart";
 import { HeatMap } from "../../components/stats/HeatMap";
@@ -19,8 +18,8 @@ import { TrendChart } from "../../components/stats/TrendChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
 import { Button } from "../../components/ui/Button";
-import { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 import { Subject } from "../../models/subjects/Subject";
+import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -38,36 +37,28 @@ type Tab = typeof tabs[number]["key"];
 export default function StatsPage() {
   const [subjectId, setSubjectId]             = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [stats, setStats]                     = useState<AttendanceStats | null>(null);
-  const [matrix, setMatrix]                   = useState<AttendanceMatrix | null>(null);
-  const [loading, setLoading]                 = useState(false);
   const [activeTab, setActiveTab]             = useState<Tab>("overview");
   const [exporting, setExporting]             = useState(false);
   const { exportStats } = usePdfExport();
 
-  const load = useCallback(async (id: number) => {
-    setLoading(true); setStats(null); setMatrix(null);
-    try {
-      const [sRes, mRes] = await Promise.all([attendanceService.getStats(id), attendanceService.getMatrix(id)]);
-      setStats(sRes.data); setMatrix(mRes.data);
-    } catch {
-      //
-    } finally { setLoading(false); }
-  }, []);
+  // Both queries fire in parallel — React Query deduplicates if already cached
+  const { data: stats,  isLoading: loadingStats  } = useAttendanceStats(subjectId);
+  const { data: matrix, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+  const loading = loadingStats || loadingMatrix;
 
-  useEffect(() => { if (subjectId) load(subjectId); }, [subjectId, load]);
-
-  const absenceThreshold   = selectedSubject?.absenceThreshold ?? 5; // broj dozvoljenih izostanaka
+  const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   const avgAttendance = stats && stats.totalSessions > 0 && stats.perStudent.length > 0
-    ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions) : 0;
-  // Student "prolazi" ako je broj izostanaka <= prag
-  const passing = stats ? stats.perStudent.filter((s) => (stats.totalSessions - parseInt(s.count)) <= absenceThreshold).length : 0;
+    ? pct(stats.perStudent.reduce((sum, s) => sum + parseInt(s.count), 0) / stats.perStudent.length, stats.totalSessions)
+    : 0;
+  const passing = stats
+    ? stats.perStudent.filter((s) => (stats.totalSessions - parseInt(s.count)) <= absenceThreshold).length
+    : 0;
 
   const handleExportPdf = async () => {
     if (!stats || !selectedSubject) return;
     setExporting(true);
-    await exportStats(stats, matrix, selectedSubject);
+    await exportStats(stats, matrix ?? null, selectedSubject);
     setExporting(false);
   };
 
@@ -80,11 +71,10 @@ export default function StatsPage() {
           subtitle="Detaljna analiza po predmetu"
           action={
             <div className="flex items-center gap-2 flex-wrap">
-              {/* Feature 2: PDF export */}
               {stats && selectedSubject && (
-               <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
-                       {exporting ? "Generisanje..." : "Izvoz u PDF"}
-               </Button>
+                <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
+                  {exporting ? "Generisanje..." : "Izvoz u PDF"}
+                </Button>
               )}
               <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
             </div>
@@ -120,7 +110,7 @@ export default function StatsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
               <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
-              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= (stats && stats.totalSessions > 0 ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100) : 70) ? "text-emerald-600" : "text-amber-600"} delay={160} />
+              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= (stats.totalSessions > 0 ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100) : 70) ? "text-emerald-600" : "text-amber-600"} delay={160} />
               <KpiCard label={`U normi (≤${absenceThreshold} izost.)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
             </div>
 

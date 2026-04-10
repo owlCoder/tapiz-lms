@@ -26,6 +26,16 @@ export default function SubjectsPage() {
   const { data: subjects = [], isLoading } = useMySubjects();
   const { data: allStudents = [] } = useStudents();
 
+  // Prefetch enrolled students when hovering a subject card —
+  // by the time the user clicks, the data is already in cache
+  const handleSubjectHover = (subjectId: number) => {
+    qc.prefetchQuery({
+      queryKey: qk.subjectStudents(subjectId),
+      queryFn: () => subjectService.getStudents(subjectId).then((r) => r.data),
+      staleTime: 60 * 1000,
+    });
+  };
+
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
   const [enrollLoading, setEnrollLoading]     = useState<number | null>(null);
@@ -164,6 +174,7 @@ export default function SubjectsPage() {
                   onSelect={() => loadEnrolled(s)}
                   onEdit={() => form.startEdit(s)}
                   onDeactivate={() => setConfirmDeactivate(s)}
+                  onMouseEnter={() => handleSubjectHover(s.id)}
                 />
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useStudents, qk } from "../../hooks/useQueries";
 import { studentService } from "../../services/studentService";
@@ -62,11 +62,13 @@ export default function StudentsPage() {
     }
   };
 
-  const filtered = students.filter((s) => {
-    const q = search.toLowerCase();
+  const deferredSearch = useDeferredValue(search);
+
+  const filtered = useMemo(() => students.filter((s) => {
+    const q = deferredSearch.toLowerCase();
     return s.lastName.toLowerCase().includes(q) || s.firstName.toLowerCase().includes(q) ||
       s.email.toLowerCase().includes(q) || String(s.indexNumber).includes(q);
-  });
+  }), [students, deferredSearch]);
 
   return (
     <Layout>

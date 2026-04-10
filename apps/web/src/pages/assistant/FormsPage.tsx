@@ -1,4 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useForms, qk } from "../../hooks/useQueries";
 import Layout from "../../components/Layout";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
@@ -10,43 +12,26 @@ import { FormList } from "../../components/forms/FormList";
 type View = "list" | "builder" | "edit" | "responses";
 
 export default function FormsPage() {
-  const [forms, setForms] = useState<Form[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [view, setView] = useState<View>("list");
+  const qc = useQueryClient();
+  const { data: forms = [], isLoading: loading } = useForms();
+  const [view, setView]               = useState<View>("list");
   const [selectedForm, setSelectedForm] = useState<Form | null>(null);
   const { showToast } = useToast();
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await formService.list();
-      setForms(res.data);
-    } catch {
-      showToast("Greška pri učitavanju formi", false);
-    } finally {
-      setLoading(false);
-    }
-  }, [showToast]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const handleFormSaved = () => {
-    setView("list");
-    load();
-  };
+  const backToList = () => { setView("list"); setSelectedForm(null); };
 
   if (view === "builder") {
     return (
       <Layout>
         <FormBuilder
           onSave={async (data) => {
-            await formService.create(data);
-            handleFormSaved();
+            const res = await formService.create(data);
+            qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
+            qc.invalidateQueries({ queryKey: qk.forms() });
+            backToList();
             showToast("Forma kreirana!", true);
           }}
-          onCancel={() => setView("list")}
+          onCancel={backToList}
         />
       </Layout>
     );
@@ -59,13 +44,11 @@ export default function FormsPage() {
           initialForm={selectedForm}
           onSave={async (data) => {
             await formService.update(selectedForm.id, data);
-            handleFormSaved();
+            qc.invalidateQueries({ queryKey: qk.forms() });
+            backToList();
             showToast("Forma ažurirana!", true);
           }}
-          onCancel={() => {
-            setView("list");
-            setSelectedForm(null);
-          }}
+          onCancel={backToList}
         />
       </Layout>
     );
@@ -74,13 +57,7 @@ export default function FormsPage() {
   if (view === "responses" && selectedForm) {
     return (
       <Layout>
-        <FormResponsesView
-          form={selectedForm}
-          onBack={() => {
-            setView("list");
-            setSelectedForm(null);
-          }}
-        />
+        <FormResponsesView form={selectedForm} onBack={backToList} />
       </Layout>
     );
   }
@@ -103,10 +80,8 @@ export default function FormsPage() {
         onToggleActive={async (form) => {
           try {
             await formService.update(form.id, { isActive: !form.isActive });
-            setForms((prev) =>
-              prev.map((f) =>
-                f.id === form.id ? { ...f, isActive: !f.isActive } : f
-              )
+            qc.setQueryData<Form[]>(qk.forms(), (prev) =>
+              prev?.map((f) => f.id === form.id ? { ...f, isActive: !f.isActive } : f),
             );
             showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
           } catch {
@@ -116,7 +91,7 @@ export default function FormsPage() {
         onDeleteForm={async (id) => {
           try {
             await formService.delete(id);
-            setForms((prev) => prev.filter((f) => f.id !== id));
+            qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
             showToast("Forma obrisana", true);
           } catch {
             showToast("Greška pri brisanju", false);

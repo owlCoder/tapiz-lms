@@ -7,12 +7,14 @@ interface Props {
   onSelect: () => void;
   onEdit: () => void;
   onDeactivate: () => void;
+  onMouseEnter?: () => void;
 }
 
-export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate }: Props) {
+export function SubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onMouseEnter }: Props) {
   return (
     <div
       onClick={onSelect}
+      onMouseEnter={onMouseEnter}
       className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md ${
         isSelected ? "border-2 border-primary-500" : ""
       }`}

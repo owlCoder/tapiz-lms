@@ -1,51 +1,50 @@
-import { useEffect, useState, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNotifications as useNotificationsQuery, useUnreadCount, qk } from "./useQueries";
 import { notificationService } from "../services/notificationService";
-import { useAuth } from "./useAuth";
 import { AppNotification } from "../models/notifications/AppNotification";
+import { useAuth } from "./useAuth";
 
+/**
+ * Drop-in replacement for the old manual-polling useNotifications hook.
+ * Now backed by React Query — caching, dedup, and 60s auto-refetch
+ * are all handled by the QueryClient configured in main.tsx.
+ */
 export function useNotifications() {
   const { user } = useAuth();
-  const [notifications, setNotifications] = useState<AppNotification[]>([]);
-  const [loading, setLoading] = useState(false);
-
   const isStudent = user?.role === "student";
+  const qc = useQueryClient();
 
-  const load = useCallback(async () => {
-    if (!isStudent) return;
-    try {
-      setLoading(true);
-      const res = await notificationService.getAll();
-      setNotifications(res.data);
-    } catch {
-      //
-    } finally {
-      setLoading(false);
-    }
-  }, [isStudent]);
+  const { data: notifications = [], isLoading: loading } = useNotificationsQuery();
+  const { data: unreadCount = 0 } = useUnreadCount();
 
-  useEffect(() => {
-    load();
-    if (!isStudent) return;
-    // Poll every 60s
-    const interval = setInterval(load, 60_000);
-    return () => clearInterval(interval);
-  }, [load, isStudent]);
-
-  const markAllRead = useCallback(async () => {
+  const markAllRead = async () => {
     try {
       await notificationService.markAllRead();
-      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      qc.setQueryData<AppNotification[]>(qk.notifications(), (prev) =>
+        prev?.map((n) => ({ ...n, isRead: true })),
+      );
+      qc.setQueryData(qk.notifUnread(), 0);
     } catch { /* noop */ }
-  }, []);
+  };
 
-  const markOneRead = useCallback(async (id: number) => {
+  const markOneRead = async (id: number) => {
     try {
       await notificationService.markOneRead(id);
-      setNotifications((prev) => prev.map((n) => n.id === id ? { ...n, isRead: true } : n));
+      qc.setQueryData<AppNotification[]>(qk.notifications(), (prev) =>
+        prev?.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
+      );
+      qc.setQueryData<number>(qk.notifUnread(), (prev) =>
+        Math.max(0, (prev ?? 0) - 1),
+      );
     } catch { /* noop */ }
-  }, []);
+  };
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
-
-  return { notifications, unreadCount, loading, markAllRead, markOneRead, reload: load };
+  return {
+    notifications: isStudent ? notifications : [],
+    unreadCount: isStudent ? unreadCount : 0,
+    loading,
+    markAllRead,
+    markOneRead,
+    reload: () => qc.invalidateQueries({ queryKey: qk.notifications() }),
+  };
 }

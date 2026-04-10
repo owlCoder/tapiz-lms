@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
 import Layout from "../../components/Layout";
@@ -52,6 +52,9 @@ export default function AttendancesPage() {
       qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
         prev ? [res.data, ...prev] : [res.data],
       );
+      // Stats and matrix are now stale — invalidate so they refetch on next view
+      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
+      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast("Prisustvo dodato", true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
@@ -65,6 +68,8 @@ export default function AttendancesPage() {
       qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
         prev ? [...res.data.added, ...prev] : res.data.added,
       );
+      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
+      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast(res.data.message, true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
@@ -78,6 +83,8 @@ export default function AttendancesPage() {
       qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
         prev?.filter((a) => a.id !== attendanceId),
       );
+      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
+      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast("Prisustvo obrisano", true);
     } catch { showToast("Greška pri brisanju", false); }
   };
@@ -100,8 +107,10 @@ export default function AttendancesPage() {
     finally { setExporting(false); }
   };
 
-  const filtered = attendances.filter((a) => {
-    const q = search.toLowerCase();
+  const deferredSearch = useDeferredValue(search);
+
+  const filtered = useMemo(() => attendances.filter((a) => {
+    const q = deferredSearch.toLowerCase();
     const matchesSearch =
       a.student.lastName.toLowerCase().includes(q) ||
       a.student.firstName.toLowerCase().includes(q) ||
@@ -113,7 +122,7 @@ export default function AttendancesPage() {
     }
     if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
     return true;
-  });
+  }), [attendances, deferredSearch, filterDate, filterSessionNumber]);
 
   const sessionOptions = sessions
     .map(s => s.sessionNumber)

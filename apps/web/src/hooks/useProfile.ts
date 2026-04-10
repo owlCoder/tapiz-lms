@@ -1,18 +1,18 @@
-import { useState, useEffect } from "react";
-import apiClient from "../services/apiClient";
+import { useAssistantProfile, useStudentProfile } from "./useQueries";
 import { AssistantProfile } from "../types/SettingsDialog";
 
+/**
+ * Drop-in replacement for the old manual useProfile hook.
+ * Backed by React Query — 2 min stale time, shared cache across settings panels.
+ */
 export function useProfile(isAssistant: boolean) {
-  const [profile, setProfile] = useState<AssistantProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const assistantQuery = useAssistantProfile();
+  const studentQuery   = useStudentProfile();
 
-  useEffect(() => {
-    const endpoint = isAssistant ? "/auth/assistant-profile" : "/auth/student-profile";
-    apiClient.get<AssistantProfile>(endpoint)
-      .then(r => setProfile(r.data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [isAssistant]);
+  const { data, isLoading } = isAssistant ? assistantQuery : studentQuery;
 
-  return { profile, loading };
+  return {
+    profile: (data as AssistantProfile | undefined) ?? null,
+    loading:  isLoading,
+  };
 }

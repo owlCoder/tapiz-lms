@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useDeferredValue } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ColHeader } from "./ColHeader";
 import { Cell } from "./Cell";
@@ -67,6 +67,10 @@ export function SheetGrid({
       dir: sortConfig.colId === colId && sortConfig.dir === "asc" ? "desc" : "asc",
     });
   };
+
+  // Defer the search value so the input stays responsive while rows filter
+  const deferredSearch = useDeferredValue(searchQuery);
+  const isFiltering = deferredSearch !== searchQuery;
 
   // The scrollable container that react-virtual measures
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -156,7 +160,11 @@ export function SheetGrid({
           <div
             ref={scrollRef}
             className="overflow-auto"
-            style={{ maxHeight: "70vh" }}
+            style={{
+              maxHeight: "70vh",
+              opacity: isFiltering ? 0.6 : 1,
+              transition: "opacity 150ms ease",
+            }}
           >
             <table
               className="w-full text-sm border-collapse"
