@@ -11,6 +11,7 @@ const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
 // Student
 const StudentDashboard = lazy(() => import("./pages/student/StudentDashboard"));
 const ScanPage         = lazy(() => import("./pages/student/ScanPage"));
+const GradesPage       = lazy(() => import("./pages/student/GradesPage"));
 
 // Assistant
 const StudentsPage    = lazy(() => import("./pages/assistant/StudentsPage"));
@@ -52,8 +53,9 @@ export default function App() {
         <Route path="/forms/:token" element={<PublicFormPage />} />
 
         {/* Student */}
-        <Route path="/dashboard"      element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
-        <Route path="/dashboard/scan" element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
+        <Route path="/dashboard"        element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
+        <Route path="/dashboard/scan"   element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
+        <Route path="/dashboard/grades" element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
 
         {/* Assistant */}
         <Route path="/assistant"              element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />

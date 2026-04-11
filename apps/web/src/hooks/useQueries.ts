@@ -266,7 +266,44 @@ export function useMonthlyReport() {
   });
 }
 
-// ─── Profiles ─────────────────────────────────────────────────────────────────
+// ─── Student Score View ───────────────────────────────────────────────────────
+
+export interface StudentSubjectWithSheets {
+  subject: { id: number; name: string; code: string; absenceThreshold: number };
+  sheets: { id: number; name: string; academicYear: string }[];
+}
+
+export interface StudentSheetView {
+  sheetId: number;
+  sheetName: string;
+  academicYear: string;
+  subjectName: string;
+  subjectCode: string;
+  columns: { id: number; name: string; type: string; maxPoints: number | null; position: number }[];
+  row: { studentName: string | null; indexNumber: string | null; computedCells: Record<number, string> } | null;
+}
+
+export const studentScoreQk = {
+  subjects: () => ["student-score", "subjects"] as const,
+  sheet: (id: number) => ["student-score", "sheet", id] as const,
+};
+
+export function useStudentScoreSubjects() {
+  return useQuery({
+    queryKey: studentScoreQk.subjects(),
+    queryFn: () => apiClient.get<StudentSubjectWithSheets[]>("/score-sheets/student/subjects").then((r) => r.data),
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useStudentSheetView(sheetId: number | null) {
+  return useQuery({
+    queryKey: studentScoreQk.sheet(sheetId!),
+    queryFn: () => apiClient.get<StudentSheetView>(`/score-sheets/student/sheet/${sheetId}`).then((r) => r.data),
+    enabled: sheetId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}
 
 import apiClient from "../services/apiClient";
 

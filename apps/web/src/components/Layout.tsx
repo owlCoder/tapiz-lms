@@ -16,8 +16,9 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const studentNav: NavItem[] = [
-    { label: "Pregled",         to: "/dashboard",      icon: Icons.home },
-    { label: "Skeniraj QR kod", to: "/dashboard/scan", icon: Icons.scan },
+    { label: "Pregled",         to: "/dashboard",        icon: Icons.home   },
+    { label: "Moji poeni",      to: "/dashboard/grades", icon: Icons.grades },
+    { label: "Skeniraj QR kod", to: "/dashboard/scan",   icon: Icons.scan   },
   ];
   const assistantNav: NavItem[] = [
     { label: "Studenti",   to: "/assistant",              icon: Icons.users       },
