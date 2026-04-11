@@ -4,6 +4,10 @@ import { ScoreColumn } from "../../entities/ScoreColumn";
 import { ScoreRow } from "../../entities/ScoreRow";
 
 export interface IScoreSheetService {
+  // Student read-only
+  listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<any[]>>;
+  getSheetForStudent(studentId: number, sheetId: number): Promise<Result<any>>;
+  // Assistant
   listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>>;
   getSheet(assistantId: number, sheetId: number): Promise<Result<any>>;
   createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>>;
