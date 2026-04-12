@@ -1,6 +1,6 @@
 import { memo, useState, useEffect, useRef } from "react";
-import { Column } from "../../models/sheet/Column";
-import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../icons";
+import { Column } from "../../../models/sheet/Column";
+import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../icons";
 
 
 interface Props {

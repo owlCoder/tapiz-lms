@@ -1,7 +1,7 @@
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../models/sheet/Column";
 import { SheetRow } from "../../../models/sheet/SheetRow";
-import { Cell } from "../Cell";
+import { Cell } from "../sheet/SheetCell";
 
 
 interface SheetVirtualRowsProps {

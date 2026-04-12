@@ -1,5 +1,5 @@
 import { memo, useState, useEffect } from "react";
-import { numVal } from "../../helpers/scoreSheetHelpers";
+import { numVal } from "../../../helpers/scoreSheetHelpers";
 
 interface Props {
   value: string;

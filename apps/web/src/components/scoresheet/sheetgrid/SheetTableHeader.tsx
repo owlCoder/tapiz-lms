@@ -1,6 +1,6 @@
 
 import { Column } from "../../../models/sheet/Column";
-import { ColHeader } from "../ColHeader";
+import { ColHeader } from "../sheet/SheetColumnHeader";
 import { SortIcon } from "./SortIcon";
 
 interface SheetTableHeaderProps {

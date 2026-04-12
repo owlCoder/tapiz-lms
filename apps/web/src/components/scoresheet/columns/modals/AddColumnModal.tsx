@@ -4,7 +4,7 @@ import { Column } from "../../../../models/sheet/Column";
 import { X, Plus } from "../../../icons";
 import { Button } from "../../../ui/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
-import { ColumnTypeSelector, ColumnType } from "../ColumnTypeSelector";
+import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
 import { BaseModal } from "./BaseModal";
 
 interface AddColumnModalProps {

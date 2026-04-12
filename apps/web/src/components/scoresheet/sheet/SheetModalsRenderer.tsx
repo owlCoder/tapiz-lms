@@ -3,7 +3,9 @@ import { SheetFull } from "../../../models/sheet/SheetFull";
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { AddColumnModal } from "../columns/modals/AddColumnModal";
 import { EditColumnModal } from "../columns/modals/EditColumnModal";
-import { ConfirmDialog, NewSheetModal, TransferWizard } from "../SheetModals";
+import { ConfirmDialog } from "../modals/ConfirmDialog";
+import { NewSheetModal } from "../modals/NewSheetModal";
+import { TransferWizard } from "../modals/TransferWizard";
 
 // Define the shape of column updates
 type ColumnUpdates = {

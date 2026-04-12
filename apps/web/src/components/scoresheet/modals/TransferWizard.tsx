@@ -1,68 +1,12 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "../ui/Button";
-import { Skeleton } from "../ui/Skeleton";
-import { currentAcademicYear } from "../../helpers/scoreSheetHelpers";
-import { SheetFull } from "../../models/sheet/SheetFull";
-import { SheetSummary } from "../../models/sheet/SheetSummary";
-import { scoreSheetService } from "../../services/scoreSheetService";
-import { Alert, ArrowRight, Check, Plus, Repeat, X } from "../icons";
+import { SheetFull } from "../../../models/sheet/SheetFull";
+import { SheetSummary } from "../../../models/sheet/SheetSummary";
+import { scoreSheetService } from "../../../services/scoreSheetService";
+import { X, Check, ArrowRight, Repeat } from "../../icons";
+import { Button } from "../../ui/Button";
+import { Skeleton } from "../../ui/Skeleton";
 
-// ─── Confirm dialog ───────────────────────────────────────────────────────────
-export function ConfirmDialog({ title, message, confirmLabel = "Obriši", danger = true, onConfirm, onCancel }: {
-  title: string; message: string; confirmLabel?: string; danger?: boolean;
-  onConfirm: () => void; onCancel: () => void;
-}) {
-  return createPortal(
-    <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={(e) => e.target === e.currentTarget && onCancel()}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
-        <div className="flex items-start gap-3">
-          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${danger ? "bg-red-100" : "bg-amber-100"}`}>
-            <Alert size={18} className={danger ? "text-red-600" : "text-amber-600"} />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
-            <p className="text-xs text-gray-500 mt-1">{message}</p>
-          </div>
-        </div>
-        <div className="flex gap-2 pt-1">
-          <button onClick={onCancel} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 text-gray-600 transition-colors">Otkaži</button>
-          <button onClick={onConfirm} className={`flex-1 px-4 py-2 text-sm rounded-lg font-medium text-white transition-colors ${danger ? "bg-red-600 hover:bg-red-700" : "bg-amber-600 hover:bg-amber-700"}`}>
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-// ─── NewSheetModal ────────────────────────────────────────────────────────────
-export function NewSheetModal({ onClose, onCreate }: {
-  onClose: () => void; onCreate: (name: string, year: string) => void;
-}) {
-  const [name, setName] = useState("");
-  const [year, setYear] = useState(currentAcademicYear());
-  return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
-        <h2 className="text-base font-semibold text-gray-900">Nova tabela</h2>
-        <div><label className="block text-xs font-medium text-gray-600 mb-1">Naziv tabele</label>
-          <input autoFocus className="input-field" placeholder="npr. Kolokvijum 1" value={name} onChange={e => setName(e.target.value)}
-            onKeyDown={e => e.key === "Enter" && name.trim() && onCreate(name.trim(), year)} /></div>
-        <div><label className="block text-xs font-medium text-gray-600 mb-1">Akademska godina</label>
-          <input className="input-field" placeholder="npr. 2025-2026" value={year} onChange={e => setYear(e.target.value)} /></div>
-        <div className="flex gap-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>Otkaži</Button>
-          <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} icon={<Plus size={14} />}>Kreiraj</Button>
-        </div>
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-// ─── TransferWizard ───────────────────────────────────────────────────────────
 export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
   sheet: SheetFull; allSheets: SheetSummary[]; onClose: () => void; onDone: () => void;
 }) {
