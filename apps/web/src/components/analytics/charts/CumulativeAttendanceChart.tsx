@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Chart, registerables } from "chart.js";
-import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
+import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
 Chart.register(...registerables);
 
@@ -59,6 +59,7 @@ export function CumulativeAttendanceChart({ stats }: Props) {
     });
 
     return () => chartRef.current?.destroy();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
 
   if (!stats.perSession.length) return <p className="text-gray-400 text-sm">Nema dovoljno podataka.</p>;

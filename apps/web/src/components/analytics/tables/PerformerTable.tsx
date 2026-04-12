@@ -1,6 +1,6 @@
-import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
-import { SectionTitle } from "../shared/SectionTitle";
-import { Icons } from "../icons/LayoutIcons";
+import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
+import { SectionTitle } from "../../shared/SectionTitle";
+import { Icons } from "../../icons/LayoutIcons";
 
 function pct(count: number, total: number) {
   return total > 0 ? Math.round((count / total) * 100) : 0;

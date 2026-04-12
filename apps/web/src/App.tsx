@@ -18,7 +18,7 @@ const StudentsPage    = lazy(() => import("./pages/assistant/StudentsPage"));
 const SubjectsPage    = lazy(() => import("./pages/assistant/SubjectsPage"));
 const SessionsPage    = lazy(() => import("./pages/assistant/SessionsPage"));
 const AttendancesPage = lazy(() => import("./pages/assistant/AttendancesPage"));
-const StatsPage       = lazy(() => import("./pages/assistant/StatsPage"));
+const AnalyticsPage   = lazy(() => import("./pages/assistant/AnalyticsPage"));
 const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
 const FormsPage       = lazy(() => import("./pages/assistant/FormsPage"));
@@ -61,7 +61,7 @@ export default function App() {
         <Route path="/assistant/subjects"     element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
         <Route path="/assistant/sessions"     element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
         <Route path="/assistant/attendances"  element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
-        <Route path="/assistant/stats"        element={<ProtectedRoute requiredRole="assistant"><StatsPage /></ProtectedRoute>} />
+        <Route path="/assistant/stats"        element={<ProtectedRoute requiredRole="assistant"><AnalyticsPage /></ProtectedRoute>} />
         <Route path="/assistant/score-sheets" element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
         <Route path="/assistant/qr"           element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
         <Route path="/assistant/forms"        element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />

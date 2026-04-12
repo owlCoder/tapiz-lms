@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Chart, registerables } from "chart.js";
-import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
+import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
 Chart.register(...registerables);
 

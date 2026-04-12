@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useStudentStatsData } from "../../hooks/useStudentStatsData";
-import { AttendanceStats } from "../../models/attendance/AttendanceStats";
-import { SortKey, SortDir } from "../../types/StatsRow";
-import { StudentSearchInput } from "./StudentSearchInput";
 import { StudentStatsRow } from "./StudentStatsRow";
 import { StudentTableHeader } from "./StudentTableHeader";
+import { useStudentStatsData } from "../../../hooks/useStudentStatsData";
+import { AttendanceStats } from "../../../models/attendance/AttendanceStats";
+import { SortKey, SortDir } from "../../../types/StatsRow";
+import { StudentSearchInput } from "./StudentSearchInput";
 
 interface Props {
   stats: AttendanceStats;

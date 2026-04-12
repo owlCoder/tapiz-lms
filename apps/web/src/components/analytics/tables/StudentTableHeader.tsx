@@ -1,4 +1,4 @@
-import { SortKey, SortDir } from "../../types/StatsRow";
+import { SortKey, SortDir } from "../../../types/StatsRow";
 import { SortableHeader } from "./SortableHeader";
 
 export function StudentTableHeader({

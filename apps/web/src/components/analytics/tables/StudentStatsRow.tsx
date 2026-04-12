@@ -1,5 +1,5 @@
-import { Row } from "../../types/StatsRow";
-import { StatusBadge } from "./StatusBadge";
+import { Row } from "../../../types/StatsRow";
+import { StatusBadge } from "./../StatusBadge";
 
 export function StudentStatsRow({
   student,

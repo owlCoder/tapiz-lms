@@ -7,14 +7,6 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
-import { ComparisonBar } from "../../components/stats/ComparisonBar";
-import { DistributionChart } from "../../components/stats/DistributionChart";
-import { KpiCard } from "../../components/stats/KpiCard";
-import { PerformerTable } from "../../components/stats/PerformerTable";
-import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
-import { TrendChart } from "../../components/stats/TrendChart";
-import { CumulativeAttendanceChart } from "../../components/stats/CumulativeAttendanceChart";
-import { AbsenceSpikesChart } from "../../components/stats/AbsenceSpikesChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
 import { Button } from "../../components/ui/Button";
@@ -23,6 +15,14 @@ import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries"
 import { BarChart, Download, Eye, Table, FileText, Trophy } from "../../components/icons";
 import { GitCompare } from "../../components/icons/ActionIcons";
 import { ReportsTab } from "../../components/report/ReportsTab";
+import { KpiCard } from "../../components/analytics/cards/KpiCard";
+import { AbsenceSpikesChart } from "../../components/analytics/charts/AbsenceSpikesChart";
+import { ComparisonBar } from "../../components/analytics/charts/ComparisonBar";
+import { CumulativeAttendanceChart } from "../../components/analytics/charts/CumulativeAttendanceChart";
+import { DistributionChart } from "../../components/analytics/charts/DistributionChart";
+import { TrendChart } from "../../components/analytics/charts/TrendChart";
+import { PerformerTable } from "../../components/analytics/tables/PerformerTable";
+import { StudentStatsTable } from "../../components/analytics/tables/StudentStatsTable";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
