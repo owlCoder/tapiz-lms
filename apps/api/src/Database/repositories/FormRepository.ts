@@ -1,4 +1,4 @@
-// src/Database/repositories/FormRepository.ts
+
 import { DataSource, Not, Repository } from 'typeorm';
 import { randomBytes } from 'crypto';
 import { IFormRepository } from '../../Domain/repositories/IFormRepository';
@@ -130,7 +130,6 @@ export class FormRepository implements IFormRepository {
       const questionRepo = queryRunner.manager.getRepository(FormQuestion);
       const responseRepo = queryRunner.manager.getRepository(FormResponse);
 
-      // 1. Provera vlasništva i dohvatanje osnovnih podataka forme (bez pitanja)
       const form = await formRepo.findOne({
         where: { id: formId, assistantId: assistantId }
       });
@@ -139,18 +138,15 @@ export class FormRepository implements IFormRepository {
         return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       }
 
-      // 2. Prepare form scalar field updates (no relations — TypeORM update() doesn't support them)
       const formUpdateData: { title?: string; description?: string | null; isActive?: boolean } = {};
       if (dto.title !== undefined) formUpdateData.title = dto.title;
       if (dto.description !== undefined) formUpdateData.description = dto.description;
       if (dto.isActive !== undefined) formUpdateData.isActive = dto.isActive;
 
-      // 4. Apply form updates
       if (Object.keys(formUpdateData).length > 0) {
         await formRepo.update(formId, formUpdateData);
       }
 
-      // 5. Obrada pitanja (ako su prosleđena)
       if (dto.questions !== undefined) {
         const existingQuestions = await questionRepo.find({
           where: { formId: formId },
@@ -162,7 +158,6 @@ export class FormRepository implements IFormRepository {
         const newIds = new Set(newQuestions.filter(q => q.id).map(q => q.id as number));
         const removedIds = [...existingIds].filter(id => !newIds.has(id));
 
-        // Brisanje odgovora za uklonjena pitanja
         if (removedIds.length > 0) {
           const responses = await responseRepo.find({ where: { formId: formId } });
           for (const resp of responses) {
@@ -181,7 +176,6 @@ export class FormRepository implements IFormRepository {
           }
         }
 
-        // Ažuriranje postojećih pitanja
         for (const existingQ of existingQuestions) {
           const matchingNew = newQuestions.find(nq => nq.id === existingQ.id);
           if (matchingNew) {
@@ -190,8 +184,7 @@ export class FormRepository implements IFormRepository {
               label: matchingNew.label,
               type: matchingNew.type ?? existingQ.type,
               required: matchingNew.required ?? existingQ.required,
-              // Cast to object — TypeORM stores JSON columns as-is; the union type
-              // confuses _QueryDeepPartialEntity but the value is always serializable
+
               options: resolvedOptions as object & (Record<string, unknown> | unknown[]),
               position: matchingNew.position ?? existingQ.position,
             });
@@ -200,7 +193,6 @@ export class FormRepository implements IFormRepository {
           }
         }
 
-        // Dodavanje novih pitanja
         for (const newQ of newQuestions) {
           if (newQ.id === undefined) {
             const newQuestion = questionRepo.create({

@@ -1,4 +1,4 @@
-// Repositories
+
 
 export { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 export { IStudentRepository } from "../Domain/repositories/IStudentRepository";
@@ -11,7 +11,6 @@ export { IScoreSheetRepository } from "../Domain/repositories/IScoreSheetReposit
 export { IFormRepository } from "../Domain/repositories/IFormRepository";
 export { ITwoFaRepository } from "../Domain/repositories/ITwoFaRepository";
 
-// Services
 export { IAuthService } from "../Domain/services/IAuthService";
 export { ISubjectService } from "../Domain/services/ISubjectService";
 export { ISessionService } from "../Domain/services/ISessionService";

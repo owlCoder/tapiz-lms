@@ -38,7 +38,6 @@ export class Form {
   @UpdateDateColumn({ name: 'updatedAt', type: 'timestamptz' })
   updatedAt!: Date;
 
-  //@ManyToOne(() => Assistant, assistant => assistant.forms)
   @JoinColumn({ name: 'assistant_id' })
   assistant!: Assistant;
 

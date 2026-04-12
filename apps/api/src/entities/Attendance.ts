@@ -13,7 +13,6 @@ export class Attendance {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  // NO eager — explicit joins via relations: [] to avoid pg DeprecationWarning
   @ManyToOne(() => Student, (s) => s.attendances, { nullable: false })
   @JoinColumn({ name: "student_id" })
   student!: Student;

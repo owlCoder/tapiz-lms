@@ -89,7 +89,7 @@ export class AttendanceService implements IAttendanceService {
       const existsResult = await this.notificationRepo.existsUnread(studentId, subjectId, type);
       if (!existsResult.ok || existsResult.value) return;
       await this.notificationRepo.create(student, subject, type, message);
-    } catch { /* notification failure must never break scan */ }
+    } catch {  }
   }
 
   async getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> {
@@ -109,7 +109,7 @@ export class AttendanceService implements IAttendanceService {
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
     if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    // session.subject is loaded via findById relation join
+
     if (session.subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
 
     const studentResult = await this.studentRepo.findByIdFull(studentId);
@@ -127,7 +127,7 @@ export class AttendanceService implements IAttendanceService {
     if (!attendanceResult.ok) return attendanceResult;
     const attendance = attendanceResult.value;
     if (!attendance) return Err("Prisustvo nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
-    // attendance.session is loaded with subject via findById relation
+
     if (attendance.session.subject?.id !== subjectId) return Err("Nemate pristup ovom prisustvu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.attendanceRepo.deleteById(attendanceId);
   }

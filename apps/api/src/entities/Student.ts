@@ -42,7 +42,6 @@ export class Student {
   @CreateDateColumn()
   createdAt!: Date;
 
-  // NO eager — explicit joins only to avoid pg DeprecationWarning
   @OneToMany(() => Attendance, (a) => a.student)
   attendances!: Attendance[];
 

@@ -19,7 +19,7 @@ export interface EnrolledStudentRow {
 
 export interface IScoreSheetRepository {
   listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>>;
-  /** Single query — returns subjects + sheet summaries for a student, no N+1 */
+  
   listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>>;
   getSheetFull(sheetId: number): Promise<Result<ScoreSheet | null>>;
   createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>>;

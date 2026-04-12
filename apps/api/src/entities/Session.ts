@@ -28,12 +28,10 @@ export class Session {
   @CreateDateColumn()
   createdAt!: Date;
 
-  // Session now belongs to a Subject
   @ManyToOne(() => Subject, (s) => s.sessions, { nullable: false })
   @JoinColumn({ name: "subject_id" })
   subject!: Subject;
 
-  // NO eager — explicit joins only to avoid pg DeprecationWarning
   @OneToMany(() => Attendance, (a) => a.session)
   attendances!: Attendance[];
 }

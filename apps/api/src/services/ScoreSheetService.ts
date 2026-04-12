@@ -7,51 +7,10 @@ import type { ScoreSheet } from "../entities/ScoreSheet";
 import type { ScoreColumn } from "../entities/ScoreColumn";
 import type { ScoreRow } from "../entities/ScoreRow";
 import type { ColumnType } from "../entities/ScoreColumn";
+import type { SheetFullView, SheetRowView, SheetColumnView, StudentSheetView } from "../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 import { evalFormula } from "../helpers/scoresheetHelper";
-
-// ── Typed response shapes (replace all previous `any` return types) ─────────
-
-export interface SheetColumnView {
-  id: number;
-  name: string;
-  type: ColumnType;
-  maxPoints: number | null;
-  position: number;
-}
-
-export interface SheetRowView {
-  id: number;
-  studentId: number | null;
-  studentName: string | null;
-  indexNumber: string | null;
-  transferredFromYear: string | null;
-  computedCells: Record<number, string>;
-}
-
-export interface SheetFullView {
-  id: number;
-  name: string;
-  academicYear: string;
-  subject: { id: number; name: string; code: string };
-  columns: SheetColumnView[];
-  rows: SheetRowView[];
-}
-
-export interface StudentSheetView {
-  sheetId: number;
-  sheetName: string;
-  academicYear: string;
-  subjectName: string;
-  subjectCode: string;
-  columns: SheetColumnView[];
-  row: {
-    studentName: string | null;
-    indexNumber: string | null;
-    computedCells: Record<number, string>;
-  } | null;
-}
 
 export class ScoreSheetService implements IScoreSheetService {
   constructor(
@@ -87,10 +46,7 @@ export class ScoreSheetService implements IScoreSheetService {
     return computed;
   }
 
-  // ── Student read-only ────────────────────────────────────────────────────
-
   async listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> {
-    // Single JOIN query in the repository — no N+1
     return this.sheetRepo.listSubjectsWithSheetsByStudentId(studentId);
   }
 
@@ -129,8 +85,6 @@ export class ScoreSheetService implements IScoreSheetService {
     });
   }
 
-  // ── Assistant ────────────────────────────────────────────────────────────
-
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
@@ -151,6 +105,7 @@ export class ScoreSheetService implements IScoreSheetService {
 
     const rows: SheetRowView[] = sheet.rows.map((row) => ({
       id: row.id,
+      position: row.position,
       studentId: row.studentId,
       studentName: row.studentName,
       indexNumber: row.indexNumber,
@@ -175,7 +130,12 @@ export class ScoreSheetService implements IScoreSheetService {
     if (!(await this.checkAccess(assistantId, subjectId))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
-    return this.sheetRepo.createSheet({ name, academicYear, subject: subjectResult.value, assistant: assistantResult.value, isActive: true });
+    const saveResult = await this.sheetRepo.createSheet({ name, academicYear, subject: subjectResult.value, assistant: assistantResult.value, isActive: true });
+    if (!saveResult.ok) return saveResult;
+    const fullResult = await this.sheetRepo.getSheetFull(saveResult.value.id);
+    if (!fullResult.ok) return fullResult;
+    if (!fullResult.value) return Err("Greška pri učitavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
+    return Ok(fullResult.value);
   }
 
   async deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> {

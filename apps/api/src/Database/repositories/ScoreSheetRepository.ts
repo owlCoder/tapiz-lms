@@ -42,11 +42,8 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
     }
   }
 
-  /**
-   * Single JOIN query replaces the previous Promise.all(subjects.map(...)) N+1 loop.
-   * Returns every subject the student is enrolled in that has at least one sheet,
-   * grouped in application memory.
-   */
+  
+
   async listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>> {
     try {
       const rows = await this.sheetRepo.manager.query<RawSubjectSheetRow[]>(
@@ -66,7 +63,6 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
         [studentId],
       );
 
-      // Group by subject, collect sheets per subject
       const map = new Map<number, SubjectWithSheets>();
       for (const row of rows) {
         if (!map.has(row.subject_id)) {
@@ -89,7 +85,6 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
         }
       }
 
-      // Only return subjects that have at least one sheet
       return Ok([...map.values()].filter((g) => g.sheets.length > 0));
     } catch {
       return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
@@ -152,7 +147,7 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
     try {
-      // Single query using unnest instead of N sequential UPDATEs
+
       const positions = orderedIds.map((_, i) => i);
       await this.colRepo.manager.query(
         `UPDATE score_columns AS sc
@@ -211,8 +206,7 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
 
   async upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>> {
     try {
-      // Single round-trip using INSERT ... ON CONFLICT DO UPDATE
-      // Relies on the unique index idx_score_cells_row_col (row_id, column_id)
+
       await this.cellRepo.manager.query(
         `INSERT INTO score_cells (row_id, column_id, value)
          VALUES ($1, $2, $3)
@@ -250,4 +244,3 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
     }
   }
 }
-

@@ -16,9 +16,6 @@ export class ScoreSheetRouter {
   private register(): void {
     const { router: r, scoreSheetService: svc } = this;
 
-    // ── Student read-only endpoints ──────────────────────────────────────────
-
-    // List all subjects (that have sheets) the student is enrolled in
     r.get("/student/subjects", authenticate, authorize("student"), async (req: AuthRequest, res: Response, next: NextFunction) => {
       try {
         const result = await svc.listSubjectsWithSheetsForStudent(req.user!.sub);
@@ -27,7 +24,6 @@ export class ScoreSheetRouter {
       } catch (e) { next(e); }
     });
 
-    // Get one sheet — only the row belonging to this student
     r.get("/student/sheet/:sheetId", authenticate, authorize("student"), async (req: AuthRequest, res: Response, next: NextFunction) => {
       try {
         const result = await svc.getSheetForStudent(req.user!.sub, parseInt(param(req.params.sheetId)));
@@ -35,8 +31,6 @@ export class ScoreSheetRouter {
         res.json(result.value);
       } catch (e) { next(e); }
     });
-
-    // ── Assistant endpoints ──────────────────────────────────────────────────
 
     r.get("/", authenticate, authorize("assistant"), async (req: AuthRequest, res: Response, next: NextFunction) => {
       try {

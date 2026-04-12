@@ -10,7 +10,6 @@ export interface ISubjectRepository {
   save(subject: Partial<Subject>): Promise<Result<Subject>>;
   update(subject: Subject): Promise<Result<Subject>>;
 
-  // Student enrollment
   findEnrollment(studentId: number, subjectId: number): Promise<Result<StudentSubject | null>>;
   findStudentSubjects(studentId: number): Promise<Result<Subject[]>>;
   findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;

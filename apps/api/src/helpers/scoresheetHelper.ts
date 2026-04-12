@@ -12,9 +12,9 @@ export function evalFormula(formula: string, colValues: Record<string, number>):
   });
   try {
     if (/^[\d\s+\-*/().]+$/.test(expr)) {
-      // eslint-disable-next-line no-new-func
+
       return Number(new Function(`return ${expr}`)());
     }
-  } catch { /* ignore */ }
+  } catch {  }
   return 0;
 }

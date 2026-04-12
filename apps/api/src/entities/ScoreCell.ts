@@ -12,7 +12,6 @@ export class ScoreCell {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  // Stored as text; numbers parsed on read
   @Column({ type: "varchar", length: 500, nullable: true, default: null })
   value!: string | null;
 

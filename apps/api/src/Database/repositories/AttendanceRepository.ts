@@ -113,7 +113,7 @@ export class AttendanceRepository implements IAttendanceRepository {
 
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
-      // Sekvencijalni upiti — pool max:1 ne podržava paralelne konekcije
+
       const totalStudents = await this.repo.manager.query(
         `SELECT COUNT(*) FROM student_subjects WHERE subject_id = $1`, [subjectId],
       );

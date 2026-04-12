@@ -5,29 +5,25 @@ import cors from "cors";
 import { AppDataSource } from "./config/database";
 import { errorHandler } from "./middlewares/errorHandler";
 
-// ── Repozitorijumi ─────────────────────────────────────────────────────────────
 import {
   AssistantRepository, AttendanceRepository, FormRepository, NotificationRepository, ScoreSheetRepository,
   SessionRepository, StudentRepository, SubjectAssistantRepository, SubjectRepository, TwoFaRepository
 } from "./imports/repositories";
 
-// ── Servisi ───────────────────────────────────────────────────────────────────
 import {
   AttendanceService, AuthService, FormService, NotificationService, ReportService,
   ScoreSheetService, SessionService, StudentService, SubjectService
 } from "./imports/services";
 
-// ── Rute ─────────────────────────────────────────────────────────────────────
 import {
   AuthRouter, SessionRouter, AttendanceRouter, StudentRouter, SubjectRouter,
   NotificationRouter, ReportRouter, AssistantRouter, ScoreSheetRouter, FormRouter,
 } from "./imports/routes";
 
-// ── Interfejsi ─────────────────────────────────────────────────────────────────────
 import {
   IAssistantRepository, IAttendanceRepository, IFormRepository, INotificationRepository, IScoreSheetRepository, ISessionRepository, IStudentRepository, ISubjectAssistantRepository, ISubjectRepository, ITwoFaRepository,
   IAttendanceService, IAuthService, IFormService, INotificationService, IReportService, IScoreSheetService, ISessionService, IStudentService, ISubjectService,
-   
+
 } from "./imports/interfaces";
 
 const app = express();
@@ -35,7 +31,6 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL ?? "*" }));
 app.use(express.json());
 
-// ── Kompozicija zavisnosti (Composition Root) ─────────────────────────────────
 const assistantRepo: IAssistantRepository = new AssistantRepository(AppDataSource);
 const studentRepo: IStudentRepository = new StudentRepository(AppDataSource);
 const subjectRepo: ISubjectRepository = new SubjectRepository(AppDataSource);
@@ -57,7 +52,6 @@ const scoreSheetService: IScoreSheetService = new ScoreSheetService(scoreSheetRe
 const formService: IFormService = new FormService(formRepo);
 const reportService: IReportService = new ReportService(subjectAssistantRepo, AppDataSource);
 
-// ── Registracija ruta ─────────────────────────────────────────────────────────
 app.use("/api/auth", new AuthRouter(authService).router);
 app.use("/api/sessions", new SessionRouter(sessionService).router);
 app.use("/api/attendance", new AttendanceRouter(attendanceService, subjectAssistantRepo).router);

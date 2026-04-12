@@ -1,41 +1,15 @@
 import type { IReportService } from "../Domain/services/IReportService";
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
+import type { SessionRow, EnrolledRow, CacheEntry } from "../Domain/dto/reports/ReportInternalDto";
 import { DataSource } from "typeorm";
 import { Result, Err, Ok } from "../core/Result";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { ReportData } from "../Domain/dto/reports/ReportDataDto";
 
-// ── Typed shapes for raw SQL query results ────────────────────────────────────
-
-interface SessionRow {
-  sessionId: string;
-  sessionNumber: number;
-  sessionCreatedAt: Date;
-  attendanceCount: string;
-}
-
-interface EnrolledRow {
-  studentId: string;
-  firstName: string;
-  lastName: string;
-  indexNumber: string;
-  smer: string;
-  enrollmentYear: string;
-  attended: string;
-}
-
-// ── Simple in-process TTL cache ───────────────────────────────────────────────
-// Reports are expensive aggregations; cache per-assistant for 5 minutes.
-
-interface CacheEntry {
-  data: ReportData[];
-  expiresAt: number;
-}
-
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 export class ReportService implements IReportService {
-  private readonly cache = new Map<string, CacheEntry>();
+  private readonly cache = new Map<string, CacheEntry<ReportData[]>>();
 
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantRepository,

@@ -91,7 +91,7 @@ export class AuthService implements IAuthService {
         body: JSON.stringify({ to: email, code }), signal: ctrl.signal,
       });
       clearTimeout(timeout);
-    } catch { /* mail service unavailable */ }
+    } catch {  }
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {

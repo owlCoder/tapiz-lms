@@ -17,7 +17,7 @@ export class ScoreSheet {
   name!: string;
 
   @Column({ length: 20 })
-  academicYear!: string; // e.g. "2025-2026"
+  academicYear!: string;
 
   @Column({ default: true })
   isActive!: boolean;
