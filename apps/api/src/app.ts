@@ -11,18 +11,18 @@ import {
 } from "./imports/repositories";
 
 import {
-  AttendanceService, AuthService, BackupService, FormService, NotificationService, ReportService,
+  AttendanceService, AuthService, FormService, NotificationService, ReportService,
   ScoreSheetService, SessionService, StudentService, SubjectService
 } from "./imports/services";
 
 import {
-  AuthRouter, BackupRouter, SessionRouter, AttendanceRouter, StudentRouter, SubjectRouter,
+  AuthRouter, SessionRouter, AttendanceRouter, StudentRouter, SubjectRouter,
   NotificationRouter, ReportRouter, AssistantRouter, ScoreSheetRouter, FormRouter,
 } from "./imports/routes";
 
 import {
   IAssistantRepository, IAttendanceRepository, IFormRepository, INotificationRepository, IScoreSheetRepository, ISessionRepository, IStudentRepository, ISubjectAssistantRepository, ISubjectRepository, ITwoFaRepository,
-  IAttendanceService, IAuthService, IBackupService, IFormService, INotificationService, IReportService, IScoreSheetService, ISessionService, IStudentService, ISubjectService,
+  IAttendanceService, IAuthService, IFormService, INotificationService, IReportService, IScoreSheetService, ISessionService, IStudentService, ISubjectService,
 
 } from "./imports/interfaces";
 
@@ -51,7 +51,6 @@ const notificationService: INotificationService = new NotificationService(notifi
 const scoreSheetService: IScoreSheetService = new ScoreSheetService(scoreSheetRepo, subjectAssistantRepo, subjectRepo, assistantRepo);
 const formService: IFormService = new FormService(formRepo);
 const reportService: IReportService = new ReportService(subjectAssistantRepo, AppDataSource);
-const backupService: IBackupService = new BackupService(AppDataSource, subjectAssistantRepo);
 
 app.use("/api/auth", new AuthRouter(authService).router);
 app.use("/api/sessions", new SessionRouter(sessionService).router);
@@ -63,7 +62,6 @@ app.use("/api/reports", new ReportRouter(reportService).router);
 app.use("/api/assistants", new AssistantRouter(assistantRepo).router);
 app.use("/api/score-sheets", new ScoreSheetRouter(scoreSheetService).router);
 app.use("/api/forms", new FormRouter(formService).router);
-app.use("/api/backup", new BackupRouter(backupService).router);
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok", ts: new Date().toISOString() }));
 

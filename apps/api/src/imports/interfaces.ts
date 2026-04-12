@@ -19,5 +19,4 @@ export { IStudentService } from "../Domain/services/IStudentService";
 export { INotificationService } from "../Domain/services/INotificationService";
 export { IScoreSheetService } from "../Domain/services/IScoreSheetService";
 export { IFormService } from "../Domain/services/IFormService";
-export { IBackupService } from "../Domain/services/IBackupService";
 export { IReportService } from "../Domain/services/IReportService";
