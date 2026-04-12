@@ -1,5 +1,6 @@
 import { CreateFormDto } from "../Domain/dto/forms/CreateFormDto";
 import { FormDetailDto } from "../Domain/dto/forms/FormDetailDto";
+import { FormQuestionDto } from "../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../Domain/dto/forms/FormResponseDto";
 import { FormSummaryDto } from "../Domain/dto/forms/FormSummaryDto";
 import { UpdateFormDto } from "../Domain/dto/forms/UpdateFormDto";
@@ -9,7 +10,7 @@ import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 
 export class FormService implements IFormService {
-  constructor(private readonly formRepo: IFormRepository) { }
+  constructor(private readonly formRepo: IFormRepository) {}
 
   async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
     return this.formRepo.listByAssistant(assistantId);
@@ -38,7 +39,7 @@ export class FormService implements IFormService {
     return Ok(undefined);
   }
 
-  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: any[]; responses: FormResponseDto[] }>> {
+  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] }>> {
     const result = await this.formRepo.getResponses(formId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -52,7 +53,7 @@ export class FormService implements IFormService {
     return Ok(result.value);
   }
 
-  async submitResponse(token: string, answers: Record<string, any>, ip: string | null): Promise<Result<void>> {
+  async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
     if (!answers || typeof answers !== "object") return Err("Odgovori su obavezni", StatusByCode[ErrorCode.VALIDATION]);
     return this.formRepo.submitResponse(token, answers, ip);
   }

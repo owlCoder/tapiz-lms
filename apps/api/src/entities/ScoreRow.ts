@@ -7,6 +7,7 @@ import { ScoreCell } from "./ScoreCell";
 
 @Entity("score_rows")
 @Index("idx_score_rows_sheet", ["sheet"])
+@Index("idx_score_rows_student_id", ["studentId"], { where: "student_id IS NOT NULL" })
 export class ScoreRow {
   @PrimaryGeneratedColumn()
   id!: number;

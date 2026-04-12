@@ -1,6 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, Index } from "typeorm";
 
 @Entity("twofa_codes")
+@Index("idx_twofa_email_used_expires", ["email", "used", "expiresAt"])
 export class TwoFaCode {
   @PrimaryGeneratedColumn()
   id!: number;

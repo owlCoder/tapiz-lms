@@ -17,7 +17,7 @@ export class FormResponse {
   formId!: number;
 
   @Column({ type: 'jsonb', default: {} })
-  answers!: Record<string, any>;
+  answers!: Record<string, string | string[]>;
 
   @CreateDateColumn({ name: 'submittedAt', type: 'timestamptz' })
   submittedAt!: Date;

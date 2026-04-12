@@ -98,8 +98,10 @@ export class SubjectRepository implements ISubjectRepository {
       if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const entity = this.ssRepo.create({ student, subject });
       return Ok(await this.ssRepo.save(entity));
-    } catch (e: any) {
-      if (e?.code === "23505") return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
+    } catch (e: unknown) {
+      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
+        return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
+      }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

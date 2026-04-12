@@ -1,6 +1,6 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
-  ManyToOne, JoinColumn,
+  ManyToOne, JoinColumn, Index,
 } from "typeorm";
 import { Student } from "./Student";
 import { Subject } from "./Subject";
@@ -8,6 +8,7 @@ import { Subject } from "./Subject";
 export type NotificationType = "ABSENCE_WARNING" | "THRESHOLD_EXCEEDED" | "INFO";
 
 @Entity("notifications")
+@Index("idx_notifications_student_read", ["student", "isRead"])
 export class Notification {
   @PrimaryGeneratedColumn()
   id!: number;

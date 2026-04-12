@@ -156,7 +156,10 @@ export class AttendanceRepository implements IAttendanceRepository {
       });
       const sessionNumbers = sessions.map((s) => s.sessionNumber);
 
-      const enrolled: any[] = await this.repo.manager.query(
+      interface EnrolledRow { studentId: string; firstName: string; lastName: string; indexNumber: string }
+      interface AttendedRow { studentId: string; sessionId: string }
+
+      const enrolled = await this.repo.manager.query<EnrolledRow[]>(
         `SELECT s.id as "studentId", s."firstName", s."lastName", s."indexNumber"
          FROM student_subjects ss
          JOIN students s ON s.id = ss.student_id
@@ -165,13 +168,13 @@ export class AttendanceRepository implements IAttendanceRepository {
         [subjectId],
       );
 
-      const raw: any[] = await this.repo
+      const raw = await this.repo
         .createQueryBuilder("a")
         .select("a.student_id", "studentId")
         .addSelect("s.id", "sessionId")
         .innerJoin("a.session", "s")
         .where("s.subject_id = :subjectId", { subjectId })
-        .getRawMany();
+        .getRawMany<AttendedRow>();
 
       const attended = new Set<string>(raw.map((r) => `${r.studentId}-${r.sessionId}`));
 

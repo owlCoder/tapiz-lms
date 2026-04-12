@@ -1,14 +1,16 @@
+import { QuestionOptions } from "./FormQuestionDto";
+
 export interface UpdateFormDto {
   title?: string;
   description?: string;
   isActive?: boolean;
-  slug?: string;  
+  slug?: string;
   questions?: {
     id?: number;
     label: string;
     type?: string;
     required?: boolean;
-    options?: any[];
+    options?: QuestionOptions;
     position?: number;
   }[];
 }

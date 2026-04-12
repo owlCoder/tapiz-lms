@@ -3,9 +3,19 @@ import { ScoreSheet } from "../../entities/ScoreSheet";
 import { ScoreColumn } from "../../entities/ScoreColumn";
 import { ScoreRow } from "../../entities/ScoreRow";
 import { ScoreCell } from "../../entities/ScoreCell";
-import { IScoreSheetRepository } from "../../Domain/repositories/IScoreSheetRepository";
+import { IScoreSheetRepository, SubjectWithSheets, EnrolledStudentRow } from "../../Domain/repositories/IScoreSheetRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
+
+interface RawSubjectSheetRow {
+  subject_id: number;
+  subject_name: string;
+  subject_code: string;
+  absence_threshold: number;
+  sheet_id: number | null;
+  sheet_name: string | null;
+  academic_year: string | null;
+}
 
 export class ScoreSheetRepository implements IScoreSheetRepository {
   private readonly sheetRepo: Repository<ScoreSheet>;
@@ -27,6 +37,60 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
         order: { createdAt: "DESC" },
         relations: ["columns"],
       }));
+    } catch {
+      return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  /**
+   * Single JOIN query replaces the previous Promise.all(subjects.map(...)) N+1 loop.
+   * Returns every subject the student is enrolled in that has at least one sheet,
+   * grouped in application memory.
+   */
+  async listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>> {
+    try {
+      const rows = await this.sheetRepo.manager.query<RawSubjectSheetRow[]>(
+        `SELECT
+           sub.id          AS subject_id,
+           sub.name        AS subject_name,
+           sub.code        AS subject_code,
+           sub."absenceThreshold" AS absence_threshold,
+           ss.id           AS sheet_id,
+           ss.name         AS sheet_name,
+           ss."academicYear" AS academic_year
+         FROM student_subjects stsu
+         JOIN subjects sub    ON sub.id = stsu.subject_id
+         LEFT JOIN score_sheets ss ON ss.subject_id = sub.id AND ss."isActive" = true
+         WHERE stsu.student_id = $1
+         ORDER BY sub.name ASC, ss."createdAt" DESC`,
+        [studentId],
+      );
+
+      // Group by subject, collect sheets per subject
+      const map = new Map<number, SubjectWithSheets>();
+      for (const row of rows) {
+        if (!map.has(row.subject_id)) {
+          map.set(row.subject_id, {
+            subject: {
+              id: row.subject_id,
+              name: row.subject_name,
+              code: row.subject_code,
+              absenceThreshold: row.absence_threshold,
+            },
+            sheets: [],
+          });
+        }
+        if (row.sheet_id !== null && row.sheet_name !== null && row.academic_year !== null) {
+          map.get(row.subject_id)!.sheets.push({
+            id: row.sheet_id,
+            name: row.sheet_name,
+            academicYear: row.academic_year,
+          });
+        }
+      }
+
+      // Only return subjects that have at least one sheet
+      return Ok([...map.values()].filter((g) => g.sheets.length > 0));
     } catch {
       return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -88,10 +152,15 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
     try {
-      // Sekvencijalno — pool max:1
-      for (let i = 0; i < orderedIds.length; i++) {
-        await this.colRepo.update(orderedIds[i], { position: i });
-      }
+      // Single query using unnest instead of N sequential UPDATEs
+      const positions = orderedIds.map((_, i) => i);
+      await this.colRepo.manager.query(
+        `UPDATE score_columns AS sc
+         SET position = v.position
+         FROM (SELECT unnest($1::int[]) AS id, unnest($2::int[]) AS position) AS v
+         WHERE sc.id = v.id`,
+        [orderedIds, positions],
+      );
       return Ok(undefined);
     } catch {
       return Err("Greška pri preuređivanju kolona", StatusByCode[ErrorCode.INTERNAL]);
@@ -142,27 +211,24 @@ export class ScoreSheetRepository implements IScoreSheetRepository {
 
   async upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>> {
     try {
-      const existing = await this.cellRepo.findOne({ where: { row: { id: rowId }, column: { id: columnId } } });
-      if (existing) {
-        await this.cellRepo.update(existing.id, { value });
-      } else {
-        const col = await this.colRepo.findOne({ where: { id: columnId } });
-        if (!col) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-        const row = await this.rowRepo.findOne({ where: { id: rowId } });
-        if (!row) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-        await this.cellRepo.save(this.cellRepo.create({ row, column: col, value }));
-      }
+      // Single round-trip using INSERT ... ON CONFLICT DO UPDATE
+      // Relies on the unique index idx_score_cells_row_col (row_id, column_id)
+      await this.cellRepo.manager.query(
+        `INSERT INTO score_cells (row_id, column_id, value)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (row_id, column_id)
+         DO UPDATE SET value = EXCLUDED.value`,
+        [rowId, columnId, value],
+      );
       return Ok(undefined);
     } catch {
       return Err("Greška pri čuvanju vrednosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async findEnrolledStudents(subjectId: number): Promise<Result<{
-    id: number; firstName: string; lastName: string; indexNumber: number; smer: string; enrollmentYear: number;
-  }[]>> {
+  async findEnrolledStudents(subjectId: number): Promise<Result<EnrolledStudentRow[]>> {
     try {
-      const rows = await this.sheetRepo.manager.query(
+      const rows = await this.sheetRepo.manager.query<EnrolledStudentRow[]>(
         `SELECT s.id, s."firstName", s."lastName", s."indexNumber", s.smer, s."enrollmentYear"
          FROM students s
          JOIN student_subjects ss ON ss.student_id = s.id

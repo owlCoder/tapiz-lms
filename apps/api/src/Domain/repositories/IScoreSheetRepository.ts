@@ -3,8 +3,24 @@ import { ScoreSheet } from "../../entities/ScoreSheet";
 import { ScoreColumn } from "../../entities/ScoreColumn";
 import { ScoreRow } from "../../entities/ScoreRow";
 
+export interface SubjectWithSheets {
+  subject: { id: number; name: string; code: string; absenceThreshold: number };
+  sheets: { id: number; name: string; academicYear: string }[];
+}
+
+export interface EnrolledStudentRow {
+  id: number;
+  firstName: string;
+  lastName: string;
+  indexNumber: number;
+  smer: string;
+  enrollmentYear: number;
+}
+
 export interface IScoreSheetRepository {
   listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>>;
+  /** Single query — returns subjects + sheet summaries for a student, no N+1 */
+  listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>>;
   getSheetFull(sheetId: number): Promise<Result<ScoreSheet | null>>;
   createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>>;
   deleteSheet(sheetId: number): Promise<Result<void>>;
@@ -23,7 +39,5 @@ export interface IScoreSheetRepository {
 
   upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>>;
 
-  findEnrolledStudents(subjectId: number): Promise<Result<{
-    id: number; firstName: string; lastName: string; indexNumber: number; smer: string; enrollmentYear: number;
-  }[]>>;
+  findEnrolledStudents(subjectId: number): Promise<Result<EnrolledStudentRow[]>>;
 }

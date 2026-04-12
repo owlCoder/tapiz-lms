@@ -1,14 +1,57 @@
 import type { IScoreSheetService } from "../Domain/services/IScoreSheetService";
-import type { IScoreSheetRepository } from "../Domain/repositories/IScoreSheetRepository";
+import type { IScoreSheetRepository, SubjectWithSheets } from "../Domain/repositories/IScoreSheetRepository";
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { ScoreSheet } from "../entities/ScoreSheet";
 import type { ScoreColumn } from "../entities/ScoreColumn";
 import type { ScoreRow } from "../entities/ScoreRow";
+import type { ColumnType } from "../entities/ScoreColumn";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 import { evalFormula } from "../helpers/scoresheetHelper";
+
+// ── Typed response shapes (replace all previous `any` return types) ─────────
+
+export interface SheetColumnView {
+  id: number;
+  name: string;
+  type: ColumnType;
+  maxPoints: number | null;
+  position: number;
+}
+
+export interface SheetRowView {
+  id: number;
+  studentId: number | null;
+  studentName: string | null;
+  indexNumber: string | null;
+  transferredFromYear: string | null;
+  computedCells: Record<number, string>;
+}
+
+export interface SheetFullView {
+  id: number;
+  name: string;
+  academicYear: string;
+  subject: { id: number; name: string; code: string };
+  columns: SheetColumnView[];
+  rows: SheetRowView[];
+}
+
+export interface StudentSheetView {
+  sheetId: number;
+  sheetName: string;
+  academicYear: string;
+  subjectName: string;
+  subjectCode: string;
+  columns: SheetColumnView[];
+  row: {
+    studentName: string | null;
+    indexNumber: string | null;
+    computedCells: Record<number, string>;
+  } | null;
+}
 
 export class ScoreSheetService implements IScoreSheetService {
   constructor(
@@ -23,67 +66,55 @@ export class ScoreSheetService implements IScoreSheetService {
     return result.ok && result.value;
   }
 
-  // ── Student read-only ────────────────────────────────────────────────────
+  private buildComputedCells(
+    cells: { column: { id: number }; value: string | null }[],
+    columns: { id: number; type: ColumnType; formula: string | null }[],
+  ): Record<number, string> {
+    const cellMap: Record<number, string> = {};
+    for (const cell of cells) cellMap[cell.column.id] = cell.value ?? "";
 
-  async listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<any[]>> {
-    const subjectsResult = await this.subjectRepo.findStudentSubjects(studentId);
-    if (!subjectsResult.ok) return subjectsResult;
-
-    const results = await Promise.all(
-      subjectsResult.value.map(async (subject) => {
-        const sheetsResult = await this.sheetRepo.listBySubject(subject.id);
-        const sheets = sheetsResult.ok ? sheetsResult.value : [];
-        return { subject, sheets };
-      }),
-    );
-
-    // Only return subjects that actually have sheets
-    return Ok(results.filter((r) => r.sheets.length > 0));
+    const computed: Record<number, string> = {};
+    for (const col of columns) {
+      if (col.type !== "formula") computed[col.id] = cellMap[col.id] ?? "";
+    }
+    for (const col of columns) {
+      if (col.type === "formula" && col.formula) {
+        const numericVals: Record<string, number> = {};
+        for (const c of columns) numericVals[String(c.id)] = parseFloat(computed[c.id] ?? "0") || 0;
+        computed[col.id] = String(evalFormula(col.formula, numericVals));
+      }
+    }
+    return computed;
   }
 
-  async getSheetForStudent(studentId: number, sheetId: number): Promise<Result<any>> {
+  // ── Student read-only ────────────────────────────────────────────────────
+
+  async listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> {
+    // Single JOIN query in the repository — no N+1
+    return this.sheetRepo.listSubjectsWithSheetsByStudentId(studentId);
+  }
+
+  async getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
     const sheetResult = await this.sheetRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    // Verify the student is enrolled in the subject this sheet belongs to
     const enrollmentResult = await this.subjectRepo.findEnrollment(studentId, sheet.subject.id);
     if (!enrollmentResult.ok) return enrollmentResult;
     if (!enrollmentResult.value) return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
 
     sheet.columns.sort((a, b) => a.position - b.position);
 
-    // Find the row that belongs to this student (matched by studentId)
     const studentRow = sheet.rows.find((r) => r.studentId === studentId) ?? null;
 
-    // Build visible (non-hidden) columns
-    const visibleColumns = sheet.columns
+    const visibleColumns: SheetColumnView[] = sheet.columns
       .filter((c) => !c.isHidden)
-      .map((c) => ({
-        id: c.id,
-        name: c.name,
-        type: c.type,
-        maxPoints: c.maxPoints,
-        position: c.position,
-      }));
+      .map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position }));
 
-    let computedCells: Record<number, string> = {};
-    if (studentRow) {
-      const cellMap: Record<number, string | null> = {};
-      for (const cell of studentRow.cells) cellMap[cell.column.id] = cell.value;
-
-      for (const col of sheet.columns) {
-        if (col.type !== "formula") computedCells[col.id] = cellMap[col.id] ?? "";
-      }
-      for (const col of sheet.columns) {
-        if (col.type === "formula" && col.formula) {
-          const numericVals: Record<string, number> = {};
-          for (const c of sheet.columns) numericVals[String(c.id)] = parseFloat(computedCells[c.id] ?? "0") || 0;
-          computedCells[col.id] = String(evalFormula(col.formula, numericVals));
-        }
-      }
-    }
+    const computedCells = studentRow
+      ? this.buildComputedCells(studentRow.cells, sheet.columns)
+      : {};
 
     return Ok({
       sheetId: sheet.id,
@@ -93,14 +124,12 @@ export class ScoreSheetService implements IScoreSheetService {
       subjectCode: sheet.subject.code,
       columns: visibleColumns,
       row: studentRow
-        ? {
-            studentName: studentRow.studentName,
-            indexNumber: studentRow.indexNumber,
-            computedCells,
-          }
+        ? { studentName: studentRow.studentName, indexNumber: studentRow.indexNumber, computedCells }
         : null,
     });
   }
+
+  // ── Assistant ────────────────────────────────────────────────────────────
 
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
@@ -110,7 +139,7 @@ export class ScoreSheetService implements IScoreSheetService {
     return this.sheetRepo.listBySubject(subjectId);
   }
 
-  async getSheet(assistantId: number, sheetId: number): Promise<Result<any>> {
+  async getSheet(assistantId: number, sheetId: number): Promise<Result<SheetFullView>> {
     const sheetResult = await this.sheetRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
@@ -120,24 +149,23 @@ export class ScoreSheetService implements IScoreSheetService {
     sheet.columns.sort((a, b) => a.position - b.position);
     sheet.rows.sort((a, b) => a.position - b.position);
 
-    const rows = sheet.rows.map((row) => {
-      const cellMap: Record<number, string | null> = {};
-      for (const cell of row.cells) cellMap[cell.column.id] = cell.value;
-      const computedCells: Record<number, string> = {};
-      for (const col of sheet.columns) {
-        if (col.type !== "formula") computedCells[col.id] = cellMap[col.id] ?? "";
-      }
-      for (const col of sheet.columns) {
-        if (col.type === "formula" && col.formula) {
-          const numericVals: Record<string, number> = {};
-          for (const c of sheet.columns) numericVals[String(c.id)] = parseFloat(computedCells[c.id] ?? "0") || 0;
-          computedCells[col.id] = String(evalFormula(col.formula, numericVals));
-        }
-      }
-      return { ...row, computedCells };
-    });
+    const rows: SheetRowView[] = sheet.rows.map((row) => ({
+      id: row.id,
+      studentId: row.studentId,
+      studentName: row.studentName,
+      indexNumber: row.indexNumber,
+      transferredFromYear: row.transferredFromYear,
+      computedCells: this.buildComputedCells(row.cells, sheet.columns),
+    }));
 
-    return Ok({ ...sheet, rows });
+    return Ok({
+      id: sheet.id,
+      name: sheet.name,
+      academicYear: sheet.academicYear,
+      subject: { id: sheet.subject.id, name: sheet.subject.name, code: sheet.subject.code },
+      columns: sheet.columns.map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position })),
+      rows,
+    });
   }
 
   async createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>> {
@@ -172,16 +200,21 @@ export class ScoreSheetService implements IScoreSheetService {
     const sheet = sheetResult.value;
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.checkAccess(assistantId, sheet.subject.id))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    const position = sheet.columns.length;
-    return this.sheetRepo.addColumn({ name, type: type as any, maxPoints, formula, position, sheet });
+    const validTypes: ColumnType[] = ["text", "number", "formula"];
+    const columnType: ColumnType = validTypes.includes(type as ColumnType) ? (type as ColumnType) : "number";
+    return this.sheetRepo.addColumn({ name, type: columnType, maxPoints, formula, position: sheet.columns.length, sheet });
   }
 
-  async updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> {
+  async updateColumn(
+    assistantId: number,
+    colId: number,
+    updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>,
+  ): Promise<Result<void>> {
     const colResult = await this.sheetRepo.findColumnById(colId);
     if (!colResult.ok) return colResult;
     if (!colResult.value) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.checkAccess(assistantId, colResult.value.sheet.subject.id))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.sheetRepo.updateColumn(colId, updates as any);
+    return this.sheetRepo.updateColumn(colId, updates);
   }
 
   async reorderColumns(assistantId: number, sheetId: number, orderedIds: number[]): Promise<Result<void>> {
@@ -206,8 +239,7 @@ export class ScoreSheetService implements IScoreSheetService {
     const sheet = sheetResult.value;
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.checkAccess(assistantId, sheet.subject.id))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    const position = sheet.rows.length;
-    return this.sheetRepo.addRow({ sheet, studentId, studentName, indexNumber, position });
+    return this.sheetRepo.addRow({ sheet, studentId, studentName, indexNumber, position: sheet.rows.length });
   }
 
   async deleteRow(assistantId: number, rowId: number): Promise<Result<void>> {
@@ -236,7 +268,7 @@ export class ScoreSheetService implements IScoreSheetService {
     const enrolledResult = await this.sheetRepo.findEnrolledStudents(sheet.subject.id);
     if (!enrolledResult.ok) return enrolledResult;
 
-    const existingIds = new Set(sheet.rows.map((r) => r.studentId).filter(Boolean));
+    const existingIds = new Set(sheet.rows.map((r) => r.studentId).filter((id): id is number => id !== null));
     let added = 0;
 
     for (const s of enrolledResult.value) {
@@ -250,7 +282,6 @@ export class ScoreSheetService implements IScoreSheetService {
       });
       added++;
     }
-
     return Ok({ added });
   }
 
@@ -268,9 +299,8 @@ export class ScoreSheetService implements IScoreSheetService {
     const tgt = tgtResult.value;
     if (!src || !tgt) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const srcAccess = await this.checkAccess(assistantId, src.subject.id);
-    const tgtAccess = await this.checkAccess(assistantId, tgt.subject.id);
-    if (!srcAccess || !tgtAccess) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!(await this.checkAccess(assistantId, src.subject.id))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!(await this.checkAccess(assistantId, tgt.subject.id))) return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
 
     let transferred = 0;
     for (const srcRow of src.rows) {
@@ -279,14 +309,12 @@ export class ScoreSheetService implements IScoreSheetService {
       if (!tgtRow) continue;
       for (const { sourceColId, targetColId } of columnMapping) {
         const srcCell = srcRow.cells.find((c) => c.column.id === sourceColId);
-        if (!srcCell || !srcCell.value) continue;
+        if (!srcCell?.value) continue;
         await this.sheetRepo.upsertCell(tgtRow.id, targetColId, srcCell.value);
         transferred++;
       }
-      // update transferredFromYear
       await this.sheetRepo.updateRow(tgtRow.id, { transferredFromYear: src.academicYear });
     }
-
     return Ok({ transferred });
   }
 }

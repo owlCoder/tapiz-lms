@@ -7,6 +7,7 @@ import { ScoreColumn } from "./ScoreColumn";
 @Entity("score_cells")
 @Unique(["row", "column"])
 @Index("idx_score_cells_row", ["row"])
+@Index("idx_score_cells_row_col", ["row", "column"], { unique: true })
 export class ScoreCell {
   @PrimaryGeneratedColumn()
   id!: number;

@@ -9,6 +9,7 @@ import { FormQuestion } from '../../entities/FormQuestion';
 import { FormResponse } from '../../entities/FormResponse';
 import { CreateFormDto } from '../../Domain/dto/forms/CreateFormDto';
 import { FormDetailDto } from '../../Domain/dto/forms/FormDetailDto';
+import { FormQuestionDto } from '../../Domain/dto/forms/FormQuestionDto';
 import { FormResponseDto } from '../../Domain/dto/forms/FormResponseDto';
 import { FormSummaryDto } from '../../Domain/dto/forms/FormSummaryDto';
 import { UpdateFormDto } from '../../Domain/dto/forms/UpdateFormDto';
@@ -138,13 +139,13 @@ export class FormRepository implements IFormRepository {
         return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       }
 
-      // 2. Priprema ažuriranja forme
-      const formUpdateData: Partial<Form> = {};
+      // 2. Prepare form scalar field updates (no relations — TypeORM update() doesn't support them)
+      const formUpdateData: { title?: string; description?: string | null; isActive?: boolean } = {};
       if (dto.title !== undefined) formUpdateData.title = dto.title;
       if (dto.description !== undefined) formUpdateData.description = dto.description;
       if (dto.isActive !== undefined) formUpdateData.isActive = dto.isActive;
 
-      // 4. Primena ažuriranja forme
+      // 4. Apply form updates
       if (Object.keys(formUpdateData).length > 0) {
         await formRepo.update(formId, formUpdateData);
       }
@@ -165,7 +166,7 @@ export class FormRepository implements IFormRepository {
         if (removedIds.length > 0) {
           const responses = await responseRepo.find({ where: { formId: formId } });
           for (const resp of responses) {
-            const answers = resp.answers as Record<string, any>;
+            const answers = resp.answers;
             let changed = false;
             for (const id of removedIds) {
               if (answers && answers[id.toString()] !== undefined) {
@@ -184,11 +185,14 @@ export class FormRepository implements IFormRepository {
         for (const existingQ of existingQuestions) {
           const matchingNew = newQuestions.find(nq => nq.id === existingQ.id);
           if (matchingNew) {
+          const resolvedOptions = matchingNew.options ?? existingQ.options;
             await questionRepo.update(existingQ.id, {
               label: matchingNew.label,
               type: matchingNew.type ?? existingQ.type,
               required: matchingNew.required ?? existingQ.required,
-              options: (matchingNew.options ?? existingQ.options) as any,
+              // Cast to object — TypeORM stores JSON columns as-is; the union type
+              // confuses _QueryDeepPartialEntity but the value is always serializable
+              options: resolvedOptions as object & (Record<string, unknown> | unknown[]),
               position: matchingNew.position ?? existingQ.position,
             });
           } else {
@@ -236,7 +240,7 @@ export class FormRepository implements IFormRepository {
   async getResponses(
     formId: number,
     assistantId: number,
-  ): Promise<Result<{ questions: any[]; responses: FormResponseDto[] } | null>> {
+  ): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
     try {
       const form = await this.formRepo.findOne({
         where: { id: formId, assistantId },
@@ -249,10 +253,12 @@ export class FormRepository implements IFormRepository {
 
       if (!form) return Ok(null);
 
-      const questions = form.questions.map(q => ({
+      const questions: FormQuestionDto[] = form.questions.map(q => ({
         id: q.id,
         label: q.label,
         type: q.type,
+        required: q.required,
+        options: q.options ?? [],
         position: q.position,
       }));
 
@@ -306,7 +312,7 @@ export class FormRepository implements IFormRepository {
 
   async submitResponse(
     token: string,
-    answers: Record<string, any>,
+    answers: Record<string, string | string[]>,
     ip: string | null,
   ): Promise<Result<void>> {
     try {

@@ -8,6 +8,7 @@ import type { IStudentRepository } from "../Domain/repositories/IStudentReposito
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { INotificationRepository } from "../Domain/repositories/INotificationRepository";
 import type { Attendance } from "../entities/Attendance";
+import type { Student } from "../entities/Student";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 
@@ -53,11 +54,8 @@ export class AttendanceService implements IAttendanceService {
     return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber: session.sessionNumber, recordedAt: saveResult.value.recordedAt });
   }
 
-  private async checkAndNotify(studentId: number, subjectId: number, student: any): Promise<void> {
+  private async checkAndNotify(studentId: number, subjectId: number, student: Student): Promise<void> {
     try {
-      const enrolledResult = await this.attendanceRepo.isStudentEnrolled(studentId, subjectId);
-      if (!enrolledResult.ok || !enrolledResult.value) return;
-
       const subjectResult = await this.subjectRepo.findById(subjectId);
       if (!subjectResult.ok || !subjectResult.value) return;
       const subject = subjectResult.value;
@@ -111,11 +109,11 @@ export class AttendanceService implements IAttendanceService {
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
     if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if ((session as any).subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+    // session.subject is loaded via findById relation join
+    if (session.subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
 
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
-    if (!studentResult.value) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const existingResult = await this.attendanceRepo.findByStudentAndSession(studentId, sessionId);
     if (!existingResult.ok) return existingResult;
@@ -129,7 +127,8 @@ export class AttendanceService implements IAttendanceService {
     if (!attendanceResult.ok) return attendanceResult;
     const attendance = attendanceResult.value;
     if (!attendance) return Err("Prisustvo nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
-    if ((attendance.session as any).subject?.id !== subjectId) return Err("Nemate pristup ovom prisustvu", StatusByCode[ErrorCode.FORBIDDEN]);
+    // attendance.session is loaded with subject via findById relation
+    if (attendance.session.subject?.id !== subjectId) return Err("Nemate pristup ovom prisustvu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.attendanceRepo.deleteById(attendanceId);
   }
 }

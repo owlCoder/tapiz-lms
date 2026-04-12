@@ -1,5 +1,5 @@
 export interface FormResponseDto {
   id: number;
-  answers: Record<string, any>;
+  answers: Record<string, string | string[]>;
   submittedAt: Date;
 }

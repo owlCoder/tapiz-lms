@@ -22,7 +22,7 @@ export interface ReportData {
     sessionNumber: number;
     count: number;
     pct: number;
-    createdAt: string;
+    createdAt: Date;
   }[];
   lowestSessions: { sessionNumber: number; count: number; pct: number }[];
   periodStart: string;

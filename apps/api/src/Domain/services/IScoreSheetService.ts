@@ -2,14 +2,16 @@ import { Result } from "../../core/Result";
 import { ScoreSheet } from "../../entities/ScoreSheet";
 import { ScoreColumn } from "../../entities/ScoreColumn";
 import { ScoreRow } from "../../entities/ScoreRow";
+import { SubjectWithSheets } from "../repositories/IScoreSheetRepository";
+import type { SheetFullView, StudentSheetView } from "../../services/ScoreSheetService";
 
 export interface IScoreSheetService {
   // Student read-only
-  listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<any[]>>;
-  getSheetForStudent(studentId: number, sheetId: number): Promise<Result<any>>;
+  listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>>;
+  getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>>;
   // Assistant
   listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>>;
-  getSheet(assistantId: number, sheetId: number): Promise<Result<any>>;
+  getSheet(assistantId: number, sheetId: number): Promise<Result<SheetFullView>>;
   createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>>;
   deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>>;
   renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>>;

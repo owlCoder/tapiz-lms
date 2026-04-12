@@ -1,12 +1,13 @@
 import {
   Entity, PrimaryGeneratedColumn, Column, CreateDateColumn,
-  ManyToOne, OneToMany, JoinColumn,
+  ManyToOne, OneToMany, JoinColumn, Index,
 } from "typeorm";
 import { Assistant } from "./Assistant";
 import { Session } from "./Session";
 import { StudentSubject } from "./StudentSubject";
 
 @Entity("subjects")
+@Index("idx_subjects_is_active", ["isActive"])
 export class Subject {
   @PrimaryGeneratedColumn()
   id!: number;

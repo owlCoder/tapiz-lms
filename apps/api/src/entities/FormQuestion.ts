@@ -7,6 +7,7 @@ import {
   Entity,
 } from 'typeorm';
 import { Form } from './Form';
+import { QuestionOptions } from '../Domain/dto/forms/FormQuestionDto';
 
 @Entity('form_questions')
 export class FormQuestion {
@@ -26,7 +27,7 @@ export class FormQuestion {
   required!: boolean;
 
   @Column({ type: 'json', nullable: true })
-  options!: Record<string, any>;
+  options!: QuestionOptions;
 
   @Column({ type: 'int', default: 0 })
   position!: number;
