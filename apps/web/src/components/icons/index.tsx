@@ -441,3 +441,34 @@ export const CalendarMonth = ({ size = 14, className, style }: IconProps) => (
     <rect x="13" y="18" width="4" height="2" rx="0.5" />
   </svg>
 );
+
+export const Upload = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="17 8 12 3 7 8" />
+    <line x1="12" y1="3" x2="12" y2="15" />
+  </svg>
+);
+
+export const Database = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <ellipse cx="12" cy="5" rx="9" ry="3" />
+    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+  </svg>
+);
+
+export const Backup = ({ size = 15, className, style }: IconProps) => (
+  <svg
+    {...base(null, size, style)}
+    strokeWidth={2}
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+  >
+    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+    <path d="M12 12v9" />
+    <path d="m16 16-4-4-4 4" />
+  </svg>
+);
