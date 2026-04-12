@@ -78,7 +78,7 @@ export function evalFormula(formula: string, colValues: Record<string, number>):
     });
     // Try direct number
     const n = parseFloat(substituted);
-    if (!isNaN(n) && String(n) === substituted.trim()) return Math.floor(n);
+    if (!isNaN(n) && String(n) === substituted.trim()) return n;
     // Arithmetic expression
     try {
       const r = new Function(`return (${substituted})`)();
