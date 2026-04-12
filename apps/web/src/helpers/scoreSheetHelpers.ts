@@ -1,4 +1,55 @@
 import { Column } from "../models/sheet/Column";
+import { SheetFull } from "../models/sheet/SheetFull";
+
+// Define the sort configuration type
+export type SortConfig = {
+  colId: number | "studentName" | "indexNumber";
+  dir: "asc" | "desc";
+};
+
+export function sortRows(
+  rows: SheetFull["rows"],
+  visibleCols: Column[],
+  sortConfig: SortConfig,  // was { colId: any; dir: "asc" | "desc" }
+  searchQuery: string
+): SheetFull["rows"] {
+  let filtered = rows;
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase();
+    filtered = rows.filter((r) =>
+      r.studentName?.toLowerCase().includes(q) ||
+      r.indexNumber?.toLowerCase().includes(q) ||
+      visibleCols.some((c) => (r.computedCells[c.id] ?? "").toString().toLowerCase().includes(q))
+    );
+  }
+  return filtered.sort((a, b) => {
+    let aVal: string | number = "";
+    let bVal: string | number = "";
+    if (sortConfig.colId === "studentName") {
+      aVal = a.studentName ?? "";
+      bVal = b.studentName ?? "";
+    } else if (sortConfig.colId === "indexNumber") {
+      const parse = (idx: string | null | undefined) => {
+        const m = (idx ?? "").match(/(\d+)\/(\d+)/);
+        return m ? { num: parseInt(m[1]), year: parseInt(m[2]) } : { num: 0, year: 0 };
+      };
+      const ap = parse(a.indexNumber);
+      const bp = parse(b.indexNumber);
+      const nc = ap.num - bp.num;
+      if (nc !== 0) return sortConfig.dir === "asc" ? nc : -nc;
+      const yc = ap.year - bp.year;
+      return sortConfig.dir === "asc" ? yc : -yc;
+    } else {
+      // sortConfig.colId is now a number (column ID)
+      aVal = a.computedCells[sortConfig.colId] ?? "";
+      bVal = b.computedCells[sortConfig.colId] ?? "";
+    }
+    const an = parseFloat(String(aVal));
+    const bn = parseFloat(String(bVal));
+    const cmp = !isNaN(an) && !isNaN(bn) ? an - bn : String(aVal).localeCompare(String(bVal), "sr");
+    return sortConfig.dir === "asc" ? cmp : -cmp;
+  });
+}
 
 export function currentAcademicYear(): string {
   const now = new Date();

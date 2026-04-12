@@ -1,0 +1,87 @@
+import { Column } from "../../../models/sheet/Column";
+import { SheetFull } from "../../../models/sheet/SheetFull";
+import { SheetSummary } from "../../../models/sheet/SheetSummary";
+import { AddColumnModal } from "../columns/modals/AddColumnModal";
+import { EditColumnModal } from "../columns/modals/EditColumnModal";
+import { ConfirmDialog, NewSheetModal, TransferWizard } from "../SheetModals";
+
+// Define the shape of column updates
+type ColumnUpdates = {
+  name: string;
+  type: string;
+  maxPoints: number | null;
+  formula: string | null;
+};
+
+interface SheetModalsRendererProps {
+  showNewSheet: boolean;
+  onCloseNewSheet: () => void;
+  onCreateSheet: (name: string, year: string) => void;
+  showAddCol: boolean;
+  onCloseAddCol: () => void;
+  onAddColumn: (name: string, type: string, maxPoints: number | null, formula: string | null) => void;
+  editingCol: Column | null;
+  onCloseEditCol: () => void;
+  onSaveEditCol: (colId: number, updates: ColumnUpdates) => void;
+  showTransfer: boolean;
+  onCloseTransfer: () => void;
+  onTransferDone: () => void;
+  confirm: { title: string; message: string; onConfirm: () => void } | null;
+  onConfirmCancel: () => void;
+  sheet: SheetFull | null;
+  sheets: SheetSummary[];
+}
+
+export function SheetModalsRenderer({
+  showNewSheet,
+  onCloseNewSheet,
+  onCreateSheet,
+  showAddCol,
+  onCloseAddCol,
+  onAddColumn,
+  editingCol,
+  onCloseEditCol,
+  onSaveEditCol,
+  showTransfer,
+  onCloseTransfer,
+  onTransferDone,
+  confirm,
+  onConfirmCancel,
+  sheet,
+  sheets,
+}: SheetModalsRendererProps) {
+  return (
+    <>
+      {confirm && (
+        <ConfirmDialog
+          title={confirm.title}
+          message={confirm.message}
+          onConfirm={confirm.onConfirm}
+          onCancel={onConfirmCancel}
+        />
+      )}
+      {showNewSheet && (
+        <NewSheetModal onClose={onCloseNewSheet} onCreate={onCreateSheet} />
+      )}
+      {showAddCol && sheet && (
+        <AddColumnModal sheetColumns={sheet.columns} onClose={onCloseAddCol} onAdd={onAddColumn} />
+      )}
+      {editingCol && sheet && (
+        <EditColumnModal
+          col={editingCol}
+          sheetColumns={sheet.columns}
+          onClose={onCloseEditCol}
+          onSave={onSaveEditCol}
+        />
+      )}
+      {showTransfer && sheet && (
+        <TransferWizard
+          sheet={sheet}
+          allSheets={sheets}
+          onClose={onCloseTransfer}
+          onDone={onTransferDone}
+        />
+      )}
+    </>
+  );
+}

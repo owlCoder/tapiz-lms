@@ -1,0 +1,58 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { useState, useRef, useCallback } from "react";
+import { applyFormulas } from "../helpers/scoreSheetHelpers";
+import { SheetFull } from "../models/sheet/SheetFull";
+import { scoreSheetService } from "../services/scoreSheetService";
+import { qk } from "./useQueries";
+
+export function useCellSaveQueue(activeSheetId: number | null, qc: ReturnType<typeof useQueryClient>) {
+  const [savingCell, setSavingCell] = useState(false);
+  const saveQueue = useRef<Promise<void>>(Promise.resolve());
+
+  const handleCellSave = useCallback((rowId: number, colId: number, value: string) => {
+    if (!activeSheetId) return;
+    // Optimistic update
+    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        rows: prev.rows.map((r) =>
+          r.id !== rowId ? r : {
+            ...r,
+            computedCells: applyFormulas({ ...r.computedCells, [colId]: value }, prev.columns),
+          },
+        ),
+      };
+    });
+    // Queue API call
+    saveQueue.current = saveQueue.current.then(async () => {
+      setSavingCell(true);
+      try { await scoreSheetService.setCell(rowId, colId, value); }
+      finally { setSavingCell(false); }
+    });
+  }, [qc, activeSheetId]);
+
+  return { savingCell, handleCellSave };
+}
+
+export function useColumnDragDrop(sheet: SheetFull | null, activeSheetId: number | null, qc: ReturnType<typeof useQueryClient>) {
+  const [dragColId, setDragColId] = useState<number | null>(null);
+  const [dragOverColId, setDragOverColId] = useState<number | null>(null);
+
+  const handleColDrop = useCallback(async (targetId: number) => {
+    if (!sheet || !dragColId || dragColId === targetId) return;
+    const cols = [...sheet.columns].sort((a, b) => a.position - b.position);
+    const from = cols.findIndex((c) => c.id === dragColId);
+    const to   = cols.findIndex((c) => c.id === targetId);
+    const reordered = [...cols];
+    const [m] = reordered.splice(from, 1);
+    reordered.splice(to, 0, m);
+    const withPos = reordered.map((c, i) => ({ ...c, position: i }));
+    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) => p ? { ...p, columns: withPos } : p);
+    await scoreSheetService.reorderColumns(sheet.id, withPos.map((c) => c.id));
+    setDragColId(null);
+    setDragOverColId(null);
+  }, [qc, sheet, dragColId, activeSheetId]);
+
+  return { dragColId, dragOverColId, setDragColId, setDragOverColId, handleColDrop };
+}

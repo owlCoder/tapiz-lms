@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { validateFormula } from "../../../../helpers/scoreSheetHelpers";
 import { Column } from "../../../../models/sheet/Column";
-import { Check } from "../../../icons";
+import { Check, X } from "../../../icons";
 import { Button } from "../../../ui/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "../ColumnTypeSelector";
@@ -71,10 +71,21 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       )}
 
       <div className="flex gap-2 pt-1">
-        <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">
+        <Button
+          variant="secondary"
+          onClick={onClose}
+          icon={<X size={14} />}
+          className="flex-1"
+        >
           Otkaži
-        </button>
-        <Button variant="primary" fullWidth disabled={!isValid} onClick={handleSave} icon={<Check size={14} />}>
+        </Button>
+        <Button
+          variant="primary"
+          disabled={!isValid}
+          onClick={handleSave}
+          icon={<Check size={14} />}
+          className="flex-1"
+        >
           Sačuvaj izmene
         </Button>
       </div>
