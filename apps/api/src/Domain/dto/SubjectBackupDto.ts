@@ -1,5 +1,5 @@
 export interface SubjectBackupDto {
-  version: 2;
+  version: 1;
   exportedAt: string;
   subject: {
     name: string;
@@ -12,17 +12,14 @@ export interface SubjectBackupDto {
     lastName: string;
     indexNumber: number;
     email: string;
-    passwordHash: string;
     smer: string;
     enrollmentYear: number;
-    isActive: boolean;
-    twoFactorEnabled: boolean;
   }[];
   sessions: {
     sessionNumber: number;
     createdAt: string;
     attendances: {
-      studentId: number; // refers to enrolledStudents[].id (backup-internal id)
+      studentId: number;
       recordedAt: string;
     }[];
   }[];
@@ -39,7 +36,7 @@ export interface SubjectBackupDto {
     }[];
     rows: {
       position: number;
-      studentId: number | null; // refers to enrolledStudents[].id (backup-internal id)
+      studentId: number | null;
       studentName: string | null;
       indexNumber: string | null;
       transferredFromYear: string | null;
@@ -53,8 +50,9 @@ export interface SubjectBackupDto {
 
 export interface RestoreResult {
   subjectId: number;
-  studentsUpserted: number;
+  enrolledStudents: number;
   sessionsRestored: number;
   attendancesRestored: number;
   scoreSheetsRestored: number;
+  warnings: string[];
 }
