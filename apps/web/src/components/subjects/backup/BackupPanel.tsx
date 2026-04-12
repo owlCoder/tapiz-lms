@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { RestoreResult, backupService } from "../../../services/backupService";
 import { Button } from "../../ui/Button";
-import { Backup, CheckCircle, Download, Upload, X } from '../../icons';
+import { Alert, Backup, CheckCircle, Download, Upload, X } from '../../icons';
 import { createPortal } from "react-dom";
 
 interface BackupPanelProps {
@@ -217,18 +217,18 @@ export function BackupPanel({ subjectId, subjectName, onShowToast }: BackupPanel
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
               <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
-                    <Upload size={18} className="text-amber-500" />
+                  <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
+                    <Alert size={18} className="text-red-500" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-900">Potvrdi restauraciju</h4>
+                    <h4 className="text-sm font-semibold text-gray-900">Potvrda restauracije</h4>
                     <p className="text-xs text-gray-400 mt-0.5">{pendingFile.name}</p>
                   </div>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">
                   Ova akcija će dodati podatke iz rezervne kopije fajla u predmet <strong>{subjectName}</strong>.
-                  Postojeći podaci <strong>neće biti obrisani</strong> — duplikati se automatski preskaču.
                 </p>
+                <p className="text-red-600 text-sm">Postojeći podaci <strong>će biti obrisani</strong>!</p>
                 <div className="flex gap-2 pt-1">
                   <Button variant="secondary" size="sm" fullWidth icon={<X size={14} />} onClick={() => { setConfirmRestore(false); setPendingFile(null); }}>
                     Odustani
