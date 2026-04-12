@@ -25,6 +25,8 @@ export {
   Check,
   X,
   Spinner,
+  Grid,
+  GitCompare
 } from "./ActionIcons";
 
 // AuthIcons

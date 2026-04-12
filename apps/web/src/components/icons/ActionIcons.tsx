@@ -71,3 +71,22 @@ export const Spinner = ({ size = 16, className, style }: IconProps) => (
     <path d="M21 12a9 9 0 1 1-6.219-8.56" />
   </svg>
 );
+
+export const Grid = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} strokeWidth={2} className={className}>
+    <rect x="3" y="3" width="7" height="7" />
+    <rect x="14" y="3" width="7" height="7" />
+    <rect x="3" y="14" width="7" height="7" />
+    <rect x="14" y="14" width="7" height="7" />
+  </svg>
+);
+
+export const GitCompare = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} strokeWidth={2} className={className}>
+    <path d="M18 21l4-4-4-4" />
+    <path d="M6 21l-4-4 4-4" />
+    <path d="M14 3l4 4-4 4" />
+    <path d="M2 21V3a2 2 0 0 1 2-2h6" />
+    <path d="M22 21V7a2 2 0 0 0-2-2h-6" />
+  </svg>
+);
