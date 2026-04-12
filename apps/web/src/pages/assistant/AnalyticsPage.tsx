@@ -203,8 +203,8 @@ export default function StatsPage() {
                       </div>
                       <div className="card">
                         <SectionTitle>Neuobičajeni trend odsustva</SectionTitle>
-                        <p className="text-xs text-gray-400 mb-4">Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 30%)</p>
-                        <AbsenceSpikesChart stats={stats} thresholdPercent={30} />
+                        <p className="text-xs text-gray-400 mb-4">Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)</p>
+                        <AbsenceSpikesChart stats={stats} thresholdPercent={20} />
                       </div>
                     </div>
 

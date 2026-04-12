@@ -9,6 +9,21 @@ interface Props {
   thresholdPercent?: number;
 }
 
+// Helper to safely extract total students count from various API response shapes
+function getTotalStudents(stats: AttendanceStats): number {
+  const raw = stats.totalStudents as unknown;
+  if (typeof raw === "number") return raw;
+  if (Array.isArray(raw) && raw.length > 0) {
+    const first = raw[0];
+    if (first && typeof first === "object" && first !== null && "count" in first) {
+      const count = (first as { count: unknown }).count;
+      const val = typeof count === "string" ? Number(count) : typeof count === "number" ? count : NaN;
+      return isNaN(val) ? 0 : val;
+    }
+  }
+  return 0;
+}
+
 export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
@@ -16,12 +31,12 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   useEffect(() => {
     if (!canvasRef.current) return;
 
-    if (!stats.perSession.length || stats.totalStudents === 0) {
+    const totalStudents = getTotalStudents(stats);
+    if (!stats.perSession.length || totalStudents === 0) {
       if (chartRef.current) chartRef.current.destroy();
       return;
     }
 
-    const totalStudents = stats.totalStudents;
     const sessions = stats.perSession.map(s => `Termin ${s.sessionNumber}`);
     const absenceRates = stats.perSession.map(s => {
       const attended = Number(s.count);
@@ -72,8 +87,9 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
     return () => chartRef.current?.destroy();
   }, [stats, thresholdPercent]);
 
+  const totalStudents = getTotalStudents(stats);
   if (!stats.perSession.length) return <p className="text-gray-400 text-sm text-center py-8">Nema podataka o terminima.</p>;
-  if (stats.totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata.</p>;
+  if (totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata.</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }
