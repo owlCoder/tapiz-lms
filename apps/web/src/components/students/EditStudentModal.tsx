@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
-import * as Icon from "../icons";
 import { Student } from "../../models/students/Student";
+import { Edit, X, Check } from "../icons";
 
 interface Props {
   student: Student;
@@ -70,7 +70,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
         {/* Header */}
         <div className="flex items-center gap-3 mb-5">
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-            <Icon.Edit size={18} className="text-primary-600" />
+            <Edit size={18} className="text-primary-600" />
           </div>
           <div>
             <h3 className="text-base font-semibold text-gray-900">Izmeni podatke studenta</h3>
@@ -183,10 +183,10 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
 
         {/* Actions */}
         <div className="flex gap-2 mt-5">
-          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<Icon.X size={14} />}>
+          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={14} />}>
             Odustani
           </Button>
-          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Icon.Check size={14} />}>
+          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={14} />}>
             Sačuvaj izmene
           </Button>
         </div>

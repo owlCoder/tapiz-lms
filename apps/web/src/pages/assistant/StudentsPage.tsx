@@ -13,10 +13,9 @@ import { StudentTable } from "../../components/students/StudentTable";
 import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
-import * as Icon from "../../components/icons";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
 import { Student } from "../../models/students/Student";
-import { Users } from "../../components/icons";
+import { Refresh, Users } from "../../components/icons";
 
 export default function StudentsPage() {
   const qc = useQueryClient();
@@ -80,7 +79,7 @@ export default function StudentsPage() {
           loading={resetting === confirmStudent.id}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
-          icon={<Icon.Refresh size={22} className="text-amber-600" />}
+          icon={<Refresh size={22} className="text-amber-600" />}
         />
       )}
       {editStudent && (
@@ -111,7 +110,7 @@ export default function StudentsPage() {
                 variant="secondary"
                 onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
                 loading={isFetching}
-                icon={<Icon.Refresh size={15} />}
+                icon={<Refresh size={15} />}
               >
                 Osveži
               </Button>

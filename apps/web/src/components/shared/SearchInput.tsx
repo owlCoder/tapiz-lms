@@ -1,4 +1,5 @@
-import * as Icon from "../icons";
+import { Search } from "../icons";
+
 interface Props {
   value: string;
   onChange: (v: string) => void;
@@ -10,7 +11,7 @@ export function SearchInput({ value, onChange, placeholder = "Pretraži...", cla
   return (
     <div className={`relative ${className}`}>
       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-        <Icon.Search size={15} />
+        <Search size={15} />
       </span>
       <input
         type="text"

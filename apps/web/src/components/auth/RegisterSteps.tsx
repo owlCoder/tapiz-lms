@@ -1,4 +1,4 @@
-import * as Icon from "../icons";
+import { Book, Calendar, ChevronDown, Eye, EyeOff, Hash, Info, LockIcon, Mail, User,  } from "../icons";
 import { SMERS, YEARS, type RegisterForm, passwordStrength } from "../../helpers/registerHelpers";
 
 function FieldWrapper({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
@@ -14,7 +14,7 @@ function SelectWrapper({ icon, children }: { icon: React.ReactNode; children: Re
     <div className="relative">
       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none z-10">{icon}</span>
       {children}
-      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.ChevronDown /></span>
+      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><ChevronDown /></span>
     </div>
   );
 }
@@ -25,7 +25,7 @@ export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: s
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">Smer</label>
-          <SelectWrapper icon={<Icon.Book size={16} />}>
+          <SelectWrapper icon={<Book size={16} />}>
             <select className="input-field pl-10 pr-8 appearance-none" value={form.smer} onChange={e => set("smer", e.target.value)}>
               {SMERS.map(s => <option key={s}>{s}</option>)}
             </select>
@@ -33,14 +33,14 @@ export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: s
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">Broj indeksa</label>
-          <FieldWrapper icon={<Icon.Hash />}>
+          <FieldWrapper icon={<Hash />}>
             <input type="number" className="input-field pl-10" min={1} max={300} placeholder="npr. 42" value={form.indexNumber} onChange={e => set("indexNumber", e.target.value)} />
           </FieldWrapper>
         </div>
       </div>
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Godina upisa</label>
-        <SelectWrapper icon={<Icon.Calendar />}>
+        <SelectWrapper icon={<Calendar />}>
           <select className="input-field pl-10 pr-8 appearance-none" value={form.enrollmentYear} onChange={e => set("enrollmentYear", e.target.value)}>
             {YEARS.map(y => <option key={y}>{y}</option>)}
           </select>
@@ -56,23 +56,23 @@ export function Step1({ form, set }: { form: RegisterForm; set: (k: string, v: s
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">Prezime</label>
-          <FieldWrapper icon={<Icon.User />}>
+          <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Prezimić" value={form.lastName} onChange={e => set("lastName", e.target.value)} autoFocus />
           </FieldWrapper>
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">Ime</label>
-          <FieldWrapper icon={<Icon.User />}>
+          <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Ana" value={form.firstName} onChange={e => set("firstName", e.target.value)} />
           </FieldWrapper>
         </div>
       </div>
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
-        <FieldWrapper icon={<Icon.Mail />}>
+        <FieldWrapper icon={<Mail />}>
           <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs" value={form.email} onChange={e => set("email", e.target.value)} autoComplete="email" />
         </FieldWrapper>
-        <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1"><Icon.Info size={11} />Koristite UNS institucionalnu adresu (@uns.ac.rs)</p>
+        <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1"><Info size={11} />Koristite UNS institucionalnu adresu (@uns.ac.rs)</p>
       </div>
     </div>
   );
@@ -89,10 +89,10 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Lozinka</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
           <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="Minimalno 6 karaktera" value={form.password} onChange={e => set("password", e.target.value)} autoFocus autoComplete="new-password" />
           <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-            {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
+            {showPw ? <EyeOff /> : <Eye />}
           </button>
         </div>
         {strength && (
@@ -109,12 +109,12 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Potvrda lozinke</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
           <input type={showConfirm ? "text" : "password"}
             className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-red-300" : form.confirmPassword && form.password === form.confirmPassword ? "border-emerald-400" : ""}`}
             placeholder="Ponovite lozinku" value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />
           <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-            {showConfirm ? <Icon.EyeOff /> : <Icon.Eye />}
+            {showConfirm ? <EyeOff /> : <Eye />}
           </button>
         </div>
       </div>

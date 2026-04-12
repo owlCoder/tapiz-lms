@@ -1,6 +1,6 @@
 import { hoverBtn, leaveBtn } from "../../../helpers/settingsDialogHelper";
 import { Section } from "../../../types/SettingsDialog";
-import * as Icon from "../../icons";
+import { X, Gear } from "../../icons";
 
 interface MobileNavProps {
   section: Section;
@@ -15,7 +15,7 @@ export function MobileNav({ section, setSection, onClose, nav }: MobileNavProps)
       <button onClick={onClose}
         className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-1"
         style={{ color: "var(--s-muted)" }}>
-        <Icon.X size={16} />
+        <X size={16} />
       </button>
       {nav.map(item => {
         const active = section === item.id;
@@ -43,7 +43,7 @@ export function DesktopNav({ section, setSection, onClose, nav }: DesktopNavProp
   return (
       <div className="hidden sm:flex flex-col flex-1 py-4 px-2.5">
         <div className="flex items-center gap-2 px-2.5 pb-3 mb-1" style={{ borderBottom: "1px solid var(--s-border)" }}>
-          <span style={{ color: "var(--s-muted)" }}><Icon.Gear /></span>
+          <span style={{ color: "var(--s-muted)" }}><Gear /></span>
           <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--s-muted)" }}>Podešavanja</span>
         </div>
         <nav className="flex-1 space-y-0.5 pt-2">
@@ -67,7 +67,7 @@ export function DesktopNav({ section, setSection, onClose, nav }: DesktopNavProp
             style={{ color: "var(--s-muted)", transition: "background .1s, color .1s" }}
             onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-nav-hover)", "var(--s-text)")}
             onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
-            <Icon.X /> Zatvori
+            <X /> Zatvori
           </button>
         </div>
       </div>

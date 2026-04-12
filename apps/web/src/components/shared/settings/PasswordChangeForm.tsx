@@ -3,7 +3,7 @@ import { hoverBtn, leaveBtn } from "../../../helpers/settingsDialogHelper";
 import { authService } from "../../../services/authService";
 import { Button } from "../../ui/Button";
 import { SInput, ErrBanner } from "./SettingsSection";
-import * as Icon from "../../icons";
+import { ChevronLeft, X, Check, LockIcon } from "../../icons";
 
 interface PasswordFormProps {
   onBack: () => void;
@@ -45,7 +45,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
           onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
           onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-text-soft)")}
           onClick={() => { resetPwForm(); onBack(); }}>
-          <Icon.ChevronLeft size={14} /> Nazad
+          <ChevronLeft size={14} /> Nazad
         </button>
         <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>Promena lozinke</h3>
       </div>
@@ -53,7 +53,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       <div className="flex items-center gap-3 mb-5 px-1">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: "var(--s-icon-bg)", color: "var(--s-accent)" }}>
-          <Icon.Lock />
+          <LockIcon />
         </div>
         <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
           Unesite trenutnu lozinku i izaberite novu. Preporučuje se kombinacija velikih i malih slova, brojeva i simbola.
@@ -66,10 +66,10 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
         <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="••••••••" disabled={pwLoading} />
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
-          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>
             Otkaži
           </Button>
-          <Button variant="primary" fullWidth loading={pwLoading} icon={<Icon.Check size={14} />} onClick={handlePasswordSave}>
+          <Button variant="primary" fullWidth loading={pwLoading} icon={<Check size={14} />} onClick={handlePasswordSave}>
             Sačuvaj lozinku
           </Button>
         </div>

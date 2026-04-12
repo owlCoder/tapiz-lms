@@ -8,7 +8,6 @@ export const formService = {
 
   get: (id: number) => apiClient.get<Form>(`/forms/${id}`),
 
-  // Kreiranje – sada uključuje i publicToken (opciono)
   create: (data: {
     title: string;
     description?: string;

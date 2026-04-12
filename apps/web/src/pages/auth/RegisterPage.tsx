@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
 import { STEPS, defaultForm, validateStep, type RegisterForm } from "../../helpers/registerHelpers";
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
+import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
 
 export default function RegisterPage() {
   const [step, setStep]           = useState(0);
@@ -38,7 +38,7 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 w-full max-w-sm text-center" style={{ animation: "fade-in-up 0.4s ease both" }}>
         <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600" style={{ background: "var(--color-primary-50)" }}>
-          <Icon.CheckCircle size={32} className="text-primary-700" />
+          <CheckCircle size={32} className="text-primary-700" />
         </div>
         <h2 className="text-xl font-bold text-gray-900 mb-2">Nalog kreiran!</h2>
         <p className="text-sm text-gray-500 mb-6">Uspešno ste se registrovali. Za trenutak ćete biti preusmereni na prijavu.</p>
@@ -56,7 +56,7 @@ export default function RegisterPage() {
         style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}>
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
         <div className="relative z-10 flex items-center gap-3">
-          <Icon.LogoMark />
+          <LogoMark />
           <div><p className="text-white font-semibold text-sm leading-tight">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p><p className="text-white/50 text-xs">FTN · UNS</p></div>
         </div>
         <div className="relative z-10 space-y-5">
@@ -66,7 +66,7 @@ export default function RegisterPage() {
             return (
               <div key={i} className="flex items-center gap-4">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all ${done ? "bg-white text-primary-700" : current ? "bg-white/20 border-2 border-white text-white" : "bg-white/10 border border-white/20 text-white/40"}`}>
-                  {done ? <Icon.Check size={12} /> : <span>{i + 1}</span>}
+                  {done ? <Check size={12} /> : <span>{i + 1}</span>}
                 </div>
                 <div>
                   <p className={`text-sm font-medium ${current || done ? "text-white" : "text-white/40"}`}>{s.label}</p>
@@ -92,7 +92,7 @@ export default function RegisterPage() {
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
           <div className="lg:hidden mb-8 text-center">
             <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl mb-3" style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-              <Icon.LogoMark />
+              <LogoMark />
             </div>
             <p className="text-sm font-semibold text-gray-900">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p>
           </div>
@@ -116,7 +116,7 @@ export default function RegisterPage() {
 
             {error && (
               <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "fade-in-up 0.2s ease both" }}>
-                <span className="shrink-0 mt-0.5 text-red-400"><Icon.Alert size={15} /></span>{error}
+                <span className="shrink-0 mt-0.5 text-red-400"><Alert size={15} /></span>{error}
               </div>
             )}
 
@@ -125,11 +125,11 @@ export default function RegisterPage() {
             {step === 2 && <Step2 form={form} set={set} showPw={showPw} setShowPw={setShowPw} showConfirm={showConfirm} setShowConfirm={setShowConfirm} />}
 
             <div className={`mt-7 flex gap-3 ${step > 0 ? "justify-between" : "justify-end"}`}>
-              {step > 0 && <Button variant="secondary" onClick={handleBack} size="lg" icon={<Icon.ArrowLeft size={15} />}>Nazad</Button>}
+              {step > 0 && <Button variant="secondary" onClick={handleBack} size="lg" icon={<ArrowLeft size={15} />}>Nazad</Button>}
               {step < 2 ? (
-                <Button variant="primary" onClick={handleNext} size="lg" iconRight={<Icon.ArrowRight size={15} />} className="ml-auto">Dalje</Button>
+                <Button variant="primary" onClick={handleNext} size="lg" iconRight={<ArrowRight size={15} />} className="ml-auto">Dalje</Button>
               ) : (
-                <Button variant="primary" size="lg" onClick={handleSubmit} loading={loading} icon={<Icon.Check size={15} />} className="ml-auto">
+                <Button variant="primary" size="lg" onClick={handleSubmit} loading={loading} icon={<Check size={15} />} className="ml-auto">
                   {loading ? "Kreiranje naloga..." : "Kreiraj nalog"}
                 </Button>
               )}

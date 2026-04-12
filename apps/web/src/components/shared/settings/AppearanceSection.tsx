@@ -1,7 +1,7 @@
 import { THEMES } from "../../../constants/SettingsDialog";
 import { useTheme } from "../../../hooks/useTheme";
+import { Check, Sun, Moon } from "../../icons";
 import { SLabel, SDivider } from "./SettingsSection";
-import * as Icon from "../../icons";
 
 export function AppearanceSection() {
   const { theme, setTheme } = useTheme();
@@ -25,7 +25,7 @@ export function AppearanceSection() {
                   </div>
                   <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                     style={{ background: "var(--s-accent)", opacity: active ? 1 : 0, transform: active ? "scale(1)" : "scale(0.5)", transition: "opacity .15s, transform .15s" }}>
-                    {<Icon.Check size={10} className="text-white" />}
+                    {<Check size={10} className="text-white" />}
                   </div>
                 </div>
               </button>
@@ -36,7 +36,7 @@ export function AppearanceSection() {
         <SLabel>Aktivna tema</SLabel>
         <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl"
           style={{ background: "var(--s-surface)", border: "1px solid var(--s-border)" }}>
-          <span style={{ color: "var(--s-accent)" }}>{theme === "light" ? <Icon.Sun /> : <Icon.Moon />}</span>
+          <span style={{ color: "var(--s-accent)" }}>{theme === "light" ? <Sun /> : <Moon />}</span>
           <span className="text-sm font-medium" style={{ color: "var(--s-text)" }}>{theme === "light" ? "Svetla tema je aktivna" : "Tamna tema je aktivna"}</span>
         </div>
       </div>

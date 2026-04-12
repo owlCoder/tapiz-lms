@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import apiClient from "../../../services/apiClient";
-import * as Icon from "../../icons";
 import { Button } from "../../ui/Button";
 import { ErrBanner } from "./SettingsSection";
+import { Alert, Ban, X } from "../../icons";
 
 interface DeactivationConfirmProps {
   onCancel: () => void;
@@ -39,7 +39,7 @@ export function DeactivationConfirm({ onCancel, isAssistant }: DeactivationConfi
         <div className="flex items-start gap-2.5">
           <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
             style={{ background: "rgba(239,68,68,0.12)", color: "var(--s-danger)" }}>
-            <Icon.Alert size={13} />
+            <Alert size={13} />
           </div>
           <div>
             <p className="text-xs font-semibold" style={{ color: "var(--s-danger)" }}>Ova akcija se ne može poništiti</p>
@@ -59,10 +59,10 @@ export function DeactivationConfirm({ onCancel, isAssistant }: DeactivationConfi
         />
         {deactErr && <ErrBanner msg={deactErr} />}
         <div className="flex gap-2">
-          <Button variant="secondary" fullWidth icon={<Icon.X size={13} />} onClick={onCancel}>
+          <Button variant="secondary" fullWidth icon={<X size={13} />} onClick={onCancel}>
             Otkaži
           </Button>
-          <Button variant="danger" fullWidth loading={deactLoading} icon={<Icon.Ban size={13} />} onClick={handleDeactivate}>
+          <Button variant="danger" fullWidth loading={deactLoading} icon={<Ban size={13} />} onClick={handleDeactivate}>
             Potvrdi deaktivaciju
           </Button>
         </div>

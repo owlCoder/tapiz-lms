@@ -6,13 +6,13 @@ import {
 } from "chart.js";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import Layout from "../../components/Layout";
-import * as Icon from "../../components/icons";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
 import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
+import { Alert, Check } from "../../components/icons";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
@@ -111,9 +111,9 @@ export default function StudentDashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-semibold text-gray-800">Ukupno prisustvo</span>
                       {meetsRequirement ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><Icon.Check size={12} />Uslov ispunjen</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><Check size={12} />Uslov ispunjen</span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full"><Icon.Alert size={12} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih izost.` : "Prekoračen prag!"}</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full"><Alert size={12} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih izost.` : "Prekoračen prag!"}</span>
                       )}
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">

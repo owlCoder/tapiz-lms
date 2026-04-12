@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { Subject } from "../../models/subjects/Subject";
-import { EditIcon, TrashIcon } from "../icons/ActionIcons";
+import { Edit, Trash } from "../icons";
 
 interface Props {
   subject: Subject;
@@ -32,10 +32,10 @@ export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSe
             ≤{subject.absenceThreshold} izost.
           </span>
           <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmeni">
-            <EditIcon />
+            <Edit />
           </button>
           <button onClick={onDeactivate} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors" title="Deaktiviraj">
-            <TrashIcon />
+            <Trash />
           </button>
         </div>
       </div>

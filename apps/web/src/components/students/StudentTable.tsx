@@ -1,11 +1,11 @@
 import { memo } from "react";
 import { Student } from "../../models/students/Student";
-import * as Icon from "../icons";
 import { StatusBadge } from "../shared/StatusBadge";
 import { Spinner } from "../ui/Spinner";
+import { Refresh, Edit } from "../icons";
 
 const ResetIcon = () => (
-  <Icon.Refresh size={13} />
+  <Refresh size={13} />
 );
 
 interface Props {
@@ -51,7 +51,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
                       title="Izmeni podatke studenta"
                       className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-blue-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors"
                     >
-                      <Icon.Edit size={13} />
+                      <Edit size={13} />
                       Izmeni
                     </button>
                     <button onClick={() => onResetRequest(s)} disabled={resetting === s.id}

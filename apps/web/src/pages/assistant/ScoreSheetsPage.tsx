@@ -7,7 +7,6 @@ import Layout from "../../components/Layout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
 import { applyFormulas, exportScoreSheetPdf } from "../../helpers/scoreSheetHelpers";
 import { StatsPanel } from "../../components/scoresheet/StatsPanel";
 import { SheetGrid } from "../../components/scoresheet/SheetGrid";
@@ -18,6 +17,7 @@ import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetSummary } from "../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { Column } from "../../models/sheet/Column";
+import { Table, Download, Repeat, X, Plus, BarChart } from "../../components/icons";
 
 const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
@@ -303,19 +303,19 @@ export default function ScoreSheetsPage() {
 
       <div className="space-y-5">
         <PageHeader
-          icon={<Icon.Table size={18} className="text-primary-600 mt-1" />}
+          icon={<Table size={18} className="text-primary-600 mt-1" />}
           title="Tabele poena" subtitle="Tabelarni vizuelni editor za evidenciju i analizu poena"
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {sheet && (
                 <>
-                  <Button variant="secondary" onClick={handleExcelExport} loading={exportingExcel} icon={<Icon.Download size={14} />}>
+                  <Button variant="secondary" onClick={handleExcelExport} loading={exportingExcel} icon={<Download size={14} />}>
                     {exportingExcel ? "Generisanje..." : "Izvoz u Excel"}
                   </Button>
-                  <Button variant="secondary" onClick={handlePdfExport} loading={exportingPdf} icon={<Icon.Download size={14} />}>
+                  <Button variant="secondary" onClick={handlePdfExport} loading={exportingPdf} icon={<Download size={14} />}>
                     {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
                   </Button>
-                  <Button variant="secondary" onClick={() => setShowTransfer(true)} icon={<Icon.Repeat size={14} />}>Prenos poena</Button>
+                  <Button variant="secondary" onClick={() => setShowTransfer(true)} icon={<Repeat size={14} />}>Prenos poena</Button>
                 </>
               )}
               <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-64" />
@@ -325,7 +325,7 @@ export default function ScoreSheetsPage() {
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">
-            <Icon.Table size={40} className="mx-auto mb-3 opacity-30" />
+            <Table size={40} className="mx-auto mb-3 opacity-30" />
             Odaberite predmet da vidite tabele poena
           </div>
         )}
@@ -342,7 +342,7 @@ export default function ScoreSheetsPage() {
                       className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${activeSheetId === s.id ? "bg-white border-gray-200 text-gray-900 shadow-sm" : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100"}`}
                       onClick={() => setActiveSheetId(s.id)}
                     >
-                      <Icon.Table size={13} />{s.name}
+                      <Table size={13} />{s.name}
                       <span className="text-[10px] text-gray-400">{s.academicYear}</span>
                       <button onClick={(e) => {
                         e.stopPropagation();
@@ -356,11 +356,11 @@ export default function ScoreSheetsPage() {
                           },
                         });
                       }} className="hidden group-hover:flex w-4 h-4 items-center justify-center rounded text-gray-400 hover:text-red-500 hover:bg-red-50">
-                        <Icon.X size={10} />
+                        <X size={10} />
                       </button>
                     </div>
                   ))}
-                  <Button variant="primary" onClick={() => setShowNewSheet(true)}><Icon.Plus size={13} />Nova tabela</Button>
+                  <Button variant="primary" onClick={() => setShowNewSheet(true)}><Plus size={13} />Nova tabela</Button>
                 </>
               )}
             </div>
@@ -374,7 +374,7 @@ export default function ScoreSheetsPage() {
                     {(["grid", "stats"] as const).map((t) => (
                       <button key={t} onClick={() => setActiveTab(t)}
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                        {t === "grid" ? <div className="flex"><Icon.Table className="mr-1" />Tabela</div> : <div className="flex"><Icon.BarChart className="mr-1" />Statistika</div>}
+                        {t === "grid" ? <div className="flex"><Table className="mr-1" />Tabela</div> : <div className="flex"><BarChart className="mr-1" />Statistika</div>}
                       </button>
                     ))}
                   </div>
@@ -405,9 +405,9 @@ export default function ScoreSheetsPage() {
 
             {!loadingSheet && !sheet && !loadingSheets && sheets.length === 0 && (
               <div className="text-center text-gray-400 py-12 card">
-                <Icon.Table size={36} className="mx-auto mb-3 opacity-30" />
+                <Table size={36} className="mx-auto mb-3 opacity-30" />
                 <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
-                <Button variant="primary" onClick={() => setShowNewSheet(true)} icon={<Icon.Plus size={14} />}>Kreiraj prvu tabelu</Button>
+                <Button variant="primary" onClick={() => setShowNewSheet(true)} icon={<Plus size={14} />}>Kreiraj prvu tabelu</Button>
               </div>
             )}
           </>

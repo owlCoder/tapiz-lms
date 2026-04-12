@@ -1,11 +1,11 @@
-import * as Icon from "../icons";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../hooks/useNotifications";
+import { Bell } from "../icons";
 
 function BellIcon() {
   return (
-    <Icon.Bell size={18} />
+    <Bell size={18} />
   );
 }
 
@@ -122,7 +122,7 @@ export function NotificationBell() {
           <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
             {notifications.length === 0 ? (
               <div className="py-10 text-center text-gray-400 text-sm">
-                <Icon.Bell size={28} className="mx-auto mb-2 opacity-40" />
+                <Bell size={28} className="mx-auto mb-2 opacity-40" />
                 Nema notifikacija
               </div>
             ) : (

@@ -4,7 +4,6 @@ import {
   PointElement, LineElement, Title, Tooltip, Legend, Filler,
 } from "chart.js";
 import Layout from "../../components/Layout";
-import * as Icon from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
@@ -20,6 +19,7 @@ import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Sk
 import { Button } from "../../components/ui/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries";
+import { BarChart, Download } from "../../components/icons";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -66,13 +66,13 @@ export default function StatsPage() {
     <Layout>
       <div className="space-y-5">
         <PageHeader
-          icon={<Icon.BarChart size={18} className="text-primary-600 mt-1" />}
+          icon={<BarChart size={18} className="text-primary-600 mt-1" />}
           title="Statistike prisustva"
           subtitle="Detaljna analiza po predmetu"
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {stats && selectedSubject && (
-                <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
+                <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Download size={14} />}>
                   {exporting ? "Generisanje..." : "Izvoz u PDF"}
                 </Button>
               )}
@@ -83,7 +83,7 @@ export default function StatsPage() {
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">
-            <Icon.BarChart size={40} className="mx-auto mb-3 opacity-30" />
+            <BarChart size={40} className="mx-auto mb-3 opacity-30" />
             Odaberite predmet da vidite statistike
           </div>
         )}

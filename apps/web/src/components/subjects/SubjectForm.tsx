@@ -1,5 +1,5 @@
+import { Check, X } from "../icons";
 import { Button } from "../ui/Button";
-import * as Icon from "../icons";
 
 interface Props {
   mode: "create" | "edit";
@@ -51,11 +51,11 @@ export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNam
           onClick={onSubmit}
           disabled={!name.trim() || !code.trim()}
           loading={loading}
-          icon={<Icon.Check size={14} />}
+          icon={<Check size={14} />}
         >
           {mode === "edit" ? "Sačuvaj izmene" : "Kreiraj predmet"}
         </Button>
-        <Button variant="secondary" onClick={onCancel} icon={<Icon.X size={14} />}>
+        <Button variant="secondary" onClick={onCancel} icon={<X size={14} />}>
           Odustani
         </Button>
       </div>

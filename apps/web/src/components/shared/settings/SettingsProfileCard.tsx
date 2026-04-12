@@ -1,7 +1,7 @@
 import { formatDate } from "../../../helpers/settingsDialogHelper";
 import { useTheme } from "../../../hooks/useTheme";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
-import * as Icon from "../../icons";
+import { Mail, Clock, Calendar } from "../../icons";
 
 export function ProfileCard({ 
   initials, displayName, roleLabel, displayEmail, 
@@ -25,7 +25,7 @@ export function ProfileCard({
         </div>
         
         <div className="flex items-center gap-1.5 mt-0.5">
-          <span style={{ color: "var(--s-muted)" }}><Icon.Mail size={13} /></span>
+          <span style={{ color: "var(--s-muted)" }}><Mail size={13} /></span>
           <span className="text-xs truncate" style={{ color: "var(--s-muted)" }}>{displayEmail}</span>
         </div>
         
@@ -33,7 +33,7 @@ export function ProfileCard({
         <div className="flex flex-col gap-0.5 mt-1">
           {isAssistant && lastLoginAt !== undefined && (
             <div className="flex items-center gap-1.5">
-              <span style={{ color: "var(--s-muted)" }}><Icon.Clock size={12} /></span>
+              <span style={{ color: "var(--s-muted)" }}><Clock size={12} /></span>
               <span className="text-xs" style={{ color: "var(--s-muted)" }}>
                 Poslednji pristup: <strong style={{ color: "var(--s-text-soft)" }}>{formatDate(lastLoginAt)}</strong>
               </span>
@@ -42,7 +42,7 @@ export function ProfileCard({
           
           {createdAt && (
             <div className="flex items-center gap-1.5">
-              <span style={{ color: "var(--s-muted)" }}><Icon.Calendar size={12} /></span>
+              <span style={{ color: "var(--s-muted)" }}><Calendar size={12} /></span>
               <span className="text-xs" style={{ color: "var(--s-muted)" }}>
                 Nalog kreiran:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong style={{ color: "var(--s-text-soft)" }}>{formatDate(createdAt)}</strong>
               </span>

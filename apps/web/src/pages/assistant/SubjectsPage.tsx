@@ -14,10 +14,10 @@ import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
 import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
+import { Book, Plus, UserCheck, Users } from "../../components/icons";
 
 type PanelTab = "studenti" | "asistenti";
 
@@ -141,8 +141,8 @@ export default function SubjectsPage() {
         ) : (
           <>
         <PageHeader title="Predmeti" subtitle={`${subjects.length} predmeta`}
-          icon={<Icon.Book size={18} className="text-primary-600 mt-1" />}
-          action={<Button variant="primary" onClick={form.startCreate} icon={<Icon.Plus size={14} />}>Novi predmet</Button>}
+          icon={<Book size={18} className="text-primary-600 mt-1" />}
+          action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>Novi predmet</Button>}
         />
 
         {(form.showCreateForm || form.editingSubject) && (
@@ -194,9 +194,9 @@ export default function SubjectsPage() {
                               }`}
                           >
                             {tab === "studenti" ? (
-                              <Icon.Users size={14} />
+                              <Users size={14} />
                             ) : (
-                              <Icon.UserCheck size={14} />
+                              <UserCheck size={14} />
                             )}
                             {tab === "studenti" ? "Studenti" : "Asistenti"}
                           </button>

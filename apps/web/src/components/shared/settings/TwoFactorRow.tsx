@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import * as Icon from "../../icons";
 import apiClient from "../../../services/apiClient";
 import { SRow, ErrBanner } from "./SettingsSection";
+import { Shield } from "../../icons";
 
 export function TwoFactorRow() {
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -46,7 +46,7 @@ export function TwoFactorRow() {
       <>
         <SRow
           icon=
-          {<Icon.Shield />}
+          {<Shield />}
           label="Dvofaktorska autentifikacija"
           desc="Svaki put pri prijavi biće poslat verifikacioni kod na vaš email. Ako kod nije vidljiv u primljenim porukama, proverite Spam folder."
           right={toggleEl}

@@ -2,11 +2,11 @@ import { useState, useCallback } from "react";
 import Layout from "../../components/Layout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
 import { SubjectReportCard } from "../../components/report/SubjectReportCard";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { reportService } from "../../services/reportService";
+import { Alert, CalendarMonth, CalendarWeek, FileText, Repeat, Report } from "../../components/icons";
 
 type Period = "weekly" | "monthly";
 
@@ -51,7 +51,7 @@ export default function ReportPage() {
     <Layout>
       <div className="space-y-5">
         <PageHeader
-          icon={<Icon.Report size={18} className="text-primary-600 mt-1" />}
+          icon={<Report size={18} className="text-primary-600 mt-1" />}
           title="Izveštaji"
           subtitle={loaded ? `${reports.length} predmeta · ${formatPeriodLabel()}` : "Generišite izveštaj na zahtev"}
           action={
@@ -65,12 +65,12 @@ export default function ReportPage() {
                       period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
                     }`}
                   >
-                    {p === "weekly" ? <Icon.CalendarWeek size={14} /> : <Icon.CalendarMonth size={14} />}
+                    {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
                     {p === "weekly" ? "Nedeljni" : "Mesečni"}
                   </button>
                 ))}
               </div>
-              <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Icon.Repeat size={14} />}>
+              <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
                 {loading ? "Učitavanje..." : "Generiši izveštaj"}
               </Button>
             </div>
@@ -79,7 +79,7 @@ export default function ReportPage() {
 
         {!loaded && !loading && (
           <div className="card text-center py-16 text-gray-400">
-            <Icon.FileText size={44} className="mx-auto mb-3 opacity-30" />
+            <FileText size={44} className="mx-auto mb-3 opacity-30" />
             <p className="font-medium">Kliknite "Generiši izveštaj" da vidite analizu</p>
             <p className="text-sm mt-1">Nedeljni — poslednjih 7 dana · Mesečni — poslednjih 30 dana</p>
           </div>
@@ -108,7 +108,7 @@ export default function ReportPage() {
           <>
             {totalAtRisk > 0 && (
               <div className="flex items-start gap-3 px-4 py-3.5 bg-amber-50 border border-amber-200 rounded-2xl" style={{ animation: "var(--animate-scale-in)" }}>
-                <Icon.Alert size={18} className="shrink-0 mt-0.5 text-amber-500" />
+                <Alert size={18} className="shrink-0 mt-0.5 text-amber-500" />
                 <div>
                   <p className="text-sm font-semibold text-yellow-600">
                     {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoračilo dozvoljeni broj izostanaka!

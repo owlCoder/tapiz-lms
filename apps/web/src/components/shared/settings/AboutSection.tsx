@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import * as Icon from "../../icons";
 import { Skeleton } from "../../ui/Skeleton";
+import { Info } from "../../icons";
 
 export function AboutSection() {
   const [html, setHtml] = useState<string | null>(null);
@@ -30,7 +30,7 @@ export function AboutSection() {
   );
   if (error) return (
     <div className="flex flex-col items-center gap-3 py-10" style={{ color: "var(--s-muted)" }}>
-      <Icon.Info size={32} className="opacity-40" />
+      <Info size={32} className="opacity-40" />
       <p className="text-sm">Nije moguće učitati sadržaj.</p>
     </div>
   );

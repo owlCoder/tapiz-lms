@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Spinner } from "../ui/Spinner";
 import { Skeleton } from "../ui/Skeleton";
 import { Pagination } from "../shared/Pagination";
-import { UserPlusIcon, UserMinusIcon } from "../icons/ActionIcons";
+import { UserPlus, UserMinus } from "../icons";
 import { useTheme } from "../../hooks/useTheme";
 import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
@@ -151,7 +151,7 @@ export function EnrollmentPanel({
               disabled={batchLoading || loadingEnrolled}
               className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
             >
-              {batchLoading ? <Spinner size={12} /> : <UserPlusIcon />}
+              {batchLoading ? <Spinner size={12} /> : <UserPlus />}
               <span>Upiši sve</span>
             </button>
           )}
@@ -187,7 +187,7 @@ export function EnrollmentPanel({
                     </div>
                     <button onClick={() => onEnroll(s.id)} disabled={enrollLoading === s.id || batchLoading}
                       className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
-                      {enrollLoading === s.id ? <Spinner size={12} /> : <UserPlusIcon />}
+                      {enrollLoading === s.id ? <Spinner size={12} /> : <UserPlus />}
                       <span>Upiši</span>
                     </button>
                   </div>
@@ -213,7 +213,7 @@ export function EnrollmentPanel({
               disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
               className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
             >
-              {batchUnenrollLoading ? <Spinner size={12} /> : <UserMinusIcon />}
+              {batchUnenrollLoading ? <Spinner size={12} /> : <UserMinus />}
               <span>Ispiši sve</span>
             </button>
           )}
@@ -249,7 +249,7 @@ export function EnrollmentPanel({
                     </div>
                     <button onClick={() => onUnenroll(ss.student.id)} disabled={enrollLoading === ss.student.id}
                       className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
-                      {enrollLoading === ss.student.id ? <Spinner size={12} /> : <UserMinusIcon />}
+                      {enrollLoading === ss.student.id ? <Spinner size={12} /> : <UserMinus />}
                       <span>Ispiši</span>
                     </button>
                   </div>

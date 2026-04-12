@@ -28,7 +28,6 @@ export const subjectService = {
     ),
   unenrollStudent: (subjectId: number, studentId: number) =>
     apiClient.delete(`/subjects/${subjectId}/enroll/${studentId}`),
-  // Feature 4: multi-assistant management
   getAssistants: (subjectId: number) =>
     apiClient.get<SubjectAssistant[]>(`/subjects/${subjectId}/assistants`),
   addAssistant: (subjectId: number, assistantId: number) =>

@@ -3,10 +3,10 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { ColHeader } from "./ColHeader";
 import { Cell } from "./Cell";
 import { Spinner } from "../ui/Spinner";
-import * as Icon from "../icons";
 import { Button } from "../ui/Button";
 import { Column } from "../../models/sheet/Column";
 import { SheetFull } from "../../models/sheet/SheetFull";
+import { ChevronUp, ChevronDown, Search, X, Eye, UserPlus, Plus, Table } from "../icons";
 
 /** Height of each body row in px — must match the rendered height. */
 const ROW_HEIGHT = 41;
@@ -46,10 +46,10 @@ interface SortIconProps {
 
 function SortIcon({ colId, sortConfig }: SortIconProps) {
   if (sortConfig.colId !== colId)
-    return <Icon.ChevronUp size={11} className="opacity-30" />;
+    return <ChevronUp size={11} className="opacity-30" />;
   return sortConfig.dir === "asc"
-    ? <Icon.ChevronUp size={11} className="text-primary-600" />
-    : <Icon.ChevronDown size={11} className="text-primary-600" />;
+    ? <ChevronUp size={11} className="text-primary-600" />
+    : <ChevronDown size={11} className="text-primary-600" />;
 }
 
 export function SheetGrid({
@@ -75,6 +75,7 @@ export function SheetGrid({
   // The scrollable container that react-virtual measures
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
@@ -92,7 +93,7 @@ export function SheetGrid({
       <div className="flex items-center gap-2 flex-wrap justify-between">
         {/* Search */}
         <div className="relative">
-          <Icon.Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -105,7 +106,7 @@ export function SheetGrid({
               onClick={() => onSearchChange("")}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500"
             >
-              <Icon.X size={12} />
+              <X size={12} />
             </button>
           )}
         </div>
@@ -122,7 +123,7 @@ export function SheetGrid({
               onClick={onUnhideAll}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all"
             >
-              <Icon.Eye size={12} />Prikaži sve ({hiddenCount})
+              <Eye size={12} />Prikaži sve ({hiddenCount})
             </button>
           )}
           <Button
@@ -130,19 +131,19 @@ export function SheetGrid({
             onClick={onImportStudents}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
           >
-            <Icon.UserPlus size={12} />Uvezi studente
+            <UserPlus size={12} />Uvezi studente
           </Button>
           <button
             onClick={onAddRow}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all"
           >
-            <Icon.Plus size={12} />Red
+            <Plus size={12} />Red
           </button>
           <button
             onClick={onAddCol}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all"
           >
-            <Icon.Plus size={12} />Kolona
+            <Plus size={12} />Kolona
           </button>
         </div>
       </div>
@@ -151,7 +152,7 @@ export function SheetGrid({
       <div className="card p-0 overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
         {sheet.rows.length === 0 && sheet.columns.length === 0 ? (
           <div className="text-center text-gray-400 py-12">
-            <Icon.Table size={36} className="mx-auto mb-3 opacity-30" />
+            <Table size={36} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm mb-1">Prazna tabela</p>
             <p className="text-xs">Dodajte kolone i studente</p>
           </div>
@@ -285,7 +286,7 @@ export function SheetGrid({
                           onClick={() => onDeleteRow(row.id)}
                           className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
                         >
-                          <Icon.X size={11} />
+                          <X size={11} />
                         </button>
                       </td>
                     </tr>

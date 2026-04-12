@@ -1,4 +1,5 @@
-import * as Icon from "../icons";
+import { Check, X } from "../icons";
+
 interface ToastProps {
   message: string;
   ok: boolean;
@@ -12,9 +13,9 @@ export function Toast({ message, ok }: ToastProps) {
       }`}
     >
       {ok ? (
-        <Icon.Check size={15} />
+        <Check size={15} />
       ) : (
-        <Icon.X size={15} />
+        <X size={15} />
       )}
       {message}
     </div>

@@ -3,14 +3,12 @@ import Layout from "../../components/Layout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";
-import * as Icon from "../../components/icons";
 import {
   useStudentScoreSubjects,
   useStudentSheetView,
   type StudentSubjectWithSheets,
 } from "../../hooks/useQueries";
-
-// ─── Score bar — visual fill for numeric columns with maxPoints ───────────────
+import { Check, NumberIcon, TextIcon, FormulaIcon, Table, ChevronDown } from "../../components/icons";
 
 function ScoreBar({ value, max }: { value: number; max: number }) {
   const pct = Math.min(100, Math.round((value / max) * 100));
@@ -66,7 +64,7 @@ function SheetCard({ sheetId }: { sheetId: number }) {
         </div>
         {row ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-            <Icon.Check size={11} /> Evidentirani poeni
+            <Check size={11} /> Evidentirani poeni
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">
@@ -92,9 +90,9 @@ function SheetCard({ sheetId }: { sheetId: number }) {
             const isNumeric = col.type !== "text" && !isNaN(num);
 
             // Choose icon based on column type
-            const ColIcon = col.type === "number" ? Icon.NumberIcon :
-                col.type === "text" ? Icon.TextIcon :
-                col.type === "formula" ? Icon.FormulaIcon : Icon.Table;
+            const ColIcon = col.type === "number" ? NumberIcon :
+                col.type === "text" ? TextIcon :
+                col.type === "formula" ? FormulaIcon : Table;
 
             return (
               <div key={col.id} className={`rounded-xl p-3 border transition-colors ${hasValue ? "bg-white border-gray-200" : "bg-gray-50 border-gray-100"}`}>
@@ -168,7 +166,7 @@ function SubjectSection({ item }: { item: StudentSubjectWithSheets }) {
         </span>
         <span className="text-sm font-semibold text-gray-900 flex-1">{item.subject.name}</span>
         <span className="text-xs text-gray-400 mr-1">{item.sheets.length} {item.sheets.length === 1 ? "tabela" : "tabele"}</span>
-        <Icon.ChevronDown
+        <ChevronDown
           size={14}
           className={`text-gray-400 transition-transform duration-200 ${open ? "" : "-rotate-90"}`}
         />
@@ -201,7 +199,7 @@ export default function GradesPage() {
     <Layout>
       <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Icon.Table size={18} className="text-primary-600 mt-1" />}
+          icon={<Table size={18} className="text-primary-600 mt-1" />}
           title="Moji poeni"
           subtitle={
             isLoading

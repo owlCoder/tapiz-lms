@@ -3,9 +3,9 @@ import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   Title, Tooltip, Legend,
 } from "chart.js";
-import * as Icon from "../icons";
 import { useTheme } from "../../hooks/useTheme";
 import { SubjectReport } from "../../models/reports/SubjectReport";
+import { ChevronDown, Info, Alert, Check } from "../icons";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -71,7 +71,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
               </div>
             )}
           </div>
-          <Icon.ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+          <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
         </div>
       </button>
 
@@ -143,9 +143,9 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
                           </td>
                           <td className="px-3 py-2.5 text-center">
                             {exceeded ? (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full"><Icon.Info size={10} />Prekoračio</span>
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full"><Info size={10} />Prekoračio</span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full"><Icon.Alert size={10} />Još {remaining} dozvoljeno</span>
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full"><Alert size={10} />Još {remaining} dozvoljeno</span>
                             )}
                           </td>
                         </tr>
@@ -157,7 +157,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
             </div>
           ) : (
             <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
-              <Icon.Check size={16} />
+              <Check size={16} />
               Svi studenti su na pozitivnom putu — niko nije na ivici praga.
             </div>
           )}

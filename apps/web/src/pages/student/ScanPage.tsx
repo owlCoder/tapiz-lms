@@ -3,8 +3,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
 import Layout from "../../components/Layout";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
 import { BrowserQRCodeReader } from "@zxing/browser";
+import { Check, X, Scan, ArrowLeft } from "../../components/icons";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
@@ -67,7 +67,7 @@ export default function ScanPage() {
               {scanState === "success" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-bounce-in)" }}>
                   <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                    <Icon.Check size={32} className="text-white" />
+                    <Check size={32} className="text-white" />
                   </div>
                   <p className="text-white font-semibold text-base">{message}</p>
                   <p className="text-gray-400 text-sm mt-1">Preusmeravanje...</p>
@@ -76,14 +76,14 @@ export default function ScanPage() {
               {scanState === "error" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-shake)" }}>
                   <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <Icon.X size={32} className="text-white" />
+                    <X size={32} className="text-white" />
                   </div>
                   <p className="text-white font-semibold text-base">{message}</p>
                 </div>
               )}
               {scanState === "idle" && (
                 <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
-                  <Icon.Scan size={48} className="mx-auto mb-2 opacity-40 text-gray-500" />
+                  <Scan size={48} className="mx-auto mb-2 opacity-40 text-gray-500" />
                   <p className="text-gray-400 text-sm">Kamera nije aktivna</p>
                 </div>
               )}
@@ -105,13 +105,13 @@ export default function ScanPage() {
 
         <div className="flex gap-3" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
           {scanState !== "scanning" ? (
-            <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Icon.Scan size={16} />}>
+            <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>
               {scanState === "error" ? "Pokušaj ponovo" : "Pokreni kameru"}
             </Button>
           ) : (
-            <Button variant="secondary" fullWidth size="lg" onClick={() => { stopCamera(); setScanState("idle"); }} icon={<Icon.X size={15} />}>Zaustavi</Button>
+            <Button variant="secondary" fullWidth size="lg" onClick={() => { stopCamera(); setScanState("idle"); }} icon={<X size={15} />}>Zaustavi</Button>
           )}
-          <Button variant="secondary" size="lg" onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)} icon={<Icon.ArrowLeft size={15} />}>Nazad</Button>
+          <Button variant="secondary" size="lg" onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)} icon={<ArrowLeft size={15} />}>Nazad</Button>
         </div>
       </div>
 

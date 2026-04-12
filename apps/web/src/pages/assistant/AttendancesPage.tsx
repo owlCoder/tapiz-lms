@@ -14,11 +14,10 @@ import { AttendanceFilters } from "../../components/attendance/AttendanceFilters
 import { attendanceService } from "../../services/attendanceService";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { useToast } from "../../hooks/useToast";
-import * as Icon from "../../components/icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
-import { CheckSquare } from "../../components/icons";
+import { CheckSquare, Download, Trash } from "../../components/icons";
 
 export default function AttendancesPage() {
   const qc = useQueryClient();
@@ -140,7 +139,7 @@ export default function AttendancesPage() {
           title="Obriši prisustvo"
           description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> biće trajno obrisano.</>}
           confirmLabel="Obriši" loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
-          icon={<Icon.Trash size={22} className="text-red-500" />}
+          icon={<Trash size={22} className="text-red-500" />}
         />
       )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
@@ -186,7 +185,7 @@ export default function AttendancesPage() {
             />
 
             {!isLoading && filtered.length > 0 && selectedSubject && (
-              <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Icon.Download size={14} />}>
+              <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Download size={14} />}>
                 {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
               </Button>
             )}

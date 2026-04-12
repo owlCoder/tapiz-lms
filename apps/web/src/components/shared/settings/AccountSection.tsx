@@ -6,8 +6,8 @@ import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { SLabel, SDivider, SRow } from "./SettingsSection";
 import { TwoFactorRow } from "./TwoFactorRow";
-import * as Icon from "../../icons";
 import { useProfile } from "../../../hooks/useProfile";
+import { Ban, ChevronRight, LockIcon } from "../../icons";
 
 export function AccountSection() {
   const { user } = useAuth();
@@ -64,7 +64,7 @@ export function AccountSection() {
       <SDivider />
       <SLabel>Bezbednost</SLabel>
       <SRow
-        icon={<Icon.Lock />}
+        icon={<LockIcon />}
         label="Promeni lozinku"
         desc="Ažuriraj lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom znakova."
         onClick={() => setPwView("form")}
@@ -74,14 +74,14 @@ export function AccountSection() {
       <SDivider />
       <SLabel>Lični podaci</SLabel>
       <SRow
-        icon={<Icon.Ban />} 
+        icon={<Ban />} 
         danger
         label="Deaktiviraj nalog"
         desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećeš moći prijaviti."
         onClick={() => setShowDeact(v => !v)}
         right={
           <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
-            <Icon.ChevronRight size={13} />
+            <ChevronRight size={13} />
           </span>
         }
       />

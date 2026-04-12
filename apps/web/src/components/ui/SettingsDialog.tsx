@@ -8,7 +8,7 @@ import { AboutSection } from "../shared/settings/AboutSection";
 import { AccountSection } from "../shared/settings/AccountSection";
 import { AppearanceSection } from "../shared/settings/AppearanceSection";
 import { MobileNav, DesktopNav } from "../shared/settings/SettingsLeftNavbar";
-import * as Icon from "../icons";
+import { X } from "../icons";
 
 interface SettingsDialogProps { 
   onClose: () => void; 
@@ -88,7 +88,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
               style={{ color: "var(--s-muted)" }}
               onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
               onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-muted)")}>
-              <Icon.X />
+              <X />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 sm:min-h-0">

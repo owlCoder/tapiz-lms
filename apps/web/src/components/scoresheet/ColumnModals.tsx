@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/Button";
-import * as Icon from "../icons";
 import { validateFormula } from "../../helpers/scoreSheetHelpers";
 import { Column } from "../../models/sheet/Column";
+import { Info, Check, X, Plus } from "../icons";
 
-// ─── FormulaBuilder ───────────────────────────────────────────────────────────
 function FormulaBuilder({ numCols, formula, onChange }: {
   numCols: Column[]; formula: string; onChange: (v: string) => void;
 }) {
@@ -55,8 +54,8 @@ function FormulaSection({ numCols, formula, formulaError, onChange }: {
     <div className="space-y-2">
       <label className="block text-xs font-medium text-gray-600">Formula</label>
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
-      {formulaError && <p className="text-[11px] text-red-600 flex items-center gap-1"><Icon.Info size={10} />{formulaError}</p>}
-      {formula && !formulaError && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><Icon.Check size={10} />Formula je validna</p>}
+      {formulaError && <p className="text-[11px] text-red-600 flex items-center gap-1"><Info size={10} />{formulaError}</p>}
+      {formula && !formulaError && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><Check size={10} />Formula je validna</p>}
       <details className="group">
         <summary className="text-[10px] text-gray-400 cursor-pointer hover:text-gray-600 select-none">Primeri sintakse ▸</summary>
         <div className="mt-1.5 bg-gray-50 rounded-lg p-2.5 text-[10px] text-gray-500 space-y-1">
@@ -109,8 +108,8 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: {
         {type === "number" && <div><label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label><input type="number" className="input-field" placeholder="npr. 20" value={maxPoints} onChange={e => setMaxPoints(e.target.value)} /></div>}
         {type === "formula" && <FormulaSection numCols={numCols} formula={formula} formulaError={formulaError} onChange={handleFormulaChange} />}
         <div className="flex gap-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<Icon.X size={14} />}>Otkaži</Button>
-          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleAdd} icon={<Icon.Plus size={14} />}>Dodaj</Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>Otkaži</Button>
+          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleAdd} icon={<Plus size={14} />}>Dodaj</Button>
         </div>
       </div>
     </div>,
@@ -146,7 +145,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold text-gray-900">Izmeni kolonu</h2>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"><Icon.X size={14} /></button>
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"><X size={14} /></button>
         </div>
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label><input autoFocus className="input-field" value={name} onChange={e => setName(e.target.value)} /></div>
         <div>
@@ -163,7 +162,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: {
         {type === "formula" && <FormulaSection numCols={numCols} formula={formula} formulaError={formulaError} onChange={handleFormulaChange} />}
         <div className="flex gap-2 pt-1">
           <button onClick={onClose} className="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50">Otkaži</button>
-          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleSave} icon={<Icon.Check size={14} />}>Sačuvaj izmene</Button>
+          <Button variant="primary" fullWidth disabled={!isValid} onClick={handleSave} icon={<Check size={14} />}>Sačuvaj izmene</Button>
         </div>
       </div>
     </div>,

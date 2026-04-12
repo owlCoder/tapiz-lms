@@ -1,6 +1,6 @@
 import { memo, useState, useEffect, useRef } from "react";
-import * as Icon from "../../components/icons";
 import { Column } from "../../models/sheet/Column";
+import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../icons";
 
 
 interface Props {
@@ -61,9 +61,9 @@ export const ColHeader = memo(({
         {/* Sort icon */}
         {isSorted
           ? (sortDir === "asc"
-            ? <Icon.ChevronUp size={11} className="text-primary-600 shrink-0" />
-            : <Icon.ChevronDown size={11} className="text-primary-600 shrink-0" />)
-          : <Icon.ChevronUp size={11} className="opacity-30 shrink-0" />
+            ? <ChevronUp size={11} className="text-primary-600 shrink-0" />
+            : <ChevronDown size={11} className="text-primary-600 shrink-0" />)
+          : <ChevronUp size={11} className="opacity-30 shrink-0" />
         }
 
         {/* Type badge */}
@@ -105,7 +105,7 @@ export const ColHeader = memo(({
             onClick={() => setMenu(v => !v)}
             className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
           >
-            <Icon.Edit size={12} />
+            <Edit size={12} />
           </button>
 
           {menu && (
@@ -114,26 +114,26 @@ export const ColHeader = memo(({
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
-                <Icon.Edit size={13} /> Preimenuj
+                <Edit size={13} /> Preimenuj
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-primary-700 transition-colors"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
-                <Icon.Hash size={13} /> Izmeni kolonu
+                <Hash size={13} /> Izmeni kolonu
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-amber-700 transition-colors"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
-                <Icon.EyeOff size={13} /> Sakrij kolonu
+                <EyeOff size={13} /> Sakrij kolonu
               </button>
               <hr className="my-1 border-gray-100" />
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-red-600 transition-colors"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
-                <Icon.Trash size={13} /> Obriši kolonu
+                <Trash size={13} /> Obriši kolonu
               </button>
             </div>
           )}

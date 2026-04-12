@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
 import { Button } from "../ui/Button";
 import { Skeleton } from "../ui/Skeleton";
-import * as Icon from "../icons";
+import { UserMinus, Plus } from "../icons";
 
 interface AssistantPanelProps {
   subjectId: number;
@@ -110,7 +110,7 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
                     size="sm"
                     onClick={() => handleRemove(a.id)}
                     loading={removeLoading === a.id}
-                    icon={<Icon.UserMinus size={12} />}
+                    icon={<UserMinus size={12} />}
                   >
                     Ukloni
                   </Button>
@@ -142,7 +142,7 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
               onClick={handleAdd}
               disabled={!emailInput.trim()}
               loading={addLoading}
-              icon={<Icon.Plus size={14} />}
+              icon={<Plus size={14} />}
             >
               Dodaj
             </Button>

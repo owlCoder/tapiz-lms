@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
-import { DecorativeIllustration } from "../../components/icons/DecorativeIllustration";
 import { Button } from "../../components/ui/Button";
-import * as Icon from "../../components/icons";
+import { LogoMark, DecorativeIllustration, Alert, Mail, EyeOff, Eye, ArrowRight, Check, LockIcon } from "../../components/icons";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
@@ -72,7 +71,7 @@ export default function LoginPage() {
         <div className="absolute inset-0 opacity-[0.04]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
         <div className="relative z-10 flex items-center gap-3" style={{ animation: "var(--animate-fade-in-down)" }}>
-          <Icon.LogoMark />
+          <LogoMark />
           <div>
             <p className="text-white font-semibold text-sm leading-tight">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p>
             <p className="text-white/50 text-xs">FTN · UNS</p>
@@ -94,7 +93,7 @@ export default function LoginPage() {
         <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3"
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-            <Icon.LogoMark />
+            <LogoMark />
           </div>
           <p className="text-sm font-semibold text-gray-900">Evidentiraj<sup className="pl-1 font-semibold text-primary-700">BETA</sup></p>
           <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
@@ -111,7 +110,7 @@ export default function LoginPage() {
               <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
                 {error && (
                   <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
-                    <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
+                    <div className="pt-0.5 shrink-0"><Alert size={15} /></div>
                     {error}
                   </div>
                 )}
@@ -119,7 +118,7 @@ export default function LoginPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <label className="label">Email adresa</label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Mail /></span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Mail /></span>
                     <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs"
                       value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
@@ -130,14 +129,14 @@ export default function LoginPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
                   <label className="label">Lozinka</label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Icon.Lock /></span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
                     <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="••••••••"
                       value={password} onChange={(e) => { setPassword(e.target.value); if (error) setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                       required autoComplete="current-password" />
                     <button type="button" onClick={() => setShowPw((v) => !v)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
-                      {showPw ? <Icon.EyeOff /> : <Icon.Eye />}
+                      {showPw ? <EyeOff /> : <Eye />}
                     </button>
                   </div>
                 </div>
@@ -149,8 +148,8 @@ export default function LoginPage() {
                     size="lg"
                     onClick={handleSubmit}
                     loading={loading}
-                    icon={<Icon.Lock size={15} />}
-                    iconRight={!loading ? <Icon.ArrowRight size={15} /> : undefined}
+                    icon={<LockIcon size={15} />}
+                    iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                   >
                     {loading ? "Prijavljivanje..." : "Prijava"}
                   </Button>
@@ -168,7 +167,7 @@ export default function LoginPage() {
               <div className="mb-8">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
                   style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-                  <Icon.Lock size={20} className="text-white" />
+                  <LockIcon size={20} className="text-white" />
                 </div>
                 <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dvofaktorska provera</h1>
                 <p className="text-gray-400 mt-1 text-sm">
@@ -179,7 +178,7 @@ export default function LoginPage() {
               <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
                 {error && (
                   <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>
-                    <div className="pt-0.5 shrink-0"><Icon.Alert size={15} /></div>
+                    <div className="pt-0.5 shrink-0"><Alert size={15} /></div>
                     {error}
                   </div>
                 )}
@@ -206,7 +205,7 @@ export default function LoginPage() {
                   size="lg"
                   onClick={handle2FASubmit}
                   loading={loading}
-                  icon={<Icon.Check size={15} />}
+                  icon={<Check size={15} />}
                 >
                   {loading ? "Proveravanje..." : "Potvrdi kod"}
                 </Button>
