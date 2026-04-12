@@ -1,5 +1,5 @@
 import { DataSource, Repository } from "typeorm";
-import { Session } from "../../entities/Session";
+import { Session } from "../../Domain/models/Session";
 import { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

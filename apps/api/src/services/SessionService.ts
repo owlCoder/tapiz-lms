@@ -4,7 +4,7 @@ import type { QRGenerateResult } from "../Domain/dto/QRGenerateResult";
 import type { ISessionRepository } from "../Domain/repositories/ISessionRepository";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
-import type { Session } from "../entities/Session";
+import type { Session } from "../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { v4 as uuidv4 } from "uuid";
 import { Result, Err, Ok } from "../core/Result";

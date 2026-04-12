@@ -1,7 +1,7 @@
 import { DataSource, Repository } from "typeorm";
-import { Notification, NotificationType } from "../../entities/Notification";
-import { Student } from "../../entities/Student";
-import { Subject } from "../../entities/Subject";
+import { Notification, NotificationType } from "../../Domain/models/Notification";
+import { Student } from "../../Domain/models/Student";
+import { Subject } from "../../Domain/models/Subject";
 import { INotificationRepository } from "../../Domain/repositories/INotificationRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

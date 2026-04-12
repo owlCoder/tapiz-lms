@@ -1,8 +1,8 @@
 import { DataSource, Repository } from "typeorm";
-import { ScoreSheet } from "../../entities/ScoreSheet";
-import { ScoreColumn } from "../../entities/ScoreColumn";
-import { ScoreRow } from "../../entities/ScoreRow";
-import { ScoreCell } from "../../entities/ScoreCell";
+import { ScoreSheet } from "../../Domain/models/ScoreSheet";
+import { ScoreColumn } from "../../Domain/models/ScoreColumn";
+import { ScoreRow } from "../../Domain/models/ScoreRow";
+import { ScoreCell } from "../../Domain/models/ScoreCell";
 import { IScoreSheetRepository, SubjectWithSheets, EnrolledStudentRow } from "../../Domain/repositories/IScoreSheetRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

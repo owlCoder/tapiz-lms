@@ -7,8 +7,8 @@ import type { ISessionRepository } from "../Domain/repositories/ISessionReposito
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { INotificationRepository } from "../Domain/repositories/INotificationRepository";
-import type { Attendance } from "../entities/Attendance";
-import type { Student } from "../entities/Student";
+import type { Attendance } from "../Domain/models/Attendance";
+import type { Student } from "../Domain/models/Student";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 

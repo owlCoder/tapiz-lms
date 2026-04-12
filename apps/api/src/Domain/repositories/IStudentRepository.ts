@@ -1,5 +1,5 @@
 import { Result } from "../../core/Result";
-import { Student } from "../../entities/Student";
+import { Student } from "../../Domain/models/Student";
 
 export interface IStudentRepository {
   findAll(): Promise<Result<Student[]>>;

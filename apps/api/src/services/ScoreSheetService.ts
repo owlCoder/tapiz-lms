@@ -3,10 +3,10 @@ import type { IScoreSheetRepository, SubjectWithSheets } from "../Domain/reposit
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
-import type { ScoreSheet } from "../entities/ScoreSheet";
-import type { ScoreColumn } from "../entities/ScoreColumn";
-import type { ScoreRow } from "../entities/ScoreRow";
-import type { ColumnType } from "../entities/ScoreColumn";
+import type { ScoreSheet } from "../Domain/models/ScoreSheet";
+import type { ScoreColumn } from "../Domain/models/ScoreColumn";
+import type { ScoreRow } from "../Domain/models/ScoreRow";
+import type { ColumnType } from "../Domain/models/ScoreColumn";
 import type { SheetFullView, SheetRowView, SheetColumnView, StudentSheetView } from "../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";

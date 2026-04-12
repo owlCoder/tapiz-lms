@@ -1,5 +1,5 @@
 import { DataSource, Repository } from "typeorm";
-import { Assistant } from "../../entities/Assistant";
+import { Assistant } from "../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

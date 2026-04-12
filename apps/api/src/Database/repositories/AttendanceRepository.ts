@@ -1,7 +1,7 @@
 import { DataSource, Repository } from "typeorm";
-import { Attendance } from "../../entities/Attendance";
-import { Student } from "../../entities/Student";
-import { Session } from "../../entities/Session";
+import { Attendance } from "../../Domain/models/Attendance";
+import { Student } from "../../Domain/models/Student";
+import { Session } from "../../Domain/models/Session";
 import { IAttendanceRepository } from "../../Domain/repositories/IAttendanceRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { AttendanceMatrix, AttendanceStats } from "../../Domain/dto/AttendanceStats";

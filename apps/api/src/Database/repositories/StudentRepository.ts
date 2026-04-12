@@ -1,5 +1,5 @@
 import { DataSource, Repository } from "typeorm";
-import { Student } from "../../entities/Student";
+import { Student } from "../../Domain/models/Student";
 import { IStudentRepository } from "../../Domain/repositories/IStudentRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

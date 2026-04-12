@@ -1,5 +1,5 @@
 import { Result } from "../../core/Result";
-import { Session } from "../../entities/Session";
+import { Session } from "../../Domain/models/Session";
 
 export interface ISessionRepository {
   findAllBySubject(subjectId: number): Promise<Result<Session[]>>;

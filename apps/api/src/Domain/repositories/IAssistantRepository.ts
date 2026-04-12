@@ -1,5 +1,5 @@
 import { Result } from "../../core/Result";
-import { Assistant } from "../../entities/Assistant";
+import { Assistant } from "../../Domain/models/Assistant";
 import { AssistantProfileDto } from "../dto/AssistantProfileDto";
 
 export interface IAssistantRepository {

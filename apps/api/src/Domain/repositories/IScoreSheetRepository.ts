@@ -1,7 +1,7 @@
 import { Result } from "../../core/Result";
-import { ScoreSheet } from "../../entities/ScoreSheet";
-import { ScoreColumn } from "../../entities/ScoreColumn";
-import { ScoreRow } from "../../entities/ScoreRow";
+import { ScoreSheet } from "../../Domain/models/ScoreSheet";
+import { ScoreColumn } from "../../Domain/models/ScoreColumn";
+import { ScoreRow } from "../../Domain/models/ScoreRow";
 
 export interface SubjectWithSheets {
   subject: { id: number; name: string; code: string; absenceThreshold: number };

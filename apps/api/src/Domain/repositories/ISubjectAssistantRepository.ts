@@ -1,5 +1,5 @@
 import { Result } from "../../core/Result";
-import { Subject } from "../../entities/Subject";
+import { Subject } from "../../Domain/models/Subject";
 import { SubjectAssistantDto } from "../dto/SubjectAssistantDto";
 
 export interface ISubjectAssistantRepository {

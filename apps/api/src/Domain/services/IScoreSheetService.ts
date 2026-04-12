@@ -1,7 +1,7 @@
 import type { Result } from "../../core/Result";
-import type { ScoreSheet } from "../../entities/ScoreSheet";
-import type { ScoreColumn } from "../../entities/ScoreColumn";
-import type { ScoreRow } from "../../entities/ScoreRow";
+import type { ScoreSheet } from "../../Domain/models/ScoreSheet";
+import type { ScoreColumn } from "../../Domain/models/ScoreColumn";
+import type { ScoreRow } from "../../Domain/models/ScoreRow";
 import type { SubjectWithSheets } from "../repositories/IScoreSheetRepository";
 import type { SheetFullView, StudentSheetView } from "../dto/scoresheet/ScoreSheetViewDto";
 

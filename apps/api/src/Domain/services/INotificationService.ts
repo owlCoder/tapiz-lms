@@ -1,5 +1,5 @@
 import { Result } from "../../core/Result";
-import { Notification } from "../../entities/Notification";
+import { Notification } from "../../Domain/models/Notification";
 
 export interface INotificationService {
   getAll(studentId: number): Promise<Result<Notification[]>>;

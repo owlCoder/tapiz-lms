@@ -2,7 +2,7 @@ import { DataSource, Repository } from "typeorm";
 import { ITwoFaRepository } from "../../Domain/repositories/ITwoFaRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
-import { TwoFaCode } from "../../entities/TwoFaCode";
+import { TwoFaCode } from "../../Domain/models/TwoFaCode";
 
 export class TwoFaRepository implements ITwoFaRepository {
   private repo: Repository<TwoFaCode>;

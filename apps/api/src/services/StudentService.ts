@@ -1,6 +1,6 @@
 import type { IStudentService } from "../Domain/services/IStudentService";
 import type { IStudentRepository } from "../Domain/repositories/IStudentRepository";
-import type { Student } from "../entities/Student";
+import type { Student } from "../Domain/models/Student";
 import { Result } from "../core/Result";
 
 export class StudentService implements IStudentService {

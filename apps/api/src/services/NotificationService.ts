@@ -1,6 +1,6 @@
 import type { INotificationService } from "../Domain/services/INotificationService";
 import type { INotificationRepository } from "../Domain/repositories/INotificationRepository";
-import type { Notification } from "../entities/Notification";
+import type { Notification } from "../Domain/models/Notification";
 import { Result, Ok } from "../core/Result";
 
 export class NotificationService implements INotificationService {

@@ -1,21 +1,21 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Student } from "../entities/Student";
-import { Session } from "../entities/Session";
-import { Attendance } from "../entities/Attendance";
-import { Assistant } from "../entities/Assistant";
-import { Subject } from "../entities/Subject";
-import { StudentSubject } from "../entities/StudentSubject";
-import { SubjectAssistant } from "../entities/SubjectAssistant";
-import { Notification } from "../entities/Notification";
-import { ScoreSheet } from "../entities/ScoreSheet";
-import { ScoreColumn } from "../entities/ScoreColumn";
-import { ScoreRow } from "../entities/ScoreRow";
-import { ScoreCell } from "../entities/ScoreCell";
-import { Form } from "../entities/Form";
-import { FormQuestion } from "../entities/FormQuestion";
-import { FormResponse } from "../entities/FormResponse";
-import { TwoFaCode } from "../entities/TwoFaCode";
+import { Student } from "../Domain/models/Student";
+import { Session } from "../Domain/models/Session";
+import { Attendance } from "../Domain/models/Attendance";
+import { Assistant } from "../Domain/models/Assistant";
+import { Subject } from "../Domain/models/Subject";
+import { StudentSubject } from "../Domain/models/StudentSubject";
+import { SubjectAssistant } from "../Domain/models/SubjectAssistant";
+import { Notification } from "../Domain/models/Notification";
+import { ScoreSheet } from "../Domain/models/ScoreSheet";
+import { ScoreColumn } from "../Domain/models/ScoreColumn";
+import { ScoreRow } from "../Domain/models/ScoreRow";
+import { ScoreCell } from "../Domain/models/ScoreCell";
+import { Form } from "../Domain/models/Form";
+import { FormQuestion } from "../Domain/models/FormQuestion";
+import { FormResponse } from "../Domain/models/FormResponse";
+import { TwoFaCode } from "../Domain/models/TwoFaCode";
 
 export const AppDataSource = new DataSource({
   type: "postgres",

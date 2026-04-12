@@ -1,7 +1,7 @@
 import { DataSource, Repository } from "typeorm";
-import { SubjectAssistant } from "../../entities/SubjectAssistant";
-import { Subject } from "../../entities/Subject";
-import { Assistant } from "../../entities/Assistant";
+import { SubjectAssistant } from "../../Domain/models/SubjectAssistant";
+import { Subject } from "../../Domain/models/Subject";
+import { Assistant } from "../../Domain/models/Assistant";
 import { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

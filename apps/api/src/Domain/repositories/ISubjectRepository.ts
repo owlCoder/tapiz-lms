@@ -1,6 +1,6 @@
 import { Result } from "../../core/Result";
-import { Subject } from "../../entities/Subject";
-import { StudentSubject } from "../../entities/StudentSubject";
+import { Subject } from "../../Domain/models/Subject";
+import { StudentSubject } from "../../Domain/models/StudentSubject";
 
 export interface ISubjectRepository {
   findAll(): Promise<Result<Subject[]>>;

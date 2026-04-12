@@ -1,7 +1,7 @@
 import { Result } from "../../core/Result";
-import { Notification, NotificationType } from "../../entities/Notification";
-import { Student } from "../../entities/Student";
-import { Subject } from "../../entities/Subject";
+import { Notification, NotificationType } from "../../Domain/models/Notification";
+import { Student } from "../../Domain/models/Student";
+import { Subject } from "../../Domain/models/Subject";
 
 export interface INotificationRepository {
   findUnreadByStudent(studentId: number): Promise<Result<Notification[]>>;

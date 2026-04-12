@@ -1,6 +1,6 @@
 import type { Result } from "../../core/Result";
-import type { Subject } from "../../entities/Subject";
-import type { StudentSubject } from "../../entities/StudentSubject";
+import type { Subject } from "../../Domain/models/Subject";
+import type { StudentSubject } from "../../Domain/models/StudentSubject";
 import type { CreateSubjectDto } from "../dto/CreateSubjectDto";
 
 export interface ISubjectService {

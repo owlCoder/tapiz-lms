@@ -1,7 +1,7 @@
 import { DataSource, Repository } from "typeorm";
-import { Subject } from "../../entities/Subject";
-import { StudentSubject } from "../../entities/StudentSubject";
-import { Student } from "../../entities/Student";
+import { Subject } from "../../Domain/models/Subject";
+import { StudentSubject } from "../../Domain/models/StudentSubject";
+import { Student } from "../../Domain/models/Student";
 import { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";

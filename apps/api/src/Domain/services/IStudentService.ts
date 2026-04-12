@@ -1,5 +1,5 @@
 import type { Result } from "../../core/Result";
-import type { Student } from "../../entities/Student";
+import type { Student } from "../../Domain/models/Student";
 
 export interface IStudentService {
   getAllStudents(): Promise<Result<Student[]>>;

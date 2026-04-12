@@ -1,7 +1,7 @@
 import type { Result } from "../../core/Result";
-import type { Attendance } from "../../entities/Attendance";
-import type { Student } from "../../entities/Student";
-import type { Session } from "../../entities/Session";
+import type { Attendance } from "../../Domain/models/Attendance";
+import type { Student } from "../../Domain/models/Student";
+import type { Session } from "../../Domain/models/Session";
 import type { AttendanceStats, AttendanceMatrix } from "../dto/AttendanceStats";
 
 export interface IAttendanceRepository {

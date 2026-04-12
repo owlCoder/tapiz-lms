@@ -7,7 +7,7 @@ import {
   Entity,
 } from 'typeorm';
 import { Form } from './Form';
-import { QuestionOptions } from '../Domain/dto/forms/FormQuestionDto';
+import { QuestionOptions } from '../dto/forms/FormQuestionDto';
 
 @Entity('form_questions')
 export class FormQuestion {

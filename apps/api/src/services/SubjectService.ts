@@ -3,8 +3,8 @@ import type { CreateSubjectDto } from "../Domain/dto/CreateSubjectDto";
 import type { ISubjectRepository } from "../Domain/repositories/ISubjectRepository";
 import type { IAssistantRepository } from "../Domain/repositories/IAssistantRepository";
 import type { ISubjectAssistantRepository } from "../Domain/repositories/ISubjectAssistantRepository";
-import type { Subject } from "../entities/Subject";
-import type { StudentSubject } from "../entities/StudentSubject";
+import type { Subject } from "../Domain/models/Subject";
+import type { StudentSubject } from "../Domain/models/StudentSubject";
 import { ErrorCode, StatusByCode } from "../core/ErrorCode";
 import { Result, Err, Ok } from "../core/Result";
 
