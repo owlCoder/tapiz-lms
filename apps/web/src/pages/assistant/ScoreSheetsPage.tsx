@@ -10,7 +10,6 @@ import { Button } from "../../components/ui/Button";
 import { applyFormulas, exportScoreSheetPdf } from "../../helpers/scoreSheetHelpers";
 import { StatsPanel } from "../../components/scoresheet/StatsPanel";
 import { SheetGrid } from "../../components/scoresheet/SheetGrid";
-import { AddColumnModal, EditColumnModal } from "../../components/scoresheet/ColumnModals";
 import { ConfirmDialog, NewSheetModal, TransferWizard } from "../../components/scoresheet/SheetModals";
 import { Skeleton, SkeletonTable } from "../../components/ui/Skeleton";
 import { SheetFull } from "../../models/sheet/SheetFull";
@@ -18,6 +17,8 @@ import { SheetSummary } from "../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { Column } from "../../models/sheet/Column";
 import { Table, Download, Repeat, X, Plus, BarChart } from "../../components/icons";
+import { AddColumnModal } from "../../components/scoresheet/columns/modals/AddColumnModal";
+import { EditColumnModal } from "../../components/scoresheet/columns/modals/EditColumnModal";
 
 const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
