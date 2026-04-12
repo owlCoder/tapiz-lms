@@ -26,7 +26,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
 
-  synchronize: process.env.ENV_TYPE === "DEV",
+  synchronize: false,
   logging: process.env.ENV_TYPE === "DEV",
 
    extra: {
