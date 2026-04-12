@@ -8,3 +8,4 @@ export { ReportRouter } from "../routes/reportRoutes";
 export { AssistantRouter } from "../routes/assistantRoutes";
 export { ScoreSheetRouter } from "../routes/scoreSheetRoutes";
 export { FormRouter } from "../routes/formRoutes";
+export { BackupRouter } from "../routes/backupRoutes";

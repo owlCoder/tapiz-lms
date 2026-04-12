@@ -7,3 +7,4 @@ export { NotificationService } from "../services/NotificationService";
 export { ScoreSheetService } from "../services/ScoreSheetService";
 export { FormService } from "../services/FormService";
 export { ReportService } from "../services/ReportService";
+export { BackupService } from "../services/BackupService";
