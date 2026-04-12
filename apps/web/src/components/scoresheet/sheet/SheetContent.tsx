@@ -3,7 +3,7 @@ import { SortConfig, sortRows } from "../../../helpers/scoreSheetHelpers";
 import { Column } from "../../../models/sheet/Column";
 import { SheetFull } from "../../../models/sheet/SheetFull";
 import { Table, BarChart } from "../../icons";
-import { SheetGrid } from "../SheetGrid";
+import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 
 interface SheetContentProps {
