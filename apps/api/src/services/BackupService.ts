@@ -28,7 +28,7 @@ export class BackupService implements IBackupService {
         return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
       }
 
-      // 1. Subject
+      // ── 1. Subject ──────────────────────────────────────────────────────────
       const subjectRepo = this.dataSource.getRepository(Subject);
       const subject = await subjectRepo.findOne({
         where: { id: subjectId },
@@ -36,7 +36,7 @@ export class BackupService implements IBackupService {
       });
       if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-      // 2. Enrolled students (single query)
+      // ── 2. Enrolled students (single query) ─────────────────────────────────
       const ssRepo = this.dataSource.getRepository(StudentSubject);
       const enrollments = await ssRepo.find({
         where: { subject: { id: subjectId } },
@@ -53,34 +53,33 @@ export class BackupService implements IBackupService {
         enrollmentYear: e.student.enrollmentYear,
       }));
 
-      // 3. Sessions
+      // ── 3. Sessions + all attendances (2 queries, no loop) ──────────────────
       const sessionRepo = this.dataSource.getRepository(Session);
       const sessions = await sessionRepo.find({
         where: { subject: { id: subjectId } },
         order: { sessionNumber: "ASC" },
       });
+
       const sessionIds = sessions.map((s) => s.id);
 
-      // 4. All attendances — one query, grouped by raw session_id.
-      //    TypeORM does NOT hydrate att.session unless you join it.
-      //    getRawAndEntities() exposes the raw SQL row alongside the entity,
-      //    so we can read the FK column (a_session_id) without an extra join.
+      // Fetch ALL attendances for all sessions in one query
       const attendanceRepo = this.dataSource.getRepository(Attendance);
-      const attendancesBySession = new Map<number, Attendance[]>();
+      const allAttendances =
+        sessionIds.length > 0
+          ? await attendanceRepo
+              .createQueryBuilder("a")
+              .leftJoinAndSelect("a.student", "student")
+              .where("a.session_id IN (:...sessionIds)", { sessionIds })
+              .orderBy("a.recordedAt", "ASC")
+              .getMany()
+          : [];
 
-      if (sessionIds.length > 0) {
-        const { entities: attEntities, raw: attRaw } = await attendanceRepo
-          .createQueryBuilder("a")
-          .leftJoinAndSelect("a.student", "student")
-          .where("a.session_id IN (:...sessionIds)", { sessionIds })
-          .orderBy("a.recordedAt", "ASC")
-          .getRawAndEntities();
-
-        for (let i = 0; i < attEntities.length; i++) {
-          const sid = attRaw[i].a_session_id as number;
-          if (!attendancesBySession.has(sid)) attendancesBySession.set(sid, []);
-          attendancesBySession.get(sid)!.push(attEntities[i]);
-        }
+      // Group attendances by session id
+      const attendancesBySession = new Map<number, typeof allAttendances>();
+      for (const att of allAttendances) {
+        const sid = (att.session as unknown as { id: number }).id ?? (att as any).sessionId;
+        if (!attendancesBySession.has(sid)) attendancesBySession.set(sid, []);
+        attendancesBySession.get(sid)!.push(att);
       }
 
       const sessionsData = sessions.map((session) => ({
@@ -92,71 +91,74 @@ export class BackupService implements IBackupService {
         })),
       }));
 
-      // 5. Score sheets
+      // ── 4. Score sheets + all columns, rows, cells (4 queries, no loops) ────
       const sheetRepo = this.dataSource.getRepository(ScoreSheet);
       const sheets = await sheetRepo.find({
         where: { subject: { id: subjectId } },
         order: { createdAt: "ASC" },
       });
+
       const sheetIds = sheets.map((s) => s.id);
 
       const colRepo = this.dataSource.getRepository(ScoreColumn);
       const rowRepo = this.dataSource.getRepository(ScoreRow);
       const cellRepo = this.dataSource.getRepository(ScoreCell);
 
-      // 6-8. All columns, rows, cells — one query each, grouped by raw FK column.
+      const [allColumns, allRows] = await Promise.all([
+        sheetIds.length > 0
+          ? colRepo
+              .createQueryBuilder("c")
+              .where("c.sheet_id IN (:...sheetIds)", { sheetIds })
+              .orderBy("c.position", "ASC")
+              .getMany()
+          : Promise.resolve([]),
+
+        sheetIds.length > 0
+          ? rowRepo
+              .createQueryBuilder("r")
+              .where("r.sheet_id IN (:...sheetIds)", { sheetIds })
+              .orderBy("r.position", "ASC")
+              .getMany()
+          : Promise.resolve([]),
+      ]);
+
+      const rowIds = allRows.map((r) => r.id);
+      const allCells =
+        rowIds.length > 0
+          ? await cellRepo
+              .createQueryBuilder("cell")
+              .leftJoinAndSelect("cell.column", "column")
+              .where("cell.row_id IN (:...rowIds)", { rowIds })
+              .getMany()
+          : [];
+
+      // Index by sheet id
       const columnsBySheet = new Map<number, ScoreColumn[]>();
-      const rowsBySheet = new Map<number, ScoreRow[]>();
-      const cellsByRow = new Map<number, ScoreCell[]>();
-
-      if (sheetIds.length > 0) {
-        // Columns
-        const { entities: colEntities, raw: colRaw } = await colRepo
-          .createQueryBuilder("c")
-          .where("c.sheet_id IN (:...sheetIds)", { sheetIds })
-          .orderBy("c.position", "ASC")
-          .getRawAndEntities();
-
-        for (let i = 0; i < colEntities.length; i++) {
-          const sid = colRaw[i].c_sheet_id as number;
-          if (!columnsBySheet.has(sid)) columnsBySheet.set(sid, []);
-          columnsBySheet.get(sid)!.push(colEntities[i]);
-        }
-
-        // Rows
-        const { entities: rowEntities, raw: rowRaw } = await rowRepo
-          .createQueryBuilder("r")
-          .where("r.sheet_id IN (:...sheetIds)", { sheetIds })
-          .orderBy("r.position", "ASC")
-          .getRawAndEntities();
-
-        for (let i = 0; i < rowEntities.length; i++) {
-          const sid = rowRaw[i].r_sheet_id as number;
-          if (!rowsBySheet.has(sid)) rowsBySheet.set(sid, []);
-          rowsBySheet.get(sid)!.push(rowEntities[i]);
-        }
-
-        // Cells
-        const rowIds = rowEntities.map((r) => r.id);
-        if (rowIds.length > 0) {
-          const { entities: cellEntities, raw: cellRaw } = await cellRepo
-            .createQueryBuilder("cell")
-            .leftJoinAndSelect("cell.column", "column")
-            .where("cell.row_id IN (:...rowIds)", { rowIds })
-            .getRawAndEntities();
-
-          for (let i = 0; i < cellEntities.length; i++) {
-            const rid = cellRaw[i].cell_row_id as number;
-            if (!cellsByRow.has(rid)) cellsByRow.set(rid, []);
-            cellsByRow.get(rid)!.push(cellEntities[i]);
-          }
-        }
+      for (const col of allColumns) {
+        const sid = (col.sheet as unknown as { id: number }).id ?? (col as any).sheetId;
+        if (!columnsBySheet.has(sid)) columnsBySheet.set(sid, []);
+        columnsBySheet.get(sid)!.push(col);
       }
 
-      // 9. Assemble
+      const rowsBySheet = new Map<number, ScoreRow[]>();
+      for (const row of allRows) {
+        const sid = (row.sheet as unknown as { id: number }).id ?? (row as any).sheetId;
+        if (!rowsBySheet.has(sid)) rowsBySheet.set(sid, []);
+        rowsBySheet.get(sid)!.push(row);
+      }
+
+      // Index cells by row id
+      const cellsByRow = new Map<number, ScoreCell[]>();
+      for (const cell of allCells) {
+        const rid = (cell.row as unknown as { id: number }).id ?? (cell as any).rowId;
+        if (!cellsByRow.has(rid)) cellsByRow.set(rid, []);
+        cellsByRow.get(rid)!.push(cell);
+      }
+
       const scoreSheetsData = sheets.map((sheet) => {
         const columns = columnsBySheet.get(sheet.id) ?? [];
         const rows = rowsBySheet.get(sheet.id) ?? [];
+
         return {
           name: sheet.name,
           academicYear: sheet.academicYear,
@@ -185,6 +187,7 @@ export class BackupService implements IBackupService {
         };
       });
 
+      // ── 5. Assemble ─────────────────────────────────────────────────────────
       const backup: SubjectBackupDto = {
         version: 1,
         exportedAt: new Date().toISOString(),
@@ -205,7 +208,11 @@ export class BackupService implements IBackupService {
     }
   }
 
-  // restoreSubject — wrapped in a single transaction (all-or-nothing).
+  // ─── restoreSubject ────────────────────────────────────────────────────────
+  // Uses a single transaction so the whole restore is atomic (all-or-nothing).
+  // Sequential loops are unavoidable here (we need inserted IDs before inserting
+  // children), but we batch saves inside the transaction to keep it fast.
+
   async restoreSubject(
     assistantId: number,
     subjectId: number,
@@ -242,7 +249,7 @@ export class BackupService implements IBackupService {
         const rowRepo = mgr.getRepository(ScoreRow);
         const cellRepo = mgr.getRepository(ScoreCell);
 
-        // Subject metadata
+        // ── Subject metadata ──────────────────────────────────────────────────
         const subject = await subjectRepo.findOne({
           where: { id: subjectId },
           relations: ["assistant"],
@@ -254,7 +261,7 @@ export class BackupService implements IBackupService {
         subject.absenceThreshold = backup.subject.absenceThreshold;
         await subjectRepo.save(subject);
 
-        // Students: bulk-fetch by id, fallback by indexNumber
+        // ── Students: bulk-fetch by id, then fallback by indexNumber ──────────
         const backupStudentIds = backup.enrolledStudents.map((s) => s.id);
         const foundById = await studentRepo
           .createQueryBuilder("s")
@@ -262,17 +269,19 @@ export class BackupService implements IBackupService {
           .getMany();
         const byIdMap = new Map(foundById.map((s) => [s.id, s]));
 
+        // Fetch existing enrollments to avoid duplicate-key errors
         const existingEnrollments = await ssRepo.find({
           where: { subject: { id: subjectId } },
           relations: ["student"],
         });
         const alreadyEnrolledIds = new Set(existingEnrollments.map((e) => e.student.id));
 
-        const studentIdMap = new Map<number, number>();
+        const studentIdMap = new Map<number, number>(); // backup id → actual id
         const newEnrollments: StudentSubject[] = [];
 
         for (const s of backup.enrolledStudents) {
           let actual = byIdMap.get(s.id) ?? null;
+
           if (!actual) {
             actual = await studentRepo.findOneBy({ indexNumber: s.indexNumber });
             if (!actual) {
@@ -282,7 +291,9 @@ export class BackupService implements IBackupService {
               continue;
             }
           }
+
           studentIdMap.set(s.id, actual.id);
+
           if (!alreadyEnrolledIds.has(actual.id)) {
             newEnrollments.push(ssRepo.create({ student: actual, subject }));
             alreadyEnrolledIds.add(actual.id);
@@ -291,12 +302,16 @@ export class BackupService implements IBackupService {
         }
         if (newEnrollments.length) await ssRepo.save(newEnrollments);
 
-        // Sessions & attendances
-        const existingSessions = await sessionRepo.find({ where: { subject: { id: subjectId } } });
+        // ── Sessions & attendances ────────────────────────────────────────────
+        // Bulk-fetch existing sessions for this subject
+        const existingSessions = await sessionRepo.find({
+          where: { subject: { id: subjectId } },
+        });
         const existingSessionMap = new Map(existingSessions.map((s) => [s.sessionNumber, s]));
 
         for (const sessionData of backup.sessions) {
           let session = existingSessionMap.get(sessionData.sessionNumber) ?? null;
+
           if (!session) {
             session = await sessionRepo.save(
               sessionRepo.create({
@@ -313,6 +328,7 @@ export class BackupService implements IBackupService {
 
           if (!sessionData.attendances.length) continue;
 
+          // Fetch existing attendances for this session to skip duplicates
           const existingAtts = await attendanceRepo
             .createQueryBuilder("a")
             .select("a.student_id", "sid")
@@ -324,10 +340,16 @@ export class BackupService implements IBackupService {
           for (const att of sessionData.attendances) {
             const actualStudentId = studentIdMap.get(att.studentId);
             if (actualStudentId === undefined || existingAttSids.has(actualStudentId)) continue;
+
             const student = await studentRepo.findOneBy({ id: actualStudentId });
             if (!student) continue;
+
             newAtts.push(
-              attendanceRepo.create({ student, session, recordedAt: new Date(att.recordedAt) }),
+              attendanceRepo.create({
+                student,
+                session,
+                recordedAt: new Date(att.recordedAt),
+              }),
             );
             existingAttSids.add(actualStudentId);
             attendancesRestored++;
@@ -335,7 +357,7 @@ export class BackupService implements IBackupService {
           if (newAtts.length) await attendanceRepo.save(newAtts);
         }
 
-        // Score sheets
+        // ── Score sheets ──────────────────────────────────────────────────────
         const assistant = await assistantRepo.findOneBy({ id: assistantId });
         if (!assistant) throw new Error("NOT_FOUND:Asistent nije pronađen");
 
@@ -351,19 +373,19 @@ export class BackupService implements IBackupService {
           );
           scoreSheetsRestored++;
 
-          const savedColumns = await colRepo.save(
-            sheetData.columns.map((c) =>
-              colRepo.create({
-                name: c.name,
-                type: c.type as "text" | "number" | "formula",
-                formula: c.formula,
-                position: c.position,
-                maxPoints: c.maxPoints,
-                isHidden: c.isHidden,
-                sheet,
-              }),
-            ),
+          // Bulk-insert columns
+          const colEntities = sheetData.columns.map((c) =>
+            colRepo.create({
+              name: c.name,
+              type: c.type as "text" | "number" | "formula",
+              formula: c.formula,
+              position: c.position,
+              maxPoints: c.maxPoints,
+              isHidden: c.isHidden,
+              sheet,
+            }),
           );
+          const savedColumns = await colRepo.save(colEntities);
 
           for (const rowData of sheetData.rows) {
             const row = await rowRepo.save(
