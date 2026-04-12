@@ -105,7 +105,7 @@ export const ColHeader = memo(({
             onClick={() => setMenu(v => !v)}
             className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
           >
-            <Icon.Info size={12} />
+            <Icon.Edit size={12} />
           </button>
 
           {menu && (

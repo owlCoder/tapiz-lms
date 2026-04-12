@@ -91,21 +91,26 @@ function SheetCard({ sheetId }: { sheetId: number }) {
             const hasValue = raw !== "" && raw !== "0" || col.type === "text";
             const isNumeric = col.type !== "text" && !isNaN(num);
 
+            // Choose icon based on column type
+            const ColIcon = col.type === "number" ? Icon.NumberIcon :
+                col.type === "text" ? Icon.TextIcon :
+                col.type === "formula" ? Icon.FormulaIcon : Icon.Table;
+
             return (
-              <div
-                key={col.id}
-                className={`rounded-xl p-3 border transition-colors ${
-                  hasValue
-                    ? "bg-white border-gray-200"
-                    : "bg-gray-50 border-gray-100"
-                }`}
-              >
-                <p className="text-[11px] font-medium text-gray-500 truncate mb-1">{col.name}</p>
+              <div key={col.id} className={`rounded-xl p-3 border transition-colors ${hasValue ? "bg-white border-gray-200" : "bg-gray-50 border-gray-100"}`}>
+                <div className="flex items-center gap-2 mb-1">
+                  <ColIcon size={14} className="text-gray-400" />
+                  <p className="text-[11px] font-medium text-gray-500 truncate">{col.name}</p>
+                </div>
                 <p className={`text-xl font-bold ${hasValue ? "text-gray-900" : "text-gray-300"}`}>
-                  {raw !== "" ? raw : "—"}
-                  {isNumeric && col.maxPoints && (
-                    <span className="text-xs font-normal text-gray-400 ml-1">/ {col.maxPoints}</span>
+                  {isNumeric && raw !== "" && (
+                    <>
+                      {Number.isInteger(num) ? num : num.toFixed(2)}
+                      {col.maxPoints && <span className="text-xs font-normal text-gray-400 ml-1">/ {col.maxPoints}</span>}
+                    </>
                   )}
+                  {!isNumeric && raw !== "" && raw}
+                  {!isNumeric && raw === "" && "—"}
                 </p>
                 {isNumeric && col.maxPoints && raw !== "" && (
                   <ScoreBar value={num} max={col.maxPoints} />
@@ -124,11 +129,15 @@ function SheetCard({ sheetId }: { sheetId: number }) {
             .map((col) => {
               const raw = row.computedCells[col.id] ?? "";
               const num = parseFloat(raw);
+              let displayValue = raw === "" ? "—" : raw;
+              if (!isNaN(num) && raw !== "") {
+                displayValue = Number.isInteger(num) ? num.toString() : num.toFixed(2);
+              }
               return (
                 <div key={col.id} className="flex items-center gap-2">
                   <span className="text-xs text-gray-500">{col.name}:</span>
                   <span className="text-sm font-bold text-primary-700">
-                    {raw !== "" ? raw : "—"}
+                    {displayValue}
                     {col.maxPoints && !isNaN(num) && (
                       <span className="text-xs font-normal text-gray-400 ml-0.5">/ {col.maxPoints}</span>
                     )}

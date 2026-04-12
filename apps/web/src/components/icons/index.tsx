@@ -441,3 +441,25 @@ export const CalendarMonth = ({ size = 14, className, style }: IconProps) => (
     <rect x="13" y="18" width="4" height="2" rx="0.5" />
   </svg>
 );
+
+// ─── Column type icons ───────────────────────────────────────────────────────
+// ─── Column type icons ───────────────────────────────────────────────────────
+
+export const NumberIcon = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <text x="4" y="18" fontSize="18" fontWeight="bold" fill="currentColor" stroke="none">12</text>
+  </svg>
+);
+
+export const TextIcon = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <text x="6" y="18" fontSize="20" fontWeight="bold" fill="currentColor" stroke="none">T</text>
+  </svg>
+);
+
+export const FormulaIcon = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <text x="3" y="16" fontSize="20" fontWeight="bold" fill="currentColor" stroke="none">ƒ</text>
+    <text x="12" y="16" fontSize="16" fill="currentColor" stroke="none">x</text>
+  </svg>
+);

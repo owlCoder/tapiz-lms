@@ -153,7 +153,7 @@ export function SheetGrid({
           <div className="text-center text-gray-400 py-12">
             <Icon.Table size={36} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm mb-1">Prazna tabela</p>
-            <p className="text-xs">Dodaj kolone i studente da počneš</p>
+            <p className="text-xs">Dodajte kolone i studente</p>
           </div>
         ) : (
           /* Scrollable wrapper — react-virtual measures this element */

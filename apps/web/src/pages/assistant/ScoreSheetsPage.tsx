@@ -304,7 +304,7 @@ export default function ScoreSheetsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Icon.Table size={18} className="text-primary-600 mt-1" />}
-          title="Tabele poena" subtitle="Spreadsheet editor za evidenciju i analizu poena"
+          title="Tabele poena" subtitle="Tabelarni vizuelni editor za evidenciju i analizu poena"
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {sheet && (
@@ -374,7 +374,7 @@ export default function ScoreSheetsPage() {
                     {(["grid", "stats"] as const).map((t) => (
                       <button key={t} onClick={() => setActiveTab(t)}
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                        {t === "grid" ? "Tabela" : "Statistike"}
+                        {t === "grid" ? <div className="flex"><Icon.Table className="mr-1" />Tabela</div> : <div className="flex"><Icon.BarChart className="mr-1" />Statistika</div>}
                       </button>
                     ))}
                   </div>
