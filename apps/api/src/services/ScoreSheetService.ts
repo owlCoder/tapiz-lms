@@ -29,20 +29,45 @@ export class ScoreSheetService implements IScoreSheetService {
     cells: { column: { id: number }; value: string | null }[],
     columns: { id: number; type: ColumnType; formula: string | null }[],
   ): Record<number, string> {
+    // 1. Start with the raw cell values
     const cellMap: Record<number, string> = {};
-    for (const cell of cells) cellMap[cell.column.id] = cell.value ?? "";
+    for (const cell of cells) {
+      cellMap[cell.column.id] = cell.value ?? "";
+    }
 
+    // 2. Initialise computed cells with raw values (empty for formula columns)
     const computed: Record<number, string> = {};
     for (const col of columns) {
-      if (col.type !== "formula") computed[col.id] = cellMap[col.id] ?? "";
+      computed[col.id] = cellMap[col.id] ?? "";
     }
-    for (const col of columns) {
-      if (col.type === "formula" && col.formula) {
-        const numericVals: Record<string, number> = {};
-        for (const c of columns) numericVals[String(c.id)] = parseFloat(computed[c.id] ?? "0") || 0;
-        computed[col.id] = String(evalFormula(col.formula, numericVals));
+
+    // 3. Identify formula columns
+    const formulaCols = columns.filter(c => c.type === "formula" && c.formula);
+    if (formulaCols.length === 0) return computed;
+
+    // 4. Iteratively evaluate formulas until stable (max 5 passes)
+    for (let pass = 0; pass < 5; pass++) {
+      let changed = false;
+
+      // Build numeric values from the current computed state
+      const numericVals: Record<string, number> = {};
+      for (const col of columns) {
+        const val = parseFloat(computed[col.id]);
+        numericVals[String(col.id)] = isNaN(val) ? 0 : val;
       }
+
+      // Evaluate every formula column
+      for (const col of formulaCols) {
+        const newVal = String(evalFormula(col.formula!, numericVals));
+        if (newVal !== computed[col.id]) {
+          computed[col.id] = newVal;
+          changed = true;
+        }
+      }
+
+      if (!changed) break;
     }
+
     return computed;
   }
 
