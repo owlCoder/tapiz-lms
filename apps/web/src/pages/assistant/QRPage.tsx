@@ -33,6 +33,12 @@ export default function QRPage() {
         ...prev.filter((q) => q.sessionNumber !== num),
         res.data,
       ]);
+
+      // Invalidate the sessions list for this subject so other pages see the new session
+      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
+
+      // Optionally also invalidate active sessions to keep consistency
+      qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       setError(err.response?.data?.message ?? "Greška pri kreiranju QR koda");

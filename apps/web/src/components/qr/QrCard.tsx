@@ -1,41 +1,43 @@
-import { memo, useRef, useEffect } from "react";
+import { memo, useRef, useEffect, useState } from "react";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 
-export const QRCard = memo(({ data }: { data: QRGenerateResponse }) => {
+// Update the model to include expiresAt
+type QRGenerateResponseWithExpiry = QRGenerateResponse & { expiresAt: string };
+
+export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) => {
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);
-  const progressBarRef  = useRef<HTMLDivElement>(null);
-  const wrapperRef      = useRef<HTMLDivElement>(null);
-  const intervalRef     = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const [, setRemainingSeconds] = useState(0);
 
   useEffect(() => {
-    const totalSeconds = data.expiresInSeconds;
-    const startedAt    = Date.now();
-
-    const tick = () => {
-      const elapsed   = Math.floor((Date.now() - startedAt) / 1000);
-      const remaining = Math.max(0, totalSeconds - elapsed);
+    const expiryTime = new Date(data.expiresAt).getTime();
+    
+    const updateTimer = () => {
+      const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+      setRemainingSeconds(remaining);
 
       if (timerDisplayRef.current) {
-        timerDisplayRef.current.textContent =
-          `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        timerDisplayRef.current.className =
-          `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
+        timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        timerDisplayRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
-        progressBarRef.current.style.width           = `${(remaining / totalSeconds) * 100}%`;
+        const totalSeconds = (expiryTime - new Date(data.expiresAt).getTime() + (data.expiresInSeconds * 1000)) / 1000;
+        const percent = (remaining / totalSeconds) * 100;
+        progressBarRef.current.style.width = `${percent}%`;
         progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
-      if (remaining === 0) {
+      if (remaining <= 0) {
         clearInterval(intervalRef.current);
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
       }
     };
 
-    tick();
-    intervalRef.current = setInterval(tick, 1000);
+    updateTimer();
+    intervalRef.current = setInterval(updateTimer, 1000);
     return () => clearInterval(intervalRef.current);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.sessionId]);
+  }, [data.expiresAt, data.expiresInSeconds]);
 
   return (
     <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
