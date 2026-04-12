@@ -117,10 +117,12 @@ export function applyFormulas(
   const buildColValues = () => {
     const cv: Record<number, number> = {};
     columns.forEach(c => {
-      cv[c.id] = numVal(result[c.id]);   // always store a number (may be NaN)
+      const v = numVal(result[c.id]);
+      cv[c.id] = v ?? NaN;
     });
     return cv;
   };
+
 
   for (let pass = 0; pass < 5; pass++) {
     let changed = false;
