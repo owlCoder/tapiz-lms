@@ -1,7 +1,7 @@
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";

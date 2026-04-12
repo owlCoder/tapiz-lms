@@ -3,7 +3,7 @@ import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, Filler,
 } from "chart.js";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";

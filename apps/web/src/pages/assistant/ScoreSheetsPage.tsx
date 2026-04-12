@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { Table, Plus } from "../../components/icons";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
 import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
 import { SheetList } from "../../components/scoresheet/sheet/SheetList";

@@ -1,6 +1,6 @@
 // src/pages/grades/GradesPage.tsx
 import { useMemo } from "react";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";

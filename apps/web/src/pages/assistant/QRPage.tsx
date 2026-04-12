@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions, qk } from "../../hooks/useQueries";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";

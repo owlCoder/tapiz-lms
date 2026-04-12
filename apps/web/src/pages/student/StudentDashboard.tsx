@@ -5,7 +5,7 @@ import {
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
 } from "chart.js";
 import { SubjectSelector } from "../../components/ui/SubjectSelector";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";

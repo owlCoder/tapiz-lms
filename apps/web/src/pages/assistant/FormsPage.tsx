@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForms, qk } from "../../hooks/useQueries";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
 import { formService } from "../../services/formService";

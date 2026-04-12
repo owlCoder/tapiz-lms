@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/Button";
 import { SubjectReportCard } from "../../components/report/SubjectReportCard";

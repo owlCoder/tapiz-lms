@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMySubjects, useStudents, useSubjectStudents, qk } from "../../hooks/useQueries";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { Toast } from "../../components/ui/Toast";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../components/shared/EmptyState";

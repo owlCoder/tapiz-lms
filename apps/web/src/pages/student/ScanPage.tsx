@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { Button } from "../../components/ui/Button";
 import { BrowserQRCodeReader } from "@zxing/browser";
 import { Check, X, Scan, ArrowLeft } from "../../components/icons";

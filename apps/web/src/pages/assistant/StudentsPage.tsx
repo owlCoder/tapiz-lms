@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useStudents, qk } from "../../hooks/useQueries";
 import { studentService } from "../../services/studentService";
 import { authService } from "../../services/authService";
-import Layout from "../../components/Layout";
+import Layout from "../../components/layout/UILayout";
 import { Toast } from "../../components/ui/Toast";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { PageHeader } from "../../components/shared/PageHeader";
