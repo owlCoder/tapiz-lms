@@ -26,7 +26,7 @@ export {
   X,
   Spinner,
   Grid,
-  GitCompare
+  GitCompare,
 } from "./ActionIcons";
 
 // AuthIcons
@@ -62,6 +62,7 @@ export {
   GripVertical,
   Repeat,
   FileText,
+  Trophy
 } from "./FeedbackIcons";
 
 // SettingsIcons

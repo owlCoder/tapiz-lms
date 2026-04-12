@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -5,15 +6,16 @@ import {
 } from "chart.js";
 import { useTheme } from "../../hooks/useTheme";
 import { SubjectReport } from "../../models/reports/SubjectReport";
-import { ChevronDown, Info, Alert, Check } from "../icons";
+import { ChevronDown, Info, Alert, Check, Eye, Users } from "../icons";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+
+type Tab = "overview" | "students";
 
 function TrendMini({ report }: { report: SubjectReport }) {
   if (report.sessionAttendance.length === 0) {
     return <p className="text-xs text-gray-400 text-center py-4">Nema termina u ovom periodu.</p>;
   }
-  // Per-session attendance pct colored green if >= 50% (individual session odaziv, not student threshold)
   const data = {
     labels: report.sessionAttendance.map((s) => `T${s.sessionNumber}`),
     datasets: [{
@@ -41,6 +43,7 @@ function TrendMini({ report }: { report: SubjectReport }) {
 export function SubjectReportCard({ report, expanded, onToggle }: {
   report: SubjectReport; expanded: boolean; onToggle: () => void;
 }) {
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
   const atRiskCount = report.studentsAtRisk.length;
   const thresholdExceeded = report.studentsAtRisk.filter((s) => s.remainingAllowed < 0).length;
   const nearLimit = atRiskCount - thresholdExceeded;
@@ -51,7 +54,9 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
       <button onClick={onToggle} className="w-full flex items-center justify-between text-left gap-4 group">
         <div className="flex items-center gap-3 min-w-0">
           <div className="p-2 bg-primary-800/90 rounded-xl flex items-center justify-center shrink-0">
-            <span className={`text-xs font-bold text-gray-700 ${theme === "dark" ? "text-primary-800" : "text-white"} `}>{report.subjectCode}</span>
+            <span className={`text-xs font-bold ${theme === "dark" ? "text-primary-700" : "text-white"}`}>
+              {report.subjectCode}
+            </span>
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName}</p>
@@ -61,7 +66,9 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden sm:flex items-center gap-3 text-center">
             <div>
-              <p className={`text-base font-bold ${report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600"}`}>{report.avgAttendancePct}%</p>
+              <p className={`text-base font-bold ${report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600"}`}>
+                {report.avgAttendancePct}%
+              </p>
               <p className="text-xs text-gray-400">prosek</p>
             </div>
             {atRiskCount > 0 && (
@@ -77,89 +84,128 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
 
       {expanded && (
         <div className="mt-5 space-y-5 border-t border-gray-100 pt-5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: "Prosečno prisustvo", value: `${report.avgAttendancePct}%`, color: report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600" },
-              { label: "Na ivici praga", value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
-              { label: "Prekoračili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
-              { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
-            ].map((kpi) => (
-              <div key={kpi.label} className="bg-gray-50 rounded-xl p-3 text-center">
-                <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
-                <p className="text-xs text-gray-400 mt-0.5 leading-tight">{kpi.label}</p>
-              </div>
-            ))}
+          {/* Tab buttons */}
+          <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+            <button
+              onClick={() => setActiveTab("overview")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+                activeTab === "overview"
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              <Eye size={14} />
+              Pregled
+            </button>
+            <button
+              onClick={() => setActiveTab("students")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+                activeTab === "students"
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              <Users size={14} />
+              Rizični studenti
+            </button>
           </div>
 
-          {report.sessionAttendance.length > 0 && (
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                Trend odziva po terminu
-                <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ 50% odziva · žuto ispod</span>
-              </p>
-              <TrendMini report={report} />
-            </div>
-          )}
-
-          {report.lowestSessions.length > 0 && (
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
-              <div className="flex flex-wrap gap-2">
-                {report.lowestSessions.map((s) => (
-                  <div key={s.sessionNumber} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
-                    <span className="text-xs font-bold text-red-600">T{s.sessionNumber}</span>
-                    <span className="text-xs text-red-400">{s.count} od {report.enrolledCount} ({s.pct}%)</span>
+          {/* Tab content */}
+          {activeTab === "overview" && (
+            <div className="space-y-5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[
+                  { label: "Prosečno prisustvo", value: `${report.avgAttendancePct}%`, color: report.avgAttendancePct >= 50 ? "text-emerald-600" : "text-amber-600" },
+                  { label: "Na ivici praga", value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
+                  { label: "Prekoračili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
+                  { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
+                ].map((kpi) => (
+                  <div key={kpi.label} className="bg-gray-50 rounded-xl p-3 text-center">
+                    <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
+                    <p className="text-xs text-gray-400 mt-0.5 leading-tight">{kpi.label}</p>
                   </div>
                 ))}
               </div>
+
+              {report.sessionAttendance.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                    Trend odziva po terminu
+                    <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ 50% odziva · žuto ispod</span>
+                  </p>
+                  <TrendMini report={report} />
+                </div>
+              )}
+
+              {report.lowestSessions.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
+                  <div className="flex flex-wrap gap-2">
+                    {report.lowestSessions.map((s) => (
+                      <div key={s.sessionNumber} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+                        <span className="text-xs font-bold text-red-600">T{s.sessionNumber}</span>
+                        <span className="text-xs text-red-400">{s.count} od {report.enrolledCount} ({s.pct}%)</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {report.studentsAtRisk.length > 0 ? (
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Studenti na ivici praga ili prekoračili</p>
-              <div className="rounded-xl border border-gray-100 overflow-hidden">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="bg-gray-50 border-b border-gray-100">
-                      <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Student</th>
-                      <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Prisustvo</th>
-                      <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-50">
-                    {report.studentsAtRisk.map((s) => {
-                      const exceeded = s.remainingAllowed < 0;
-                      const remaining = Math.max(0, s.remainingAllowed);
-                      return (
-                        <tr key={s.studentId} className="hover:bg-gray-50/70">
-                          <td className="px-4 py-2.5">
-                            <p className="font-medium text-gray-900 text-sm">{s.lastName} {s.firstName}</p>
-                            <p className="text-xs text-gray-400 font-mono">{s.smer} {s.indexNumber}/{s.enrollmentYear}</p>
-                          </td>
-                          <td className="px-3 py-2.5 text-center">
-                            <span className="text-sm font-semibold text-gray-700">{s.attended}/{s.totalSessions}</span>
-                            <p className="text-xs text-gray-400">{s.attendancePct}%</p>
-                          </td>
-                          <td className="px-3 py-2.5 text-center">
-                            {exceeded ? (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full"><Info size={10} />Prekoračio</span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full"><Alert size={10} />Još {remaining} dozvoljeno</span>
-                            )}
-                          </td>
+          {activeTab === "students" && (
+            <>
+              {report.studentsAtRisk.length > 0 ? (
+                <div>
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Studenti na ivici praga ili prekoračili</p>
+                  <div className="rounded-xl border border-gray-100 overflow-hidden">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="bg-gray-50 border-b border-gray-100">
+                          <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Student</th>
+                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Prisustvo</th>
+                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
                         </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
-              <Check size={16} />
-              Svi studenti su na pozitivnom putu — niko nije na ivici praga.
-            </div>
+                      </thead>
+                      <tbody className="divide-y divide-gray-50">
+                        {report.studentsAtRisk.map((s) => {
+                          const exceeded = s.remainingAllowed < 0;
+                          const remaining = Math.max(0, s.remainingAllowed);
+                          return (
+                            <tr key={s.studentId} className="hover:bg-gray-50/70">
+                              <td className="px-4 py-2.5">
+                                <p className="font-medium text-gray-900 text-sm">{s.lastName} {s.firstName}</p>
+                                <p className="text-xs text-gray-400 font-mono">{s.smer} {s.indexNumber}/{s.enrollmentYear}</p>
+                              </td>
+                              <td className="px-3 py-2.5 text-center">
+                                <span className="text-sm font-semibold text-gray-700">{s.attended}/{s.totalSessions}</span>
+                                <p className="text-xs text-gray-400">{s.attendancePct}%</p>
+                              </td>
+                              <td className="px-3 py-2.5 text-center">
+                                {exceeded ? (
+                                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
+                                    <Info size={10} />Prekoračio
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">
+                                    <Alert size={10} />Još {remaining} dozvoljeno
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
+                  <Check size={16} />
+                  Svi studenti su na pozitivnom putu — niko nije na ivici praga.
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

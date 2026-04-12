@@ -22,13 +22,12 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
   const labels = buckets.map((_, i) => `${i * 10}–${i * 10 + 10}%`);
   const maxBucket = Math.max(...buckets, 1);
   const p700 = getPrimary(700);
-  const p200 = getPrimary(200);
 
   return (
     <Bar
       data={{
         labels,
-        datasets: [{ label: "Studenti", data: buckets, backgroundColor: buckets.map((_, i) => (i * 10 >= 70 ? p700 : p200)), borderRadius: 6 }],
+        datasets: [{ label: "Studenti", data: buckets, backgroundColor: p700, borderRadius: 6 }],
       }}
       options={{
         responsive: true,

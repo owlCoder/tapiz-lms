@@ -9,18 +9,20 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { ComparisonBar } from "../../components/stats/ComparisonBar";
 import { DistributionChart } from "../../components/stats/DistributionChart";
-import { HeatMap } from "../../components/stats/HeatMap";
 import { KpiCard } from "../../components/stats/KpiCard";
 import { PerformerTable } from "../../components/stats/PerformerTable";
 import { StudentStatsTable } from "../../components/stats/StudentStatsTable";
 import { TrendChart } from "../../components/stats/TrendChart";
+import { CumulativeAttendanceChart } from "../../components/stats/CumulativeAttendanceChart";
+import { AbsenceSpikesChart } from "../../components/stats/AbsenceSpikesChart";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
 import { Button } from "../../components/ui/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries";
-import { BarChart, Download, Eye, Table } from "../../components/icons";
-import { Grid, GitCompare } from "../../components/icons/ActionIcons";
+import { BarChart, Download, Eye, Table, FileText, Trophy } from "../../components/icons";
+import { GitCompare } from "../../components/icons/ActionIcons";
+import { ReportsTab } from "../../components/report/ReportsTab";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -30,12 +32,12 @@ function pct(count: number, total: number) {
 
 const tabs = [
   { key: "overview", label: "Pregled", icon: Eye },
-  { key: "heatmap",  label: "Heat mapa", icon: Grid },
+  { key: "performers", label: "Najuspešniji", icon: Trophy },
   { key: "compare",  label: "Poređenje", icon: GitCompare },
 ] as const;
 type Tab = typeof tabs[number]["key"];
 
-type MainTab = "distribucija" | "detalji";
+type MainTab = "distribucija" | "detalji" | "izvestaji";
 
 export default function StatsPage() {
   const [subjectId, setSubjectId]             = useState<number | null>(null);
@@ -45,7 +47,6 @@ export default function StatsPage() {
   const [exporting, setExporting]             = useState(false);
   const { exportStats } = usePdfExport();
 
-  // Both queries fire in parallel — React Query deduplicates if already cached
   const { data: stats,  isLoading: loadingStats  } = useAttendanceStats(subjectId);
   const { data: matrix, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
   const loading = loadingStats || loadingMatrix;
@@ -71,11 +72,11 @@ export default function StatsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<BarChart size={18} className="text-primary-600 mt-1" />}
-          title="Statistike prisustva"
-          subtitle="Detaljna analiza po predmetu"
+          title="Statistike i izveštaji"
+          subtitle="Detaljna analiza prisustva po predmetu i periodični izveštaji"
           action={
             <div className="flex items-center gap-2 flex-wrap">
-              {stats && selectedSubject && (
+              {stats && selectedSubject && mainTab !== "izvestaji" && (
                 <Button variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Download size={14} />}>
                   {exporting ? "Generisanje..." : "Izvoz u PDF"}
                 </Button>
@@ -85,85 +86,103 @@ export default function StatsPage() {
           }
         />
 
-        {!subjectId && (
-          <div className="text-center text-gray-400 py-16 card">
-            <BarChart size={40} className="mx-auto mb-3 opacity-30" />
-            Odaberite predmet da vidite statistike
-          </div>
-        )}
+        {/* Main tabs */}
+        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+          <button
+            onClick={() => setMainTab("distribucija")}
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+              mainTab === "distribucija"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            <BarChart size={14} />
+            Trendovi
+          </button>
+          <button
+            onClick={() => setMainTab("detalji")}
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+              mainTab === "detalji"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            <Table size={14} />
+            Detalji
+          </button>
+          <button
+            onClick={() => setMainTab("izvestaji")}
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+              mainTab === "izvestaji"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            <FileText size={14} />
+            Izveštaji
+          </button>
+        </div>
 
-        {subjectId && loading && (
-          <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-            <SkeletonTable rows={6} cols={5} />
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 80} />)}
-            </div>
-            <div className="card">
-              <Skeleton className="h-4 w-32 mb-4" />
-              <div className="flex items-end gap-2 h-40">
-                {[60, 80, 45, 90, 70, 55, 85, 40, 75, 65].map((h, i) => (
-                  <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {subjectId && !loading && stats && (
+        {/* Aktuelna distribucija tab */}
+        {mainTab === "distribucija" && (
           <>
-            {/* Main tabs: Aktuelna distribucija / Detalji prisustva */}
-            <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-              <button
-                onClick={() => setMainTab("distribucija")}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                  mainTab === "distribucija"
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                <BarChart size={14} />
-                Aktuelna distribucija
-              </button>
-              <button
-                onClick={() => setMainTab("detalji")}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                  mainTab === "detalji"
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                <Table size={14} />
-                Detalji prisustva
-              </button>
-            </div>
+            {!subjectId && (
+              <div className="text-center text-gray-400 py-16 card">
+                <BarChart size={40} className="mx-auto mb-3 opacity-30" />
+                Odaberite predmet da vidite statistike
+              </div>
+            )}
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
-              <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
-              <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= (stats.totalSessions > 0 ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100) : 70) ? "text-emerald-600" : "text-amber-600"} delay={160} />
-              <KpiCard label={`U normi (≤${absenceThreshold} izost.)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
-            </div>
+            {subjectId && loading && (
+              <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+                <SkeletonTable rows={6} cols={5} />
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 80} />)}
+                </div>
+                <div className="card">
+                  <Skeleton className="h-4 w-32 mb-4" />
+                  <div className="flex items-end gap-2 h-40">
+                    {[60, 80, 45, 90, 70, 55, 85, 40, 75, 65].map((h, i) => (
+                      <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
 
-            {/* First tab: all components except StudentStatsTable */}
-            {mainTab === "distribucija" && (
+            {subjectId && !loading && stats && (
               <>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <KpiCard label="Upisanih studenata" value={matrix?.enrolledCount ?? stats.totalStudents} color="text-primary-700" delay={0} />
+                  <KpiCard label="Termina održano" value={stats.totalSessions} color="text-sky-600" delay={80} />
+                  <KpiCard label="Prosečno prisustvo" value={`${avgAttendance}%`} sub={`${stats.totalAttendances} ukupno`} color={avgAttendance >= (stats.totalSessions > 0 ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100) : 70) ? "text-emerald-600" : "text-amber-600"} delay={160} />
+                  <KpiCard label={`U normi (≤${absenceThreshold} izost.)`} value={passing} sub={`od ${stats.perStudent.length} studenata`} color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"} delay={240} />
+                </div>
+
+                {/* Sub‑tabs: Pregled, Poređenje, Najuspešniji */}
                 <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
                   {tabs.map((t) => {
                     const Icon = t.icon;
-                    return(
-                    <button key={t.key} onClick={() => setActiveTab(t.key)}
-                      className={`flex px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                        activeTab === t.key ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                      }`}>
-                      <Icon className="mt-1 mr-1" size={14} />
-                      {t.label}
-                    </button>
+                    return (
+                      <button
+                        key={t.key}
+                        onClick={() => setActiveTab(t.key)}
+                        className={`flex px-4 py-1.5 rounded-lg text-sm font-medium transition-all items-center gap-1.5 ${
+                          activeTab === t.key
+                            ? "bg-white text-gray-900 shadow-sm"
+                            : "text-gray-500 hover:text-gray-700"
+                        }`}
+                      >
+                        <Icon size={14} />
+                        {t.label}
+                      </button>
                     );
                   })}
                 </div>
 
                 {activeTab === "overview" && (
                   <div style={{ animation: "var(--animate-fade-in-up)" }} className="space-y-5">
+                    {/* First row: Trend + Distribution */}
                     {stats.perSession.length > 0 && (
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                         <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
@@ -174,21 +193,22 @@ export default function StatsPage() {
                         </div>
                       </div>
                     )}
-                    {stats.perStudent.length > 0 && <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />}
-                  </div>
-                )}
 
-                {activeTab === "heatmap" && matrix && (
-                  <div className="card" style={{ animation: "var(--animate-blur-in)" }}>
-                    <SectionTitle>Matrica prisustva — student × termin</SectionTitle>
-                    <p className="text-xs text-gray-400 mb-5">Zeleno = prisustvovao · Sivo = odsutan · % prikazan desno od svakog studenta</p>
-                    <HeatMap matrix={matrix} />
-                    {matrix.rows.length > 0 && (
-                      <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap gap-4 text-xs text-gray-500">
-                        <span className="flex items-center gap-1.5"><span className="w-4 h-4 rounded inline-block" style={{ background: "#16a34a" }} />Prisustvovao</span>
-                        <span className="flex items-center gap-1.5"><span className="w-4 h-4 rounded inline-block bg-slate-100 border border-slate-200" />Odsutan</span>
+                    {/* Second row: Cumulative + Absence spikes */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                      <div className="card">
+                        <SectionTitle>Kumulativni napredak prisustva</SectionTitle>
+                        <p className="text-xs text-gray-400 mb-4">Ukupno evidentiranih prisustava kroz termine</p>
+                        <CumulativeAttendanceChart stats={stats} />
                       </div>
-                    )}
+                      <div className="card">
+                        <SectionTitle>Neuobičajeni trend odsustva</SectionTitle>
+                        <p className="text-xs text-gray-400 mb-4">Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 30%)</p>
+                        <AbsenceSpikesChart stats={stats} thresholdPercent={30} />
+                      </div>
+                    </div>
+
+                    {/* PerformerTable removed from here – moved to its own tab */}
                   </div>
                 )}
 
@@ -198,17 +218,41 @@ export default function StatsPage() {
                     {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} absenceThreshold={absenceThreshold} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
                   </div>
                 )}
+
+                {activeTab === "performers" && (
+                  <div style={{ animation: "var(--animate-fade-in-up)" }}>
+                    {stats.perStudent.length > 0 ? (
+                      <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
+                    ) : (
+                      <div className="card text-center py-8 text-gray-400">Nema podataka o studentima.</div>
+                    )}
+                  </div>
+                )}
               </>
             )}
+          </>
+        )}
 
-            {/* Second tab: only StudentStatsTable */}
-            {mainTab === "detalji" && (
+        {/* Detalji prisustva tab */}
+        {mainTab === "detalji" && (
+          <>
+            {!subjectId && (
+              <div className="text-center text-gray-400 py-16 card">
+                <Table size={40} className="mx-auto mb-3 opacity-30" />
+                Odaberite predmet da vidite detalje prisustva
+              </div>
+            )}
+            {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
+            {subjectId && !loading && stats && (
               <div style={{ animation: "var(--animate-fade-in-up)" }}>
                 <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
               </div>
             )}
           </>
         )}
+
+        {/* Izveštaji tab */}
+        {mainTab === "izvestaji" && <ReportsTab />}
       </div>
     </Layout>
   );

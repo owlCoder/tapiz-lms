@@ -1,0 +1,79 @@
+import { useRef, useEffect } from "react";
+import { Chart, registerables } from "chart.js";
+import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
+
+Chart.register(...registerables);
+
+interface Props {
+  stats: AttendanceStats;
+  thresholdPercent?: number;
+}
+
+export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const chartRef = useRef<Chart | null>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) return;
+
+    if (!stats.perSession.length || stats.totalStudents === 0) {
+      if (chartRef.current) chartRef.current.destroy();
+      return;
+    }
+
+    const totalStudents = stats.totalStudents;
+    const sessions = stats.perSession.map(s => `Termin ${s.sessionNumber}`);
+    const absenceRates = stats.perSession.map(s => {
+      const attended = Number(s.count);
+      if (isNaN(attended)) return 0;
+      return ((totalStudents - attended) / totalStudents) * 100;
+    });
+
+    if (chartRef.current) chartRef.current.destroy();
+
+    chartRef.current = new Chart(canvasRef.current, {
+      type: "bar",
+      data: {
+        labels: sessions,
+        datasets: [{
+          label: "Stopa odsustva (%)",
+          data: absenceRates,
+          backgroundColor: absenceRates.map(rate =>
+            rate > thresholdPercent ? "rgba(239, 68, 68, 0.7)" : "rgba(59, 130, 246, 0.5)"
+          ),
+          borderColor: absenceRates.map(rate =>
+            rate > thresholdPercent ? "rgb(239, 68, 68)" : "rgb(59, 130, 246)"
+          ),
+          borderWidth: 1,
+          borderRadius: 4,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const raw = ctx.raw as number;
+                if (isNaN(raw)) return "Nema podataka";
+                return `${raw.toFixed(1)}% odsutnih (${Math.round((raw / 100) * totalStudents)} studenta)`;
+              },
+            },
+          },
+          legend: { position: "top" },
+        },
+        scales: {
+          y: { title: { display: true, text: "Odsustva (%)" }, min: 0, max: 100, ticks: { callback: (val) => `${val}%` } },
+        },
+      },
+    });
+
+    return () => chartRef.current?.destroy();
+  }, [stats, thresholdPercent]);
+
+  if (!stats.perSession.length) return <p className="text-gray-400 text-sm text-center py-8">Nema podataka o terminima.</p>;
+  if (stats.totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata.</p>;
+
+  return <canvas ref={canvasRef} height={250} className="w-full" />;
+}

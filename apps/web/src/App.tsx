@@ -21,7 +21,6 @@ const AttendancesPage = lazy(() => import("./pages/assistant/AttendancesPage"));
 const StatsPage       = lazy(() => import("./pages/assistant/StatsPage"));
 const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
-const ReportPage      = lazy(() => import("./pages/assistant/ReportPage"));
 const FormsPage       = lazy(() => import("./pages/assistant/FormsPage"));
 
 // Public
@@ -64,7 +63,6 @@ export default function App() {
         <Route path="/assistant/attendances"  element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
         <Route path="/assistant/stats"        element={<ProtectedRoute requiredRole="assistant"><StatsPage /></ProtectedRoute>} />
         <Route path="/assistant/score-sheets" element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
-        <Route path="/assistant/reports"      element={<ProtectedRoute requiredRole="assistant"><ReportPage /></ProtectedRoute>} />
         <Route path="/assistant/qr"           element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
         <Route path="/assistant/forms"        element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />
 

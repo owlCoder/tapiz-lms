@@ -30,9 +30,8 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
     { label: "Predmeti", to: "/assistant/subjects", icon: Icons.book },
     { label: "Termini", to: "/assistant/sessions", icon: Icons.calendar },
     { label: "Prisustva", to: "/assistant/attendances", icon: Icons.checkSquare },
-    { label: "Statistike", to: "/assistant/stats", icon: Icons.barChart },
+    { label: "Analitika", to: "/assistant/stats", icon: Icons.barChart },
     { label: "Tabele", to: "/assistant/score-sheets", icon: Icons.table },
-    { label: "Izveštaji", to: "/assistant/reports", icon: Icons.report },
     { label: "Forme", to: "/assistant/forms", icon: Icons.formIcon },
     { label: "QR Kod", to: "/assistant/qr", icon: Icons.qrCode },
   ];
