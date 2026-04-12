@@ -6,6 +6,7 @@ export interface SheetColumnView {
   type: ColumnType;
   maxPoints: number | null;
   position: number;
+  formula: string | null;
 }
 
 export interface SheetRowView {

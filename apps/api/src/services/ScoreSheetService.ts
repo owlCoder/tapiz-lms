@@ -66,7 +66,7 @@ export class ScoreSheetService implements IScoreSheetService {
 
     const visibleColumns: SheetColumnView[] = sheet.columns
       .filter((c) => !c.isHidden)
-      .map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position }));
+      .map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position, formula: c.formula }));
 
     const computedCells = studentRow
       ? this.buildComputedCells(studentRow.cells, sheet.columns)
@@ -118,7 +118,7 @@ export class ScoreSheetService implements IScoreSheetService {
       name: sheet.name,
       academicYear: sheet.academicYear,
       subject: { id: sheet.subject.id, name: sheet.subject.name, code: sheet.subject.code },
-      columns: sheet.columns.map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position })),
+      columns: sheet.columns.map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, position: c.position, formula: c.formula })),
       rows,
     });
   }
