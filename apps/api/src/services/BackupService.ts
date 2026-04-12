@@ -28,15 +28,11 @@ export class BackupService implements IBackupService {
         return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
       }
 
-      // ── 1. Subject ──────────────────────────────────────────────────────────
       const subjectRepo = this.dataSource.getRepository(Subject);
-      const subject = await subjectRepo.findOne({
-        where: { id: subjectId },
-        relations: ["assistant"],
-      });
+      const subject = await subjectRepo.findOne({ where: { id: subjectId }, relations: ["assistant"] });
       if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-      // ── 2. Enrolled students (single query) ─────────────────────────────────
+      // Load enrolled students
       const ssRepo = this.dataSource.getRepository(StudentSubject);
       const enrollments = await ssRepo.find({
         where: { subject: { id: subjectId } },
@@ -53,141 +49,90 @@ export class BackupService implements IBackupService {
         enrollmentYear: e.student.enrollmentYear,
       }));
 
-      // ── 3. Sessions + all attendances (2 queries, no loop) ──────────────────
+      // Load sessions with attendances
       const sessionRepo = this.dataSource.getRepository(Session);
       const sessions = await sessionRepo.find({
         where: { subject: { id: subjectId } },
         order: { sessionNumber: "ASC" },
       });
 
-      const sessionIds = sessions.map((s) => s.id);
-
-      // Fetch ALL attendances for all sessions in one query
       const attendanceRepo = this.dataSource.getRepository(Attendance);
-      const allAttendances =
-        sessionIds.length > 0
-          ? await attendanceRepo
-              .createQueryBuilder("a")
-              .leftJoinAndSelect("a.student", "student")
-              .where("a.session_id IN (:...sessionIds)", { sessionIds })
-              .orderBy("a.recordedAt", "ASC")
-              .getMany()
-          : [];
+      const sessionsData = await Promise.all(
+        sessions.map(async (session) => {
+          const attendances = await attendanceRepo.find({
+            where: { session: { id: session.id } },
+            relations: ["student"],
+            order: { recordedAt: "ASC" },
+          });
+          return {
+            sessionNumber: session.sessionNumber,
+            createdAt: session.createdAt.toISOString(),
+            attendances: attendances.map((a) => ({
+              studentId: a.student.id,
+              recordedAt: a.recordedAt.toISOString(),
+            })),
+          };
+        }),
+      );
 
-      // Group attendances by session id
-      const attendancesBySession = new Map<number, typeof allAttendances>();
-      for (const att of allAttendances) {
-        const sid = (att.session as unknown as { id: number }).id ?? (att as any).sessionId;
-        if (!attendancesBySession.has(sid)) attendancesBySession.set(sid, []);
-        attendancesBySession.get(sid)!.push(att);
-      }
-
-      const sessionsData = sessions.map((session) => ({
-        sessionNumber: session.sessionNumber,
-        createdAt: session.createdAt.toISOString(),
-        attendances: (attendancesBySession.get(session.id) ?? []).map((a) => ({
-          studentId: a.student.id,
-          recordedAt: a.recordedAt.toISOString(),
-        })),
-      }));
-
-      // ── 4. Score sheets + all columns, rows, cells (4 queries, no loops) ────
+      // Load score sheets
       const sheetRepo = this.dataSource.getRepository(ScoreSheet);
+      const colRepo = this.dataSource.getRepository(ScoreColumn);
+      const rowRepo = this.dataSource.getRepository(ScoreRow);
+      const cellRepo = this.dataSource.getRepository(ScoreCell);
+
       const sheets = await sheetRepo.find({
         where: { subject: { id: subjectId } },
         order: { createdAt: "ASC" },
       });
 
-      const sheetIds = sheets.map((s) => s.id);
+      const scoreSheetsData = await Promise.all(
+        sheets.map(async (sheet) => {
+          const columns = await colRepo.find({
+            where: { sheet: { id: sheet.id } },
+            order: { position: "ASC" },
+          });
+          const rows = await rowRepo.find({
+            where: { sheet: { id: sheet.id } },
+            order: { position: "ASC" },
+          });
 
-      const colRepo = this.dataSource.getRepository(ScoreColumn);
-      const rowRepo = this.dataSource.getRepository(ScoreRow);
-      const cellRepo = this.dataSource.getRepository(ScoreCell);
+          const rowsData = await Promise.all(
+            rows.map(async (row, rowIdx) => {
+              const cells = await cellRepo.find({
+                where: { row: { id: row.id } },
+                relations: ["column"],
+              });
+              return {
+                position: row.position,
+                studentId: row.studentId,
+                studentName: row.studentName,
+                indexNumber: row.indexNumber,
+                transferredFromYear: row.transferredFromYear,
+                cells: cells.map((c) => ({
+                  columnIndex: columns.findIndex((col) => col.id === c.column.id),
+                  value: c.value,
+                })),
+              };
+            }),
+          );
 
-      const [allColumns, allRows] = await Promise.all([
-        sheetIds.length > 0
-          ? colRepo
-              .createQueryBuilder("c")
-              .where("c.sheet_id IN (:...sheetIds)", { sheetIds })
-              .orderBy("c.position", "ASC")
-              .getMany()
-          : Promise.resolve([]),
+          return {
+            name: sheet.name,
+            academicYear: sheet.academicYear,
+            columns: columns.map((c) => ({
+              name: c.name,
+              type: c.type,
+              formula: c.formula,
+              position: c.position,
+              maxPoints: c.maxPoints,
+              isHidden: c.isHidden,
+            })),
+            rows: rowsData,
+          };
+        }),
+      );
 
-        sheetIds.length > 0
-          ? rowRepo
-              .createQueryBuilder("r")
-              .where("r.sheet_id IN (:...sheetIds)", { sheetIds })
-              .orderBy("r.position", "ASC")
-              .getMany()
-          : Promise.resolve([]),
-      ]);
-
-      const rowIds = allRows.map((r) => r.id);
-      const allCells =
-        rowIds.length > 0
-          ? await cellRepo
-              .createQueryBuilder("cell")
-              .leftJoinAndSelect("cell.column", "column")
-              .where("cell.row_id IN (:...rowIds)", { rowIds })
-              .getMany()
-          : [];
-
-      // Index by sheet id
-      const columnsBySheet = new Map<number, ScoreColumn[]>();
-      for (const col of allColumns) {
-        const sid = (col.sheet as unknown as { id: number }).id ?? (col as any).sheetId;
-        if (!columnsBySheet.has(sid)) columnsBySheet.set(sid, []);
-        columnsBySheet.get(sid)!.push(col);
-      }
-
-      const rowsBySheet = new Map<number, ScoreRow[]>();
-      for (const row of allRows) {
-        const sid = (row.sheet as unknown as { id: number }).id ?? (row as any).sheetId;
-        if (!rowsBySheet.has(sid)) rowsBySheet.set(sid, []);
-        rowsBySheet.get(sid)!.push(row);
-      }
-
-      // Index cells by row id
-      const cellsByRow = new Map<number, ScoreCell[]>();
-      for (const cell of allCells) {
-        const rid = (cell.row as unknown as { id: number }).id ?? (cell as any).rowId;
-        if (!cellsByRow.has(rid)) cellsByRow.set(rid, []);
-        cellsByRow.get(rid)!.push(cell);
-      }
-
-      const scoreSheetsData = sheets.map((sheet) => {
-        const columns = columnsBySheet.get(sheet.id) ?? [];
-        const rows = rowsBySheet.get(sheet.id) ?? [];
-
-        return {
-          name: sheet.name,
-          academicYear: sheet.academicYear,
-          columns: columns.map((c) => ({
-            name: c.name,
-            type: c.type,
-            formula: c.formula,
-            position: c.position,
-            maxPoints: c.maxPoints,
-            isHidden: c.isHidden,
-          })),
-          rows: rows.map((row) => {
-            const cells = cellsByRow.get(row.id) ?? [];
-            return {
-              position: row.position,
-              studentId: row.studentId,
-              studentName: row.studentName,
-              indexNumber: row.indexNumber,
-              transferredFromYear: row.transferredFromYear,
-              cells: cells.map((c) => ({
-                columnIndex: columns.findIndex((col) => col.id === c.column.id),
-                value: c.value,
-              })),
-            };
-          }),
-        };
-      });
-
-      // ── 5. Assemble ─────────────────────────────────────────────────────────
       const backup: SubjectBackupDto = {
         version: 1,
         exportedAt: new Date().toISOString(),
@@ -208,22 +153,11 @@ export class BackupService implements IBackupService {
     }
   }
 
-  // ─── restoreSubject ────────────────────────────────────────────────────────
-  // Uses a single transaction so the whole restore is atomic (all-or-nothing).
-  // Sequential loops are unavoidable here (we need inserted IDs before inserting
-  // children), but we batch saves inside the transaction to keep it fast.
-
-  async restoreSubject(
-    assistantId: number,
-    subjectId: number,
-    backup: SubjectBackupDto,
-  ): Promise<Result<RestoreResult>> {
+  async restoreSubject(assistantId: number, subjectId: number, backup: SubjectBackupDto): Promise<Result<RestoreResult>> {
     try {
+      // Validate backup structure
       if (!backup || backup.version !== 1) {
-        return Err(
-          "Nevažeći format backup fajla (verzija 1 je obavezna)",
-          StatusByCode[ErrorCode.VALIDATION],
-        );
+        return Err("Nevažeći format backup fajla (verzija 1 je obavezna)", StatusByCode[ErrorCode.VALIDATION]);
       }
 
       const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
@@ -237,183 +171,144 @@ export class BackupService implements IBackupService {
       let attendancesRestored = 0;
       let scoreSheetsRestored = 0;
 
-      await this.dataSource.transaction(async (mgr) => {
-        const subjectRepo = mgr.getRepository(Subject);
-        const studentRepo = mgr.getRepository(Student);
-        const ssRepo = mgr.getRepository(StudentSubject);
-        const sessionRepo = mgr.getRepository(Session);
-        const attendanceRepo = mgr.getRepository(Attendance);
-        const assistantRepo = mgr.getRepository(Assistant);
-        const sheetRepo = mgr.getRepository(ScoreSheet);
-        const colRepo = mgr.getRepository(ScoreColumn);
-        const rowRepo = mgr.getRepository(ScoreRow);
-        const cellRepo = mgr.getRepository(ScoreCell);
+      const subjectRepo = this.dataSource.getRepository(Subject);
+      const subject = await subjectRepo.findOne({ where: { id: subjectId }, relations: ["assistant"] });
+      if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-        // ── Subject metadata ──────────────────────────────────────────────────
-        const subject = await subjectRepo.findOne({
-          where: { id: subjectId },
-          relations: ["assistant"],
-        });
-        if (!subject) throw new Error("NOT_FOUND:Predmet nije pronađen");
+      // Update subject metadata
+      subject.name = backup.subject.name;
+      subject.code = backup.subject.code;
+      subject.absenceThreshold = backup.subject.absenceThreshold;
+      await subjectRepo.save(subject);
 
-        subject.name = backup.subject.name;
-        subject.code = backup.subject.code;
-        subject.absenceThreshold = backup.subject.absenceThreshold;
-        await subjectRepo.save(subject);
+      // Restore enrolled students (by student ID — student must already exist)
+      const studentRepo = this.dataSource.getRepository(Student);
+      const ssRepo = this.dataSource.getRepository(StudentSubject);
 
-        // ── Students: bulk-fetch by id, then fallback by indexNumber ──────────
-        const backupStudentIds = backup.enrolledStudents.map((s) => s.id);
-        const foundById = await studentRepo
-          .createQueryBuilder("s")
-          .where("s.id IN (:...ids)", { ids: backupStudentIds })
-          .getMany();
-        const byIdMap = new Map(foundById.map((s) => [s.id, s]));
+      const studentIdMap = new Map<number, number>(); // backup studentId -> actual studentId
 
-        // Fetch existing enrollments to avoid duplicate-key errors
-        const existingEnrollments = await ssRepo.find({
-          where: { subject: { id: subjectId } },
-          relations: ["student"],
-        });
-        const alreadyEnrolledIds = new Set(existingEnrollments.map((e) => e.student.id));
-
-        const studentIdMap = new Map<number, number>(); // backup id → actual id
-        const newEnrollments: StudentSubject[] = [];
-
-        for (const s of backup.enrolledStudents) {
-          let actual = byIdMap.get(s.id) ?? null;
-
-          if (!actual) {
-            actual = await studentRepo.findOneBy({ indexNumber: s.indexNumber });
-            if (!actual) {
-              warnings.push(
-                `Student ID ${s.id} (${s.firstName} ${s.lastName}) nije pronađen — preskočen`,
-              );
-              continue;
+      for (const s of backup.enrolledStudents) {
+        const student = await studentRepo.findOneBy({ id: s.id });
+        if (!student) {
+          // Try finding by indexNumber as fallback
+          const byIndex = await studentRepo.findOneBy({ indexNumber: s.indexNumber });
+          if (byIndex) {
+            studentIdMap.set(s.id, byIndex.id);
+            const existing = await ssRepo.findOne({ where: { student: { id: byIndex.id }, subject: { id: subjectId } } });
+            if (!existing) {
+              await ssRepo.save(ssRepo.create({ student: byIndex, subject }));
+              enrolledCount++;
             }
+          } else {
+            warnings.push(`Student ID ${s.id} (${s.firstName} ${s.lastName}) nije pronađen — preskočen`);
           }
-
-          studentIdMap.set(s.id, actual.id);
-
-          if (!alreadyEnrolledIds.has(actual.id)) {
-            newEnrollments.push(ssRepo.create({ student: actual, subject }));
-            alreadyEnrolledIds.add(actual.id);
-            enrolledCount++;
-          }
+          continue;
         }
-        if (newEnrollments.length) await ssRepo.save(newEnrollments);
+        studentIdMap.set(s.id, student.id);
+        const existing = await ssRepo.findOne({ where: { student: { id: student.id }, subject: { id: subjectId } } });
+        if (!existing) {
+          await ssRepo.save(ssRepo.create({ student, subject }));
+          enrolledCount++;
+        }
+      }
 
-        // ── Sessions & attendances ────────────────────────────────────────────
-        // Bulk-fetch existing sessions for this subject
-        const existingSessions = await sessionRepo.find({
-          where: { subject: { id: subjectId } },
+      // Restore sessions and attendances
+      const sessionRepo = this.dataSource.getRepository(Session);
+      const attendanceRepo = this.dataSource.getRepository(Attendance);
+
+      for (const sessionData of backup.sessions) {
+        // Check if session with this number already exists
+        let session = await sessionRepo.findOne({
+          where: { sessionNumber: sessionData.sessionNumber, subject: { id: subjectId } },
         });
-        const existingSessionMap = new Map(existingSessions.map((s) => [s.sessionNumber, s]));
 
-        for (const sessionData of backup.sessions) {
-          let session = existingSessionMap.get(sessionData.sessionNumber) ?? null;
+        if (!session) {
+          session = sessionRepo.create({
+            sessionNumber: sessionData.sessionNumber,
+            subject,
+            qrToken: `restored-${subjectId}-${sessionData.sessionNumber}-${Date.now()}`,
+            qrExpiresAt: new Date(0), // expired — cannot be used for check-in
+            isActive: false,
+            createdAt: new Date(sessionData.createdAt),
+          });
+          session = await sessionRepo.save(session);
+          sessionsRestored++;
+        }
 
-          if (!session) {
-            session = await sessionRepo.save(
-              sessionRepo.create({
-                sessionNumber: sessionData.sessionNumber,
-                subject,
-                qrToken: `restored-${subjectId}-${sessionData.sessionNumber}-${Date.now()}`,
-                qrExpiresAt: new Date(0),
-                isActive: false,
-                createdAt: new Date(sessionData.createdAt),
-              }),
-            );
-            sessionsRestored++;
-          }
+        // Restore attendances for this session
+        for (const att of sessionData.attendances) {
+          const actualStudentId = studentIdMap.get(att.studentId);
+          if (actualStudentId === undefined) continue;
 
-          if (!sessionData.attendances.length) continue;
+          const student = await studentRepo.findOneBy({ id: actualStudentId });
+          if (!student) continue;
 
-          // Fetch existing attendances for this session to skip duplicates
-          const existingAtts = await attendanceRepo
-            .createQueryBuilder("a")
-            .select("a.student_id", "sid")
-            .where("a.session_id = :sid", { sid: session.id })
-            .getRawMany<{ sid: number }>();
-          const existingAttSids = new Set(existingAtts.map((r) => r.sid));
-
-          const newAtts: Attendance[] = [];
-          for (const att of sessionData.attendances) {
-            const actualStudentId = studentIdMap.get(att.studentId);
-            if (actualStudentId === undefined || existingAttSids.has(actualStudentId)) continue;
-
-            const student = await studentRepo.findOneBy({ id: actualStudentId });
-            if (!student) continue;
-
-            newAtts.push(
-              attendanceRepo.create({
-                student,
-                session,
-                recordedAt: new Date(att.recordedAt),
-              }),
-            );
-            existingAttSids.add(actualStudentId);
+          const existing = await attendanceRepo.findOne({
+            where: { student: { id: actualStudentId }, session: { id: session.id } },
+          });
+          if (!existing) {
+            await attendanceRepo.save(attendanceRepo.create({ student, session, recordedAt: new Date(att.recordedAt) }));
             attendancesRestored++;
           }
-          if (newAtts.length) await attendanceRepo.save(newAtts);
+        }
+      }
+
+      // Restore score sheets
+      const assistantRepo = this.dataSource.getRepository(Assistant);
+      const assistant = await assistantRepo.findOneBy({ id: assistantId });
+      if (!assistant) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+      const sheetRepo = this.dataSource.getRepository(ScoreSheet);
+      const colRepo = this.dataSource.getRepository(ScoreColumn);
+      const rowRepo = this.dataSource.getRepository(ScoreRow);
+      const cellRepo = this.dataSource.getRepository(ScoreCell);
+
+      for (const sheetData of backup.scoreSheets) {
+        // Create a new sheet (don't overwrite existing — add as new)
+        const sheet = sheetRepo.create({
+          name: sheetData.name,
+          academicYear: sheetData.academicYear,
+          subject,
+          assistant,
+          isActive: true,
+        });
+        const savedSheet = await sheetRepo.save(sheet);
+        scoreSheetsRestored++;
+
+        // Create columns
+        const savedColumns: ScoreColumn[] = [];
+        for (const colData of sheetData.columns) {
+          const col = colRepo.create({
+            name: colData.name,
+            type: colData.type as "text" | "number" | "formula",
+            formula: colData.formula,
+            position: colData.position,
+            maxPoints: colData.maxPoints,
+            isHidden: colData.isHidden,
+            sheet: savedSheet,
+          });
+          savedColumns.push(await colRepo.save(col));
         }
 
-        // ── Score sheets ──────────────────────────────────────────────────────
-        const assistant = await assistantRepo.findOneBy({ id: assistantId });
-        if (!assistant) throw new Error("NOT_FOUND:Asistent nije pronađen");
+        // Create rows and cells
+        for (const rowData of sheetData.rows) {
+          const row = rowRepo.create({
+            position: rowData.position,
+            studentId: rowData.studentId !== null ? studentIdMap.get(rowData.studentId) ?? rowData.studentId : null,
+            studentName: rowData.studentName,
+            indexNumber: rowData.indexNumber,
+            transferredFromYear: rowData.transferredFromYear,
+            sheet: savedSheet,
+          });
+          const savedRow = await rowRepo.save(row);
 
-        for (const sheetData of backup.scoreSheets) {
-          const sheet = await sheetRepo.save(
-            sheetRepo.create({
-              name: sheetData.name,
-              academicYear: sheetData.academicYear,
-              subject,
-              assistant,
-              isActive: true,
-            }),
-          );
-          scoreSheetsRestored++;
-
-          // Bulk-insert columns
-          const colEntities = sheetData.columns.map((c) =>
-            colRepo.create({
-              name: c.name,
-              type: c.type as "text" | "number" | "formula",
-              formula: c.formula,
-              position: c.position,
-              maxPoints: c.maxPoints,
-              isHidden: c.isHidden,
-              sheet,
-            }),
-          );
-          const savedColumns = await colRepo.save(colEntities);
-
-          for (const rowData of sheetData.rows) {
-            const row = await rowRepo.save(
-              rowRepo.create({
-                position: rowData.position,
-                studentId:
-                  rowData.studentId !== null
-                    ? studentIdMap.get(rowData.studentId) ?? rowData.studentId
-                    : null,
-                studentName: rowData.studentName,
-                indexNumber: rowData.indexNumber,
-                transferredFromYear: rowData.transferredFromYear,
-                sheet,
-              }),
-            );
-
-            const cellEntities = rowData.cells
-              .map((c) => {
-                const col = savedColumns[c.columnIndex];
-                if (!col) return null;
-                return cellRepo.create({ row, column: col, value: c.value });
-              })
-              .filter((c): c is ScoreCell => c !== null);
-
-            if (cellEntities.length) await cellRepo.save(cellEntities);
+          for (const cellData of rowData.cells) {
+            const col = savedColumns[cellData.columnIndex];
+            if (!col) continue;
+            await cellRepo.save(cellRepo.create({ row: savedRow, column: col, value: cellData.value }));
           }
         }
-      });
+      }
 
       return Ok({
         subjectId,
@@ -423,12 +318,7 @@ export class BackupService implements IBackupService {
         scoreSheetsRestored,
         warnings,
       });
-    } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "";
-      if (msg.startsWith("NOT_FOUND:")) {
-        return Err(msg.slice(10), StatusByCode[ErrorCode.NOT_FOUND]);
-      }
-      console.error("[BackupService] restoreSubject error:", e);
+    } catch {
       return Err("Greška pri restauraciji podataka predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
