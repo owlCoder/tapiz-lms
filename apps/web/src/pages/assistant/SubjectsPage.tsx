@@ -13,14 +13,13 @@ import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
-import { BackupPanel } from "../../components/subjects/backup/BackupPanel";
 import { Button } from "../../components/ui/Button";
 import * as Icon from "../../components/icons";
 import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
 
-type PanelTab = "studenti" | "asistenti" | "backup";
+type PanelTab = "studenti" | "asistenti";
 
 export default function SubjectsPage() {
   const qc = useQueryClient();
@@ -185,7 +184,7 @@ export default function SubjectsPage() {
             ) : (
                     <div className="space-y-3">
                       <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-                        {(["studenti", "asistenti", "backup"] as PanelTab[]).map(tab => (
+                        {(["studenti", "asistenti"] as PanelTab[]).map(tab => (
                           <button
                             key={tab}
                             onClick={() => setPanelTab(tab)}
@@ -196,12 +195,10 @@ export default function SubjectsPage() {
                           >
                             {tab === "studenti" ? (
                               <Icon.Users size={14} />
-                            ) : tab === "asistenti" ? (
-                              <Icon.UserCheck size={14} />
                             ) : (
-                              <Icon.Database size={14} />
+                              <Icon.UserCheck size={14} />
                             )}
-                            {tab === "studenti" ? "Studenti" : tab === "asistenti" ? "Asistenti" : "Rezervna Kopija"}
+                            {tab === "studenti" ? "Studenti" : "Asistenti"}
                           </button>
                         ))}
                       </div>
@@ -214,10 +211,8 @@ export default function SubjectsPage() {
                     onAvailablePageChange={setAvailablePage} onEnrolledPageChange={setEnrolledPage}
                     onEnroll={handleEnroll} onEnrollBulk={handleEnrollBulk} onUnenroll={handleUnenroll}
                   />
-                ) : panelTab === "asistenti" ? (
-                  <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />
                 ) : (
-                  <BackupPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} onShowToast={showToast} />
+                  <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />
                 )}
               </div>
             )}
