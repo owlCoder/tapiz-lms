@@ -318,8 +318,7 @@ export class BackupService implements IBackupService {
         scoreSheetsRestored,
         warnings,
       });
-    } catch (e) {
-      console.error("[BackupService] restoreSubject error:", e);
+    } catch {
       return Err("Greška pri restauraciji podataka predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
