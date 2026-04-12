@@ -6,48 +6,15 @@ export function currentAcademicYear(): string {
   return now.getMonth() >= 8 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
 }
 
-export function numVal(v: string | undefined): number | null {
-  const n = parseFloat(v ?? "");
-  return isNaN(n) ? null : n;
+// ─── Formula evaluator ───────────────────────────────────────────────────────
+export function numVal(v: string | undefined): number {
+  if (v === undefined || v === null || v === "") return NaN;
+  const n = parseFloat(v);
+  return isNaN(n) ? NaN : n;
 }
 
-// ─── Formula evaluator ───────────────────────────────────────────────────────
 export function evalFormula(formula: string, colValues: Record<number, number>): number | null {
-  function evalExpr(expr: string): number {
-    expr = expr.trim();
-    if (/^SUM\s*\(/i.test(expr)) {
-      const args = getArgs(expr.slice(expr.indexOf("(") + 1));
-      return args.reduce((acc, a) => acc + evalExpr(a), 0);
-    }
-    if (/^IF\s*\(/i.test(expr)) {
-      const args = getArgs(expr.slice(expr.indexOf("(") + 1));
-      if (args.length < 3) return 0;
-      return evalCondition(args[0]) ? evalExpr(args[1]) : evalExpr(args[2]);
-    }
-    if (expr === '""' || expr === "''" || expr === "") return 0;
-    const substituted = expr.replace(/col(\d+)/gi, (_m, id) => {
-      const v = colValues[Number(id)];
-      return v !== undefined ? String(v) : "0";
-    });
-    const n = parseFloat(substituted);
-    if (!isNaN(n) && String(n) === substituted.trim()) return n;
-    try {
-      const r = new Function(`return (${substituted})`)();
-      return typeof r === "number" && isFinite(r) ? r : 0;
-    } catch { return 0; }
-  }
-
-  function evalCondition(cond: string): boolean {
-    let c = cond.trim().replace(/col(\d+)/gi, (_m, id) => {
-      const v = colValues[Number(id)];
-      return v !== undefined ? String(v) : "0";
-    });
-    c = c.replace(/<>\s*""/g, "!==0").replace(/<>\s*''/g, "!==0");
-    c = c.replace(/([^!<>=])=(?!=)/g, "$1===");
-    c = c.replace(/<>/g, "!==");
-    try { return !!new Function(`return (${c})`)(); } catch { return false; }
-  }
-
+  // Helper: parse comma‑separated arguments respecting nested parentheses
   function getArgs(src: string): string[] {
     const args: string[] = [];
     let depth = 0, cur = "";
@@ -65,10 +32,67 @@ export function evalFormula(formula: string, colValues: Record<number, number>):
     return args;
   }
 
+  // Evaluate a condition (e.g. "col6<>""") using the outer colValues
+  function evalCondition(cond: string): boolean {
+    let c = cond.trim();
+
+    // Replace colN <> "" with true/false based on isNaN()
+    c = c.replace(/col(\d+)\s*<>\s*["']{2}/gi, (_, id) => {
+      const val = colValues[Number(id)];
+      return isNaN(val) ? "false" : "true";
+    });
+
+    // Replace remaining colN with their numeric values (or NaN)
+    c = c.replace(/col(\d+)/gi, (_, id) => {
+      const val = colValues[Number(id)];
+      return isNaN(val) ? "NaN" : String(val);
+    });
+
+    // Convert <> to !== and single = to ===
+    c = c.replace(/<>/g, "!==");
+    c = c.replace(/([^!<>=])=(?!=)/g, "$1===");
+
+    try {
+      return !!new Function(`return (${c})`)();
+    } catch {
+      return false;
+    }
+  }
+
+  // Evaluate any expression (supports SUM, IF, arithmetic)
+  function evalExpr(expr: string): number {
+    expr = expr.trim();
+    if (/^SUM\s*\(/i.test(expr)) {
+      const args = getArgs(expr.slice(expr.indexOf("(") + 1));
+      return args.reduce((acc, a) => acc + evalExpr(a), 0);
+    }
+    if (/^IF\s*\(/i.test(expr)) {
+      const args = getArgs(expr.slice(expr.indexOf("(") + 1));
+      if (args.length < 3) return 0;
+      return evalCondition(args[0]) ? evalExpr(args[1]) : evalExpr(args[2]);
+    }
+    if (expr === '""' || expr === "''" || expr === "") return 0;
+    // Replace colN with actual numbers (0 for NaN) for arithmetic
+    const substituted = expr.replace(/col(\d+)/gi, (_, id) => {
+      const v = colValues[Number(id)];
+      return isNaN(v) ? "0" : String(v);
+    });
+    const n = parseFloat(substituted);
+    if (!isNaN(n) && String(n) === substituted.trim()) return n;
+    try {
+      const r = new Function(`return (${substituted})`)();
+      return typeof r === "number" && isFinite(r) ? r : 0;
+    } catch {
+      return 0;
+    }
+  }
+
   try {
     const result = evalExpr(formula.trim());
     return isFinite(result) ? result : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 export function validateFormula(formula: string, colIds: number[]): string | null {
@@ -93,8 +117,7 @@ export function applyFormulas(
   const buildColValues = () => {
     const cv: Record<number, number> = {};
     columns.forEach(c => {
-      const v = numVal(result[c.id]);
-      if (v !== null) cv[c.id] = v;
+      cv[c.id] = numVal(result[c.id]);   // always store a number (may be NaN)
     });
     return cv;
   };
