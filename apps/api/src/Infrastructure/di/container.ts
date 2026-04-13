@@ -1,10 +1,10 @@
 import { DataSource } from "typeorm";
 
-// Infrastructure adapters
+// ── Infrastructure (external adapters only) ───────────────────────────────────
 import { HttpEmailService } from "../email/HttpEmailService";
-import { TypeOrmReportQueryService } from "../report/TypeOrmReportQueryService";
 
-// Database repositories
+// ── Database layer ────────────────────────────────────────────────────────────
+import { AttendanceQueryService } from "../../Database/query-services/AttendanceQueryService";
 import { AssistantRepository } from "../../Database/repositories/AssistantRepository";
 import { AttendanceRepository } from "../../Database/repositories/AttendanceRepository";
 import { FormRepository } from "../../Database/repositories/FormRepository";
@@ -16,7 +16,7 @@ import { SubjectAssistantRepository } from "../../Database/repositories/SubjectA
 import { SubjectRepository } from "../../Database/repositories/SubjectRepository";
 import { TwoFaRepository } from "../../Database/repositories/TwoFaRepository";
 
-// Application services
+// ── Application services ──────────────────────────────────────────────────────
 import { AuthService } from "../../Application/services/AuthService";
 import { AttendanceService } from "../../Application/services/AttendanceService";
 import { FormService } from "../../Application/services/FormService";
@@ -27,7 +27,7 @@ import { SessionService } from "../../Application/services/SessionService";
 import { StudentService } from "../../Application/services/StudentService";
 import { SubjectService } from "../../Application/services/SubjectService";
 
-// Presentation router factories
+// ── Presentation router factories ─────────────────────────────────────────────
 import { createAuthRouter } from "../../Presentation/routes/authRoutes";
 import { createAttendanceRouter } from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter } from "../../Presentation/routes/assistantRoutes";
@@ -54,32 +54,34 @@ export interface AppRouters {
 }
 
 export function buildContainer(dataSource: DataSource): AppRouters {
-  // ── Infrastructure ────────────────────────────────────────────────────────
+  // ── Infrastructure (external services) ───────────────────────────────────
   const emailService = new HttpEmailService();
-  const reportQueryService = new TypeOrmReportQueryService(dataSource);
 
-  // ── Repositories ─────────────────────────────────────────────────────────
-  const assistantRepo = new AssistantRepository(dataSource);
-  const attendanceRepo = new AttendanceRepository(dataSource);
-  const formRepo = new FormRepository(dataSource);
-  const notificationRepo = new NotificationRepository(dataSource);
-  const scoreSheetRepo = new ScoreSheetRepository(dataSource);
-  const sessionRepo = new SessionRepository(dataSource);
-  const studentRepo = new StudentRepository(dataSource);
+  // ── Database: query services (raw SQL aggregations, same DB) ─────────────
+  const attendanceQueryService = new AttendanceQueryService(dataSource);
+
+  // ── Database: repositories ────────────────────────────────────────────────
+  const assistantRepo        = new AssistantRepository(dataSource);
+  const attendanceRepo       = new AttendanceRepository(dataSource);
+  const formRepo             = new FormRepository(dataSource);
+  const notificationRepo     = new NotificationRepository(dataSource);
+  const scoreSheetRepo       = new ScoreSheetRepository(dataSource);
+  const sessionRepo          = new SessionRepository(dataSource);
+  const studentRepo          = new StudentRepository(dataSource);
   const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
-  const subjectRepo = new SubjectRepository(dataSource);
-  const twoFaRepo = new TwoFaRepository(dataSource);
+  const subjectRepo          = new SubjectRepository(dataSource);
+  const twoFaRepo            = new TwoFaRepository(dataSource);
 
-  // ── Application services ─────────────────────────────────────────────────
-  const authService = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
-  const attendanceService = new AttendanceService(attendanceRepo, sessionRepo, studentRepo, subjectRepo, notificationRepo);
-  const formService = new FormService(formRepo);
+  // ── Application services ──────────────────────────────────────────────────
+  const authService         = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
+  const attendanceService   = new AttendanceService(attendanceRepo, sessionRepo, studentRepo, subjectRepo, notificationRepo);
+  const formService         = new FormService(formRepo);
   const notificationService = new NotificationService(notificationRepo);
-  const reportService = new ReportService(subjectAssistantRepo, reportQueryService);
-  const scoreSheetService = new ScoreSheetService(scoreSheetRepo, subjectAssistantRepo, subjectRepo, assistantRepo);
-  const sessionService = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
-  const studentService = new StudentService(studentRepo);
-  const subjectService = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
+  const reportService       = new ReportService(subjectAssistantRepo, attendanceQueryService);
+  const scoreSheetService   = new ScoreSheetService(scoreSheetRepo, subjectAssistantRepo, subjectRepo, assistantRepo);
+  const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
+  const studentService      = new StudentService(studentRepo);
+  const subjectService      = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
 
   // ── Routers ───────────────────────────────────────────────────────────────
   return {

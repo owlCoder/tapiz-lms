@@ -1,6 +1,6 @@
 import { Result } from "../../core/Result";
 import { Assistant } from "../../Domain/models/Assistant";
-import { AssistantProfileDto } from "../dto/AssistantProfileDto";
+import { AssistantProfileDto } from "../dto/common/AssistantProfileDto";
 
 export interface IAssistantRepository {
   findByEmail(email: string): Promise<Result<Assistant | null>>;

@@ -1,11 +1,11 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import type { IAuthService } from "../../Domain/services/IAuthService";
-import type { LoginResult } from "../../Domain/dto/LoginResult";
-import type { RegisterStudentDto } from "../../Domain/dto/RegisterStudentDto";
-import type { ChangePasswordDto } from "../../Domain/dto/ChangePasswordDto";
-import type { StudentProfileDto } from "../../Domain/dto/StudentProfileDto";
-import type { AssistantProfileDto } from "../../Domain/dto/AssistantProfileDto";
+import type { LoginResult } from "../../Domain/dto/auth/LoginResult";
+import type { RegisterStudentDto } from "../../Domain/dto/auth/RegisterStudentDto";
+import type { ChangePasswordDto } from "../../Domain/dto/auth/ChangePasswordDto";
+import type { StudentProfileDto } from "../../Domain/dto/common/StudentProfileDto";
+import type { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
 import type { IStudentRepository } from "../../Domain/repositories/IStudentRepository";
 import type { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
 import type { ITwoFaRepository } from "../../Domain/repositories/ITwoFaRepository";

@@ -2,79 +2,113 @@ import { Hono } from "hono";
 import type { IAttendanceService } from "../../Domain/services/IAttendanceService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam, intQuery } from "../middleware/params";
+import { intParam, requireBody, requireIntQuery } from "../middleware/params";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();
-  const svc = attendanceService;
 
+  // POST /scan — student scans QR code
   r.post("/scan", authenticate, authorize("student"), async (c) => {
-    const { sessionId, token } = await c.req.json();
-    if (!sessionId || !token) return sendError(c, "Neispravan QR kod", 400);
-    const result = await svc.scan(c.get("user").sub, { sessionId: parseInt(sessionId), token });
+    const body = await requireBody(c, "sessionId", "token");
+    if (!body) return c.res; // requireBody already sent 400
+
+    const result = await attendanceService.scan(c.get("user").sub, {
+      sessionId: parseInt(String(body.sessionId)),
+      token:     String(body.token),
+    });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
+  // GET /my?subjectId=N — student's own attendance
   r.get("/my", authenticate, authorize("student"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.getMyAttendance(c.get("user").sub, subjectId);
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const result = await attendanceService.getMyAttendance(c.get("user").sub, subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
+  // GET /all?subjectId=N — assistant: all attendances for a subject
   r.get("/all", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.getAllBySubject(subjectId);
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const result = await attendanceService.getAllBySubject(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
+  // GET /stats?subjectId=N
   r.get("/stats", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.getStatsBySubject(subjectId);
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const result = await attendanceService.getStatsBySubject(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
+  // GET /matrix?subjectId=N
   r.get("/matrix", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.getMatrixBySubject(subjectId);
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const result = await attendanceService.getMatrixBySubject(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
+  // POST /manual — assistant: manually record a single attendance
   r.post("/manual", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId, studentId, sessionId } = await c.req.json();
-    if (!subjectId || !studentId || !sessionId)
-      return sendError(c, "subjectId, studentId i sessionId su obavezni", 400);
-    const result = await svc.manualAdd(parseInt(subjectId), parseInt(studentId), parseInt(sessionId));
+    const body = await requireBody(c, "subjectId", "studentId", "sessionId");
+    if (!body) return c.res;
+
+    const result = await attendanceService.manualAdd(
+      parseInt(String(body.subjectId)),
+      parseInt(String(body.studentId)),
+      parseInt(String(body.sessionId)),
+    );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
 
+  // POST /manual-bulk — assistant: bulk record attendances
   r.post("/manual-bulk", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId, studentIds, sessionId } = await c.req.json();
-    if (!subjectId || !sessionId || !Array.isArray(studentIds) || studentIds.length === 0)
-      return sendError(c, "subjectId, sessionId i studentIds (niz) su obavezni", 400);
+    const body = await requireBody(c, "subjectId", "sessionId", "studentIds");
+    if (!body) return c.res;
+
+    const studentIds = body.studentIds;
+    if (!Array.isArray(studentIds) || studentIds.length === 0)
+      return sendError(c, "studentIds mora biti neprazan niz", 400);
+
+    const subjectId = parseInt(String(body.subjectId));
+    const sessionId = parseInt(String(body.sessionId));
+
     const results = await Promise.allSettled(
-      studentIds.map((id: number) => svc.manualAdd(parseInt(subjectId), id, parseInt(sessionId)))
+      studentIds.map((id: unknown) =>
+        attendanceService.manualAdd(subjectId, parseInt(String(id)), sessionId),
+      ),
     );
+
     const added = results
-      .filter(r => r.status === "fulfilled" && (r as PromiseFulfilledResult<any>).value.ok)
-      .map(r => (r as PromiseFulfilledResult<any>).value.value);
+      .filter((r) => r.status === "fulfilled" && r.value.ok)
+      .map((r) => (r as PromiseFulfilledResult<{ ok: true; value: unknown }>).value.value);
+
     const failed = results.length - added.length;
-    return c.json({ added, failed, message: `Dodato ${added.length} prisustva${failed > 0 ? `, ${failed} neuspešno` : ""}` }, 201);
+    return c.json(
+      { added, failed, message: `Dodato ${added.length} prisustva${failed > 0 ? `, ${failed} neuspešno` : ""}` },
+      201,
+    );
   });
 
+  // DELETE /:id?subjectId=N
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.manualDelete(intParam(c.req.param("id")), subjectId);
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const result = await attendanceService.manualDelete(intParam(c.req.param("id")), subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Prisustvo obrisano" });
   });

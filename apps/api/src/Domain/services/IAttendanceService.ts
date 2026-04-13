@@ -1,7 +1,7 @@
 import type { Result } from "../../core/Result";
-import type { ScanQRDto } from "../dto/ScanQRDto";
-import type { ScanResult } from "../dto/ScanResult";
-import type { AttendanceStats, AttendanceMatrix } from "../dto/AttendanceStats";
+import type { ScanQRDto } from "../dto/attendance/ScanQRDto";
+import type { ScanResult } from "../dto/attendance/ScanResult";
+import type { AttendanceStats, AttendanceMatrix } from "../dto/attendance/AttendanceStats";
 import type { Attendance } from "../../Domain/models/Attendance";
 
 export interface IAttendanceService {

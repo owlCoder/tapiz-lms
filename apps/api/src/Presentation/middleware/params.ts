@@ -1,10 +1,52 @@
-/** Parse a Hono route param (always string) to int */
+import type { Context } from "hono";
+import { sendError } from "./errorHandler";
+
+/** Parse a Hono route param (always string) to int. Returns NaN on invalid input. */
 export function intParam(p: string): number {
   return parseInt(p, 10);
 }
 
-/** Parse an optional query string value to int */
+/** Parse an optional query string value to int. Returns NaN if missing or non-numeric. */
 export function intQuery(p: string | undefined): number {
-  if (p === undefined) return NaN;
+  if (p === undefined || p === "") return NaN;
   return parseInt(p, 10);
+}
+
+/**
+ * Require a set of fields from a parsed JSON body.
+ * Returns the body typed as Record<string, unknown>, or sends a 400 and returns null.
+ *
+ * Usage:
+ *   const body = await requireBody(c, "email", "password");
+ *   if (!body) return;
+ */
+export async function requireBody<T extends string>(
+  c: Context,
+  ...fields: T[]
+): Promise<Record<T, unknown> | null> {
+  let body: Record<string, unknown>;
+  try {
+    body = await c.req.json();
+  } catch {
+    sendError(c, "Neispravan JSON", 400);
+    return null;
+  }
+  const missing = fields.filter((f) => body[f] === undefined || body[f] === null || body[f] === "");
+  if (missing.length > 0) {
+    sendError(c, `Polja su obavezna: ${missing.join(", ")}`, 400);
+    return null;
+  }
+  return body as Record<T, unknown>;
+}
+
+/**
+ * Require an integer query param. Sends 400 and returns null if missing/invalid.
+ */
+export function requireIntQuery(c: Context, name: string): number | null {
+  const val = intQuery(c.req.query(name));
+  if (isNaN(val)) {
+    sendError(c, `${name} je obavezan i mora biti broj`, 400);
+    return null;
+  }
+  return val;
 }

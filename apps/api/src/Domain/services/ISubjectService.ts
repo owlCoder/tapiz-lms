@@ -1,8 +1,8 @@
 import type { Result } from "../../core/Result";
 import type { Subject } from "../../Domain/models/Subject";
 import type { StudentSubject } from "../../Domain/models/StudentSubject";
-import type { SubjectAssistantDto } from "../dto/SubjectAssistantDto";
-import type { CreateSubjectDto } from "../dto/CreateSubjectDto";
+import type { SubjectAssistantDto } from "../dto/subject/SubjectAssistantDto";
+import type { CreateSubjectDto } from "../dto/subject/CreateSubjectDto";
 
 export interface ISubjectService {
   getAll(): Promise<Result<Subject[]>>;

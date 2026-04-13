@@ -1,6 +1,6 @@
 import { Result } from "../../core/Result";
 import { Subject } from "../../Domain/models/Subject";
-import { SubjectAssistantDto } from "../dto/SubjectAssistantDto";
+import { SubjectAssistantDto } from "../dto/subject/SubjectAssistantDto";
 
 export interface ISubjectAssistantRepository {
   hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>>;

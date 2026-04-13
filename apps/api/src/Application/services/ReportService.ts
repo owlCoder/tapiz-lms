@@ -23,7 +23,10 @@ export class ReportService implements IReportService {
   private getCached(key: string): ReportData[] | null {
     const entry = this.cache.get(key);
     if (!entry) return null;
-    if (Date.now() > entry.expiresAt) { this.cache.delete(key); return null; }
+    if (Date.now() > entry.expiresAt) {
+      this.cache.delete(key);
+      return null;
+    }
     return entry.data;
   }
 
@@ -43,54 +46,81 @@ export class ReportService implements IReportService {
     const periodStart = new Date(now.getTime() - periodDays * 24 * 60 * 60 * 1000);
 
     try {
-      const reports: ReportData[] = [];
+      // Fetch all subjects in parallel instead of sequentially
+      const reports = await Promise.all(
+        subjectsResult.value.map(async (subject) => {
+          const [rows, enrolledRows] = await Promise.all([
+            this.reportQueryService.getSessionRows(subject.id),
+            this.reportQueryService.getEnrolledRows(subject.id),
+          ]);
 
-      for (const subject of subjectsResult.value) {
-        const rows = await this.reportQueryService.getSessionRows(subject.id);
-        const enrolledRows = await this.reportQueryService.getEnrolledRows(subject.id);
+          const totalSessions  = rows.length;
+          const enrolledCount  = enrolledRows.length;
+          const maxAbsences    = subject.absenceThreshold;
 
-        const totalSessions = rows.length;
-        const enrolledCount = enrolledRows.length;
-        const maxAbsences = subject.absenceThreshold;
+          // No parseInt needed — SQL casts to int via ::int
+          const studentsAtRisk = enrolledRows
+            .map((s) => {
+              const attended         = s.attended as unknown as number;
+              const absences         = totalSessions - attended;
+              const remainingAllowed = maxAbsences - absences;
+              const attendancePct    =
+                totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
+              return {
+                studentId:       s.studentId as unknown as number,
+                firstName:       s.firstName,
+                lastName:        s.lastName,
+                indexNumber:     s.indexNumber as unknown as number,
+                smer:            s.smer,
+                enrollmentYear:  s.enrollmentYear as unknown as number,
+                attended,
+                totalSessions,
+                attendancePct,
+                remainingAllowed,
+              };
+            })
+            .filter((s) => s.remainingAllowed <= 2);
 
-        const studentsAtRisk = enrolledRows
-          .map(s => {
-            const attended = parseInt(s.attended);
-            const absences = totalSessions - attended;
-            const remainingAllowed = maxAbsences - absences;
-            const attendancePct = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
-            return {
-              studentId: parseInt(s.studentId), firstName: s.firstName, lastName: s.lastName,
-              indexNumber: parseInt(s.indexNumber), smer: s.smer, enrollmentYear: parseInt(s.enrollmentYear),
-              attended, totalSessions, attendancePct, remainingAllowed,
-            };
-          })
-          .filter(s => s.remainingAllowed <= 2);
+          const sessionAttendance = rows.map((r) => ({
+            sessionNumber: r.sessionNumber,
+            count:         r.attendanceCount as unknown as number,
+            pct:
+              enrolledCount > 0
+                ? Math.round(((r.attendanceCount as unknown as number) / enrolledCount) * 100)
+                : 0,
+            createdAt: r.sessionCreatedAt,
+          }));
 
-        const sessionAttendance = rows.map(r => ({
-          sessionNumber: r.sessionNumber,
-          count: parseInt(r.attendanceCount),
-          pct: enrolledCount > 0 ? Math.round((parseInt(r.attendanceCount) / enrolledCount) * 100) : 0,
-          createdAt: r.sessionCreatedAt,
-        }));
+          const totalAttended = enrolledRows.reduce(
+            (sum, s) => sum + (s.attended as unknown as number),
+            0,
+          );
+          const avgAttendancePct =
+            enrolledCount > 0 && totalSessions > 0
+              ? Math.round((totalAttended / (enrolledCount * totalSessions)) * 100)
+              : 0;
 
-        const avgAttendancePct =
-          enrolledCount > 0 && totalSessions > 0
-            ? Math.round((enrolledRows.reduce((sum, s) => sum + parseInt(s.attended), 0) / (enrolledCount * totalSessions)) * 100)
-            : 0;
+          const lowestSessions = [...sessionAttendance]
+            .sort((a, b) => a.pct - b.pct)
+            .slice(0, 3)
+            .map(({ sessionNumber, count, pct }) => ({ sessionNumber, count, pct }));
 
-        const lowestSessions = [...sessionAttendance]
-          .sort((a, b) => a.pct - b.pct)
-          .slice(0, 3)
-          .map(({ sessionNumber, count, pct }) => ({ sessionNumber, count, pct }));
-
-        reports.push({
-          subjectId: subject.id, subjectName: subject.name, subjectCode: subject.code,
-          absenceThreshold: subject.absenceThreshold, totalSessions, enrolledCount,
-          avgAttendancePct, studentsAtRisk, sessionAttendance, lowestSessions,
-          periodStart: periodStart.toISOString(), periodEnd: now.toISOString(),
-        });
-      }
+          return {
+            subjectId:        subject.id,
+            subjectName:      subject.name,
+            subjectCode:      subject.code,
+            absenceThreshold: subject.absenceThreshold,
+            totalSessions,
+            enrolledCount,
+            avgAttendancePct,
+            studentsAtRisk,
+            sessionAttendance,
+            lowestSessions,
+            periodStart:      periodStart.toISOString(),
+            periodEnd:        now.toISOString(),
+          } satisfies ReportData;
+        }),
+      );
 
       this.setCached(key, reports);
       return Ok(reports);

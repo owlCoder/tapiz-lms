@@ -2,7 +2,7 @@ import type { Result } from "../../core/Result";
 import type { Attendance } from "../../Domain/models/Attendance";
 import type { Student } from "../../Domain/models/Student";
 import type { Session } from "../../Domain/models/Session";
-import type { AttendanceStats, AttendanceMatrix } from "../dto/AttendanceStats";
+import { AttendanceMatrix, AttendanceStats } from "../dto/attendance/AttendanceStats";
 
 export interface IAttendanceRepository {
   findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>>;

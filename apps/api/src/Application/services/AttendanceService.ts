@@ -1,7 +1,7 @@
 import type { IAttendanceService } from "../../Domain/services/IAttendanceService";
-import type { ScanQRDto } from "../../Domain/dto/ScanQRDto";
-import type { ScanResult } from "../../Domain/dto/ScanResult";
-import type { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/AttendanceStats";
+import type { ScanQRDto } from "../../Domain/dto/attendance/ScanQRDto";
+import type { ScanResult } from "../../Domain/dto/attendance/ScanResult";
+import type { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/attendance/AttendanceStats";
 import type { IAttendanceRepository } from "../../Domain/repositories/IAttendanceRepository";
 import type { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
 import type { IStudentRepository } from "../../Domain/repositories/IStudentRepository";

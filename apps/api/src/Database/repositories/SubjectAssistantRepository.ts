@@ -5,7 +5,7 @@ import { Assistant } from "../../Domain/models/Assistant";
 import { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
-import { SubjectAssistantDto } from "../../Domain/dto/SubjectAssistantDto";
+import { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDto";
 
 export class SubjectAssistantRepository implements ISubjectAssistantRepository {
   private readonly repo: Repository<SubjectAssistant>;

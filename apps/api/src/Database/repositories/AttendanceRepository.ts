@@ -4,8 +4,8 @@ import { Student } from "../../Domain/models/Student";
 import { Session } from "../../Domain/models/Session";
 import { IAttendanceRepository } from "../../Domain/repositories/IAttendanceRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { AttendanceMatrix, AttendanceStats } from "../../Domain/dto/AttendanceStats";
 import { Result, Ok, Err } from "../../core/Result";
+import { AttendanceMatrix, AttendanceStats } from "../../Domain/dto/attendance/AttendanceStats";
 
 export class AttendanceRepository implements IAttendanceRepository {
   private readonly repo: Repository<Attendance>;

@@ -1,11 +1,11 @@
 import type { ISubjectService } from "../../Domain/services/ISubjectService";
-import type { CreateSubjectDto } from "../../Domain/dto/CreateSubjectDto";
+import type { CreateSubjectDto } from "../../Domain/dto/subject/CreateSubjectDto";
 import type { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
 import type { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
 import type { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
 import type { Subject } from "../../Domain/models/Subject";
 import type { StudentSubject } from "../../Domain/models/StudentSubject";
-import type { SubjectAssistantDto } from "../../Domain/dto/SubjectAssistantDto";
+import type { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDto";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Err, Ok } from "../../core/Result";
 

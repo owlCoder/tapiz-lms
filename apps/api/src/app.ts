@@ -1,10 +1,18 @@
 import "reflect-metadata";
 import "dotenv/config";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { AppDataSource } from "./config/database";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
+
+// Loaded once at startup — no runtime FS cost per request
+const apiReferenceHtml = readFileSync(
+  join(__dirname, "Presentation/static/api-reference.html"),
+  "utf-8",
+);
 
 const app = new Hono();
 

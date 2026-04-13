@@ -3,7 +3,7 @@ import { Assistant } from "../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Ok, Err } from "../../core/Result";
-import { AssistantProfileDto } from "../../Domain/dto/AssistantProfileDto";
+import { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
 
 export class AssistantRepository implements IAssistantRepository {
   private readonly repo: Repository<Assistant>;
