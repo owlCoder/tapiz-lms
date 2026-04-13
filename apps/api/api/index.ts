@@ -9,7 +9,7 @@ import { AppDataSource } from "../src/config/database";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
 
-export const config = { runtime: "nodejs20.x" };
+export const config = { runtime: "nodejs" };
 
 const app = new Hono();
 app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
