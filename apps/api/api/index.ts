@@ -1,39 +1,60 @@
 import "reflect-metadata";
 import "dotenv/config";
-import type { IncomingMessage, ServerResponse } from "http";
-import { handle } from "@hono/node-server/vercel";
-import { app, AppDataSource } from "../src/app";
 
-// Reuse single DB init promise across Vercel serverless invocations
+import { app } from "../src/app";
+import { AppDataSource } from "../src/config/database";
+import { buildContainer } from "../src/Infrastructure/di/container";
+
 let initPromise: Promise<void> | null = null;
+let routersInitialized = false;
 
 async function ensureDb(): Promise<void> {
   if (!initPromise) {
     initPromise = AppDataSource.isInitialized
       ? Promise.resolve()
       : AppDataSource.initialize()
-          .then(() => console.log("[DB] Connected"))
+          .then(() => {
+            console.log("[DB] Connected");
+
+            if (!routersInitialized) {
+              const routers = buildContainer(AppDataSource);
+
+              app.route("/api/auth", routers.auth);
+              app.route("/api/sessions", routers.session);
+              app.route("/api/attendance", routers.attendance);
+              app.route("/api/students", routers.student);
+              app.route("/api/subjects", routers.subject);
+              app.route("/api/notifications", routers.notification);
+              app.route("/api/reports", routers.report);
+              app.route("/api/assistants", routers.assistant);
+              app.route("/api/score-sheets", routers.scoreSheet);
+              app.route("/api/forms", routers.form);
+
+              routersInitialized = true;
+            }
+          })
           .catch((err) => {
             initPromise = null;
             return Promise.reject(err);
           });
   }
+
   await initPromise;
 }
 
-const honoHandler = handle(app);
-
-export default async function vercelHandler(
-  req: IncomingMessage,
-  res: ServerResponse,
-): Promise<void> {
+export default async function handler(req: Request): Promise<Response> {
   try {
     await ensureDb();
   } catch (err) {
     console.error("[DB] Init failed:", err);
-    res.writeHead(503, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ message: "Servis privremeno nedostupan, pokušajte ponovo." }));
-    return;
+
+    return new Response(
+      JSON.stringify({
+        message: "Servis privremeno nedostupan",
+      }),
+      { status: 503 }
+    );
   }
-  return honoHandler(req, res);
+
+  return app.fetch(req);
 }
