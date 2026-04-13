@@ -86,3 +86,13 @@ export {
   TextIcon,
   FormulaIcon,
 } from "./FormsIcons";
+
+// StatusIcons
+export {
+  RefreshCw,
+  Database,
+  Activity,
+  Server,
+  Cpu,
+  HardDrive
+} from "./StatusIcons"

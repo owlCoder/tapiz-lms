@@ -4,6 +4,7 @@ import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import { Button } from "../../components/ui/Button";
 import { LogoMark, DecorativeIllustration, Alert, Mail, EyeOff, Eye, ArrowRight, Check, LockIcon } from "../../components/icons";
+import StatusBadge from "../../components/ui/StatusBadge";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
@@ -62,6 +63,7 @@ export default function LoginPage() {
   };
 
   return (
+    <>
     <div className="min-h-screen flex">
       {/* Left decorative panel */}
       <div
@@ -90,6 +92,11 @@ export default function LoginPage() {
 
       {/* Right: login form */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
+         {/* Status badge - positioned top-left */}
+          <div className="absolute top-6 right-6 z-10">
+            <StatusBadge />
+          </div>
+          
         <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3"
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
@@ -222,6 +229,7 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

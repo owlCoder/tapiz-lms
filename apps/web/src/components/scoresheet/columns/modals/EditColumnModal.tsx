@@ -5,7 +5,7 @@ import { Check, X } from "../../../icons";
 import { Button } from "../../../ui/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "./ColumnTypeSelector";
-import { BaseModal } from "./BaseModal";
+import { BaseModal } from "../../../ui/BaseModal";
 
 interface EditColumnModalProps {
   col: Column;
