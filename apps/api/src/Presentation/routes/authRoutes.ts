@@ -20,12 +20,15 @@ export function createAuthRouter(authService: IAuthService): Hono {
   });
 
   r.post("/login", async (c) => {
-    const { email, password } = await c.req.json();
-    if (!email || !password) return sendError(c, "Email i lozinka su obavezni", 400);
-    const result = await svc.login(email, password);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  const { email, password } = await c.req.json();
+  console.log("[LOGIN] received", { email });
+
+  const result = await svc.login(email, password);
+  console.log("[LOGIN] result received");
+
+  if (!result.ok) return sendError(c, result.error, result.statusCode);
+  return c.json(result.value);
+});
 
   r.post("/verify-2fa", async (c) => {
     const { email, code } = await c.req.json();
