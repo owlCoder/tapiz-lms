@@ -46,7 +46,8 @@ function ensureDb(): Promise<void> {
   return initPromise;
 }
 
-const honoHandler = handle(app);
+// handle() returns a listener — call it directly with (req, res)
+const listener = handle(app);
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
@@ -57,5 +58,5 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.end(JSON.stringify({ message: "Servis privremeno nedostupan" }));
     return;
   }
-  return honoHandler(req, res);
+  return listener(req, res);
 }
