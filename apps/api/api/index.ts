@@ -2,7 +2,7 @@ import "reflect-metadata";
 import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
-import { handle } from "@hono/node-server/vercel";
+import { getRequestListener } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { AppDataSource } from "../src/config/database";
@@ -16,6 +16,7 @@ app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
 
 let initialized = false;
 let initPromise: Promise<void> | null = null;
+let listener: ((req: IncomingMessage, res: ServerResponse) => Promise<void>) | null = null;
 
 function ensureDb(): Promise<void> {
   if (initialized) return Promise.resolve();
@@ -36,6 +37,9 @@ function ensureDb(): Promise<void> {
         app.route("/api/forms", routers.form);
         app.get("/api/health", (c) => c.json({ status: "ok" }));
         app.onError(errorHandler);
+
+        // ✅ create listener AFTER routes are registered
+        listener = getRequestListener(app.fetch);
         initialized = true;
       })
       .catch((err) => {
@@ -46,9 +50,6 @@ function ensureDb(): Promise<void> {
   return initPromise;
 }
 
-// handle() returns a listener — call it directly with (req, res)
-const listener = handle(app);
-
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     await ensureDb();
@@ -58,5 +59,5 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.end(JSON.stringify({ message: "Servis privremeno nedostupan" }));
     return;
   }
-  return listener(req, res);
+  return listener!(req, res);
 }
