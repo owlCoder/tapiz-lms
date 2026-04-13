@@ -25,7 +25,8 @@ export const MobileDrawerMenu = ({
 
   return (
     <div className="sm:hidden fixed inset-0 z-40" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
+      {/* Blur overlay – only below the header (top-14) */}
+      <div className="absolute top-14 left-0 right-0 bottom-0 bg-black/20 backdrop-blur-sm" />
       <div
         className="absolute top-14 right-0 bottom-0 w-64 bg-white shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
