@@ -21,11 +21,7 @@ export function createAuthRouter(authService: IAuthService): Hono {
 
   r.post("/login", async (c) => {
   const { email, password } = await c.req.json();
-  console.log("[LOGIN] received", { email });
-
   const result = await svc.login(email, password);
-  console.log("[LOGIN] result received");
-
   if (!result.ok) return sendError(c, result.error, result.statusCode);
   return c.json(result.value);
 });
