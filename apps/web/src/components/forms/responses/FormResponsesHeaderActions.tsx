@@ -1,4 +1,4 @@
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/forms/Button";
 import * as Icon from "../../icons";
 
 interface FormResponsesHeaderActionsProps {

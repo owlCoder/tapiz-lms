@@ -2,8 +2,7 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMySubjects, useStudents, useSubjectStudents, qk } from "../../hooks/useQueries";
 import Layout from "../../components/layout/UILayout";
-import { Toast } from "../../components/ui/Toast";
-import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
+import { Toast } from "../../components/ui/feedback/Toast";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useToast } from "../../hooks/useToast";
@@ -13,11 +12,12 @@ import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectCard } from "../../components/subjects/SubjectCard";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
-import { Button } from "../../components/ui/Button";
-import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
 import { Book, Plus, UserCheck, Users } from "../../components/icons";
+import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
+import { Button } from "../../components/ui/forms/Button";
 
 type PanelTab = "studenti" | "asistenti";
 

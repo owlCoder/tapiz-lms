@@ -1,6 +1,6 @@
 import { useStudentSheetView } from "../../hooks/useQueries";
 import { Check, NumberIcon, TextIcon, FormulaIcon, Table } from "../icons";
-import { Skeleton } from "../ui/Skeleton";
+import { Skeleton } from "../ui/feedback/Skeleton";
 import { ScoreBar } from "./ScoreBar";
 
 

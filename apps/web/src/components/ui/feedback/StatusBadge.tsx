@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import apiClient from "../../services/apiClient";
-import { Alert, CheckCircle } from "../icons";
-import { StatusModal } from "../healthcheck/StatusModal";
+import apiClient from "../../../services/apiClient";
+import { Alert, CheckCircle } from "../../icons";
+import { StatusModal } from "../../healthcheck/StatusModal";
 
 export default function StatusBadge() {
   const [healthy, setHealthy] = useState<boolean | null>(null);

@@ -1,5 +1,5 @@
 import { Check, X } from "../icons";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/forms/Button";
 
 interface Props {
   mode: "create" | "edit";

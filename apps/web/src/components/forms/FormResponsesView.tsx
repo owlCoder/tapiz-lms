@@ -5,7 +5,7 @@ import { FormResponsesData } from "../../models/forms/FormResponsesData";
 import { formService } from "../../services/formService";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../helpers/useFormExportHelper";
 import { useToast } from "../../hooks/useToast";
-import { Toast } from "../ui/Toast";
+import { Toast } from "../ui/feedback/Toast";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";

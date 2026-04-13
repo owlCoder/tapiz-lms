@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
-import { Button } from "../../components/ui/Button";
 import { LogoMark, DecorativeIllustration, Alert, Mail, EyeOff, Eye, ArrowRight, Check, LockIcon } from "../../components/icons";
-import StatusBadge from "../../components/ui/StatusBadge";
+import StatusBadge from "../../components/ui/feedback/StatusBadge";
+import { Button } from "../../components/ui/forms/Button";
 
 export default function LoginPage() {
   const [email, setEmail]       = useState("");
@@ -96,7 +96,7 @@ export default function LoginPage() {
           <div className="absolute top-6 right-6 z-10">
             <StatusBadge />
           </div>
-          
+
         <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3"
             style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>

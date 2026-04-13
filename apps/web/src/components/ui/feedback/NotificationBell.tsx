@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useNotifications } from "../../hooks/useNotifications";
-import { Bell } from "../icons";
+import { useNotifications } from "../../../hooks/useNotifications";
+import { Bell } from "../../icons";
 
 function BellIcon() {
   return (

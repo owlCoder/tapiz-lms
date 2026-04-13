@@ -1,5 +1,5 @@
 import { Search, X } from "../../components/icons";
-import { Button } from "../../components/ui/Button";
+import { Button } from "../../components/ui/forms/Button";
 
 interface AttendanceFiltersProps {
   search: string;

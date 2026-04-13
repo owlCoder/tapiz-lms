@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { Spinner } from "./components/ui/Spinner";
+import { Spinner } from "./components/ui/feedback/Spinner";
 
 // Auth
 const LoginPage    = lazy(() => import("./pages/auth/LoginPage"));

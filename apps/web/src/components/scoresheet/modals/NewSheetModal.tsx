@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { currentAcademicYear } from "../../../helpers/scoreSheetHelpers";
 import { X, Plus } from "../../icons";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/forms/Button";
 
 export function NewSheetModal({ onClose, onCreate }: {
   onClose: () => void; onCreate: (name: string, year: string) => void;

@@ -1,5 +1,5 @@
 import { Download, Repeat } from "../../icons";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/forms/Button";
 
 interface SheetActionBarProps {
   onExcelExport: () => void;

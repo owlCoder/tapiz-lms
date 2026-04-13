@@ -4,18 +4,18 @@ import { useStudents, qk } from "../../hooks/useQueries";
 import { studentService } from "../../services/studentService";
 import { authService } from "../../services/authService";
 import Layout from "../../components/layout/UILayout";
-import { Toast } from "../../components/ui/Toast";
-import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
+import { Toast } from "../../components/ui/feedback/Toast";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { StudentTable } from "../../components/students/StudentTable";
 import { EditStudentModal } from "../../components/students/EditStudentModal";
-import { Button } from "../../components/ui/Button";
 import { useToast } from "../../hooks/useToast";
-import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/Skeleton";
+import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
 import { Refresh, Users } from "../../components/icons";
+import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
+import { Button } from "../../components/ui/forms/Button";
 
 export default function StudentsPage() {
   const qc = useQueryClient();

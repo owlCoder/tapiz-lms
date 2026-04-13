@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Spinner } from "../ui/Spinner";
+import { Spinner } from "../ui/feedback/Spinner";
 
 interface Props {
   loading?: boolean;

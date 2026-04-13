@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { Button } from "../../components/ui/Button";
 import { STEPS, defaultForm, validateStep, type RegisterForm } from "../../helpers/registerHelpers";
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
 import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
+import { Button } from "../../components/ui/forms/Button";
 
 export default function RegisterPage() {
   const [step, setStep]           = useState(0);

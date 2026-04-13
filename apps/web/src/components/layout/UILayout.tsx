@@ -9,9 +9,9 @@ import { DesktopUserInfo } from "./desktop/DesktopUserInfo";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
-import { NotificationBell } from "../ui/NotificationBell";
-import { SettingsDialog } from "../ui/SettingsDialog";
+import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { SettingsDialog } from "../ui/modals/SettingsDialog";
 
 export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const { user, logout } = useAuth();

@@ -4,7 +4,7 @@ import {
   CheckCircle, RefreshCw, Cpu, HardDrive 
 } from "../icons";
 import apiClient from "../../services/apiClient";
-import { BaseModal } from "../ui/BaseModal";
+import { BaseModal } from "../ui/modals/BaseModal";
 
 // Extended interface to match new backend data
 interface HealthData {

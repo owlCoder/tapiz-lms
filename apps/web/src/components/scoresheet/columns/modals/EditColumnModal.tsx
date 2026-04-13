@@ -2,10 +2,10 @@ import { useState } from "react";
 import { validateFormula } from "../../../../helpers/scoreSheetHelpers";
 import { Column } from "../../../../models/sheet/Column";
 import { Check, X } from "../../../icons";
-import { Button } from "../../../ui/Button";
+import { Button } from "../../../ui/forms/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "./ColumnTypeSelector";
-import { BaseModal } from "../../../ui/BaseModal";
+import { BaseModal } from "../../../ui/modals/BaseModal";
 
 interface EditColumnModalProps {
   col: Column;

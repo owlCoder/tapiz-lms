@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
-import { Button } from "../ui/Button";
-import { Skeleton } from "../ui/Skeleton";
+import { Button } from "../ui/forms/Button";
+import { Skeleton } from "../ui/feedback/Skeleton";
 import { UserMinus, Plus } from "../icons";
 
 interface AssistantPanelProps {

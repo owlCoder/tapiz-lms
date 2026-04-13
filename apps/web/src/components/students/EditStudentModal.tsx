@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/forms/Button";
 import { Student } from "../../models/students/Student";
 import { Edit, X, Check } from "../icons";
 

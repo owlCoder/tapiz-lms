@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Skeleton } from "../../ui/Skeleton";
+import { Skeleton } from "../../ui/feedback/Skeleton";
 import { Info } from "../../icons";
 
 export function AboutSection() {

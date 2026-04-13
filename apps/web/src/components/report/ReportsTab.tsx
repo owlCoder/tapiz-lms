@@ -1,8 +1,7 @@
-// src/components/report/ReportsTab.tsx
 import { useState, useCallback } from "react";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "../ui/Skeleton";
+import { Skeleton } from "../ui/feedback/Skeleton";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { reportService } from "../../services/reportService";
 import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../icons";

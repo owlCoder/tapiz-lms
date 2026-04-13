@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
-import { Spinner } from "../ui/Spinner";
-import { Skeleton } from "../ui/Skeleton";
+import { Spinner } from "../ui/feedback/Spinner";
+import { Skeleton } from "../ui/feedback/Skeleton";
 import { Pagination } from "../shared/Pagination";
 import { UserPlus, UserMinus } from "../icons";
 import { useTheme } from "../../hooks/useTheme";

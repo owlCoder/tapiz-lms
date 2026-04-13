@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Spinner } from "./Spinner";
+import { Spinner } from "../feedback/Spinner";
 
 type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size    = "sm" | "md" | "lg";

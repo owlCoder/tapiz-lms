@@ -1,4 +1,4 @@
-import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
+import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import * as Icon from "../../components/icons";
 
 interface DeleteFormDialogProps {

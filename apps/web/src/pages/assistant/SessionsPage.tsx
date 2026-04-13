@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { sessionService } from "../../services/sessionService";
-import { SkeletonTable } from "../../components/ui/Skeleton";
+import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";
 import { Calendar } from "../../components/icons";
+import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 
 export default function SessionsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

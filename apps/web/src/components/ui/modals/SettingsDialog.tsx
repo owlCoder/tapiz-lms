@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { NAV_ITEMS, TITLES } from "../../constants/SettingsDialog";
-import { hoverBtn, leaveBtn } from "../../helpers/settingsDialogHelper";
-import { useTheme } from "../../hooks/useTheme";
-import { Section } from "../../types/SettingsDialog";
-import { AboutSection } from "../shared/settings/AboutSection";
-import { AccountSection } from "../shared/settings/AccountSection";
-import { AppearanceSection } from "../shared/settings/AppearanceSection";
-import { MobileNav, DesktopNav } from "../shared/settings/SettingsLeftNavbar";
-import { X } from "../icons";
+import { Section } from "../../../types/SettingsDialog";
+import { NAV_ITEMS, TITLES } from "../../../constants/SettingsDialog";
+import { hoverBtn, leaveBtn } from "../../../helpers/settingsDialogHelper";
+import { useTheme } from "../../../hooks/useTheme";
+import { X } from "../../icons";
+import { AboutSection } from "../../shared/settings/AboutSection";
+import { AccountSection } from "../../shared/settings/AccountSection";
+import { AppearanceSection } from "../../shared/settings/AppearanceSection";
+import { MobileNav, DesktopNav } from "../../shared/settings/SettingsLeftNavbar";
+
 
 interface SettingsDialogProps { 
   onClose: () => void; 

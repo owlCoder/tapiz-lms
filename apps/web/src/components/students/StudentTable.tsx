@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Student } from "../../models/students/Student";
 import { StatusBadge } from "../shared/StatusBadge";
-import { Spinner } from "../ui/Spinner";
+import { Spinner } from "../ui/feedback/Spinner";
 import { Refresh, Edit } from "../icons";
 
 const ResetIcon = () => (

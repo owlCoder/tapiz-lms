@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../shared/PageHeader";
-import { Button } from "../ui/Button";
-import { SkeletonCard, SkeletonPageHeader } from "../ui/Skeleton";
+import { Button } from "../ui/forms/Button";
+import { SkeletonCard, SkeletonPageHeader } from "../ui/feedback/Skeleton";
 import * as Icon from "../icons";
 import { Form } from "../../models/forms/Form";
 import { FormCard } from "./FormCard";

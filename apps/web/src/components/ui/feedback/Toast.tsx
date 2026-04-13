@@ -1,4 +1,4 @@
-import { Check, X } from "../icons";
+import { Check, X } from "../../icons";
 
 interface ToastProps {
   message: string;

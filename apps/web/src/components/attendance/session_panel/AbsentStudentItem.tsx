@@ -1,6 +1,6 @@
 import { Student } from "../../../models/students/Student";
 import { Plus } from "../../icons";
-import { Spinner } from "../../ui/Spinner";
+import { Spinner } from "../../ui/feedback/Spinner";
 
 interface AbsentStudentItemProps {
   student: Student;

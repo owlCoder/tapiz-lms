@@ -4,12 +4,12 @@ import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
 } from "chart.js";
-import { SubjectSelector } from "../../components/ui/SubjectSelector";
+import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import Layout from "../../components/layout/UILayout";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
-import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/Skeleton";
+import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
 import { Alert, Check } from "../../components/icons";

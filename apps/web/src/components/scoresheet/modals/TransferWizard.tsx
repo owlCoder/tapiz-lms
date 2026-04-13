@@ -4,8 +4,8 @@ import { SheetFull } from "../../../models/sheet/SheetFull";
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../../services/scoreSheetService";
 import { X, Check, ArrowRight, Repeat } from "../../icons";
-import { Button } from "../../ui/Button";
-import { Skeleton } from "../../ui/Skeleton";
+import { Button } from "../../ui/forms/Button";
+import { Skeleton } from "../../ui/feedback/Skeleton";
 
 export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
   sheet: SheetFull; allSheets: SheetSummary[]; onClose: () => void; onDone: () => void;

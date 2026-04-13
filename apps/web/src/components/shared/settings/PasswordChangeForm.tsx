@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { hoverBtn, leaveBtn } from "../../../helpers/settingsDialogHelper";
 import { authService } from "../../../services/authService";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/forms/Button";
 import { SInput, ErrBanner } from "./SettingsSection";
 import { ChevronLeft, X, Check, LockIcon } from "../../icons";
 

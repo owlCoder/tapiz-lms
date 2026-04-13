@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../../../hooks/useAuth";
-import { Skeleton } from "../../ui/Skeleton";
+import { Skeleton } from "../../ui/feedback/Skeleton";
 import { DeactivationConfirm } from "./DeactivationConfirm";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";

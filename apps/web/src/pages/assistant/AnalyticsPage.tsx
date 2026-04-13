@@ -4,12 +4,12 @@ import {
   PointElement, LineElement, Title, Tooltip, Legend, Filler,
 } from "chart.js";
 import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/SubjectSelector";
+import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { usePdfExport } from "../../hooks/usePdfExport";
-import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/Skeleton";
-import { Button } from "../../components/ui/Button";
+import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/feedback/Skeleton";
+import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries";
 import { BarChart, Download, Eye, Table, FileText, Trophy } from "../../components/icons";

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import apiClient from "../../../services/apiClient";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui/forms/Button";
 import { ErrBanner } from "./SettingsSection";
 import { Alert, Ban, X } from "../../icons";
 

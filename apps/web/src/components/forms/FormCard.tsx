@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Spinner } from "../../components/ui/Spinner";
+import { Spinner } from "../ui/feedback/Spinner";
 import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
 
