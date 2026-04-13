@@ -11,7 +11,6 @@ import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/NotificationBell";
 import { SettingsDialog } from "../ui/SettingsDialog";
-import { Analytics } from "@vercel/analytics/react";
 
 export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const { user, logout } = useAuth();
@@ -45,7 +44,6 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <Analytics />
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
 
       {/* Header */}
