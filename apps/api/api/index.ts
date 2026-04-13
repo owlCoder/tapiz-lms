@@ -76,8 +76,8 @@ function ensureDb(): Promise<void> {
             status: dbStatus === "connected" ? "healthy" : "unhealthy",
             timestamp: new Date().toISOString(),
             uptime: uptimeSeconds,
-            service: "evident-api",
-            version: process.env.npm_package_version ?? "1.0.0",
+            service: "evident-rest-api",
+            version: process.env.NPM_PACKAGE_VERSION ?? "1.0.0",
             environment: process.env.NODE_ENV ?? "development",
             node: {
               version: process.version,
