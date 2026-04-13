@@ -1,6 +1,6 @@
 {
   "name": "evident-server",
-  "version": "3.0.0",
+  "version": "3.1.9-a/b",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
