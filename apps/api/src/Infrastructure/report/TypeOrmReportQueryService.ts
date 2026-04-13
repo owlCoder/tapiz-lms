@@ -1,0 +1,35 @@
+import type { DataSource } from "typeorm";
+import type { IReportQueryService } from "../../Domain/ports/IReportQueryService";
+import type { SessionRow, EnrolledRow } from "../../Domain/dto/reports/ReportInternalDto";
+
+export class TypeOrmReportQueryService implements IReportQueryService {
+  constructor(private readonly dataSource: DataSource) {}
+
+  async getSessionRows(subjectId: number): Promise<SessionRow[]> {
+    return this.dataSource.query<SessionRow[]>(
+      `SELECT se.id AS "sessionId", se."sessionNumber", se."createdAt" AS "sessionCreatedAt",
+              COUNT(a.id) AS "attendanceCount"
+       FROM sessions se
+       LEFT JOIN attendances a ON a.session_id = se.id
+       WHERE se.subject_id = $1
+       GROUP BY se.id, se."sessionNumber", se."createdAt"
+       ORDER BY se."sessionNumber" ASC`,
+      [subjectId],
+    );
+  }
+
+  async getEnrolledRows(subjectId: number): Promise<EnrolledRow[]> {
+    return this.dataSource.query<EnrolledRow[]>(
+      `SELECT st.id AS "studentId", st."firstName", st."lastName", st."indexNumber",
+              st."smer", st."enrollmentYear", COUNT(a.id) AS "attended"
+       FROM student_subjects ss
+       JOIN students st ON st.id = ss.student_id
+       LEFT JOIN attendances a ON a.student_id = st.id
+         AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = $1)
+       WHERE ss.subject_id = $1
+       GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+       ORDER BY COUNT(a.id) ASC`,
+      [subjectId],
+    );
+  }
+}

@@ -1,0 +1,121 @@
+import { Hono } from "hono";
+import type { IAuthService } from "../../Domain/services/IAuthService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+
+export function createAuthRouter(authService: IAuthService): Hono {
+  const r = new Hono();
+  const svc = authService;
+
+  r.post("/register", async (c) => {
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = await c.req.json();
+    if (!smer || !indexNumber || !enrollmentYear || !lastName || !firstName || !email || !password)
+      return sendError(c, "Sva polja su obavezna", 400);
+    const result = await svc.registerStudent({
+      smer, indexNumber: parseInt(indexNumber), enrollmentYear: parseInt(enrollmentYear),
+      lastName, firstName, email, password,
+    });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Registracija uspešna" }, 201);
+  });
+
+  r.post("/login", async (c) => {
+    const { email, password } = await c.req.json();
+    if (!email || !password) return sendError(c, "Email i lozinka su obavezni", 400);
+    const result = await svc.login(email, password);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/verify-2fa", async (c) => {
+    const { email, code } = await c.req.json();
+    if (!email || !code) return sendError(c, "Email i kod su obavezni", 400);
+    const result = await svc.verify2FA(email, code);
+    if (!result.ok) return sendError(c, result.error, 403);
+    return c.json(result.value);
+  });
+
+  r.get("/2fa-status", authenticate, async (c) => {
+    const user = c.get("user");
+    const result = await svc.get2FAStatus(user.sub, user.role as "assistant" | "student");
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ enabled: result.value });
+  });
+
+  r.post("/toggle-2fa", authenticate, async (c) => {
+    const { enabled } = await c.req.json();
+    if (typeof enabled !== "boolean") return sendError(c, "enabled mora biti boolean", 400);
+    const user = c.get("user");
+    const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
+  });
+
+  r.post("/seed-assistant", async (c) => {
+    const { email, password, firstName, lastName, secretKey } = await c.req.json();
+    const result = await svc.seedAssistant(email, password, firstName, lastName, secretKey);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Asistent kreiran" }, 201);
+  });
+
+  r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
+    const { studentId } = await c.req.json();
+    if (!studentId) return sendError(c, "studentId je obavezan", 400);
+    const result = await svc.resetStudentPassword(parseInt(studentId));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: result.value });
+  });
+
+  r.post("/change-password", authenticate, authorize("student"), async (c) => {
+    const { currentPassword, newPassword } = await c.req.json();
+    if (!currentPassword || !newPassword) return sendError(c, "Sva polja su obavezna", 400);
+    const result = await svc.changeStudentPassword(c.get("user").sub, { currentPassword, newPassword });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Lozinka je uspešno promenjena" });
+  });
+
+  r.post("/change-password-assistant", authenticate, authorize("assistant"), async (c) => {
+    const { currentPassword, newPassword } = await c.req.json();
+    if (!currentPassword || !newPassword) return sendError(c, "Sva polja su obavezna", 400);
+    const result = await svc.changeAssistantPassword(c.get("user").sub, { currentPassword, newPassword });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Lozinka je uspešno promenjena" });
+  });
+
+  r.get("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getAssistantProfile(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/deactivate-account", authenticate, authorize("assistant"), async (c) => {
+    const { password } = await c.req.json();
+    if (!password) return sendError(c, "Lozinka je obavezna", 400);
+    const result = await svc.deactivateAssistant(c.get("user").sub, password);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Nalog je deaktiviran" });
+  });
+
+  r.get("/student-profile", authenticate, authorize("student"), async (c) => {
+    const result = await svc.getStudentProfile(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/deactivate-student-account", authenticate, authorize("student"), async (c) => {
+    const { password } = await c.req.json();
+    if (!password) return sendError(c, "Lozinka je obavezna", 400);
+    const result = await svc.deactivateStudent(c.get("user").sub, password);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Nalog je deaktiviran" });
+  });
+
+  r.post("/refresh", authenticate, async (c) => {
+    const user = c.get("user");
+    const result = await svc.refreshToken(user.sub, user.role as "assistant" | "student");
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  return r;
+}

@@ -1,0 +1,23 @@
+import { Hono } from "hono";
+import type { IReportService } from "../../Domain/services/IReportService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+
+export function createReportRouter(reportService: IReportService): Hono {
+  const r = new Hono();
+  const svc = reportService;
+
+  r.get("/weekly", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.buildReport(c.get("user").sub, 7);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ period: "weekly", reports: result.value });
+  });
+
+  r.get("/monthly", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.buildReport(c.get("user").sub, 30);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ period: "monthly", reports: result.value });
+  });
+
+  return r;
+}

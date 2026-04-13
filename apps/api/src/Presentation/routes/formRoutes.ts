@@ -1,0 +1,68 @@
+import { Hono } from "hono";
+import type { IFormService } from "../../Domain/services/IFormService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { intParam } from "../middleware/params";
+
+export function createFormRouter(formService: IFormService): Hono {
+  const r = new Hono();
+  const svc = formService;
+
+  r.get("/", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.listByAssistant(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/", authenticate, authorize("assistant"), async (c) => {
+    const { title, description, questions } = await c.req.json();
+    if (!title) return sendError(c, "Naslov je obavezan", 400);
+    const result = await svc.create(c.get("user").sub, { title, description, questions });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
+  // Public routes before authenticated /:id routes
+  r.get("/public/:token", async (c) => {
+    const result = await svc.getPublicForm(c.req.param("token"));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/public/:token/submit", async (c) => {
+    const { answers } = await c.req.json();
+    if (!answers || typeof answers !== "object") return sendError(c, "Odgovori su obavezni", 400);
+    const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim()
+      ?? null;
+    const result = await svc.submitResponse(c.req.param("token"), answers, ip);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Odgovor je sačuvan" }, 201);
+  });
+
+  r.get("/:id", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getById(intParam(c.req.param("id")), c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.put("/:id", authenticate, authorize("assistant"), async (c) => {
+    const { title, description, questions, isActive } = await c.req.json();
+    const result = await svc.update(intParam(c.req.param("id")), c.get("user").sub, { title, description, questions, isActive });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Forma ažurirana" });
+  });
+
+  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.delete(intParam(c.req.param("id")), c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Forma obrisana" });
+  });
+
+  r.get("/:id/responses", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getResponses(intParam(c.req.param("id")), c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  return r;
+}

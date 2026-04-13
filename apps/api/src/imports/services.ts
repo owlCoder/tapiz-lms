@@ -1,9 +1,0 @@
-export { AuthService } from "../services/AuthService";
-export { SubjectService } from "../services/SubjectService";
-export { SessionService } from "../services/SessionService";
-export { AttendanceService } from "../services/AttendanceService";
-export { StudentService } from "../services/StudentService";
-export { NotificationService } from "../services/NotificationService";
-export { ScoreSheetService } from "../services/ScoreSheetService";
-export { FormService } from "../services/FormService";
-export { ReportService } from "../services/ReportService";

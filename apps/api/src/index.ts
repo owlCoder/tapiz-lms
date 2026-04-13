@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import "dotenv/config";
+import { serve } from "@hono/node-server";
 import { app, AppDataSource } from "./app";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
@@ -7,7 +8,7 @@ const PORT = parseInt(process.env.PORT ?? "3001", 10);
 AppDataSource.initialize()
   .then(() => {
     console.log("[DB] Connected via TypeORM (PostgreSQL)");
-    app.listen(PORT, () => {
+    serve({ fetch: app.fetch, port: PORT }, () => {
       console.log(`[Server] Running at http://localhost:${PORT}/api`);
     });
   })

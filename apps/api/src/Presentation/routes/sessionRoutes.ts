@@ -1,0 +1,36 @@
+import { Hono } from "hono";
+import type { ISessionService } from "../../Domain/services/ISessionService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { intQuery } from "../middleware/params";
+
+export function createSessionRouter(sessionService: ISessionService): Hono {
+  const r = new Hono();
+  const svc = sessionService;
+
+  r.post("/generate", authenticate, authorize("assistant"), async (c) => {
+    const { sessionNumber, subjectId } = await c.req.json();
+    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const result = await svc.generateQR(c.get("user").sub, parseInt(subjectId), parseInt(sessionNumber));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/active", authenticate, authorize("assistant"), async (c) => {
+    const subjectId = intQuery(c.req.query("subjectId"));
+    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const result = await svc.getActiveBySubject(c.get("user").sub, subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/", authenticate, authorize("assistant"), async (c) => {
+    const subjectId = intQuery(c.req.query("subjectId"));
+    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const result = await svc.getAllBySubject(c.get("user").sub, subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  return r;
+}
