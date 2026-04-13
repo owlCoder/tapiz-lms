@@ -33,7 +33,41 @@ function ensureDb(): Promise<void> {
         app.route("/api/assistants", routers.assistant);
         app.route("/api/score-sheets", routers.scoreSheet);
         app.route("/api/forms", routers.form);
-        app.get("/api/health", (c) => c.json({ status: "ok" }));
+
+        app.get("/api/health", async (c) => {
+          const start = Date.now();
+          let dbStatus = "disconnected";
+          let dbLatencyMs: number | null = null;
+
+          try {
+            if (AppDataSource.isInitialized) {
+              const queryStart = Date.now();
+              await AppDataSource.query("SELECT 1");
+              dbLatencyMs = Date.now() - queryStart;
+              dbStatus = "connected";
+            } else {
+              dbStatus = "not_initialized";
+            }
+          } catch (err) {
+            dbStatus = "error";
+            console.error("[Health] DB check failed:", err);
+          }
+
+          const uptimeSeconds = process.uptime();
+
+          return c.json({
+            status: dbStatus === "connected" ? "healthy" : "unhealthy",
+            timestamp: new Date().toISOString(),
+            uptime: uptimeSeconds,
+            database: {
+              status: dbStatus,
+              latency_ms: dbLatencyMs,
+            },
+            environment: process.env.NODE_ENV ?? "development",
+            version: process.env.npm_package_version ?? "1.0.0",
+          });
+        });
+
         app.onError(errorHandler);
         initialized = true;
       })
