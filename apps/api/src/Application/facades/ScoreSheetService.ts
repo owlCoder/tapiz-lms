@@ -1,18 +1,18 @@
-import { Result } from "../../../core/Result";
-import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
-import { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
-import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
-import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
-import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { Result } from "../../core/Result";
+import { StudentSheetView, SheetFullView } from "../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import { SubjectWithSheets } from "../../Domain/dto/scoresheet/SubjectWithSheets";
+import { ScoreColumn } from "../../Domain/models/ScoreColumn";
+import { ScoreRow } from "../../Domain/models/ScoreRow";
+import { ScoreSheet } from "../../Domain/models/ScoreSheet";
+import { IScoreSheetService } from "../../Domain/services/facades/IScoreSheetService";
+import { ICellService } from "../../Domain/services/scoresheet/ICellService";
+import { IColumnService } from "../../Domain/services/scoresheet/IColumnService";
+import { IRowService } from "../../Domain/services/scoresheet/IRowService";
+import { ISheetService } from "../../Domain/services/scoresheet/ISheetService";
+import { IStudentSheetQueryService } from "../../Domain/services/scoresheet/IStudentSheetQueryService";
+import { IEnrollmentService } from "../../Domain/services/scoresheet/shared/IEnrollmentService";
+import { ITransferService } from "../../Domain/services/scoresheet/transfer/ITransferService";
 
-import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
-import { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
-import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
-import { ICellService } from "../../../Domain/services/scoresheet/ICellService";
-import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
-import { IEnrollmentService } from "../../../Domain/services/scoresheet/shared/IEnrollmentService";
-import { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
-import { IScoreSheetService } from "../../../Domain/services/facades/IScoreSheetService";
 
 export class ScoreSheetServiceFacade implements IScoreSheetService {
   constructor(

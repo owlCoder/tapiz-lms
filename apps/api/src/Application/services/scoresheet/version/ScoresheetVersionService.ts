@@ -1,11 +1,11 @@
 
-import { Result, Ok, Err } from "../../core/Result";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { ISheetVersionService } from "../../Domain/services/ISheetVersionService";
-import { SheetVersion } from "../../Domain/models/SheetVersion";
-import { ISheetVersionRepository } from "../../Domain/repositories/ISheetVersionRepository";
+import { Result, Ok, Err } from "../../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../../core/ErrorCode";
+import { IScoresheetVersionService } from "../../../../Domain/services/scoresheet/version/IScoresheetVersionService";
+import { SheetVersion } from "../../../../Domain/models/SheetVersion";
+import { ISheetVersionRepository } from "../../../../Domain/repositories/ISheetVersionRepository";
 
-export class SheetVersionService implements ISheetVersionService {
+export class ScoresheetVersionService implements IScoresheetVersionService {
   constructor(private readonly versionRepo: ISheetVersionRepository) {}
 
   async createVersion(params: {

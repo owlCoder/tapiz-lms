@@ -7,7 +7,7 @@ import type { ChangePasswordDto } from "../../Domain/dto/auth/ChangePasswordDto"
 import type { StudentProfileDto } from "../../Domain/dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
 import type { IStudentRepository } from "../../Domain/repositories/IStudentRepository";
-import type { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
+import type { IAssistantRepository } from "../../Domain/repositories/assistant/IAssistantRepository";
 import type { ITwoFaRepository } from "../../Domain/repositories/ITwoFaRepository";
 import type { IEmailService } from "../../Domain/ports/IEmailService";
 import type { JwtPayload } from "../../types";

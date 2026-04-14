@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
+import type { IAssistantRepository } from "../../Domain/repositories/assistant/IAssistantRepository";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 

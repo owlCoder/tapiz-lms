@@ -3,7 +3,7 @@ import { Err, Ok, Result } from "../../../core/Result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
-import { IAssistantRepository } from "../../../Domain/repositories/IAssistantRepository";
+import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";

@@ -1,12 +1,13 @@
 import { DataSource } from "typeorm";
 
-// ── Infrastructure (external adapters) ───────────────────────────────────
+// Infrastructure external adapters
 import { HttpEmailService } from "../email/HttpEmailService";
 
-// ── Database layer (existing + new split repositories) ───────────────────
+// Database query services
 import { AttendanceQueryService } from "../../Database/query-services/AttendanceQueryService";
-import { AssistantRepository } from "../../Database/repositories/AssistantRepository";
-import { AttendanceRepository } from "../../Database/repositories/AttendanceRepository";
+
+// Database repositories – existing
+import { AssistantRepository } from "../../Database/repositories/assistant/AssistantRepository";
 import { FormRepository } from "../../Database/repositories/FormRepository";
 import { NotificationRepository } from "../../Database/repositories/NotificationRepository";
 import { SessionRepository } from "../../Database/repositories/SessionRepository";
@@ -16,7 +17,12 @@ import { SubjectRepository } from "../../Database/repositories/SubjectRepository
 import { TwoFaRepository } from "../../Database/repositories/TwoFaRepository";
 import { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
 
-// NEW split repositories for score sheet
+// Split attendance repositories
+import { AttendanceBaseRepository } from "../../Database/repositories/attendance/AttendanceBaseRepository";
+import { AttendanceStatisticsRepository } from "../../Database/repositories/attendance/AttendanceStatisticsRepository";
+import { EnrollmentChecker } from "../../Database/repositories/student_subject/EnrollmentChecker";
+
+// Split score sheet repositories
 import { ScoreSheetBaseRepository } from "../../Database/repositories/scoresheet/ScoreSheetBaseRepository";
 import { ScoreColumnRepository } from "../../Database/repositories/scoresheet/ScoreColumnRepository";
 import { ScoreRowRepository } from "../../Database/repositories/scoresheet/ScoreRowRepository";
@@ -24,18 +30,22 @@ import { ScoreCellRepository } from "../../Database/repositories/scoresheet/Scor
 import { StudentSheetQueryRepository } from "../../Database/repositories/scoresheet/shared/StudentSheetQueryRepository";
 import { EnrollmentQueryRepository } from "../../Database/repositories/subject/EnrollmentQueryRepository";
 
-// ── Application services (old and new) ────────────────────────────────────
+// Application services – existing
 import { AuthService } from "../../Application/services/AuthService";
-import { AttendanceService } from "../../Application/services/AttendanceService";
 import { FormService } from "../../Application/services/FormService";
 import { NotificationService } from "../../Application/services/NotificationService";
 import { ReportService } from "../../Application/services/ReportService";
 import { SessionService } from "../../Application/services/SessionService";
 import { StudentService } from "../../Application/services/StudentService";
 import { SubjectService } from "../../Application/services/SubjectService";
-import { SheetVersionService } from "../../Application/services/SheetVersionService";
+import { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
 
-// New split services and facade
+// Split attendance services
+import { AttendanceCoreService } from "../../Application/services/attendance/AttendanceCoreService";
+import { AttendanceStatisticsService } from "../../Application/services/attendance/AttendanceStatisticsService";
+import { AttendanceServiceFacade } from "../../Application/facades/AttendanceService";
+
+// Split score sheet services and facade
 import { AccessHelper } from "../../Application/services/scoresheet/access_helper/AccessHelper";
 import { SheetService } from "../../Application/services/scoresheet/SheetService";
 import { ColumnService } from "../../Application/services/scoresheet/ColumnService";
@@ -44,9 +54,9 @@ import { CellService } from "../../Application/services/scoresheet/CellService";
 import { StudentSheetQueryService } from "../../Application/services/scoresheet/StudentSheetQueryService";
 import { EnrollmentService } from "../../Application/services/scoresheet/shared/EnrollmentService";
 import { TransferService } from "../../Application/services/scoresheet/transfer/TransferService";
-import { ScoreSheetServiceFacade } from "../../Application/services/facades/ScoreSheetService";
+import { ScoreSheetServiceFacade } from "../../Application/facades/ScoreSheetService";
 
-// ── Presentation router factories ─────────────────────────────────────────
+// Presentation router factories
 import { createAuthRouter } from "../../Presentation/routes/authRoutes";
 import { createAttendanceRouter } from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter } from "../../Presentation/routes/assistantRoutes";
@@ -76,18 +86,16 @@ export interface AppRouters {
 }
 
 export function buildContainer(dataSource: DataSource): AppRouters {
-  // ── Infrastructure (external services) ───────────────────────────────────
+  // Infrastructure external services
   const emailService = new HttpEmailService();
 
-  // ── Database: query services ─────────────────────────────────────────────
+  // Database query services
   const attendanceQueryService = new AttendanceQueryService(dataSource);
 
-  // ── Database: repositories (existing) ────────────────────────────────────
+  // Database repositories – existing
   const assistantRepo        = new AssistantRepository(dataSource);
-  const attendanceRepo       = new AttendanceRepository(dataSource);
   const formRepo             = new FormRepository(dataSource);
   const notificationRepo     = new NotificationRepository(dataSource);
-  // const scoreSheetRepo       = new ScoreSheetRepository(dataSource); // not used anymore
   const sessionRepo          = new SessionRepository(dataSource);
   const studentRepo          = new StudentRepository(dataSource);
   const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
@@ -95,7 +103,12 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const twoFaRepo            = new TwoFaRepository(dataSource);
   const sheetVersionRepo     = new SheetVersionRepository(dataSource);
 
-  // ── NEW split repositories for score sheet ───────────────────────────────
+  // Split attendance repositories
+  const attendanceBaseRepo   = new AttendanceBaseRepository(dataSource);
+  const attendanceStatsRepo  = new AttendanceStatisticsRepository(dataSource);
+  const enrollmentChecker    = new EnrollmentChecker(dataSource);
+
+  // Split score sheet repositories
   const sheetBaseRepo        = new ScoreSheetBaseRepository(dataSource);
   const columnRepo           = new ScoreColumnRepository(dataSource);
   const rowRepo              = new ScoreRowRepository(dataSource);
@@ -103,10 +116,25 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentSheetQueryRepo = new StudentSheetQueryRepository(dataSource);
   const enrollmentQueryRepo   = new EnrollmentQueryRepository(dataSource);
 
-  // ── Helpers ──────────────────────────────────────────────────────────────
+  // Helpers
   const accessHelper = new AccessHelper(subjectAssistantRepo);
 
-  // ── New split services (each implements its own interface) ───────────────
+  // Split attendance services
+  const attendanceCoreService = new AttendanceCoreService(
+    attendanceBaseRepo,
+    enrollmentChecker,
+    sessionRepo,
+    studentRepo,
+    subjectRepo,
+    notificationRepo,
+  );
+  const attendanceStatsService = new AttendanceStatisticsService(attendanceStatsRepo);
+  const attendanceService = new AttendanceServiceFacade(
+    attendanceCoreService,
+    attendanceStatsService,
+  );
+
+  // Split score sheet services
   const sheetService          = new SheetService(sheetBaseRepo, subjectRepo, assistantRepo, accessHelper);
   const columnService         = new ColumnService(columnRepo, sheetBaseRepo, accessHelper);
   const rowService            = new RowService(rowRepo, sheetBaseRepo, accessHelper);
@@ -114,25 +142,22 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentQueryService   = new StudentSheetQueryService(studentSheetQueryRepo, sheetBaseRepo, subjectRepo);
   const enrollmentService     = new EnrollmentService(sheetBaseRepo, rowRepo, enrollmentQueryRepo, accessHelper);
   const transferService       = new TransferService(sheetBaseRepo, cellRepo, rowRepo, accessHelper);
-
-  // ── Facade that implements the original IScoreSheetService ───────────────
   const scoreSheetService = new ScoreSheetServiceFacade(
     sheetService, columnService, rowService, cellService,
     studentQueryService, enrollmentService, transferService,
   );
 
-  // ── Other application services (unchanged) ───────────────────────────────
+  // Other application services
   const authService         = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
-  const attendanceService   = new AttendanceService(attendanceRepo, sessionRepo, studentRepo, subjectRepo, notificationRepo);
   const formService         = new FormService(formRepo);
   const notificationService = new NotificationService(notificationRepo);
   const reportService       = new ReportService(subjectAssistantRepo, attendanceQueryService);
   const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
   const studentService      = new StudentService(studentRepo);
   const subjectService      = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
-  const sheetVersionService = new SheetVersionService(sheetVersionRepo);
+  const sheetVersionService = new ScoresheetVersionService(sheetVersionRepo);
 
-  // ── Routers (using the new scoreSheetService) ────────────────────────────
+  // Routers
   return {
     auth:         createAuthRouter(authService),
     attendance:   createAttendanceRouter(attendanceService),
@@ -140,7 +165,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     form:         createFormRouter(formService),
     notification: createNotificationRouter(notificationService),
     report:       createReportRouter(reportService),
-    scoreSheet:   createScoreSheetRouter(scoreSheetService),   // <-- now uses facade
+    scoreSheet:   createScoreSheetRouter(scoreSheetService),
     session:      createSessionRouter(sessionService),
     student:      createStudentRouter(studentService),
     subject:      createSubjectRouter(subjectService),

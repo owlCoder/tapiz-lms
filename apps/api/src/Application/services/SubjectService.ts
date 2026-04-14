@@ -1,7 +1,7 @@
 import type { ISubjectService } from "../../Domain/services/ISubjectService";
 import type { CreateSubjectDto } from "../../Domain/dto/subject/CreateSubjectDto";
 import type { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
-import type { IAssistantRepository } from "../../Domain/repositories/IAssistantRepository";
+import type { IAssistantRepository } from "../../Domain/repositories/assistant/IAssistantRepository";
 import type { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
 import type { Subject } from "../../Domain/models/Subject";
 import type { StudentSubject } from "../../Domain/models/StudentSubject";

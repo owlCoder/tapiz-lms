@@ -1,0 +1,12 @@
+import { Result } from "../../../core/Result";
+import { ScanQRDto } from "../../dto/attendance/ScanQRDto";
+import { ScanResult } from "../../dto/attendance/ScanResult";
+import { Attendance } from "../../models/Attendance";
+
+export interface IAttendanceCoreService {
+  scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>>;
+  getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>>;
+  getAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;
+  manualAdd(subjectId: number, studentId: number, sessionId: number): Promise<Result<Attendance>>;
+  manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>>;
+}
