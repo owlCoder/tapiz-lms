@@ -79,7 +79,7 @@ export default function StudentsPage() {
           loading={resetting === confirmStudent.id}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
-          icon={<Refresh size={22} className="text-amber-600" />}
+          icon={<Refresh size={22} className="text-emerald-600" />}
         />
       )}
       {editStudent && (
@@ -114,7 +114,7 @@ export default function StudentsPage() {
               >
                 Osveži
               </Button>
-              <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="sm:w-64" />
+              <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="w-full" />
             </div>
           }
         />

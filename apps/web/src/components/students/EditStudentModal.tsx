@@ -187,7 +187,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             Odustani
           </Button>
           <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={14} />}>
-            Sačuvaj izmene
+            Sačuvaj&nbsp;izmene
           </Button>
         </div>
       </div>
