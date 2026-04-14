@@ -139,6 +139,7 @@ export default function AttendancesPage() {
           title="Obriši prisustvo"
           description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> biće trajno obrisano.</>}
           confirmLabel="Obriši" loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
+          danger
           icon={<Trash size={22} className="text-red-500" />}
         />
       )}
