@@ -5,7 +5,7 @@ import { ScanResult } from "../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../Domain/models/Attendance";
 import { IAttendanceCoreService } from "../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceStatisticsService } from "../../Domain/services/attendance/IAttendanceStatisticsService";
-import { IAttendanceService } from "../../Domain/services/IAttendanceService";
+import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
 export class AttendanceServiceFacade implements IAttendanceService {
   constructor(

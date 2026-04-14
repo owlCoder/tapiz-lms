@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { IAttendanceService } from "../../Domain/services/IAttendanceService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, requireBody, requireIntQuery } from "../middleware/params";
+import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();

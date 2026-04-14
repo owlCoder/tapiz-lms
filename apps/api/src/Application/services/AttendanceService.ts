@@ -1,4 +1,3 @@
-import type { IAttendanceService } from "../../Domain/services/IAttendanceService";
 import type { ScanQRDto } from "../../Domain/dto/attendance/ScanQRDto";
 import type { ScanResult } from "../../Domain/dto/attendance/ScanResult";
 import type { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/attendance/AttendanceStats";
@@ -11,6 +10,7 @@ import type { Attendance } from "../../Domain/models/Attendance";
 import type { Student } from "../../Domain/models/Student";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Err, Ok } from "../../core/Result";
+import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
 export class AttendanceService implements IAttendanceService {
   constructor(
