@@ -9,7 +9,7 @@ import type { ScoreRow } from "../../Domain/models/ScoreRow";
 import type { SheetFullView, SheetRowView, SheetColumnView, StudentSheetView } from "../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
 import { Result, Err, Ok } from "../../core/Result";
-import { evalFormula } from "../../helpers/scoresheetHelper";
+import { evalFormula } from "../../helpers/scoresheet/EvalFormulaHelper";
 
 export class ScoreSheetService implements IScoreSheetService {
   constructor(

@@ -1,4 +1,3 @@
--- Active: 1775666342570@@127.0.0.1@5432@odp_db
 -- Tabela: sheet_versions
 -- Čuva snapshote (istoriju) tabela poena.
 -- Snapshot je JSONB kolona koja sadrži kompletan SheetFull objekat
