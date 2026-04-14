@@ -70,9 +70,19 @@ export function EnrollmentPanel({
   const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false); // for "unenroll all"
   const { theme } = useTheme();
 
-  // Unique smers
-  const availableSmers = useMemo(() => [...new Set(availableStudents.map(s => s.smer))].sort(), [availableStudents]);
-  const enrolledSmers  = useMemo(() => [...new Set(enrolledStudents.map(ss => ss.student.smer))].sort(), [enrolledStudents]);
+  // Sort available students by index number (ascending)
+  const sortedAvailableStudents = useMemo(() => {
+    return [...availableStudents].sort((a, b) => a.indexNumber - b.indexNumber);
+  }, [availableStudents]);
+
+  // Sort enrolled students by student.indexNumber (ascending)
+  const sortedEnrolledStudents = useMemo(() => {
+    return [...enrolledStudents].sort((a, b) => a.student.indexNumber - b.student.indexNumber);
+  }, [enrolledStudents]);
+
+  // Unique smers (based on sorted arrays)
+  const availableSmers = useMemo(() => [...new Set(sortedAvailableStudents.map(s => s.smer))].sort(), [sortedAvailableStudents]);
+  const enrolledSmers  = useMemo(() => [...new Set(sortedEnrolledStudents.map(ss => ss.student.smer))].sort(), [sortedEnrolledStudents]);
 
   const toggleAvailableSmer = (s: string) => {
     setAvailableFilterSmers(prev => {
@@ -92,12 +102,12 @@ export function EnrollmentPanel({
   };
 
   const filteredAvailable = availableFilterSmers.size > 0
-    ? availableStudents.filter(s => availableFilterSmers.has(s.smer))
-    : availableStudents;
+    ? sortedAvailableStudents.filter(s => availableFilterSmers.has(s.smer))
+    : sortedAvailableStudents;
 
   const filteredEnrolled = enrolledFilterSmers.size > 0
-    ? enrolledStudents.filter(ss => enrolledFilterSmers.has(ss.student.smer))
-    : enrolledStudents;
+    ? sortedEnrolledStudents.filter(ss => enrolledFilterSmers.has(ss.student.smer))
+    : sortedEnrolledStudents;
 
   const availableTotalPages = Math.max(1, Math.ceil(filteredAvailable.length / STUDENTS_PER_PAGE));
   const enrolledTotalPages  = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
@@ -214,7 +224,7 @@ export function EnrollmentPanel({
               className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
             >
               {batchUnenrollLoading ? <Spinner size={12} /> : <UserMinus />}
-              <span>Ispiši sve</span>
+              <span>Ispiši&nbsp;sve</span>
             </button>
           )}
         </div>

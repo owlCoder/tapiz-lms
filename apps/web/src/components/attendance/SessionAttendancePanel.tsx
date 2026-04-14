@@ -5,11 +5,14 @@ import type { Student } from "../../models/students/Student";
 import { Tab } from "../../types/SessionAttendaceTabs";
 import { Calendar } from "../icons";
 import { SearchInput } from "../shared/SearchInput";
+import { Pagination } from "../shared/Pagination";
 import { AbsentStudentItem } from "./session_panel/AbsentStudentItem";
 import { BulkAddButton } from "./session_panel/BulkAddButton";
 import { PresentStudentItem } from "./session_panel/PresentStudentItem";
 import { SessionSelector } from "./session_panel/SessionSelector";
 import { TabButtons } from "./session_panel/TabButtons";
+
+const STUDENTS_PER_PAGE = 10;
 
 interface SessionAttendancePanelProps {
   sessions: Session[];
@@ -33,6 +36,8 @@ export function SessionAttendancePanel({
   const [search, setSearch] = useState("");
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [bulkLoading, setBulkLoading] = useState(false);
+  const [presentPage, setPresentPage] = useState(1);
+  const [absentPage, setAbsentPage] = useState(1);
 
   const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
 
@@ -41,17 +46,26 @@ export function SessionAttendancePanel({
     [attendances, selectedSessionId]
   );
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const presentStudentIds = new Set(sessionAttendances.map((a) => a.student.id));
+  // ✅ Memoize presentStudentIds to avoid recreation on every render
+  const presentStudentIds = useMemo(
+    () => new Set(sessionAttendances.map((a) => a.student.id)),
+    [sessionAttendances]
+  );
+
+  // Sort enrolled students by index number (ascending)
+  const sortedEnrolledStudents = useMemo(
+    () => [...enrolledStudents].sort((a, b) => a.indexNumber - b.indexNumber),
+    [enrolledStudents]
+  );
 
   const presentStudents = useMemo(
-    () => enrolledStudents.filter((s) => presentStudentIds.has(s.id)),
-    [enrolledStudents, presentStudentIds]
+    () => sortedEnrolledStudents.filter((s) => presentStudentIds.has(s.id)),
+    [sortedEnrolledStudents, presentStudentIds] // now stable
   );
 
   const absentStudents = useMemo(
-    () => enrolledStudents.filter((s) => !presentStudentIds.has(s.id)),
-    [enrolledStudents, presentStudentIds]
+    () => sortedEnrolledStudents.filter((s) => !presentStudentIds.has(s.id)),
+    [sortedEnrolledStudents, presentStudentIds] // now stable
   );
 
   const filterBySearch = (students: Student[]) => {
@@ -67,6 +81,19 @@ export function SessionAttendancePanel({
 
   const filteredPresent = filterBySearch(presentStudents);
   const filteredAbsent = filterBySearch(absentStudents);
+
+  // Pagination
+  const presentTotalPages = Math.max(1, Math.ceil(filteredPresent.length / STUDENTS_PER_PAGE));
+  const absentTotalPages = Math.max(1, Math.ceil(filteredAbsent.length / STUDENTS_PER_PAGE));
+
+  const paginatedPresent = filteredPresent.slice(
+    (presentPage - 1) * STUDENTS_PER_PAGE,
+    presentPage * STUDENTS_PER_PAGE
+  );
+  const paginatedAbsent = filteredAbsent.slice(
+    (absentPage - 1) * STUDENTS_PER_PAGE,
+    absentPage * STUDENTS_PER_PAGE
+  );
 
   const getAttendanceForStudent = (studentId: number) =>
     sessionAttendances.find((a) => a.student.id === studentId);
@@ -84,10 +111,10 @@ export function SessionAttendancePanel({
   };
 
   const handleAddAllAbsent = async () => {
-    if (!selectedSessionId || filteredAbsent.length === 0) return;
+    if (!selectedSessionId || paginatedAbsent.length === 0) return;
     setBulkLoading(true);
     try {
-      const ids = filteredAbsent.map((s) => s.id);
+      const ids = paginatedAbsent.map((s) => s.id);
       if (ids.length === 1) {
         await onAdd(ids[0], Number(selectedSessionId));
       } else {
@@ -96,6 +123,31 @@ export function SessionAttendancePanel({
     } finally {
       setBulkLoading(false);
     }
+  };
+
+  const resetPagination = (tab: Tab) => {
+    if (tab === "prisutni") setPresentPage(1);
+    else setAbsentPage(1);
+  };
+
+  const handleTabChange = (tab: Tab) => {
+    setActiveTab(tab);
+    setSearch("");
+    resetPagination(tab);
+  };
+
+  const handleSessionChange = (id: number | "") => {
+    setSelectedSessionId(id);
+    setActiveTab("prisutni");
+    setSearch("");
+    setPresentPage(1);
+    setAbsentPage(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPresentPage(1);
+    setAbsentPage(1);
   };
 
   if (sessions.length === 0) return null;
@@ -110,11 +162,7 @@ export function SessionAttendancePanel({
       <SessionSelector
         sessions={sessions}
         selectedSessionId={selectedSessionId}
-        onSelect={(id) => {
-          setSelectedSessionId(id);
-          setActiveTab("prisutni");
-          setSearch("");
-        }}
+        onSelect={handleSessionChange}
       />
 
       {selectedSession && (
@@ -123,53 +171,74 @@ export function SessionAttendancePanel({
             activeTab={activeTab}
             presentCount={presentStudents.length}
             absentCount={absentStudents.length}
-            onTabChange={(tab) => {
-              setActiveTab(tab);
-              setSearch("");
-            }}
+            onTabChange={handleTabChange}
           />
 
-          <SearchInput value={search} onChange={setSearch} />
+          <SearchInput value={search} onChange={handleSearchChange} />
 
-          <div className="max-h-80 overflow-y-auto border border-gray-100 rounded-lg divide-y divide-gray-500/15">
+          <div className="border border-gray-100 rounded-lg divide-y divide-gray-500/15">
             {activeTab === "prisutni" ? (
-              filteredPresent.length === 0 ? (
+              paginatedPresent.length === 0 ? (
                 <p className="text-sm text-gray-400 text-center py-6">Nema prisutnih studenata.</p>
               ) : (
-                filteredPresent.map((student) => {
-                  const attendance = getAttendanceForStudent(student.id);
-                  return (
-                    <PresentStudentItem
-                      key={student.id}
-                      student={student}
-                      attendance={attendance}
-                      onDelete={handleDelete}
-                      isLoading={loadingId === attendance?.id}
-                    />
-                  );
-                })
+                <>
+                  <div className="divide-y divide-gray-500/15">
+                    {paginatedPresent.map((student) => {
+                      const attendance = getAttendanceForStudent(student.id);
+                      return (
+                        <PresentStudentItem
+                          key={student.id}
+                          student={student}
+                          attendance={attendance}
+                          onDelete={handleDelete}
+                          isLoading={loadingId === attendance?.id}
+                        />
+                      );
+                    })}
+                  </div>
+                  {presentTotalPages > 1 && (
+                    <div className="py-3">
+                      <Pagination
+                        page={presentPage}
+                        totalPages={presentTotalPages}
+                        onChange={(p) => setPresentPage(p)}
+                      />
+                    </div>
+                  )}
+                </>
               )
             ) : (
               <>
                 <BulkAddButton
-                  count={filteredAbsent.length}
+                  count={paginatedAbsent.length}
                   onAddAll={handleAddAllAbsent}
                   isLoading={bulkLoading}
                 />
-                {filteredAbsent.length === 0 ? (
+                {paginatedAbsent.length === 0 ? (
                   <p className="text-sm text-gray-400 text-center py-6">Svi studenti su prisutni.</p>
                 ) : (
-                  <div className="divide-y divide-gray-500/15">
-                    {filteredAbsent.map((student) => (
-                      <AbsentStudentItem
-                        key={student.id}
-                        student={student}
-                        onAdd={handleAdd}
-                        isLoading={loadingId === student.id}
-                        disabled={bulkLoading}
-                      />
-                    ))}
-                  </div>
+                  <>
+                    <div className="divide-y divide-gray-500/15">
+                      {paginatedAbsent.map((student) => (
+                        <AbsentStudentItem
+                          key={student.id}
+                          student={student}
+                          onAdd={handleAdd}
+                          isLoading={loadingId === student.id}
+                          disabled={bulkLoading}
+                        />
+                      ))}
+                    </div>
+                    {absentTotalPages > 1 && (
+                      <div className="py-3">
+                        <Pagination
+                          page={absentPage}
+                          totalPages={absentTotalPages}
+                          onChange={(p) => setAbsentPage(p)}
+                        />
+                      </div>
+                    )}
+                  </>
                 )}
               </>
             )}
