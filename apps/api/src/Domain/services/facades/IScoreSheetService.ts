@@ -1,9 +1,9 @@
-import { Result } from "../../core/Result";
-import { ScoreSheet } from "../models/ScoreSheet";
-import { ScoreColumn } from "../models/ScoreColumn";
-import { ScoreRow } from "../models/ScoreRow";
-import { SubjectWithSheets } from "../dto/scoresheet/SubjectWithSheets";
-import { SheetFullView, StudentSheetView } from "../dto/scoresheet/ScoreSheetViewDto";
+import { Result } from "../../../core/Result";
+import { StudentSheetView, SheetFullView } from "../../dto/scoresheet/ScoreSheetViewDto";
+import { SubjectWithSheets } from "../../dto/scoresheet/SubjectWithSheets";
+import { ScoreColumn } from "../../models/ScoreColumn";
+import { ScoreRow } from "../../models/ScoreRow";
+import { ScoreSheet } from "../../models/ScoreSheet";
 
 export interface IScoreSheetService {
   listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>>;

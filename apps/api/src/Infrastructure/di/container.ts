@@ -44,7 +44,7 @@ import { CellService } from "../../Application/services/scoresheet/CellService";
 import { StudentSheetQueryService } from "../../Application/services/scoresheet/StudentSheetQueryService";
 import { EnrollmentService } from "../../Application/services/scoresheet/shared/EnrollmentService";
 import { TransferService } from "../../Application/services/scoresheet/transfer/TransferService";
-import { ScoreSheetServiceFacade } from "../../Application/services/facades/ScoreSheetServiceFacade";
+import { ScoreSheetServiceFacade } from "../../Application/services/facades/ScoreSheetService";
 
 // ── Presentation router factories ─────────────────────────────────────────
 import { createAuthRouter } from "../../Presentation/routes/authRoutes";

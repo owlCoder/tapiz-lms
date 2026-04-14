@@ -1,23 +1,31 @@
-import { Result } from "pg";
-import { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
-import { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import { Result } from "../../../core/Result";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
+import { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
-import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
-import { IScoreSheetService } from "../../../Domain/services/IScoreSheetService";
+
+import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
+import { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
+import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
+import { ICellService } from "../../../Domain/services/scoresheet/ICellService";
+import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
+import { IEnrollmentService } from "../../../Domain/services/scoresheet/shared/IEnrollmentService";
+import { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
+import { IScoreSheetService } from "../../../Domain/services/facades/IScoreSheetService";
 
 export class ScoreSheetServiceFacade implements IScoreSheetService {
   constructor(
-    private sheetService: ISheetService,
-    private columnService: IColumnService,
-    private rowService: IRowService,
-    private cellService: ICellService,
-    private studentQueryService: IStudentSheetQueryService,
-    private enrollmentService: IEnrollmentService,
-    private transferService: ITransferService,
+    private readonly sheetService: ISheetService,
+    private readonly columnService: IColumnService,
+    private readonly rowService: IRowService,
+    private readonly cellService: ICellService,
+    private readonly studentQueryService: IStudentSheetQueryService,
+    private readonly enrollmentService: IEnrollmentService,
+    private readonly transferService: ITransferService,
   ) {}
 
+  // Student queries
   async listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> {
     return this.studentQueryService.listSubjectsWithSheetsForStudent(studentId);
   }
@@ -26,6 +34,7 @@ export class ScoreSheetServiceFacade implements IScoreSheetService {
     return this.studentQueryService.getSheetForStudent(studentId, sheetId);
   }
 
+  // Sheet CRUD
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
     return this.sheetService.listBySubject(assistantId, subjectId);
   }
@@ -46,6 +55,7 @@ export class ScoreSheetServiceFacade implements IScoreSheetService {
     return this.sheetService.renameSheet(assistantId, sheetId, name);
   }
 
+  // Column operations
   async addColumn(
     assistantId: number, sheetId: number, name: string, type: string,
     maxPoints: number | null, formula: string | null,
@@ -68,6 +78,7 @@ export class ScoreSheetServiceFacade implements IScoreSheetService {
     return this.columnService.deleteColumn(assistantId, colId);
   }
 
+  // Row operations
   async addRow(
     assistantId: number, sheetId: number,
     studentId: number | null, studentName: string | null, indexNumber: string | null,
@@ -79,10 +90,12 @@ export class ScoreSheetServiceFacade implements IScoreSheetService {
     return this.rowService.deleteRow(assistantId, rowId);
   }
 
+  // Cell operations
   async setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> {
     return this.cellService.setCellValue(assistantId, rowId, columnId, value);
   }
 
+  // Import & Transfer
   async importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> {
     return this.enrollmentService.importStudents(assistantId, sheetId);
   }
