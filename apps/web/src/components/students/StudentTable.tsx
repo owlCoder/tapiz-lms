@@ -64,8 +64,12 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
     <div className="card overflow-hidden p-0">
       {/* Mobile: card layout (visible only on small screens) */}
       <div className="block md:hidden">
-        {students.map((s) => (
-          <div key={s.id} className="p-4 space-y-2 transition-colors border-b border-gray-300">
+        {students.map((s, idx) => (
+          <div
+            key={s.id}
+            className={`p-4 space-y-2 transition-all duration-150 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+              } hover:bg-gray-50/80 border-b border-gray-300`}
+          >
             <div className="flex items-start justify-between">
               <div>
                 <div className="font-mono text-sm font-medium text-gray-400">
@@ -103,8 +107,11 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {students.map((s) => (
-              <tr key={s.id} className="hover:bg-gray-50/70 transition-colors">
+            {students.map((s, idx) => (
+              <tr
+                key={s.id}
+                className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'} hover:bg-gray-50/80 transition-all duration-150`}
+              >
                 <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700 whitespace-nowrap">
                   <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
                     {s.smer} {s.indexNumber}/{s.enrollmentYear}
