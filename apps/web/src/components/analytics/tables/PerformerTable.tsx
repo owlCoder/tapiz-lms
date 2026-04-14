@@ -35,7 +35,7 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
 
   type Row = typeof sorted[0];
   const TableRow = ({ s, rank, good }: { s: Row; rank: number; good: boolean }) => (
-    <div className="flex items-center gap-3 py-2.5 border-b border-gray-50 last:border-0">
+    <div className="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>{rank}</span>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 truncate">{s.lastName} {s.firstName}</p>

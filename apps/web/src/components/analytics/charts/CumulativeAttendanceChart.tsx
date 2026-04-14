@@ -52,14 +52,23 @@ export function CumulativeAttendanceChart({ stats }: Props) {
           legend: { position: "top" },
         },
         scales: {
-          y: { title: { display: true, text: "Broj evidentiranih prisustava" }, beginAtZero: true },
-          x: { ticks: { maxRotation: 45, autoSkip: true } },
+          y: {
+            title: { display: true, text: "Broj evidentiranih prisustava" },
+            beginAtZero: true,
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" }
+          },
+          x: {
+            ticks: { maxRotation: 45, autoSkip: true },
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" }
+          },
         },
-      },
+      }
     });
 
     return () => chartRef.current?.destroy();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
 
   if (!stats.perSession.length) return <p className="text-gray-400 text-sm">Nema dovoljno podataka.</p>;

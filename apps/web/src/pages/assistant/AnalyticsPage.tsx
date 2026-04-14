@@ -32,7 +32,7 @@ function pct(count: number, total: number) {
 
 const tabs = [
   { key: "overview", label: "Pregled", icon: Eye },
-  { key: "performers", label: "Najuspešniji", icon: Trophy },
+  { key: "performers", label: "Najbolji", icon: Trophy },
   { key: "compare",  label: "Poređenje", icon: GitCompare },
 ] as const;
 type Tab = typeof tabs[number]["key"];
@@ -207,8 +207,6 @@ export default function StatsPage() {
                         <AbsenceSpikesChart stats={stats} thresholdPercent={20} />
                       </div>
                     </div>
-
-                    {/* PerformerTable removed from here – moved to its own tab */}
                   </div>
                 )}
 

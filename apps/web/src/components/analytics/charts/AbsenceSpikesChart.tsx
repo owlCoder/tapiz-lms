@@ -9,7 +9,6 @@ interface Props {
   thresholdPercent?: number;
 }
 
-// Helper to safely extract total students count from various API response shapes
 function getTotalStudents(stats: AttendanceStats): number {
   const raw = stats.totalStudents as unknown;
   if (typeof raw === "number") return raw;
@@ -79,7 +78,19 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
           legend: { position: "top" },
         },
         scales: {
-          y: { title: { display: true, text: "Odsustva (%)" }, min: 0, max: 100, ticks: { callback: (val) => `${val}%` } },
+          x: {
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" },
+            ticks: { color: "#64748b" },
+          },
+          y: {
+            title: { display: true, text: "Odsustva (%)" },
+            min: 0,
+            max: 100,
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" },
+            ticks: { callback: (val) => `${val}%`, color: "#64748b" },
+          },
         },
       },
     });

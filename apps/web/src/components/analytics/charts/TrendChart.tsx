@@ -58,8 +58,18 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
           tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y} (${pct(ctx.parsed.y ?? 0, enrolled)}%)` } },
         },
         scales: {
-          y: { beginAtZero: true, max: enrolled + 1, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } },
-          x: { grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            max: enrolled + 1,
+            ticks: { stepSize: 1 },
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" }
+          },
+          x: {
+            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            border: { color: "rgba(148, 163, 184, 0.35)" },
+            ticks: { font: { size: 10 } }
+          },
         },
       }}
     />
