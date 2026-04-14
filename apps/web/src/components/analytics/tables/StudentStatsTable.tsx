@@ -28,37 +28,35 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
   };
 
   return (
-    <div className="card overflow-hidden p-0">
-      <div className="px-4 py-3 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
-        <h3 className="text-sm font-semibold text-gray-700 flex-1">
-          Detaljna lista studenata
-        </h3>
+    <>
+      <div className="pb-4">
         <StudentSearchInput value={search} onChange={setSearch} />
       </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <StudentTableHeader sortKey={sortKey} sortDir={sortDir} onToggleSort={toggleSort} />
-          <tbody className="divide-y divide-gray-50">
-            {rows.length === 0 && (
-              <tr>
-                <td colSpan={6} className="text-center py-8 text-gray-400 text-sm">
-                  Nema rezultata.
-                </td>
-              </tr>
-            )}
-            {rows.map((student, idx) => (
-              <StudentStatsRow
-                key={`${student.indexNumber}-${student.enrollmentYear}-${idx}`}
-                student={student}
-                index={idx}
-                totalSessions={stats.totalSessions}
-                animationDelay={idx * 20}
-              />
-            ))}
-          </tbody>
-        </table>
+      <div className="card overflow-hidden p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <StudentTableHeader sortKey={sortKey} sortDir={sortDir} onToggleSort={toggleSort} />
+            <tbody className="divide-y divide-gray-50">
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="text-center py-8 text-gray-400 text-sm">
+                    Nema rezultata.
+                  </td>
+                </tr>
+              )}
+              {rows.map((student, idx) => (
+                <StudentStatsRow
+                  key={`${student.indexNumber}-${student.enrollmentYear}-${idx}`}
+                  student={student}
+                  index={idx}
+                  totalSessions={stats.totalSessions}
+                  animationDelay={idx * 20}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

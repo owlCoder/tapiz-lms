@@ -1,10 +1,19 @@
+import { Search } from "../../icons";
+
 export function StudentSearchInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <input
-      className="input-field text-sm sm:w-52"
-      placeholder="Pretraga po imenu / indeksu..."
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-    />
+    <>
+      <div className={`relative w-full`}>
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+          <Search size={15} />
+        </span>
+        <input
+          className="input-field text-sm pl-9"
+          placeholder="Pretraga po imenu / indeksu..."
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </div>
+    </>
   );
 }

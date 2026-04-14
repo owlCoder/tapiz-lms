@@ -8,7 +8,7 @@ export function StatusBadge({ status }: { status: Row["status"] }) {
     Nedovoljno: "bg-red-50 text-red-600",
   };
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${styles[status]}`}>
+    <span className={`inline-flex items-center gap-1 px-2 -ml-1 py-0.5 rounded-full text-xs font-medium ${styles[status]}`}>
       {status}
     </span>
   );
