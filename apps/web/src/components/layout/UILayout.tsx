@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { NavItem } from "../../types/NavItem";
@@ -19,6 +19,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
   const location = useLocation();
   const [showSettings, setShowSettings] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Navigation items based on user role
   const studentNav: NavItem[] = [
@@ -41,6 +42,20 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
   const handleLogout = () => {
     logout();
     navigate("/login");
+  };
+
+  // Scroll to top logic
+  const handleScroll = useCallback(() => {
+    setShowScrollTop(window.scrollY > 300);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -81,6 +96,19 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
       <main className={`flex-1 ${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto w-full px-4 py-6`}>
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>{children}</div>
       </main>
+
+      {/* Back to Top Button */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
+          aria-label="Back to top"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
