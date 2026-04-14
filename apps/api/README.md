@@ -98,6 +98,11 @@ src/
 - PostgreSQL ≥ 14
 - npm ≥ 9
 
+### Docker
+```bash
+docker run -d --name pg-odp -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=root1234 -e POSTGRES_DB=odp_db -p 5432:5432 -v pg_odp_data:/var/lib/postgresql postgres:latest
+```
+
 ### Install
 
 ```bash
@@ -171,11 +176,11 @@ psql -U <user> -d <database> -f sql/999_verify.sql
 ---
 
 ## API Reference
-
-The API serves an interactive HTML reference at the base URL:
-
-```
-GET /
+Create initial account:
+```bash
+curl -X POST http://localhost:3001/api/auth/seed-assistant \
+  -H "Content-Type: application/json" \
+  -d '{"email":"asist@ftn.rs","password":"pass123","firstName":"Ime","lastName":"Prezime","secretKey":"<SEED_SECRET_KEY>"}'
 ```
 
 All endpoints are prefixed with `/api`. A health check is available at:
