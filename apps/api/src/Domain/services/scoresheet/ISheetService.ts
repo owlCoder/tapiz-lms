@@ -1,0 +1,11 @@
+import { Result } from "../../../core/Result";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+
+export interface ISheetService {
+  listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>>;
+  getSheet(assistantId: number, sheetId: number): Promise<Result<SheetFullView>>;
+  createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>>;
+  deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>>;
+  renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>>;
+}
