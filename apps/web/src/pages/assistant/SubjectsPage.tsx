@@ -66,44 +66,38 @@ export default function SubjectsPage() {
     setAvailablePage(1);
   };
 
-  const handleDeactivate = async () => {
-    if (!confirmDeactivate) return;
-    try {
-      await subjectService.deactivate(confirmDeactivate.id);
-      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) =>
-        prev?.filter((s) => s.id !== confirmDeactivate.id),
-      );
-      // Add to inactive list locally
-      qc.setQueryData<Subject[]>([...qk.subjectsMy(), "inactive"], (prev) =>
-        [...(prev ?? []), { ...confirmDeactivate, isActive: false }],
-      );
-      if (selectedSubject?.id === confirmDeactivate.id) setSelectedSubject(null);
-      showToast("Predmet deaktiviran", true);
-    } catch (e) {
-      const err = e as import("axios").AxiosError<{ message?: string }>;
-      showToast(err.response?.data?.message ?? "Greška", false);
-    } finally { setConfirmDeactivate(null); }
-  };
-
   const handleActivate = async () => {
     if (!confirmActivate) return;
     try {
-      const res = await subjectService.activate(confirmActivate.id);
-      const activated = res.data;
-      // Remove from inactive list
-      qc.setQueryData<Subject[]>([...qk.subjectsMy(), "inactive"], (prev) =>
-        prev?.filter((s) => s.id !== confirmActivate.id),
-      );
-      // Add to active list
-      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) =>
-        [...(prev ?? []), activated],
-      );
+      await subjectService.activate(confirmActivate.id);
+      // Invalidiramo obje liste – aktivne i neaktivne predmete
+      await qc.invalidateQueries({ queryKey: qk.subjectsMy() });
+      await qc.invalidateQueries({ queryKey: [...qk.subjectsMy(), "inactive"] });
       if (selectedSubject?.id === confirmActivate.id) setSelectedSubject(null);
       showToast("Predmet aktiviran", true);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       showToast(err.response?.data?.message ?? "Greška pri aktivaciji", false);
-    } finally { setConfirmActivate(null); }
+    } finally {
+      setConfirmActivate(null);
+    }
+  };
+
+  const handleDeactivate = async () => {
+    if (!confirmDeactivate) return;
+    try {
+      await subjectService.deactivate(confirmDeactivate.id);
+      // Isto invalidiramo obje liste
+      await qc.invalidateQueries({ queryKey: qk.subjectsMy() });
+      await qc.invalidateQueries({ queryKey: [...qk.subjectsMy(), "inactive"] });
+      if (selectedSubject?.id === confirmDeactivate.id) setSelectedSubject(null);
+      showToast("Predmet deaktiviran", true);
+    } catch (e) {
+      const err = e as import("axios").AxiosError<{ message?: string }>;
+      showToast(err.response?.data?.message ?? "Greška", false);
+    } finally {
+      setConfirmDeactivate(null);
+    }
   };
 
   const handleEnroll = async (studentId: number) => {
