@@ -122,11 +122,11 @@ export class SubjectRepository implements ISubjectRepository {
         .leftJoin("subject.assistant", "assistant")
         .leftJoin("subject.subjectAssistants", "sa")
         .where("subject.isActive = :active", { active: false })
-        .andWhere("(assistant.id = :assistantId OR sa.assistantId = :assistantId)", { assistantId })
+        .andWhere("(assistant.id = :assistantId OR sa.assistant_id = :assistantId)", { assistantId })
         .getMany();
       return Ok(subjects);
     } catch {
-      return Err("Greška pri učitavanju neaktivnih predmeta", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri učitavanju neaktivnih predmeta", 500);
     }
   }
 }

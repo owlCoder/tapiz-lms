@@ -5,6 +5,7 @@ import {
 import { Assistant } from "./Assistant";
 import { Session } from "./Session";
 import { StudentSubject } from "./StudentSubject";
+import { SubjectAssistant } from "./SubjectAssistant";
 
 @Entity("subjects")
 @Index("idx_subjects_is_active", ["isActive"])
@@ -36,4 +37,7 @@ export class Subject {
 
   @OneToMany(() => StudentSubject, (ss) => ss.subject)
   studentSubjects!: StudentSubject[];
+
+  @OneToMany(() => SubjectAssistant, (sa) => sa.subject)
+  subjectAssistants!: SubjectAssistant[];
 }
