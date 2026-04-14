@@ -74,12 +74,18 @@ export function StudentStatsRow({
 
       {/* ---------------- Desktop Row ---------------- */}
       <tr
-        className="hidden md:table-row hover:bg-gray-50/70 transition-all duration-150"
-        style={{
-          animation: "var(--animate-slide-in-right)",
-          animationDelay: `${animationDelay}ms`,
-        }}
-      >
+  className={`
+    hidden md:table-row
+    ${index % 2 === 0 ? "bg-white" : "bg-gray-50/60"}
+    hover:bg-gray-50/80
+    transition-all duration-150
+  `}
+  style={{
+    animation: "var(--animate-slide-in-right)",
+    animationDelay: `${animationDelay}ms`,
+  }}
+>
+
         {/* Redni broj */}
         <td className="px-4 py-3 text-gray-400 text-xs">
           {index + 1}

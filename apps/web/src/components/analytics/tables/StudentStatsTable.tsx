@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { StudentStatsRow } from "./StudentStatsRow";
-import { StudentTableHeader } from "./StudentTableHeader";
+import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
+import { StudentStatsMobile } from "./StudentStatsMobile";
 import { useStudentStatsData } from "../../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 import { SortKey, SortDir } from "../../../types/StatsRow";
 import { StudentSearchInput } from "./StudentSearchInput";
+import { StudentTableHeader } from "./StudentTableHeader";
 
 interface Props {
   stats: AttendanceStats;
@@ -16,7 +17,13 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [search, setSearch] = useState("");
 
-  const rows = useStudentStatsData(stats, absenceThreshold, search, sortKey, sortDir);
+  const rows = useStudentStatsData(
+    stats,
+    absenceThreshold,
+    search,
+    sortKey,
+    sortDir
+  );
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -32,20 +39,38 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
       <div className="pb-4">
         <StudentSearchInput value={search} onChange={setSearch} />
       </div>
+
       <div className="card overflow-hidden p-0">
-        <div className="overflow-x-auto">
+
+        {/* Mobile */}
+        <StudentStatsMobile
+          rows={rows}
+          totalSessions={stats.totalSessions}
+        />
+
+        {/* Desktop */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-sm">
-            <StudentTableHeader sortKey={sortKey} sortDir={sortDir} onToggleSort={toggleSort} />
+            <StudentTableHeader
+              sortKey={sortKey}
+              sortDir={sortDir}
+              onToggleSort={toggleSort}
+            />
+
             <tbody className="divide-y divide-gray-50">
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="text-center py-8 text-gray-400 text-sm">
+                  <td
+                    colSpan={6}
+                    className="text-center py-8 text-gray-400 text-sm"
+                  >
                     Nema rezultata.
                   </td>
                 </tr>
               )}
+
               {rows.map((student, idx) => (
-                <StudentStatsRow
+                <StudentStatsRowDesktop
                   key={`${student.indexNumber}-${student.enrollmentYear}-${idx}`}
                   student={student}
                   index={idx}
