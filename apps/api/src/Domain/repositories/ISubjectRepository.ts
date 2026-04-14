@@ -15,4 +15,6 @@ export interface ISubjectRepository {
   findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;
   enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>>;
   unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
+
+  findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>>;
 }

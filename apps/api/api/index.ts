@@ -34,6 +34,7 @@ function ensureDb(): Promise<void> {
         app.route("/api/assistants", routers.assistant);
         app.route("/api/score-sheets", routers.scoreSheet);
         app.route("/api/forms", routers.form);
+        app.route("/api/versions", routers.versionHistory);
 
         // Health status endpoint
         app.get("/api/health", async (c) => {

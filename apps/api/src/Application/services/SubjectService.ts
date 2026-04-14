@@ -65,6 +65,31 @@ export class SubjectService implements ISubjectService {
     return this.subjectRepo.update(subject);
   }
 
+  async getInactiveSubjects(assistantId: number): Promise<Result<Subject[]>> {
+    return this.subjectRepo.findInactiveByAssistant(assistantId);
+  }
+
+  async activate(assistantId: number, subjectId: number): Promise<Result<void>> {
+    const subjectResult = await this.subjectRepo.findById(subjectId);
+    if (!subjectResult.ok) return subjectResult;
+    const subject = subjectResult.value;
+    if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    // Check access: owner or assigned via subject_assistant
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok || !accessResult.value)
+      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    if (subject.isActive) {
+      return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
+    }
+
+    subject.isActive = true;
+    const updateResult = await this.subjectRepo.update(subject);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+
   async deactivate(assistantId: number, subjectId: number): Promise<Result<void>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;

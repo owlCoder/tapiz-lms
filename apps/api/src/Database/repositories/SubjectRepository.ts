@@ -114,4 +114,19 @@ export class SubjectRepository implements ISubjectRepository {
       return Err("Greška pri otpisu studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>> {
+    try {
+      const subjects = await this.repo
+        .createQueryBuilder("subject")
+        .leftJoin("subject.assistant", "assistant")
+        .leftJoin("subject.subjectAssistants", "sa")
+        .where("subject.isActive = :active", { active: false })
+        .andWhere("(assistant.id = :assistantId OR sa.assistantId = :assistantId)", { assistantId })
+        .getMany();
+      return Ok(subjects);
+    } catch {
+      return Err("Greška pri učitavanju neaktivnih predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

@@ -19,4 +19,7 @@ export interface ISubjectService {
   removeAssistant(ownerId: number, subjectId: number, targetAssistantId: number): Promise<Result<void>>;
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
+
+  getInactiveSubjects(assistantId: number): Promise<Result<Subject[]>>;
+  activate(assistantId: number, subjectId: number): Promise<Result<void>>;
 }

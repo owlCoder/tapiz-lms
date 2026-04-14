@@ -39,6 +39,9 @@ import { createSessionRouter } from "../../Presentation/routes/sessionRoutes";
 import { createStudentRouter } from "../../Presentation/routes/studentRoutes";
 import { createSubjectRouter } from "../../Presentation/routes/subjectRoutes";
 import type { Hono } from "hono";
+import { SheetVersionService } from "../../Application/services/SheetVersionService";
+import { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
+import { createSheetVersionRouter } from "../../Presentation/routes/scoresheetVersionRoutes";
 
 export interface AppRouters {
   auth: Hono;
@@ -51,6 +54,7 @@ export interface AppRouters {
   session: Hono;
   student: Hono;
   subject: Hono;
+  versionHistory: Hono;
 }
 
 export function buildContainer(dataSource: DataSource): AppRouters {
@@ -71,6 +75,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
   const subjectRepo          = new SubjectRepository(dataSource);
   const twoFaRepo            = new TwoFaRepository(dataSource);
+  const sheetVersionRepo = new SheetVersionRepository(dataSource);
 
   // ── Application services ──────────────────────────────────────────────────
   const authService         = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
@@ -82,6 +87,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
   const studentService      = new StudentService(studentRepo);
   const subjectService      = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
+  const sheetVersionService = new SheetVersionService(sheetVersionRepo);
 
   // ── Routers ───────────────────────────────────────────────────────────────
   return {
@@ -95,5 +101,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     session:      createSessionRouter(sessionService),
     student:      createStudentRouter(studentService),
     subject:      createSubjectRouter(subjectService),
+    versionHistory: createSheetVersionRouter(sheetVersionService),
   };
 }

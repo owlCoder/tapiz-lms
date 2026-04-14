@@ -20,7 +20,7 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     return c.json(result.value);
   });
 
-  r.get("/enrolled", authenticate, authorize("student"), async (c) => {
+  r.get("/enrolled", authenticate, authorize("student", "assistant"), async (c) => {
     const result = await svc.getStudentSubjects(c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -97,6 +97,19 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     const result = await svc.removeAssistant(c.get("user").sub, intParam(c.req.param("id")), intParam(c.req.param("assistantId")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent uklonjen sa predmeta" });
+  });
+
+  r.get("/my/inactive", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getInactiveSubjects(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
+    const subjectId = intParam(c.req.param("id"));
+    const result = await svc.activate(c.get("user").sub, subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Predmet aktiviran" });
   });
 
   return r;
