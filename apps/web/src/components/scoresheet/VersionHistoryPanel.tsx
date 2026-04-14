@@ -1,0 +1,313 @@
+import { useState, useEffect, useCallback } from "react";
+import { SheetFull } from "../../models/sheet/SheetFull";
+import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
+import { History, RotateCcw, Plus, Trash, Spinner, ChevronLeft, ChevronRight } from "../icons";
+import { sheetVersionService } from "../../services/scoresheetVersionService";
+import { ConfirmDialog } from "../ui/modals/ConfirmDialog"; // dodaj import
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+interface Props {
+  sheet: SheetFull;
+  onRestore: (snapshot: SheetFull) => void;
+  onRequestClose?: () => void;
+}
+
+const PAGE_SIZE = 3;
+
+export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Props) {
+  const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [restoring, setRestoring] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<number | null>(null);
+  const [label, setLabel] = useState("");
+  const [confirmRestore, setConfirmRestore] = useState<SheetVersionSummary | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<SheetVersionSummary | null>(null);
+  const [page, setPage] = useState(1);
+
+  // Resetuj na prvu stranicu kad se promeni lista verzija
+  useEffect(() => {
+    setPage(1);
+  }, [versions.length]);
+
+  const loadVersions = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await sheetVersionService.list(sheet.id);
+      setVersions(data);
+    } finally {
+      setLoading(false);
+    }
+  }, [sheet.id]);
+
+  useEffect(() => { loadVersions(); }, [loadVersions]);
+
+  const handleSave = async () => {
+    if (!label.trim()) return;
+    setSaving(true);
+    try {
+      const v = await sheetVersionService.save(sheet.id, label.trim(), sheet);
+      setVersions(prev => [v, ...prev]);
+      setLabel("");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleRestore = async () => {
+    if (!confirmRestore) return;
+    setRestoring(confirmRestore.id);
+    try {
+      const snapshot = await sheetVersionService.getSnapshot(sheet.id, confirmRestore.id);
+      onRestore(snapshot);
+      onRequestClose?.();
+    } finally {
+      setRestoring(null);
+      setConfirmRestore(null);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!confirmDelete) return;
+    setDeleting(confirmDelete.id);
+    try {
+      await sheetVersionService.delete(sheet.id, confirmDelete.id);
+      setVersions(prev => prev.filter(v => v.id !== confirmDelete.id));
+    } finally {
+      setDeleting(null);
+      setConfirmDelete(null);
+    }
+  };
+
+  // Paginacija
+  const totalPages = Math.ceil(versions.length / PAGE_SIZE);
+  const startIndex = (page - 1) * PAGE_SIZE;
+  const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
+  const canPrev = page > 1;
+  const canNext = page < totalPages;
+
+  const goPrev = () => { if (canPrev) setPage(p => p - 1); };
+  const goNext = () => { if (canNext) setPage(p => p + 1); };
+
+  // Desktop tabela
+  const renderDesktopTable = () => (
+    <div className="hidden md:block overflow-x-auto -mx-1">
+      <table className="w-full text-sm">
+        <thead className="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
+            <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
+            <th className="text-center px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {paginatedVersions.map((v, idx) => (
+            <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
+              <td className="px-4 py-3 font-medium text-gray-800 truncate max-w-50">{v.label}</td>
+              <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</td>
+              <td className="px-4 py-3 text-right whitespace-nowrap">
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    onClick={() => setConfirmRestore(v)}
+                    disabled={restoring === v.id}
+                    className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+                    title="Vrati"
+                  >
+                    {restoring === v.id ? <Spinner size={13} /> : <RotateCcw size={13} />}
+                    <span className="hidden sm:inline">Vrati</span>
+                  </button>
+                  <button
+                    onClick={() => setConfirmDelete(v)}
+                    disabled={deleting === v.id}
+                    className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+                    title="Obriši"
+                  >
+                    {deleting === v.id ? <Spinner size={13} /> : <Trash size={13} />}
+                    <span className="hidden sm:inline">Obriši</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+          {paginatedVersions.length === 0 && (
+            <tr>
+              <td colSpan={3} className="text-center text-gray-400 text-sm py-8">Nema verzija na ovoj stranici</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  // Mobilne kartice
+  const renderMobileCards = () => (
+    <div className="block md:hidden space-y-3">
+      {paginatedVersions.map((v, idx) => (
+        <div
+          key={v.id}
+          className={`p-4 rounded-xl border border-gray-100 transition-all ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+        >
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between items-start">
+              <p className="font-medium text-gray-800 text-sm">{v.label}</p>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  onClick={() => setConfirmRestore(v)}
+                  className="p-2 rounded-lg hover:bg-primary-50 text-gray-500 hover:text-primary-700"
+                  title="Vrati"
+                >
+                  {restoring === v.id ? <Spinner size={14} /> : <RotateCcw size={14} />}
+                </button>
+                <button
+                  onClick={() => setConfirmDelete(v)}
+                  className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-600"
+                  title="Obriši"
+                >
+                  {deleting === v.id ? <Spinner size={14} /> : <Trash size={14} />}
+                </button>
+              </div>
+            </div>
+            <p className="text-xs text-gray-400">{formatDate(v.createdAt)}</p>
+            {v.createdByName && <p className="text-xs text-gray-400">{v.createdByName}</p>}
+          </div>
+        </div>
+      ))}
+      {paginatedVersions.length === 0 && (
+        <div className="text-center text-gray-400 text-sm py-8">Nema verzija na ovoj stranici</div>
+      )}
+    </div>
+  );
+
+  // Paginacioni kontroler
+  const renderPagination = () => {
+    if (totalPages <= 1) return null;
+    const from = startIndex + 1;
+    const to = Math.min(startIndex + PAGE_SIZE, versions.length);
+    return (
+      <div className="flex items-center justify-between mt-4 pt-2 border-t border-gray-100">
+        <div className="text-[11px] text-gray-400">
+          {from}–{to} od {versions.length}
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={goPrev}
+            disabled={!canPrev}
+            className="p-1.5 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            title="Prethodna"
+          >
+            <ChevronLeft size={14} />
+          </button>
+          <button
+            onClick={goNext}
+            disabled={!canNext}
+            className="p-1.5 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            title="Sledeća"
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="flex flex-col">
+      {/* Header sa nazivom tabele */}
+      <div className="mb-4 pb-3 border-b border-gray-100">
+        <p className="text-xs text-gray-500">Tabela</p>
+        <p className="text-sm font-medium text-gray-800">
+          {sheet.name} <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
+        </p>
+      </div>
+
+      {/* Forma za čuvanje verzije */}
+      <div className="mb-4">
+        <p className="text-xs font-medium text-gray-600 mb-2">Čuvanje trenutnog stanja</p>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={label}
+            onChange={e => setLabel(e.target.value)}
+            onKeyDown={e => { if (e.key === "Enter") handleSave(); }}
+            placeholder="Naziv verzije (npr. 'Pre ispita')"
+            className="flex-1 px-3 py-2 text-xs border border-gray-200 rounded-lg outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 bg-white"
+            maxLength={80}
+          />
+          <button
+            onClick={handleSave}
+            disabled={!label.trim() || saving}
+            className="px-3 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium transition-colors disabled:opacity-40 flex items-center gap-1.5"
+          >
+            {saving ? <Spinner size={12} /> : <Plus size={12} />}
+            Čuvanje
+          </button>
+        </div>
+        <p className="text-[11px] text-gray-400 mt-1.5">Čuvaju se podaci svih redova, kolona i vrednosti.</p>
+      </div>
+
+      {/* Lista verzija */}
+      <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
+        {loading ? (
+          <div className="flex justify-center py-8"><Spinner size={16} /></div>
+        ) : versions.length === 0 ? (
+          <div className="text-center py-8 text-gray-400">
+            <History size={28} className="mx-auto mb-2 opacity-30" />
+            <p className="text-sm">Nema sačuvanih verzija</p>
+          </div>
+        ) : (
+          <>
+            {renderDesktopTable()}
+            {renderMobileCards()}
+            {renderPagination()}
+          </>
+        )}
+      </div>
+
+      {/* Footer sa brojem verzija */}
+      <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
+        Upotreba limita verzija: {versions.length}/50
+      </div>
+
+      {/* Dijalozi pomoću ConfirmDialog */}
+      {confirmRestore && (
+        <ConfirmDialog
+          title="Vraćanje verzije"
+          description={
+            <>
+              Da li želite da vratite tabelu na verziju <span className="font-medium text-gray-800">„{confirmRestore.label}”</span>?
+              <br />
+              Trenutno stanje će biti izgubljeno ako nije sačuvano.
+            </>
+          }
+          confirmLabel="Vrati"
+          loading={restoring === confirmRestore.id}
+          onConfirm={handleRestore}
+          onCancel={() => setConfirmRestore(null)}
+          icon={<RotateCcw size={22} className="text-emerald-600" />}
+        />
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title="Brisanje verzije"
+          description={
+            <>
+              Verzija <span className="font-medium text-gray-800">„{confirmDelete.label}”</span> će biti trajno obrisana.
+            </>
+          }
+          confirmLabel="Obriši"
+          loading={deleting === confirmDelete.id}
+          onConfirm={handleDelete}
+          onCancel={() => setConfirmDelete(null)}
+          icon={<Trash size={22} className="text-red-600" />}
+          danger
+        />
+      )}
+    </div>
+  );
+}

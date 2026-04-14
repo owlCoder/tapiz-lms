@@ -1,4 +1,4 @@
-import { Search, X, Eye, UserPlus, Plus, Spinner } from "../../icons";
+import { Search, X, Eye, UserPlus, Plus, Spinner, Info } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 
 interface SheetToolbarProps {
@@ -23,16 +23,16 @@ export function SheetToolbar({
   onAddCol,
 }: SheetToolbarProps) {
   return (
-    <div className="flex items-center gap-2 flex-wrap justify-between">
-      {/* Search input */}
-      <div className="relative">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 items-start sm:items-center">
+      {/* Search input – full width na mobilnom */}
+      <div className="relative w-full sm:w-auto">
         <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
         <input
           type="text"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
           placeholder="Pretraži tabelu..."
-          className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-52"
+          className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
         />
         {searchQuery && (
           <button
@@ -44,8 +44,17 @@ export function SheetToolbar({
         )}
       </div>
 
-      {/* Right side buttons */}
-      <div className="flex items-center gap-2 flex-wrap">
+      {/* HINT: Shift+Enter – responzivni tooltip */}
+      <div
+        className="flex items-center gap-1.5 text-[11px] sm:text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full border border-gray-200 shadow-sm w-fit"
+        title="Shift+Enter za prelazak u novi red"
+      >
+        <Info size={12} className="text-primary-500 shrink-0" />
+        <span className="sm:inline whitespace-nowrap">Shift+Enter za prelazak u novi red u tekst koloni</span>
+      </div>
+
+      {/* Dugmad – desno na desktopu, ispod na mobitelu */}
+      <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
           <span className="text-xs text-gray-400 flex items-center gap-1">
             <Spinner size={12} />Čuvanje...
@@ -64,7 +73,7 @@ export function SheetToolbar({
           onClick={onImportStudents}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
-          <UserPlus size={12} />Uvezi studente
+          <UserPlus size={12} />Uvoz studenata
         </Button>
         <button
           onClick={onAddRow}

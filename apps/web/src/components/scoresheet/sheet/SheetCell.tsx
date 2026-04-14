@@ -1,4 +1,4 @@
-import { memo, useState, useEffect } from "react";
+import { memo, useState, useEffect, useRef } from "react";
 import { numVal } from "../../../helpers/scoreSheetHelpers";
 
 interface Props {
@@ -13,8 +13,29 @@ interface Props {
 export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Props) => {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { setDraft(value); }, [value]);
-  const commit = () => { setEditing(false); if (draft !== value) onSave(rowId, colId, draft); };
+
+  const commit = () => {
+    setEditing(false);
+    if (draft !== value) onSave(rowId, colId, draft);
+  };
+
+  // Auto-resize textarea
+  const autoResize = (el: HTMLTextAreaElement) => {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 160) + "px";
+  };
+
+  useEffect(() => {
+    if (editing && textareaRef.current) {
+      autoResize(textareaRef.current);
+      textareaRef.current.focus();
+      // Place cursor at end
+      const len = textareaRef.current.value.length;
+      textareaRef.current.setSelectionRange(len, len);
+    }
+  }, [editing]);
 
   if (isFormula) {
     const n = numVal(value);
@@ -24,16 +45,40 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
       </td>
     );
   }
+
   return (
     <td className="border-b border-r border-gray-100 px-0 py-0 text-xs" onDoubleClick={() => setEditing(true)}>
       {editing ? (
-        <input autoFocus value={draft} type={isText ? "text" : "number"}
-          onChange={(e) => setDraft(e.target.value)} onBlur={commit}
-          onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(value); setEditing(false); } }}
-          className="w-full h-full px-3 py-2 bg-primary-50 border-2 border-primary-400 outline-none text-gray-900" style={{ minWidth: 80 }}
-        />
+        isText ? (
+          <textarea
+            ref={textareaRef}
+            autoFocus
+            value={draft}
+            onChange={(e) => { setDraft(e.target.value); autoResize(e.target); }}
+            onBlur={commit}
+            onKeyDown={(e) => {
+              // Shift+Enter = new line, Enter alone = commit
+              if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commit(); }
+              if (e.key === "Escape") { setDraft(value); setEditing(false); }
+            }}
+            className="w-full px-3 py-2 bg-primary-50 border-2 border-primary-400 outline-none text-gray-900 resize-none overflow-hidden"
+            style={{ minWidth: 80, minHeight: 32 }}
+            rows={1}
+          />
+        ) : (
+          <input autoFocus value={draft} type="number"
+            onChange={(e) => setDraft(e.target.value)} onBlur={commit}
+            onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(value); setEditing(false); } }}
+            className="w-full h-full px-3 py-2 bg-primary-50 border-2 border-primary-400 outline-none text-gray-900" style={{ minWidth: 80 }}
+          />
+        )
       ) : (
-        <div className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-gray-300" : "text-gray-800"}`}>{value || "—"}</div>
+        <div
+          className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-gray-300" : "text-gray-800"}`}
+          style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
+        >
+          {value || "—"}
+        </div>
       )}
     </td>
   );

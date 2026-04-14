@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { Table, Plus } from "../../components/icons";
+import { Table, Plus, History } from "../../components/icons";
 import Layout from "../../components/layout/UILayout";
 import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
 import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
@@ -19,6 +19,8 @@ import { SheetSummary } from "../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { Button } from "../../components/ui/forms/Button";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
+import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
+import { BaseModal } from "../../components/ui/modals/BaseModal";
 
 const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
@@ -38,6 +40,7 @@ export default function ScoreSheetsPage() {
   const [confirm, setConfirm] = useState<{ title: string; message: string; onConfirm: () => void } | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
 
   // Queries
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
@@ -66,7 +69,15 @@ export default function ScoreSheetsPage() {
   const handleSubjectChange = (id: number | null) => {
     setSubjectId(id);
     setActiveSheetId(null);
+    setShowHistory(false);
   };
+
+  const handleRestoreVersion = useCallback((snapshot: import("../../models/sheet/SheetFull").SheetFull) => {
+    if (!activeSheetId) return;
+    // Optimistically replace the cached sheet with the restored snapshot
+    qc.setQueryData(qk.sheet(activeSheetId), snapshot);
+    showToast("Tabela je vraćena na izabranu verziju.", true);
+  }, [qc, activeSheetId, showToast]);
 
   const handleRenameCol = useCallback(async (id: number, name: string) => {
     await scoreSheetService.updateColumn(id, { name });
@@ -267,6 +278,7 @@ export default function ScoreSheetsPage() {
                   onExcelExport={handleExcelExport}
                   onPdfExport={handlePdfExport}
                   onTransfer={() => setShowTransfer(true)}
+                  onHistory={() => setShowHistory(true)}
                   exportingExcel={exportingExcel}
                   exportingPdf={exportingPdf}
                 />
@@ -332,6 +344,16 @@ export default function ScoreSheetsPage() {
           </>
         )}
       </div>
+
+      {showHistory && sheet && (
+        <BaseModal icon={<History size={14} />} isOpen={showHistory} onClose={() => setShowHistory(false)} title="Istorija izmena">
+          <VersionHistoryContent
+            sheet={sheet}
+            onRestore={handleRestoreVersion}
+            onRequestClose={() => setShowHistory(false)}
+          />
+        </BaseModal>
+)}
     </Layout>
   );
 }

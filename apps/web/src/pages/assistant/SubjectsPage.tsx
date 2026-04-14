@@ -18,16 +18,25 @@ import { Subject } from "../../models/subjects/Subject";
 import { Book, Plus, UserCheck, Users } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
+import { useQuery } from "@tanstack/react-query";
 
 type PanelTab = "studenti" | "asistenti";
+type SubjectTab = "aktivni" | "neaktivni";
 
 export default function SubjectsPage() {
   const qc = useQueryClient();
   const { data: subjects = [], isLoading } = useMySubjects();
   const { data: allStudents = [] } = useStudents();
 
-  // Prefetch enrolled students when hovering a subject card —
-  // by the time the user clicks, the data is already in cache
+  // Fetch inactive subjects
+  const { data: inactiveSubjects = [] } = useQuery({
+    queryKey: [...qk.subjectsMy(), "inactive"],
+    queryFn: () => subjectService.getInactive().then((r) => r.data).catch(() => {
+      // Fallback: filter from all subjects if endpoint doesn't exist
+      return [] as Subject[];
+    }),
+  });
+
   const handleSubjectHover = (subjectId: number) => {
     qc.prefetchQuery({
       queryKey: qk.subjectStudents(subjectId),
@@ -36,8 +45,10 @@ export default function SubjectsPage() {
     });
   };
 
+  const [subjectTab, setSubjectTab] = useState<SubjectTab>("aktivni");
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
+  const [confirmActivate, setConfirmActivate] = useState<Subject | null>(null);
   const [enrollLoading, setEnrollLoading]     = useState<number | null>(null);
   const [availablePage, setAvailablePage]     = useState(1);
   const [enrolledPage, setEnrolledPage]       = useState(1);
@@ -62,12 +73,37 @@ export default function SubjectsPage() {
       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) =>
         prev?.filter((s) => s.id !== confirmDeactivate.id),
       );
+      // Add to inactive list locally
+      qc.setQueryData<Subject[]>([...qk.subjectsMy(), "inactive"], (prev) =>
+        [...(prev ?? []), { ...confirmDeactivate, isActive: false }],
+      );
       if (selectedSubject?.id === confirmDeactivate.id) setSelectedSubject(null);
       showToast("Predmet deaktiviran", true);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       showToast(err.response?.data?.message ?? "Greška", false);
     } finally { setConfirmDeactivate(null); }
+  };
+
+  const handleActivate = async () => {
+    if (!confirmActivate) return;
+    try {
+      const res = await subjectService.activate(confirmActivate.id);
+      const activated = res.data;
+      // Remove from inactive list
+      qc.setQueryData<Subject[]>([...qk.subjectsMy(), "inactive"], (prev) =>
+        prev?.filter((s) => s.id !== confirmActivate.id),
+      );
+      // Add to active list
+      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) =>
+        [...(prev ?? []), activated],
+      );
+      if (selectedSubject?.id === confirmActivate.id) setSelectedSubject(null);
+      showToast("Predmet aktiviran", true);
+    } catch (e) {
+      const err = e as import("axios").AxiosError<{ message?: string }>;
+      showToast(err.response?.data?.message ?? "Greška pri aktivaciji", false);
+    } finally { setConfirmActivate(null); }
   };
 
   const handleEnroll = async (studentId: number) => {
@@ -114,6 +150,8 @@ export default function SubjectsPage() {
   const enrolledIds = new Set(enrolledStudents.map((ss) => ss.student.id));
   const availableStudents = allStudents.filter((s) => !enrolledIds.has(s.id) && s.isActive);
 
+  const displayedSubjects = subjectTab === "aktivni" ? subjects : inactiveSubjects;
+
   return (
     <Layout>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
@@ -122,6 +160,13 @@ export default function SubjectsPage() {
           title="Deaktiviraj predmet"
           description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> biće deaktiviran.</>}
           confirmLabel="Deaktiviraj" onConfirm={handleDeactivate} onCancel={() => setConfirmDeactivate(null)}
+        />
+      )}
+      {confirmActivate && (
+        <ConfirmDialog
+          title="Aktiviraj predmet"
+          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> će biti ponovo aktiviran.</>}
+          confirmLabel="Aktiviraj" onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)}
         />
       )}
 
@@ -140,7 +185,7 @@ export default function SubjectsPage() {
           </>
         ) : (
           <>
-        <PageHeader title="Predmeti" subtitle={`${subjects.length} predmeta`}
+        <PageHeader title="Predmeti" subtitle={`${subjects.length} aktivnih predmeta`}
           icon={<Book size={18} className="text-primary-600 mt-1" />}
           action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>Novi predmet</Button>}
         />
@@ -166,20 +211,62 @@ export default function SubjectsPage() {
             onCancel={form.cancelForm}
           />
         )}
+
           <div className="grid md:grid-cols-2 gap-5">
-            <div className="space-y-2">
-              {subjects.length === 0 && <EmptyState message="Nemate kreiranih predmeta." />}
-              {subjects.map(s => (
-                <SubjectCard key={s.id} subject={s} isSelected={selectedSubject?.id === s.id}
-                  onSelect={() => loadEnrolled(s)}
-                  onEdit={() => form.startEdit(s)}
-                  onDeactivate={() => setConfirmDeactivate(s)}
-                  onMouseEnter={() => handleSubjectHover(s.id)}
-                />
-              ))}
+            <div className="space-y-3">
+              {/* Active/Inactive tabs */}
+              <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+                {(["aktivni", "neaktivni"] as SubjectTab[]).map(tab => (
+                  <button
+                    key={tab}
+                    onClick={() => { setSubjectTab(tab); setSelectedSubject(null); }}
+                    className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${
+                      subjectTab === tab
+                        ? "bg-white text-gray-900 shadow-sm"
+                        : "text-gray-500 hover:text-gray-700"
+                    }`}
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <span className={`w-2 h-2 rounded-full ${tab === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
+                      {tab === "aktivni" ? "Aktivni" : "Neaktivni"}
+                      <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
+                        subjectTab === tab ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"
+                      }`}>
+                        {tab === "aktivni" ? subjects.length : inactiveSubjects.length}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-2">
+                {displayedSubjects.length === 0 && (
+                  <EmptyState message={subjectTab === "aktivni" ? "Nemate aktivnih predmeta." : "Nemate neaktivnih predmeta."} />
+                )}
+                {displayedSubjects.map(s => (
+                  <SubjectCard key={s.id} subject={s} isSelected={selectedSubject?.id === s.id}
+                    onSelect={() => subjectTab === "aktivni" ? loadEnrolled(s) : setSelectedSubject(s)}
+                    onEdit={subjectTab === "aktivni" ? () => form.startEdit(s) : undefined}
+                    onDeactivate={subjectTab === "aktivni" ? () => setConfirmDeactivate(s) : undefined}
+                    onActivate={subjectTab === "neaktivni" ? () => setConfirmActivate(s) : undefined}
+                    onMouseEnter={() => handleSubjectHover(s.id)}
+                  />
+                ))}
+              </div>
             </div>
 
-            {!selectedSubject ? (
+            {subjectTab === "neaktivni" ? (
+              selectedSubject ? (
+                <div className="card flex flex-col items-center justify-center py-12 text-center gap-3">
+                  <span className="text-gray-400 text-sm">Predmet <strong>{selectedSubject.name}</strong> je neaktivan.</span>
+                  <Button variant="primary" onClick={() => setConfirmActivate(selectedSubject)}>
+                    Aktiviraj predmet
+                  </Button>
+                </div>
+              ) : (
+                <EmptyState message="Izaberite neaktivni predmet." />
+              )
+            ) : !selectedSubject ? (
               <EmptyState message="Izaberite predmet da vidite detalje." />
             ) : (
                     <div className="space-y-3">

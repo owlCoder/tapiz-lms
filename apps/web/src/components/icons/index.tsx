@@ -27,6 +27,8 @@ export {
   Spinner,
   Grid,
   GitCompare,
+  History,
+  RotateCcw,
 } from "./ActionIcons";
 
 // AuthIcons
