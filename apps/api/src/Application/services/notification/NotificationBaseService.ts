@@ -1,10 +1,10 @@
-import type { INotificationService } from "../../Domain/services/INotificationService";
-import type { INotificationRepository } from "../../Domain/repositories/INotificationRepository";
-import type { Notification } from "../../Domain/models/Notification";
-import { Result, Ok } from "../../core/Result";
+import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
+import type { Notification } from "../../../Domain/models/Notification";
+import { Result, Ok } from "../../../core/Result";
+import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 
-export class NotificationService implements INotificationService {
-  constructor(private readonly notificationRepo: INotificationRepository) {}
+export class NotificationBaseService implements INotificationBaseService {
+  constructor(private readonly notificationRepo: INotificationBaseRepository) {}
 
   async getAll(studentId: number): Promise<Result<Notification[]>> {
     return this.notificationRepo.findAllByStudent(studentId);

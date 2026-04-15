@@ -1,10 +1,10 @@
 import { Hono } from "hono";
-import type { INotificationService } from "../../Domain/services/INotificationService";
+import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
 
-export function createNotificationRouter(notificationService: INotificationService): Hono {
+export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();
   const svc = notificationService;
 

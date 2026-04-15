@@ -4,12 +4,12 @@ import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject
 import { ISessionRepository } from "../../../Domain/repositories/ISessionRepository";
 import { IStudentRepository } from "../../../Domain/repositories/IStudentRepository";
 import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
-import { INotificationRepository } from "../../../Domain/repositories/INotificationRepository";
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 
 export class AttendanceCoreService implements IAttendanceCoreService {
   constructor(
@@ -18,7 +18,7 @@ export class AttendanceCoreService implements IAttendanceCoreService {
     private sessionRepo: ISessionRepository,
     private studentRepo: IStudentRepository,
     private subjectRepo: ISubjectRepository,
-    private notificationRepo: INotificationRepository,
+    private notificationRepo: INotificationBaseRepository,
   ) {}
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {

@@ -1,12 +1,12 @@
 import { DataSource, Repository } from "typeorm";
-import { Notification, NotificationType } from "../../Domain/models/Notification";
-import { Student } from "../../Domain/models/Student";
-import { Subject } from "../../Domain/models/Subject";
-import { INotificationRepository } from "../../Domain/repositories/INotificationRepository";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { Result, Ok, Err } from "../../core/Result";
+import { Notification, NotificationType } from "../../../Domain/models/Notification";
+import { Student } from "../../../Domain/models/Student";
+import { Subject } from "../../../Domain/models/Subject";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
+import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 
-export class NotificationRepository implements INotificationRepository {
+export class NotificationBaseRepository implements INotificationBaseRepository {
   private readonly repo: Repository<Notification>;
 
   constructor(dataSource: DataSource) {

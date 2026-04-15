@@ -1,7 +1,7 @@
-import { Result } from "../../core/Result";
-import { Notification } from "../../Domain/models/Notification";
+import { Result } from "../../../core/Result";
+import { Notification } from "../../models/Notification";
 
-export interface INotificationService {
+export interface INotificationBaseService {
   getAll(studentId: number): Promise<Result<Notification[]>>;
   getUnreadCount(studentId: number): Promise<Result<number>>;
   markAllRead(studentId: number): Promise<Result<void>>;

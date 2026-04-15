@@ -1,9 +1,9 @@
-import { Result } from "../../core/Result";
-import { Notification, NotificationType } from "../../Domain/models/Notification";
-import { Student } from "../../Domain/models/Student";
-import { Subject } from "../../Domain/models/Subject";
+import { Result } from "../../../core/Result";
+import { Notification, NotificationType } from "../../models/Notification";
+import { Student } from "../../models/Student";
+import { Subject } from "../../models/Subject";
 
-export interface INotificationRepository {
+export interface INotificationBaseRepository {
   findUnreadByStudent(studentId: number): Promise<Result<Notification[]>>;
   findAllByStudent(studentId: number): Promise<Result<Notification[]>>;
   markAllRead(studentId: number): Promise<Result<void>>;

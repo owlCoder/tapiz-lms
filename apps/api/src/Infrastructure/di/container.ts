@@ -8,7 +8,7 @@ import { AttendanceQueryService } from "../../Database/query-services/Attendance
 
 // Database repositories – existing
 import { AssistantRepository } from "../../Database/repositories/assistant/AssistantRepository";
-import { NotificationRepository } from "../../Database/repositories/NotificationRepository";
+import { NotificationBaseRepository } from "../../Database/repositories/notification/NotificationBaseRepository";
 import { SessionRepository } from "../../Database/repositories/SessionRepository";
 import { StudentRepository } from "../../Database/repositories/StudentRepository";
 import { SubjectAssistantRepository } from "../../Database/repositories/SubjectAssistantRepository";
@@ -36,12 +36,15 @@ import { EnrollmentQueryRepository } from "../../Database/repositories/subject/E
 
 // Application services – existing
 import { AuthService } from "../../Application/services/AuthService";
-import { NotificationService } from "../../Application/services/NotificationService";
 import { ReportService } from "../../Application/services/ReportService";
 import { SessionService } from "../../Application/services/SessionService";
 import { StudentService } from "../../Application/services/StudentService";
 import { SubjectService } from "../../Application/services/SubjectService";
 import { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
+
+// Split notification services and facade
+import { NotificationBaseService } from "../../Application/services/notification/NotificationBaseService";
+import { NotificationServiceFacade } from "../../Application/facades/NotificationService";
 
 // Split attendance services
 import { AttendanceCoreService } from "../../Application/services/attendance/AttendanceCoreService";
@@ -103,7 +106,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
 
   // Database repositories – existing
   const assistantRepo        = new AssistantRepository(dataSource);
-  const notificationRepo     = new NotificationRepository(dataSource);
+  const notificationRepo     = new NotificationBaseRepository(dataSource);
   const sessionRepo          = new SessionRepository(dataSource);
   const studentRepo          = new StudentRepository(dataSource);
   const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
@@ -157,6 +160,10 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     formPublicService,
   );
 
+  // Split notification services
+  const notificationBaseService = new NotificationBaseService(notificationRepo);
+  const notificationService = new NotificationServiceFacade(notificationBaseService);
+
   // Split score sheet services
   const sheetService          = new SheetService(sheetBaseRepo, subjectRepo, assistantRepo, accessHelper);
   const columnService         = new ColumnService(columnRepo, sheetBaseRepo, accessHelper);
@@ -165,11 +172,13 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentQueryService   = new StudentSheetQueryService(studentSheetQueryRepo, sheetBaseRepo, subjectRepo);
   const enrollmentService     = new EnrollmentService(sheetBaseRepo, rowRepo, enrollmentQueryRepo, accessHelper);
   const transferService       = new TransferService(sheetBaseRepo, cellRepo, rowRepo, accessHelper);
-  const scoreSheetService = new ScoreSheetServiceFacade(sheetService, columnService, rowService, cellService, studentQueryService, enrollmentService, transferService);
+  const scoreSheetService = new ScoreSheetServiceFacade(
+    sheetService, columnService, rowService, cellService,
+    studentQueryService, enrollmentService, transferService,
+  );
 
   // Other application services
   const authService         = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
-  const notificationService = new NotificationService(notificationRepo);
   const reportService       = new ReportService(subjectAssistantRepo, attendanceQueryService);
   const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
   const studentService      = new StudentService(studentRepo);
