@@ -71,7 +71,7 @@ export function CumulativeAttendanceChart({ stats }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
 
-  if (!stats.perSession.length) return <p className="text-gray-400 text-sm">Nema dovoljno podataka.</p>;
+  if (!stats.perSession.length) return <p className="text-center text-gray-400 text-sm">Nema podataka terminima</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }

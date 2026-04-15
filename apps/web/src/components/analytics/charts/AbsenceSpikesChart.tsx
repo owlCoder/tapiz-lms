@@ -75,21 +75,21 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
               },
             },
           },
-          legend: { position: "top" },
+          legend: { position: "top", labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
         },
         scales: {
           x: {
-            grid: { color: "rgba(148, 163, 184, 0.35)" },
-            border: { color: "rgba(148, 163, 184, 0.35)" },
-            ticks: { color: "#64748b" },
+            grid: { color: "rgba(148, 163, 184, 0.90)" },
+            border: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { color: "rgba(148, 163, 184, 0.90)" },
           },
           y: {
-            title: { display: true, text: "Odsustva (%)" },
+            title: { display: true, text: "Odsustva (%)", color: "rgba(148, 163, 184, 0.90)" },
             min: 0,
             max: 100,
-            grid: { color: "rgba(148, 163, 184, 0.35)" },
-            border: { color: "rgba(148, 163, 184, 0.35)" },
-            ticks: { callback: (val) => `${val}%`, color: "#64748b" },
+            grid: { color: "rgba(148, 163, 184, 0.90)" },
+            border: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { callback: (val) => `${val}%`, color: "rgba(148, 163, 184, 0.90)" },
           },
         },
       },
@@ -99,8 +99,8 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   }, [stats, thresholdPercent]);
 
   const totalStudents = getTotalStudents(stats);
-  if (!stats.perSession.length) return <p className="text-gray-400 text-sm text-center py-8">Nema podataka o terminima.</p>;
-  if (totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata.</p>;
+  if (!stats.perSession.length) return <p className="text-gray-400 text-sm text-center py-8">Nema podataka o terminima</p>;
+  if (totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }

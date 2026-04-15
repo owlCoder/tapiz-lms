@@ -33,21 +33,21 @@ function pct(count: number, total: number) {
 const tabs = [
   { key: "overview", label: "Pregled", icon: Eye },
   { key: "performers", label: "Najbolji", icon: Trophy },
-  { key: "compare",  label: "Poređenje", icon: GitCompare },
+  { key: "compare", label: "Poređenje", icon: GitCompare },
 ] as const;
 type Tab = typeof tabs[number]["key"];
 
 type MainTab = "distribucija" | "detalji" | "izvestaji";
 
 export default function StatsPage() {
-  const [subjectId, setSubjectId]             = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [activeTab, setActiveTab]             = useState<Tab>("overview");
-  const [mainTab, setMainTab]                 = useState<MainTab>("distribucija");
-  const [exporting, setExporting]             = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [mainTab, setMainTab] = useState<MainTab>("distribucija");
+  const [exporting, setExporting] = useState(false);
   const { exportStats } = usePdfExport();
 
-  const { data: stats,  isLoading: loadingStats  } = useAttendanceStats(subjectId);
+  const { data: stats, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrix, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
   const loading = loadingStats || loadingMatrix;
 
@@ -90,33 +90,30 @@ export default function StatsPage() {
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
           <button
             onClick={() => setMainTab("distribucija")}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-              mainTab === "distribucija"
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${mainTab === "distribucija"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-500 hover:text-gray-700"
-            }`}
+              }`}
           >
             <BarChart size={14} />
             Trendovi
           </button>
           <button
             onClick={() => setMainTab("detalji")}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-              mainTab === "detalji"
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${mainTab === "detalji"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-500 hover:text-gray-700"
-            }`}
+              }`}
           >
             <Table size={14} />
             Detalji
           </button>
           <button
             onClick={() => setMainTab("izvestaji")}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-              mainTab === "izvestaji"
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${mainTab === "izvestaji"
                 ? "bg-white text-gray-900 shadow-sm"
                 : "text-gray-500 hover:text-gray-700"
-            }`}
+              }`}
           >
             <FileText size={14} />
             Izveštaji
@@ -167,11 +164,10 @@ export default function StatsPage() {
                       <button
                         key={t.key}
                         onClick={() => setActiveTab(t.key)}
-                        className={`flex px-4 py-1.5 rounded-lg text-sm font-medium transition-all items-center gap-1.5 ${
-                          activeTab === t.key
+                        className={`flex px-4 py-1.5 rounded-lg text-sm font-medium transition-all items-center gap-1.5 ${activeTab === t.key
                             ? "bg-white text-gray-900 shadow-sm"
                             : "text-gray-500 hover:text-gray-700"
-                        }`}
+                          }`}
                       >
                         <Icon size={14} />
                         {t.label}
@@ -188,7 +184,7 @@ export default function StatsPage() {
                         <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
                         <div className="card">
                           <SectionTitle>Distribucija prisustva studenata</SectionTitle>
-                          <p className="text-xs text-gray-400 mb-4">Broj studenata po procentu prisustva — tamno = u normi (≤{absenceThreshold} izostanaka)</p>
+                          <p className="text-xs text-primary-600 mb-4">Broj studenata po procentu prisustva — = u normi ≤{absenceThreshold} izostanaka</p>
                           {matrix && <DistributionChart matrix={matrix} />}
                         </div>
                       </div>
@@ -198,12 +194,12 @@ export default function StatsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                       <div className="card">
                         <SectionTitle>Kumulativni napredak prisustva</SectionTitle>
-                        <p className="text-xs text-gray-400 mb-4">Ukupno evidentiranih prisustava kroz termine</p>
+                        <p className="text-xs text-primary-600 mb-4">Ukupno evidentiranih prisustava kroz termine</p>
                         <CumulativeAttendanceChart stats={stats} />
                       </div>
                       <div className="card">
                         <SectionTitle>Neuobičajeni trend odsustva</SectionTitle>
-                        <p className="text-xs text-gray-400 mb-4">Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)</p>
+                        <p className="text-xs text-primary-600 mb-4">Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)</p>
                         <AbsenceSpikesChart stats={stats} thresholdPercent={20} />
                       </div>
                     </div>
