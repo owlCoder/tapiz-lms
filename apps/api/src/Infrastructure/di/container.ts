@@ -4,14 +4,14 @@ import { DataSource } from "typeorm";
 import { HttpEmailService } from "../email/HttpEmailService";
 
 // Database query services
-import { AttendanceQueryService } from "../../Database/query-services/AttendanceQueryService";
+import { AttendanceQueryService } from "../../Database/repositories/report/AttendanceQueryService";
 
 // Database repositories – existing
 import { AssistantRepository } from "../../Database/repositories/assistant/AssistantRepository";
 import { NotificationBaseRepository } from "../../Database/repositories/notification/NotificationBaseRepository";
 import { SessionRepository } from "../../Database/repositories/SessionRepository";
 import { StudentBaseRepository } from "../../Database/repositories/student/StudentBaseRepository";
-import { SubjectAssistantRepository } from "../../Database/repositories/SubjectAssistantRepository";
+import { SubjectAssistantBaseRepository } from "../../Database/repositories/subject_assistant/SubjectAssistantBaseRepository";
 import { SubjectRepository } from "../../Database/repositories/SubjectRepository";
 import { TwoFaBaseRepository } from "../../Database/repositories/twofa/TwoFaBaseRepository";
 import { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
@@ -35,7 +35,7 @@ import { StudentSheetQueryRepository } from "../../Database/repositories/scoresh
 import { EnrollmentQueryRepository } from "../../Database/repositories/subject/EnrollmentQueryRepository";
 
 // Application services – existing
-import { ReportService } from "../../Application/services/ReportService";
+import { ReportBaseService } from "../../Application/services/ReportService";
 import { SessionService } from "../../Application/services/SessionService";
 import { SubjectService } from "../../Application/services/SubjectService";
 import { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
@@ -121,7 +121,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const notificationRepo     = new NotificationBaseRepository(dataSource);
   const sessionRepo          = new SessionRepository(dataSource);
   const studentRepo          = new StudentBaseRepository(dataSource);
-  const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
+  const subjectAssistantRepo = new SubjectAssistantBaseRepository(dataSource);
   const subjectRepo          = new SubjectRepository(dataSource);
   const twoFaRepo            = new TwoFaBaseRepository(dataSource);
   const sheetVersionRepo     = new SheetVersionRepository(dataSource);
@@ -211,7 +211,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   );
 
   // Other application services (unchanged)
-  const reportService       = new ReportService(subjectAssistantRepo, attendanceQueryService);
+  const reportService       = new ReportBaseService(subjectAssistantRepo, attendanceQueryService);
   const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
   const subjectService      = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
   const sheetVersionService = new ScoresheetVersionService(sheetVersionRepo);

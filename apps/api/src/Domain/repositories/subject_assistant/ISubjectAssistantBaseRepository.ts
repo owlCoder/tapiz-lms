@@ -1,8 +1,8 @@
-import { Result } from "../../core/Result";
-import { Subject } from "../../Domain/models/Subject";
-import { SubjectAssistantDto } from "../dto/subject/SubjectAssistantDto";
+import { Result } from "../../../core/Result";
+import { Subject } from "../../models/Subject";
+import { SubjectAssistantDto } from "../../dto/subject/SubjectAssistantDto";
 
-export interface ISubjectAssistantRepository {
+export interface ISubjectAssistantBaseRepository {
   hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>>;
   findBySubject(subjectId: number): Promise<Result<SubjectAssistantDto[]>>;
   findSubjectsByAssistant(assistantId: number): Promise<Result<Subject[]>>;

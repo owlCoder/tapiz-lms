@@ -1,8 +1,8 @@
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
-import { ISubjectAssistantRepository } from "../../../../Domain/repositories/ISubjectAssistantRepository";
+import { ISubjectAssistantBaseRepository } from "../../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 
 export class AccessHelper implements IAccessHelper {
-  constructor(private subjectAssistantRepo: ISubjectAssistantRepository) {}
+  constructor(private subjectAssistantRepo: ISubjectAssistantBaseRepository) {}
 
   async checkAccess(assistantId: number, subjectId: number): Promise<boolean> {
     const result = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);

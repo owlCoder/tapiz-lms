@@ -1,13 +1,13 @@
 import { DataSource, Repository } from "typeorm";
-import { SubjectAssistant } from "../../Domain/models/SubjectAssistant";
-import { Subject } from "../../Domain/models/Subject";
-import { Assistant } from "../../Domain/models/Assistant";
-import { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { Result, Ok, Err } from "../../core/Result";
-import { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDto";
+import { SubjectAssistant } from "../../../Domain/models/SubjectAssistant";
+import { Subject } from "../../../Domain/models/Subject";
+import { Assistant } from "../../../Domain/models/Assistant";
+import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
+import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 
-export class SubjectAssistantRepository implements ISubjectAssistantRepository {
+export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   private readonly repo: Repository<SubjectAssistant>;
   private readonly subjectRepo: Repository<Subject>;
   private readonly assistantRepo: Repository<Assistant>;

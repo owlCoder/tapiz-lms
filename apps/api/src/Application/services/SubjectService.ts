@@ -2,7 +2,7 @@ import type { ISubjectService } from "../../Domain/services/ISubjectService";
 import type { CreateSubjectDto } from "../../Domain/dto/subject/CreateSubjectDto";
 import type { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
 import type { IAssistantRepository } from "../../Domain/repositories/assistant/IAssistantRepository";
-import type { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
+import type { ISubjectAssistantBaseRepository } from "../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Subject } from "../../Domain/models/Subject";
 import type { StudentSubject } from "../../Domain/models/StudentSubject";
 import type { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDto";
@@ -13,7 +13,7 @@ export class SubjectService implements ISubjectService {
   constructor(
     private readonly subjectRepo: ISubjectRepository,
     private readonly assistantRepo: IAssistantRepository,
-    private readonly subjectAssistantRepo: ISubjectAssistantRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
   async getAll(): Promise<Result<Subject[]>> { return this.subjectRepo.findAll(); }

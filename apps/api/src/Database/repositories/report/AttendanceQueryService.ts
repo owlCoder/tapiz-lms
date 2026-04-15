@@ -1,13 +1,13 @@
 import type { DataSource } from "typeorm";
-import type { IReportQueryService } from "../../Domain/ports/IReportQueryService";
-import type { SessionRow, EnrolledRow } from "../../Domain/dto/reports/ReportInternalDto";
+import type { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
+import type { SessionRow, EnrolledRow } from "../../../Domain/dto/reports/ReportInternalDto";
 
 /**
  * Raw-SQL query service for report aggregations.
  * Placed in Database layer (same DB, same DataSource) — not Infrastructure/external.
  * Uses raw queries intentionally for multi-table aggregation performance.
  */
-export class AttendanceQueryService implements IReportQueryService {
+export class AttendanceQueryService implements IReportQueryRepository {
   constructor(private readonly dataSource: DataSource) {}
 
   async getSessionRows(subjectId: number): Promise<SessionRow[]> {

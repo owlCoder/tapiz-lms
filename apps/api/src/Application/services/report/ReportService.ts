@@ -1,6 +1,6 @@
-import type { IReportService } from "../../Domain/services/IReportService";
+import type { IReportBaseService } from "../../Domain/services/report/IReportBaseService";
 import type { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
-import type { IReportQueryService } from "../../Domain/ports/IReportQueryService";
+import type { IReportQueryRepository } from "../../Domain/repositories/report/IReportQueryRepository";
 import type { CacheEntry } from "../../Domain/dto/reports/ReportInternalDto";
 import { Result, Err, Ok } from "../../core/Result";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
@@ -8,12 +8,12 @@ import { ReportData } from "../../Domain/dto/reports/ReportDataDto";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-export class ReportService implements IReportService {
+export class ReportBaseService implements IReportBaseService {
   private readonly cache = new Map<string, CacheEntry<ReportData[]>>();
 
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantRepository,
-    private readonly reportQueryService: IReportQueryService,
+    private readonly reportQueryService: IReportQueryRepository,
   ) {}
 
   private cacheKey(assistantId: number, periodDays: number): string {
