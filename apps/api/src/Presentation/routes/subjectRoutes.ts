@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { ISubjectService } from "../../Domain/services/ISubjectService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
+import { ISubjectService } from "../../Domain/services/facades/ISubjectService";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
   const r = new Hono();

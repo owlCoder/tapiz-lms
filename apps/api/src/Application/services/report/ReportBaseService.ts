@@ -1,10 +1,11 @@
-import type { IReportBaseService } from "../../Domain/services/report/IReportBaseService";
-import type { ISubjectAssistantRepository } from "../../Domain/repositories/ISubjectAssistantRepository";
-import type { IReportQueryRepository } from "../../Domain/repositories/report/IReportQueryRepository";
-import type { CacheEntry } from "../../Domain/dto/reports/ReportInternalDto";
-import { Result, Err, Ok } from "../../core/Result";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { ReportData } from "../../Domain/dto/reports/ReportDataDto";
+import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
+import { Ok, Err, Result } from "../../../core/Result";
+import { ReportData } from "../../../Domain/dto/reports/ReportDataDto";
+import { CacheEntry } from "../../../Domain/dto/reports/ReportInternalDto";
+import { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
+import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
+
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -12,7 +13,7 @@ export class ReportBaseService implements IReportBaseService {
   private readonly cache = new Map<string, CacheEntry<ReportData[]>>();
 
   constructor(
-    private readonly subjectAssistantRepo: ISubjectAssistantRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly reportQueryService: IReportQueryRepository,
   ) {}
 
