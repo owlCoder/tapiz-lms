@@ -1,4 +1,5 @@
 import { Spinner, Plus } from "../../icons";
+import { Button } from "../../ui/forms/Button";
 
 interface BulkAddButtonProps {
   count: number;
@@ -10,14 +11,15 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
   if (count === 0) return null;
   return (
     <div className="p-2">
-      <button
+      <Button
+        variant="success"
         onClick={onAddAll}
         disabled={isLoading}
-        className="flex items-center gap-1.5 text-xs font-medium bg-primary-700 text-white hover:bg-primary-800 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+        className="flex items-center gap-1.5 text-xs font-medium  px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
         {isLoading ? <Spinner size={12} /> : <Plus size={12} />}
-        <span>Dodaj prisustvo svima ({count})</span>
-      </button>
+        <span>Upis prisustva za {count} studenata</span>
+      </Button>
     </div>
   );
 }
