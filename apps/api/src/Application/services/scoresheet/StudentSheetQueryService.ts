@@ -2,9 +2,10 @@ import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
 import { Err, Ok, Result } from "../../../core/Result";
 import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
-import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IStudentSheetQueryRepository } from "../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
 
@@ -12,7 +13,8 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   constructor(
     private studentSheetQueryRepo: IStudentSheetQueryRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
-    private subjectRepo: ISubjectRepository,
+    private subjectRepo: ISubjectBaseRepository,
+    private enrollementRepo: ISubjectEnrollmentRepository,
   ) {}
 
   async listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> {
@@ -25,7 +27,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     const sheet = sheetResult.value;
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const enrollmentResult = await this.subjectRepo.findEnrollment(studentId, sheet.subject.id);
+    const enrollmentResult = await this.enrollementRepo.findEnrollment(studentId, sheet.subject.id);
     if (!enrollmentResult.ok) return enrollmentResult;
     if (!enrollmentResult.value) return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
 

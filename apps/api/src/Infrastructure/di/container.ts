@@ -30,7 +30,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const sessionRepo          = new di.SessionRepository(dataSource);
   const studentRepo          = new di.StudentBaseRepository(dataSource);
   const subjectAssistantRepo = new di.SubjectAssistantBaseRepository(dataSource);
-  const subjectRepo          = new di.SubjectRepository(dataSource); // monolithic – keep only if needed for other modules? Better to replace.
   const twoFaRepo            = new di.TwoFaBaseRepository(dataSource);
   const sheetVersionRepo     = new di.SheetVersionRepository(dataSource);
 
@@ -95,7 +94,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     enrollmentChecker,
     sessionRepo,
     studentRepo,
-    subjectRepo, // still uses monolithic? For attendance, subjectRepo is used only for findById etc. Could be replaced with subjectBaseRepo.
+    subjectBaseRepo, // still uses monolithic? For attendance, subjectRepo is used only for findById etc. Could be replaced with subjectBaseRepo.
     notificationRepo,
   );
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);
@@ -119,11 +118,11 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const notificationService = new di.NotificationServiceFacade(notificationBaseService);
 
   // Score sheet services
-  const sheetService          = new di.SheetService(sheetBaseRepo, subjectRepo, assistantRepo, accessHelper);
+  const sheetService          = new di.SheetService(sheetBaseRepo, subjectBaseRepo, assistantRepo, accessHelper);
   const columnService         = new di.ColumnService(columnRepo, sheetBaseRepo, accessHelper);
   const rowService            = new di.RowService(rowRepo, sheetBaseRepo, accessHelper);
   const cellService           = new di.CellService(cellRepo, rowRepo, accessHelper);
-  const studentQueryService   = new di.StudentSheetQueryService(studentSheetQueryRepo, sheetBaseRepo, subjectRepo);
+  const studentQueryService   = new di.StudentSheetQueryService(studentSheetQueryRepo, sheetBaseRepo, subjectBaseRepo, subjectEnrollmentRepo);
   const enrollmentService     = new di.EnrollmentService(sheetBaseRepo, rowRepo, enrollmentQueryRepo, accessHelper);
   const transferService       = new di.TransferService(sheetBaseRepo, cellRepo, rowRepo, accessHelper);
   const scoreSheetService = new di.ScoreSheetServiceFacade(
@@ -133,7 +132,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
 
   // Other services
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryService);
-  const sessionService      = new di.SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
+  const sessionService      = new di.SessionService(sessionRepo, subjectBaseRepo, subjectAssistantRepo);
   const sheetVersionService = new di.ScoresheetVersionService(sheetVersionRepo);
 
   // Routers

@@ -2,7 +2,6 @@ import QRCode from "qrcode";
 import type { ISessionService } from "../../Domain/services/ISessionService";
 import type { QRGenerateResult } from "../../Domain/dto/common/QRGenerateResult";
 import type { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
-import type { ISubjectRepository } from "../../Domain/repositories/ISubjectRepository";
 import type { ISubjectAssistantBaseRepository } from "../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";

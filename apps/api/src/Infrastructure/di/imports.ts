@@ -16,7 +16,6 @@ export { NotificationBaseRepository } from "../../Database/repositories/notifica
 export { SessionRepository } from "../../Database/repositories/SessionRepository";
 export { StudentBaseRepository } from "../../Database/repositories/student/StudentBaseRepository";
 export { SubjectAssistantBaseRepository } from "../../Database/repositories/subject_assistant/SubjectAssistantBaseRepository";
-export { SubjectRepository } from "../../Database/repositories/SubjectRepository";
 export { TwoFaBaseRepository } from "../../Database/repositories/twofa/TwoFaBaseRepository";
 export { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
 

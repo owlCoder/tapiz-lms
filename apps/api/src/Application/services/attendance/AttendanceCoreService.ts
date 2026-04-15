@@ -3,13 +3,13 @@ import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendan
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { ISessionRepository } from "../../../Domain/repositories/ISessionRepository";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
 export class AttendanceCoreService implements IAttendanceCoreService {
   constructor(
@@ -17,7 +17,7 @@ export class AttendanceCoreService implements IAttendanceCoreService {
     private enrollmentChecker: IEnrollmentChecker,
     private sessionRepo: ISessionRepository,
     private studentRepo: IStudentBaseRepository,
-    private subjectRepo: ISubjectRepository,
+    private subjectRepo: ISubjectBaseRepository,
     private notificationRepo: INotificationBaseRepository,
   ) {}
 

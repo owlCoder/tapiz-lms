@@ -4,15 +4,15 @@ import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
 import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
 export class SheetService implements ISheetService {
   constructor(
     private sheetBaseRepo: IScoreSheetBaseRepository,
-    private subjectRepo: ISubjectRepository,
+    private subjectRepo: ISubjectBaseRepository,
     private assistantRepo: IAssistantRepository,
     private accessHelper: IAccessHelper,
   ) {}
