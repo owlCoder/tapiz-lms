@@ -15,7 +15,7 @@ export function PageHeader({ title, subtitle, action, icon }: Props) {
           {icon}
           <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
         </div>
-        {subtitle && <p className="text-sm text-gray-400">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-primary-700">{subtitle}</p>}
       </div>
       {action && <div>{action}</div>}
     </div>

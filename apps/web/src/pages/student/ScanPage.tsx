@@ -4,17 +4,18 @@ import { attendanceService } from "../../services/attendanceService";
 import Layout from "../../components/layout/UILayout";
 import { Button } from "../../components/ui/forms/Button";
 import { BrowserQRCodeReader } from "@zxing/browser";
-import { Check, X, Scan, ArrowLeft } from "../../components/icons";
+import { Check, X, Scan, ArrowLeft, QrCode } from "../../components/icons";
+import { PageHeader } from "../../components/shared/PageHeader";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
 export default function ScanPage() {
   const [scanState, setScanState] = useState<ScanState>("idle");
-  const [message, setMessage]     = useState("");
-  const videoRef    = useRef<HTMLVideoElement>(null);
-  const readerRef   = useRef<BrowserQRCodeReader | null>(null);
+  const [message, setMessage] = useState("");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const readerRef = useRef<BrowserQRCodeReader | null>(null);
   const controlsRef = useRef<{ stop: () => void } | null>(null);
-  const navigate    = useNavigate();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const subjectId = searchParams.get("subjectId");
 
@@ -26,7 +27,7 @@ export default function ScanPage() {
     try {
       const reader = new BrowserQRCodeReader();
       readerRef.current = reader;
-      const controls = await reader.decodeFromVideoDevice(undefined, videoRef.current!, async (result, ) => {
+      const controls = await reader.decodeFromVideoDevice(undefined, videoRef.current!, async (result,) => {
         if (!result) return;
         stopCamera();
         try {
@@ -54,11 +55,14 @@ export default function ScanPage() {
     <Layout>
       <div className="max-w-sm mx-auto space-y-5">
         <div style={{ animation: "var(--animate-fade-in-up)" }}>
-          <h2 className="text-lg font-semibold text-gray-900">Skeniraj QR kod</h2>
-          <p className="text-sm text-gray-400 mt-0.5">Usmeri kameru prema QR kodu na ekranu asistenta</p>
+          <PageHeader
+            icon={<QrCode size={18} className="text-primary-600 mt-1" />}
+            title="Skenirajte QR kod"
+            subtitle="Usmerite kameru prema QR kodu na ekranu asistenta"
+          />
         </div>
 
-        <div className="relative rounded-2xl overflow-hidden bg-gray-900 aspect-square shadow-lg"
+        <div className="relative rounded-2xl overflow-hidden bg-primary-600 aspect-square shadow-lg"
           style={{ animation: "var(--animate-scale-in)", animationDelay: "80ms" }}>
           <video ref={videoRef} className="w-full h-full object-cover" />
 
@@ -83,8 +87,8 @@ export default function ScanPage() {
               )}
               {scanState === "idle" && (
                 <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
-                  <Scan size={48} className="mx-auto mb-2 opacity-40 text-gray-500" />
-                  <p className="text-gray-400 text-sm">Kamera nije aktivna</p>
+                  <Scan size={48} className="mx-auto mb-2 text-white" />
+                  <p className="text-sm text-white">Kamera nije aktivna</p>
                 </div>
               )}
             </div>
@@ -109,7 +113,7 @@ export default function ScanPage() {
               {scanState === "error" ? "Pokušaj ponovo" : "Pokreni kameru"}
             </Button>
           ) : (
-            <Button variant="secondary" fullWidth size="lg" onClick={() => { stopCamera(); setScanState("idle"); }} icon={<X size={15} />}>Zaustavi</Button>
+            <Button variant="secondary" fullWidth size="lg" onClick={() => { stopCamera(); setScanState("idle"); }} icon={<X size={15} />}>Zaustavljanje</Button>
           )}
           <Button variant="secondary" size="lg" onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)} icon={<ArrowLeft size={15} />}>Nazad</Button>
         </div>

@@ -45,7 +45,7 @@ const variantClasses: Record<Variant, string> = {
   warning: "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
   info: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
 
-  // 🎨 Muted pastel primary – soft, desaturated, modern
+  // Muted pastel primary – soft, desaturated, modern
   "muted-primary": "bg-primary-300/70 text-primary-700 border border-primary-400/50 hover:bg-primary-400/50 hover:border-primary-400 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg shadow-sm",
 
   // Outline variants

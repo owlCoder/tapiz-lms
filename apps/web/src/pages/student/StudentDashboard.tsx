@@ -48,9 +48,9 @@ export default function StudentDashboard() {
           <div className="rounded-2xl p-5 shadow-sm text-white overflow-hidden relative" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)", animation: "var(--animate-blur-in)" }}>
             <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 bg-white" />
             <div className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full opacity-10 bg-white" />
-            <p className="text-primary-200 text-xs uppercase tracking-wider mb-1">Dobrodošli</p>
+            <p className="text-xs uppercase tracking-wider mb-1">Dobrodošli</p>
             <h2 className="text-xl font-bold" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>{profile.firstName} {profile.lastName}</h2>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-primary-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
               <span>Smer: <span className="text-white font-medium">{profile.smer}</span></span>
               <span>Indeks: <span className="text-white font-medium">{profile.indexNumber}</span></span>
               <span>Upis: <span className="text-white font-medium">{profile.enrollmentYear}</span></span>
@@ -59,7 +59,7 @@ export default function StudentDashboard() {
         )}
 
         <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Predmet</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider mb-2">Predmet</label>
           <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full sm:w-80" />
         </div>
 
@@ -91,8 +91,8 @@ export default function StudentDashboard() {
               {statCards.map((k, i) => (
                 <div key={k.label} className="card text-center py-4 card-hover" style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 80}ms` }}>
                   <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
-                  <p className="text-xs text-gray-400 mt-1 uppercase tracking-wide">{k.label}</p>
-                  <p className="text-xs text-gray-300 mt-0.5">{k.sub}</p>
+                  <p className="text-xs  mt-1 uppercase tracking-wide">{k.label}</p>
+                  <p className="text-xs  mt-0.5">{k.sub}</p>
                 </div>
               ))}
             </div>
@@ -104,7 +104,7 @@ export default function StudentDashboard() {
                     <RadialProgress pct={pct} size={120} />
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                       <span className="text-xl font-bold text-gray-900">{pct}%</span>
-                      <span className="text-xs text-gray-400">prisustvo</span>
+                      <span className="text-xs ">prisustvo</span>
                     </div>
                   </div>
                   <div className="flex-1 w-full">
@@ -119,7 +119,7 @@ export default function StudentDashboard() {
                     <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
                       <div className="h-3 rounded-full" style={{ width: `${pct}%`, backgroundColor: meetsRequirement ? "var(--color-primary-700)" : missing > absenceThreshold + 2 ? "#ef4444" : "#f59e0b", transition: "width 1.2s ease" }} />
                     </div>
-                    <div className="flex justify-between text-xs text-gray-400 mt-1">
+                    <div className="flex justify-between text-xs  mt-1">
                       <span>0 izost.</span><span className="text-amber-600 font-medium">{absenceThreshold} izost. (prag)</span><span>{totalSessions} izost.</span>
                     </div>
                   </div>
@@ -131,19 +131,19 @@ export default function StudentDashboard() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="card" style={{ animation: "var(--animate-slide-in-left)", animationDelay: "400ms" }}>
                   <h3 className="text-sm font-semibold text-gray-700 mb-1">Prisustvo po terminu</h3>
-                  <p className="text-xs text-gray-400 mb-4">Obojena polja = prisutan</p>
+                  <p className="text-xs text-primary-500 mb-4">Evidentirana prisustva</p>
                   <div className="w-full overflow-x-auto">
                     <div style={{ minWidth: `${Math.max(totalSessions * 36, 200)}px`, minHeight: "160px" }}>
-                      <Bar data={barData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }} />
+                      <Bar data={barData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: true }, ticks: { font: { size: 11 } } } } }} />
                     </div>
                   </div>
                 </div>
                 <div className="card flex flex-col items-center" style={{ animation: "var(--animate-slide-in-right)", animationDelay: "400ms" }}>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-1 self-start">Prisutan vs. Izostao</h3>
-                  <p className="text-xs text-gray-400 mb-4 self-start">Ukupno {totalSessions} termina</p>
+                  <h3 className="text-sm font-semibold mb-1 self-start">Prisutan - Izostao</h3>
+                  <p className="text-xs text-primary-500 mb-4 self-start">Ukupno {totalSessions} termina</p>
                   <div className="w-full flex justify-center">
                     <div className="w-40 h-40 sm:w-44 sm:h-44">
-                      <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: "65%" }} />
+                      <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: "75%" }} />
                     </div>
                   </div>
                 </div>
@@ -157,12 +157,12 @@ export default function StudentDashboard() {
             )}
 
             <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "560ms" }}>
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">
+              <h3 className="text-sm font-semibold mb-4">
                 Evidentirani termini
-                {attended > 0 && <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{attended}</span>}
+                {attended > 0 && <span className="ml-2 text-xs font-normal  bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full">{attended}</span>}
               </h3>
               {attendances.length === 0 ? (
-                <p className="text-gray-400 text-sm text-center py-4">Nemate evidentiranih prisustva.</p>
+                <p className=" text-sm text-center py-4">Nemate evidentiranih prisustva.</p>
               ) : (
                 <div className="divide-y divide-gray-500/30">
                   {[...attendances].sort((a, b) => b.session.sessionNumber - a.session.sessionNumber).map((a, i) => (
@@ -174,8 +174,8 @@ export default function StudentDashboard() {
                         <span className="text-sm font-medium text-gray-800">Termin {a.session.sessionNumber}</span>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs text-gray-500">{new Date(a.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })}</p>
-                        <p className="text-xs text-gray-400">{new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}</p>
+                        <p className="text-xs text-primary-700">{new Date(a.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })}</p>
+                        <p className="text-xs ">{new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}</p>
                       </div>
                     </div>
                   ))}
