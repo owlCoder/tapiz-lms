@@ -1,0 +1,54 @@
+import { Result } from "../../core/Result";
+import { CreateFormDto } from "../../Domain/dto/forms/CreateFormDto";
+import { FormDetailDto } from "../../Domain/dto/forms/FormDetailDto";
+import { FormQuestionDto } from "../../Domain/dto/forms/FormQuestionDto";
+import { FormResponseDto } from "../../Domain/dto/forms/FormResponseDto";
+import { FormSummaryDto } from "../../Domain/dto/forms/FormSummaryDto";
+import { UpdateFormDto } from "../../Domain/dto/forms/UpdateFormDto";
+import { IFormService } from "../../Domain/services/facades/IFormService";
+import { IFormBaseService } from "../../Domain/services/form/IFormBaseService";
+import { IFormPublicService } from "../../Domain/services/form/IFormPublicService";
+import { IFormResponseService } from "../../Domain/services/form/IFormResponseService";
+
+export class FormServiceFacade implements IFormService {
+  constructor(
+    private baseService: IFormBaseService,
+    private responseService: IFormResponseService,
+    private publicService: IFormPublicService,
+  ) {}
+
+  // Base methods
+  async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
+    return this.baseService.listByAssistant(assistantId);
+  }
+
+  async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
+    return this.baseService.create(assistantId, dto);
+  }
+
+  async findById(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
+    return this.baseService.findById(formId, assistantId);
+  }
+
+  async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
+    return this.baseService.update(formId, assistantId, dto);
+  }
+
+  async delete(formId: number, assistantId: number): Promise<Result<boolean>> {
+    return this.baseService.delete(formId, assistantId);
+  }
+
+  // Response methods
+  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
+    return this.responseService.getResponses(formId, assistantId);
+  }
+
+  async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
+    return this.responseService.submitResponse(token, answers, ip);
+  }
+
+  // Public methods
+  async findPublicByToken(token: string): Promise<Result<FormDetailDto | null>> {
+    return this.publicService.findPublicByToken(token);
+  }
+}

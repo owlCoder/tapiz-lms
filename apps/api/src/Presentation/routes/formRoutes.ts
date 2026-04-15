@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IFormService } from "../../Domain/services/IFormService";
+import type { IFormService } from "../../Domain/services/facades/IFormService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
@@ -24,7 +24,7 @@ export function createFormRouter(formService: IFormService): Hono {
 
   // Public routes before authenticated /:id routes
   r.get("/public/:token", async (c) => {
-    const result = await svc.getPublicForm(c.req.param("token"));
+    const result = await svc.findPublicByToken(c.req.param("token"));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -32,15 +32,15 @@ export function createFormRouter(formService: IFormService): Hono {
   r.post("/public/:token/submit", async (c) => {
     const { answers } = await c.req.json();
     if (!answers || typeof answers !== "object") return sendError(c, "Odgovori su obavezni", 400);
-    const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim()
-      ?? null;
+    const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const result = await svc.submitResponse(c.req.param("token"), answers, ip);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Odgovor je sačuvan" }, 201);
   });
 
+  // Get form by ID (details)
   r.get("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getById(intParam(c.req.param("id")), c.get("user").sub);
+    const result = await svc.findById(intParam(c.req.param("id")), c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
