@@ -5,7 +5,7 @@ interface ToastState {
   ok: boolean;
 }
 
-export function useToast(durationMs = 3500) {
+export function useToast(durationMs = 5000) {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const showToast = useCallback((message: string, ok: boolean) => {

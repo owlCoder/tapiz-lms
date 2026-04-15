@@ -37,7 +37,7 @@ export const MobileDrawerMenu = ({
           <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
           <div>
             <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
-            <p className="text-xs text-gray-400">{user?.role === "assistant" ? "Asistent" : "Student"}</p>
+            <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-200 text-primary-700">{user?.role === "assistant" ? "Nastavno Osoblje" : "Student"}</span>
           </div>
         </div>
 
@@ -50,11 +50,11 @@ export const MobileDrawerMenu = ({
                 key={item.to}
                 to={item.to}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${
-                  active ? "text-primary-700 bg-primary-50" : "text-gray-600 hover:text-primary-700 hover:bg-gray-50"
+                className={`flex items-center gap-3 px-4 py-3 text-sm font-normal transition-colors ${
+                  active ? "text-primary-700 bg-primary-50" : "hover:text-primary-700 hover:bg-gray-50"
                 }`}
               >
-                <span className={active ? "text-primary-700" : "text-gray-400"}>{item.icon}</span>
+                <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
                 {item.label}
                 {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-700" />}
               </Link>

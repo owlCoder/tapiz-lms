@@ -10,7 +10,7 @@ export interface ThemeContextType {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    return (localStorage.getItem("ev-theme") as Theme) ?? "light";
+    return (localStorage.getItem("ev-theme") as Theme) ?? "dark";
   });
 
   const setTheme = (t: Theme) => {
