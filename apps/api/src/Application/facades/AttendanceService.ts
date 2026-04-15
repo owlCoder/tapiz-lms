@@ -3,13 +3,13 @@ import { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/attendance/A
 import { ScanQRDto } from "../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../Domain/models/Attendance";
-import { IAttendanceCoreService } from "../../Domain/services/attendance/IAttendanceCoreService";
+import { IAttendanceBaseService } from "../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceStatisticsService } from "../../Domain/services/attendance/IAttendanceStatisticsService";
 import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
 export class AttendanceServiceFacade implements IAttendanceService {
   constructor(
-    private coreService: IAttendanceCoreService,
+    private coreService: IAttendanceBaseService,
     private statsService: IAttendanceStatisticsService,
   ) {}
 

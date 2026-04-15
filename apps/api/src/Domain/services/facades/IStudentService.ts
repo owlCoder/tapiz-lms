@@ -1,8 +1,5 @@
-import type { Result } from "../../../core/Result";
-import type { Student } from "../../models/Student";
+import { IStudentBaseService } from "../student/IStudentBaseService";
 
-export interface IStudentService {
-  getAllStudents(): Promise<Result<Student[]>>;
-  getProfile(studentId: number): Promise<Result<Student>>;
-  updateStudent(id: number, data: Partial<Student>): Promise<Result<Student>>;
+export interface IStudentService extends IStudentBaseService {
+  
 }

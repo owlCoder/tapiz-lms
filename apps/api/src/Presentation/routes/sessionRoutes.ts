@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { ISessionService } from "../../Domain/services/ISessionService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intQuery } from "../middleware/params";
+import { ISessionService } from "../../Domain/services/facades/ISesssionService";
 
 export function createSessionRouter(sessionService: ISessionService): Hono {
   const r = new Hono();

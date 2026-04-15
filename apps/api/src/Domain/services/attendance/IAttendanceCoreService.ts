@@ -3,7 +3,7 @@ import { ScanQRDto } from "../../dto/attendance/ScanQRDto";
 import { ScanResult } from "../../dto/attendance/ScanResult";
 import { Attendance } from "../../models/Attendance";
 
-export interface IAttendanceCoreService {
+export interface IAttendanceBaseService {
   scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>>;
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>>;
   getAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;

@@ -43,7 +43,7 @@ export { SubjectEnrollmentRepository } from "../../Database/repositories/subject
 
 // Application services – existing
 export { ReportBaseService } from "../../Application/services/report/ReportBaseService";
-export { SessionService } from "../../Application/services/SessionService";
+export { SessionBaseService as SessionService } from "../../Application/services/session/SessionBaseService";
 export { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
 
 // Split subject services and facade
@@ -57,7 +57,7 @@ export { NotificationBaseService } from "../../Application/services/notification
 export { NotificationServiceFacade } from "../../Application/facades/NotificationService";
 
 // Split attendance services
-export { AttendanceCoreService } from "../../Application/services/attendance/AttendanceCoreService";
+export { AttendanceBaseService as AttendanceCoreService } from "../../Application/services/attendance/AttendanceCoreService";
 export { AttendanceStatisticsService } from "../../Application/services/attendance/AttendanceStatisticsService";
 export { AttendanceServiceFacade } from "../../Application/facades/AttendanceService";
 

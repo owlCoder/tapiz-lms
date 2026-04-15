@@ -1,4 +1,4 @@
-import { IAttendanceCoreService } from "../../../Domain/services/attendance/IAttendanceCoreService";
+import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { ISessionRepository } from "../../../Domain/repositories/ISessionRepository";
@@ -11,7 +11,7 @@ import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
-export class AttendanceCoreService implements IAttendanceCoreService {
+export class AttendanceBaseService implements IAttendanceBaseService {
   constructor(
     private attendanceBaseRepo: IAttendanceBaseRepository,
     private enrollmentChecker: IEnrollmentChecker,

@@ -1,26 +1,27 @@
 import QRCode from "qrcode";
-import type { ISessionService } from "../../Domain/services/ISessionService";
-import type { QRGenerateResult } from "../../Domain/dto/common/QRGenerateResult";
-import type { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
-import type { ISubjectAssistantBaseRepository } from "../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { Session } from "../../Domain/models/Session";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import type { ISessionBaseService } from "../../../Domain/services/session/ISessionBaseService";
+import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResult";
+import type { ISessionRepository } from "../../../Domain/repositories/ISessionRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { Session } from "../../../Domain/models/Session";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { v4 as uuidv4 } from "uuid";
-import { Result, Err, Ok } from "../../core/Result";
+import { Result, Err, Ok } from "../../../core/Result";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 
-export class SessionService implements ISessionService {
+export class SessionBaseService implements ISessionBaseService {
   constructor(
     private readonly sessionRepo: ISessionRepository,
-    private readonly subjectRepo: ISubjectRepository,
+    private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
   async generateQR(assistantId: number, subjectId: number, sessionNumber: number): Promise<Result<QRGenerateResult>> {
     if (isNaN(sessionNumber) || sessionNumber < 1)
       return Err("Unesite validan broj termina", StatusByCode[ErrorCode.VALIDATION]);
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
@@ -57,7 +58,7 @@ export class SessionService implements ISessionService {
   }
 
   async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
@@ -78,7 +79,7 @@ export class SessionService implements ISessionService {
   }
 
   async getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>> {
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
