@@ -15,3 +15,4 @@ DROP TABLE IF EXISTS sessions         CASCADE;
 DROP TABLE IF EXISTS subjects         CASCADE;
 DROP TABLE IF EXISTS students         CASCADE;
 DROP TABLE IF EXISTS assistants       CASCADE;
+DROP TABLE IF EXISTS sheet_versions   CASCADE;

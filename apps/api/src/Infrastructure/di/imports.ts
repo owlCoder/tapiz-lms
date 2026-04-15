@@ -13,11 +13,11 @@ export { AttendanceQueryService } from "../../Database/repositories/report/Atten
 // Database repositories – existing
 export { AssistantRepository } from "../../Database/repositories/assistant/AssistantRepository";
 export { NotificationBaseRepository } from "../../Database/repositories/notification/NotificationBaseRepository";
-export { SessionRepository } from "../../Database/repositories/SessionRepository";
+export { SessionBaseRepository as SessionRepository } from "../../Database/repositories/session/SessionBaseRepository";
 export { StudentBaseRepository } from "../../Database/repositories/student/StudentBaseRepository";
 export { SubjectAssistantBaseRepository } from "../../Database/repositories/subject_assistant/SubjectAssistantBaseRepository";
 export { TwoFaBaseRepository } from "../../Database/repositories/twofa/TwoFaBaseRepository";
-export { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
+export { SheetVersionBaseRepository } from "../../Database/repositories/SheetVersionBaseRepository";
 
 // Split attendance repositories
 export { AttendanceBaseRepository } from "../../Database/repositories/attendance/AttendanceBaseRepository";
@@ -37,14 +37,14 @@ export { ScoreCellRepository } from "../../Database/repositories/scoresheet/Scor
 export { StudentSheetQueryRepository } from "../../Database/repositories/scoresheet/shared/StudentSheetQueryRepository";
 export { EnrollmentQueryRepository } from "../../Database/repositories/subject/EnrollmentQueryRepository";
 
-// Split subject repositories (new)
+// Split subject repositories
 export { SubjectBaseRepository } from "../../Database/repositories/subject/SubjectBaseRepository";
 export { SubjectEnrollmentRepository } from "../../Database/repositories/subject/SubjectEnrollmentRepository";
 
 // Application services – existing
 export { ReportBaseService } from "../../Application/services/report/ReportBaseService";
 export { SessionBaseService as SessionService } from "../../Application/services/session/SessionBaseService";
-export { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
+export { ScoresheetVersionBaseService } from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
 
 // Split subject services and facade
 export { SubjectBaseService } from "../../Application/services/subject/SubjectBaseService";
@@ -57,7 +57,7 @@ export { NotificationBaseService } from "../../Application/services/notification
 export { NotificationServiceFacade } from "../../Application/facades/NotificationService";
 
 // Split attendance services
-export { AttendanceBaseService as AttendanceCoreService } from "../../Application/services/attendance/AttendanceCoreService";
+export { AttendanceBaseService } from "../../Application/services/attendance/AttendanceCoreService";
 export { AttendanceStatisticsService } from "../../Application/services/attendance/AttendanceStatisticsService";
 export { AttendanceServiceFacade } from "../../Application/facades/AttendanceService";
 

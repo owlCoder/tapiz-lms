@@ -14,8 +14,15 @@ export class SheetVersion {
   @Column({ length: 200 })
   label!: string;
 
+  // This column will store either a full snapshot (JSON object) or a JSON Patch (array of operations)
   @Column({ type: "jsonb" })
-  snapshot!: object;
+  snapshot!: object | object[];
+
+  @Column({ nullable: true })
+  parentVersionId?: number; // link to previous version
+
+  @Column({ default: true })
+  isFullSnapshot: boolean = true; // if false, snapshot contains a JSON Patch
 
   @CreateDateColumn()
   createdAt!: Date;

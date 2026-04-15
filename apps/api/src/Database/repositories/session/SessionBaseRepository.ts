@@ -1,10 +1,10 @@
 import { DataSource, Repository } from "typeorm";
-import { Session } from "../../Domain/models/Session";
-import { ISessionRepository } from "../../Domain/repositories/ISessionRepository";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { Result, Ok, Err } from "../../core/Result";
+import { Session } from "../../../Domain/models/Session";
+import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
 
-export class SessionRepository implements ISessionRepository {
+export class SessionBaseRepository implements ISessionBaseRepository {
   private readonly repo: Repository<Session>;
 
   constructor(dataSource: DataSource) {

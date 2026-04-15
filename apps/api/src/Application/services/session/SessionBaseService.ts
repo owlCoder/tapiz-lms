@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 import type { ISessionBaseService } from "../../../Domain/services/session/ISessionBaseService";
 import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResult";
-import type { ISessionRepository } from "../../../Domain/repositories/ISessionRepository";
+import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
@@ -13,7 +13,7 @@ const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 
 export class SessionBaseService implements ISessionBaseService {
   constructor(
-    private readonly sessionRepo: ISessionRepository,
+    private readonly sessionRepo: ISessionBaseRepository,
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}

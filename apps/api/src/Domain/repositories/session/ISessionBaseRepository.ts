@@ -1,7 +1,7 @@
-import { Result } from "../../core/Result";
-import { Session } from "../../Domain/models/Session";
+import { Result } from "../../../core/Result";
+import { Session } from "../../models/Session";
 
-export interface ISessionRepository {
+export interface ISessionBaseRepository {
   findAllBySubject(subjectId: number): Promise<Result<Session[]>>;
   findActiveBySubject(subjectId: number): Promise<Result<Session[]>>;
   findById(id: number): Promise<Result<Session | null>>;

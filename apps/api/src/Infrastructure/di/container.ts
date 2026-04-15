@@ -31,9 +31,9 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentRepo          = new di.StudentBaseRepository(dataSource);
   const subjectAssistantRepo = new di.SubjectAssistantBaseRepository(dataSource);
   const twoFaRepo            = new di.TwoFaBaseRepository(dataSource);
-  const sheetVersionRepo     = new di.SheetVersionRepository(dataSource);
+  const sheetVersionRepo     = new di.SheetVersionBaseRepository(dataSource);
 
-  // Split subject repositories (new)
+  // Split subject repositories
   const subjectBaseRepo       = new di.SubjectBaseRepository(dataSource);
   const subjectEnrollmentRepo = new di.SubjectEnrollmentRepository(dataSource);
 
@@ -78,7 +78,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentBaseService = new di.StudentBaseService(studentRepo);
   const studentService = new di.StudentServiceFacade(studentBaseService);
 
-  // Subject services (using split repositories)
+  // Subject services
   const subjectBaseService = new di.SubjectBaseService(subjectBaseRepo, assistantRepo, subjectAssistantRepo);
   const subjectAssistantService = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
   const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo);
@@ -89,12 +89,12 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   );
 
   // Attendance services
-  const attendanceCoreService = new di.AttendanceCoreService(
+  const attendanceCoreService = new di.AttendanceBaseService(
     attendanceBaseRepo,
     enrollmentChecker,
     sessionRepo,
     studentRepo,
-    subjectBaseRepo, // still uses monolithic? For attendance, subjectRepo is used only for findById etc. Could be replaced with subjectBaseRepo.
+    subjectBaseRepo, 
     notificationRepo,
   );
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);
@@ -133,7 +133,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   // Other services
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryService);
   const sessionService      = new di.SessionService(sessionRepo, subjectBaseRepo, subjectAssistantRepo);
-  const sheetVersionService = new di.ScoresheetVersionService(sheetVersionRepo);
+  const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
 
   // Routers
   return {

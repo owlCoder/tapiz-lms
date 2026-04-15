@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { IScoresheetVersionService } from "../../Domain/services/scoresheet/version/IScoresheetVersionService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, requireBody, requireIntQuery } from "../middleware/params";
+import { IScoresheetVersionService } from "../../Domain/services/facades/IScoresheetVersionService";
 
 export function createSheetVersionRouter(versionService: IScoresheetVersionService): Hono {
   const r = new Hono();
