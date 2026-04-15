@@ -32,7 +32,7 @@ export function useStudentStatsData(
       return {
         lastName: s.lastName,
         firstName: s.firstName,
-        indexNumber: s.indexNumber,
+        indexNumber: String(s.indexNumber), // ensure string for filtering
         enrollmentYear: s.enrollmentYear,
         smer: s.smer,
         count,
@@ -68,12 +68,19 @@ export function useStudentStatsData(
             { sensitivity: "base" }
           );
           break;
-        case "index":
-          v =
-            Number(a.indexNumber) - Number(b.indexNumber) ||
-            Number(a.enrollmentYear) - Number(b.enrollmentYear) ||
-            a.smer.localeCompare(b.smer, "sr", { sensitivity: "base" });
+        case "index": {
+          // Convert to number safely; if NaN, default to 0
+          const aNum = Number(a.indexNumber) || 0;
+          const bNum = Number(b.indexNumber) || 0;
+          v = aNum - bNum;
+          if (v === 0) {
+            v = aNum - bNum;
+            if (v === 0) {
+              v = a.smer.localeCompare(b.smer, "sr", { sensitivity: "base" });
+            }
+          }
           break;
+        }
         case "count":
           v = a.count - b.count;
           break;
@@ -83,6 +90,8 @@ export function useStudentStatsData(
         case "status":
           v = statusOrder[a.status] - statusOrder[b.status];
           break;
+        default:
+          v = 0;
       }
       return sortDir === "asc" ? v : -v;
     });

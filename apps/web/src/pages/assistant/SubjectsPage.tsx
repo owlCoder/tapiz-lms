@@ -15,7 +15,7 @@ import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
-import { Book, Plus, UserCheck, Users } from "../../components/icons";
+import { Book, Info, Plus, UserCheck, Users, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { useQuery } from "@tanstack/react-query";
@@ -151,16 +151,19 @@ export default function SubjectsPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
       {confirmDeactivate && (
         <ConfirmDialog
-          title="Deaktiviraj predmet"
-          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> biće deaktiviran.</>}
-          confirmLabel="Deaktiviraj" onConfirm={handleDeactivate} onCancel={() => setConfirmDeactivate(null)}
+          icon={<X className="text-red-800" size={20} />}
+          title="Arhiviranje predmeta"
+          danger
+          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> biće deaktiviran i svi podaci neće biti vidljivi do ponovne aktivacije predmeta.</>}
+          confirmLabel="Potvrdi" onConfirm={handleDeactivate} onCancel={() => setConfirmDeactivate(null)}
         />
       )}
       {confirmActivate && (
         <ConfirmDialog
-          title="Aktiviraj predmet"
-          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> će biti ponovo aktiviran.</>}
-          confirmLabel="Aktiviraj" onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)}
+          icon={<Info className="text-emerald-800" size={20} />}
+          title="Aktiviranje predmeta"
+          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> će biti ponovo aktiviran. Potrebno je neko vreme da se predmet i podaci prikažu u sistemu.</>}
+          confirmLabel="Aktiviranje" onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)}
         />
       )}
 
