@@ -2,21 +2,21 @@ import { useState, useMemo } from "react";
 import { Spinner } from "../ui/feedback/Spinner";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { Pagination } from "../shared/Pagination";
-import { UserPlus, UserMinus } from "../icons";
+import { UserPlus, UserMinus, UserCheck } from "../icons";
 import { useTheme } from "../../hooks/useTheme";
 import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
 
 const STUDENTS_PER_PAGE = 10;
 
-// Smer color map — extend freely
+// Smer color map
 const SMER_COLORS: Record<string, { bg: string; text: string }> = {
   PR:  { bg: "bg-primary-100",   text: "text-primary-700"   },
-  SI:  { bg: "bg-purple-100", text: "text-purple-700" },
-  IE:  { bg: "bg-emerald-100",text: "text-emerald-700"},
-  RT:  { bg: "bg-orange-100", text: "text-orange-700" },
-  EE:  { bg: "bg-yellow-100", text: "text-yellow-700" },
-  RN:  { bg: "bg-pink-100",   text: "text-pink-700"   },
+  SI:  { bg: "bg-purple-100",    text: "text-purple-700"    },
+  IE:  { bg: "bg-emerald-100",   text: "text-emerald-700"   },
+  RT:  { bg: "bg-orange-100",    text: "text-orange-700"    },
+  EE:  { bg: "bg-yellow-100",    text: "text-yellow-700"    },
+  RN:  { bg: "bg-pink-100",      text: "text-pink-700"      },
 };
 function smerStyle(smer: string) {
   return SMER_COLORS[smer] ?? { bg: "bg-gray-100", text: "text-gray-600" };
@@ -58,16 +58,42 @@ function SmerFilterBar({ smers, active, onToggle }: { smers: string[]; active: S
   );
 }
 
+function YearFilterBar({ years, active, onToggle }: { years: number[]; active: Set<number>; onToggle: (year: number) => void }) {
+  if (years.length <= 1) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5 mb-3">
+      {years.map(year => {
+        const isActive = active.has(year);
+        return (
+          <button
+            key={year}
+            onClick={() => onToggle(year)}
+            className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold border transition-all ${
+              isActive
+                ? "bg-white text-primary-700 border-primary-700 hover:border-primary-800"
+                : "bg-primary-100 text-primary-700 border-transparent"
+            }`}
+          >
+            {year}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function EnrollmentPanel({
   availableStudents, enrolledStudents, enrollLoading, loadingEnrolled,
-  availablePage, enrolledPage, subjectName,
+  availablePage, enrolledPage,
   onAvailablePageChange, onEnrolledPageChange,
   onEnroll, onEnrollBulk, onUnenroll,
 }: Props) {
   const [availableFilterSmers, setAvailableFilterSmers] = useState<Set<string>>(new Set());
   const [enrolledFilterSmers, setEnrolledFilterSmers]   = useState<Set<string>>(new Set());
-  const [batchLoading, setBatchLoading] = useState(false); // for "enroll all"
-  const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false); // for "unenroll all"
+  const [availableYearFilter, setAvailableYearFilter] = useState<Set<number>>(new Set());
+  const [enrolledYearFilter, setEnrolledYearFilter]   = useState<Set<number>>(new Set());
+  const [batchLoading, setBatchLoading] = useState(false);
+  const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
   const { theme } = useTheme();
 
   // Sort available students by index number (ascending)
@@ -80,14 +106,55 @@ export function EnrollmentPanel({
     return [...enrolledStudents].sort((a, b) => a.student.indexNumber - b.student.indexNumber);
   }, [enrolledStudents]);
 
-  // Unique smers (based on sorted arrays)
+  // Unique smers and years
   const availableSmers = useMemo(() => [...new Set(sortedAvailableStudents.map(s => s.smer))].sort(), [sortedAvailableStudents]);
   const enrolledSmers  = useMemo(() => [...new Set(sortedEnrolledStudents.map(ss => ss.student.smer))].sort(), [sortedEnrolledStudents]);
 
+  const availableYears = useMemo(() => {
+    const years = sortedAvailableStudents.map(s => s.enrollmentYear);
+    return [...new Set(years)].sort((a,b) => b - a);
+  }, [sortedAvailableStudents]);
+
+  const enrolledYears = useMemo(() => {
+    const years = sortedEnrolledStudents.map(ss => ss.student.enrollmentYear);
+    return [...new Set(years)].sort((a,b) => b - a);
+  }, [sortedEnrolledStudents]);
+
+  // Filter available: by smer and by year
+  const filteredAvailable = useMemo(() => {
+    let filtered = sortedAvailableStudents;
+    if (availableFilterSmers.size > 0) {
+      filtered = filtered.filter(s => availableFilterSmers.has(s.smer));
+    }
+    if (availableYearFilter.size > 0) {
+      filtered = filtered.filter(s => availableYearFilter.has(s.enrollmentYear));
+    }
+    return filtered;
+  }, [sortedAvailableStudents, availableFilterSmers, availableYearFilter]);
+
+  // Filter enrolled: by smer and by year
+  const filteredEnrolled = useMemo(() => {
+    let filtered = sortedEnrolledStudents;
+    if (enrolledFilterSmers.size > 0) {
+      filtered = filtered.filter(ss => enrolledFilterSmers.has(ss.student.smer));
+    }
+    if (enrolledYearFilter.size > 0) {
+      filtered = filtered.filter(ss => enrolledYearFilter.has(ss.student.enrollmentYear));
+    }
+    return filtered;
+  }, [sortedEnrolledStudents, enrolledFilterSmers, enrolledYearFilter]);
+
+  const availableTotalPages = Math.max(1, Math.ceil(filteredAvailable.length / STUDENTS_PER_PAGE));
+  const enrolledTotalPages  = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
+  const availablePageStudents = filteredAvailable.slice((availablePage - 1) * STUDENTS_PER_PAGE, availablePage * STUDENTS_PER_PAGE);
+  const enrolledPageStudents  = filteredEnrolled.slice((enrolledPage - 1) * STUDENTS_PER_PAGE, enrolledPage * STUDENTS_PER_PAGE);
+
+  // Toggle smer filter handlers (reset page)
   const toggleAvailableSmer = (s: string) => {
     setAvailableFilterSmers(prev => {
       const next = new Set(prev);
-      if (next.has(s)) { next.delete(s); } else { next.add(s); }
+      if (next.has(s)) next.delete(s);
+      else next.add(s);
       onAvailablePageChange(1);
       return next;
     });
@@ -95,30 +162,51 @@ export function EnrollmentPanel({
   const toggleEnrolledSmer = (s: string) => {
     setEnrolledFilterSmers(prev => {
       const next = new Set(prev);
-      if (next.has(s)) { next.delete(s); } else { next.add(s); }
+      if (next.has(s)) next.delete(s);
+      else next.add(s);
       onEnrolledPageChange(1);
       return next;
     });
   };
 
-  const filteredAvailable = availableFilterSmers.size > 0
-    ? sortedAvailableStudents.filter(s => availableFilterSmers.has(s.smer))
-    : sortedAvailableStudents;
+  // Toggle year filter handlers (reset page)
+  const toggleAvailableYear = (year: number) => {
+    setAvailableYearFilter(prev => {
+      const next = new Set(prev);
+      if (next.has(year)) next.delete(year);
+      else next.add(year);
+      onAvailablePageChange(1);
+      return next;
+    });
+  };
+  const toggleEnrolledYear = (year: number) => {
+    setEnrolledYearFilter(prev => {
+      const next = new Set(prev);
+      if (next.has(year)) next.delete(year);
+      else next.add(year);
+      onEnrolledPageChange(1);
+      return next;
+    });
+  };
 
-  const filteredEnrolled = enrolledFilterSmers.size > 0
-    ? sortedEnrolledStudents.filter(ss => enrolledFilterSmers.has(ss.student.smer))
-    : sortedEnrolledStudents;
+  // Reset all filters for available section
+  const resetAvailableFilters = () => {
+    setAvailableFilterSmers(new Set());
+    setAvailableYearFilter(new Set());
+    onAvailablePageChange(1);
+  };
 
-  const availableTotalPages = Math.max(1, Math.ceil(filteredAvailable.length / STUDENTS_PER_PAGE));
-  const enrolledTotalPages  = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
-  const availablePageStudents = filteredAvailable.slice((availablePage - 1) * STUDENTS_PER_PAGE, availablePage * STUDENTS_PER_PAGE);
-  const enrolledPageStudents  = filteredEnrolled.slice((enrolledPage - 1) * STUDENTS_PER_PAGE, enrolledPage * STUDENTS_PER_PAGE);
+  // Reset all filters for enrolled section
+  const resetEnrolledFilters = () => {
+    setEnrolledFilterSmers(new Set());
+    setEnrolledYearFilter(new Set());
+    onEnrolledPageChange(1);
+  };
 
-  // Batch enroll: send all IDs in a single request
+  // Batch enroll
   const handleBatchEnroll = async () => {
     const studentIds = availablePageStudents.map(s => s.id);
     if (studentIds.length === 0) return;
-
     setBatchLoading(true);
     try {
       await onEnrollBulk(studentIds);
@@ -129,15 +217,14 @@ export function EnrollmentPanel({
     }
   };
 
-  // Batch unenroll: unenroll all students currently shown on the enrolled page
+  // Batch unenroll
   const handleBatchUnenroll = async () => {
     const studentIds = enrolledPageStudents.map(ss => ss.student.id);
     if (studentIds.length === 0) return;
-
     setBatchUnenrollLoading(true);
     try {
       for (const id of studentIds) {
-        await onUnenroll(id); // sequential to avoid overwhelming the backend
+        await onUnenroll(id);
       }
     } catch (error) {
       console.error("Batch unenroll failed", error);
@@ -151,10 +238,22 @@ export function EnrollmentPanel({
       {/* Available students */}
       <div className="card">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-sm font-semibold text-gray-800">
-            Dostupni studenti
-            <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredAvailable.length}</span>
-          </h3>
+          <div className="flex items-center gap-2">
+            <h3 className="flex text-sm font-semibold text-gray-800">
+              <UserCheck className="mt-0.5 mr-1" size={16} />
+              Dostupni studenti
+              <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredAvailable.length}</span>
+            </h3>
+            {/* Reset filters button */}
+            {(availableFilterSmers.size > 0 || availableYearFilter.size > 0) && (
+              <button
+                onClick={resetAvailableFilters}
+                className="text-xs text-primary-700 hover:text-primary-800"
+              >
+                Poništi filtere
+              </button>
+            )}
+          </div>
           {availablePageStudents.length > 0 && (
             <button
               onClick={handleBatchEnroll}
@@ -166,6 +265,7 @@ export function EnrollmentPanel({
             </button>
           )}
         </div>
+        <YearFilterBar years={availableYears} active={availableYearFilter} onToggle={toggleAvailableYear} />
         <SmerFilterBar smers={availableSmers} active={availableFilterSmers} onToggle={toggleAvailableSmer} />
         {loadingEnrolled ? (
           <div className="space-y-2 py-2">
@@ -182,7 +282,7 @@ export function EnrollmentPanel({
           </div>
         ) : filteredAvailable.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-4">
-            {availableFilterSmers.size > 0 ? "Nema studenata za izabrani smer." : "Svi aktivni studenti su već upisani."}
+            {(availableFilterSmers.size > 0 || availableYearFilter.size > 0) ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su već upisani."}
           </p>
         ) : (
           <>
@@ -192,7 +292,9 @@ export function EnrollmentPanel({
                 return (
                   <div key={s.id} className="flex items-center justify-between py-2.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>{s.smer}&nbsp;{s.indexNumber}/{s.enrollmentYear}</span>
+                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
+                        {s.smer}&nbsp;{s.indexNumber}/{s.enrollmentYear}
+                      </span>
                       <span className="text-sm text-gray-900 truncate">{s.lastName} {s.firstName}</span>
                     </div>
                     <button onClick={() => onEnroll(s.id)} disabled={enrollLoading === s.id || batchLoading}
@@ -212,11 +314,20 @@ export function EnrollmentPanel({
       {/* Enrolled students */}
       <div className="card">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-sm font-semibold text-gray-800">
-            Upisani — <span className="text-primary-700">{subjectName}</span>
-            <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredEnrolled.length}</span>
-          </h3>
-          {/* Unenroll All button */}
+          <div className="flex items-center gap-2">
+            <h3 className="flex text-sm font-semibold text-gray-800">
+              <UserPlus className="mt-0.5 mr-1" size={16} /> Upisani studenti
+              <span className="ml-2 text-xs font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{filteredEnrolled.length}</span>
+            </h3>
+            {(enrolledFilterSmers.size > 0 || enrolledYearFilter.size > 0) && (
+              <button
+                onClick={resetEnrolledFilters}
+                className="text-xs text-primary-700 hover:text-primary-800"
+              >
+                Poništi filtere
+              </button>
+            )}
+          </div>
           {enrolledPageStudents.length > 0 && (
             <button
               onClick={handleBatchUnenroll}
@@ -228,6 +339,7 @@ export function EnrollmentPanel({
             </button>
           )}
         </div>
+        <YearFilterBar years={enrolledYears} active={enrolledYearFilter} onToggle={toggleEnrolledYear} />
         <SmerFilterBar smers={enrolledSmers} active={enrolledFilterSmers} onToggle={toggleEnrolledSmer} />
         {loadingEnrolled ? (
           <div className="space-y-2 py-2">
@@ -244,7 +356,7 @@ export function EnrollmentPanel({
           </div>
         ) : filteredEnrolled.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-4">
-            {enrolledFilterSmers.size > 0 ? "Nema studenata za izabrani smer." : "Nema upisanih studenata."}
+            {(enrolledFilterSmers.size > 0 || enrolledYearFilter.size > 0) ? "Nema studenata za izabrane filtere." : "Nema upisanih studenata."}
           </p>
         ) : (
           <>
@@ -254,7 +366,9 @@ export function EnrollmentPanel({
                 return (
                   <div key={ss.id} className="flex items-center justify-between py-2.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>{ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}</span>
+                      <span className={`px-1.5 py-0.5 bg-primary-50 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
+                        {ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}
+                      </span>
                       <span className="text-sm font-medium text-gray-900 truncate">{ss.student.lastName} {ss.student.firstName}</span>
                     </div>
                     <button onClick={() => onUnenroll(ss.student.id)} disabled={enrollLoading === ss.student.id}
