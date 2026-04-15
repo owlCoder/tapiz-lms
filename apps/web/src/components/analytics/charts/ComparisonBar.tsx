@@ -46,17 +46,17 @@ export function ComparisonBar({ stats, absenceThreshold }: { stats: AttendanceSt
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: { display: false },
+              legend: { display: false, labels: { color: "rgba(148, 163, 184, 0.90)" } },
               tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.x}% (${students[ctx.dataIndex].count}/${stats.totalSessions} termina)` } },
             },
             scales: {
-              x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 } }, grid: { color: "#f1f5f9" } },
-              y: { grid: { display: false }, ticks: { font: { size: 10 } } },
+              x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { color: "rgba(148, 163, 184, 0.25)" } },
+              y: { grid: { display: false, color: "rgba(148, 163, 184, 0.25)" }, ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" } },
             },
           }}
         />
       </div>
-      <p className="text-xs text-gray-400 mt-2 text-center">Tamno = u normi (≤{absenceThreshold} izostanaka)</p>
+      <p className="text-xs text-primary-600 mt-2 text-center">Zeleno u normi ≤{absenceThreshold} izostanaka</p>
     </>
   );
 }

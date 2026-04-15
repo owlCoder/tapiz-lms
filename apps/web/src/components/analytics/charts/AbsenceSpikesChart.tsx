@@ -79,7 +79,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
         },
         scales: {
           x: {
-            grid: { color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
             ticks: { color: "rgba(148, 163, 184, 0.90)" },
           },
@@ -87,7 +87,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
             title: { display: true, text: "Odsustva (%)", color: "rgba(148, 163, 184, 0.90)" },
             min: 0,
             max: 100,
-            grid: { color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
             ticks: { callback: (val) => `${val}%`, color: "rgba(148, 163, 184, 0.90)" },
           },

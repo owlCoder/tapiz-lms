@@ -36,12 +36,12 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
           y: {
             beginAtZero: true,
             max: maxBucket + 1,
-            ticks: { stepSize: 1 },
-            grid: { color: "rgba(148, 163, 184, 0.35)" },
+            ticks: { stepSize: 1, color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" }
           },
           x: {
-            grid: { display: false, color: "rgba(148, 163, 184, 0.35)" },
+            grid: { display: false, color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
             ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }
           },

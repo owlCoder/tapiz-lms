@@ -49,19 +49,20 @@ export function CumulativeAttendanceChart({ stats }: Props) {
         maintainAspectRatio: true,
         plugins: {
           tooltip: { callbacks: { label: (ctx) => `Ukupno prisustava: ${ctx.raw}` } },
-          legend: { position: "top" },
+          legend: { position: "top",  labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
         },
         scales: {
           y: {
-            title: { display: true, text: "Broj evidentiranih prisustava" },
+            title: { display: true, text: "Broj evidentiranih prisustava", color: "rgba(148, 163, 184, 0.90)" },
             beginAtZero: true,
-            grid: { color: "rgba(148, 163, 184, 0.35)" },
-            border: { color: "rgba(148, 163, 184, 0.35)" }
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
+            border: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { color: "rgba(148, 163, 184, 0.90)" }
           },
           x: {
-            ticks: { maxRotation: 45, autoSkip: true },
-            grid: { color: "rgba(148, 163, 184, 0.35)" },
-            border: { color: "rgba(148, 163, 184, 0.35)" }
+            ticks: { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
+            border: { color: "rgba(148, 163, 184, 0.90)" }
           },
         },
       }
