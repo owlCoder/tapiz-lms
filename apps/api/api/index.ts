@@ -38,7 +38,6 @@ function ensureDb(): Promise<void> {
 
         // Health status endpoint
         app.get("/api/health", async (c) => {
-          const start = Date.now();
           let dbStatus = "disconnected";
           let dbLatencyMs: number | null = null;
           let poolSize = 0;

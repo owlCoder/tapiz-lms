@@ -1,4 +1,3 @@
-import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";

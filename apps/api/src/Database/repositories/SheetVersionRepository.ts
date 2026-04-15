@@ -33,7 +33,7 @@ export class SheetVersionRepository implements ISheetVersionRepository {
       });
       const saved = await this.repo.save(version);
       return Ok(saved);
-    } catch (error) {
+    } catch {
       return Err("Greška pri čuvanju verzije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
