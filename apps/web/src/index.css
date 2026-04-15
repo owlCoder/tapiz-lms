@@ -323,6 +323,10 @@ html.dark {
     border-color: var(--dm-border)     !important;
   }
 
+  html.dark #mobileMenu {
+    background-color: var(--dm-raised) !important;
+  }
+
   /* ── Cards / panels ── */
   html.dark .card,
   html.dark .stat-card {

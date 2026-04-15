@@ -66,19 +66,17 @@ export default function SessionsPage() {
                       <tr key={s.id} className="hover:bg-gray-50/70 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center">
-                              <span className="text-xs font-bold text-primary-700">#{s.sessionNumber}</span>
+                            <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
+                              <span className="text-xs font-bold text-primary-700">Termin&nbsp;{s.sessionNumber}</span>
                             </div>
-                            <span className="font-medium text-gray-900">Termin {s.sessionNumber}</span>
                           </div>
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-500">
+                          {new Date(s.qrExpiresAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: '2-digit' })}&nbsp;
                           {new Date(s.qrExpiresAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
-                          {" · "}
-                          {new Date(s.qrExpiresAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" })}
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-400 hidden md:table-cell">
                           {new Date(s.createdAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })}

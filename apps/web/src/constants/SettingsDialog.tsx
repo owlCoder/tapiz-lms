@@ -5,7 +5,7 @@ export const NAV_ITEMS: { id: Section; label: string; icon: React.ReactNode }[] 
   { id: "appearance", label: "Izgled", icon: <Icon.Brush /> },
   { id: "account", label: "Nalog", icon: <Icon.User /> },
   { id: "update", label: "Ažuriranja", icon: <Icon.RefreshCw /> },
-  { id: "about", label: "Informacije", icon: <Icon.Info /> },
+  { id: "about", label: "Info", icon: <Icon.Info /> },
 ];
 
 export const THEMES = [

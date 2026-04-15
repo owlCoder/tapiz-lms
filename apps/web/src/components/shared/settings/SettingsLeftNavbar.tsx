@@ -10,7 +10,7 @@ interface MobileNavProps {
 
 export function MobileNav({ section, setSection, onClose, nav }: MobileNavProps) {
   return (
-    <div className="flex sm:hidden items-center gap-1 px-3 pt-3 pb-2 overflow-x-auto border-b border-gray-200 bg-gray-100">
+    <div className="flex sm:hidden items-center px-1 pt-3 pb-2 overflow-x-auto border-b border-gray-200 bg-gray-100">
       <button
         onClick={onClose}
         className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-1 text-gray-500 hover:bg-gray-200 transition-colors"

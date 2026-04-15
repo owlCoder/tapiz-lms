@@ -69,9 +69,9 @@ export function UpdateCheckPage() {
             {status === "idle" &&
               "Kliknite na dugme da proverite dostupnost nove verzije"}
             {status === "checking" &&
-              "Proverava servera za najnoviju verziju..."}
+              "Provera servera za najnoviju verziju..."}
             {status === "success" &&
-              "Već koristite poslednju dostupnu verziju Evidentiraj‑"}
+              "Već koristite poslednju dostupnu verziju Evidentiraj"}
           </p>
 
           {/* Traka napretka */}
