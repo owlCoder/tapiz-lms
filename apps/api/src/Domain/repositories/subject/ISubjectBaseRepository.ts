@@ -1,0 +1,12 @@
+import { Result } from "../../../core/Result";
+import { Subject } from "../../models/Subject";
+
+export interface ISubjectBaseRepository {
+  findAll(): Promise<Result<Subject[]>>;
+  findAllByAssistant(assistantId: number): Promise<Result<Subject[]>>;
+  findById(id: number): Promise<Result<Subject | null>>;
+  findByCode(code: string): Promise<Result<Subject | null>>;
+  save(subject: Partial<Subject>): Promise<Result<Subject>>;
+  update(subject: Subject): Promise<Result<Subject>>;
+  findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>>;
+}

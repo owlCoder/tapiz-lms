@@ -6,10 +6,11 @@ import { Subject } from "../../../Domain/models/Subject";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
 export class SubjectBaseService implements ISubjectBaseService {
   constructor(
-    private readonly subjectRepo: ISubjectRepository,
+    private readonly subjectRepo: ISubjectBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}

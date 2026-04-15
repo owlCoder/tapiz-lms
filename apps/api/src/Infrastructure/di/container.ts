@@ -30,9 +30,13 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const sessionRepo          = new di.SessionRepository(dataSource);
   const studentRepo          = new di.StudentBaseRepository(dataSource);
   const subjectAssistantRepo = new di.SubjectAssistantBaseRepository(dataSource);
-  const subjectRepo          = new di.SubjectRepository(dataSource);
+  const subjectRepo          = new di.SubjectRepository(dataSource); // monolithic – keep only if needed for other modules? Better to replace.
   const twoFaRepo            = new di.TwoFaBaseRepository(dataSource);
   const sheetVersionRepo     = new di.SheetVersionRepository(dataSource);
+
+  // Split subject repositories (new)
+  const subjectBaseRepo       = new di.SubjectBaseRepository(dataSource);
+  const subjectEnrollmentRepo = new di.SubjectEnrollmentRepository(dataSource);
 
   // Split attendance repositories
   const attendanceBaseRepo   = new di.AttendanceBaseRepository(dataSource);
@@ -75,10 +79,10 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentBaseService = new di.StudentBaseService(studentRepo);
   const studentService = new di.StudentServiceFacade(studentBaseService);
 
-  // Subject services
-  const subjectBaseService = new di.SubjectBaseService(subjectRepo, assistantRepo, subjectAssistantRepo);
-  const subjectAssistantService = new di.SubjectAssistantService(subjectAssistantRepo, subjectRepo);
-  const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectRepo, subjectAssistantRepo);
+  // Subject services (using split repositories)
+  const subjectBaseService = new di.SubjectBaseService(subjectBaseRepo, assistantRepo, subjectAssistantRepo);
+  const subjectAssistantService = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
+  const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo);
   const subjectService = new di.SubjectServiceFacade(
     subjectBaseService,
     subjectAssistantService,
@@ -91,7 +95,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     enrollmentChecker,
     sessionRepo,
     studentRepo,
-    subjectRepo,
+    subjectRepo, // still uses monolithic? For attendance, subjectRepo is used only for findById etc. Could be replaced with subjectBaseRepo.
     notificationRepo,
   );
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);

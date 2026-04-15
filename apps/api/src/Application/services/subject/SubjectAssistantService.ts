@@ -1,15 +1,15 @@
 import { ISubjectAssistantService } from "../../../Domain/services/subject/ISubjectAssistantService";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { ISubjectRepository } from "../../../Domain/repositories/ISubjectRepository";
 import { Subject } from "../../../Domain/models/Subject";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 
 export class SubjectAssistantService implements ISubjectAssistantService {
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
-    private readonly subjectRepo: ISubjectRepository,
+    private readonly subjectRepo: ISubjectBaseRepository,
   ) {}
 
   async getMySubjects(assistantId: number): Promise<Result<Subject[]>> {

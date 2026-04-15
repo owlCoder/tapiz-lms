@@ -1,3 +1,5 @@
+// src/Infrastructure/di/imports.ts
+
 // External libraries
 export { DataSource } from "typeorm";
 export type { Hono } from "hono";
@@ -35,6 +37,10 @@ export { ScoreRowRepository } from "../../Database/repositories/scoresheet/Score
 export { ScoreCellRepository } from "../../Database/repositories/scoresheet/ScoreCellRepository";
 export { StudentSheetQueryRepository } from "../../Database/repositories/scoresheet/shared/StudentSheetQueryRepository";
 export { EnrollmentQueryRepository } from "../../Database/repositories/subject/EnrollmentQueryRepository";
+
+// Split subject repositories (new)
+export { SubjectBaseRepository } from "../../Database/repositories/subject/SubjectBaseRepository";
+export { SubjectEnrollmentRepository } from "../../Database/repositories/subject/SubjectEnrollmentRepository";
 
 // Application services – existing
 export { ReportBaseService } from "../../Application/services/report/ReportBaseService";
