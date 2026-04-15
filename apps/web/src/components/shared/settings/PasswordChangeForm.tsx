@@ -51,8 +51,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       </div>
 
       <div className="flex items-center gap-3 mb-5 px-1">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: "var(--s-icon-bg)", color: "var(--s-accent)" }}>
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-primary-600 bg-primary-100">
           <LockIcon />
         </div>
         <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
@@ -70,7 +69,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
             Otkaži
           </Button>
           <Button variant="primary" fullWidth loading={pwLoading} icon={<Check size={14} />} onClick={handlePasswordSave}>
-            Sačuvaj lozinku
+            Promena lozinke
           </Button>
         </div>
       </div>

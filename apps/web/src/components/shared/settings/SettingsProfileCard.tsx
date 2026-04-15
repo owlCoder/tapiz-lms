@@ -1,5 +1,4 @@
 import { formatDate } from "../../../helpers/settingsDialogHelper";
-import { useTheme } from "../../../hooks/useTheme";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
 import { Mail, Clock, Calendar } from "../../icons";
 
@@ -7,54 +6,54 @@ export function ProfileCard({
   initials, displayName, roleLabel, displayEmail, 
   lastLoginAt, createdAt, isActive, isAssistant 
 }: ProfileCardProps) {
-  const { theme } = useTheme();
-  
   return (
-    <div className="flex items-center gap-3 px-3 py-3 rounded-xl mb-1"
-      style={{ background: "var(--s-surface)", border: "1px solid var(--s-border)" }}>
-      <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 select-none"
-        style={{ background: "var(--s-accent)" }}>
+    <div className="flex items-center gap-3 px-3 py-3 rounded-xl mb-1 bg-white border border-gray-200">
+      {/* Avatar */}
+      <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 select-none bg-primary-500">
         {initials}
       </div>
+
       <div className="flex-1 min-w-0">
+        {/* Ime i uloga */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-semibold truncate" style={{ color: "var(--s-text)" }}>{displayName}</span>
-          <span className={`shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${theme === "dark" ? "bg-primary-500" : "bg-primary-300"} text-primary-700`}>
+          <span className="text-sm font-semibold truncate text-gray-900">{displayName}</span>
+          <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-100 text-primary-700">
             {roleLabel}
           </span>
         </div>
-        
+
+        {/* Email */}
         <div className="flex items-center gap-1.5 mt-0.5">
-          <span style={{ color: "var(--s-muted)" }}><Mail size={13} /></span>
-          <span className="text-xs truncate" style={{ color: "var(--s-muted)" }}>{displayEmail}</span>
+          <Mail size={13} className="text-gray-500" />
+          <span className="text-xs truncate text-gray-500">{displayEmail}</span>
         </div>
-        
-        {/* Both Last Login and Account Creation Date - always visible on all screen sizes */}
+
+        {/* Datumi – uvek vidljivi na svim ekranima */}
         <div className="flex flex-col gap-0.5 mt-1">
           {isAssistant && lastLoginAt !== undefined && (
             <div className="flex items-center gap-1.5">
-              <span style={{ color: "var(--s-muted)" }}><Clock size={12} /></span>
-              <span className="text-xs" style={{ color: "var(--s-muted)" }}>
-                Poslednji pristup: <strong style={{ color: "var(--s-text-soft)" }}>{formatDate(lastLoginAt)}</strong>
+              <Clock size={12} className="text-gray-500" />
+              <span className="text-xs text-gray-500">
+                Poslednji pristup: <strong className="text-gray-700">{formatDate(lastLoginAt)}</strong>
               </span>
             </div>
           )}
-          
+
           {createdAt && (
             <div className="flex items-center gap-1.5">
-              <span style={{ color: "var(--s-muted)" }}><Calendar size={12} /></span>
-              <span className="text-xs" style={{ color: "var(--s-muted)" }}>
-                Nalog kreiran:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong style={{ color: "var(--s-text-soft)" }}>{formatDate(createdAt)}</strong>
+              <Calendar size={12} className="text-gray-500" />
+              <span className="text-xs text-gray-500">
+                Nalog kreiran:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong className="text-gray-700">{formatDate(createdAt)}</strong>
               </span>
             </div>
           )}
         </div>
       </div>
-      
+
+      {/* Status aktivnosti */}
       {isActive && (
-        <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
-          style={{ background: "rgba(34,197,94,0.12)", color: "#22c55e" }}>
-          <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: "#22c55e" }}/>
+        <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-600">
+          <span className="w-1.5 h-1.5 rounded-full inline-block bg-primary-500" />
           Aktivan
         </span>
       )}

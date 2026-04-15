@@ -1,4 +1,4 @@
-export type Section = "appearance" | "account" | "about";
+export type Section = "appearance" | "account" | "update" | "about";
 export type PwView = "menu" | "form" | "success";
 
 export interface AssistantProfile {

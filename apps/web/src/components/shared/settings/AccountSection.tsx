@@ -65,8 +65,8 @@ export function AccountSection() {
       <SLabel>Bezbednost</SLabel>
       <SRow
         icon={<LockIcon />}
-        label="Promeni lozinku"
-        desc="Ažuriraj lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom znakova."
+        label="Promena lozinke"
+        desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
         onClick={() => setPwView("form")}
       />
       <TwoFactorRow />
@@ -76,8 +76,8 @@ export function AccountSection() {
       <SRow
         icon={<Ban />} 
         danger
-        label="Deaktiviraj nalog"
-        desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećeš moći prijaviti."
+        label="Deaktiviranje naloga"
+        desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
         onClick={() => setShowDeact(v => !v)}
         right={
           <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
