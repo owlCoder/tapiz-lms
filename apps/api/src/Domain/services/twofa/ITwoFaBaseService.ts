@@ -1,6 +1,6 @@
-import { Result } from "../../core/Result";
+import { Result } from "../../../core/Result";
 
-export interface ITwoFaRepository {
+export interface ITwoFaBaseService {
   cleanOldCodes(email: string): Promise<Result<void>>;
   saveCode(email: string, code: string, expiresAt: Date): Promise<Result<void>>;
   findValidCode(email: string, code: string): Promise<Result<{ id: number } | null>>;

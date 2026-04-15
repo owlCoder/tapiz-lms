@@ -1,7 +1,7 @@
-import { Result } from "../../core/Result";
-import { Student } from "../../Domain/models/Student";
+import { Result } from "../../../core/Result";
+import { Student } from "../../models/Student";
 
-export interface IStudentRepository {
+export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;

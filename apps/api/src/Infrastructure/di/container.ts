@@ -10,10 +10,10 @@ import { AttendanceQueryService } from "../../Database/query-services/Attendance
 import { AssistantRepository } from "../../Database/repositories/assistant/AssistantRepository";
 import { NotificationBaseRepository } from "../../Database/repositories/notification/NotificationBaseRepository";
 import { SessionRepository } from "../../Database/repositories/SessionRepository";
-import { StudentRepository } from "../../Database/repositories/StudentRepository";
+import { StudentBaseRepository } from "../../Database/repositories/student/StudentBaseRepository";
 import { SubjectAssistantRepository } from "../../Database/repositories/SubjectAssistantRepository";
 import { SubjectRepository } from "../../Database/repositories/SubjectRepository";
-import { TwoFaRepository } from "../../Database/repositories/TwoFaRepository";
+import { TwoFaBaseRepository } from "../../Database/repositories/twofa/TwoFaBaseRepository";
 import { SheetVersionRepository } from "../../Database/repositories/SheetVersionRepository";
 
 // Split attendance repositories
@@ -35,10 +35,8 @@ import { StudentSheetQueryRepository } from "../../Database/repositories/scoresh
 import { EnrollmentQueryRepository } from "../../Database/repositories/subject/EnrollmentQueryRepository";
 
 // Application services – existing
-import { AuthService } from "../../Application/services/AuthService";
 import { ReportService } from "../../Application/services/ReportService";
 import { SessionService } from "../../Application/services/SessionService";
-import { StudentService } from "../../Application/services/StudentService";
 import { SubjectService } from "../../Application/services/SubjectService";
 import { ScoresheetVersionService } from "../../Application/services/scoresheet/version/ScoresheetVersionService";
 
@@ -67,6 +65,20 @@ import { StudentSheetQueryService } from "../../Application/services/scoresheet/
 import { EnrollmentService } from "../../Application/services/scoresheet/shared/EnrollmentService";
 import { TransferService } from "../../Application/services/scoresheet/transfer/TransferService";
 import { ScoreSheetServiceFacade } from "../../Application/facades/ScoreSheetService";
+
+// Auth related services
+import { StudentAccountService } from "../../Application/services/auth/account/StudentAccountService";
+import { AssistantAccountService } from "../../Application/services/auth/account/AssistantAccountService";
+import { TwoFactorService } from "../../Application/services/auth/twofa/TwoFactorService";
+import { LoginService } from "../../Application/services/auth/LoginService";
+import { TokenService } from "../../Application/services/auth/token/TokenService";
+import { AssistantSeedService } from "../../Application/services/auth/seed/AssistantSeedService";
+import { TwoFaBaseService } from "../../Application/services/twofa/TwoFaBaseService";
+import { AuthServiceFacade } from "../../Application/facades/AuthService";
+
+// Student related services
+import { StudentBaseService } from "../../Application/services/student/StudentBaseService";
+import { StudentServiceFacade } from "../../Application/facades/StudentService";
 
 // Presentation router factories
 import { createAuthRouter } from "../../Presentation/routes/authRoutes";
@@ -108,10 +120,10 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const assistantRepo        = new AssistantRepository(dataSource);
   const notificationRepo     = new NotificationBaseRepository(dataSource);
   const sessionRepo          = new SessionRepository(dataSource);
-  const studentRepo          = new StudentRepository(dataSource);
+  const studentRepo          = new StudentBaseRepository(dataSource);
   const subjectAssistantRepo = new SubjectAssistantRepository(dataSource);
   const subjectRepo          = new SubjectRepository(dataSource);
-  const twoFaRepo            = new TwoFaRepository(dataSource);
+  const twoFaRepo            = new TwoFaBaseRepository(dataSource);
   const sheetVersionRepo     = new SheetVersionRepository(dataSource);
 
   // Split attendance repositories
@@ -135,7 +147,28 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   // Helpers
   const accessHelper = new AccessHelper(subjectAssistantRepo);
 
-  // Split attendance services
+  // ─── Auth services (split) ────────────────────────────────────────────────
+  const twoFaBaseService = new TwoFaBaseService(twoFaRepo);
+  const tokenService = new TokenService(studentRepo, assistantRepo);
+  const twoFactorService = new TwoFactorService(twoFaBaseService, studentRepo, assistantRepo, emailService);
+  const studentAccountService = new StudentAccountService(studentRepo);
+  const assistantAccountService = new AssistantAccountService(assistantRepo);
+  const loginService = new LoginService(studentRepo, assistantRepo, twoFactorService, tokenService);
+  const seedService = new AssistantSeedService(assistantRepo);
+
+  const authService = new AuthServiceFacade(
+    studentAccountService,
+    assistantAccountService,
+    loginService,
+    twoFactorService,
+    seedService,
+  );
+
+  // ─── Student services (split) ────────────────────────────────────────────
+  const studentBaseService = new StudentBaseService(studentRepo);
+  const studentService = new StudentServiceFacade(studentBaseService);
+
+  // ─── Attendance services (split) ─────────────────────────────────────────
   const attendanceCoreService = new AttendanceCoreService(
     attendanceBaseRepo,
     enrollmentChecker,
@@ -150,7 +183,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     attendanceStatsService,
   );
 
-  // Split form services
+  // ─── Form services (split) ───────────────────────────────────────────────
   const formBaseService     = new FormBaseService(formBaseRepo);
   const formResponseService = new FormResponseService(formResponseRepo);
   const formPublicService   = new FormPublicService(formPublicRepo);
@@ -160,11 +193,11 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     formPublicService,
   );
 
-  // Split notification services
+  // ─── Notification services (split) ───────────────────────────────────────
   const notificationBaseService = new NotificationBaseService(notificationRepo);
   const notificationService = new NotificationServiceFacade(notificationBaseService);
 
-  // Split score sheet services
+  // ─── Score sheet services (split) ────────────────────────────────────────
   const sheetService          = new SheetService(sheetBaseRepo, subjectRepo, assistantRepo, accessHelper);
   const columnService         = new ColumnService(columnRepo, sheetBaseRepo, accessHelper);
   const rowService            = new RowService(rowRepo, sheetBaseRepo, accessHelper);
@@ -177,11 +210,9 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     studentQueryService, enrollmentService, transferService,
   );
 
-  // Other application services
-  const authService         = new AuthService(studentRepo, assistantRepo, twoFaRepo, emailService);
+  // Other application services (unchanged)
   const reportService       = new ReportService(subjectAssistantRepo, attendanceQueryService);
   const sessionService      = new SessionService(sessionRepo, subjectRepo, subjectAssistantRepo);
-  const studentService      = new StudentService(studentRepo);
   const subjectService      = new SubjectService(subjectRepo, assistantRepo, subjectAssistantRepo);
   const sheetVersionService = new ScoresheetVersionService(sheetVersionRepo);
 

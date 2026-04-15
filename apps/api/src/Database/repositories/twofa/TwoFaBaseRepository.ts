@@ -1,10 +1,10 @@
 import { DataSource, Repository } from "typeorm";
-import { ITwoFaRepository } from "../../Domain/repositories/ITwoFaRepository";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { Result, Ok, Err } from "../../core/Result";
-import { TwoFaCode } from "../../Domain/models/TwoFaCode";
+import { ITwoFaBaseRepository } from "../../../Domain/repositories/twofa/ITwoFaBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
+import { TwoFaCode } from "../../../Domain/models/TwoFaCode";
 
-export class TwoFaRepository implements ITwoFaRepository {
+export class TwoFaBaseRepository implements ITwoFaBaseRepository {
   private repo: Repository<TwoFaCode>;
 
   constructor(private readonly dataSource: DataSource) {
@@ -20,7 +20,7 @@ export class TwoFaRepository implements ITwoFaRepository {
         .where("email = :email AND (expiresAt < NOW() OR used = TRUE)", { email })
         .execute();
       return Ok(undefined);
-    } catch (error) {
+    } catch {
       return Err("Greška pri čišćenju 2FA kodova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -30,7 +30,7 @@ export class TwoFaRepository implements ITwoFaRepository {
       const twoFaCode = this.repo.create({ email, code, expiresAt });
       await this.repo.save(twoFaCode);
       return Ok(undefined);
-    } catch (error) {
+    } catch {
       return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -47,7 +47,7 @@ export class TwoFaRepository implements ITwoFaRepository {
         select: ["id"],
       });
       return Ok(validCode ? { id: validCode.id } : null);
-    } catch (error) {
+    } catch {
       return Err("Greška pri pretrazi 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -56,7 +56,7 @@ export class TwoFaRepository implements ITwoFaRepository {
     try {
       await this.repo.update(id, { used: true });
       return Ok(undefined);
-    } catch (error) {
+    } catch {
       return Err("Greška pri ažuriranju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IAuthService } from "../../Domain/services/IAuthService";
+import type { IAuthService } from "../../Domain/services/facades/IAuthService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 

@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { IStudentService } from "../../Domain/services/IStudentService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
+import { IStudentService } from "../../Domain/services/facades/IStudentService";
 
 export function createStudentRouter(studentService: IStudentService): Hono {
   const r = new Hono();

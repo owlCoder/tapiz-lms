@@ -1,10 +1,10 @@
 import { DataSource, Repository } from "typeorm";
-import { Student } from "../../Domain/models/Student";
-import { IStudentRepository } from "../../Domain/repositories/IStudentRepository";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
-import { Result, Ok, Err } from "../../core/Result";
+import { Student } from "../../../Domain/models/Student";
+import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
 
-export class StudentRepository implements IStudentRepository {
+export class StudentBaseRepository implements IStudentBaseRepository {
   private readonly repo: Repository<Student>;
 
   constructor(dataSource: DataSource) {

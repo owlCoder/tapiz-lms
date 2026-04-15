@@ -1,0 +1,86 @@
+import bcrypt from "bcryptjs";
+import { Result, Err, Ok } from "../../../../core/Result";
+import { StatusByCode, ErrorCode } from "../../../../core/ErrorCode";
+import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
+import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
+import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
+import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
+import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
+
+const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
+const DEFAULT_STUDENT_PASSWORD = "***REMOVED***";
+
+export class StudentAccountService implements IStudentAccountService {
+  constructor(private readonly studentRepo: IStudentBaseRepository) {}
+
+  async register(dto: RegisterStudentDto): Promise<Result<void>> {
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = dto;
+    if (!email.endsWith("@uns.ac.rs"))
+      return Err("Email mora završavati sa @uns.ac.rs", StatusByCode[ErrorCode.VALIDATION]);
+    if (indexNumber < 1 || indexNumber > 300)
+      return Err("Broj indeksa mora biti između 1 i 300", StatusByCode[ErrorCode.VALIDATION]);
+    const currentYear = new Date().getFullYear();
+    if (enrollmentYear < 2012 || enrollmentYear > currentYear)
+      return Err(`Godina upisa mora biti između 2012 i ${currentYear}`, StatusByCode[ErrorCode.VALIDATION]);
+    if (password.length < 6)
+      return Err("Lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+
+    const emailResult = await this.studentRepo.findByEmail(email);
+    if (!emailResult.ok) return emailResult;
+    if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
+
+    const indexResult = await this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear);
+    if (!indexResult.ok) return indexResult;
+    if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
+
+    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+    const saveResult = await this.studentRepo.save({
+      smer: smer || "PR", indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
+    });
+    if (!saveResult.ok) return saveResult;
+    return Ok(undefined);
+  }
+
+  async resetPassword(studentId: number): Promise<Result<string>> {
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return studentResult;
+    const student = studentResult.value;
+    student.passwordHash = await bcrypt.hash(DEFAULT_STUDENT_PASSWORD, SALT_ROUNDS);
+    const updateResult = await this.studentRepo.update(student);
+    if (!updateResult.ok) return updateResult;
+    return Ok(`Lozinka je resetovana na: ${DEFAULT_STUDENT_PASSWORD}`);
+  }
+
+  async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
+    if (dto.newPassword.length < 6)
+      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return studentResult;
+    const student = studentResult.value;
+    const match = await bcrypt.compare(dto.currentPassword, student.passwordHash);
+    if (!match) return Err("Trenutna lozinka nije ispravna", StatusByCode[ErrorCode.VALIDATION]);
+    student.passwordHash = await bcrypt.hash(dto.newPassword, SALT_ROUNDS);
+    const updateResult = await this.studentRepo.update(student);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+
+  async getProfile(studentId: number): Promise<Result<StudentProfileDto>> {
+    const result = await this.studentRepo.findByIdFull(studentId);
+    if (!result.ok) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const s = result.value;
+    return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, createdAt: s.createdAt });
+  }
+
+  async deactivate(studentId: number, password: string): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(studentId);
+    if (!result.ok) return result;
+    const match = await bcrypt.compare(password, result.value.passwordHash);
+    if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const student = result.value;
+    student.isActive = false;
+    const updateResult = await this.studentRepo.update(student);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+}
