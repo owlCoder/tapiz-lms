@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import apiClient from "../../../services/apiClient";
 import { Button } from "../../ui/forms/Button";
 import { ErrBanner } from "./SettingsSection";
-import { Alert, Ban, X } from "../../icons";
+import { X } from "../../icons";
+import { Alert } from '../../icons/FeedbackIcons';
 
 interface DeactivationConfirmProps {
   onCancel: () => void;
@@ -70,8 +71,8 @@ export function DeactivationConfirm({ onCancel, isAssistant }: DeactivationConfi
         <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel}>
           Odustani
         </Button>
-        <Button variant="danger" fullWidth loading={deactLoading} icon={<Ban size={14} />} onClick={handleDeactivate}>
-          Potvrda deaktivacije
+        <Button variant="danger" fullWidth loading={deactLoading} icon={<Alert size={14} />} onClick={handleDeactivate}>
+          Deaktivacija
         </Button>
       </div>
     </div>

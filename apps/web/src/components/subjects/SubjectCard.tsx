@@ -47,7 +47,7 @@ export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSe
           {onActivate && (
             <button
               onClick={onActivate}
-              className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-green-600 transition-colors text-xs font-medium px-2"
+              className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors text-xs font-medium px-2"
               title="Aktivacija predmeta"
             >
               <CheckCircle size={14} />

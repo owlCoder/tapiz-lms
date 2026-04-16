@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { hoverBtn, leaveBtn } from "../../../helpers/settingsDialogHelper";
 import { authService } from "../../../services/authService";
 import { Button } from "../../ui/forms/Button";
 import { SInput, ErrBanner } from "./SettingsSection";
-import { ChevronLeft, X, Check, LockIcon } from "../../icons";
+import {  X, Check, LockIcon } from "../../icons";
 
 interface PasswordFormProps {
   onBack: () => void;
@@ -39,14 +38,6 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
       <div className="flex items-center gap-2 mb-4">
-        <button
-          className="flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg"
-          style={{ color: "var(--s-text-soft)", border: "1px solid var(--s-border)", background: "transparent", transition: "background .1s, color .1s" }}
-          onMouseEnter={e => hoverBtn(e.currentTarget, "var(--s-hover)", "var(--s-text)")}
-          onMouseLeave={e => leaveBtn(e.currentTarget, "var(--s-text-soft)")}
-          onClick={() => { resetPwForm(); onBack(); }}>
-          <ChevronLeft size={14} /> Nazad
-        </button>
         <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>Promena lozinke</h3>
       </div>
 
@@ -66,7 +57,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>
-            Otkaži
+            Odustani
           </Button>
           <Button variant="primary" fullWidth loading={pwLoading} icon={<Check size={14} />} onClick={handlePasswordSave}>
             Promena lozinke

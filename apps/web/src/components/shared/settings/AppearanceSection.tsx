@@ -21,7 +21,7 @@ export function AppearanceSection() {
                 active:scale-[0.98]
                 ${
                   active
-                    ? "border-2 border-primary-600 bg-primary-50 text-primary-700 ring-1 ring-primary-500/20 shadow-sm"
+                    ? "border-2 border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
                     : "border-2 border-gray-200 bg-white text-gray-700 hover:border-primary-400 hover:bg-primary-50/30"
                 }
               `}

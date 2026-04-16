@@ -236,7 +236,7 @@ export function EnrollmentPanel({
     <div className="space-y-4">
       {/* Available students */}
       <div className="card">
-        <div className="flex items-center justify-between pb-1">
+        <div className="flex items-center justify-between pb-2">
           <div className="flex items-center gap-2">
             <h3 className="flex text-sm font-semibold text-gray-800">
               <UserCheck className="mt-0.5 mr-1" size={16} />
@@ -313,7 +313,7 @@ export function EnrollmentPanel({
 
       {/* Enrolled students */}
       <div className="card">
-        <div className="flex items-center justify-between pb-1">
+        <div className="flex items-center justify-between pb-2">
           <div className="flex items-center gap-2">
             <h3 className="flex text-sm font-semibold text-gray-800">
               <UserPlus className="mt-0.5 mr-1" size={16} /> Upisani studenti

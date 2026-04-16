@@ -15,7 +15,7 @@ import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
-import { Book, Info, Plus, UserCheck, Users, X } from "../../components/icons";
+import { Book, CheckCircle, Info, Plus, UserCheck, Users, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { useQuery } from "@tanstack/react-query";
@@ -257,7 +257,7 @@ export default function SubjectsPage() {
                 <div className="card flex flex-col items-center justify-center py-12 text-center gap-3">
                   <span className="text-gray-400 text-sm">Predmet <strong>{selectedSubject.name}</strong> je neaktivan.</span>
                   <Button variant="primary" onClick={() => setConfirmActivate(selectedSubject)}>
-                    Aktiviraj predmet
+                    <CheckCircle /> Aktiviranje predmeta
                   </Button>
                 </div>
               ) : (

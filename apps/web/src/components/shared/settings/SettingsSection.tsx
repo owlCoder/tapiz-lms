@@ -37,7 +37,7 @@ export function SRow({
     ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-gray-50"}
   `;
 
-  const textColor = danger ? "text-red-600" : "text-gray-800";
+  const textColor = danger ? "text-red-600" : "text-gray-500";
   const iconBg = danger ? "bg-red-50" : "bg-primary-50";
   const iconColor = danger ? "text-red-600" : "text-primary-600";
 
@@ -54,7 +54,7 @@ export function SRow({
         <div className={`text-sm font-medium ${danger ? "text-red-600" : "text-gray-800"}`}>
           {label}
         </div>
-        <div className="text-xs mt-0.5 leading-snug text-gray-500">{desc}</div>
+        <div className="text-xs mt-0.5 leading-snug text-gray-600">{desc}</div>
       </div>
       {right ?? <ChevronRight size={13} className="text-gray-400 opacity-50" />}
     </button>

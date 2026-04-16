@@ -122,7 +122,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
                   { label: "Prekoračili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
                   { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="rounded-xl p-3 shadow-sm border transition-colors text-center">
+                  <div key={kpi.label} className="rounded-xl p-5 shadow-sm border transition-colors text-center">
                     <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
                     <p className="text-xs text-gray-400 mt-0.5 leading-tight">{kpi.label}</p>
                   </div>

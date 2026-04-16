@@ -68,26 +68,26 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
         <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
           <button
             onClick={() => copyLink(form.publicToken)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-700 bg-zinc-50 hover:bg-zinc-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-600 bg-primary-50 hover:bg-zinc-100 rounded-lg transition-colors"
             title="Kopiraj javni link"
           >
             <Icon.Copy size={12} /> Link
           </button>
           <button
             onClick={onResponses}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-100 hover:bg-sky-200 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-600 bg-sky-50 hover:bg-sky-200 rounded-lg transition-colors"
           >
             <Icon.Table size={12} /> Odgovori
           </button>
           <button
             onClick={onEdit}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-cyan-700 bg-cyan-100 hover:bg-cyan-200 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-600 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors"
           >
             <Icon.Edit size={12} /> Izmena
           </button>
           <button
             onClick={onToggleActive}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-700 bg-violet-100 hover:bg-violet-200 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-600 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
           >
             {form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
             {form.isActive ? "Deaktivacija" : "Aktivacija"}
@@ -95,7 +95,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
           >
             {deleting ? <Spinner size={12} /> : <Icon.Trash size={12} />}
             Brisanje

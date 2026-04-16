@@ -97,7 +97,7 @@ export function UpdateCheckPage() {
                       <span className="font-semibold text-gray-900">
                         Verzija {APP_VERSION}
                       </span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-primary-100 text-primary-800 font-medium">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 font-medium">
                         {RELEASE_NAME}
                       </span>
                     </div>

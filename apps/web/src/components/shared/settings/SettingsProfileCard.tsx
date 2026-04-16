@@ -4,7 +4,7 @@ import { Mail, Clock, Calendar } from "../../icons";
 
 export function ProfileCard({ 
   initials, displayName, roleLabel, displayEmail, 
-  lastLoginAt, createdAt, isActive, isAssistant 
+  lastLoginAt, createdAt, isAssistant 
 }: ProfileCardProps) {
   return (
     <div className="flex items-center gap-3 px-3 py-3 rounded-xl mb-1 bg-white border border-gray-200">
@@ -25,7 +25,7 @@ export function ProfileCard({
         {/* Email */}
         <div className="flex items-center gap-1.5 mt-0.5">
           <Mail size={13} className="text-gray-500" />
-          <span className="text-xs truncate text-gray-500">{displayEmail}</span>
+          <span className="text-xs truncate text-primary-600">{displayEmail}</span>
         </div>
 
         {/* Datumi – uvek vidljivi na svim ekranima */}
@@ -49,14 +49,6 @@ export function ProfileCard({
           )}
         </div>
       </div>
-
-      {/* Status aktivnosti */}
-      {isActive && (
-        <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-600">
-          <span className="w-1.5 h-1.5 rounded-full inline-block bg-primary-500" />
-          Aktivan
-        </span>
-      )}
     </div>
   );
 }

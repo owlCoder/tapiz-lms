@@ -28,7 +28,7 @@ export function AboutSection() {
             </div>
             <div>
               <h3 className="text-[15px] font-bold text-gray-900">Evidentiraj</h3>
-              <p className="text-xs text-gray-500 mt-0.5">Istorija izmena i ažuriranja</p>
+              <p className="text-xs text-primary-600 mt-0.5">Istorija izmena i ažuriranja</p>
             </div>
           </div>
 
