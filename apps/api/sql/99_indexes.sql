@@ -105,10 +105,6 @@ ON notifications ("student_id", "isRead");
 CREATE INDEX IF NOT EXISTS idx_subjects_is_active
 ON subjects ("isActive");
 
-CREATE INDEX idx_sheet_versions_sheet ON sheet_versions (sheet_id, created_at DESC);
-CREATE INDEX idx_sheet_versions_parent ON sheet_versions (parent_version_id);
-CREATE INDEX idx_sheet_versions_assistant ON sheet_versions (assistant_id);
-
 -- =====================================================
 -- To drop indexes later (if needed):
 /*
