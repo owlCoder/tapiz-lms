@@ -19,7 +19,7 @@ export function NewSheetModal({ onClose, onCreate }: {
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Akademska godina</label>
           <input className="input-field" placeholder="npr. 2025-2026" value={year} onChange={e => setYear(e.target.value)} /></div>
         <div className="flex gap-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>Otkaži</Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>Odustani</Button>
           <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={() => onCreate(name.trim(), year.trim())} icon={<Plus size={14} />}>Kreiraj</Button>
         </div>
       </div>

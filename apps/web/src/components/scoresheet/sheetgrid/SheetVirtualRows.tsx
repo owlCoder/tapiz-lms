@@ -2,6 +2,7 @@ import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../models/sheet/Column";
 import { SheetRow } from "../../../models/sheet/SheetRow";
 import { Cell } from "../sheet/SheetCell";
+import { X } from "../../icons";
 
 
 interface SheetVirtualRowsProps {
@@ -48,9 +49,6 @@ export function SheetVirtualRows({
             ref={virtualizer.measureElement}
             className="group hover:bg-gray-50/60 transition-colors"
           >
-            <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-400">
-              {virtualRow.index + 1}
-            </td>
             <td className="border-b border-r border-gray-100 px-3 py-2">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
@@ -78,14 +76,12 @@ export function SheetVirtualRows({
                 onSave={onCellSave}
               />
             ))}
-            <td className="border-b border-gray-100 px-2 py-2">
+            <td className="border-b border-gray-100 px-2 py-2 flex items-center justify-center">
               <button
                 onClick={() => onDeleteRow(row.id)}
-                className="opacity-0 group-hover:opacity-100 w-5 h-5 flex items-center justify-center rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
+                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-red-600 hover:bg-red-50 hover:text-red-600 transition-all"
               >
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <X size={14} />
               </button>
             </td>
           </tr>

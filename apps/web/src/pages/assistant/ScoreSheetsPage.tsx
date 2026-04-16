@@ -22,7 +22,7 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
 import { BaseModal } from "../../components/ui/modals/BaseModal";
 
-const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
+const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
 
 export default function ScoreSheetsPage() {
@@ -353,7 +353,7 @@ export default function ScoreSheetsPage() {
             onRequestClose={() => setShowHistory(false)}
           />
         </BaseModal>
-)}
+      )}
     </Layout>
   );
 }

@@ -36,11 +36,6 @@ export function SheetTableHeader({
   return (
     <thead className="sticky top-0 z-10">
       <tr>
-        {/* # column */}
-        <th className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">
-          #
-        </th>
-
         {/* Student column */}
         <th
           className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer select-none"
@@ -85,7 +80,11 @@ export function SheetTableHeader({
         ))}
 
         {/* Actions column */}
-        <th className="border-b border-gray-200 bg-gray-50 w-8" />
+        <th className="select-none border-b text-center border-r border-gray-200 bg-gray-50 px-0 py-0 font-medium text-gray-700 text-xs whitespace-nowrap transition-all">
+           <span className={`text-[10px]  font-bold px-1 py-0.5 rounded shrink-0 bg-red-50 text-red-600`}>
+            DEL
+        </span>
+          </th>
       </tr>
     </thead>
   );
