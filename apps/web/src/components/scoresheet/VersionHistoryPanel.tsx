@@ -97,53 +97,57 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
 
   // Desktop tabela
   const renderDesktopTable = () => (
-    <div className="hidden md:block overflow-x-auto -mx-1">
-      <table className="w-full text-sm">
-        <thead className="bg-gray-50 border-b border-gray-100">
-          <tr>
-            <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
-            <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
-            <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+  <div className="hidden md:block overflow-x-auto -mx-1">
+    <table className="w-full text-sm" style={{ minWidth: '100%' }}>
+      <thead className="bg-gray-50 border-b border-gray-100">
+        <tr>
+          <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
+          <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
+          <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-gray-50">
+        {paginatedVersions.map((v, idx) => (
+          <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
+            <td className="px-4 py-3 font-medium text-gray-800 break-words">
+              {v.label}
+            </td>
+            <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">
+              {formatDate(v.createdAt)}
+            </td>
+            <td className="px-4 py-3 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  onClick={() => setConfirmRestore(v)}
+                  disabled={restoring === v.id}
+                  className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+                  title="Vrati"
+                >
+                  {restoring === v.id ? <Spinner size={13} /> : <RotateCcw size={13} />}
+                  <span className="hidden sm:inline">Vrati</span>
+                </button>
+                <button
+                  onClick={() => setConfirmDelete(v)}
+                  disabled={deleting === v.id}
+                  className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+                  title="Obriši"
+                >
+                  {deleting === v.id ? <Spinner size={13} /> : <Trash size={13} />}
+                  <span className="hidden sm:inline">Obriši</span>
+                </button>
+              </div>
+            </td>
           </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-50">
-          {paginatedVersions.map((v, idx) => (
-            <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
-              <td className="px-4 py-3 font-medium text-gray-800 truncate max-w-50">{v.label}</td>
-              <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</td>
-              <td className="px-4 py-3 text-right whitespace-nowrap">
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    onClick={() => setConfirmRestore(v)}
-                    disabled={restoring === v.id}
-                    className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
-                    title="Vrati"
-                  >
-                    {restoring === v.id ? <Spinner size={13} /> : <RotateCcw size={13} />}
-                    <span className="hidden sm:inline">Vrati</span>
-                  </button>
-                  <button
-                    onClick={() => setConfirmDelete(v)}
-                    disabled={deleting === v.id}
-                    className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
-                    title="Obriši"
-                  >
-                    {deleting === v.id ? <Spinner size={13} /> : <Trash size={13} />}
-                    <span className="hidden sm:inline">Obriši</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-          {paginatedVersions.length === 0 && (
-            <tr>
-              <td colSpan={3} className="text-center text-gray-400 text-sm py-8">Nema verzija na ovoj stranici</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
-  );
+        ))}
+        {paginatedVersions.length === 0 && (
+          <tr>
+            <td colSpan={3} className="text-center text-gray-400 text-sm py-8">Nema verzija na ovoj stranici</td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+);
 
   // Mobilne kartice
   const renderMobileCards = () => (
