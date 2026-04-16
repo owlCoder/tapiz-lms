@@ -1,55 +1,89 @@
 import { useState } from "react";
 import { useAuth } from "../../../hooks/useAuth";
 import { Skeleton } from "../../ui/feedback/Skeleton";
-import { DeactivationConfirm } from "./DeactivationConfirm";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
-import { SLabel, SDivider, SRow } from "./SettingsSection";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../../../hooks/useProfile";
 import { Ban, ChevronRight, LockIcon } from "../../icons";
+import { SRow } from "./SettingsSection";
+import { DeactivationForm } from "./DeactivationForm";
+
+// ==================== Helper Components ====================
+
+interface CardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+const Card: React.FC<CardProps> = ({ children, className = "" }) => (
+  <div
+    className={`rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-md ${className}`}
+  >
+    {children}
+  </div>
+);
+
+// ==================== Main Component ====================
 
 export function AccountSection() {
   const { user } = useAuth();
   const isAssistant = user?.role === "assistant";
   const { profile, loading: profileLoading } = useProfile(isAssistant);
   const [pwView, setPwView] = useState<"menu" | "form">("menu");
-  const [showDeact, setShowDeact] = useState(false);
+  const [deactView, setDeactView] = useState<"menu" | "form">("menu");
 
-  if (profileLoading) return (
-    <div className="space-y-5 py-4">
-      <div className="flex items-center gap-4">
-        <Skeleton className="w-16 h-16 rounded-full shrink-0" />
-        <div className="space-y-2 flex-1">
-          <Skeleton className="h-5 w-40" />
-          <Skeleton className="h-4 w-56" />
-          <Skeleton className="h-4 w-24" />
-        </div>
-      </div>
-      {[0, 1, 2, 3].map(i => (
-        <div key={i} className="flex items-center justify-between py-3 border-b border-gray-100">
-          <div className="space-y-1.5">
-            <Skeleton className="h-3.5 w-24" />
-            <Skeleton className="h-4 w-40" />
+  if (profileLoading) {
+    return (
+      <div className="space-y-5 py-4">
+        <div className="flex items-center gap-4">
+          <Skeleton className="w-16 h-16 rounded-full shrink-0" />
+          <div className="space-y-2 flex-1">
+            <Skeleton className="h-5 w-40" />
+            <Skeleton className="h-4 w-56" />
+            <Skeleton className="h-4 w-24" />
           </div>
-          <Skeleton className="h-8 w-20 rounded-lg" />
         </div>
-      ))}
-    </div>
-  );
+        {[0, 1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="flex items-center justify-between py-3 border-b border-gray-100"
+          >
+            <div className="space-y-1.5">
+              <Skeleton className="h-3.5 w-24" />
+              <Skeleton className="h-4 w-40" />
+            </div>
+            <Skeleton className="h-8 w-20 rounded-lg" />
+          </div>
+        ))}
+      </div>
+    );
+  }
 
-  const displayName = profile ? `${profile.firstName} ${profile.lastName}` : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
+  const displayName = profile
+    ? `${profile.firstName} ${profile.lastName}`
+    : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
   const displayEmail = profile?.email ?? "—";
-  const initials = `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${(profile?.lastName ?? user?.lastName ?? "")[0] ?? ""}`.toUpperCase() || "??";
+  const initials =
+    `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${
+      (profile?.lastName ?? user?.lastName ?? "")[0] ?? ""
+    }`.toUpperCase() || "??";
   const roleLabel = isAssistant ? "Nastavno Osoblje" : "Student";
 
+  // Render password change form
   if (pwView === "form") {
     return <PasswordChangeForm onBack={() => setPwView("menu")} isAssistant={isAssistant} />;
   }
 
+  // Render deactivation form
+  if (deactView === "form") {
+    return <DeactivationForm onBack={() => setDeactView("menu")} isAssistant={isAssistant} />;
+  }
+
+  // Normal menu view
   return (
-    <div>
-      <SLabel>Profil</SLabel>
+    <div className="space-y-6">
+      {/* Profile card */}
       <ProfileCard
         initials={initials}
         displayName={displayName}
@@ -61,36 +95,37 @@ export function AccountSection() {
         isAssistant={isAssistant}
       />
 
-      <SDivider />
-      <SLabel>Bezbednost</SLabel>
-      <SRow
-        icon={<LockIcon />}
-        label="Promena lozinke"
-        desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
-        onClick={() => setPwView("form")}
-      />
-      <TwoFactorRow />
+      {/* Security card */}
+      <Card>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-3">
+          Bezbednost
+        </h3>
+        <div className="space-y-3">
+          <SRow
+            icon={<LockIcon size={18} />}
+            label="Promena lozinke"
+            desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
+            onClick={() => setPwView("form")}
+            right={<ChevronRight size={14} className="text-gray-400" />}
+          />
+          <TwoFactorRow />
+        </div>
+      </Card>
 
-      <SDivider />
-      <SLabel>Lični podaci</SLabel>
-      <SRow
-        icon={<Ban />} 
-        danger
-        label="Deaktiviranje naloga"
-        desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
-        onClick={() => setShowDeact(v => !v)}
-        right={
-          <span style={{ color: "var(--s-danger)", opacity: 0.7, display: "inline-block", transition: "transform .2s", transform: showDeact ? "rotate(90deg)" : "none" }}>
-            <ChevronRight size={13} />
-          </span>
-        }
-      />
-      {showDeact && (
-        <DeactivationConfirm 
-          onCancel={() => { setShowDeact(false); }} 
-          isAssistant={isAssistant} 
+      {/* Personal data card */}
+      <Card>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-3">
+          Lični podaci
+        </h3>
+        <SRow
+          icon={<Ban size={18} />}
+          danger
+          label="Deaktiviranje naloga"
+          desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
+          onClick={() => setDeactView("form")}
+          right={<ChevronRight size={14} className="text-gray-400" />}
         />
-      )}
+      </Card>
     </div>
   );
 }

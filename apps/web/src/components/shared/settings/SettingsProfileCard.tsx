@@ -28,9 +28,6 @@ export function ProfileCard({
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-primary-500 to-primary-600 text-sm font-bold text-white shadow-sm transition group-hover:scale-[1.02]">
             {initials}
           </div>
-          {isAssistant && (
-            <span className="absolute bottom-0 -right-0.5 block h-3 w-3 rounded-full bg-emerald-500" />
-          )}
         </div>
 
         {/* Main content */}
