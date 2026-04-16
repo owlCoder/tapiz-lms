@@ -1,16 +1,30 @@
 import { THEMES } from "../../../constants/SettingsDialog";
 import { useTheme } from "../../../hooks/useTheme";
 import { Check, Sun, Moon } from "../../icons";
-import { SLabel, SDivider } from "./SettingsSection";
+
+// Reusable card component (same as in AccountSection)
+const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className = "",
+}) => (
+  <div
+    className={`rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-md ${className}`}
+  >
+    {children}
+  </div>
+);
 
 export function AppearanceSection() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div>
-      <SLabel>Tema aplikacije</SLabel>
-      <div className="grid grid-cols-2 gap-2">
-        {THEMES.map(t => {
+    <Card>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
+        Tema aplikacije
+      </h3>
+
+      <div className="grid grid-cols-2 gap-3">
+        {THEMES.map((t) => {
           const active = theme === t.id;
           return (
             <button
@@ -38,7 +52,7 @@ export function AppearanceSection() {
                   </div>
                   <div
                     className={`text-[11px] mt-0.5 ${
-                      active ? "text-primary-600" : "text-gray-500"
+                      active ? "text-primary-600" : "text-gray-600"
                     }`}
                   >
                     {t.desc}
@@ -63,17 +77,21 @@ export function AppearanceSection() {
         })}
       </div>
 
-      <SDivider />
+      <div className="border-t border-gray-200 my-4" />
 
-      <SLabel>Aktivna tema</SLabel>
-      <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gray-100 border border-gray-200 text-gray-800">
-        <span className="text-primary-500">
-          {theme === "light" ? <Sun size={16} /> : <Moon size={16} />}
-        </span>
-        <span className="text-sm font-medium text-gray-600">
-          {theme === "light" ? "Svetla tema je aktivna" : "Tamna tema je aktivna"}
-        </span>
+      <div>
+        <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-2">
+          Aktivna tema
+        </h4>
+        <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-gray-100 border border-gray-200 text-gray-800">
+          <span className="text-primary-500">
+            {theme === "light" ? <Sun size={16} /> : <Moon size={16} />}
+          </span>
+          <span className="text-sm font-medium text-gray-600">
+            {theme === "light" ? "Svetla tema je aktivna" : "Tamna tema je aktivna"}
+          </span>
+        </div>
       </div>
-    </div>
+    </Card>
   );
 }

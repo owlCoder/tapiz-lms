@@ -16,7 +16,7 @@ interface CardProps {
   className?: string;
 }
 
-const Card: React.FC<CardProps> = ({ children, className = "" }) => (
+export const Card: React.FC<CardProps> = ({ children, className = "" }) => (
   <div
     className={`rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-md ${className}`}
   >
@@ -97,7 +97,7 @@ export function AccountSection() {
 
       {/* Security card */}
       <Card>
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
           Bezbednost
         </h3>
         <div className="space-y-3">
@@ -114,7 +114,7 @@ export function AccountSection() {
 
       {/* Personal data card */}
       <Card>
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
           Lični podaci
         </h3>
         <SRow

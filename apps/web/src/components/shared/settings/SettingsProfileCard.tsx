@@ -22,6 +22,9 @@ export function ProfileCard({
 
   return (
     <article className="group relative rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-md">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
+        Korisnički nalog
+      </h3>
       <div className="flex items-start gap-4">
         {/* Avatar + static assistant indicator */}
         <div className="relative shrink-0">
