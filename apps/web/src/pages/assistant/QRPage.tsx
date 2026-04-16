@@ -92,7 +92,7 @@ export default function QRPage() {
 
         {!loadingActive && activeQRs.length > 0 && (
           <div className="space-y-4">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-1">
+            <p className="text-xs font-semibold uppercase tracking-wider px-1">
               Aktivni QR kodovi ({activeQRs.length})
             </p>
             {activeQRs.map((q) => <QRCard key={q.sessionId} data={q} />)}

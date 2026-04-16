@@ -130,8 +130,8 @@ export function NotificationBell() {
                 <div
                   key={n.id}
                   onClick={() => !n.isRead && markOneRead(n.id)}
-                  className={`px-4 py-3 cursor-pointer transition-colors hover:bg-gray-50 ${
-                    !n.isRead ? "bg-amber-50/60" : ""
+                  className={`px-4 py-3 cursor-pointer transition-colors ${
+                    !n.isRead ? "bg-amber-50" : ""
                   }`}
                 >
                   <div className="flex items-start gap-3">
