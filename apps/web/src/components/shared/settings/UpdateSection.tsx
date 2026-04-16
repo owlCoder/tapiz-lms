@@ -4,7 +4,7 @@ import { Card } from "./AccountSection";
 
 // Konstante koje definišu trenutnu verziju aplikacije
 const APP_VERSION = "3.1.1";
-const RELEASE_DATE = "April 2026";
+const RELEASE_DATE = "16.04.2026";
 const RELEASE_NAME = "A/B";
 
 // Kratak sažetak novina za poslednju verziju
@@ -103,7 +103,7 @@ export function UpdateCheckPage() {
                         </span>
                       </div>
                       <p className="text-xs text-gray-600 mt-0.5">
-                        Objavljeno {RELEASE_DATE}
+                        Objavljeno: {RELEASE_DATE}
                       </p>
                     </div>
                   </div>
