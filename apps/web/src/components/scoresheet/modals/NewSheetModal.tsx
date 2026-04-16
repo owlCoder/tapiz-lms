@@ -12,6 +12,7 @@ export function NewSheetModal({ onClose, onCreate }: {
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
+        
         <h2 className="text-base font-semibold text-gray-900">Nova tabela</h2>
         <div><label className="block text-xs font-medium text-gray-600 mb-1">Naziv tabele</label>
           <input autoFocus className="input-field" placeholder="npr. Kolokvijum 1" value={name} onChange={e => setName(e.target.value)}

@@ -37,7 +37,7 @@ export const MobileDrawerMenu = ({
           <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
           <div>
             <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
-            <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-200 text-primary-700">{user?.role === "assistant" ? "Nastavno Osoblje" : "Student"}</span>
+            <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-100 text-primary-600">{user?.role === "assistant" ? "Nastavno Osoblje" : "Student"}</span>
           </div>
         </div>
 

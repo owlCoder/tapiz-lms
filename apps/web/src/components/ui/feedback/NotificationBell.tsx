@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../../hooks/useNotifications";
-import { Bell } from "../../icons";
+import { Bell, CheckCircle } from "../../icons";
 
 function BellIcon() {
   return (
@@ -121,9 +121,9 @@ export function NotificationBell() {
           {/* List */}
           <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
             {notifications.length === 0 ? (
-              <div className="py-10 text-center text-gray-400 text-sm">
-                <Bell size={28} className="mx-auto mb-2 opacity-40" />
-                Nema notifikacija
+              <div className="py-10 text-center text-sm">
+                <CheckCircle size={36} className="mx-auto text-primary-500 mb-2 opacity-40" />
+                Nemate novih obaveštenja
               </div>
             ) : (
               notifications.map((n) => (
