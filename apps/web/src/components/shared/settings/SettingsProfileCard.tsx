@@ -24,7 +24,7 @@ export function ProfileCard({
 
         {/* Email */}
         <div className="flex items-center gap-1.5 mt-0.5">
-          <Mail size={13} className="text-gray-500" />
+          <Mail size={13} className="text-primary-600" />
           <span className="text-xs truncate text-primary-600">{displayEmail}</span>
         </div>
 
