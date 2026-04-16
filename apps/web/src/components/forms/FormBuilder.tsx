@@ -108,10 +108,10 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         action={
           <div className="flex gap-2">
             <Button variant="secondary" icon={<Icon.X size={14} />} onClick={onCancel}>
-              Otkaži
+              Odustani
             </Button>
             <Button variant="primary" icon={<Icon.Check size={14} />} onClick={handleSave} loading={saving}>
-              {saving ? "Čuvanje..." : "Sačuvaj formu"}
+              {saving ? "Čuvanje..." : "Čuvanje forme"}
             </Button>
           </div>
         }

@@ -21,7 +21,10 @@ export function FormResponsesHeaderActions({
   exportingPdf,
 }: FormResponsesHeaderActionsProps) {
   return (
-    <div className="flex gap-2 flex-wrap">
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:flex-wrap sm:gap-2">
+      <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
+        Nazad
+      </Button>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
         Kopiraj link
       </Button>
@@ -29,7 +32,7 @@ export function FormResponsesHeaderActions({
         <>
           <Button
             variant="secondary"
-            icon={<Icon.Download size={14} />}
+            icon={<Icon.Table size={14} />}
             onClick={onExportExcel}
             loading={exportingExcel}
           >
@@ -45,9 +48,6 @@ export function FormResponsesHeaderActions({
           </Button>
         </>
       )}
-      <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
-        Nazad
-      </Button>
     </div>
   );
 }

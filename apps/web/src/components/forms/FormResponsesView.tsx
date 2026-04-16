@@ -39,7 +39,7 @@ export function FormResponsesView({ form, onBack }: Props) {
   const copyLink = () => {
     const url = `${window.location.origin}/forms/${form.publicToken}`;
     navigator.clipboard.writeText(url);
-    showToast("Link kopiran u clipboard.", true);
+    showToast("Link kopiran u privremenu memoriju", true);
   };
 
   const handleExportExcel = async () => {
@@ -47,9 +47,9 @@ export function FormResponsesView({ form, onBack }: Props) {
     setExportingExcel(true);
     try {
       await exportFormResponsesExcel(form.title, data);
-      showToast("Excel fajl preuzet.", true);
+      showToast("Excel fajl sa odgovorima kreiran", true);
     } catch {
-      showToast("Greška pri izvozu u Excel!", false);
+      showToast("Greška pri izvozu u Excel", false);
     } finally {
       setExportingExcel(false);
     }
@@ -60,9 +60,9 @@ export function FormResponsesView({ form, onBack }: Props) {
     setExportingPdf(true);
     try {
       await exportFormResponsesPdf(form.title, data);
-      showToast("PDF preuzet.", true);
+      showToast("PDF sa podacima kreiran", true);
     } catch {
-      showToast("Greška pri izvozu u PDF!", false);
+      showToast("Greška pri izvozu u PDF", false);
     } finally {
       setExportingPdf(false);
     }

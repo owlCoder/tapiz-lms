@@ -17,7 +17,7 @@ import { useToast } from "../../hooks/useToast";
 import type { Attendance } from "../../models/attendance/Attendance";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
-import { CheckSquare, Download, Trash } from "../../components/icons";
+import { CheckSquare, Pdf, Trash } from "../../components/icons";
 
 export default function AttendancesPage() {
   const qc = useQueryClient();
@@ -186,7 +186,7 @@ export default function AttendancesPage() {
             />
 
             {!isLoading && filtered.length > 0 && selectedSubject && (
-              <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Download size={14} />}>
+              <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Pdf size={16} />}>
                 {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
               </Button>
             )}

@@ -29,6 +29,7 @@ export {
   GitCompare,
   History,
   RotateCcw,
+  Pdf
 } from "./ActionIcons";
 
 // AuthIcons

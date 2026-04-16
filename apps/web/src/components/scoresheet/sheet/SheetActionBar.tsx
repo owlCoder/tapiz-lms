@@ -1,4 +1,4 @@
-import { Download, Repeat, History } from "../../icons";
+import { Repeat, History, Pdf, Table } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 
 interface SheetActionBarProps {
@@ -24,7 +24,7 @@ export function SheetActionBar({
         variant="secondary" 
         onClick={onExcelExport} 
         loading={exportingExcel} 
-        icon={<Download size={14} />} 
+        icon={<Table size={14} />} 
         className="w-full sm:w-auto"
       >
         {exportingExcel ? "Generisanje..." : "Izvoz u Excel"}
@@ -33,7 +33,7 @@ export function SheetActionBar({
         variant="secondary" 
         onClick={onPdfExport} 
         loading={exportingPdf} 
-        icon={<Download size={14} />} 
+        icon={<Pdf size={14} />} 
         className="w-full sm:w-auto"
       >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}

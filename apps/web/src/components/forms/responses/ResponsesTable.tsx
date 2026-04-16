@@ -139,7 +139,7 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
           );
         })}
         {responses.length === 0 && (
-          <div className="text-center py-8 text-gray-400">Nema prijavljenih odgovora</div>
+          <div className="text-center py-8 text-gray-600">Nema prijavljenih odgovora</div>
         )}
       </div>
     </>
