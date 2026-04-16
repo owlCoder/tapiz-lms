@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { Subject } from "../../models/subjects/Subject";
-import { Edit, EyeOff } from "../icons";
+import { CheckCircle, Edit, EyeOff } from "../icons";
 
 interface Props {
   subject: Subject;
@@ -17,9 +17,8 @@ export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSe
     <div
       onClick={onSelect}
       onMouseEnter={onMouseEnter}
-      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md ${
-        isSelected ? "border-2 border-primary-500" : ""
-      } ${!subject.isActive ? "opacity-70 bg-gray-50" : ""}`}
+      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md ${isSelected ? "border-2 border-primary-500" : ""
+        } ${!subject.isActive ? "opacity-70 bg-gray-50" : ""}`}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -36,12 +35,12 @@ export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSe
             ≤{subject.absenceThreshold} izost.
           </span>
           {onEdit && (
-            <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmeni">
+            <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmena">
               <Edit />
             </button>
           )}
           {onDeactivate && (
-            <button onClick={onDeactivate} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors" title="Deaktiviraj">
+            <button onClick={onDeactivate} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors" title="Arhiviranje predmeta">
               <EyeOff />
             </button>
           )}
@@ -49,12 +48,9 @@ export const SubjectCard = memo(function SubjectCard({ subject, isSelected, onSe
             <button
               onClick={onActivate}
               className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-green-600 transition-colors text-xs font-medium px-2"
-              title="Aktiviraj"
+              title="Aktivacija predmeta"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 11 12 14 22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
+              <CheckCircle size={14} />
             </button>
           )}
         </div>

@@ -41,7 +41,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
               <span
                 className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                   form.isActive
-                    ? "bg-emerald-50 text-emerald-600"
+                    ? "bg-primary-50 text-primary-600"
                     : "bg-gray-100 text-gray-400"
                 }`}
               >
@@ -52,7 +52,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
               <p className="text-xs text-gray-400 mt-0.5 truncate">{form.description}</p>
             )}
             <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-              <span className="text-xs text-gray-400 flex items-center gap-1">
+              <span className="text-xs text-primary-700 flex items-center gap-1">
                 <Icon.Users size={11} />
                 {form.responses ?? 0}{" "}
                 {(form.responses ?? 0) === 1 ? "odgovor" : "odgovora"}
@@ -68,37 +68,37 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
         <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
           <button
             onClick={() => copyLink(form.publicToken)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-700 bg-zinc-50 hover:bg-zinc-100 rounded-lg transition-colors"
             title="Kopiraj javni link"
           >
             <Icon.Copy size={12} /> Link
           </button>
           <button
             onClick={onResponses}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-100 hover:bg-sky-200 rounded-lg transition-colors"
           >
             <Icon.Table size={12} /> Odgovori
           </button>
           <button
             onClick={onEdit}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-cyan-700 bg-cyan-100 hover:bg-cyan-200 rounded-lg transition-colors"
           >
-            <Icon.Edit size={12} /> Uredi
+            <Icon.Edit size={12} /> Izmena
           </button>
           <button
             onClick={onToggleActive}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-700 bg-violet-100 hover:bg-violet-200 rounded-lg transition-colors"
           >
             {form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
-            {form.isActive ? "Deaktiviraj" : "Aktiviraj"}
+            {form.isActive ? "Deaktivacija" : "Aktivacija"}
           </button>
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
           >
             {deleting ? <Spinner size={12} /> : <Icon.Trash size={12} />}
-            Obriši
+            Brisanje
           </button>
         </div>
       </div>

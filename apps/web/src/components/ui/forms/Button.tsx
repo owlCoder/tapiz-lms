@@ -55,7 +55,7 @@ const variantClasses: Record<Variant, string> = {
   "outline-danger": "border border-red-300 text-red-600 hover:bg-red-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
   "outline-success": "border border-emerald-300 text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
 
-  link: "text-primary-600 hover:text-primary-800 underline-offset-2 hover:underline transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
+  link: "text-primary-600 hover:text-primary-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
 };
 
 const sizeClasses: Record<Size, string> = {

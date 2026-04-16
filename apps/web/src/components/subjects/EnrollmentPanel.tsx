@@ -241,14 +241,14 @@ export function EnrollmentPanel({
             <h3 className="flex text-sm font-semibold text-gray-800">
               <UserCheck className="mt-0.5 mr-1" size={16} />
               Dostupni studenti
-              <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-200 px-2 py-0.5 rounded-full">{filteredAvailable.length}</span>
+              <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">{filteredAvailable.length}</span>
             </h3>
           </div>
           {availablePageStudents.length > 0 && (
             <button
               onClick={handleBatchEnroll}
               disabled={batchLoading || loadingEnrolled}
-              className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
             >
               {batchLoading ? <Spinner size={12} /> : <UserPlus />}
               <span>Upis prikazanih</span>
@@ -297,7 +297,8 @@ export function EnrollmentPanel({
                       <span className="text-sm text-gray-900 truncate">{s.lastName} {s.firstName}</span>
                     </div>
                     <button onClick={() => onEnroll(s.id)} disabled={enrollLoading === s.id || batchLoading}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                      >
                       {enrollLoading === s.id ? <Spinner size={12} /> : <UserPlus />}
                       <span>Upiši</span>
                     </button>
@@ -371,7 +372,8 @@ export function EnrollmentPanel({
                       <span className="text-sm font-medium text-gray-900 truncate">{ss.student.lastName} {ss.student.firstName}</span>
                     </div>
                     <button onClick={() => onUnenroll(ss.student.id)} disabled={enrollLoading === ss.student.id}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50">
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                      >
                       {enrollLoading === ss.student.id ? <Spinner size={12} /> : <UserMinus />}
                       <span>Ispiši</span>
                     </button>

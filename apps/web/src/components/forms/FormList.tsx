@@ -66,7 +66,7 @@ export function FormList({
       />
 
       {forms.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
+        <div className="card text-center py-16">
           <div className="mb-3 opacity-30 flex justify-center">
             <Icon.FormIcon size={44} />
           </div>

@@ -20,19 +20,20 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
     if (isMobile) {
       return (
         <div className="grid grid-cols-2 gap-2 w-full">
-          <Button
-            variant="muted-primary"
+          <button
             onClick={() => onEditRequest(student)}
-            className="inline-flex items-center justify-center gap-1 border-0 hover:bg-primary-50 text-xs px-2.5 py-1.5 rounded-lg transition-colors"
+            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors"
           >
             <Edit size={14} />
             Izmena&nbsp;podataka
-          </Button>
+          </button>
           <Button
             variant="outline-primary"
             onClick={() => onResetRequest(student)}
             disabled={resetting === student.id}
-            className="inline-flex items-center justify-center gap-1 border-0 text-xs px-2.5 py-1.5 rounded-lg transition-colors">
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+
+          >
             {resetting === student.id ? <Spinner size={14} /> : <ResetIcon />}
             Reset lozinke
           </Button>
@@ -43,7 +44,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
       <div className="flex flex-wrap items-center justify-end gap-2">
         <button
           onClick={() => onEditRequest(student)}
-          className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-blue-700 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors"
         >
           <Edit size={14} />
           Izmena&nbsp;podataka
@@ -51,7 +52,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
         <button
           onClick={() => onResetRequest(student)}
           disabled={resetting === student.id}
-          className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
         >
           {resetting === student.id ? <Spinner size={14} /> : <ResetIcon />}
           Reset lozinke

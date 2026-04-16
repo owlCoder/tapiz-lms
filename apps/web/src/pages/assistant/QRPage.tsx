@@ -56,11 +56,11 @@ export default function QRPage() {
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
           <div>
-            <label className="label">Predmet</label>
+            <p className="text-sm mb-1">Predmet</p>
             <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="w-full" />
           </div>
           <div>
-            <label className="label">Broj termina</label>
+            <p className="text-sm mb-1">Broj termina</p>
             <input
               type="number" min="1" className="input-field" placeholder="npr. 1, 2, 3..."
               value={sessionNumber}
@@ -100,8 +100,8 @@ export default function QRPage() {
         )}
 
         {subjectId && !loadingActive && activeQRs.length === 0 && (
-          <div className="card text-center text-gray-400 py-8">
-            <QrCode size={40} className="mx-auto mb-3 opacity-30" />
+          <div className="card text-center py-8">
+            <QrCode size={40} className="mx-auto mb-3 text-primary-700 opacity-70" />
             <p className="text-sm">Nema aktivnih QR kodova</p>
             <p className="text-xs mt-1">Potrebno je kreirati novi kod</p>
           </div>
