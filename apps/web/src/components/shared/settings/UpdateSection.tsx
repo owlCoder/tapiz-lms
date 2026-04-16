@@ -9,9 +9,9 @@ const RELEASE_NAME = "A/B";
 
 // Kratak sažetak novina za poslednju verziju
 const LATEST_FEATURES = [
-  { icon: Eye, text: "Hono backend – 40% brži odgovori" },
+  { icon: Eye, text: "Migracija na Hono backend" },
   { icon: Shield, text: "End‑to‑end tipizirani RPC klijent" },
-  { icon: Book, text: "Middleware arhitektura i server‑side caching" },
+  { icon: Book, text: "Nova arhitektura i UI/UX" },
 ];
 
 export function UpdateCheckPage() {
@@ -87,8 +87,8 @@ export function UpdateCheckPage() {
 
             {/* Detalji o poslednjoj verziji */}
             {status === "success" && (
-              <div className="mt-6 space-y-4 animate-fade-in-up animate-delay-100">
-                <div className="card p-5!">
+              <div className="mt-6 space-y-2 animate-fade-in-up animate-delay-100">
+                <div className="card py-3 px-3">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
                       <Info className="w-5 h-5 text-primary-700" />
