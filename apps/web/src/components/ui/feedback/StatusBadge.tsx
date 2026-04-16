@@ -4,7 +4,7 @@ import { Alert, CheckCircle } from "../../icons";
 import { StatusModal } from "../../healthcheck/StatusModal";
 
 export default function StatusBadge() {
-  const [healthy, setHealthy] = useState<boolean | null>(null);
+  const [healthy, setHealthy] = useState<boolean | null>(true);
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function StatusBadge() {
           text-xs font-medium transition-all duration-200
           shadow-sm hover:shadow-md active:scale-95
           ${healthy 
-            ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100" 
+            ? "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100" 
             : "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100"
           }
         `}
@@ -40,11 +40,11 @@ export default function StatusBadge() {
         <span className="relative flex h-2 w-2">
           <span className={`
             animate-ping absolute inline-flex h-full w-full rounded-full opacity-75
-            ${healthy ? "bg-emerald-400" : "bg-amber-400"}
+            ${healthy ? "bg-primary-400" : "bg-amber-400"}
           `} />
           <span className={`
             relative inline-flex rounded-full h-2 w-2
-            ${healthy ? "bg-emerald-500" : "bg-amber-500"}
+            ${healthy ? "bg-primary-500" : "bg-amber-500"}
           `} />
         </span>
         {healthy ? (

@@ -123,9 +123,9 @@ export default function LoginPage() {
                 )}
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-                  <label className="label">Email adresa</label>
+                  <p className="pb-1">Email adresa</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><Mail /></span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none"><Mail /></span>
                     <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs"
                       value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
@@ -134,9 +134,9 @@ export default function LoginPage() {
                 </div>
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-                  <label className="label">Lozinka</label>
+                  <p className="pb-1">Lozinka</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none"><LockIcon /></span>
                     <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder="••••••••"
                       value={password} onChange={(e) => { setPassword(e.target.value); if (error) setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
