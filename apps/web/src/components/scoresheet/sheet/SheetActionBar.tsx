@@ -10,17 +10,50 @@ interface SheetActionBarProps {
   exportingPdf: boolean;
 }
 
-export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHistory, exportingExcel, exportingPdf }: SheetActionBarProps) {
+export function SheetActionBar({ 
+  onExcelExport, 
+  onPdfExport, 
+  onTransfer, 
+  onHistory, 
+  exportingExcel, 
+  exportingPdf 
+}: SheetActionBarProps) {
   return (
-    <div className="flex items-center gap-2 flex-wrap">
-      <Button variant="secondary" onClick={onExcelExport} loading={exportingExcel} icon={<Download size={14} />}>
+    <div className="grid grid-cols-2 gap-2 sm:flex w-full sm:flex-row sm:flex-wrap sm:gap-2">
+      <Button 
+        variant="secondary" 
+        onClick={onExcelExport} 
+        loading={exportingExcel} 
+        icon={<Download size={14} />} 
+        className="w-full sm:w-auto"
+      >
         {exportingExcel ? "Generisanje..." : "Izvoz u Excel"}
       </Button>
-      <Button variant="secondary" onClick={onPdfExport} loading={exportingPdf} icon={<Download size={14} />}>
+      <Button 
+        variant="secondary" 
+        onClick={onPdfExport} 
+        loading={exportingPdf} 
+        icon={<Download size={14} />} 
+        className="w-full sm:w-auto"
+      >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
-      <Button variant="secondary" onClick={onTransfer} icon={<Repeat size={14} />}>Prenos&nbsp;poena</Button>
-      <Button variant="secondary" onClick={onHistory} icon={<History size={14} />}>Istorija&nbsp;izmena</Button>
+      <Button 
+        variant="secondary" 
+        onClick={onTransfer} 
+        icon={<Repeat size={14} />} 
+        className="w-full sm:w-auto"
+      >
+        Prenos poena
+      </Button>
+      <Button 
+        variant="secondary" 
+        onClick={onHistory} 
+        icon={<History size={14} />} 
+        className="w-full sm:w-auto"
+      >
+        Istorija izmena
+      </Button>
     </div>
   );
 }

@@ -109,7 +109,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
       <tbody className="divide-y divide-gray-50">
         {paginatedVersions.map((v, idx) => (
           <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
-            <td className="px-4 py-3 font-medium text-gray-800 break-words">
+            <td className="px-4 py-3 font-medium text-gray-800 wrap-break-word">
               {v.label}
             </td>
             <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">
