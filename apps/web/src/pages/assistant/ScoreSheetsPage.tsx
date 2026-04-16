@@ -193,9 +193,9 @@ export default function ScoreSheetsPage() {
       const url = URL.createObjectURL(await r.blob());
       const a = document.createElement("a"); a.href = url; a.download = `${sheet.name}_${sheet.academicYear}.xlsx`; a.click();
       URL.revokeObjectURL(url);
-      showToast("Excel fajl je preuzet.", true);
+      showToast("Excel sa podacima kreiran", true);
     } catch {
-      showToast("Greška pri izvozu u Excel! Proverite vezu sa Evident-API servisom.", false);
+      showToast("Proverite vezu sa Evident XLSX API servisom", false);
     } finally {
       setExportingExcel(false);
     }
@@ -206,9 +206,9 @@ export default function ScoreSheetsPage() {
     setExportingPdf(true);
     try {
       await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API);
-      showToast("PDF preuzet.", true);
+      showToast("PDF sa podacima kreiran", true);
     } catch {
-      showToast("Greška pri izvozu u PDF! Proverite vezu sa Evident-API servisom.", false);
+      showToast("Proverite vezu sa Evident PDF API servisom", false);
     } finally {
       setExportingPdf(false);
     }
