@@ -56,12 +56,12 @@ export function ProfileCard({
             </span>
             <button
               onClick={copyEmail}
-              className="relative ml-auto shrink-0 rounded-md p-1 text-gray-400 transition hover:bg-primary-50 hover:text-primary-600 focus:outline-none"
+              className="relative ml-auto shrink-0 rounded-md p-1 text-primary-500 transition hover:bg-primary-50 hover:text-primary-600 focus:outline-none"
               aria-label="Kopiraj email adresu"
             >
-              {copied ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
+              {copied ? <Check size={14} className="text-primary-600" /> : <Copy size={14} />}
               {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary-50 px-2 py-1 text-[10px] font-medium shadow-lg">
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary-100 px-2 py-1 text-[10px] font-medium shadow-lg">
                   Kopirano!
                 </span>
               )}
