@@ -35,7 +35,7 @@ export default function ScanPage() {
           const res = await attendanceService.scan(data.sessionId, data.token);
           setScanState("success");
           setMessage(res.data.message);
-          setTimeout(() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`), 2500);
+          //setTimeout(() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`), 2500);
         } catch (e: unknown) {
           setScanState("error");
           const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
@@ -62,19 +62,19 @@ export default function ScanPage() {
           />
         </div>
 
-        <div className="relative rounded-2xl overflow-hidden bg-primary-600 aspect-square shadow-lg"
+        <div className="relative rounded-2xl overflow-hidden bg-white aspect-square shadow-lg"
           style={{ animation: "var(--animate-scale-in)", animationDelay: "80ms" }}>
           <video ref={videoRef} className="w-full h-full object-cover" />
 
           {scanState !== "scanning" && (
-            <div className="absolute inset-0 flex items-center justify-center bg-gray-900/80">
+            <div className="absolute inset-0 flex items-center justify-center">
               {scanState === "success" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-bounce-in)" }}>
-                  <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Check size={32} className="text-white" />
                   </div>
-                  <p className="text-white font-semibold text-base">{message}</p>
-                  <p className="text-gray-400 text-sm mt-1">Preusmeravanje...</p>
+                  <p className="font-semibold text-base">{message}</p>
+                  <p className="text-sm mt-1">Preusmeravanje...</p>
                 </div>
               )}
               {scanState === "error" && (
@@ -82,13 +82,13 @@ export default function ScanPage() {
                   <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
                     <X size={32} className="text-white" />
                   </div>
-                  <p className="text-white font-semibold text-base">{message}</p>
+                  <p className="font-semibold text-base">{message}</p>
                 </div>
               )}
               {scanState === "idle" && (
                 <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
-                  <Scan size={48} className="mx-auto mb-2 text-white" />
-                  <p className="text-sm text-white">Kamera nije aktivna</p>
+                  <Scan size={48} className="mx-auto mb-2 text-primary-500" />
+                  <p className="text-sm">Kamera nije aktivna</p>
                 </div>
               )}
             </div>
