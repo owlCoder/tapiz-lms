@@ -121,3 +121,13 @@ export const Pdf = ({ size = 14, className, style }: IconProps) => (
     </g>
   </svg>
 );
+
+export const Printer = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M6 9V3h12v6" />
+    <path d="M6 21h12v-6H6v6z" />
+    <path d="M18 9H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2z" />
+    <circle cx="17" cy="13" r="1" />
+    <path d="M8 13h3" />
+  </svg>
+);

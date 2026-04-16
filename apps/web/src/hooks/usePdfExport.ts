@@ -5,7 +5,7 @@ import { Subject } from "../models/subjects/Subject";
 
 const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 
-async function callPdfApi(endpoint: string, payload: unknown, filename: string) {
+async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
   const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -17,7 +17,11 @@ async function callPdfApi(endpoint: string, payload: unknown, filename: string) 
     throw new Error((err as { error?: string }).error ?? `HTTP ${response.status}`);
   }
 
-  const blob = await response.blob();
+  return await response.blob();
+}
+
+async function callPdfApi(endpoint: string, payload: unknown, filename: string) {
+  const blob = await callPdfApiBlob(endpoint, payload);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -40,6 +44,14 @@ export function usePdfExport() {
     }
   }, []);
 
+  const getStatsPdfBlob = useCallback(async (
+    stats: AttendanceStats,
+    matrix: AttendanceMatrix | null,
+    subject: Subject,
+  ): Promise<Blob> => {
+    return callPdfApiBlob("stats", { stats, matrix, subject });
+  }, []);
+
   const exportAttendances = useCallback(async (
     attendances: Attendance[],
     subject: Subject,
@@ -52,5 +64,5 @@ export function usePdfExport() {
     }
   }, []);
 
-  return { exportStats, exportAttendances };
+  return { exportStats, getStatsPdfBlob, exportAttendances };
 }

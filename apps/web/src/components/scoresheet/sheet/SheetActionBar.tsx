@@ -19,7 +19,7 @@ export function SheetActionBar({
   exportingPdf 
 }: SheetActionBarProps) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:flex w-full sm:flex-row sm:flex-wrap sm:gap-2">
+    <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-row sm:flex-wrap sm:gap-2 sm:w-auto">
       <Button 
         variant="secondary" 
         onClick={onExcelExport} 
