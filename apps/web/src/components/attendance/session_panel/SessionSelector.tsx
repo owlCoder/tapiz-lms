@@ -10,13 +10,13 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
   if (sessions.length === 0) return null;
   return (
     <div>
-      <label className="label">Termin</label>
+      <p className="mb-1">Termin</p>
       <select
         value={selectedSessionId}
         onChange={(e) => onSelect(e.target.value ? Number(e.target.value) : "")}
         className="input-field"
       >
-        <option value="">— Izaberi termin —</option>
+        <option value="">— Izaberite termin —</option>
         {sessions.map((s) => (
           <option key={s.id} value={s.id}>Termin #{s.sessionNumber}</option>
         ))}

@@ -7,6 +7,8 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { ChevronDown, Info, Alert, Check, Eye, Users } from "../icons";
+import { getPrimaryColor } from "../../helpers/dashboardHelpers";
+import { SectionTitle } from "../shared/SectionTitle";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -22,7 +24,7 @@ function TrendMini({ report }: { report: SubjectReport }) {
       label: "Odaziv (%)",
       data: report.sessionAttendance.map((s) => s.pct),
       backgroundColor: report.sessionAttendance.map((s) =>
-        s.pct >= 50 ? "rgba(22,163,74,0.7)" : "rgba(245,158,11,0.7)"
+        s.pct >= 50 ? getPrimaryColor(600) + "90" : "rgba(245,158,11,0.7)"
       ),
       borderRadius: 4,
       borderSkipped: false as const,
@@ -33,8 +35,8 @@ function TrendMini({ report }: { report: SubjectReport }) {
       responsive: true,
       plugins: { legend: { display: false } },
       scales: {
-        y: { min: 0, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 } }, grid: { color: "#f3f4f6" } },
-        x: { ticks: { font: { size: 10 } }, grid: { display: false } },
+        y: { min: 0, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { color: "rgba(148, 163, 184, 0.25)" } },
+        x: { ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { display: false } },
       },
     }} />
   );
@@ -120,7 +122,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
                   { label: "Prekoračili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
                   { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="bg-gray-50 rounded-xl p-3 text-center">
+                  <div key={kpi.label} className="rounded-xl p-3 shadow-sm border transition-colors text-center">
                     <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
                     <p className="text-xs text-gray-400 mt-0.5 leading-tight">{kpi.label}</p>
                   </div>
@@ -129,17 +131,15 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
 
               {report.sessionAttendance.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                    Trend odziva po terminu
-                    <span className="ml-2 font-normal normal-case text-gray-400">zeleno ≥ 50% odziva · žuto ispod</span>
-                  </p>
+                  <SectionTitle>Trend odziva po terminu</SectionTitle>
+                   <p className="text-xs text-primary-600 mb-4">Preko ≥ 50% odziva - zelena oznaka, ispod 50% žuta oznaka</p>
                   <TrendMini report={report} />
                 </div>
               )}
 
               {report.lowestSessions.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
                   <div className="flex flex-wrap gap-2">
                     {report.lowestSessions.map((s) => (
                       <div key={s.sessionNumber} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">

@@ -226,8 +226,8 @@ html.dark {
   html.dark .text-gray-700 { color: var(--dm-t2) !important; }
   html.dark .text-gray-600 { color: var(--dm-t2) !important; }
   html.dark .text-gray-500 { color: var(--dm-t3) !important; }
-  html.dark .text-gray-400 { color: var(--dm-t4) !important; }
-  html.dark .text-gray-300 { color: var(--dm-t4) !important; }
+  html.dark .text-gray-400 { color: var(--dm-t2) !important; }
+  html.dark .text-gray-300 { color: var(--dm-t3) !important; }
 
   /* Teal text — consistent accent values, no arbitrary per-shade jumps */
   html.dark .text-primary-700 { color: var(--dm-teal-text)   !important; }
@@ -300,7 +300,7 @@ html.dark {
   html.dark thead tr           { background-color: var(--dm-raised)  !important; }
   html.dark thead th           {
     background-color: var(--dm-raised)  !important;
-    color:            var(--dm-t3)      !important;
+    color:            var(--dm-t2)      !important;
     border-color:     var(--dm-border)  !important;
   }
   html.dark tbody tr           {
@@ -357,7 +357,7 @@ html.dark {
   html.dark .input-field {
     background-color: var(--dm-input)  !important;
     border-color:     var(--dm-border) !important;
-    color:            var(--dm-t1)     !important;
+    color:            var(--dm-t2)     !important;
   }
   html.dark .input-field::placeholder { color: var(--dm-t3) !important; }
 

@@ -27,6 +27,9 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
 
+  const getCssVar = (varName: string) => getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  const primaryHex = getCssVar('--color-primary-700');
+
   useEffect(() => {
     if (!canvasRef.current) return;
 
@@ -53,10 +56,10 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
           label: "Stopa odsustva (%)",
           data: absenceRates,
           backgroundColor: absenceRates.map(rate =>
-            rate > thresholdPercent ? "rgba(239, 68, 68, 0.7)" : "rgba(59, 130, 246, 0.5)"
+            rate > thresholdPercent ? "rgba(239, 68, 68, 0.6)" : primaryHex
           ),
           borderColor: absenceRates.map(rate =>
-            rate > thresholdPercent ? "rgb(239, 68, 68)" : "rgb(59, 130, 246)"
+            rate > thresholdPercent ? "rgb(239, 68, 68, 0.6)" : primaryHex
           ),
           borderWidth: 1,
           borderRadius: 4,
@@ -96,11 +99,12 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
     });
 
     return () => chartRef.current?.destroy();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats, thresholdPercent]);
 
   const totalStudents = getTotalStudents(stats);
-  if (!stats.perSession.length) return <p className="text-gray-400 text-sm text-center py-8">Nema podataka o terminima</p>;
-  if (totalStudents === 0) return <p className="text-gray-400 text-sm text-center py-8">Nema upisanih studenata</p>;
+  if (!stats.perSession.length) return <p className="text-sm text-center py-8">Nema podataka o terminima</p>;
+  if (totalStudents === 0) return <p className="text-sm text-center py-8">Nema upisanih studenata</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }

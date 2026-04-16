@@ -114,7 +114,7 @@ export default function StudentsPage() {
               >
                 Osveži
               </Button>
-              <SearchInput value={search} onChange={setSearch} placeholder="Pretraži studente..." className="w-full" />
+              <SearchInput value={search} onChange={setSearch} placeholder="Pretražite studente..." className="w-full" />
             </div>
           }
         />

@@ -53,11 +53,11 @@ export function ReportsTab() {
     return (
       <div className="card text-center py-16 text-gray-400">
         <FileText size={44} className="mx-auto mb-3 opacity-30" />
-        <p className="font-medium">Kliknite "Generiši izveštaj" da vidite analizu</p>
+        <p className="font-medium">Kliknite "Generisanje izveštaja" da vidite analizu</p>
         <p className="text-sm mt-1">Nedeljni — poslednjih 7 dana · Mesečni — poslednjih 30 dana</p>
         <div className="mt-6">
           <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
-            Generiši izveštaj
+            Generisanje izveštaja
           </Button>
         </div>
       </div>
@@ -93,9 +93,8 @@ export function ReportsTab() {
             <button
               key={p}
               onClick={() => handlePeriodChange(p)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-              }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                }`}
             >
               {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
               {p === "weekly" ? "Nedeljni" : "Mesečni"}
@@ -103,7 +102,7 @@ export function ReportsTab() {
           ))}
         </div>
         <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? "Učitavanje..." : "Osveži izveštaj"}
+          {loading ? "Učitavanje..." : "Osvežavanje izveštaja"}
         </Button>
       </div>
 

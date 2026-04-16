@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Trash } from "../icons";
+import { X } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 
 interface AttendanceTableProps {
@@ -49,8 +49,8 @@ export const AttendanceTable = memo(function AttendanceTable({ attendances, onDe
                     disabled={deleting}
                     className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-all disabled:opacity-50"
                   >
-                    <Trash size={14} />
-                    <span>Obriši</span>
+                    <X size={14} />
+                    <span>Odsustvo</span>
                   </button>
                 </td>
               </tr>

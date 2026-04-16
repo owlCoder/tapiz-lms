@@ -37,7 +37,7 @@ export default function SessionsPage() {
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title="Termini"
           subtitle={loading ? "" : `${sessions.length} termina`}
-          action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="sm:w-64" />}
+          action={<SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" />}
         />
 
         {loading ? (
@@ -74,7 +74,7 @@ export default function SessionsPage() {
                         <td className="px-4 py-3">
                           <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-500">
+                        <td className="px-4 py-3 text-sm">
                           {new Date(s.qrExpiresAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: '2-digit' })}&nbsp;
                           {new Date(s.qrExpiresAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
                         </td>

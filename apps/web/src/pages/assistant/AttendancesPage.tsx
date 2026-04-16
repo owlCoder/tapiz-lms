@@ -154,7 +154,7 @@ export default function AttendancesPage() {
                 onChange={handleSubjectIdChange}
                 onSubjectChange={setSelectedSubject}
                 role="assistant"
-                className="sm:w-64"
+                className=""
               />
             </div>
           }

@@ -78,7 +78,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
                   </span>
                 </div>
                 <div className="font-medium text-gray-900 mt-1">{s.lastName} {s.firstName}</div>
-                <div className="text-xs text-gray-400 dark:text-gray-500 break-all mt-0.5">{s.email}</div>
+                <div className="text-xs text-primary-600 break-all mt-0.5">{s.email}</div>
               </div>
               <div className="shrink-0">
                 <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
@@ -90,7 +90,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
           </div>
         ))}
         {students.length === 0 && (
-          <div className="text-center text-gray-400 dark:text-gray-500 text-sm py-8">Nema studenata.</div>
+          <div className="text-center text-gray-500 text-sm py-8">Nema registrovanih studenata.</div>
         )}
       </div>
 
@@ -99,11 +99,11 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
         <table className="w-full text-sm min-w-160">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Indeks</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ime i prezime</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden lg:table-cell">Email</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Indeks</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Ime i prezime</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider hidden lg:table-cell">Email</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Status</th>
+              <th className="text-right px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Akcije</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -119,7 +119,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
                 </td>
                 <td className="px-4 py-3">
                   <span className="font-medium text-gray-900">{s.lastName} {s.firstName}</span>
-                  <p className="text-xs text-gray-400 lg:hidden mt-0.5 break-all">{s.email}</p>
+                  <p className="text-xs text-primary-500 lg:hidden mt-0.5 break-all">{s.email}</p>
                 </td>
                 <td className="px-4 py-3 text-gray-400 hidden lg:table-cell text-xs font-mono break-all">{s.email}</td>
                 <td className="px-4 py-3 whitespace-nowrap">

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
 import { Button } from "../ui/forms/Button";
 import { Skeleton } from "../ui/feedback/Skeleton";
-import { UserMinus, Plus } from "../icons";
+import { UserMinus, Plus, Users } from "../icons";
 
 interface AssistantPanelProps {
   subjectId: number;
@@ -21,7 +21,7 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
   useEffect(() => {
     subjectService.getAssistants(subjectId)
       .then((r) => setAssistants(r.data))
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, [subjectId]);
 
@@ -67,8 +67,9 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
   return (
     <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
       <div>
-        <h3 className="text-sm font-semibold text-gray-800">Asistenti predmeta</h3>
-        <p className="text-xs text-gray-400 mt-0.5">{subjectName}</p>
+        <div className="flex gap-x-2"><Users className="flex" />
+          <h3 className="text-sm font-semibold text-gray-800">Asistenti predmeta</h3></div>
+        <p className="text-xs text-primary-700 mt-0.5">{subjectName}</p>
       </div>
 
       {loading ? (
@@ -98,7 +99,7 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
                 </div>
                 <div>
                   <p className="text-sm font-medium text-gray-900">{a.firstName} {a.lastName}</p>
-                  <p className="text-xs text-gray-400">{a.email}</p>
+                  <p className="text-xs text-primary-600">{a.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -125,16 +126,19 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
 
       {isOwner && (
         <div className="pt-2 border-t border-gray-100">
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-            Dodaj ko-asistenta (email)
+          <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+            Dodavanje saradnika (email)
           </label>
+          <p className="text-xs text-gray-400 mb-2">
+            Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati ili uklanjati druge asistente.
+          </p>
           <div className="flex gap-2">
             <input
               type="email"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-              placeholder="email@example.com"
+              placeholder="novi.asistent@uns.ac.rs"
               className="flex-1 input-field"
             />
             <Button
@@ -147,9 +151,6 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
               Dodaj
             </Button>
           </div>
-          <p className="text-xs text-gray-400 mt-1.5">
-            Ko-asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati ili uklanjati druge asistente.
-          </p>
         </div>
       )}
     </div>

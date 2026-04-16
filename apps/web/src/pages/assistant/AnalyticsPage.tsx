@@ -81,7 +81,7 @@ export default function StatsPage() {
                   {exporting ? "Generisanje..." : "Izvoz u PDF"}
                 </Button>
               )}
-              <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" className="sm:w-64" />
+              <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="assistant" />
             </div>
           }
         />
@@ -181,10 +181,12 @@ export default function StatsPage() {
                     {/* First row: Trend + Distribution */}
                     {stats.perSession.length > 0 && (
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle><TrendChart stats={stats} /></div>
+                        <div className="card"><SectionTitle>Trend prisustva po terminu</SectionTitle>
+                        <p className="text-xs text-primary-600 mb-4">Trend ukupnog broja evidentiranih prisustva po terminima</p><TrendChart stats={stats} />
+                        </div>
                         <div className="card">
                           <SectionTitle>Distribucija prisustva studenata</SectionTitle>
-                          <p className="text-xs text-primary-600 mb-4">Broj studenata po procentu prisustva — = u normi ≤{absenceThreshold} izostanaka</p>
+                          <p className="text-xs text-primary-600 mb-4">Broj studenata po procentu prisustva u normi ≤{absenceThreshold} izostanaka</p>
                           {matrix && <DistributionChart matrix={matrix} />}
                         </div>
                       </div>
@@ -208,7 +210,7 @@ export default function StatsPage() {
 
                 {activeTab === "compare" && (
                   <div className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
-                    <SectionTitle>Poređenje studenata — izostanci vs prag ({absenceThreshold})</SectionTitle>
+                    <SectionTitle>Poređenje studenata — izostanci/prag ({absenceThreshold})</SectionTitle>
                     {stats.perStudent.length > 0 ? <ComparisonBar stats={stats} absenceThreshold={absenceThreshold} /> : <p className="text-sm text-gray-400 text-center py-6">Nema podataka.</p>}
                   </div>
                 )}

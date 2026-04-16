@@ -7,10 +7,10 @@ interface Props {
   className?: string;
 }
 
-export function SearchInput({ value, onChange, placeholder = "Pretraži...", className = "" }: Props) {
+export function SearchInput({ value, onChange, placeholder = "Pretražite...", className = "" }: Props) {
   return (
     <div className={`relative ${className}`}>
-      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 pointer-events-none">
         <Search size={15} />
       </span>
       <input
