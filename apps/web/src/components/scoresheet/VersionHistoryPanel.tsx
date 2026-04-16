@@ -4,6 +4,7 @@ import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
 import { History, RotateCcw, Plus, Trash, Spinner, ChevronLeft, ChevronRight } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog"; // dodaj import
+import { Button } from "../ui/forms/Button";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -102,14 +103,14 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
           <tr>
             <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
             <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
-            <th className="text-center px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+            <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-50">
           {paginatedVersions.map((v, idx) => (
             <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
               <td className="px-4 py-3 font-medium text-gray-800 truncate max-w-50">{v.label}</td>
-              <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</td>
+              <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</td>
               <td className="px-4 py-3 text-right whitespace-nowrap">
                 <div className="flex items-center justify-end gap-2">
                   <button
@@ -190,7 +191,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     const to = Math.min(startIndex + PAGE_SIZE, versions.length);
     return (
       <div className="flex items-center justify-between mt-4 pt-2 border-t border-gray-100">
-        <div className="text-[11px] text-gray-400">
+        <div className="text-[11px] text-primary-600">
           {from}–{to} od {versions.length}
         </div>
         <div className="flex gap-2">
@@ -219,7 +220,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     <div className="flex flex-col">
       {/* Header sa nazivom tabele */}
       <div className="mb-4 pb-3 border-b border-gray-100">
-        <p className="text-xs text-gray-500">Tabela</p>
+        <p className="text-xs text-gray-600">Tabela</p>
         <p className="text-sm font-medium text-gray-800">
           {sheet.name} <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
         </p>
@@ -238,14 +239,15 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
             className="flex-1 px-3 py-2 text-xs border border-gray-200 rounded-lg outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 bg-white"
             maxLength={80}
           />
-          <button
+          <Button
+            variant="primary"
             onClick={handleSave}
             disabled={!label.trim() || saving}
-            className="px-3 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium transition-colors disabled:opacity-40 flex items-center gap-1.5"
+            className="px-3 py-2 rounded-lg text-xs font-medium transition-colors disabled:opacity-40 flex items-center gap-1.5"
           >
             {saving ? <Spinner size={12} /> : <Plus size={12} />}
             Čuvanje
-          </button>
+          </Button>
         </div>
         <p className="text-[11px] text-gray-400 mt-1.5">Čuvaju se podaci svih redova, kolona i vrednosti.</p>
       </div>

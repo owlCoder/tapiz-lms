@@ -41,10 +41,10 @@ export const ColHeader = memo(({
   };
 
   const typeColor =
-    col.type === "formula" ? "text-blue-600" :
+    col.type === "formula" ? "text-primary-600" :
       col.type === "text" ? "text-sky-600" : "text-emerald-600";
   const typeBg =
-    col.type === "formula" ? "bg-blue-50" :
+    col.type === "formula" ? "bg-primary-50" :
       col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
 
   return (

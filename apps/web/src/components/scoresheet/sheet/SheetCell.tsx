@@ -40,8 +40,8 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-blue-50/40">
-        <span className="font-semibold text-blue-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-primary-50">
+        <span className="font-semibold text-primary-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
       </td>
     );
   }

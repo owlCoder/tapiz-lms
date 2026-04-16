@@ -283,7 +283,7 @@ export default function ScoreSheetsPage() {
                   exportingPdf={exportingPdf}
                 />
               )}
-              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-64" />
+              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-100" />
             </div>
           }
         />
@@ -338,7 +338,7 @@ export default function ScoreSheetsPage() {
               <div className="text-center text-gray-400 py-12 card">
                 <Table size={36} className="mx-auto mb-3 opacity-30" />
                 <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
-                <Button variant="primary" onClick={() => setShowNewSheet(true)} icon={<Plus size={14} />}>Kreiraj prvu tabelu</Button>
+                <Button variant="primary" onClick={() => setShowNewSheet(true)} icon={<Plus size={14} />}>Kreirajte prvu tabelu</Button>
               </div>
             )}
           </>

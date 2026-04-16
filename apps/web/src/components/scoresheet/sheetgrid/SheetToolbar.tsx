@@ -46,13 +46,20 @@ export function SheetToolbar({
 
       {/* HINT: Shift+Enter – responzivni tooltip */}
       <div
-        className="flex items-center gap-1.5 text-[11px] sm:text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full border border-gray-200 shadow-sm w-fit"
+        className="flex items-center gap-1.5 text-[11px] sm:text-xs  px-2 py-1 rounded-full shadow-md w-fit"
         title="Shift+Enter za prelazak u novi red"
       >
-        <Info size={12} className="text-primary-500 shrink-0" />
+        <Info size={12} className="shrink-0" />
         <span className="sm:inline whitespace-nowrap">Shift+Enter za prelazak u novi red u tekst koloni</span>
       </div>
-
+      <div
+        className="flex items-center gap-1.5 text-[11px] sm:text-xs px-2 py-1 rounded-full  shadow-md w-fit"
+        title="Shift+Enter za prelazak u novi red"
+      >
+        <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"
+        />
+        <span className="sm:inline whitespace-nowrap">Preneti poeni</span>
+      </div>
       {/* Dugmad – desno na desktopu, ispod na mobitelu */}
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
