@@ -4,7 +4,7 @@ import { ChevronRight, Info } from "../../icons";
 
 export function SLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10.5px] font-semibold uppercase tracking-widest px-1 mb-1.5 mt-5 first:mt-0 text-gray-500">
+    <p className="text-[10.5px] font-semibold uppercase tracking-widest px-1 mb-1.5 mt-5 first:mt-0 text-gray-600">
       {children}
     </p>
   );
