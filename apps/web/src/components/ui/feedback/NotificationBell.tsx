@@ -119,7 +119,7 @@ export function NotificationBell() {
           </div>
 
           {/* List */}
-          <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
+          <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="py-10 text-center text-sm">
                 <CheckCircle size={36} className="mx-auto text-primary-500 mb-2 opacity-40" />
