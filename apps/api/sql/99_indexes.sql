@@ -85,11 +85,6 @@ ON score_cells (row_id, column_id);
 CREATE INDEX IF NOT EXISTS idx_attendances_session_student
 ON attendances (session_id, student_id);
 
--- twofa_codes: speeds up findValidCode(email, code) lookup
--- NOTE: column name "expiresAt" must match exact case in DB; if your column is "expires_at", change accordingly
-CREATE INDEX IF NOT EXISTS idx_twofa_email_used_expires
-ON twofa_codes (email, used, "expiresAt");
-
 -- student_subjects: both directions needed for enrollment queries
 CREATE INDEX IF NOT EXISTS idx_student_subjects_student_id
 ON student_subjects (student_id);

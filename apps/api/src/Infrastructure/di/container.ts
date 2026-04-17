@@ -1,4 +1,3 @@
-// src/Infrastructure/di/container.ts
 import { DataSource } from "typeorm";
 import * as di from "./imports";
 import type { Hono } from "hono";
@@ -15,6 +14,7 @@ export interface AppRouters {
   student: Hono;
   subject: Hono;
   versionHistory: Hono;
+  health: Hono;
 }
 
 export function buildContainer(dataSource: DataSource): AppRouters {
@@ -130,5 +130,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     student:        di.createStudentRouter(studentService),
     subject:        di.createSubjectRouter(subjectService),
     versionHistory: di.createSheetVersionRouter(sheetVersionService),
+    health: di.createHealthRouter(),
   };
 }

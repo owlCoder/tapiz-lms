@@ -5,7 +5,6 @@ import { cors } from "hono/cors";
 import { AppDataSource } from "./Infrastructure/config/database";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
-import os from "os";
 
 const app = new Hono();
 
@@ -24,76 +23,8 @@ app.route("/api/assistants",    routers.assistant);
 app.route("/api/score-sheets",  routers.scoreSheet);
 app.route("/api/forms",         routers.form);
 app.route("/api/versions",      routers.versionHistory);
+app.route("/api/health",        routers.health);
 
-app.get("/api/health", async (c) => {
-  let dbStatus = "disconnected";
-  let dbLatencyMs: number | null = null;
-  let poolSize = 0;
-  let activeConnections = 0;
-
-  try {
-    if (AppDataSource.isInitialized) {
-      const queryStart = Date.now();
-      await AppDataSource.query("SELECT 1");
-      dbLatencyMs = Date.now() - queryStart;
-      dbStatus = "connected";
-
-      // Get connection pool stats (TypeORM + pg)
-      const driver = AppDataSource.driver as any;
-      if (driver?.pool) {
-        poolSize = driver.pool.totalCount ?? 0;
-        activeConnections = driver.pool.idleCount !== undefined 
-          ? driver.pool.totalCount - driver.pool.idleCount 
-          : 0;
-      }
-    } else {
-      dbStatus = "not_initialized";
-    }
-  } catch (err) {
-    dbStatus = "error";
-    console.error("[Health] DB check failed:", err);
-  }
-
-  const uptimeSeconds = process.uptime();
-  const memoryUsage = process.memoryUsage();
-  const cpuLoad = os.loadavg(); // 1, 5, 15 min averages
-  const totalMemory = os.totalmem();
-  const freeMemory = os.freemem();
-
-  return c.json({
-    status: dbStatus === "connected" ? "healthy" : "unhealthy",
-    timestamp: new Date().toISOString(),
-    uptime: uptimeSeconds,
-    service: "evident-api",
-    version: process.env.npm_package_version ?? "1.0.0",
-    environment: process.env.NODE_ENV ?? "development",
-    node: {
-      version: process.version,
-      platform: os.platform(),
-      arch: os.arch(),
-    },
-    database: {
-      status: dbStatus,
-      latency_ms: dbLatencyMs,
-      pool: {
-        total: poolSize,
-        active: activeConnections,
-      },
-    },
-    memory: {
-      rss_mb: Math.round(memoryUsage.rss / 1024 / 1024),
-      heap_total_mb: Math.round(memoryUsage.heapTotal / 1024 / 1024),
-      heap_used_mb: Math.round(memoryUsage.heapUsed / 1024 / 1024),
-      external_mb: Math.round(memoryUsage.external / 1024 / 1024),
-    },
-    system: {
-      cpu_load_avg: cpuLoad,
-      total_memory_mb: Math.round(totalMemory / 1024 / 1024),
-      free_memory_mb: Math.round(freeMemory / 1024 / 1024),
-      memory_usage_percent: Math.round(((totalMemory - freeMemory) / totalMemory) * 100),
-    },
-  });
-});
 
 app.onError(errorHandler);
 

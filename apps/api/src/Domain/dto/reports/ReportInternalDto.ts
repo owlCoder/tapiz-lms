@@ -14,8 +14,3 @@ export interface EnrolledRow {
   enrollmentYear: string;
   attended: string;
 }
-
-export interface CacheEntry<T> {
-  data: T;
-  expiresAt: number;
-}
