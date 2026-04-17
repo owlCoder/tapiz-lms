@@ -15,7 +15,6 @@ import { ScoreCell } from "../../Domain/models/ScoreCell";
 import { Form } from "../../Domain/models/Form";
 import { FormQuestion } from "../../Domain/models/FormQuestion";
 import { FormResponse } from "../../Domain/models/FormResponse";
-import { TwoFaCode } from "../../Domain/models/TwoFaCode";
 import { SheetVersion } from "../../Domain/models/SheetVersion";
 
 export const AppDataSource = new DataSource({
@@ -40,5 +39,5 @@ export const AppDataSource = new DataSource({
   entities: [Student, Session, Attendance, Assistant, 
              Subject, StudentSubject, SubjectAssistant, Notification, 
              ScoreSheet, ScoreColumn, ScoreRow, ScoreCell, SheetVersion,
-             TwoFaCode, Form, FormQuestion, FormResponse],
+             Form, FormQuestion, FormResponse],
 });
