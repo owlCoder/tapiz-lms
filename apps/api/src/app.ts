@@ -2,7 +2,7 @@ import "reflect-metadata";
 import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { AppDataSource } from "./config/database";
+import { AppDataSource } from "./Infrastructure/config/database";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
 import os from "os";

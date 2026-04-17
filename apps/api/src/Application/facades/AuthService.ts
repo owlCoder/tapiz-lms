@@ -1,4 +1,3 @@
-// src/Application/facades/AuthServiceFacade.ts
 import { IAuthService } from "../../Domain/services/facades/IAuthService";
 import { ILoginService } from "../../Domain/services/auth/ILoginService";
 import { RegisterStudentDto } from "../../Domain/dto/auth/RegisterStudentDto";

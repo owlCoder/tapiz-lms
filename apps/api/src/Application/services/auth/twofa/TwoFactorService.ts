@@ -5,12 +5,13 @@ import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { ITwoFactorService } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
-import { ITwoFaBaseService } from "../../../../Domain/services/twofa/ITwoFaBaseService";
 import { generateCode } from "../../../../helpers/twofa/GenerateSixDigitCodeHelper";
+import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+
+const TWO_FA_TTL = 15 * 60; // 15 minutes in seconds
 
 export class TwoFactorService implements ITwoFactorService {
   constructor(
-    private readonly twoFaBaseService: ITwoFaBaseService,
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
@@ -18,24 +19,30 @@ export class TwoFactorService implements ITwoFactorService {
 
   async sendCode(email: string): Promise<Result<void>> {
     const code = generateCode();
-    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-    await this.twoFaBaseService.cleanOldCodes(email);
-    const saveResult = await this.twoFaBaseService.saveCode(email, code, expiresAt);
-    if (!saveResult.ok) return saveResult;
+    try {
+      await getValkeyClient().setex(`2fa:${email}`, TWO_FA_TTL, code);
+    } catch {
+      return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
+    }
     try {
       await this.emailService.send2FACode(email, code);
     } catch {
-      // fire-and-forget
+      // fire-and-forget — email failure doesn't block the response
     }
     return Ok(undefined);
   }
 
   async verifyCode(email: string, code: string): Promise<Result<LoginResult | null>> {
-    const codeResult = await this.twoFaBaseService.findValidCode(email, code);
-    if (!codeResult.ok) return codeResult;
-    if (!codeResult.value) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    await this.twoFaBaseService.markUsed(codeResult.value.id);
-    return Ok(null); // caller will fetch user and generate token
+    try {
+      const stored = await getValkeyClient().get(`2fa:${email}`);
+      if (!stored || stored !== code) {
+        return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      }
+      await getValkeyClient().del(`2fa:${email}`);
+    } catch {
+      return Err("Greška pri proveri 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
+    }
+    return Ok(null); // caller fetches user and generates token
   }
 
   async toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean): Promise<Result<void>> {

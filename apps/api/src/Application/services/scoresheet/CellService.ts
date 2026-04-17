@@ -4,6 +4,7 @@ import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { ICellService } from "../../../Domain/services/scoresheet/ICellService";
+import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 
 export class CellService implements ICellService {
   constructor(
@@ -16,8 +17,17 @@ export class CellService implements ICellService {
     const rowResult = await this.rowRepo.findRowById(rowId);
     if (!rowResult.ok) return rowResult;
     if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
+    const row = rowResult.value;
+    if (!(await this.accessHelper.checkAccess(assistantId, row.sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.cellRepo.upsertCell(rowId, columnId, value);
+
+    const result = await this.cellRepo.upsertCell(rowId, columnId, value);
+
+    // Bust cached sheet view for the student whose row was just updated
+    if (result.ok && row.studentId !== null) {
+      await invalidate(`sheet:${row.sheet.id}:student:${row.studentId}`);
+    }
+
+    return result;
   }
 }

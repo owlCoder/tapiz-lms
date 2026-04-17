@@ -8,6 +8,9 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
+import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+
+const SHEET_TTL = 30; // seconds
 
 export class StudentSheetQueryService implements IStudentSheetQueryService {
   constructor(
@@ -22,6 +25,45 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   }
 
   async getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
+    const cacheKey = `sheet:${sheetId}:student:${studentId}`;
+    try {
+      const view = await getOrSet<StudentSheetView>(cacheKey, SHEET_TTL, () =>
+        this._fetchSheetView(studentId, sheetId),
+      );
+      return Ok(view);
+    } catch (err: any) {
+      if (err?.message === "NOT_FOUND")
+        return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (err?.message === "FORBIDDEN")
+        return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
+      // Valkey down — fall back directly to DB
+      return this._fetchSheetViewAsResult(studentId, sheetId);
+    }
+  }
+
+  /** Called by CellService after a cell write to bust this student's cached view. */
+  async invalidateSheetCache(studentId: number, sheetId: number): Promise<void> {
+    await invalidate(`sheet:${sheetId}:student:${studentId}`);
+  }
+
+  // ── private helpers ──────────────────────────────────────────────────────────
+
+  /** Throws string-keyed errors so getOrSet propagates domain errors through the cache layer. */
+  private async _fetchSheetView(studentId: number, sheetId: number): Promise<StudentSheetView> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) throw new Error(sheetResult.error);
+    const sheet = sheetResult.value;
+    if (!sheet) throw new Error("NOT_FOUND");
+
+    const enrollmentResult = await this.enrollementRepo.findEnrollment(studentId, sheet.subject.id);
+    if (!enrollmentResult.ok) throw new Error(enrollmentResult.error);
+    if (!enrollmentResult.value) throw new Error("FORBIDDEN");
+
+    return this._buildView(studentId, sheet);
+  }
+
+  /** Direct DB path — used as fallback when Valkey is unavailable. */
+  private async _fetchSheetViewAsResult(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
@@ -31,17 +73,22 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     if (!enrollmentResult.ok) return enrollmentResult;
     if (!enrollmentResult.value) return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    sheet.columns.sort((a, b) => a.position - b.position);
-    const studentRow = sheet.rows.find(r => r.studentId === studentId) ?? null;
+    return Ok(this._buildView(studentId, sheet));
+  }
+
+  private _buildView(studentId: number, sheet: any): StudentSheetView {
+    sheet.columns.sort((a: any, b: any) => a.position - b.position);
+    const studentRow = sheet.rows.find((r: any) => r.studentId === studentId) ?? null;
     const visibleColumns: SheetColumnView[] = sheet.columns
-      .filter(c => !c.isHidden)
-      .map(c => ({
+      .filter((c: any) => !c.isHidden)
+      .map((c: any) => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints,
         position: c.position, formula: c.formula,
       }));
-    const computedCells = studentRow ? FormulaHelper.buildComputedCells(studentRow.cells, sheet.columns) : {};
-
-    return Ok({
+    const computedCells = studentRow
+      ? FormulaHelper.buildComputedCells(studentRow.cells, sheet.columns)
+      : {};
+    return {
       sheetId: sheet.id, sheetName: sheet.name, academicYear: sheet.academicYear,
       subjectName: sheet.subject.name, subjectCode: sheet.subject.code,
       columns: visibleColumns,
@@ -50,6 +97,6 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
         indexNumber: studentRow.indexNumber,
         computedCells,
       } : null,
-    });
+    };
   }
 }

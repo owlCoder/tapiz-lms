@@ -6,6 +6,9 @@ import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
+
+const SUBJECT_TTL = 60; // seconds
 
 export class SubjectBaseService implements ISubjectBaseService {
   constructor(
@@ -15,6 +18,10 @@ export class SubjectBaseService implements ISubjectBaseService {
   ) {}
 
   async getAll(): Promise<Result<Subject[]>> {
+    const data = await getOrSet("subjects:all", SUBJECT_TTL, () =>
+      this.subjectRepo.findAll().then(r => { if (!r.ok) throw new Error(r.error); return r.value; })
+    ).catch(() => null);
+    if (data) return Ok(data);
     return this.subjectRepo.findAll();
   }
 
@@ -26,6 +33,10 @@ export class SubjectBaseService implements ISubjectBaseService {
   }
 
   async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
+    const data = await getOrSet(`subjects:assistant:${assistantId}`, SUBJECT_TTL, () =>
+      this.subjectRepo.findAllByAssistant(assistantId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; })
+    ).catch(() => null);
+    if (data) return Ok(data);
     return this.subjectRepo.findAllByAssistant(assistantId);
   }
 
@@ -44,8 +55,8 @@ export class SubjectBaseService implements ISubjectBaseService {
       assistant: assistantResult.value,
     });
     if (!saveResult.ok) return saveResult;
-    // Auto-assign creator as assistant on the subject
     await this.subjectAssistantRepo.assign(saveResult.value.id, assistantId).catch(() => {});
+    await invalidatePattern("subjects:*");
     return saveResult;
   }
 
@@ -61,7 +72,9 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (dto.name) subject.name = dto.name.trim();
     if (dto.code) subject.code = dto.code.trim().toUpperCase();
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
-    return this.subjectRepo.update(subject);
+    const updateResult = await this.subjectRepo.update(subject);
+    if (updateResult.ok) await invalidatePattern("subjects:*");
+    return updateResult;
   }
 
   async deactivate(assistantId: number, subjectId: number): Promise<Result<void>> {
@@ -73,6 +86,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = false;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
+    await invalidatePattern("subjects:*");
     return Ok(undefined);
   }
 
@@ -90,6 +104,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
+    await invalidatePattern("subjects:*");
     return Ok(undefined);
   }
 

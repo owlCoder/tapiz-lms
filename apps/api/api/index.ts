@@ -4,7 +4,7 @@ import "dotenv/config";
 import type { IncomingMessage, ServerResponse } from "http";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { AppDataSource } from "../src/config/database";
+import { AppDataSource } from "../src/Infrastructure/config/database";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
 import os from "os";
