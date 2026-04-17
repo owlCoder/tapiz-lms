@@ -2,6 +2,7 @@ import type { INotificationBaseService } from "../../../Domain/services/notifica
 import type { Notification } from "../../../Domain/models/Notification";
 import { Result, Ok } from "../../../core/Result";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
+import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
 
 export class NotificationBaseService implements INotificationBaseService {
   constructor(private readonly notificationRepo: INotificationBaseRepository) {}
@@ -11,10 +12,17 @@ export class NotificationBaseService implements INotificationBaseService {
   }
 
   async getUnreadCount(studentId: number): Promise<Result<number>> {
-    const result = await this.notificationRepo.findUnreadByStudent(studentId);
-    if (!result.ok) return result;
-    return Ok(result.value.length);
-  }
+  const count = await getOrSet(
+    `notif:unread:${studentId}`,
+    120, // 120 second TTL — acceptable delay
+    async () => {
+      const result = await this.notificationRepo.findUnreadByStudent(studentId);
+      if (!result.ok) return 0;
+      return result.value.length;
+    }
+  );
+  return Ok(count);
+}
 
   async markAllRead(studentId: number): Promise<Result<void>> {
     return this.notificationRepo.markAllRead(studentId);
