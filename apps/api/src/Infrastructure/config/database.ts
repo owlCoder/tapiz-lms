@@ -32,7 +32,7 @@ export const AppDataSource = new DataSource({
    extra: {
     max: 1,                    // MORA biti 1 za Free plan
     min: 0,                    // Ne drži minimalne konekcije
-    idleTimeoutMillis: 6000,   // Brzo oslobađanje idle konekcija
+    idleTimeoutMillis: 10000,   // Brzo oslobađanje idle konekcija
     connectionTimeoutMillis: 10000
   },
 
