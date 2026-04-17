@@ -1,7 +1,3 @@
-/**
- * Returns cached value if present, otherwise calls fetchFn, caches the result, and returns it.
- * On any Valkey error it falls through to fetchFn so the API never breaks due to cache failures.
- */
 import { getValkeyClient } from "./valkeyClient";
 
 export async function getOrSet<T>(
@@ -9,19 +5,18 @@ export async function getOrSet<T>(
   ttlSeconds: number,
   fetchFn: () => Promise<T>,
 ): Promise<T> {
-  console.log(`[CACHE] getOrSet called for key: ${key}`);
-  const redis = getValkeyClient();
+  console.log(`[CACHE] getOrSet called for key: ${key}`);  // <-- Dodano
 
+  const redis = getValkeyClient();
   try {
     const cached = await redis.get(key);
     if (cached !== null) {
       console.log(`[CACHE HIT] ${key}`);
       return JSON.parse(cached) as T;
     }
-    console.log(`[CACHE MISS] ${key} (no value in cache)`);
+    console.log(`[CACHE MISS] ${key} (no value in cache)`);  // <-- Ispravljeno
   } catch (err) {
     console.error(`[CACHE ERROR] ${key}:`, err);
-    // Fall through to fetchFn
   }
 
   console.log(`[CACHE] Fetching fresh data for ${key}...`);
