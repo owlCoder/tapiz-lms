@@ -13,9 +13,14 @@ export async function getOrSet<T>(
   const redis = getValkeyClient();
   try {
     const cached = await redis.get(key);
-    if (cached !== null) return JSON.parse(cached) as T;
+    if (cached !== null) 
+    {
+      console.log(`[CACHE HIT] ${key} (${Date.now()})`);
+      return JSON.parse(cached) as T;
+    }
   } catch {
     // Cache miss — fall through to DB
+    console.log("CACHE MISS")
   }
 
   const fresh = await fetchFn();
