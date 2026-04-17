@@ -5,9 +5,7 @@ import { Attendance } from "./Attendance";
 import { StudentSubject } from "./StudentSubject";
 
 @Entity("students")
-@Index("idx_students_email", ["email"])
 @Index("idx_students_index_number", ["indexNumber"])
-@Index("idx_students_is_active", ["isActive"])
 export class Student {
   @PrimaryGeneratedColumn()
   id!: number;

@@ -6,9 +6,9 @@ import { Attendance } from "./Attendance";
 import { Subject } from "./Subject";
 
 @Entity("sessions")
-@Index("idx_sessions_subject_id", ["subject"])
-@Index("idx_sessions_is_active", ["isActive"])
 @Index("idx_sessions_qr_token", ["qrToken"])
+@Index("idx_sessions_subject_number", ["subject", "sessionNumber"])
+@Index("idx_sessions_active_expires", ["subject", "isActive", "qrExpiresAt"], { where: `"isActive" = TRUE` })
 export class Session {
   @PrimaryGeneratedColumn()
   id!: number;

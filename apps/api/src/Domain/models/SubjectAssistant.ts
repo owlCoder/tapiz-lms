@@ -1,11 +1,12 @@
 import {
   Entity, PrimaryGeneratedColumn, CreateDateColumn,
-  ManyToOne, JoinColumn,
+  ManyToOne, JoinColumn, Index,
 } from "typeorm";
 import { Subject } from "./Subject";
 import { Assistant } from "./Assistant";
 
 @Entity("subject_assistants")
+@Index("idx_subject_assistants_lookup", ["subject", "assistant"])
 export class SubjectAssistant {
   @PrimaryGeneratedColumn()
   id!: number;

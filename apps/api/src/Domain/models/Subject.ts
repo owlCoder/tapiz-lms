@@ -8,7 +8,7 @@ import { StudentSubject } from "./StudentSubject";
 import { SubjectAssistant } from "./SubjectAssistant";
 
 @Entity("subjects")
-@Index("idx_subjects_is_active", ["isActive"])
+@Index("idx_subjects_assistant_active", ["assistant", "isActive"], { where: `"isActive" = TRUE` })
 export class Subject {
   @PrimaryGeneratedColumn()
   id!: number;

@@ -9,8 +9,7 @@ import { ScoreRow } from "./ScoreRow";
 
 @Entity("score_sheets")
 @Index("idx_score_sheets_subject", ["subject"])
-export class ScoreSheet {
-  @PrimaryGeneratedColumn()
+export class ScoreSheet {  @PrimaryGeneratedColumn()
   id!: number;
 
   @Column({ length: 200 })

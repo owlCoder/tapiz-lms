@@ -8,7 +8,7 @@ import { Subject } from "./Subject";
 export type NotificationType = "ABSENCE_WARNING" | "THRESHOLD_EXCEEDED" | "INFO";
 
 @Entity("notifications")
-@Index("idx_notifications_student_read", ["student", "isRead"])
+@Index("idx_notifications_student_read", ["student", "isRead", "createdAt"])
 export class Notification {
   @PrimaryGeneratedColumn()
   id!: number;

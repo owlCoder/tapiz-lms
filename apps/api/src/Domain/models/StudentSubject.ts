@@ -7,8 +7,9 @@ import { Subject } from "./Subject";
 
 @Entity("student_subjects")
 @Unique(["student", "subject"])
+@Index("idx_student_subjects_subject_student", ["subject", "student"])
 @Index("idx_student_subjects_student_id", ["student"])
-@Index("idx_student_subjects_subject_id", ["subject"])
+@Index("idx_student_subjects_enrolled", ["subject", "enrolledAt"])
 export class StudentSubject {
   @PrimaryGeneratedColumn()
   id!: number;
