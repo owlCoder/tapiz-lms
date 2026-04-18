@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import os from "os";
-import { AppDataSource } from "../../app";
+import { AppDataSource } from "../../Infrastructure/config/database";
 
 export function createHealthRouter(): Hono {
   const router = new Hono();

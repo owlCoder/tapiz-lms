@@ -5,9 +5,9 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { v7 as uuidv7 } from "uuid";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { UUIDHelper } from "../../../helpers/uuid/uuidImportert";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 
@@ -30,8 +30,7 @@ export class SessionBaseService implements ISessionBaseService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
     if (!deactivateResult.ok) return deactivateResult;
 
-    const v7 = await UUIDHelper.getV7();
-    const token = v7();
+    const token = uuidv7();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
     const existingResult = await this.sessionRepo.findByNumberAndSubject(sessionNumber, subjectId);
     if (!existingResult.ok) return existingResult;

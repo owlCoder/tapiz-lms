@@ -1,5 +1,3 @@
-// src/Infrastructure/di/imports.ts
-
 // External libraries
 export { DataSource } from "typeorm";
 export type { Hono } from "hono";
@@ -96,4 +94,4 @@ export { createSessionRouter }          from "../../Presentation/routes/sessionR
 export { createStudentRouter }          from "../../Presentation/routes/studentRoutes";
 export { createSubjectRouter }          from "../../Presentation/routes/subjectRoutes";
 export { createSheetVersionRouter }     from "../../Presentation/routes/scoresheetVersionRoutes";
-export { createHealthRouter } from "../../Presentation/routes/healthRoutes";
+export { createHealthRouter }           from "../../Presentation/routes/healthRoutes";
