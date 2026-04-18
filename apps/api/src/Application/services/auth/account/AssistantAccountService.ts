@@ -6,7 +6,7 @@ import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProf
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 
-const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
+const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
 
 export class AssistantAccountService implements IAssistantAccountService {
   constructor(private readonly assistantRepo: IAssistantRepository) {}

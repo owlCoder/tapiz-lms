@@ -7,8 +7,8 @@ import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileD
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 
-const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
-const DEFAULT_STUDENT_PASSWORD = "***REMOVED***";
+const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
+const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(private readonly studentRepo: IStudentBaseRepository) {}
@@ -42,6 +42,7 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async resetPassword(studentId: number): Promise<Result<string>> {
+    if(!DEFAULT_STUDENT_PASSWORD) return Err(".env ne sadrži podrazumevanu reset lozinku!");
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
