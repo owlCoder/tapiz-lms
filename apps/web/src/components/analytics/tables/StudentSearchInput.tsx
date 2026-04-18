@@ -1,3 +1,4 @@
+// Search box scoped to the student stats table.
 import { Search } from "../../icons";
 
 export function StudentSearchInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {

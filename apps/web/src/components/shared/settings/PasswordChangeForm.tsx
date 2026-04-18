@@ -1,3 +1,4 @@
+// Form for changing the current user's password.
 import { useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../ui/forms/Button";

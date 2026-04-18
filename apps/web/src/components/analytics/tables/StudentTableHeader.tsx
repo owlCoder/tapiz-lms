@@ -1,3 +1,4 @@
+// Column header row for the student stats table.
 import { SortKey, SortDir } from "../../../types/StatsRow";
 import { SortableHeader } from "./SortableHeader";
 

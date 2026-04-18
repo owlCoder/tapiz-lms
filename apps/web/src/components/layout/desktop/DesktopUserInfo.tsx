@@ -1,3 +1,4 @@
+// User name and role label shown in the desktop header.
 import { UserNavBarInfo } from "../../../types/UserNavBarInfo";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 

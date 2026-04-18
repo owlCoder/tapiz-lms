@@ -1,8 +1,8 @@
-import { THEMES } from "../../../constants/SettingsDialog";
+// Settings section for switching between light and dark themes.
+import { THEMES } from "../../../config/settingsConstants";
 import { useTheme } from "../../../hooks/useTheme";
 import { Check, Sun, Moon } from "../../icons";
 
-// Reusable card component (same as in AccountSection)
 const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,
   className = "",

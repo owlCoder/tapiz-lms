@@ -1,3 +1,4 @@
+// Context hook that exposes the current theme and a setter.
 import { createContext, useContext } from "react";
 import { ThemeContextType } from "../contexts/ThemeContext";
 

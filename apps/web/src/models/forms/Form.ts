@@ -8,6 +8,6 @@ export interface Form {
   isActive: boolean;
   createdAt: string;
   updatedAt?: string;
-  responses?: number;       // broj odgovora (dolazi sa bekenda)
+  responses?: number;
   questions?: FormQuestion[];
 }

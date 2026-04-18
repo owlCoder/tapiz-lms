@@ -1,3 +1,4 @@
+// Dropdown to select which session to view or manage.
 import { Session } from "../../../models/sessions/Session";
 
 interface SessionSelectorProps {

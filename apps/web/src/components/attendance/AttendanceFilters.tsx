@@ -1,3 +1,4 @@
+// Filter bar for the attendances list: date picker and session-number selector.
 import { Search, X } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
 

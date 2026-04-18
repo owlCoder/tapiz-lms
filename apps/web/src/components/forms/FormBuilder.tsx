@@ -1,3 +1,4 @@
+// Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
 import { PageHeader } from "../shared/PageHeader";
 import { Button } from "../ui/forms/Button";
@@ -89,7 +90,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
       const payload = {
         title: title.trim(),
         description: description.trim() || undefined,
-        publicToken: publicToken.trim() || undefined, // ako je prazno, ne šaljemo – bekend će generisati
+        publicToken: publicToken.trim() || undefined,
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       };
       await onSave(payload);
@@ -123,7 +124,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
       )}
 
-      {/* Meta informacije – naslov, opis, slug */}
+      {}
       <div className="card space-y-4">
         <div>
           <label className="label">Naslov forme *</label>
@@ -146,7 +147,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
       </div>
 
-      {/* Pitanja */}
+      {}
       <div className="space-y-3">
         {questions.map((q, idx) => (
           <div key={q.id ?? `new-${idx}`} className="card" style={{ animation: "var(--animate-fade-in-up)" }}>

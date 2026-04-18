@@ -1,5 +1,6 @@
+// Modal for adding a new column to a score sheet.
 import { useState } from "react";
-import { validateFormula } from "../../../../helpers/scoreSheetHelpers";
+import { validateFormula } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../models/sheet/Column";
 import { X, Plus } from "../../../icons";
 import { Button } from "../../../ui/forms/Button";

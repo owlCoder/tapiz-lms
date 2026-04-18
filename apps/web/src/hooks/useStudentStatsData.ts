@@ -1,3 +1,4 @@
+// Hook that derives per-student analytics rows from raw attendance stats.
 import { useMemo } from "react";
 import { AttendanceStats } from "../models/attendance/AttendanceStats";
 import { Row, SortDir, SortKey } from "../types/StatsRow";
@@ -14,7 +15,7 @@ export function useStudentStatsData(
   sortDir: SortDir
 ) {
   return useMemo(() => {
-    // Build rows with computed values
+
     const normalized: Row[] = stats.perStudent.map((s) => {
       const count = Number(s.count);
       const ratio = pct(count, stats.totalSessions);
@@ -32,7 +33,7 @@ export function useStudentStatsData(
       return {
         lastName: s.lastName,
         firstName: s.firstName,
-        indexNumber: String(s.indexNumber), // ensure string for filtering
+        indexNumber: String(s.indexNumber),
         enrollmentYear: s.enrollmentYear,
         smer: s.smer,
         count,
@@ -42,7 +43,6 @@ export function useStudentStatsData(
       };
     });
 
-    // Filter
     const filtered = normalized.filter((s) => {
       const q = search.trim().toLowerCase();
       if (!q) return true;
@@ -52,7 +52,6 @@ export function useStudentStatsData(
       );
     });
 
-    // Sort
     const statusOrder: Record<Row["status"], number> = {
       Ispunio: 0,
       Rizik: 1,
@@ -69,7 +68,7 @@ export function useStudentStatsData(
           );
           break;
         case "index": {
-          // Convert to number safely; if NaN, default to 0
+
           const aNum = Number(a.indexNumber) || 0;
           const bNum = Number(b.indexNumber) || 0;
           v = aNum - bNum;

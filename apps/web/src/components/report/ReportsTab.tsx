@@ -1,3 +1,4 @@
+// Tab content rendering weekly and monthly attendance report cards.
 import { useState, useCallback } from "react";
 import { Button } from "../ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";

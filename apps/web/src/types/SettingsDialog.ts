@@ -1,3 +1,4 @@
+// Full-screen settings panel with sidebar navigation for appearance, account, updates, and info.
 export type Section = "appearance" | "account" | "update" | "about";
 export type PwView = "menu" | "form" | "success";
 

@@ -1,3 +1,4 @@
+// Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
 import { useAuth } from "../../../hooks/useAuth";
 import { Skeleton } from "../../ui/feedback/Skeleton";
@@ -8,8 +9,6 @@ import { useProfile } from "../../../hooks/useProfile";
 import { Ban, ChevronRight, LockIcon } from "../../icons";
 import { SRow } from "./SettingsSection";
 import { DeactivationForm } from "./DeactivationForm";
-
-// ==================== Helper Components ====================
 
 interface CardProps {
   children: React.ReactNode;
@@ -23,8 +22,6 @@ export const Card: React.FC<CardProps> = ({ children, className = "" }) => (
     {children}
   </div>
 );
-
-// ==================== Main Component ====================
 
 export function AccountSection() {
   const { user } = useAuth();
@@ -70,20 +67,17 @@ export function AccountSection() {
     }`.toUpperCase() || "??";
   const roleLabel = isAssistant ? "Nastavno Osoblje" : "Student";
 
-  // Render password change form
   if (pwView === "form") {
     return <PasswordChangeForm onBack={() => setPwView("menu")} isAssistant={isAssistant} />;
   }
 
-  // Render deactivation form
   if (deactView === "form") {
     return <DeactivationForm onBack={() => setDeactView("menu")} isAssistant={isAssistant} />;
   }
 
-  // Normal menu view
   return (
     <div className="space-y-6">
-      {/* Profile card */}
+      {}
       <ProfileCard
         initials={initials}
         displayName={displayName}
@@ -95,7 +89,7 @@ export function AccountSection() {
         isAssistant={isAssistant}
       />
 
-      {/* Security card */}
+      {}
       <Card>
         <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
           Bezbednost
@@ -112,7 +106,7 @@ export function AccountSection() {
         </div>
       </Card>
 
-      {/* Personal data card */}
+      {}
       <Card>
         <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
           Lični podaci

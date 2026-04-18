@@ -1,3 +1,4 @@
+// Public survey form page accessible via a token link without authentication.
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Button } from "../../components/ui/forms/Button";
@@ -21,9 +22,15 @@ export default function PublicFormPage() {
   const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
-    if (!token) { setNotFound(true); setLoading(false); return; }
-    formService.getPublic(token)
-      .then(r => setForm(r.data))
+
+    if (!token) {
+
+      Promise.resolve().then(() => { setNotFound(true); setLoading(false); });
+      return;
+    }
+    formService
+      .getPublic(token)
+      .then((r) => setForm(r.data))
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [token]);
@@ -64,7 +71,7 @@ export default function PublicFormPage() {
   if (loading) return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
-        {/* Header card skeleton */}
+        {}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="h-2 skeleton rounded-none" />
           <div className="px-6 py-5 space-y-3">
@@ -77,14 +84,14 @@ export default function PublicFormPage() {
             <Skeleton className="h-4 w-2/3" />
           </div>
         </div>
-        {/* Question card skeletons */}
+        {}
         {[0, 1, 2].map(i => (
           <div key={i} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-10 w-full rounded-lg" />
           </div>
         ))}
-        {/* Submit button skeleton */}
+        {}
         <Skeleton className="h-11 w-full rounded-xl" />
       </div>
     </div>
@@ -119,7 +126,7 @@ export default function PublicFormPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
-        {/* Form header card */}
+        {}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="h-2" style={{ background: "linear-gradient(90deg, var(--color-primary-700), var(--color-primary-500))" }} />
           <div className="px-6 py-5">
@@ -139,7 +146,7 @@ export default function PublicFormPage() {
           </div>
         </div>
 
-        {/* Questions */}
+        {}
         {(form!.questions ?? []).map((q: FormQuestion, idx) => (
           <div key={q.id ?? idx} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
             <label className="block">
@@ -199,7 +206,7 @@ export default function PublicFormPage() {
           </div>
         ))}
 
-        {/* Submit */}
+        {}
         {submitError && (
           <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
             <Icon.Alert size={14} className="shrink-0 mt-0.5" /> {submitError}

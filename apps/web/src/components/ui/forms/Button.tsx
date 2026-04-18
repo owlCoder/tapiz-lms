@@ -1,5 +1,5 @@
+// Polymorphic button with primary/secondary/danger/ghost variants, loading state, and icon slot.
 import { ReactNode } from "react";
-import { Spinner } from "../feedback/Spinner";
 
 type Variant =
   | "primary"
@@ -9,7 +9,7 @@ type Variant =
   | "success"
   | "warning"
   | "info"
-  | "muted-primary"          // <-- new muted pastel primary
+  | "muted-primary"
   | "outline-primary"
   | "outline-secondary"
   | "outline-danger"
@@ -33,22 +33,18 @@ interface ButtonProps {
   fullWidth?: boolean;
 }
 
-// Original variant classes (exactly as you had them)
 const variantClasses: Record<Variant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
   danger: "btn-danger",
   ghost: "inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
 
-  // Pastel variants (using your palette)
   success: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
   warning: "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
   info: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
 
-  // Muted pastel primary – soft, desaturated, modern
   "muted-primary": "bg-primary-300/70 text-primary-700 border border-primary-400/50 hover:bg-primary-400/50 hover:border-primary-400 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg shadow-sm",
 
-  // Outline variants
   "outline-primary": "bg-emerald-500/30 text-emerald-700/80 hover:bg-emerald-500/35 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled: cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg shadow-sm",
 
   "outline-secondary": "border border-gray-300 text-gray-600 hover:bg-gray-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
@@ -97,7 +93,7 @@ export function Button({
         className,
       ].filter(Boolean).join(" ")}
     >
-      {loading ? <Spinner size={14} /> : icon}
+      {loading ? <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0" /> : icon}
       {children}
       {!loading && iconRight}
     </button>

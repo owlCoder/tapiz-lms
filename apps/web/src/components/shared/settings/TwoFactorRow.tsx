@@ -1,3 +1,4 @@
+// Row showing two-factor authentication status with an enable/disable toggle.
 import { useState, useEffect } from "react";
 import apiClient from "../../../services/apiClient";
 import { SRow, ErrBanner } from "./SettingsSection";

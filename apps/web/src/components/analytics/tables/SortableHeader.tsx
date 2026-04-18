@@ -1,10 +1,9 @@
+// Table column header with ascending/descending sort toggle.
 import { ReactNode } from "react";
 
 type SortKey = "student" | "index" | "count" | "ratio" | "status";
 type SortDir = "asc" | "desc";
 
-
-/** Sortable table header cell */
 export function SortableHeader({
   sortKey,
   sortDir,

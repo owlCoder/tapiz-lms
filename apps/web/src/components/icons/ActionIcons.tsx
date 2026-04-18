@@ -66,11 +66,6 @@ export const X = ({ size = 14, className, style }: IconProps) => (
   </svg>
 );
 
-export const Spinner = ({ size = 16, className, style }: IconProps) => (
-  <svg {...base(null, size, style)} strokeWidth={2} className={`animate-spin ${className ?? ""}`}>
-    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-  </svg>
-);
 
 export const Grid = ({ size = 14, className, style }: IconProps) => (
   <svg {...base(null, size, style)} strokeWidth={2} className={className}>
@@ -104,7 +99,6 @@ export const RotateCcw = ({ size = 14, className, style }: IconProps) => (
     <path d="M3 3v5h5" />
   </svg>
 );
-
 
 export const Pdf = ({ size = 14, className, style }: IconProps) => (
   <svg

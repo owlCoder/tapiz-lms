@@ -1,3 +1,4 @@
+// SVG radial progress ring showing an attendance percentage.
 import { useState, useEffect } from "react";
 
 interface Props {

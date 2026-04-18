@@ -1,13 +1,12 @@
+// Settings section that checks for and applies app updates.
 import { useState, useCallback } from "react";
 import { Book, CheckCircle, Eye, Info, RefreshCw, Shield } from "../../icons";
 import { Card } from "./AccountSection";
 
-// Konstante koje definišu trenutnu verziju aplikacije
 const APP_VERSION = "3.1.1";
 const RELEASE_DATE = "16.04.2026";
 const RELEASE_NAME = "A/B";
 
-// Kratak sažetak novina za poslednju verziju
 const LATEST_FEATURES = [
   { icon: Eye, text: "Migracija na Hono backend" },
   { icon: Shield, text: "End‑to‑end tipizirani RPC klijent" },
@@ -43,7 +42,7 @@ export function UpdateCheckPage() {
       <div className="flex flex-col items-center justify-center p-4 animate-fade-in-up">
         <div className="w-full max-w-lg">
           <div className="px-2 sm:px-6">
-            {/* Status ikona */}
+            {}
             <div className="flex justify-center mb-6">
               <div
                 className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 bg-primary-100 text-primary-700`}
@@ -59,7 +58,7 @@ export function UpdateCheckPage() {
               </div>
             </div>
 
-            {/* Glavni naslov */}
+            {}
             <h2 className="text-xl font-bold text-center text-gray-900 mb-2">
               {status === "success"
                 ? "Aplikacija je ažurna"
@@ -75,7 +74,7 @@ export function UpdateCheckPage() {
                 "Već koristite poslednju dostupnu verziju Evidentiraj"}
             </p>
 
-            {/* Traka napretka */}
+            {}
             {status === "checking" && (
               <div className="w-full bg-gray-200 rounded-full h-2.5 mb-6 overflow-hidden shadow-inner">
                 <div
@@ -85,7 +84,7 @@ export function UpdateCheckPage() {
               </div>
             )}
 
-            {/* Detalji o poslednjoj verziji */}
+            {}
             {status === "success" && (
               <div className="mt-6 space-y-2 animate-fade-in-up animate-delay-100">
                 <div className="card py-3 px-3">
@@ -134,7 +133,7 @@ export function UpdateCheckPage() {
               </div>
             )}
 
-            {/* Dugme za ponovnu proveru */}
+            {}
             <div className="mt-6">
               <button
                 onClick={startCheck}

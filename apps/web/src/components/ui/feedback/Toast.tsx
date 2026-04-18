@@ -1,3 +1,4 @@
+// Auto-dismissing notification banner for success/error feedback.
 import { Check, X } from "../../icons";
 
 interface ToastProps {

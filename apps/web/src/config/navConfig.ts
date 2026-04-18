@@ -1,0 +1,20 @@
+// Static navigation arrays for student and assistant roles.
+import type { NavItem } from "../types/NavItem";
+import { Icons } from "../components/icons/LayoutIcons";
+
+export const STUDENT_NAV: NavItem[] = [
+  { label: "Pregled",        to: "/dashboard",        icon: Icons.home    },
+  { label: "Moji poeni",     to: "/dashboard/grades", icon: Icons.grades  },
+  { label: "Skeniraj QR kod",to: "/dashboard/scan",   icon: Icons.scan    },
+];
+
+export const ASSISTANT_NAV: NavItem[] = [
+  { label: "Studenti",  to: "/assistant",                  icon: Icons.users       },
+  { label: "Predmeti",  to: "/assistant/subjects",         icon: Icons.book        },
+  { label: "Termini",   to: "/assistant/sessions",         icon: Icons.calendar    },
+  { label: "Prisustva", to: "/assistant/attendances",      icon: Icons.checkSquare },
+  { label: "Analitika", to: "/assistant/analytics",        icon: Icons.barChart    },
+  { label: "Tabele",    to: "/assistant/score-sheets",     icon: Icons.table       },
+  { label: "Forme",     to: "/assistant/forms",            icon: Icons.formIcon    },
+  { label: "QR Kod",    to: "/assistant/qr",               icon: Icons.qrCode      },
+];

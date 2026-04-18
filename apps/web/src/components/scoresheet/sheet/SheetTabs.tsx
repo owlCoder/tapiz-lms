@@ -1,3 +1,4 @@
+// Tab strip for switching between grid and stats views inside SheetContent.
 import { Table, BarChart } from "../../icons";
 
 interface SheetTabsProps {

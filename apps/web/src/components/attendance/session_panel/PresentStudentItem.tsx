@@ -1,6 +1,7 @@
+// Row for a present student with a quick remove-attendance button.
 import { Attendance } from "../../../models/attendance/Attendance";
 import { Student } from "../../../models/students/Student";
-import { Spinner, X } from "../../icons";
+import { X } from "../../icons";
 
 interface PresentStudentItemProps {
   student: Student;
@@ -24,7 +25,7 @@ export function PresentStudentItem({ student, attendance, onDelete, isLoading }:
         disabled={isLoading}
         className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-all disabled:opacity-50"
       >
-        {isLoading ? <Spinner size={12} /> : <X size={12} />}
+        {<X size={12} className={isLoading ? "animate-spin" : ""} />}
         <span>Odsustvo</span>
       </button>
     </div>

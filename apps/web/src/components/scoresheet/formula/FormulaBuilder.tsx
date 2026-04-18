@@ -1,7 +1,9 @@
+// Interactive formula input with column-reference buttons and operator palette.
 import { Column } from "../../../models/sheet/Column";
+import { FORMULA_OPERATORS } from "../../../config/formulaOperators";
 
 interface FormulaBuilderProps {
-  numCols: Column[];          // kolone koje se mogu koristiti u formuli
+  numCols: Column[];
   formula: string;
   onChange: (formula: string) => void;
 }
@@ -11,11 +13,8 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
     onChange(formula + text);
   };
 
-  const operators = ["+", "-", "*", "/", ">=", "<=", "<>\"\"", "SUM()", "IF(,,)"];
-
   return (
     <div className="space-y-2">
-      {/* Column buttons */}
       {numCols.length > 0 && (
         <div>
           <p className="text-[10px] font-medium text-gray-500 mb-1.5">
@@ -44,24 +43,22 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
         </div>
       )}
 
-      {/* Operator buttons */}
       <div>
         <p className="text-[10px] font-medium text-gray-500 mb-1.5">Operatori:</p>
         <div className="flex flex-wrap gap-1">
-          {operators.map((op) => (
+          {FORMULA_OPERATORS.map((op) => (
             <button
-              key={op}
+              key={op.label}
               type="button"
-              onClick={() => insert(op === "SUM()" ? "SUM(" : op === "IF(,,)" ? "IF(" : op)}
+              onClick={() => insert(op.insert)}
               className="px-2 py-0.5 rounded text-[11px] font-mono bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-200 transition-colors"
             >
-              {op}
+              {op.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Formula input */}
       <input
         className="input-field font-mono text-xs w-full"
         placeholder={'npr. col7 + col8 ili IF(col7<>"", col7, "")'}

@@ -1,0 +1,94 @@
+// React Query hooks for subject data and enroll/activate mutations.
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { subjectService } from "../../services/subjectService";
+import { qk } from "../queryKeys";
+import type { Subject } from "../../models/subjects/Subject";
+
+export function useMySubjects() {
+  return useQuery({
+    queryKey: qk.subjectsMy(),
+    queryFn: () => subjectService.getMy().then((r) => r.data),
+  });
+}
+
+export function useInactiveSubjects() {
+  return useQuery({
+    queryKey: qk.subjectsMyInactive(),
+    queryFn: () =>
+      subjectService.getInactive().then((r) => r.data).catch(() => [] as Subject[]),
+  });
+}
+
+export function useAllSubjects() {
+  return useQuery({
+    queryKey: qk.subjects(),
+    queryFn: () => subjectService.getAll().then((r) => r.data),
+  });
+}
+
+export function useEnrolledSubjects() {
+  return useQuery({
+    queryKey: qk.subjectsEnrolled(),
+    queryFn: () => subjectService.getEnrolled().then((r) => r.data),
+  });
+}
+
+export function useSubjectStudents(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.subjectStudents(subjectId!),
+    queryFn: () => subjectService.getStudents(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+  });
+}
+
+export function useSubjectAssistants(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.subjectAssistants(subjectId!),
+    queryFn: () => subjectService.getAssistants(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+  });
+}
+
+export function useActivateSubject() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (subjectId: number) => subjectService.activate(subjectId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.subjectsMy() });
+      qc.invalidateQueries({ queryKey: qk.subjectsMyInactive() });
+    },
+  });
+}
+
+export function useDeactivateSubject() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (subjectId: number) => subjectService.deactivate(subjectId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.subjectsMy() });
+      qc.invalidateQueries({ queryKey: qk.subjectsMyInactive() });
+    },
+  });
+}
+
+export function useEnrollStudent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ subjectId, studentId }: { subjectId: number; studentId: number }) =>
+      subjectService.enroll(subjectId, studentId),
+    onSuccess: (_data, { subjectId }) => {
+      qc.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });
+    },
+  });
+}
+
+export function useUnenrollStudent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ subjectId, studentId }: { subjectId: number; studentId: number }) =>
+      subjectService.unenroll(subjectId, studentId),
+    onSuccess: (_data, { subjectId }) => {
+      qc.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });
+    },
+  });
+}

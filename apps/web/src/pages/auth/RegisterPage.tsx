@@ -1,7 +1,8 @@
+// Registration page with a multi-step wizard for new student accounts.
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { STEPS, defaultForm, validateStep, type RegisterForm } from "../../helpers/registerHelpers";
+import { STEPS, defaultForm, validateStep, type RegisterForm } from "../../utils/register";
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
 import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
@@ -51,7 +52,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left panel */}
+      {}
       <div className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
         style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}>
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
@@ -84,7 +85,7 @@ export default function RegisterPage() {
         <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
       </div>
 
-      {/* Right panel */}
+      {}
       <div className="flex-1 flex flex-col bg-white">
         <div className="h-0.5 bg-gray-100 w-full">
           <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />

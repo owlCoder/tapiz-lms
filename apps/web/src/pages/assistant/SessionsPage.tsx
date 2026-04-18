@@ -1,8 +1,9 @@
+// Assistant page for creating sessions and managing live attendance marking.
 import { useEffect, useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { StatusBadge } from "../../components/shared/StatusBadge";
+import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
 import { sessionService } from "../../services/sessionService";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";

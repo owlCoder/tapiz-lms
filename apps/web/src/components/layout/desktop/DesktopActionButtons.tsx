@@ -1,3 +1,4 @@
+// Settings and logout icon buttons shown in the desktop nav header.
 import { Icons } from "../../icons/LayoutIcons";
 
 export const DesktopActionButtons = ({ onSettingsClick, onLogout }: { onSettingsClick: () => void; onLogout: () => void }) => {

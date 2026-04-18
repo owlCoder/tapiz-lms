@@ -1,3 +1,4 @@
+// Student page for scanning a QR code to mark attendance via camera.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
@@ -35,7 +36,7 @@ export default function ScanPage() {
           const res = await attendanceService.scan(data.sessionId, data.token);
           setScanState("success");
           setMessage(res.data.message);
-          //setTimeout(() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`), 2500);
+
         } catch (e: unknown) {
           setScanState("error");
           const axiosErr = e as import("axios").AxiosError<{ message?: string }>;

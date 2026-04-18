@@ -1,3 +1,4 @@
+// Horizontal progress bar showing a student's score relative to max points.
 interface ScoreBarProps {
   value: number;
   max: number;

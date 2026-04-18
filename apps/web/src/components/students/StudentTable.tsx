@@ -1,11 +1,10 @@
+// Table of registered students with edit and password-reset actions.
 import { memo } from "react";
 import { Student } from "../../models/students/Student";
-import { StatusBadge } from "../shared/StatusBadge";
-import { Spinner } from "../ui/feedback/Spinner";
+import { StatusBadge } from "../ui/feedback/StatusBadge";
 import { Refresh, Edit } from "../icons";
 import { Button } from "../ui/forms/Button";
 
-const ResetIcon = () => <Refresh size={13} />;
 
 interface Props {
   students: Student[];
@@ -15,7 +14,7 @@ interface Props {
 }
 
 export const StudentTable = memo(function StudentTable({ students, resetting, onResetRequest, onEditRequest }: Props) {
-  // Helper to render action buttons – mobile uses grid, desktop uses flex wrap
+
   const renderActions = (student: Student, isMobile = false) => {
     if (isMobile) {
       return (
@@ -34,7 +33,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
 
           >
-            {resetting === student.id ? <Spinner size={14} /> : <ResetIcon />}
+            {<Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />}
             Reset lozinke
           </Button>
         </div>
@@ -54,7 +53,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
           disabled={resetting === student.id}
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
         >
-          {resetting === student.id ? <Spinner size={14} /> : <ResetIcon />}
+          {<Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />}
           Reset lozinke
         </button>
       </div>
@@ -63,7 +62,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
 
   return (
     <div className="card overflow-hidden p-0">
-      {/* Mobile: card layout (visible only on small screens) */}
+      {}
       <div className="block md:hidden">
         {students.map((s, idx) => (
           <div
@@ -95,7 +94,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
         )}
       </div>
 
-      {/* Desktop: table layout (hidden on mobile, visible from md up) */}
+      {}
       <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-sm min-w-160">
           <thead>

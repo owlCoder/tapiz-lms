@@ -1,5 +1,6 @@
+// Modal for renaming a column or editing its formula.
 import { useState } from "react";
-import { validateFormula } from "../../../../helpers/scoreSheetHelpers";
+import { validateFormula } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../models/sheet/Column";
 import { Check, X } from "../../../icons";
 import { Button } from "../../../ui/forms/Button";

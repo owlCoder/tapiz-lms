@@ -1,3 +1,4 @@
+// App logo and name displayed in the top-left of the header.
 import { Icons } from "../../icons/LayoutIcons";
 
 export const LogoSection = ({ role }: { role?: "student" | "assistant" }) => {

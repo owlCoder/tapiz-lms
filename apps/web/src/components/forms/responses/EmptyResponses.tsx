@@ -1,3 +1,4 @@
+// Empty-state illustration shown when a form has no responses yet.
 import { Button } from "../../ui/forms/Button";
 import * as Icon from "../../icons";
 

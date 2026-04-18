@@ -1,3 +1,4 @@
+// Confirmation dialog with title, description, and confirm/cancel actions.
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../forms/Button";

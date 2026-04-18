@@ -1,3 +1,4 @@
+// Step-by-step wizard for copying scores from one sheet into another.
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { SheetFull } from "../../../models/sheet/SheetFull";

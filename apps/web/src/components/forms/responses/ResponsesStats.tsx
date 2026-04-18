@@ -1,3 +1,4 @@
+// Summary stats bar above the responses table.
 import { FormResponse } from "../../../models/forms/FormResponse";
 
 interface ResponsesStatsProps {

@@ -1,3 +1,4 @@
+// Student home page showing attendance streak, stats, and per-session chart.
 import { useState } from "react";
 import { Bar, Doughnut } from "react-chartjs-2";
 import {
@@ -8,7 +9,7 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import Layout from "../../components/layout/UILayout";
 import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
-import { getPrimaryColor, buildChartData, computeStats } from "../../helpers/dashboardHelpers";
+import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
@@ -20,7 +21,6 @@ export default function StudentDashboard() {
   const [subjectId, setSubjectId]             = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
 
-  // Both queries are cached — profile never re-fetches on tab switch
   const { data: profile, isLoading: profileLoading } = useStudentMe();
   const { data: attendanceData, isLoading: loading }  = useMyAttendance(subjectId);
 

@@ -1,4 +1,3 @@
-// NavigationIcons
 export {
   Clipboard,
   Home,
@@ -13,7 +12,6 @@ export {
   QrCode,
 } from "./NavigationIcons";
 
-// ActionsIcons
 export {
   Edit,
   Trash,
@@ -24,7 +22,6 @@ export {
   UserMinus,
   Check,
   X,
-  Spinner,
   Grid,
   GitCompare,
   History,
@@ -33,7 +30,6 @@ export {
   Printer
 } from "./ActionIcons";
 
-// AuthIcons
 export {
   Mail,
   LockIcon,
@@ -46,7 +42,6 @@ export {
   DecorativeIllustration
 } from "./AuthIcons";
 
-// FeedbackIcons
 export {
   Alert,
   Info,
@@ -69,7 +64,6 @@ export {
   Trophy
 } from "./FeedbackIcons";
 
-// SettingsIcons
 export {
   Gear,
   Sun,
@@ -78,10 +72,8 @@ export {
   Clock,
 } from "./SettingsIcons";
 
-// LogoIcons
 export { LogoMark } from "./LogoIcons";
 
-// FormsIcons
 export {
   FormIcon,
   CalendarWeek,
@@ -91,7 +83,6 @@ export {
   FormulaIcon,
 } from "./FormsIcons";
 
-// StatusIcons
 export {
   RefreshCw,
   Database,

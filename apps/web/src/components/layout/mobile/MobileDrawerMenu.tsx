@@ -1,3 +1,4 @@
+// Slide-in drawer menu with navigation links for mobile viewports.
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
@@ -25,14 +26,14 @@ export const MobileDrawerMenu = ({
 
   return (
     <div className="sm:hidden fixed inset-0 z-40" onClick={onClose}>
-      {/* Blur overlay – only below the header (top-14) */}
+      {}
       <div className="absolute top-14 left-0 right-0 bottom-0 bg-black/20 backdrop-blur-sm" />
       <div id="mobileMenu"
         className="absolute top-14 right-0 bottom-0 w-64 bg-white shadow-xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
         style={{ animation: "var(--animate-slide-in-right)" }}
       >
-        {/* User info with avatar */}
+        {}
         <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-3">
           <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
           <div>
@@ -41,7 +42,7 @@ export const MobileDrawerMenu = ({
           </div>
         </div>
 
-        {/* Nav items */}
+        {}
         <nav className="flex-1 overflow-y-auto py-2">
           {navItems.map((item) => {
             const active = location.pathname === item.to;
@@ -62,7 +63,7 @@ export const MobileDrawerMenu = ({
           })}
         </nav>
 
-        {/* Bottom actions */}
+        {}
         <div className="border-t border-gray-100 p-3 space-y-1">
           <button
             onClick={() => {

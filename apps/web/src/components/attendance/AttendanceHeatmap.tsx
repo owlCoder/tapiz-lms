@@ -1,3 +1,4 @@
+// Calendar heatmap of attendance density across weeks.
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
 interface Props {

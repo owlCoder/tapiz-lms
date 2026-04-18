@@ -1,3 +1,4 @@
+// Assistant page that generates and displays a session check-in QR code.
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions, qk } from "../../hooks/useQueries";
@@ -18,7 +19,6 @@ export default function QRPage() {
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
 
-  // React Query handles polling every 30s automatically (configured in useQueries.ts)
   const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(subjectId);
 
   const handleGenerate = async () => {
@@ -28,16 +28,14 @@ export default function QRPage() {
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num);
-      // Merge new QR into the cached active sessions list
+
       qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
         ...prev.filter((q) => q.sessionNumber !== num),
         res.data,
       ]);
 
-      // Invalidate the sessions list for this subject so other pages see the new session
       qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
 
-      // Optionally also invalidate active sessions to keep consistency
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;

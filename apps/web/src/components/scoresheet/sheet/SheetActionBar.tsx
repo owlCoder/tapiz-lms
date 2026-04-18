@@ -1,3 +1,4 @@
+// Toolbar above the sheet with subject selector and export/import actions.
 import { Repeat, History, Pdf, Table } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 

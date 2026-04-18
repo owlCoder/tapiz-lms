@@ -1,4 +1,5 @@
-import { Search, X, Eye, UserPlus, Plus, Spinner, Info } from "../../icons";
+// Toolbar inside the sheet grid with search, hide-columns, and import controls.
+import { Search, X, Eye, UserPlus, Plus, Info } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 
 interface SheetToolbarProps {
@@ -24,7 +25,7 @@ export function SheetToolbar({
 }: SheetToolbarProps) {
   return (
     <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 items-start sm:items-center">
-      {/* Search input – full width na mobilnom */}
+      {}
       <div className="relative w-full sm:w-auto">
         <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
         <input
@@ -44,7 +45,7 @@ export function SheetToolbar({
         )}
       </div>
 
-      {/* HINT: Shift+Enter – responzivni tooltip */}
+      {}
       <div
         className="flex items-center gap-1.5 text-[11px] sm:text-xs  px-2 py-1 rounded-full shadow-md w-fit"
         title="Shift+Enter za prelazak u novi red"
@@ -60,11 +61,11 @@ export function SheetToolbar({
         />
         <span className="sm:inline whitespace-nowrap">Preneti poeni</span>
       </div>
-      {/* Dugmad – desno na desktopu, ispod na mobitelu */}
+      {}
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
           <span className="text-xs text-gray-400 flex items-center gap-1">
-            <Spinner size={12} />Čuvanje...
+            <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse shrink-0" />Čuvanje...
           </span>
         )}
         {hiddenCount > 0 && (

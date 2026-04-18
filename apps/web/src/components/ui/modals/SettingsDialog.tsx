@@ -1,7 +1,8 @@
+// Full-screen settings panel with sidebar navigation for appearance, account, updates, and info.
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Section } from "../../../types/SettingsDialog";
-import { NAV_ITEMS, TITLES } from "../../../constants/SettingsDialog";
+import { NAV_ITEMS, TITLES } from "../../../config/settingsConstants";
 import { X } from "../../icons";
 import { AboutSection } from "../../shared/settings/AboutSection";
 import { AccountSection } from "../../shared/settings/AccountSection";
@@ -13,7 +14,6 @@ interface SettingsDialogProps {
   onClose: () => void;
 }
 
-// ─── Main Settings Dialog ────────────────────────────────────────────────────
 export function SettingsDialog({ onClose }: SettingsDialogProps) {
   const [section, setSection] = useState<Section>("appearance");
 
@@ -27,7 +27,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
         className="flex flex-col sm:flex-row w-full sm:max-w-170 rounded-t-2xl sm:rounded-2xl overflow-hidden sm:min-h-130 sm:h-130"
         style={{ animation: "var(--animate-scale-in)", maxHeight: "80vh" }}
       >
-        {/* Sidebar */}
+        {}
         <div className="sm:w-50 shrink-0 flex flex-col sm:py-4 sm:px-2.5 bg-gray-100">
           <MobileNav
             section={section}
@@ -43,7 +43,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
           />
         </div>
 
-        {/* Content */}
+        {}
         <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-gray-50">
           <div className="hidden sm:flex items-center justify-between px-6 py-4 shrink-0 border-b border-gray-200">
             <div className="flex items-center gap-2.5">

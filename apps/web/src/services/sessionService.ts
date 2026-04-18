@@ -1,3 +1,4 @@
+// API calls for session creation and active-session polling.
 import apiClient from "./apiClient";
 import type { Session } from "../models/sessions/Session";
 import type { QRGenerateResponse } from "../models/qr/QRGenerateResponse";

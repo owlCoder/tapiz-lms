@@ -1,3 +1,4 @@
+// Virtualised scrollable grid rendering rows and columns of a score sheet.
 import { useRef, useDeferredValue, useState, useEffect, useCallback } from "react";
 import { SheetToolbar } from "./SheetToolbar";
 import { SheetTableHeader } from "./SheetTableHeader";
@@ -38,8 +39,7 @@ interface Props {
   onSort: (cfg: { colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" }) => void;
 }
 
-export function SheetGrid({
-  sheet,
+export function SheetGrid({  sheet,
   rows,
   visibleCols,
   hiddenCount,
@@ -63,11 +63,11 @@ export function SheetGrid({
   onAddRow,
   onAddCol,
 }: Props) {
+  "use no memo";
   const scrollRef = useRef<HTMLDivElement>(null);
   const deferredSearch = useDeferredValue(searchQuery);
   const isFiltering = deferredSearch !== searchQuery;
 
-  // Horizontal scroll state
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -95,7 +95,6 @@ export function SheetGrid({
     scrollRef.current?.scrollBy({ left: SCROLL_STEP, behavior: "smooth" });
   };
 
-  // eslint-disable-next-line react-hooks/incompatible-library
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
@@ -134,7 +133,7 @@ export function SheetGrid({
           </div>
         ) : (
           <div className="relative">
-            {/* Left scroll arrow */}
+            {}
             {canScrollLeft && (
               <button
                 onClick={scrollLeft}
@@ -147,7 +146,7 @@ export function SheetGrid({
                 </svg>
               </button>
             )}
-            {/* Right scroll arrow */}
+            {}
             {canScrollRight && (
               <button
                 onClick={scrollRight}

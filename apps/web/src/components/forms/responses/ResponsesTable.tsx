@@ -1,3 +1,4 @@
+// Sortable table of form responses with per-row detail action.
 import * as Icon from "../../icons";
 import { FormResponse } from "../../../models/forms/FormResponse";
 
@@ -11,7 +12,6 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
   const previewCols = questions.slice(0, 3);
   const hasMoreCols = questions.length > 3;
 
-  // Helper to format date
   const formatDate = (dateStr: string) => {
     return new Date(dateStr).toLocaleString("sr-RS", {
       day: "2-digit",
@@ -22,7 +22,6 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
     });
   };
 
-  // Helper to get answer display value
   const getAnswerDisplay = (answer: unknown) => {
     if (answer === undefined || answer === null) return null;
     if (Array.isArray(answer)) return answer.join(", ");
@@ -31,7 +30,7 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
 
   return (
     <>
-      {/* Desktop table */}
+      {}
       <div className="hidden md:block card overflow-x-auto p-0">
         <table className="w-full text-sm min-w-max">
           <thead>
@@ -90,10 +89,10 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
         )}
       </div>
 
-      {/* Mobile cards */}
+      {}
       <div className="md:hidden space-y-3">
         {responses.map((r, i) => {
-          // First two answers for preview
+
           const previewAnswers = questions.slice(0, 2).map(q => ({
             label: q.label,
             value: getAnswerDisplay(r.answers[q.id]),

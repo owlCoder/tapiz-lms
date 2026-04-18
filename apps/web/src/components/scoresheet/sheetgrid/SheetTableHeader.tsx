@@ -1,4 +1,4 @@
-
+// Sticky header row of the score sheet grid with sort and drag handles.
 import { Column } from "../../../models/sheet/Column";
 import { ColHeader } from "../sheet/SheetColumnHeader";
 import { SortIcon } from "./SortIcon";
@@ -36,7 +36,7 @@ export function SheetTableHeader({
   return (
     <thead className="sticky top-0 z-10">
       <tr>
-        {/* Student column */}
+        {}
         <th
           className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer select-none"
           style={{ minWidth: 160 }}
@@ -48,7 +48,7 @@ export function SheetTableHeader({
           </div>
         </th>
 
-        {/* Index column */}
+        {}
         <th
           className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer select-none"
           style={{ minWidth: 100 }}
@@ -60,7 +60,7 @@ export function SheetTableHeader({
           </div>
         </th>
 
-        {/* Dynamic columns */}
+        {}
         {visibleCols.map(col => (
           <ColHeader
             key={col.id}
@@ -79,7 +79,7 @@ export function SheetTableHeader({
           />
         ))}
 
-        {/* Actions column */}
+        {}
         <th className="select-none border-b text-center border-r border-gray-200 bg-gray-50 px-0 py-0 font-medium text-gray-700 text-xs whitespace-nowrap transition-all">
            <span className={`text-[10px]  font-bold px-1 py-0.5 rounded shrink-0 bg-red-50 text-red-600`}>
             DEL

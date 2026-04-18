@@ -1,3 +1,4 @@
+// Horizontal tab navigation bar rendered below the header on desktop.
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
 

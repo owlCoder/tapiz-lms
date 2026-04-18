@@ -1,6 +1,5 @@
+// Generic section wrapper used inside settings panels.
 import { ChevronRight, Info } from "../../icons";
-
-// ─── Section Components ───────────────────────────────────────────────────────
 
 export function SLabel({ children }: { children: React.ReactNode }) {
   return (

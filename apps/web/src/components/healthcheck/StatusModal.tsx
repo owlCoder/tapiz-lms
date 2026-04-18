@@ -67,9 +67,10 @@ export function StatusModal({ isOpen, onClose }: StatusModalProps) {
   };
 
   useEffect(() => {
-    if (isOpen) {
-      fetchStatus();
-    }
+    if (!isOpen) return;
+    // Run as async IIFE so all setState calls happen inside a promise
+    // callback, not synchronously in the effect body.
+    (async () => { await fetchStatus(); })();
   }, [isOpen]);
 
   const formatUptime = (seconds: number) => {

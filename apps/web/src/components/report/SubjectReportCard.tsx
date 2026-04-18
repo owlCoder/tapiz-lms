@@ -1,3 +1,4 @@
+// Card summarising attendance and at-risk student stats for one subject.
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import {
@@ -7,7 +8,7 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { ChevronDown, Info, Alert, Check, Eye, Users } from "../icons";
-import { getPrimaryColor } from "../../helpers/dashboardHelpers";
+import { getPrimaryColor } from "../../utils/attendance";
 import { SectionTitle } from "../shared/SectionTitle";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
@@ -86,7 +87,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
 
       {expanded && (
         <div className="mt-5 space-y-5 border-t border-gray-100 pt-5">
-          {/* Tab buttons */}
+          {}
           <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
             <button
               onClick={() => setActiveTab("overview")}
@@ -112,7 +113,7 @@ export function SubjectReportCard({ report, expanded, onToggle }: {
             </button>
           </div>
 
-          {/* Tab content */}
+          {}
           {activeTab === "overview" && (
             <div className="space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

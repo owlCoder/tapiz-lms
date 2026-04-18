@@ -1,3 +1,4 @@
+// Small up/down arrow icon indicating sort direction in table headers.
 import { ChevronUp, ChevronDown } from "../../icons";
 
 interface SortIconProps {

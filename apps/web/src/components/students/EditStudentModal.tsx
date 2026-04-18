@@ -1,3 +1,4 @@
+// Modal for editing a student's name and email.
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../ui/forms/Button";
@@ -67,7 +68,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
         className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-md"
         style={{ animation: "var(--animate-scale-in)" }}
       >
-        {/* Header */}
+        {}
         <div className="flex items-center gap-3 mb-5">
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
             <Edit size={18} className="text-primary-600" />
@@ -80,16 +81,16 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           </div>
         </div>
 
-        {/* Error message */}
+        {}
         {error && (
           <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
             {error}
           </div>
         )}
 
-        {/* Form grid */}
+        {}
         <div className="space-y-3">
-          {/* Name row */}
+          {}
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">Ime</label>
@@ -111,7 +112,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Email */}
+          {}
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1">Email</label>
             <input
@@ -123,7 +124,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             />
           </div>
 
-          {/* Index row */}
+          {}
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">Smer</label>
@@ -157,7 +158,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Status toggle */}
+          {}
           <div className="flex items-center justify-between py-2.5 px-3 bg-gray-50 rounded-xl">
             <div>
               <p className="text-sm font-medium text-gray-700">Status naloga</p>
@@ -181,7 +182,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           </div>
         </div>
 
-        {/* Actions */}
+        {}
         <div className="flex gap-2 mt-5">
           <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={14} />}>
             Odustani

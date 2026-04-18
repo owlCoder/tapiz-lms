@@ -1,3 +1,4 @@
+// Page-level heading block with title, subtitle, icon, and optional action slot.
 import { ReactNode } from "react";
 
 interface Props {

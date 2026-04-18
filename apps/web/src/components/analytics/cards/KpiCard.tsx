@@ -1,3 +1,4 @@
+// Animated metric card displaying a label, value, and optional sub-label.
 import { memo } from "react";
 
 interface Props {

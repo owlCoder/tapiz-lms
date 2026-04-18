@@ -1,3 +1,4 @@
+// Assistant page for creating, sharing, and viewing responses to survey forms.
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForms, qk } from "../../hooks/useQueries";

@@ -1,3 +1,4 @@
+// Hook managing create/edit form state for subjects.
 import { useState } from "react";
 import { subjectService } from "../services/subjectService";
 import { Subject } from "../models/subjects/Subject";

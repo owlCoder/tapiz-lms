@@ -1,3 +1,4 @@
+// Horizontal bar chart comparing each student's absences against the threshold.
 import { Bar } from "react-chartjs-2";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 

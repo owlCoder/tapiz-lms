@@ -1,3 +1,4 @@
+// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
@@ -20,6 +21,7 @@ import { AttendanceTable } from "../../components/attendance/SessionAttendanceTa
 import { CheckSquare, Pdf, Trash } from "../../components/icons";
 
 export default function AttendancesPage() {
+  "use no memo";
   const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -51,7 +53,7 @@ export default function AttendancesPage() {
       qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
         prev ? [res.data, ...prev] : [res.data],
       );
-      // Stats and matrix are now stale — invalidate so they refetch on next view
+
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast("Prisustvo dodato", true);
@@ -108,20 +110,24 @@ export default function AttendancesPage() {
 
   const deferredSearch = useDeferredValue(search);
 
-  const filtered = useMemo(() => attendances.filter((a) => {
+  
+  
+  const filtered = useMemo(() => {
     const q = deferredSearch.toLowerCase();
-    const matchesSearch =
-      a.student.lastName.toLowerCase().includes(q) ||
-      a.student.firstName.toLowerCase().includes(q) ||
-      String(a.student.indexNumber).includes(q);
-    if (!matchesSearch) return false;
-    if (filterDate) {
-      const attendanceDate = new Date(a.recordedAt).toISOString().split("T")[0];
-      if (attendanceDate !== filterDate) return false;
-    }
-    if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
-    return true;
-  }), [attendances, deferredSearch, filterDate, filterSessionNumber]);
+    return attendances.filter((a) => {
+      const matchesSearch =
+        a.student.lastName.toLowerCase().includes(q) ||
+        a.student.firstName.toLowerCase().includes(q) ||
+        String(a.student.indexNumber).includes(q);
+      if (!matchesSearch) return false;
+      if (filterDate) {
+        const attendanceDate = new Date(a.recordedAt).toISOString().split("T")[0];
+        if (attendanceDate !== filterDate) return false;
+      }
+      if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
+      return true;
+    });
+  }, [attendances, deferredSearch, filterDate, filterSessionNumber]);
 
   const sessionOptions = useMemo(() => sessions
     .map(s => s.sessionNumber)
@@ -210,4 +216,3 @@ export default function AttendancesPage() {
     </Layout>
   );
 }
-

@@ -1,5 +1,5 @@
+// Card displaying a form's title, response count, and action buttons.
 import { useState } from "react";
-import { Spinner } from "../ui/feedback/Spinner";
 import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
 
@@ -17,20 +17,20 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
   const copyLink = (token: string) => {
     const url = `${window.location.origin}/forms/${token}`;
     navigator.clipboard.writeText(url);
-    // toast handled by parent, but we keep inline for simplicity – you can lift it
+
   };
 
   const handleDelete = () => {
     setDeleting(true);
     onDelete();
-    // resetting deleting state is handled in parent after async action
+
   };
 
   return (
     <div className="card" style={{ animation: "var(--animate-fade-in-up)" }}>
-      {/* Responsive layout: column on mobile, row on sm+ */}
+      {}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-        {/* Left side: icon + details */}
+        {}
         <div className="flex items-start gap-3 min-w-0 flex-1">
           <div className="p-2.5 bg-primary-50 rounded-xl shrink-0">
             <Icon.FormIcon size={18} className="text-primary-700" />
@@ -64,7 +64,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
           </div>
         </div>
 
-        {/* Right side: action buttons – wraps and uses full width on mobile */}
+        {}
         <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
           <button
             onClick={() => copyLink(form.publicToken)}
@@ -97,7 +97,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
             disabled={deleting}
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
           >
-            {deleting ? <Spinner size={12} /> : <Icon.Trash size={12} />}
+            {<Icon.Trash size={12} className={deleting ? "animate-spin" : ""} />}
             Brisanje
           </button>
         </div>

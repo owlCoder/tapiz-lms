@@ -1,3 +1,4 @@
+// Toggle between Present and Absent tabs in the session attendance panel.
 import { Tab } from "../../../types/SessionAttendaceTabs";
 import { CheckCircle, X } from "../../icons";
 

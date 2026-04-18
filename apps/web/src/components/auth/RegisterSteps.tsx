@@ -1,5 +1,6 @@
+// Multi-step registration wizard covering study program, personal info, and password.
 import { Book, Calendar, ChevronDown, Eye, EyeOff, Hash, Info, LockIcon, Mail, User,  } from "../icons";
-import { SMERS, YEARS, type RegisterForm, passwordStrength } from "../../helpers/registerHelpers";
+import { SMERS, YEARS, type RegisterForm, passwordStrength } from "../../utils/register";
 
 function FieldWrapper({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (

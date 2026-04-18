@@ -1,3 +1,4 @@
+// Segmented control for choosing between numeric, formula, and text column types.
 export type ColumnType = "number" | "text" | "formula";
 
 interface ColumnTypeSelectorProps {

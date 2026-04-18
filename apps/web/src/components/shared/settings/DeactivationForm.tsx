@@ -1,3 +1,4 @@
+// Form to initiate account deactivation with a confirmation step.
 import { useState, useRef, useEffect } from "react";
 import apiClient from "../../../services/apiClient";
 import { Button } from "../../ui/forms/Button";

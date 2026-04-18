@@ -1,3 +1,4 @@
+// Side panel for marking present/absent students in a live session.
 import { useState, useMemo } from "react";
 import type { Session } from "../../models/sessions/Session";
 import type { Attendance } from "../../models/attendance/Attendance";
@@ -46,13 +47,11 @@ export function SessionAttendancePanel({
     [attendances, selectedSessionId]
   );
 
-  // ✅ Memoize presentStudentIds to avoid recreation on every render
   const presentStudentIds = useMemo(
     () => new Set(sessionAttendances.map((a) => a.student.id)),
     [sessionAttendances]
   );
 
-  // Sort enrolled students by index number (ascending)
   const sortedEnrolledStudents = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.indexNumber - b.indexNumber),
     [enrolledStudents]
@@ -60,12 +59,12 @@ export function SessionAttendancePanel({
 
   const presentStudents = useMemo(
     () => sortedEnrolledStudents.filter((s) => presentStudentIds.has(s.id)),
-    [sortedEnrolledStudents, presentStudentIds] // now stable
+    [sortedEnrolledStudents, presentStudentIds]
   );
 
   const absentStudents = useMemo(
     () => sortedEnrolledStudents.filter((s) => !presentStudentIds.has(s.id)),
-    [sortedEnrolledStudents, presentStudentIds] // now stable
+    [sortedEnrolledStudents, presentStudentIds]
   );
 
   const filterBySearch = (students: Student[]) => {
@@ -82,7 +81,6 @@ export function SessionAttendancePanel({
   const filteredPresent = filterBySearch(presentStudents);
   const filteredAbsent = filterBySearch(absentStudents);
 
-  // Pagination
   const presentTotalPages = Math.max(1, Math.ceil(filteredPresent.length / STUDENTS_PER_PAGE));
   const absentTotalPages = Math.max(1, Math.ceil(filteredAbsent.length / STUDENTS_PER_PAGE));
 

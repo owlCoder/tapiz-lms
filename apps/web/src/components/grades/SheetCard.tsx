@@ -1,8 +1,8 @@
+// Card displaying a score sheet name, academic year, and a link to open it.
 import { useStudentSheetView } from "../../hooks/useQueries";
 import { Check, NumberIcon, TextIcon, FormulaIcon, Table } from "../icons";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { ScoreBar } from "./ScoreBar";
-
 
 interface SheetCardProps {
   sheetId: number;
@@ -33,7 +33,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
   return (
     <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
-      {/* Sheet header */}
+      {}
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-semibold text-gray-900">{sheet.sheetName}</p>
@@ -50,14 +50,14 @@ export function SheetCard({ sheetId }: SheetCardProps) {
         )}
       </div>
 
-      {/* No row yet */}
+      {}
       {!row && (
         <p className="text-sm text-gray-400 text-center py-4">
           Asistent još nije uneo vaše poene u ovu tabelu.
         </p>
       )}
 
-      {/* Score grid */}
+      {}
       {row && columns.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {columns.map((col) => {
@@ -66,7 +66,6 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             const hasValue = raw !== "" && raw !== "0" || col.type === "text";
             const isNumeric = col.type !== "text" && !isNaN(num);
 
-            // Choose icon based on column type
             const ColIcon = col.type === "number" ? NumberIcon :
                 col.type === "text" ? TextIcon :
                 col.type === "formula" ? FormulaIcon : Table;
@@ -96,7 +95,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
         </div>
       )}
 
-      {/* Totals summary — show if any formula column exists */}
+      {}
       {row && columns.some((c) => c.type === "formula") && (
         <div className="border-t border-gray-100 pt-3 flex flex-wrap gap-3">
           {columns

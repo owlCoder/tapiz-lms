@@ -1,6 +1,7 @@
+// Modal for creating a new score sheet with a name and academic year.
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { currentAcademicYear } from "../../../helpers/scoreSheetHelpers";
+import { currentAcademicYear } from "../../../utils/scoreSheet";
 import { X, Plus } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 

@@ -1,13 +1,14 @@
+// Renders all scoresheet-level modals from a single place to keep the page clean.
+import { ReactNode } from "react";
 import { Column } from "../../../models/sheet/Column";
 import { SheetFull } from "../../../models/sheet/SheetFull";
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { AddColumnModal } from "../columns/modals/AddColumnModal";
 import { EditColumnModal } from "../columns/modals/EditColumnModal";
-import { ConfirmDialog } from "../modals/ConfirmDialog";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import { NewSheetModal } from "../modals/NewSheetModal";
 import { TransferWizard } from "../modals/TransferWizard";
 
-// Define the shape of column updates
 type ColumnUpdates = {
   name: string;
   type: string;
@@ -28,7 +29,7 @@ interface SheetModalsRendererProps {
   showTransfer: boolean;
   onCloseTransfer: () => void;
   onTransferDone: () => void;
-  confirm: { title: string; message: string; onConfirm: () => void } | null;
+  confirm: { title: string; description: ReactNode; onConfirm: () => void } | null;
   onConfirmCancel: () => void;
   sheet: SheetFull | null;
   sheets: SheetSummary[];
@@ -57,7 +58,7 @@ export function SheetModalsRenderer({
       {confirm && (
         <ConfirmDialog
           title={confirm.title}
-          message={confirm.message}
+          description={confirm.description}
           onConfirm={confirm.onConfirm}
           onCancel={onConfirmCancel}
         />

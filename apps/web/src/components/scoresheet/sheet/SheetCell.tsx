@@ -1,5 +1,6 @@
+// Editable table cell that saves on blur or Enter.
 import { memo, useState, useEffect, useRef } from "react";
-import { numVal } from "../../../helpers/scoreSheetHelpers";
+import { numVal } from "../../../utils/scoreSheet";
 
 interface Props {
   value: string;
@@ -21,7 +22,6 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
     if (draft !== value) onSave(rowId, colId, draft);
   };
 
-  // Auto-resize textarea
   const autoResize = (el: HTMLTextAreaElement) => {
     el.style.height = "auto";
     el.style.height = Math.min(el.scrollHeight, 160) + "px";
@@ -31,7 +31,7 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
     if (editing && textareaRef.current) {
       autoResize(textareaRef.current);
       textareaRef.current.focus();
-      // Place cursor at end
+
       const len = textareaRef.current.value.length;
       textareaRef.current.setSelectionRange(len, len);
     }
@@ -57,7 +57,7 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
             onChange={(e) => { setDraft(e.target.value); autoResize(e.target); }}
             onBlur={commit}
             onKeyDown={(e) => {
-              // Shift+Enter = new line, Enter alone = commit
+
               if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commit(); }
               if (e.key === "Escape") { setDraft(value); setEditing(false); }
             }}

@@ -1,7 +1,7 @@
+// Card showing a generated QR code for session check-in.
 import { memo, useRef, useEffect, useState } from "react";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 
-// Update the model to include expiresAt
 type QRGenerateResponseWithExpiry = QRGenerateResponse & { expiresAt: string };
 
 export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) => {

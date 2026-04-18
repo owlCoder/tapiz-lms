@@ -1,0 +1,24 @@
+// React Query hooks for notifications and unread count.
+import { useQuery } from "@tanstack/react-query";
+import { notificationService } from "../../services/notificationService";
+import { qk } from "../queryKeys";
+
+export function useNotifications(isStudent = false) {
+  return useQuery({
+    queryKey: qk.notifications(),
+    queryFn: () => notificationService.getAll().then((r) => r.data),
+    enabled: isStudent,
+    staleTime: 30 * 1000,
+    refetchInterval: isStudent ? 120 * 1000 : false,
+  });
+}
+
+export function useUnreadCount(isStudent = false) {
+  return useQuery({
+    queryKey: qk.notifUnread(),
+    queryFn: () => notificationService.getUnreadCount().then((r) => r.data.count),
+    enabled: isStudent,
+    staleTime: 30 * 1000,
+    refetchInterval: isStudent ? 60 * 1000 : false,
+  });
+}

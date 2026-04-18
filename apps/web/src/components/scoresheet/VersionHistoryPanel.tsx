@@ -1,9 +1,11 @@
+// Panel for saving, restoring, and deleting named snapshots of a score sheet.
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
-import { History, RotateCcw, Plus, Trash, Spinner, ChevronLeft, ChevronRight } from "../icons";
+import { History, RotateCcw, Plus, Trash, ChevronLeft, ChevronRight } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
-import { ConfirmDialog } from "../ui/modals/ConfirmDialog"; // dodaj import
+import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
+import { SkeletonVersionList } from "../ui/feedback/Skeleton";
 import { Button } from "../ui/forms/Button";
 
 function formatDate(iso: string) {
@@ -29,12 +31,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   const [label, setLabel] = useState("");
   const [confirmRestore, setConfirmRestore] = useState<SheetVersionSummary | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<SheetVersionSummary | null>(null);
-  const [page, setPage] = useState(1);
 
-  // Resetuj na prvu stranicu kad se promeni lista verzija
-  useEffect(() => {
+  const [page, setPage] = useState(1);
+  const [prevVersionCount, setPrevVersionCount] = useState(0);
+  if (versions.length !== prevVersionCount) {
+    setPrevVersionCount(versions.length);
     setPage(1);
-  }, [versions.length]);
+  }
 
   const loadVersions = useCallback(async () => {
     setLoading(true);
@@ -46,7 +49,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     }
   }, [sheet.id]);
 
-  useEffect(() => { loadVersions(); }, [loadVersions]);
+  useEffect(() => { (async () => { await loadVersions(); })(); }, [loadVersions]);
 
   const handleSave = async () => {
     if (!label.trim()) return;
@@ -85,7 +88,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     }
   };
 
-  // Paginacija
   const totalPages = Math.ceil(versions.length / PAGE_SIZE);
   const startIndex = (page - 1) * PAGE_SIZE;
   const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
@@ -95,7 +97,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   const goPrev = () => { if (canPrev) setPage(p => p - 1); };
   const goNext = () => { if (canNext) setPage(p => p + 1); };
 
-  // Desktop tabela
   const renderDesktopTable = () => (
   <div className="hidden md:block overflow-x-auto -mx-1">
     <table className="w-full text-sm" style={{ minWidth: '100%' }}>
@@ -123,7 +124,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
                   title="Vrati"
                 >
-                  {restoring === v.id ? <Spinner size={13} /> : <RotateCcw size={13} />}
+                  {restoring === v.id ? <RotateCcw size={13} className="animate-spin" /> : <RotateCcw size={13} />}
                   <span className="hidden sm:inline">Vrati</span>
                 </button>
                 <button
@@ -132,7 +133,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
                   title="Obriši"
                 >
-                  {deleting === v.id ? <Spinner size={13} /> : <Trash size={13} />}
+                  {deleting === v.id ? <Trash size={13} className="animate-spin" /> : <Trash size={13} />}
                   <span className="hidden sm:inline">Obriši</span>
                 </button>
               </div>
@@ -149,7 +150,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   </div>
 );
 
-  // Mobilne kartice
   const renderMobileCards = () => (
     <div className="block md:hidden space-y-3">
       {paginatedVersions.map((v, idx) => (
@@ -166,14 +166,14 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="p-2 rounded-lg hover:bg-primary-50 text-gray-500 hover:text-primary-700"
                   title="Vrati"
                 >
-                  {restoring === v.id ? <Spinner size={14} /> : <RotateCcw size={14} />}
+                  {restoring === v.id ? <RotateCcw size={14} className="animate-spin" /> : <RotateCcw size={14} />}
                 </button>
                 <button
                   onClick={() => setConfirmDelete(v)}
                   className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-600"
                   title="Obriši"
                 >
-                  {deleting === v.id ? <Spinner size={14} /> : <Trash size={14} />}
+                  {deleting === v.id ? <Trash size={14} className="animate-spin" /> : <Trash size={14} />}
                 </button>
               </div>
             </div>
@@ -188,7 +188,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     </div>
   );
 
-  // Paginacioni kontroler
   const renderPagination = () => {
     if (totalPages <= 1) return null;
     const from = startIndex + 1;
@@ -222,7 +221,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
 
   return (
     <div className="flex flex-col">
-      {/* Header sa nazivom tabele */}
+      {}
       <div className="mb-4 pb-3 border-b border-gray-100">
         <p className="text-xs text-gray-600">Tabela</p>
         <p className="text-sm font-medium text-gray-800">
@@ -230,7 +229,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
         </p>
       </div>
 
-      {/* Forma za čuvanje verzije */}
+      {}
       <div className="mb-4">
         <p className="text-xs font-medium text-gray-600 mb-2">Čuvanje trenutnog stanja</p>
         <div className="flex gap-2">
@@ -249,17 +248,17 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
             disabled={!label.trim() || saving}
             className="px-3 py-2 rounded-lg text-xs font-medium transition-colors disabled:opacity-40 flex items-center gap-1.5"
           >
-            {saving ? <Spinner size={12} /> : <Plus size={12} />}
+            {<Plus size={12} className={saving ? "animate-spin" : ""} />}
             Čuvanje
           </Button>
         </div>
         <p className="text-[11px] text-gray-400 mt-1.5">Čuvaju se podaci svih redova, kolona i vrednosti.</p>
       </div>
 
-      {/* Lista verzija */}
+      {}
       <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
         {loading ? (
-          <div className="flex justify-center py-8"><Spinner size={16} /></div>
+          <SkeletonVersionList rows={3} />
         ) : versions.length === 0 ? (
           <div className="text-center py-8 text-gray-400">
             <History size={28} className="mx-auto mb-2 opacity-30" />
@@ -274,12 +273,12 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
         )}
       </div>
 
-      {/* Footer sa brojem verzija */}
+      {}
       <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
         Upotreba limita verzija: {versions.length}/50
       </div>
 
-      {/* Dijalozi pomoću ConfirmDialog */}
+      {}
       {confirmRestore && (
         <ConfirmDialog
           title="Vraćanje verzije"

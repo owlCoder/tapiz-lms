@@ -1,4 +1,5 @@
-import { numVal } from "../../helpers/scoreSheetHelpers";
+// Score sheet statistics panel showing per-column averages and distributions.
+import { numVal } from "../../utils/scoreSheet";
 import { SheetFull } from "../../models/sheet/SheetFull";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
@@ -10,7 +11,6 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
       </div>
     );
 
-  // Helper to format a number to 2 decimals, dropping .00
   const formatNumber = (value: number): string => {
     const rounded = Math.round(value * 100) / 100;
     return rounded % 1 === 0 ? rounded.toString() : rounded.toFixed(2);
@@ -19,7 +19,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   return (
     <div className="space-y-4">
       {numCols.map((col) => {
-        // Extract numeric values, filtering out both null and NaN
+
         const vals = sheet.rows
           .map((r) => numVal(r.computedCells[col.id]))
           .filter((v): v is number => v !== null && !isNaN(v));

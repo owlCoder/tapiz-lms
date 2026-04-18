@@ -1,4 +1,5 @@
-import { formatDate } from "../../../helpers/settingsDialogHelper";
+// Card showing avatar, display name, role, email, and account dates.
+import { formatDate } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
 import { Mail, Clock, Calendar, Copy, Check } from "../../icons";
 import { useState } from "react";
@@ -26,29 +27,29 @@ export function ProfileCard({
         Korisnički nalog
       </h3>
       <div className="flex items-start gap-4">
-        {/* Avatar + static assistant indicator */}
+        {}
         <div className="relative shrink-0">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-primary-500 to-primary-600 text-sm font-bold text-white shadow-sm transition group-hover:scale-[1.02]">
             {initials}
           </div>
         </div>
 
-        {/* Main content */}
+        {}
         <div className="min-w-0 flex-1">
-          {/* Ime */}
+          {}
           <h3 className="truncate text-sm font-semibold">
             {displayName}
             
           </h3>
 
-          {/* Uloga – u novom redu */}
+          {}
           <div className="mt-1">
             <span className="inline-flex items-center rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-primary-700">
               {roleLabel}
             </span>
           </div>
 
-          {/* Email sa kopiranjem */}
+          {}
           <div className="mt-2 flex items-center gap-2">
             <Mail size={14} className="shrink-0 text-primary-500" />
             <span
@@ -71,7 +72,7 @@ export function ProfileCard({
             </button>
           </div>
 
-          {/* Datumi – prevod na srpski */}
+          {}
           <div className="mt-3 space-y-1.5 border-t border-gray-300 pt-2.5">
             {isAssistant && lastLoginAt !== undefined && (
               <div className="flex items-center gap-2 text-xs">

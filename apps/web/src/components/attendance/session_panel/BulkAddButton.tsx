@@ -1,4 +1,5 @@
-import { Spinner, Plus } from "../../icons";
+// Button that marks all students in the current view as present at once.
+import { Plus } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 
 interface BulkAddButtonProps {
@@ -17,7 +18,7 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
         disabled={isLoading}
         className="flex items-center gap-1.5 text-xs font-medium  px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
-        {isLoading ? <Spinner size={12} /> : <Plus size={12} />}
+        {<Plus size={12} className={isLoading ? "animate-spin" : ""} />}
         <span>Upis prisustva za {count} studenata</span>
       </Button>
     </div>

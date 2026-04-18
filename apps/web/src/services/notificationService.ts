@@ -1,3 +1,4 @@
+// API calls for notification listing and unread count.
 import { AppNotification } from "../models/notifications/AppNotification";
 import apiClient from "./apiClient";
 

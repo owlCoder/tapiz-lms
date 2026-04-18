@@ -1,3 +1,4 @@
+// API calls for form CRUD, responses, and public form access.
 import { Form } from "../models/forms/Form";
 import { FormQuestion } from "../models/forms/FormQuestion";
 import { FormResponsesData } from "../models/forms/FormResponsesData";
@@ -16,7 +17,6 @@ export const formService = {
   }) =>
     apiClient.post<{ id: number; publicToken: string }>("/forms", data),
 
-  // Ažuriranje – omogućava izmenu publicToken-a, naslova, opisa, pitanja, statusa
   update: (id: number, data: Partial<{
     title: string;
     description: string;

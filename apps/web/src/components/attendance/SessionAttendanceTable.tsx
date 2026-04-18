@@ -1,3 +1,4 @@
+// Table listing all attendances for a given subject with delete actions.
 import { memo } from "react";
 import { X } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";

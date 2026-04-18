@@ -1,3 +1,4 @@
+// Accessible modal container rendered via a portal with backdrop and close-on-click-outside.
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "../../icons";

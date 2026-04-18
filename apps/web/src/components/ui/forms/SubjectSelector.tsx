@@ -1,3 +1,4 @@
+// Dropdown to pick an active subject; prefetches subject list on mount.
 import { useEffect } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../hooks/useQueries";
 import { Subject } from "../../../models/subjects/Subject";
@@ -16,15 +17,13 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
   const studentQ   = useEnrolledSubjects();
   const { data: subjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
 
-  // Auto-select first subject once data arrives
   useEffect(() => {
     if (subjects.length > 0 && !value) {
       onChange(subjects[0].id);
       onSubjectChange?.(subjects[0]);
     }
-  // Only run when subjects list first becomes available
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subjects.length]);
+
+  }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (isLoading) return <Skeleton className={`h-9 w-48 ${className}`} />;
 

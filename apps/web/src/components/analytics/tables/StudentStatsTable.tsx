@@ -1,3 +1,4 @@
+// Paginated table of per-student attendance statistics with search and sort.
 import { useState } from "react";
 import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
 import { StudentStatsMobile } from "./StudentStatsMobile";
@@ -42,13 +43,13 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
 
       <div className="card overflow-hidden p-0">
 
-        {/* Mobile */}
+        {}
         <StudentStatsMobile
           rows={rows}
           totalSessions={stats.totalSessions}
         />
 
-        {/* Desktop */}
+        {}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-sm">
             <StudentTableHeader

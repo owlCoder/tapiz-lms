@@ -1,3 +1,4 @@
+// Line chart tracking per-session attendance counts over time.
 import { Line } from "react-chartjs-2";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 

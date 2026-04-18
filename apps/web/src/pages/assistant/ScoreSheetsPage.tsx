@@ -1,5 +1,6 @@
+// Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import { useQueryClient } from "@tanstack/react-query";
-import { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { Table, Plus, History } from "../../components/icons";
 import Layout from "../../components/layout/UILayout";
 import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
@@ -9,7 +10,7 @@ import { SheetModalsRenderer } from "../../components/scoresheet/sheet/SheetModa
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Toast } from "../../components/ui/feedback/Toast";
-import { applyFormulas, exportScoreSheetPdf } from "../../helpers/scoreSheetHelpers";
+import { applyFormulas, exportScoreSheetPdf } from "../../utils/scoreSheet";
 import { useSheets, useSheet, qk } from "../../hooks/useQueries";
 import { useCellSaveQueue, useColumnDragDrop } from "../../hooks/useSpreadsheets";
 import { useToast } from "../../hooks/useToast";
@@ -29,7 +30,6 @@ export default function ScoreSheetsPage() {
   const qc = useQueryClient();
   const { toast, showToast } = useToast();
 
-  // Core state
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
@@ -37,16 +37,14 @@ export default function ScoreSheetsPage() {
   const [showAddCol, setShowAddCol] = useState(false);
   const [showTransfer, setShowTransfer] = useState(false);
   const [editingCol, setEditingCol] = useState<Column | null>(null);
-  const [confirm, setConfirm] = useState<{ title: string; message: string; onConfirm: () => void } | null>(null);
+  const [confirm, setConfirm] = useState<{ title: string; description: string; onConfirm: () => void } | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
 
-  // Queries
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
   const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId);
 
-  // Derived data
   const sheet = useMemo<SheetFull | null>(() => {
     if (!rawSheet) return null;
     return {
@@ -61,11 +59,9 @@ export default function ScoreSheetsPage() {
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
 
-  // Custom hooks
-  const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId, qc);
-  const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId, qc);
+  const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
+  const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
 
-  // Handlers (CRUD operations)
   const handleSubjectChange = (id: number | null) => {
     setSubjectId(id);
     setActiveSheetId(null);
@@ -74,7 +70,7 @@ export default function ScoreSheetsPage() {
 
   const handleRestoreVersion = useCallback((snapshot: import("../../models/sheet/SheetFull").SheetFull) => {
     if (!activeSheetId) return;
-    // Optimistically replace the cached sheet with the restored snapshot
+
     qc.setQueryData(qk.sheet(activeSheetId), snapshot);
     showToast("Tabela je vraćena na izabranu verziju.", true);
   }, [qc, activeSheetId, showToast]);
@@ -96,7 +92,7 @@ export default function ScoreSheetsPage() {
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
       title: "Obriši kolonu",
-      message: "Ova akcija je trajna.",
+      description: "Ova akcija je trajna.",
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.deleteColumn(id);
@@ -111,7 +107,7 @@ export default function ScoreSheetsPage() {
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
       title: "Obriši red",
-      message: "Biće obrisan red i sve vrednosti.",
+      description: "Biće obrisan red i sve vrednosti.",
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.deleteRow(id);
@@ -217,7 +213,7 @@ export default function ScoreSheetsPage() {
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
       title: "Obriši tabelu",
-      message: "Biće obrisana cela tabela. Ova akcija je trajna.",
+      description: "Biće obrisana cela tabela. Ova akcija je trajna.",
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.delete(sheetId);
@@ -235,14 +231,12 @@ export default function ScoreSheetsPage() {
     setActiveSheetId(res.data.id);
   }, [qc, subjectId]);
 
-  // Auto-select first sheet when sheets load and no sheet is active
-  useEffect(() => {
-    if (sheets.length > 0 && !activeSheetId) {
-      setActiveSheetId(sheets[0].id);
-    }
-  }, [sheets, activeSheetId]);
+  const [lastSheetsKey, setLastSheetsKey] = useState<number | null>(null);
+  if (sheets.length > 0 && !activeSheetId && sheets[0].id !== lastSheetsKey) {
+    setLastSheetsKey(sheets[0].id);
+    setActiveSheetId(sheets[0].id);
+  }
 
-  // Render
   return (
     <Layout wide>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
@@ -311,26 +305,34 @@ export default function ScoreSheetsPage() {
             {!loadingSheet && sheet && (
               <SheetContent
                 key={activeSheetId}
-                activeTab={activeTab}
-                onTabChange={setActiveTab}
                 sheet={sheet}
                 visibleCols={visibleCols}
-                hiddenCount={hiddenCount}
                 savingCell={savingCell}
-                dragOverColId={dragOverColId}
-                onCellSave={handleCellSave}
-                onRenameCol={handleRenameCol}
-                onDeleteCol={handleDeleteCol}
-                onToggleHide={handleToggleHide}
-                onEditCol={setEditingCol}
-                onDragStart={setDragColId}
-                onDragOver={(e, id) => { e.preventDefault(); setDragOverColId(id); }}
-                onDrop={handleColDrop}
-                onDeleteRow={handleDeleteRow}
-                onUnhideAll={handleUnhideAll}
-                onImportStudents={handleImportStudents}
-                onAddRow={handleAddRow}
-                onAddCol={() => setShowAddCol(true)}
+                layout={{
+                  activeTab,
+                  onTabChange: setActiveTab,
+                  hiddenCount,
+                }}
+                columnActions={{
+                  onRenameCol: handleRenameCol,
+                  onDeleteCol: handleDeleteCol,
+                  onToggleHide: handleToggleHide,
+                  onEditCol: setEditingCol,
+                  onUnhideAll: handleUnhideAll,
+                  onAddCol: () => setShowAddCol(true),
+                }}
+                rowActions={{
+                  onCellSave: handleCellSave,
+                  onDeleteRow: handleDeleteRow,
+                  onImportStudents: handleImportStudents,
+                  onAddRow: handleAddRow,
+                }}
+                dragHandlers={{
+                  dragOverColId,
+                  onDragStart: setDragColId,
+                  onDragOver: (e: React.DragEvent, id: number) => { e.preventDefault(); setDragOverColId(id); },
+                  onDrop: handleColDrop,
+                }}
               />
             )}
 

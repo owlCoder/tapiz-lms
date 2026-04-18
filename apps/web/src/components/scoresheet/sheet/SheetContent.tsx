@@ -1,55 +1,59 @@
+// Tabbed container switching between the grid view and statistics panel.
 import { useState, useMemo } from "react";
-import { SortConfig, sortRows } from "../../../helpers/scoreSheetHelpers";
+import { SortConfig, sortRows } from "../../../utils/scoreSheet";
 import { Column } from "../../../models/sheet/Column";
 import { SheetFull } from "../../../models/sheet/SheetFull";
 import { Table, BarChart } from "../../icons";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 
-interface SheetContentProps {
+export interface SheetLayoutProps {
   activeTab: "grid" | "stats";
   onTabChange: (tab: "grid" | "stats") => void;
-  sheet: SheetFull;
-  visibleCols: Column[];
   hiddenCount: number;
-  savingCell: boolean;
-  dragOverColId: number | null;
-  onCellSave: (rowId: number, colId: number, value: string) => void;
+}
+
+export interface SheetColumnActions {
   onRenameCol: (id: number, name: string) => void;
   onDeleteCol: (id: number) => void;
   onToggleHide: (id: number, isHidden: boolean) => void;
   onEditCol: (col: Column) => void;
-  onDragStart: (colId: number) => void;
-  onDragOver: (e: React.DragEvent, colId: number) => void;
-  onDrop: (colId: number) => void;
-  onDeleteRow: (id: number) => void;
   onUnhideAll: () => void;
-  onImportStudents: () => void;
-  onAddRow: () => void;
   onAddCol: () => void;
 }
 
+export interface SheetRowActions {
+  onCellSave: (rowId: number, colId: number, value: string) => void;
+  onDeleteRow: (id: number) => void;
+  onImportStudents: () => void;
+  onAddRow: () => void;
+}
+
+export interface SheetDragHandlers {
+  dragOverColId: number | null;
+  onDragStart: (colId: number) => void;
+  onDragOver: (e: React.DragEvent, colId: number) => void;
+  onDrop: (colId: number) => void;
+}
+
+export interface SheetContentProps {
+  sheet: SheetFull;
+  visibleCols: Column[];
+  savingCell: boolean;
+  layout: SheetLayoutProps;
+  columnActions: SheetColumnActions;
+  rowActions: SheetRowActions;
+  dragHandlers: SheetDragHandlers;
+}
+
 export function SheetContent({
-  activeTab,
-  onTabChange,
   sheet,
   visibleCols,
-  hiddenCount,
   savingCell,
-  dragOverColId,
-  onCellSave,
-  onRenameCol,
-  onDeleteCol,
-  onToggleHide,
-  onEditCol,
-  onDragStart,
-  onDragOver,
-  onDrop,
-  onDeleteRow,
-  onUnhideAll,
-  onImportStudents,
-  onAddRow,
-  onAddCol,
+  layout,
+  columnActions,
+  rowActions,
+  dragHandlers,
 }: SheetContentProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({
@@ -59,7 +63,7 @@ export function SheetContent({
 
   const processedRows = useMemo(
     () => sortRows(sheet.rows, visibleCols, sortConfig, searchQuery),
-    [sheet.rows, visibleCols, sortConfig, searchQuery]
+    [sheet.rows, visibleCols, sortConfig, searchQuery],
   );
 
   return (
@@ -69,20 +73,22 @@ export function SheetContent({
           {(["grid", "stats"] as const).map((t) => (
             <button
               key={t}
-              onClick={() => onTabChange(t)}
+              onClick={() => layout.onTabChange(t)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                activeTab === t
+                layout.activeTab === t
                   ? "bg-white text-gray-900 shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
               {t === "grid" ? (
                 <div className="flex">
-                  <Table className="mr-1" />Tabela
+                  <Table className="mr-1" />
+                  Tabela
                 </div>
               ) : (
                 <div className="flex">
-                  <BarChart className="mr-1" />Statistika
+                  <BarChart className="mr-1" />
+                  Statistika
                 </div>
               )}
             </button>
@@ -90,26 +96,26 @@ export function SheetContent({
         </div>
       </div>
 
-      {activeTab === "grid" && (
+      {layout.activeTab === "grid" && (
         <SheetGrid
           sheet={sheet}
           visibleCols={visibleCols}
-          hiddenCount={hiddenCount}
+          hiddenCount={layout.hiddenCount}
           savingCell={savingCell}
-          dragOverColId={dragOverColId}
-          onCellSave={onCellSave}
-          onRenameCol={onRenameCol}
-          onDeleteCol={onDeleteCol}
-          onToggleHide={onToggleHide}
-          onEditCol={onEditCol}
-          onDragStart={onDragStart}
-          onDragOver={onDragOver}
-          onDrop={onDrop}
-          onDeleteRow={onDeleteRow}
-          onUnhideAll={onUnhideAll}
-          onImportStudents={onImportStudents}
-          onAddRow={onAddRow}
-          onAddCol={onAddCol}
+          dragOverColId={dragHandlers.dragOverColId}
+          onCellSave={rowActions.onCellSave}
+          onRenameCol={columnActions.onRenameCol}
+          onDeleteCol={columnActions.onDeleteCol}
+          onToggleHide={columnActions.onToggleHide}
+          onEditCol={columnActions.onEditCol}
+          onDragStart={dragHandlers.onDragStart}
+          onDragOver={dragHandlers.onDragOver}
+          onDrop={dragHandlers.onDrop}
+          onDeleteRow={rowActions.onDeleteRow}
+          onUnhideAll={columnActions.onUnhideAll}
+          onImportStudents={rowActions.onImportStudents}
+          onAddRow={rowActions.onAddRow}
+          onAddCol={columnActions.onAddCol}
           rows={processedRows}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -117,7 +123,8 @@ export function SheetContent({
           onSort={setSortConfig}
         />
       )}
-      {activeTab === "stats" && (
+
+      {layout.activeTab === "stats" && (
         <div style={{ animation: "var(--animate-fade-in-up)" }}>
           <StatsPanel sheet={sheet} />
         </div>

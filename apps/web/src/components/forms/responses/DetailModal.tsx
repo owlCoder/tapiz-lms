@@ -1,3 +1,4 @@
+// Modal showing all answers for a single form response.
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import * as Icon from "../../icons";

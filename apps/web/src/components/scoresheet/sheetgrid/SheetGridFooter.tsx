@@ -1,3 +1,4 @@
+// Footer row below the grid showing column totals or averages.
 interface SheetGridFooterProps {
   visibleRowsCount: number;
   totalRowsCount: number;

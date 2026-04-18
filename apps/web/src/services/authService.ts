@@ -1,3 +1,4 @@
+// API calls for login, register, token refresh, and password reset.
 import { LoginResult } from "../models/auth/LoginResult";
 import { RegisterDto } from "../models/auth/RegisterDto";
 import apiClient from "./apiClient";

@@ -1,0 +1,34 @@
+// Centralised React Query key factory for all data domains.
+export const qk = {
+  students:          ()               => ["students"]                         as const,
+  studentMe:         ()               => ["students", "me"]                   as const,
+  subjects:          ()               => ["subjects"]                         as const,
+  subjectsMy:        ()               => ["subjects", "my"]                   as const,
+  subjectsMyInactive:()               => ["subjects", "my", "inactive"]       as const,
+  subjectsEnrolled:  ()               => ["subjects", "enrolled"]             as const,
+  subjectStudents:   (id: number)     => ["subjects", id, "students"]         as const,
+  subjectAssistants: (id: number)     => ["subjects", id, "assistants"]       as const,
+  sessions:          (sid: number)    => ["sessions", sid]                    as const,
+  sessionsActive:    (sid: number)    => ["sessions", sid, "active"]          as const,
+  attendances:       (sid: number)    => ["attendances", sid]                 as const,
+  attendanceStats:   (sid: number)    => ["attendances", sid, "stats"]        as const,
+  attendanceMatrix:  (sid: number)    => ["attendances", sid, "matrix"]       as const,
+  attendanceMy:      (sid: number)    => ["attendances", "my", sid]           as const,
+  sheets:            (sid: number)    => ["sheets", sid]                      as const,
+  sheet:             (id: number)     => ["sheet", id]                        as const,
+  forms:             ()               => ["forms"]                            as const,
+  form:              (id: number)     => ["forms", id]                        as const,
+  formResponses:     (id: number)     => ["forms", id, "responses"]           as const,
+  formPublic:        (token: string)  => ["forms", "public", token]           as const,
+  notifications:     ()               => ["notifications"]                    as const,
+  notifUnread:       ()               => ["notifications", "unread"]          as const,
+  reportWeekly:      ()               => ["reports", "weekly"]                as const,
+  reportMonthly:     ()               => ["reports", "monthly"]               as const,
+  assistantProfile:  ()               => ["profile", "assistant"]             as const,
+  studentProfile:    ()               => ["profile", "student"]               as const,
+};
+
+export const studentScoreQk = {
+  subjects: () => ["student-score", "subjects"] as const,
+  sheet: (id: number) => ["student-score", "sheet", id] as const,
+};

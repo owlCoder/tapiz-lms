@@ -1,3 +1,4 @@
+// Settings section displaying app version, changelog, and tech stack info.
 import React from "react";
 
 export function AboutSection() {
@@ -5,7 +6,7 @@ export function AboutSection() {
     <div className="h-full flex flex-col overflow-hidden animate-fade-in-up">
       <div className="flex-1 overflow-y-auto overflow-x-hidden pr-1">
         <div className="max-w-3xl mx-auto">
-          {/* Header */}
+          {}
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center shrink-0">
               <svg
@@ -32,7 +33,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* v3.1.1 - Najnovije */}
+          {}
           <ReleaseBlock badge="Najnovije" version="v3.1.1" date="15. april 2026.">
             <li>
               <strong>Znatno brži rad aplikacije</strong> – Ceo sistem u pozadini je unapređen tako da se stranice učitavaju i do 60% brže. Promene i prikaz podataka sada su gotovo trenutni.
@@ -48,7 +49,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v2.5 */}
+          {}
           <ReleaseBlock version="v2.5" date="april 2026.">
             <li>
               <strong>Potpuno reorganizovane statistike i izveštaji</strong> – Sve što vas zanima o uspehu i prisustvu sada je na jednom mestu. Stranica je podeljena na jasne tabove: <em>Aktuelna distribucija</em>, <em>Detalji prisustva</em> i <em>Izveštaji</em>.
@@ -73,7 +74,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v2.0 */}
+          {}
           <ReleaseBlock version="v2.0" date="april 2026.">
             <li>
               <strong>Munjevito učitavanje podataka</strong> – Aplikacija sada pamti već učitane podatke, tako da se pri ponovnom otvaranju iste stranice podaci prikazuju trenutno. Učitavanje je i do 3 puta brže.
@@ -95,7 +96,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.9.0 */}
+          {}
           <ReleaseBlock version="v1.9.0" date="april 2026.">
             <li>
               <strong>Redizajniran panel za prisustvo po terminima</strong> – Pregledniji prikaz sa odvojenim tabovima i mogućnošću pretrage studenata.
@@ -114,7 +115,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.8.2 */}
+          {}
           <ReleaseBlock version="v1.8.2" date="april 2026.">
             <li>
               <strong>Izvoz odgovora iz formi u PDF i Excel</strong> – Sada možete preuzeti sve prikupljene odgovore kao PDF dokument ili Excel tabelu.
@@ -127,7 +128,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.7.0 */}
+          {}
           <ReleaseBlock version="v1.7.0" date="mart 2026.">
             <li>
               <strong>Provera upisa pri skeniranju QR koda</strong> – Student koji nije upisan na predmet ne može da evidentira prisustvo skeniranjem.
@@ -146,7 +147,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.6.5 */}
+          {}
           <ReleaseBlock version="v1.6.5" date="mart 2026.">
             <li>
               <strong>Uslovna logika u formama</strong> – Pitanja se sada mogu dinamički prikazivati ili skrivati u zavisnosti od prethodnih odgovora.
@@ -168,7 +169,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.6.0 */}
+          {}
           <ReleaseBlock version="v1.6.0" date="mart 2026.">
             <li>
               <strong>Dvofaktorska autentifikacija</strong> – Dodatni sloj zaštite pri prijavi – možete ga uključiti u podešavanjima.
@@ -187,7 +188,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.5.0 */}
+          {}
           <ReleaseBlock version="v1.5.0" date="mart 2026.">
             <li>
               <strong>Poboljšan rad na mobilnim uređajima</strong> – Podešavanja i meni prilagođeni za manje ekrane.
@@ -201,7 +202,7 @@ export function AboutSection() {
             <li>Ispravke prikaza notifikacija i sortiranja termina.</li>
           </ReleaseBlock>
 
-          {/* v1.4.0 */}
+          {}
           <ReleaseBlock version="v1.4.0" date="mart 2026.">
             <li>
               <strong>Redizajn dijaloga za podešavanja</strong> – Preglednija navigacija i jasniji raspored opcija.
@@ -215,7 +216,7 @@ export function AboutSection() {
             <li>Ujednačen stil svih dugmadi u aplikaciji.</li>
           </ReleaseBlock>
 
-          {/* v1.3.0 */}
+          {}
           <ReleaseBlock version="v1.3.0" date="mart 2026.">
             <li>
               <strong>Tabele bodova</strong> – Dinamičke tabele za evidentiranje bodova po kolokvijumima, projektima i aktivnostima.
@@ -234,7 +235,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v1.2.0 */}
+          {}
           <ReleaseBlock version="v1.2.0" date="februar 2026.">
             <li>
               <strong>QR kod skeniranje</strong> – Brza evidencija prisustva jednostavnim skeniranjem.
@@ -251,7 +252,7 @@ export function AboutSection() {
             <li>Filteri po datumu i tipu sesije na stranici prisustava.</li>
           </ReleaseBlock>
 
-          {/* v1.1.0 */}
+          {}
           <ReleaseBlock version="v1.1.0" date="januar 2026.">
             <li>
               <strong>Prva stabilna verzija</strong> – Zvanično pokretanje aplikacije Evidentiraj.

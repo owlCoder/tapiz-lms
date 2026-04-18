@@ -1,3 +1,4 @@
+// Controlled text input with a search icon and clear button.
 import { Search } from "../icons";
 
 interface Props {

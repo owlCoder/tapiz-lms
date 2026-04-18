@@ -1,3 +1,4 @@
+// Circular avatar showing the user's initials.
 export const UserInitialsAvatar = ({ firstName, lastName, size = "sm" }: { firstName?: string; lastName?: string; size?: "sm" | "md" | "lg" }) => {
   const initials = `${firstName?.charAt(0) || ""}${lastName?.charAt(0) || ""}`.toUpperCase();
   const sizeClasses = {
@@ -6,7 +7,6 @@ export const UserInitialsAvatar = ({ firstName, lastName, size = "sm" }: { first
     lg: "w-12 h-12 text-base",
   }[size];
 
-  // Generate a consistent hue from the name
   const getHueFromName = (name: string) => {
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
@@ -15,8 +15,8 @@ export const UserInitialsAvatar = ({ firstName, lastName, size = "sm" }: { first
     return Math.abs(hash % 360);
   };
 
-  const hue = firstName && lastName ? getHueFromName(firstName + lastName) : 210; // default blue
-  // Use a gradient with two shades of the same hue
+  const hue = firstName && lastName ? getHueFromName(firstName + lastName) : 210;
+
   const gradientStyle = {
     background: `linear-gradient(135deg, hsl(${hue}, 70%, 55%), hsl(${hue}, 70%, 40%))`,
   };

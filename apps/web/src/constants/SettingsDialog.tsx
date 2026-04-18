@@ -1,45 +1,52 @@
-import { Section } from "../types/SettingsDialog";
-import * as Icon from "../components/icons";
+/**
+ * @deprecated
+ * Fix #2 / Fix #12 — this file has been split:
+ *   - Pure data    → src/config/settingsConfig.ts
+ *   - JSX previews → src/components/settings/ThemePreview.tsx
+ *
+ * Re-exports kept temporarily so existing imports don't break.
+ * Migrate callers to the new paths and delete this file.
+ */
+import type { Section } from "../types/SettingsDialog";
+import {
+  Brush, User, RefreshCw, Info, Sun, Moon,
+} from "../components/icons";
+import { ThemePreview } from "../components/settings/ThemePreview";
+
+// JSX element lookup — bracket-access JSX (e.g. <Icon[name] />) is not valid syntax.
+const iconMap = { Brush: <Brush />, User: <User />, RefreshCw: <RefreshCw />, Info: <Info />, Sun: <Sun />, Moon: <Moon /> } as const;
+type IconName = keyof typeof iconMap;
 
 export const NAV_ITEMS: { id: Section; label: string; icon: React.ReactNode }[] = [
-  { id: "appearance", label: "Izgled", icon: <Icon.Brush /> },
-  { id: "account", label: "Nalog", icon: <Icon.User /> },
-  { id: "update", label: "Ažuriranja", icon: <Icon.RefreshCw /> },
-  { id: "about", label: "Info", icon: <Icon.Info /> },
+  { id: "appearance", label: "Izgled",     icon: iconMap.Brush     },
+  { id: "account",    label: "Nalog",      icon: iconMap.User      },
+  { id: "update",     label: "Ažuriranja", icon: iconMap.RefreshCw },
+  { id: "about",      label: "Info",       icon: iconMap.Info      },
 ];
 
 export const THEMES = [
   {
-    id: "light" as const, label: "Svetla", desc: "Podrazumevano", icon: <Icon.Sun />,
-    preview: (
-      <div style={{ background: "#f9fafb", border: "1px solid #e5e7eb" }} className="rounded-lg p-2 h-15.5 flex flex-col gap-1.5 overflow-hidden">
-        <div className="flex gap-1.5 items-center"><div className="bg-primary-600 w-3 h-3 rounded-sm shrink-0" /><div style={{ background: "#e5e7eb" }} className="h-1.5 w-10 rounded" /></div>
-        <div style={{ background: "#e5e7eb" }} className="h-2 w-18 rounded" />
-        <div style={{ background: "#f3f4f6", border: "1px solid #e5e7eb" }} className="h-4 rounded mt-auto w-full" />
-      </div>
-    ),
+    id: "light" as const,
+    label: "Svetla",
+    desc: "Podrazumevano",
+    icon: iconMap.Sun,
+    preview: <ThemePreview theme="light" />,
   },
   {
     id: "dark" as const,
     label: "Tamna",
     desc: "Tamni režim rada",
-    icon: <Icon.Moon />,
-    preview: (
-      <div className="rounded-lg p-2 h-15.5 flex flex-col gap-1.5 overflow-hidden bg-gray-900 border border-gray-700">
-        <div className="flex gap-1.5 items-center">
-          <div className="w-3 h-3 rounded-sm shrink-0 bg-primary-500" />
-          <div className="h-1.5 w-10 rounded bg-gray-700" />
-        </div>
-        <div className="h-2 w-18 rounded bg-gray-700" />
-        <div className="h-4 rounded mt-auto w-full bg-gray-800 border border-gray-700" />
-      </div>
-    ),
+    icon: iconMap.Moon,
+    preview: <ThemePreview theme="dark" />,
   },
 ];
 
 export const TITLES: Record<Section, { label: string; icon: React.ReactNode }> = {
-  appearance: { label: "Izgled", icon: <Icon.Brush /> },
-  account: { label: "Nalog", icon: <Icon.User /> },
-  update: { label: "Ažuriranja", icon: <Icon.RefreshCw /> },
-  about: { label: "Informacije o aplikaciji", icon: <Icon.Info /> },
+  appearance: { label: "Izgled",                   icon: iconMap.Brush     },
+  account:    { label: "Nalog",                    icon: iconMap.User      },
+  update:     { label: "Ažuriranja",               icon: iconMap.RefreshCw },
+  about:      { label: "Informacije o aplikaciji", icon: iconMap.Info      },
 };
+
+// Suppress unused variable warning on the type
+void (null as unknown as IconName);

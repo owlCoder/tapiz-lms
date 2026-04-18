@@ -1,6 +1,6 @@
+// Row for an absent student with a quick mark-present button.
 import { Student } from "../../../models/students/Student";
 import { Plus } from "../../icons";
-import { Spinner } from "../../ui/feedback/Spinner";
 
 interface AbsentStudentItemProps {
   student: Student;
@@ -23,7 +23,7 @@ export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: Absen
         disabled={isLoading || disabled}
         className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
-        {isLoading ? <Spinner size={12} /> : <Plus size={12} />}
+        {<Plus size={12} className={isLoading ? "animate-spin" : ""} />}
         <span>Prisustvo</span>
       </button>
     </div>

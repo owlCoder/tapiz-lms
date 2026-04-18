@@ -1,3 +1,4 @@
+// Panel for adding and removing co-assistants on a subject by email.
 import { useEffect, useState } from "react";
 import { subjectService, SubjectAssistant } from "../../services/subjectService";
 import { Button } from "../ui/forms/Button";
@@ -11,7 +12,12 @@ interface AssistantPanelProps {
   onShowToast: (msg: string, ok: boolean) => void;
 }
 
-export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }: AssistantPanelProps) {
+export function AssistantPanel({
+  subjectId,
+  subjectName,
+  isOwner,
+  onShowToast,
+}: AssistantPanelProps) {
   const [assistants, setAssistants] = useState<SubjectAssistant[]>([]);
   const [loading, setLoading] = useState(true);
   const [emailInput, setEmailInput] = useState("");
@@ -19,9 +25,10 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
   const [removeLoading, setRemoveLoading] = useState<number | null>(null);
 
   useEffect(() => {
-    subjectService.getAssistants(subjectId)
+    subjectService
+      .getAssistants(subjectId)
       .then((r) => setAssistants(r.data))
-      .catch(() => { })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, [subjectId]);
 
@@ -30,12 +37,8 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
     if (!email) return;
     setAddLoading(true);
     try {
-      // Find assistant by email via all assistants endpoint — we need to look them up
-      // The API expects assistantId, so we search first
-      const allRes = await import("../../services/apiClient").then((m) =>
-        m.default.get<{ id: number; firstName: string; lastName: string; email: string }[]>("/assistants")
-      );
-      const found = allRes.data.find((a) => a.email.toLowerCase() === email);
+
+      const found = await subjectService.searchAssistantByEmail(email);
       if (!found) {
         onShowToast("Asistent sa tim emailom nije pronađen", false);
         return;
@@ -67,15 +70,20 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
   return (
     <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
       <div>
-        <div className="flex gap-x-2"><Users className="flex" />
-          <h3 className="text-sm font-semibold text-gray-800">Asistenti predmeta</h3></div>
+        <div className="flex gap-x-2">
+          <Users className="flex" />
+          <h3 className="text-sm font-semibold text-gray-800">Asistenti predmeta</h3>
+        </div>
         <p className="text-xs text-primary-700 mt-0.5">{subjectName}</p>
       </div>
 
       {loading ? (
         <div className="space-y-2">
-          {[0, 1, 2].map(i => (
-            <div key={i} className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl"
+            >
               <div className="flex items-center gap-3">
                 <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
                 <div className="space-y-1.5">
@@ -90,21 +98,29 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
       ) : (
         <div className="space-y-2">
           {assistants.map((a) => (
-            <div key={a.id} className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl">
+            <div
+              key={a.id}
+              className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl"
+            >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
                   <span className="text-xs font-bold text-primary-700">
-                    {a.firstName[0]}{a.lastName[0]}
+                    {a.firstName[0]}
+                    {a.lastName[0]}
                   </span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{a.firstName} {a.lastName}</p>
+                  <p className="text-sm font-medium text-gray-900">
+                    {a.firstName} {a.lastName}
+                  </p>
                   <p className="text-xs text-primary-600">{a.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 {a.isOwner ? (
-                  <span className="text-xs bg-primary-100 text-primary-700 font-semibold px-2 py-0.5 rounded-full">Vlasnik</span>
+                  <span className="text-xs bg-primary-100 text-primary-700 font-semibold px-2 py-0.5 rounded-full">
+                    Vlasnik
+                  </span>
                 ) : isOwner ? (
                   <Button
                     variant="danger"
@@ -116,7 +132,9 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
                     Ukloni
                   </Button>
                 ) : (
-                  <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Ko-asistent</span>
+                  <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
+                    Ko-asistent
+                  </span>
                 )}
               </div>
             </div>
@@ -130,7 +148,8 @@ export function AssistantPanel({ subjectId, subjectName, isOwner, onShowToast }:
             Dodavanje saradnika (email)
           </label>
           <p className="text-xs text-gray-400 mb-2">
-            Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati ili uklanjati druge asistente.
+            Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati
+            ili uklanjati druge asistente.
           </p>
           <div className="flex gap-2">
             <input

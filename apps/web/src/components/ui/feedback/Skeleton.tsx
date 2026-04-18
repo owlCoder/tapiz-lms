@@ -1,3 +1,4 @@
+// Collection of skeleton placeholder shapes used during data loading.
 interface SkeletonProps {
   className?: string;
 }
@@ -10,7 +11,6 @@ export function Skeleton({ className = "" }: SkeletonProps) {
   );
 }
 
-/** Single card skeleton (matches .card utility) */
 export function SkeletonCard({ className = "" }: SkeletonProps) {
   return (
     <div className={`card ${className}`}>
@@ -21,7 +21,6 @@ export function SkeletonCard({ className = "" }: SkeletonProps) {
   );
 }
 
-/** Skeleton for a subject card row */
 export function SkeletonSubjectCard() {
   return (
     <div className="card animate-pulse">
@@ -40,7 +39,6 @@ export function SkeletonSubjectCard() {
   );
 }
 
-/** Skeleton for a KPI stat card */
 export function SkeletonKpiCard({ delay = 0 }: { delay?: number }) {
   return (
     <div className="card text-center py-5 animate-pulse" style={{ animationDelay: `${delay}ms` }}>
@@ -51,7 +49,6 @@ export function SkeletonKpiCard({ delay = 0 }: { delay?: number }) {
   );
 }
 
-/** Skeleton for a table row */
 export function SkeletonTableRow({ cols = 4 }: { cols?: number }) {
   const widths = ["w-24", "w-40", "w-32", "w-20", "w-16"];
   return (
@@ -65,7 +62,6 @@ export function SkeletonTableRow({ cols = 4 }: { cols?: number }) {
   );
 }
 
-/** Skeleton for a full table (header + rows) */
 export function SkeletonTable({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
   return (
     <div className="card overflow-hidden p-0">
@@ -91,7 +87,6 @@ export function SkeletonTable({ rows = 6, cols = 4 }: { rows?: number; cols?: nu
   );
 }
 
-/** Skeleton for PageHeader */
 export function SkeletonPageHeader() {
   return (
     <div className="flex items-center justify-between animate-pulse">
@@ -104,7 +99,6 @@ export function SkeletonPageHeader() {
   );
 }
 
-/** Skeleton for a profile/welcome banner */
 export function SkeletonBanner() {
   return (
     <div className="rounded-2xl p-5 shadow-sm overflow-hidden animate-pulse" style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)" }}>
@@ -119,7 +113,6 @@ export function SkeletonBanner() {
   );
 }
 
-/** Skeleton for a chart area */
 export function SkeletonChart({ height = "h-48" }: { height?: string }) {
   return (
     <div className={`card ${height} flex items-end gap-2 px-6 pb-6 pt-4 relative animate-pulse`}>
@@ -130,6 +123,24 @@ export function SkeletonChart({ height = "h-48" }: { height?: string }) {
           className="skeleton flex-1 rounded-t bg-gray-200"
           style={{ height: `${h}%` }}
         />
+      ))}
+    </div>
+  );
+}
+export function SkeletonVersionList({ rows = 3 }: { rows?: number }) {
+  return (
+    <div className="space-y-2">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50">
+          <div className="space-y-1.5">
+            <Skeleton className="h-3.5 w-40" />
+            <Skeleton className="h-3 w-24" />
+          </div>
+          <div className="flex gap-2">
+            <Skeleton className="h-7 w-14 rounded-lg" />
+            <Skeleton className="h-7 w-14 rounded-lg" />
+          </div>
+        </div>
       ))}
     </div>
   );

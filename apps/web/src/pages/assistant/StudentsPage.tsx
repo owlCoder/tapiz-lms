@@ -1,8 +1,12 @@
+// Assistant page listing all registered students with search, edit, and password-reset.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useStudents, qk } from "../../hooks/useQueries";
-import { studentService } from "../../services/studentService";
-import { authService } from "../../services/authService";
+import {
+  useStudents,
+  useUpdateStudent,
+  useResetStudentPassword,
+  qk,
+} from "../../hooks/useQueries";
 import Layout from "../../components/layout/UILayout";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -21,62 +25,79 @@ export default function StudentsPage() {
   const qc = useQueryClient();
   const { data: students = [], isLoading, isFetching } = useStudents();
 
-  const [search, setSearch]           = useState("");
-  const [resetting, setResetting]     = useState<number | null>(null);
-  const [saving, setSaving]           = useState(false);
+  const updateStudent = useUpdateStudent();
+  const resetPassword = useResetStudentPassword();
+
+  const [search, setSearch] = useState("");
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
-  const { toast, showToast }          = useToast();
+  const { toast, showToast } = useToast();
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
-    setResetting(confirmStudent.id);
-    try {
-      const res = await authService.resetStudentPassword(confirmStudent.id);
-      showToast(res.data.message, true);
-    } catch (err: unknown) {
-      const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
-    } finally {
-      setResetting(null);
-      setConfirmStudent(null);
-    }
+    resetPassword.mutate(confirmStudent.id, {
+      onSuccess: (data) => {
+        showToast(data.message, true);
+        setConfirmStudent(null);
+      },
+      onError: (err: unknown) => {
+        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+        showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
+        setConfirmStudent(null);
+      },
+    });
   };
 
-  const handleEditSave = async (data: Partial<Student>) => {
+  const handleEditSave = (data: Partial<Student>) => {
     if (!editStudent) return;
-    setSaving(true);
-    try {
-      const res = await studentService.update(editStudent.id, data);
-      qc.setQueryData<Student[]>(qk.students(), (prev) =>
-        prev?.map((s) => s.id === editStudent.id ? { ...s, ...res.data } : s),
-      );
-      showToast("Podaci studenta su uspešno ažurirani", true);
-      setEditStudent(null);
-    } catch (err: unknown) {
-      const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
-    } finally {
-      setSaving(false);
-    }
+    updateStudent.mutate(
+      { id: editStudent.id, data },
+      {
+        onSuccess: () => {
+          showToast("Podaci studenta su uspešno ažurirani", true);
+          setEditStudent(null);
+        },
+        onError: (err: unknown) => {
+          const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+          showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
+        },
+      },
+    );
   };
 
   const deferredSearch = useDeferredValue(search);
 
-  const filtered = useMemo(() => students.filter((s) => {
-    const q = deferredSearch.toLowerCase();
-    return s.lastName.toLowerCase().includes(q) || s.firstName.toLowerCase().includes(q) ||
-      s.email.toLowerCase().includes(q) || String(s.indexNumber).includes(q);
-  }), [students, deferredSearch]);
+  const filtered = useMemo(
+    () =>
+      students.filter((s) => {
+        const q = deferredSearch.toLowerCase();
+        return (
+          s.lastName.toLowerCase().includes(q) ||
+          s.firstName.toLowerCase().includes(q) ||
+          s.email.toLowerCase().includes(q) ||
+          String(s.indexNumber).includes(q)
+        );
+      }),
+    [students, deferredSearch],
+  );
 
   return (
     <Layout>
       {confirmStudent && (
         <ConfirmDialog
           title="Resetuj lozinku"
-          description={<>Lozinka studenta <span className="font-medium text-gray-800">{confirmStudent.firstName} {confirmStudent.lastName}</span> biće resetovana na <span className="font-mono font-medium text-gray-800">***REMOVED***</span>.</>}
+          description={
+            <>
+              Lozinka studenta{" "}
+              <span className="font-medium text-gray-800">
+                {confirmStudent.firstName} {confirmStudent.lastName}
+              </span>{" "}
+              biće resetovana na{" "}
+              <span className="font-mono font-medium text-gray-800">***REMOVED***</span>.
+            </>
+          }
           confirmLabel="Potvrdi reset"
-          loading={resetting === confirmStudent.id}
+          loading={resetPassword.isPending}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
           icon={<Refresh size={22} className="text-emerald-600" />}
@@ -85,7 +106,7 @@ export default function StudentsPage() {
       {editStudent && (
         <EditStudentModal
           student={editStudent}
-          saving={saving}
+          saving={updateStudent.isPending}
           onSave={handleEditSave}
           onCancel={() => setEditStudent(null)}
         />
@@ -99,37 +120,42 @@ export default function StudentsPage() {
             <SkeletonTable rows={8} cols={5} />
           </>
         ) : (
-        <>
-        <PageHeader
-          title="Registrovani studenti"
-          icon={<Users size={18} className="text-primary-600 mt-1" />}
-          subtitle={`${students.length} studenata ukupno`}
-          action={
-            <div className="flex items-center gap-2">
-              <Button
-                variant="secondary"
-                onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
-                loading={isFetching}
-                icon={<Refresh size={15} />}
-              >
-                Osveži
-              </Button>
-              <SearchInput value={search} onChange={setSearch} placeholder="Pretražite studente..." className="w-full" />
-            </div>
-          }
-        />
+          <>
+            <PageHeader
+              title="Registrovani studenti"
+              icon={<Users size={18} className="text-primary-600 mt-1" />}
+              subtitle={`${students.length} studenata ukupno`}
+              action={
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                    loading={isFetching}
+                    icon={<Refresh size={15} />}
+                  >
+                    Osveži
+                  </Button>
+                  <SearchInput
+                    value={search}
+                    onChange={setSearch}
+                    placeholder="Pretražite studente..."
+                    className="w-full"
+                  />
+                </div>
+              }
+            />
 
-        {filtered.length === 0 ? (
-          <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
-        ) : (
-          <StudentTable
-            students={filtered}
-            resetting={resetting}
-            onResetRequest={setConfirmStudent}
-            onEditRequest={setEditStudent}
-          />
-        )}
-        </>
+            {filtered.length === 0 ? (
+              <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
+            ) : (
+              <StudentTable
+                students={filtered}
+                resetting={resetPassword.isPending ? confirmStudent?.id ?? null : null}
+                onResetRequest={setConfirmStudent}
+                onEditRequest={setEditStudent}
+              />
+            )}
+          </>
         )}
       </div>
     </Layout>

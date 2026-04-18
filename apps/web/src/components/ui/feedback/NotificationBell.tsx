@@ -1,3 +1,4 @@
+// Bell icon with unread-count badge; opens a dropdown of student notifications.
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../../hooks/useNotifications";
@@ -15,7 +16,6 @@ export function NotificationBell() {
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close on outside click
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
@@ -50,7 +50,6 @@ export function NotificationBell() {
     return d.toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
   };
 
-  // Calculate button position for dropdown
   const [btnRect, setBtnRect] = useState<DOMRect | null>(null);
   useEffect(() => {
     if (open && btnRef.current) {
@@ -87,9 +86,9 @@ export function NotificationBell() {
           className="fixed z-50 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden"
           style={(() => {
             const panelWidth = Math.min(360, window.innerWidth - 16);
-            // Try to align right edge of panel with right edge of button
+
             let left = btnRect.right - panelWidth;
-            // Clamp so panel never goes off left or right edge
+
             left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
             return {
               top: btnRect.bottom + 8,
@@ -98,7 +97,7 @@ export function NotificationBell() {
             };
           })()}
         >
-          {/* Header */}
+          {}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-gray-900">Notifikacije</span>
@@ -118,7 +117,7 @@ export function NotificationBell() {
             )}
           </div>
 
-          {/* List */}
+          {}
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="py-10 text-center text-sm">

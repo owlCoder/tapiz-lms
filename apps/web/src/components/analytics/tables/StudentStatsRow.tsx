@@ -1,5 +1,6 @@
+// Adaptive row component that renders desktop or mobile layout for student stats.
 import { Row } from "../../../types/StatsRow";
-import { StatusBadge } from "./../StatusBadge";
+import { StatusBadge } from "../../ui/feedback/StatusBadge";
 
 export function StudentStatsRow({
   student,
@@ -23,7 +24,7 @@ export function StudentStatsRow({
 
   return (
     <>
-      {/* ---------------- Mobile Card ---------------- */}
+      {}
       <div
         className="block md:hidden border-b border-gray-200 p-4 space-y-3 hover:bg-gray-50/70 transition-all"
         style={{
@@ -72,7 +73,7 @@ export function StudentStatsRow({
         </div>
       </div>
 
-      {/* ---------------- Desktop Row ---------------- */}
+      {}
       <tr
   className={`
     hidden md:table-row
@@ -86,31 +87,31 @@ export function StudentStatsRow({
   }}
 >
 
-        {/* Redni broj */}
+        {}
         <td className="px-4 py-3 text-gray-400 text-xs">
           {index + 1}
         </td>
 
-        {/* Ime i prezime */}
+        {}
         <td className="px-4 py-3 font-medium text-gray-900">
           {student.lastName} {student.firstName}
         </td>
 
-        {/* Indeks */}
+        {}
         <td className="px-4 py-3 font-mono text-gray-500 text-xs">
           <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
             {student.smer} {student.indexNumber}/{student.enrollmentYear}
           </span>
         </td>
 
-        {/* Prisustva */}
+        {}
         <td className="px-4 py-3">
           <span className="text-xs text-gray-500 font-mono">
             {student.count}/{totalSessions}
           </span>
         </td>
 
-        {/* Procenat */}
+        {}
         <td
           className="px-4 py-3 font-mono text-xs font-semibold"
           style={{ color: ratioColor }}
@@ -118,7 +119,7 @@ export function StudentStatsRow({
           {student.ratio}%
         </td>
 
-        {/* Status */}
+        {}
         <td className="px-4 py-3">
           <StatusBadge status={student.status} />
         </td>

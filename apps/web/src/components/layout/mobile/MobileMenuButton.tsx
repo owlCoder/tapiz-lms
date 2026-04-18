@@ -1,3 +1,4 @@
+// Hamburger/close toggle button that opens and closes the mobile drawer.
 export const MobileMenuButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) => (
   <button
     onClick={onClick}

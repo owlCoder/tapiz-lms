@@ -1,3 +1,4 @@
+// Confirmation dialog for permanently deleting a form.
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import * as Icon from "../../components/icons";
 

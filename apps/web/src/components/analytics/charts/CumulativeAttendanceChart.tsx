@@ -1,3 +1,4 @@
+// Line chart showing cumulative attendance totals across sessions.
 import { useRef, useEffect } from "react";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
@@ -15,9 +16,8 @@ function getPrimary(shade: number) {
 export function CumulativeAttendanceChart({ stats }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
-  const p700 = getPrimary(700);
-
   useEffect(() => {
+    const p700 = getPrimary(700);
     if (!canvasRef.current || !stats.perSession.length) return;
 
     const sessions = stats.perSession.map(s => `Termin ${s.sessionNumber}`);
@@ -69,7 +69,7 @@ export function CumulativeAttendanceChart({ stats }: Props) {
     });
 
     return () => chartRef.current?.destroy();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [stats]);
 
   if (!stats.perSession.length) return <p className="text-center text-gray-400 text-sm">Nema podataka terminima</p>;

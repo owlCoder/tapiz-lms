@@ -1,7 +1,7 @@
+// Draggable column header with rename, hide, and delete actions.
 import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../models/sheet/Column";
 import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../icons";
-
 
 interface Props {
   col: Column;
@@ -58,7 +58,7 @@ export const ColHeader = memo(({
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
-        {/* Sort icon */}
+        {}
         {isSorted
           ? (sortDir === "asc"
             ? <ChevronUp size={11} className="text-primary-600 shrink-0" />
@@ -66,12 +66,12 @@ export const ColHeader = memo(({
           : <ChevronUp size={11} className="opacity-30 shrink-0" />
         }
 
-        {/* Type badge */}
+        {}
         <span className={`text-[10px] font-bold px-1 py-0.5 rounded shrink-0 ${typeBg} ${typeColor}`}>
           {col.type === "formula" ? "fx" : col.type === "text" ? "T" : "#"}
         </span>
 
-        {/* Name / inline edit */}
+        {}
         {editing ? (
           <input
             autoFocus
@@ -94,12 +94,12 @@ export const ColHeader = memo(({
           </span>
         )}
 
-        {/* Max points */}
+        {}
         {col.maxPoints != null && (
           <span className="text-[10px] text-gray-400 shrink-0">/{col.maxPoints}</span>
         )}
 
-        {/* Context menu */}
+        {}
         <div className="relative shrink-0" ref={menuRef} onClick={e => e.stopPropagation()}>
           <button
             onClick={() => setMenu(v => !v)}

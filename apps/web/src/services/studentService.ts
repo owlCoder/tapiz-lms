@@ -1,3 +1,4 @@
+// API calls for student CRUD operations.
 import { Student } from "../models/students/Student";
 import apiClient from "./apiClient";
 

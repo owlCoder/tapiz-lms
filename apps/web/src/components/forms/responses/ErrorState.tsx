@@ -1,3 +1,4 @@
+// Error placeholder shown when responses fail to load.
 import * as Icon from "../../icons";
 
 export function ErrorState() {

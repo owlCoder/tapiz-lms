@@ -1,3 +1,4 @@
+// Login page with email/password form and system health badge.
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
@@ -14,7 +15,6 @@ export default function LoginPage() {
   const [shake, setShake] = useState(false);
   const [error, setError] = useState("");
 
-  // 2FA state
   const [twoFactorPending, setTwoFactorPending] = useState(false);
   const [twoFactorEmail, setTwoFactorEmail] = useState("");
   const [twoFactorCode, setTwoFactorCode] = useState("");
@@ -65,7 +65,7 @@ export default function LoginPage() {
   return (
     <>
       <div className="min-h-screen flex">
-        {/* Left decorative panel */}
+        {}
         <div
           className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
           style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}
@@ -90,9 +90,9 @@ export default function LoginPage() {
           <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
         </div>
 
-        {/* Right: login form */}
+        {}
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
-          {/* Status badge - positioned top-left */}
+          {}
           <div className="absolute top-6 right-6 z-10">
             <StatusBadge />
           </div>
@@ -169,7 +169,7 @@ export default function LoginPage() {
                 </p>
               </>
             ) : (
-              /* ── 2FA Step ── */
+              
               <>
                 <div className="mb-8">
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
@@ -232,5 +232,3 @@ export default function LoginPage() {
     </>
   );
 }
-
-

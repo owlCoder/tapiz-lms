@@ -1,3 +1,4 @@
+// Hook that builds PDF blobs from attendance stats and triggers downloads.
 import { useCallback } from "react";
 import type { Attendance } from "../models/attendance/Attendance";
 import { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";

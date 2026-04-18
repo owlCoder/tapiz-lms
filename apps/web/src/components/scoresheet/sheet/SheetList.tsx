@@ -1,3 +1,4 @@
+// Sidebar list of score sheets for the selected subject.
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { Table, X, Plus } from "../../icons";
 import { Button } from "../../ui/forms/Button";

@@ -1,3 +1,4 @@
+// Wrapper section that shows the formula input when a formula column is selected.
 import { Column } from "../../../models/sheet/Column";
 import { FormulaBuilder } from "./FormulaBuilder";
 import { Info, Check } from "../../icons";

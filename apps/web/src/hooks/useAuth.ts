@@ -1,3 +1,4 @@
+// Context hook that exposes the current user, login, and logout.
 import { createContext, useContext } from "react";
 import { AuthContextType } from "../contexts/AuthContext";
 

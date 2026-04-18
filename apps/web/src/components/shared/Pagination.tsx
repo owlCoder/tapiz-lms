@@ -1,3 +1,4 @@
+// Numbered pagination control with prev/next buttons.
 import * as Icon from "../icons";
 interface Props {
   page: number;

@@ -1,3 +1,4 @@
+// Hook for polling notification data and marking items read.
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useNotifications as useNotificationsQuery,
@@ -8,11 +9,6 @@ import { notificationService } from "../services/notificationService";
 import { AppNotification } from "../models/notifications/AppNotification";
 import { useAuth } from "./useAuth";
 
-/**
- * Drop-in replacement for the old manual-polling useNotifications hook.
- * Passes isStudent flag so queries are completely disabled for assistants —
- * no network calls, no polling, no cache entries created.
- */
 export function useNotifications() {
   const { user } = useAuth();
   const isStudent = user?.role === "student";
@@ -28,7 +24,7 @@ export function useNotifications() {
         prev?.map((n) => ({ ...n, isRead: true })),
       );
       qc.setQueryData(qk.notifUnread(), 0);
-    } catch { /* noop */ }
+    } catch { void 0; }
   };
 
   const markOneRead = async (id: number) => {
@@ -40,7 +36,7 @@ export function useNotifications() {
       qc.setQueryData<number>(qk.notifUnread(), (prev) =>
         Math.max(0, (prev ?? 0) - 1),
       );
-    } catch { /* noop */ }
+    } catch { void 0; }
   };
 
   return {

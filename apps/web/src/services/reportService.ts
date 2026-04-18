@@ -1,3 +1,4 @@
+// API calls for weekly and monthly attendance report data.
 import { ReportResponse } from "../models/reports/ReportResponse";
 import apiClient from "./apiClient";
 

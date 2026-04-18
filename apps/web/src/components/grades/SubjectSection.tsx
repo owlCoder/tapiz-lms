@@ -1,3 +1,4 @@
+// Grouped section showing a subject's score sheets for the student grades view.
 import { useState } from "react";
 import { StudentSubjectWithSheets } from "../../hooks/useQueries";
 import { ChevronDown } from "../icons";
@@ -12,7 +13,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
 
   return (
     <div className="space-y-3">
-      {/* Subject header — clickable to collapse */}
+      {}
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center gap-2 text-left group"
@@ -28,7 +29,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
         />
       </button>
 
-      {/* Sheet cards */}
+      {}
       {open && (
         <div className="space-y-3 pl-1">
           {item.sheets.map((sheet) => (

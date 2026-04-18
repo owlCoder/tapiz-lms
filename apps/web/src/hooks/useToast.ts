@@ -1,3 +1,4 @@
+// Hook managing a single auto-clearing toast notification.
 import { useState, useCallback } from "react";
 
 interface ToastState {

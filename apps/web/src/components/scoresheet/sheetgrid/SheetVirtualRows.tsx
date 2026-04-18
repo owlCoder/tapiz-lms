@@ -1,9 +1,9 @@
+// Renders only the visible subset of sheet rows for performance.
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../models/sheet/Column";
 import { SheetRow } from "../../../models/sheet/SheetRow";
 import { Cell } from "../sheet/SheetCell";
 import { X } from "../../icons";
-
 
 interface SheetVirtualRowsProps {
   rows: SheetRow[];
@@ -23,12 +23,10 @@ export function SheetVirtualRows({
   const virtualItems = virtualizer.getVirtualItems();
   const totalHeight = virtualizer.getTotalSize();
 
-  // No rows? nothing to render
   if (virtualItems.length === 0) return null;
 
-  // Top spacer
   const topSpacerHeight = virtualItems[0].start;
-  // Bottom spacer
+
   const lastItem = virtualItems[virtualItems.length - 1];
   const bottomSpacerHeight = totalHeight - (lastItem.start + lastItem.size);
 

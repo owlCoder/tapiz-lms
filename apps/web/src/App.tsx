@@ -1,19 +1,17 @@
+// Root router — lazy-loads all page bundles and handles auth-based redirects.
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { Spinner } from "./components/ui/feedback/Spinner";
+import { SkeletonBanner } from "./components/ui/feedback/Skeleton";
 
-// Auth
 const LoginPage    = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
 
-// Student
 const StudentDashboard = lazy(() => import("./pages/student/StudentDashboard"));
 const ScanPage         = lazy(() => import("./pages/student/ScanPage"));
 const GradesPage       = lazy(() => import("./pages/student/GradesPage"));
 
-// Assistant
 const StudentsPage    = lazy(() => import("./pages/assistant/StudentsPage"));
 const SubjectsPage    = lazy(() => import("./pages/assistant/SubjectsPage"));
 const SessionsPage    = lazy(() => import("./pages/assistant/SessionsPage"));
@@ -23,13 +21,12 @@ const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
 const FormsPage       = lazy(() => import("./pages/assistant/FormsPage"));
 
-// Public
 const PublicFormPage = lazy(() => import("./pages/public/PublicFormPage"));
 
-function PageLoader() {
+function PageSkeleton() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Spinner />
+    <div className="min-h-screen bg-gray-50 p-6 space-y-4">
+      <SkeletonBanner />
     </div>
   );
 }
@@ -42,21 +39,17 @@ function HomeRedirect() {
 
 export default function App() {
   return (
-    <Suspense fallback={<PageLoader />}>
+    <Suspense fallback={<PageSkeleton />}>
       <Routes>
-        <Route path="/" element={<HomeRedirect />} />
-        <Route path="/login"    element={<LoginPage />} />
+        <Route path="/"        element={<HomeRedirect />} />
+        <Route path="/login"   element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-
-        {/* Public form — no auth */}
         <Route path="/forms/:token" element={<PublicFormPage />} />
 
-        {/* Student */}
         <Route path="/dashboard"        element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
         <Route path="/dashboard/scan"   element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
         <Route path="/dashboard/grades" element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
 
-        {/* Assistant */}
         <Route path="/assistant"              element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
         <Route path="/assistant/subjects"     element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
         <Route path="/assistant/sessions"     element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />

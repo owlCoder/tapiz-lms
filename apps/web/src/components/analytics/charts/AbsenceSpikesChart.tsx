@@ -1,3 +1,4 @@
+// Bar chart highlighting sessions with unusually high absence rates.
 import { useRef, useEffect } from "react";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
@@ -28,9 +29,8 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const chartRef = useRef<Chart | null>(null);
 
   const getCssVar = (varName: string) => getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  const primaryHex = getCssVar('--color-primary-700');
-
   useEffect(() => {
+    const primaryHex = getCssVar('--color-primary-700');
     if (!canvasRef.current) return;
 
     const totalStudents = getTotalStudents(stats);
@@ -99,7 +99,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
     });
 
     return () => chartRef.current?.destroy();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [stats, thresholdPercent]);
 
   const totalStudents = getTotalStudents(stats);

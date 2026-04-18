@@ -1,3 +1,4 @@
+// API calls for attendance records, stats, and matrix data.
 import apiClient from "./apiClient";
 import type { Attendance, MyAttendance } from "../models/attendance/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
@@ -17,7 +18,7 @@ export const attendanceService = {
     apiClient.get<AttendanceStats>(`/attendance/stats?subjectId=${subjectId}`),
   getMatrix: (subjectId: number) =>
     apiClient.get<AttendanceMatrix>(`/attendance/matrix?subjectId=${subjectId}`),
-  // Feature 3: manual add/delete
+
   manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
     apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),
   manualAddBulk: (subjectId: number, studentIds: number[], sessionId: number) =>

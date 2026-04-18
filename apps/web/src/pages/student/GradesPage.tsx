@@ -1,4 +1,4 @@
-// src/pages/grades/GradesPage.tsx
+// Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -31,7 +31,7 @@ export default function GradesPage() {
           }
         />
 
-        {/* Loading skeletons */}
+        {}
         {isLoading && (
           <div className="space-y-6">
             {[0, 1].map((i) => (
@@ -56,12 +56,12 @@ export default function GradesPage() {
           </div>
         )}
 
-        {/* Empty state */}
+        {}
         {!isLoading && subjectGroups.length === 0 && (
           <EmptyState message="Asistenti još nisu kreirali tabele poena za vaše predmete." />
         )}
 
-        {/* Subject sections */}
+        {}
         {!isLoading && subjectGroups.length > 0 && (
           <div className="space-y-8">
             {subjectGroups.map((item) => (

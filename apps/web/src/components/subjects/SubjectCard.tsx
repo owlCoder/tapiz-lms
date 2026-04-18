@@ -1,3 +1,4 @@
+// Card showing a subject's name, code, and quick-action buttons.
 import { memo } from "react";
 import type { Subject } from "../../models/subjects/Subject";
 import { CheckCircle, Edit, EyeOff } from "../icons";

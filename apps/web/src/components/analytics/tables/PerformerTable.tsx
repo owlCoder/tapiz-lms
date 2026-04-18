@@ -1,3 +1,4 @@
+// Ranked table of top-attending students with medal icons.
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 import { SectionTitle } from "../../shared/SectionTitle";
 import { Icons } from "../../icons/LayoutIcons";
@@ -8,7 +9,7 @@ function pct(count: number, total: number) {
 
 interface Props {
   stats: AttendanceStats;
-  absenceThreshold: number; // direktan broj dozvoljenih izostanaka
+  absenceThreshold: number;
 }
 
 export function PerformerTable({ stats, absenceThreshold }: Props) {
@@ -21,13 +22,11 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
     absences: stats.totalSessions - parseInt(s.count),
   }));
 
-  // Students who meet the threshold (absences within limit), sorted best first
   const passing = sorted
     .filter((s) => s.absences <= absenceThreshold)
     .sort((a, b) => b.ratio - a.ratio)
     .slice(0, 5);
 
-  // Students who do NOT meet the threshold, sorted worst first
   const failing = sorted
     .filter((s) => s.absences > absenceThreshold)
     .sort((a, b) => a.ratio - b.ratio)

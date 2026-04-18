@@ -1,3 +1,4 @@
+// Sidebar and mobile tab navigation inside the Settings dialog.
 import { Section } from "../../../types/SettingsDialog";
 import { X, Gear } from "../../icons";
 

@@ -1,3 +1,4 @@
+// Inline form for creating or editing a subject's name, code, and absence threshold.
 import { Check, X } from "../icons";
 import { Button } from "../ui/forms/Button";
 

@@ -1,4 +1,3 @@
-// LayoutIcons - backwards-compat object for Layout.tsx
 import * as Icon from "./index";
 
 export const Icons = {
