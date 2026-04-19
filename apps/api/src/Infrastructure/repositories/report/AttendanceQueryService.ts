@@ -14,12 +14,13 @@ export class AttendanceQueryService implements IReportQueryRepository {
     return this.dataSource.query<SessionRow[]>(
       `SELECT se.id                        AS "sessionId",
               se."sessionNumber",
+              se."sessionType",
               se."createdAt"               AS "sessionCreatedAt",
               COUNT(a.id)::int             AS "attendanceCount"
        FROM sessions se
        LEFT JOIN attendances a ON a.session_id = se.id
        WHERE se.subject_id = $1
-       GROUP BY se.id, se."sessionNumber", se."createdAt"
+       GROUP BY se.id, se."sessionNumber", se."sessionType", se."createdAt"
        ORDER BY se."sessionNumber" ASC`,
       [subjectId],
     );

@@ -20,6 +20,7 @@ export interface ReportData {
   }[];
   sessionAttendance: {
     sessionNumber: number;
+    sessionType: string;
     count: number;
     pct: number;
     createdAt: Date;

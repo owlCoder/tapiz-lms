@@ -13,7 +13,7 @@ export class ReportBaseService implements IReportBaseService {
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly reportQueryService: IReportQueryRepository,
-  ) {}
+  ) { }
 
   private cacheKey(assistantId: number, periodDays: number): string {
     return `report:${assistantId}:${periodDays}`;
@@ -50,21 +50,21 @@ export class ReportBaseService implements IReportBaseService {
 
         const totalSessions = rows.length;
         const enrolledCount = enrolledRows.length;
-        const maxAbsences   = subject.absenceThreshold;
+        const maxAbsences = subject.absenceThreshold;
 
         const studentsAtRisk = enrolledRows
           .map((s) => {
-            const attended         = s.attended as unknown as number;
-            const absences         = totalSessions - attended;
+            const attended = s.attended as unknown as number;
+            const absences = totalSessions - attended;
             const remainingAllowed = maxAbsences - absences;
-            const attendancePct    =
+            const attendancePct =
               totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
             return {
-              studentId:      s.studentId as unknown as number,
-              firstName:      s.firstName,
-              lastName:       s.lastName,
-              indexNumber:    s.indexNumber as unknown as number,
-              smer:           s.smer,
+              studentId: s.studentId as unknown as number,
+              firstName: s.firstName,
+              lastName: s.lastName,
+              indexNumber: s.indexNumber as unknown as number,
+              smer: s.smer,
               enrollmentYear: s.enrollmentYear as unknown as number,
               attended,
               totalSessions,
@@ -76,7 +76,8 @@ export class ReportBaseService implements IReportBaseService {
 
         const sessionAttendance = rows.map((r) => ({
           sessionNumber: r.sessionNumber,
-          count:         r.attendanceCount as unknown as number,
+          sessionType: r.sessionType,
+          count: r.attendanceCount as unknown as number,
           pct:
             enrolledCount > 0
               ? Math.round(((r.attendanceCount as unknown as number) / enrolledCount) * 100)
@@ -99,9 +100,9 @@ export class ReportBaseService implements IReportBaseService {
           .map(({ sessionNumber, count, pct }) => ({ sessionNumber, count, pct }));
 
         return {
-          subjectId:        subject.id,
-          subjectName:      subject.name,
-          subjectCode:      subject.code,
+          subjectId: subject.id,
+          subjectName: subject.name,
+          subjectCode: subject.code,
           absenceThreshold: subject.absenceThreshold,
           totalSessions,
           enrolledCount,
@@ -109,8 +110,8 @@ export class ReportBaseService implements IReportBaseService {
           studentsAtRisk,
           sessionAttendance,
           lowestSessions,
-          periodStart:      periodStart.toISOString(),
-          periodEnd:        now.toISOString(),
+          periodStart: periodStart.toISOString(),
+          periodEnd: now.toISOString(),
         } satisfies ReportData;
       }),
     );

@@ -1,6 +1,7 @@
 export interface SessionRow {
   sessionId: string;
   sessionNumber: number;
+  sessionType: string; 
   sessionCreatedAt: Date;
   attendanceCount: string;
 }
