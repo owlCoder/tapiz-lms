@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useMemo, useCallback, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
@@ -7,6 +8,7 @@ import { sessionService } from "../../services/sessionService";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";
 import { Calendar, Users } from "../../components/icons";
+import { Trash } from "../../components/icons/ActionIcons";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { useStudents } from "../../hooks/useQueries";
 import { SearchInput } from "../../components/shared/SearchInput";
@@ -17,6 +19,10 @@ import { TypeBadge } from "../../components/sessions/TypeBadge";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { DataState, DataAction } from "../../types/dataStateTypes";
 import { Pagination } from "../../components/shared/Pagination";
+import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
+import { Toast } from "../../components/ui/feedback/Toast";
+import { useToast } from "../../hooks/useToast";
+import { qk } from "../../hooks/queryKeys";
 
 const SESSIONS_PER_PAGE = 10;
 
@@ -49,6 +55,10 @@ export default function SessionsPage() {
   const [modalSession, setModalSession] = useState<Session | null>(null);
   const [typeFilter, setTypeFilter] = useState<SessionType | null>(null);
   const [sessionsPage, setSessionsPage] = useState(1);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const { toast, showToast } = useToast();
+  const queryClient = useQueryClient();
 
   const { data: studentsPage } = useStudents(1, 200, { enabled: !!subjectId });
   const allStudents = studentsPage?.data ?? [];
@@ -107,6 +117,28 @@ export default function SessionsPage() {
   const openModal = useCallback((s: Session) => setModalSession(s), []);
   const closeModal = useCallback(() => setModalSession(null), []);
 
+  const handleDeleteConfirm = async () => {
+    if (!confirmDeleteId || !subjectId) return;
+    setDeletingId(confirmDeleteId);
+    try {
+      await sessionService.delete(confirmDeleteId);
+      dispatch({
+        type: "FETCH_SUCCESS",
+        payload: dataState.sessions.filter((s) => s.id !== confirmDeleteId),
+      });
+      // Invalidate analytics so charts and KPIs reflect the deletion
+      queryClient.invalidateQueries({ queryKey: qk.attendanceStats(subjectId) });
+      queryClient.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId) });
+      queryClient.invalidateQueries({ queryKey: qk.attendances(subjectId) });
+      showToast("Termin je uspešno obrisan", true);
+    } catch {
+      showToast("Greška pri brisanju termina", false);
+    } finally {
+      setDeletingId(null);
+      setConfirmDeleteId(null);
+    }
+  };
+
   const subtitle = dataState.loading
     ? ""
     : effectiveTypeFilter || dataState.pageSearch
@@ -115,6 +147,27 @@ export default function SessionsPage() {
 
   return (
     <Layout>
+      {toast && <Toast message={toast.message} ok={toast.ok} />}
+
+      {confirmDeleteId && (
+        <ConfirmDialog
+          title="Brisanje termina"
+          description={
+            <>
+              Ova akcija će trajno obrisati termin i{" "}
+              <span className="font-semibold text-gray-700">sva evidentirana prisustva</span>{" "}
+              za njega. Radnja se ne može poništiti.
+            </>
+          }
+          confirmLabel="Brisanje"
+          danger
+          loading={deletingId !== null}
+          icon={<Trash size={20} className="text-red-500" />}
+          onConfirm={handleDeleteConfirm}
+          onCancel={() => setConfirmDeleteId(null)}
+        />
+      )}
+
       {modalSession && subjectId && (
         <AttendanceModal
           session={modalSession}
@@ -219,14 +272,28 @@ export default function SessionsPage() {
                                   year: "numeric",
                                 })}
                               </td>
-                              <td className="px-4 py-3 text-right">
-                                <button
-                                  onClick={() => openModal(s)}
-                                  className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition-colors"
-                                >
-                                  <Users size={13} />
-                                  Pregled prisustva
-                                </button>
+                              <td className="px-4 py-3">
+                                <div className="flex justify-end">
+                                  <div className="flex gap-2 flex-nowrap">
+                                    <button
+                                      onClick={() => openModal(s)}
+                                      className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                                    >
+                                      <Users size={13} />
+                                      <span className="hidden sm:inline">Pregled prisustva</span>
+                                      <span className="sm:hidden">Pregled</span>
+                                    </button>
+                                    <button
+                                      onClick={() => setConfirmDeleteId(s.id)}
+                                      disabled={deletingId === s.id}
+                                      className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap"
+                                      title="Obriši termin"
+                                    >
+                                      <Trash size={13} />
+                                      <span>Brisanje</span>
+                                    </button>
+                                  </div>
+                                </div>
                               </td>
                             </tr>
                           );
@@ -275,13 +342,24 @@ export default function SessionsPage() {
                             })}
                           </span>
                         </div>
-                        <button
-                          onClick={() => openModal(s)}
-                          className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 py-2 rounded-xl transition-colors"
-                        >
-                          <Users size={15} />
-                          Vidi prisustvo
-                        </button>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => openModal(s)}
+                            className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 py-2 rounded-xl transition-colors"
+                          >
+                            <Users size={15} />
+                            <span className="hidden xs:inline">Pregled prisustva</span>
+                            <span className="xs:hidden">Pregled&nbsp;prisustva</span>
+                          </button>
+                          <button
+                            onClick={() => setConfirmDeleteId(s.id)}
+                            disabled={deletingId === s.id}
+                            className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-40"
+                          >
+                            <Trash size={15} />
+                            <span>Brisanje</span>
+                          </button>
+                        </div>
                       </div>
                     );
                   })}

@@ -10,4 +10,6 @@ export const sessionService = {
     apiClient.get<Session[]>(`/sessions?subjectId=${subjectId}`),
   getActive: (subjectId: number) =>
     apiClient.get<QRGenerateResponse[]>(`/sessions/active?subjectId=${subjectId}`),
+  delete: (sessionId: number) =>
+    apiClient.delete<{ message: string }>(`/sessions/${sessionId}`),
 };
