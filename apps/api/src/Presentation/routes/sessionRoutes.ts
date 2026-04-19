@@ -47,5 +47,13 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
     return c.json(result.value);
   });
 
+  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
+    const sessionId = parseInt(c.req.param("id"));
+    if (isNaN(sessionId)) return sendError(c, "Neispravan ID termina", 400);
+    const result = await svc.deleteSession(c.get("user").sub, sessionId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Termin je uspešno obrisan" });
+  });
+
   return r;
 }

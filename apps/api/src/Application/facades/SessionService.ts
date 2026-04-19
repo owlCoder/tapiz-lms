@@ -19,4 +19,8 @@ export class SessionServiceFacade implements ISessionService {
   getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
     return this.baseService.getActiveBySubject(assistantId, subjectId);
   }
+
+  deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {
+    return this.baseService.deleteSession(assistantId, sessionId);
+  }
 }

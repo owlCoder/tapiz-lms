@@ -13,4 +13,5 @@ export interface ISessionBaseRepository {
   save(session: Partial<Session>): Promise<Result<Session>>;
   update(session: Session): Promise<Result<Session>>;
   countBySubject(subjectId: number): Promise<Result<number>>;
+  deleteById(id: number): Promise<Result<void>>;
 }

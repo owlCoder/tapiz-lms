@@ -68,7 +68,7 @@ CREATE TABLE sessions (
 CREATE TABLE attendances (
   id            SERIAL       PRIMARY KEY,
   student_id    INTEGER      NOT NULL REFERENCES students(id),
-  session_id    INTEGER      NOT NULL REFERENCES sessions(id),
+  session_id    INTEGER      NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
   "recordedAt"  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   UNIQUE (student_id, session_id)
 );

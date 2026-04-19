@@ -122,4 +122,13 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       return Err("Greška pri brojanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async deleteById(id: number): Promise<Result<void>> {
+    try {
+      await this.repo.delete(id);
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

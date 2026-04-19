@@ -144,4 +144,22 @@ export class SessionBaseService implements ISessionBaseService {
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.sessionRepo.findAllBySubject(subjectId);
   }
+
+  async deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {
+    const sessionResult = await this.sessionRepo.findById(sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, sessionResult.value.subject.id);
+    if (!accessResult.ok || !accessResult.value)
+      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    // Evict cached QR code
+    try {
+      await getValkeyClient().del(`session:qr:${sessionId}`);
+    } catch { /* non-fatal */ }
+
+    // Attendances are removed automatically via ON DELETE CASCADE on session_id FK
+    return this.sessionRepo.deleteById(sessionId);
+  }
 }
