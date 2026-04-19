@@ -6,6 +6,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { LogoMark, DecorativeIllustration, Alert, Mail, EyeOff, Eye, ArrowRight, Check, LockIcon } from "../../components/icons";
 import StatusBadge from "../../components/ui/feedback/StatusBadge";
 import { Button } from "../../components/ui/forms/Button";
+import { AxiosError } from "axios";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -41,8 +42,27 @@ export default function LoginPage() {
       }
       login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(res.data.role === "assistant" ? "/assistant" : "/dashboard", { replace: true });
-    } catch {
-      triggerShake("Pogrešan email ili lozinka");
+    } catch (err) {
+      const error = err as AxiosError;
+      if (error.response) {
+        // Server responded with a status code outside 2xx
+        const status = error.response.status;
+        if (status === 401) {
+          triggerShake("Pogrešno korisničko ime ili lozinka.");
+        } else if (status === 403) {
+          triggerShake("Nalog je deaktiviran. Kontaktirajte administratora.");
+        } else if (status === 429) {
+          triggerShake("Previše pokušaja. Pokušajte kasnije.");
+        } else {
+          triggerShake("Greška pri prijavi. Pokušajte ponovo.");
+        }
+      } else if (error.request) {
+        // Request was made but no response received
+        triggerShake("Server ne odgovara. Proverite internet konekciju.");
+      } else {
+        // Something else happened
+        triggerShake("Došlo je do greške. Pokušajte ponovo.");
+      }
       setLoading(false);
     }
   };
@@ -65,7 +85,7 @@ export default function LoginPage() {
   return (
     <>
       <div className="min-h-screen flex">
-        {}
+        { }
         <div
           className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
           style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}
@@ -90,9 +110,9 @@ export default function LoginPage() {
           <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
         </div>
 
-        {}
+        { }
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
-          {}
+          { }
           <div className="absolute top-6 right-6 z-10">
             <StatusBadge />
           </div>
@@ -169,7 +189,7 @@ export default function LoginPage() {
                 </p>
               </>
             ) : (
-              
+
               <>
                 <div className="mb-8">
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"

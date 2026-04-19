@@ -16,20 +16,7 @@ import { normalise } from "../../utils/search";
 import { AttendanceModal } from "../../components/sessions/AttendanceModal";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
-
-// ─── State reducer for data fetching ────────────────────────────────────────
-
-interface DataState {
-  loading: boolean;
-  sessions: Session[];
-  pageSearch: string;
-}
-
-type DataAction =
-  | { type: "FETCH_START" }
-  | { type: "FETCH_SUCCESS"; payload: Session[] }
-  | { type: "FETCH_ERROR" }
-  | { type: "SET_PAGE_SEARCH"; payload: string };
+import { DataState, DataAction } from "../../types/dataStateTypes";
 
 const initialDataState: DataState = {
   loading: false,

@@ -19,26 +19,27 @@ import type { Attendance } from "../../models/attendance/Attendance";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
 import { CheckSquare, Pdf, Trash } from "../../components/icons";
+import { SessionType } from "../../constants/SessionTypes";
 
 export default function AttendancesPage() {
   "use no memo";
   const qc = useQueryClient();
-  const [subjectId, setSubjectId]         = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [search, setSearch]               = useState("");
+  const [search, setSearch] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
-  const [deleting, setDeleting]           = useState(false);
-  const [exporting, setExporting]         = useState(false);
-  const { toast, showToast }              = useToast();
-  const { exportAttendances }             = usePdfExport();
+  const [deleting, setDeleting] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const { toast, showToast } = useToast();
+  const { exportAttendances } = usePdfExport();
 
-  const [filterDate, setFilterDate]                     = useState<string>("");
-  const [filterSessionNumber, setFilterSessionNumber]   = useState<number | null>(null);
-  const [filterSessionType, setFilterSessionType]       = useState<string>("");
+  const [filterDate, setFilterDate] = useState<string>("");
+  const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
+  const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
 
   const { data: attendances = [], isLoading } = useAttendances(subjectId);
-  const { data: sessions = [] }               = useSessions(subjectId);
-  const { data: enrolledRaw = [] }            = useSubjectStudents(subjectId);
+  const { data: sessions = [] } = useSessions(subjectId);
+  const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
 
   const handleSubjectIdChange = (newSubjectId: number | null) => {
@@ -46,8 +47,13 @@ export default function AttendancesPage() {
     setSearch("");
     setFilterDate("");
     setFilterSessionNumber(null);
-    setFilterSessionType("");
+    setFilterSessionType(null);
   };
+
+  // Compute available session types from sessions
+  const availableSessionTypes = useMemo(() => {
+    return new Set(sessions.map(s => s.sessionType as SessionType));
+  }, [sessions]);
 
   const handleManualAdd = async (studentId: number, sessionId: number) => {
     try {
@@ -135,10 +141,10 @@ export default function AttendancesPage() {
     .map(s => s.sessionNumber)
     .filter((value, index, self) => self.indexOf(value) === index)
     .sort((a, b) => a - b),
-  [sessions]);
+    [sessions]);
 
-  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== "";
-  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(""); };
+  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null;
+  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); };
 
   return (
     <Layout>
@@ -180,27 +186,40 @@ export default function AttendancesPage() {
         )}
 
         {subjectId && !isLoading && (
-          <div className="md:flex gap-x-2">
-            <AttendanceFilters
-              search={search}
-              onSearchChange={setSearch}
-              filterDate={filterDate}
-              onDateChange={setFilterDate}
-              filterSessionNumber={filterSessionNumber}
-              onSessionNumberChange={setFilterSessionNumber}
-              sessionOptions={sessionOptions}
-              filterSessionType={filterSessionType}
-              onSessionTypeChange={setFilterSessionType}
-              hasActiveFilters={hasActiveFilters}
-              onClearFilters={clearFilters}
-            />
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            {/* Filters – takes remaining space */}
+            <div className="flex-1 min-w-0">
+              <AttendanceFilters
+                search={search}
+                onSearchChange={setSearch}
+                filterDate={filterDate}
+                onDateChange={setFilterDate}
+                filterSessionNumber={filterSessionNumber}
+                onSessionNumberChange={setFilterSessionNumber}
+                sessionOptions={sessionOptions}
+                filterSessionType={filterSessionType}
+                onSessionTypeChange={setFilterSessionType}
+                availableSessionTypes={availableSessionTypes}
+                hasActiveFilters={hasActiveFilters}
+                onClearFilters={clearFilters}
+              />
+            </div>
 
+            {/* Export button – aligned to the right on desktop */}
             {!isLoading && filtered.length > 0 && selectedSubject && (
-              <Button className="mt-2 md:mt-0" variant="secondary" onClick={handleExportPdf} loading={exporting} icon={<Pdf size={16} />}>
-                {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
-              </Button>
+              <div className="md:mt-0 mt-2">
+                <Button
+                  variant="secondary"
+                  onClick={handleExportPdf}
+                  loading={exporting}
+                  icon={<Pdf size={16} />}
+                  className="w-full md:w-auto"
+                >
+                  {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
+                </Button>
+              </div>
             )}
-        </div>
+          </div>
         )}
 
         {isLoading ? (
