@@ -1,4 +1,5 @@
 import { Result } from "../../../core/Result";
+import { PageQuery, PageResult } from "../../../core/pagination";
 import { Notification, NotificationType } from "../../models/Notification";
 import { Student } from "../../models/Student";
 import { Subject } from "../../models/Subject";
@@ -6,6 +7,7 @@ import { Subject } from "../../models/Subject";
 export interface INotificationBaseRepository {
   findUnreadByStudent(studentId: number): Promise<Result<Notification[]>>;
   findAllByStudent(studentId: number): Promise<Result<Notification[]>>;
+  findAllByStudentPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>>;
   markAllRead(studentId: number): Promise<Result<void>>;
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>>;
   create(student: Student, subject: Subject | undefined, type: NotificationType, message: string): Promise<Result<Notification>>;

@@ -3,6 +3,7 @@ import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
+import { paginateQuery, PageQuery, PageResult } from "../../../core/pagination";
 
 export class StudentBaseRepository implements IStudentBaseRepository {
   private readonly repo: Repository<Student>;
@@ -18,6 +19,18 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         order: { indexNumber: "ASC", lastName: "ASC", firstName: "ASC" },
       });
       return Ok(students);
+    } catch {
+      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllPaged(query: PageQuery): Promise<Result<PageResult<Student>>> {
+    try {
+      const result = await paginateQuery(this.repo, query, {
+        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt"],
+        order: { lastName: "ASC", firstName: "ASC", indexNumber: "ASC" },
+      });
+      return Ok(result);
     } catch {
       return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }

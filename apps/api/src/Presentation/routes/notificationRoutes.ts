@@ -2,14 +2,16 @@ import { Hono } from "hono";
 import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import { intParam, parsePageQuery } from "../middleware/params";
 
 export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();
   const svc = notificationService;
 
+  // GET /api/notifications?page=1&limit=50
   r.get("/", authenticate, authorize("student"), async (c) => {
-    const result = await svc.getAll(c.get("user").sub);
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const result = await svc.getAllPaged(c.get("user").sub, query);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

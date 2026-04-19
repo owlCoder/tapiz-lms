@@ -5,11 +5,15 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { v4 as uuidv4 } from "uuid";
+import { v7 as uuidv7 } from "uuid";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
+
+/** Valkey key for a cached QR data-URL. TTL matches the QR token expiry. */
+const qrCacheKey = (sessionId: number) => `session:qr:${sessionId}`;
 
 export class SessionBaseService implements ISessionBaseService {
   constructor(
@@ -30,7 +34,7 @@ export class SessionBaseService implements ISessionBaseService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
     if (!deactivateResult.ok) return deactivateResult;
 
-    const token = uuidv4();
+    const token = uuidv7();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
     const existingResult = await this.sessionRepo.findByNumberAndSubject(sessionNumber, subjectId);
     if (!existingResult.ok) return existingResult;
@@ -54,6 +58,13 @@ export class SessionBaseService implements ISessionBaseService {
 
     const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber });
     const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+
+    // Cache the freshly-encoded data URL; TTL matches token expiry.
+    // On regeneration the old key is simply overwritten with the new token's URL.
+    try {
+      await getValkeyClient().setex(qrCacheKey(session.id), QR_EXPIRY_SECONDS, qrDataUrl);
+    } catch { /* cache failure is non-fatal — client still gets the fresh URL */ }
+
     return Ok({ sessionId: session.id, sessionNumber, qrDataUrl, expiresAt: expiresAt.toISOString(), expiresInSeconds: QR_EXPIRY_SECONDS });
   }
 
@@ -67,12 +78,29 @@ export class SessionBaseService implements ISessionBaseService {
     const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
     if (!sessionsResult.ok) return sessionsResult;
 
+    const redis = getValkeyClient();
     const results: QRGenerateResult[] = [];
+
     for (const session of sessionsResult.value) {
       const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
       if (secondsLeft <= 0) continue;
-      const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
-      const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+
+      // Try the cache first — QR encoding is CPU-heavy and the payload
+      // hasn't changed since generateQR wrote it.
+      let qrDataUrl: string | null = null;
+      try {
+        qrDataUrl = await redis.get(qrCacheKey(session.id));
+      } catch { /* cache error — fall through to re-encode */ }
+
+      if (!qrDataUrl) {
+        const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
+        qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+        // Warm the cache for next call; use remaining TTL so it expires with the token.
+        try {
+          await redis.setex(qrCacheKey(session.id), secondsLeft, qrDataUrl);
+        } catch { /* non-fatal */ }
+      }
+
       results.push({ sessionId: session.id, sessionNumber: session.sessionNumber, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
     }
     return Ok(results);

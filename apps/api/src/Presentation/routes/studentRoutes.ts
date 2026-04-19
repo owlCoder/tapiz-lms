@@ -1,15 +1,17 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import { intParam, parsePageQuery } from "../middleware/params";
 import { IStudentService } from "../../Domain/services/facades/IStudentService";
 
 export function createStudentRouter(studentService: IStudentService): Hono {
   const r = new Hono();
   const svc = studentService;
 
+  // GET /api/students?page=1&limit=50
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getAllStudents();
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const result = await svc.getAllStudentsPaged(query);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

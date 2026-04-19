@@ -5,6 +5,7 @@ import { Subject } from "../../../Domain/models/Subject";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
+import { paginateQuery, PageQuery, PageResult } from "../../../core/pagination";
 
 export class NotificationBaseRepository implements INotificationBaseRepository {
   private readonly repo: Repository<Notification>;
@@ -34,6 +35,19 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
         order: { createdAt: "DESC" },
         take: 50,
       }));
+    } catch {
+      return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllByStudentPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
+    try {
+      const result = await paginateQuery(this.repo, query, {
+        where: { student: { id: studentId } },
+        relations: ["subject"],
+        order: { createdAt: "DESC" },
+      });
+      return Ok(result);
     } catch {
       return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
     }
