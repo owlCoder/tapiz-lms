@@ -39,7 +39,7 @@ export function SheetActionBar({
       >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
-      {/* TODO IMPLEMENT!!! ROTATE IKONICA NA DUGMICIMA SKLONI */}
+      {/* TODO IMPLEMENT!!! */}
       <Button 
         variant="ghost" 
         onClick={onTransfer} 
