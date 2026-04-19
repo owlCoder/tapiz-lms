@@ -11,11 +11,13 @@ import { Skeleton } from "../../components/ui/feedback/Skeleton";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import { Alert, QrCode } from "../../components/icons";
 import { QRCard } from "../../components/qr/QrCard";
+import { SESSION_TYPES, type SessionType } from "../../models/sessions/Session";
 
 export default function QRPage() {
   const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
+  const [sessionType, setSessionType]     = useState<SessionType>("Računarske vežbe");
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
 
@@ -27,7 +29,7 @@ export default function QRPage() {
     if (isNaN(num) || num < 1) { setError("Unesite validan broj termina"); return; }
     setLoading(true); setError(null);
     try {
-      const res = await sessionService.generate(subjectId, num);
+      const res = await sessionService.generate(subjectId, num, sessionType);
 
       qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
         ...prev.filter((q) => q.sessionNumber !== num),
@@ -35,7 +37,6 @@ export default function QRPage() {
       ]);
 
       qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
-
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -65,6 +66,18 @@ export default function QRPage() {
               onChange={(e) => setSessionNumber(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
             />
+          </div>
+          <div>
+            <p className="text-sm mb-1">Tip termina</p>
+            <select
+              className="input-field w-full"
+              value={sessionType}
+              onChange={(e) => setSessionType(e.target.value as SessionType)}
+            >
+              {SESSION_TYPES.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
           </div>
           {error && (
             <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2" style={{ animation: "var(--animate-shake)" }}>

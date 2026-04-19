@@ -36,7 +36,8 @@ type SubjectTab = "aktivni" | "neaktivni";
 export default function SubjectsPage() {
   const qc = useQueryClient();
   const { data: subjects = [], isLoading } = useMySubjects();
-  const { data: allStudents = [] } = useStudents();
+  const { data: studentsPage } = useStudents(1, 100);
+  const allStudents = studentsPage?.data ?? [];
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
 
   const activateSubject = useActivateSubject();

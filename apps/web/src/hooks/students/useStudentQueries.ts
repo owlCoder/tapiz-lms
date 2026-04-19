@@ -4,10 +4,10 @@ import { studentService } from "../../services/studentService";
 import type { Student } from "../../models/students/Student";
 import { qk } from "../queryKeys";
 
-export function useStudents(opts?: Partial<UseQueryOptions>) {
+export function useStudents(page = 1, limit = 50, opts?: Partial<UseQueryOptions>) {
   return useQuery({
-    queryKey: qk.students(),
-    queryFn: () => studentService.getAll().then((r) => r.data),
+    queryKey: [...qk.students(), page, limit],
+    queryFn: () => studentService.getAll(page, limit).then((r) => r.data),
     ...(opts as object),
   });
 }
@@ -24,10 +24,8 @@ export function useUpdateStudent() {
   return useMutation({
     mutationFn: ({ id, data }: { id: number; data: Partial<Student> }) =>
       studentService.update(id, data).then((r) => r.data),
-    onSuccess: (updated) => {
-      qc.setQueryData<Student[]>(qk.students(), (prev) =>
-        prev?.map((s) => (s.id === updated.id ? { ...s, ...updated } : s)),
-      );
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.students() });
     },
   });
 }

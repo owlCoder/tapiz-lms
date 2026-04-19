@@ -19,7 +19,9 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
       >
         <option value="">— Izaberite termin —</option>
         {sessions.map((s) => (
-          <option key={s.id} value={s.id}>Termin #{s.sessionNumber}</option>
+          <option key={s.id} value={s.id}>
+            Termin #{s.sessionNumber}{s.sessionType ? ` — ${s.sessionType}` : ""}
+          </option>
         ))}
       </select>
     </div>

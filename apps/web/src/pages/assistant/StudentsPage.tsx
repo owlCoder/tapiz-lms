@@ -17,13 +17,20 @@ import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { useToast } from "../../hooks/useToast";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
-import { Refresh, Users } from "../../components/icons";
+import { Refresh, Users, ChevronLeft, ChevronRight } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 
+const LIMIT = 50;
+
 export default function StudentsPage() {
   const qc = useQueryClient();
-  const { data: students = [], isLoading, isFetching } = useStudents();
+  const [page, setPage] = useState(1);
+  const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT);
+
+  const students = pageResult?.data ?? [];
+  const totalPages = pageResult?.totalPages ?? 1;
+  const total = pageResult?.total ?? 0;
 
   const updateStudent = useUpdateStudent();
   const resetPassword = useResetStudentPassword();
@@ -124,7 +131,7 @@ export default function StudentsPage() {
             <PageHeader
               title="Registrovani studenti"
               icon={<Users size={18} className="text-primary-600 mt-1" />}
-              subtitle={`${students.length} studenata ukupno`}
+              subtitle={`${total} studenata ukupno`}
               action={
                 <div className="flex items-center gap-2">
                   <Button
@@ -155,9 +162,30 @@ export default function StudentsPage() {
                 onEditRequest={setEditStudent}
               />
             )}
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between pt-2 px-1">
+                <button
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page === 1}
+                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 disabled:opacity-30 transition-colors"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <span className="text-xs text-primary-500/80">Strana {page} / {totalPages}</span>
+                <button
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={page >= totalPages}
+                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 disabled:opacity-30 transition-colors"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
           </>
         )}
       </div>
     </Layout>
   );
 }
+

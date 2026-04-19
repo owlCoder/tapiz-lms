@@ -44,7 +44,8 @@ export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) =>
       <div className="flex items-center justify-between mb-1">
         <div className="text-left">
           <p className="text-sm font-semibold text-gray-900">Termin #{data.sessionNumber}</p>
-          <p className="text-xs text-gray-400">ID sesije: {data.sessionId}</p>
+          <p className="text-xs text-gray-400">{data.sessionType ?? "—"}</p>
+          <p className="text-xs text-gray-300">ID sesije: {data.sessionId}</p>
         </div>
         <div className="text-right">
           <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />

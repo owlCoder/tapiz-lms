@@ -34,6 +34,7 @@ export default function AttendancesPage() {
 
   const [filterDate, setFilterDate]                     = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber]   = useState<number | null>(null);
+  const [filterSessionType, setFilterSessionType]       = useState<string>("");
 
   const { data: attendances = [], isLoading } = useAttendances(subjectId);
   const { data: sessions = [] }               = useSessions(subjectId);
@@ -45,6 +46,7 @@ export default function AttendancesPage() {
     setSearch("");
     setFilterDate("");
     setFilterSessionNumber(null);
+    setFilterSessionType("");
   };
 
   const handleManualAdd = async (studentId: number, sessionId: number) => {
@@ -125,9 +127,10 @@ export default function AttendancesPage() {
         if (attendanceDate !== filterDate) return false;
       }
       if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
+      if (filterSessionType && a.session.sessionType !== filterSessionType) return false;
       return true;
     });
-  }, [attendances, deferredSearch, filterDate, filterSessionNumber]);
+  }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType]);
 
   const sessionOptions = useMemo(() => sessions
     .map(s => s.sessionNumber)
@@ -135,8 +138,8 @@ export default function AttendancesPage() {
     .sort((a, b) => a - b),
   [sessions]);
 
-  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null;
-  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); };
+  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== "";
+  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(""); };
 
   return (
     <Layout>
@@ -187,6 +190,8 @@ export default function AttendancesPage() {
               filterSessionNumber={filterSessionNumber}
               onSessionNumberChange={setFilterSessionNumber}
               sessionOptions={sessionOptions}
+              filterSessionType={filterSessionType}
+              onSessionTypeChange={setFilterSessionType}
               hasActiveFilters={hasActiveFilters}
               onClearFilters={clearFilters}
             />

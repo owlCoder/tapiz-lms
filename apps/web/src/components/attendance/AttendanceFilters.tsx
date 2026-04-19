@@ -1,6 +1,7 @@
-// Filter bar for the attendances list: date picker and session-number selector.
+// Filter bar for the attendances list: date picker, session-number, and session-type selectors.
 import { Search, X } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
+import { SESSION_TYPES } from "../../models/sessions/Session";
 
 interface AttendanceFiltersProps {
   search: string;
@@ -10,6 +11,8 @@ interface AttendanceFiltersProps {
   filterSessionNumber: number | null;
   onSessionNumberChange: (val: number | null) => void;
   sessionOptions: number[];
+  filterSessionType: string;
+  onSessionTypeChange: (val: string) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
 }
@@ -22,6 +25,8 @@ export function AttendanceFilters({
   filterSessionNumber,
   onSessionNumberChange,
   sessionOptions,
+  filterSessionType,
+  onSessionTypeChange,
   hasActiveFilters,
   onClearFilters,
 }: AttendanceFiltersProps) {
@@ -54,6 +59,16 @@ export function AttendanceFilters({
         <option value="">Svi termini</option>
         {sessionOptions.map(num => (
           <option key={num} value={num}>Termin #{num}</option>
+        ))}
+      </select>
+      <select
+        className="input-field text-sm w-48"
+        value={filterSessionType}
+        onChange={(e) => onSessionTypeChange(e.target.value)}
+      >
+        <option value="">Svi tipovi</option>
+        {SESSION_TYPES.map((t) => (
+          <option key={t} value={t}>{t}</option>
         ))}
       </select>
       {hasActiveFilters && (

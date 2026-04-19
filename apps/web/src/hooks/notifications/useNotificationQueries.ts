@@ -3,10 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { notificationService } from "../../services/notificationService";
 import { qk } from "../queryKeys";
 
-export function useNotifications(isStudent = false) {
+export function useNotifications(isStudent = false, page = 1, limit = 50) {
   return useQuery({
-    queryKey: qk.notifications(),
-    queryFn: () => notificationService.getAll().then((r) => r.data),
+    queryKey: [...qk.notifications(), page, limit],
+    queryFn: () => notificationService.getAll(page, limit).then((r) => r.data),
     enabled: isStudent,
     staleTime: 30 * 1000,
     refetchInterval: isStudent ? 120 * 1000 : false,

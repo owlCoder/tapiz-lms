@@ -12,6 +12,7 @@ export interface Attendance {
   session: {
     id: number;
     sessionNumber: number;
+    sessionType: string;
   };
 }
 
@@ -21,5 +22,6 @@ export interface MyAttendance {
   session: {
     id: number;
     sessionNumber: number;
+    sessionType: string;
   };
 }

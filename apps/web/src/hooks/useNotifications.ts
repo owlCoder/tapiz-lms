@@ -8,20 +8,23 @@ import {
 import { notificationService } from "../services/notificationService";
 import { AppNotification } from "../models/notifications/AppNotification";
 import { useAuth } from "./useAuth";
+import type { PageResult } from "../types/pagination";
 
 export function useNotifications() {
   const { user } = useAuth();
   const isStudent = user?.role === "student";
   const qc = useQueryClient();
 
-  const { data: notifications = [], isLoading: loading } = useNotificationsQuery(isStudent);
+  const { data: pageResult, isLoading: loading } = useNotificationsQuery(isStudent);
+  const notifications: AppNotification[] = pageResult?.data ?? [];
   const { data: unreadCount = 0 }                        = useUnreadCount(isStudent);
 
   const markAllRead = async () => {
     try {
       await notificationService.markAllRead();
-      qc.setQueryData<AppNotification[]>(qk.notifications(), (prev) =>
-        prev?.map((n) => ({ ...n, isRead: true })),
+      qc.setQueryData<PageResult<AppNotification>>(
+        [...qk.notifications(), 1, 50],
+        (prev) => prev ? { ...prev, data: prev.data.map((n) => ({ ...n, isRead: true })) } : prev,
       );
       qc.setQueryData(qk.notifUnread(), 0);
     } catch { void 0; }
@@ -30,8 +33,9 @@ export function useNotifications() {
   const markOneRead = async (id: number) => {
     try {
       await notificationService.markOneRead(id);
-      qc.setQueryData<AppNotification[]>(qk.notifications(), (prev) =>
-        prev?.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
+      qc.setQueryData<PageResult<AppNotification>>(
+        [...qk.notifications(), 1, 50],
+        (prev) => prev ? { ...prev, data: prev.data.map((n) => (n.id === id ? { ...n, isRead: true } : n)) } : prev,
       );
       qc.setQueryData<number>(qk.notifUnread(), (prev) =>
         Math.max(0, (prev ?? 0) - 1),
