@@ -130,6 +130,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     student:        di.createStudentRouter(studentService),
     subject:        di.createSubjectRouter(subjectService),
     versionHistory: di.createSheetVersionRouter(sheetVersionService),
-    health: di.createHealthRouter(),
+    health:         di.createHealthRouter(),
   };
 }
