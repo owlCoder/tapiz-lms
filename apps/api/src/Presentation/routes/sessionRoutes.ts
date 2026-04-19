@@ -3,6 +3,14 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intQuery } from "../middleware/params";
 import { ISessionService } from "../../Domain/services/facades/ISesssionService";
+import { SessionType } from "../../types";
+
+const VALID_SESSION_TYPES: SessionType[] = [
+  "Predavanja",
+  "Računarske vežbe",
+  "Auditorne vežbe",
+  "Labaratorijske vežbe",
+];
 
 export function createSessionRouter(sessionService: ISessionService): Hono {
   const r = new Hono();
@@ -11,7 +19,14 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
   r.post("/generate", authenticate, authorize("assistant"), async (c) => {
     const { sessionNumber, subjectId, sessionType } = await c.req.json();
     if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.generateQR(c.get("user").sub, parseInt(subjectId), parseInt(sessionNumber), sessionType);
+    if (sessionType && !VALID_SESSION_TYPES.includes(sessionType as SessionType))
+      return sendError(c, `Neispravan tip termina. Dozvoljeno: ${VALID_SESSION_TYPES.join(", ")}`, 400);
+    const result = await svc.generateQR(
+      c.get("user").sub,
+      parseInt(subjectId),
+      parseInt(sessionNumber),
+      (sessionType as SessionType) ?? "Računarske vežbe",
+    );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

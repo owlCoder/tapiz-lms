@@ -47,12 +47,15 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
+    // Deactivate only the matching (number + type) combination — other types are untouched.
+    const deactivateResult = await this.sessionRepo.deactivateByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (!deactivateResult.ok) return deactivateResult;
 
     const token = uuidv4();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
-    const existingResult = await this.sessionRepo.findByNumberAndSubject(sessionNumber, subjectId);
+
+    // Look up by all three parts of the natural key.
+    const existingResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (!existingResult.ok) return existingResult;
 
     let session: Session;
@@ -77,11 +80,9 @@ export class SessionBaseService implements ISessionBaseService {
     const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber });
     const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
 
-    // Cache the freshly-encoded data URL; TTL matches token expiry.
-    // On regeneration the old key is simply overwritten with the new token's URL.
     try {
       await getValkeyClient().setex(qrCacheKey(session.id), QR_EXPIRY_SECONDS, qrDataUrl);
-    } catch { /* cache failure is non-fatal — client still gets the fresh URL */ }
+    } catch { /* cache failure is non-fatal */ }
 
     return Ok({
       sessionId: session.id,
@@ -110,17 +111,14 @@ export class SessionBaseService implements ISessionBaseService {
       const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
       if (secondsLeft <= 0) continue;
 
-      // Try the cache first — QR encoding is CPU-heavy and the payload
-      // hasn't changed since generateQR wrote it.
       let qrDataUrl: string | null = null;
       try {
         qrDataUrl = await redis.get(qrCacheKey(session.id));
-      } catch { /* cache error — fall through to re-encode */ }
+      } catch { /* fall through to re-encode */ }
 
       if (!qrDataUrl) {
         const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
         qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-        // Warm the cache for next call; use remaining TTL so it expires with the token.
         try {
           await redis.setex(qrCacheKey(session.id), secondsLeft, qrDataUrl);
         } catch { /* non-fatal */ }

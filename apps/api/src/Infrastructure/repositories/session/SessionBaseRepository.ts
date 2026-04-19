@@ -3,6 +3,7 @@ import { Session } from "../../../Domain/models/Session";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
+import { SessionType } from "../../../types";
 
 export class SessionBaseRepository implements ISessionBaseRepository {
   private readonly repo: Repository<Session>;
@@ -20,6 +21,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .andWhere("s.isActive = true")
         .andWhere("s.qrExpiresAt > NOW()")
         .orderBy("s.sessionNumber", "ASC")
+        .addOrderBy("s.sessionType", "ASC")
         .getMany();
       return Ok(sessions);
     } catch {
@@ -31,7 +33,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
     try {
       return Ok(await this.repo.find({
         where: { subject: { id: subjectId } },
-        order: { sessionNumber: "ASC" },
+        order: { sessionNumber: "ASC", sessionType: "ASC" },
         relations: ["subject"],
       }));
     } catch {
@@ -52,21 +54,44 @@ export class SessionBaseRepository implements ISessionBaseRepository {
     }
   }
 
-  async findByNumberAndSubject(sessionNumber: number, subjectId: number): Promise<Result<Session | null>> {
+  /**
+   * The natural key for a session is (sessionNumber, subject, sessionType).
+   * Scoping by all three prevents "Termin 1 Predavanja" from colliding with
+   * "Termin 1 Računarske vežbe".
+   */
+  async findByNumberSubjectAndType(
+    sessionNumber: number,
+    subjectId: number,
+    sessionType: SessionType,
+  ): Promise<Result<Session | null>> {
     try {
-      return Ok(await this.repo.findOne({ where: { sessionNumber, subject: { id: subjectId } }, relations: ["subject"] }));
+      return Ok(await this.repo.findOne({
+        where: { sessionNumber, sessionType, subject: { id: subjectId } },
+        relations: ["subject"],
+      }));
     } catch {
       return Err("Greška pri pretrazi termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async deactivateByNumberAndSubject(sessionNumber: number, subjectId: number): Promise<Result<void>> {
+  /**
+   * Deactivate only sessions matching all three parts of the natural key.
+   * Other session types with the same number are left untouched.
+   */
+  async deactivateByNumberSubjectAndType(
+    sessionNumber: number,
+    subjectId: number,
+    sessionType: SessionType,
+  ): Promise<Result<void>> {
     try {
       await this.repo
         .createQueryBuilder()
         .update(Session)
         .set({ isActive: false })
-        .where("sessionNumber = :sessionNumber AND subject_id = :subjectId", { sessionNumber, subjectId })
+        .where(
+          "sessionNumber = :sessionNumber AND subject_id = :subjectId AND sessionType = :sessionType",
+          { sessionNumber, subjectId, sessionType },
+        )
         .execute();
       return Ok(undefined);
     } catch {
