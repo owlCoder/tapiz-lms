@@ -44,7 +44,7 @@ export function AttendanceFilters({
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Pretraži studente..."
+            placeholder="Pretražite studente..."
             className="input-field pl-9 text-sm w-full"
           />
         </div>
