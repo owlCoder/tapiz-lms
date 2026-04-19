@@ -8,13 +8,13 @@ import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../.
 import { Button } from "../../components/ui/forms/Button";
 
 export default function RegisterPage() {
-  const [step, setStep]           = useState(0);
-  const [form, setForm]           = useState<RegisterForm>(defaultForm);
-  const [showPw, setShowPw]       = useState(false);
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState<RegisterForm>(defaultForm);
+  const [showPw, setShowPw] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [error, setError]         = useState("");
-  const [success, setSuccess]     = useState(false);
-  const [loading, setLoading]     = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
@@ -52,7 +52,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex">
-      {}
+      { }
       <div className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
         style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}>
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
@@ -85,18 +85,18 @@ export default function RegisterPage() {
         <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
       </div>
 
-      {}
+      { }
       <div className="flex-1 flex flex-col bg-white">
         <div className="h-0.5 bg-gray-100 w-full">
           <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-          <div className="lg:hidden mb-8 text-center">
-            <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl mb-3" style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-              <LogoMark />
-            </div>
-            <p className="text-sm font-semibold text-gray-900">Tapiz</p>
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-2">
+            <LogoMark size={50} />
           </div>
+          <p className="text-sm font-semibold text-gray-900">Tapiz</p>
+          <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
+          <br/>
           <div className="w-full max-w-100">
             <div className="mb-7">
               <div className="flex items-center gap-2 mb-4 lg:hidden">

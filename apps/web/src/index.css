@@ -830,7 +830,6 @@ html.dark {
 /* Make all selects look like .input-field */
 select {
   display: block;
-  padding: 0.5rem 2rem 0.5rem 0.75rem;
   background-color: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 0.5rem;

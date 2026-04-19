@@ -118,9 +118,8 @@ export default function LoginPage() {
           </div>
 
           {!twoFactorPending && <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3"
-              style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-              <LogoMark />
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
+              <LogoMark size={50} />
             </div>
             <p className="text-sm font-semibold text-gray-900">Tapiz</p>
             <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
