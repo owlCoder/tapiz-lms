@@ -69,7 +69,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
           <button
             onClick={() => copyLink(form.publicToken)}
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-600 bg-primary-50 hover:bg-zinc-100 rounded-lg transition-colors"
-            title="Kopiraj javni link"
+            title="Kopiranje javnog linka"
           >
             <Icon.Copy size={12} /> Link
           </button>

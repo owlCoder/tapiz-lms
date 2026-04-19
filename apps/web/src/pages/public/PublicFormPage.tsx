@@ -136,7 +136,7 @@ export default function PublicFormPage() {
                 <Icon.FormIcon size={16} className="text-white" />
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Evidentiraj · Forma</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz · Forma</p>
               </div>
             </div>
             <h1 className="text-xl font-bold text-gray-900">{form!.title}</h1>
@@ -225,7 +225,7 @@ export default function PublicFormPage() {
         </Button>
 
         <p className="text-center text-xs text-gray-300 pb-6">
-          Evidentiraj · FTN UNS
+          Tapiz · FTN UNS
         </p>
       </div>
     </div>

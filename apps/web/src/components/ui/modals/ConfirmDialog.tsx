@@ -32,7 +32,7 @@ export function ConfirmDialog({
       <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
       <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-sm" style={{ animation: "var(--animate-scale-in)" }}>
         {icon && (
-          <div className={`flex items-center justify-center w-12 h-12 rounded-xl mb-4 mx-auto ${danger ? "bg-red-50" : "bg-emerald-50"}`}>
+          <div className={`flex items-center justify-center w-12 h-12 rounded-xl mb-4 mx-auto ${danger ? "text-red-600 bg-red-50" : "bg-primary-50 text-primary-600"}`}>
             {icon}
           </div>
         )}

@@ -235,7 +235,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                           <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-50">
+                      <tbody className="divide-y divide-primary-50">
                         {scopedAtRisk.map((s) => {
                           const exceeded = s.remainingAllowed < 0;
                           const remaining = Math.max(0, s.remainingAllowed);

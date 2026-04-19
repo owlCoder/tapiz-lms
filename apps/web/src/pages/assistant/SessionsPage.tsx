@@ -234,7 +234,7 @@ export default function SessionsPage() {
                           <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Prisustvo</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-50/10">
+                      <tbody className="divide-y divide-primary-50">
                         {paginatedSessions.map((s) => {
                           const expired = new Date() > new Date(s.qrExpiresAt);
                           const active = s.isActive && !expired;

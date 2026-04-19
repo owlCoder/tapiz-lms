@@ -1,9 +1,7 @@
 // Table of registered students with edit and password-reset actions.
-
 import { memo } from "react";
 import { Edit, Refresh } from "../../components/icons";
 import { Pagination } from "../../components/shared/Pagination";
-import { Button } from "../../components/ui/forms/Button";
 import { Student } from "../../models/students/Student";
 import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
 
@@ -17,7 +15,7 @@ interface Props {
   pageSize: number;
   totalItems: number;
   onPageChange: (page: number) => void;
-  showPagination?: boolean; // Add optional prop
+  showPagination?: boolean; 
 }
 
 export const StudentTable = memo(function StudentTable({
@@ -39,20 +37,19 @@ export const StudentTable = memo(function StudentTable({
         <div className="grid grid-cols-2 gap-2 w-full">
           <button
             onClick={() => onEditRequest(student)}
-            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors"
+            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
           >
             <Edit size={14} />
             Izmena&nbsp;podataka
           </button>
-          <Button
-            variant="outline-primary"
+          <button
             onClick={() => onResetRequest(student)}
             disabled={resetting === student.id}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
           >
             <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
             Reset lozinke
-          </Button>
+          </button>
         </div>
       );
     }
@@ -60,7 +57,7 @@ export const StudentTable = memo(function StudentTable({
       <div className="flex flex-wrap items-center justify-end gap-2">
         <button
           onClick={() => onEditRequest(student)}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
         >
           <Edit size={14} />
           Izmena&nbsp;podataka
@@ -68,7 +65,7 @@ export const StudentTable = memo(function StudentTable({
         <button
           onClick={() => onResetRequest(student)}
           disabled={resetting === student.id}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
         >
           <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
           Reset lozinke
@@ -122,7 +119,7 @@ export const StudentTable = memo(function StudentTable({
               <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider">Akcije</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">
+          <tbody className="divide-y divide-primary-50">
             {students.map((s, idx) => (
               <tr
                 key={s.id}

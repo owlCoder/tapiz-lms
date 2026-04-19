@@ -174,13 +174,13 @@ export function SessionAttendancePanel({
 
           <SearchInput value={search} onChange={handleSearchChange} />
 
-          <div className="border border-gray-100 rounded-lg divide-y divide-gray-500/15">
+          <div className="border border-gray-100 rounded-lg divide-y divide-primary-50">
             {activeTab === "prisutni" ? (
               paginatedPresent.length === 0 ? (
                 <p className="text-sm text-gray-400 text-center py-6">Nema prisutnih studenata.</p>
               ) : (
                 <>
-                  <div className="divide-y divide-gray-500/15">
+                  <div className="divide-y divide-primary-50">
                     {paginatedPresent.map((student) => {
                       const attendance = getAttendanceForStudent(student.id);
                       return (
@@ -216,7 +216,7 @@ export function SessionAttendancePanel({
                   <p className="text-sm text-gray-400 text-center py-6">Svi studenti su prisutni.</p>
                 ) : (
                   <>
-                    <div className="divide-y divide-gray-500/15">
+                    <div className="divide-y divide-primary-50">
                       {paginatedAbsent.map((student) => (
                         <AbsentStudentItem
                           key={student.id}

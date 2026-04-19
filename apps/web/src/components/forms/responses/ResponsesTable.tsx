@@ -50,7 +50,7 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
               <th className="px-4 py-3 w-24" />
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">
+          <tbody className="divide-y divide-primary-50">
             {responses.map((r, i) => (
               <tr key={r.id} className="hover:bg-gray-50/60 transition-colors group">
                 <td className="px-4 py-3 text-xs text-gray-400 font-mono">{i + 1}</td>

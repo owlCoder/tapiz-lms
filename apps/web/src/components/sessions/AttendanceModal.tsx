@@ -126,7 +126,7 @@ export function AttendanceModal({
     datasets: [
       {
         data: [presentCount, absentCount],
-        backgroundColor: ["#10b981", "#ef4444"],
+        backgroundColor: ["#15803d", "#c2410c"],
         borderWidth: 0,
         cutout: "70%",
         borderRadius: 0,
@@ -261,7 +261,7 @@ export function AttendanceModal({
                     </div>
                   </div>
                 )}
-                <div className="border border-gray-100 rounded-xl divide-y divide-gray-50/10 overflow-hidden">
+                <div className="border border-gray-100 rounded-xl divide-y divide-primary-50 overflow-hidden">
                   {filteredAll.map((row) => (
                     <div key={row.key} className="flex items-center gap-3 px-3 py-2.5">
                       {row.kind === "prisutan" ? (
@@ -312,7 +312,7 @@ export function AttendanceModal({
                     </div>
                   </div>
                 )}
-                <div className="border border-gray-100 rounded-xl divide-y divide-gray-50/10 overflow-hidden">
+                <div className="border border-gray-100 rounded-xl divide-y divide-primary-50 overflow-hidden">
                   {filteredPresent.map((a) => (
                     <div key={a.id} className="flex items-center gap-3 px-3 py-2.5">
                       <CheckCircle size={14} className="text-emerald-500 shrink-0" />
@@ -363,7 +363,7 @@ export function AttendanceModal({
                     </div>
                   </div>
                 )}
-                <div className="border border-gray-100 rounded-xl divide-y divide-gray-50/10 overflow-hidden">
+                <div className="border border-gray-100 rounded-xl divide-y divide-primary-50 overflow-hidden">
                   {filteredAbsent.map((s) => (
                     <div key={s.id} className="flex items-center gap-3 px-3 py-2.5">
                       <X size={14} className="text-red-400 shrink-0" />

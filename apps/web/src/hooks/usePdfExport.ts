@@ -41,7 +41,7 @@ export function usePdfExport() {
       const filename = `statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
       await callPdfApi("stats", { stats, matrix, subject }, filename);
     } catch {
-      console.error("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
+      //
     }
   }, []);
 
@@ -61,7 +61,7 @@ export function usePdfExport() {
       const filename = `prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
       await callPdfApi("attendances", { attendances, subject }, filename);
     } catch {
-      console.error("Greška pri generisanju PDF-a. Proverite vezu sa PDF servisom.");
+      //
     }
   }, []);
 

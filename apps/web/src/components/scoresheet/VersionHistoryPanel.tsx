@@ -107,7 +107,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
           <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-gray-50">
+      <tbody className="divide-y divide-primary-50">
         {paginatedVersions.map((v, idx) => (
           <tr key={v.id} className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-all`}>
             <td className="px-4 py-3 font-medium text-gray-800 wrap-break-word">
@@ -131,10 +131,10 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   onClick={() => setConfirmDelete(v)}
                   disabled={deleting === v.id}
                   className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
-                  title="Obriši"
+                  title="Brisanje"
                 >
                   {deleting === v.id ? <Trash size={13} className="animate-spin" /> : <Trash size={13} />}
-                  <span className="hidden sm:inline">Obriši</span>
+                  <span className="hidden sm:inline">Brisanje</span>
                 </button>
               </div>
             </td>
@@ -246,9 +246,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
             variant="primary"
             onClick={handleSave}
             disabled={!label.trim() || saving}
-            className="px-3 py-2 rounded-lg text-xs font-medium transition-colors disabled:opacity-40 flex items-center gap-1.5"
+            className="rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
           >
-            {<Plus size={12} className={saving ? "animate-spin" : ""} />}
+            {<Plus size={14} className={saving ? "animate-spin" : "-mr-1"} />}
             Čuvanje
           </Button>
         </div>
@@ -305,7 +305,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
               Verzija <span className="font-medium text-gray-800">„{confirmDelete.label}”</span> će biti trajno obrisana.
             </>
           }
-          confirmLabel="Obriši"
+          confirmLabel="Brisanje"
           loading={deleting === confirmDelete.id}
           onConfirm={handleDelete}
           onCancel={() => setConfirmDelete(null)}

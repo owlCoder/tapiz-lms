@@ -15,7 +15,7 @@ export function EmptyResponses({ onCopyLink }: EmptyResponsesProps) {
       <p className="text-sm font-medium">Nema odgovora</p>
       <p className="text-xs mt-1 mb-4">Podelite javni link da biste prikupili odgovore.</p>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
-        Kopiraj javni link
+        Kopiranje javnog linka
       </Button>
     </div>
   );

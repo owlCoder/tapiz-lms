@@ -107,7 +107,7 @@ export default function StudentsPage() {
     <Layout>
       {confirmStudent && (
         <ConfirmDialog
-          title="Resetuj lozinku"
+          title="Resetovanje lozinke"
           description={
             <>
               Lozinka studenta{" "}
@@ -115,14 +115,14 @@ export default function StudentsPage() {
                 {confirmStudent.firstName} {confirmStudent.lastName}
               </span>{" "}
               biće resetovana na{" "}
-              <span className="font-mono font-medium text-gray-800">***REMOVED***</span>.
+              <span className="font-mono font-medium text-gray-800">{import.meta.env.VITE_DEFAULT_STUDENT_PASSWORD}</span>.
             </>
           }
           confirmLabel="Potvrdi reset"
           loading={resetPassword.isPending}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
-          icon={<Refresh size={22} className="text-emerald-600" />}
+          icon={<Refresh size={22} />}
         />
       )}
       {editStudent && (
@@ -155,7 +155,7 @@ export default function StudentsPage() {
                     loading={isFetching}
                     icon={<Refresh size={15} />}
                   >
-                    Osveži
+                    Osvežavanje
                   </Button>
                   <SearchInput
                     value={search}

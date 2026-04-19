@@ -58,7 +58,7 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
               onToggleSort={toggleSort}
             />
 
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-primary-50">
               {rows.length === 0 && (
                 <tr>
                   <td

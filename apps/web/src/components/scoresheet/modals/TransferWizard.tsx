@@ -41,7 +41,7 @@ export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl" style={{ animation: "var(--animate-scale-in)" }}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <div><h2 className="text-base font-semibold text-gray-900">Prenos poena</h2><p className="text-xs text-gray-400 mt-0.5">Kopiraj poene iz prethodne akademske godine</p></div>
+          <div><h2 className="text-base font-semibold text-gray-900">Prenos poena</h2><p className="text-xs text-gray-400 mt-0.5">Kopiranje poena iz prethodne akademske godine</p></div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"><X size={16} /></button>
         </div>
         <div className="p-6 space-y-5">

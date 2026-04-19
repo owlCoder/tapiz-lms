@@ -14,7 +14,7 @@ export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteF
 
   return (
     <ConfirmDialog
-      title="Obriši formu"
+      title="Brisanje forme"
       description={
         <>
           Da li ste sigurni da želite da obrišete formu?
@@ -22,7 +22,7 @@ export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteF
           Ova akcija je nepovratna.
         </>
       }
-      confirmLabel="Obriši"
+      confirmLabel="Brisanje"
       cancelLabel="Odustani"
       loading={loading}
       onConfirm={onConfirm}

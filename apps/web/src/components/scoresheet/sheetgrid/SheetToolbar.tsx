@@ -57,7 +57,7 @@ export function SheetToolbar({
         className="flex items-center gap-1.5 text-[11px] sm:text-xs px-2 py-1 rounded-full  shadow-md w-fit"
         title="Shift+Enter za prelazak u novi red"
       >
-        <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"
+        <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
         />
         <span className="sm:inline whitespace-nowrap">Preneti poeni</span>
       </div>
@@ -65,7 +65,7 @@ export function SheetToolbar({
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
           <span className="text-xs text-gray-400 flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse shrink-0" />Čuvanje...
+            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />Čuvanje...
           </span>
         )}
         {hiddenCount > 0 && (
@@ -81,19 +81,19 @@ export function SheetToolbar({
           onClick={onImportStudents}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
-          <UserPlus size={12} />Uvoz studenata
+          <UserPlus size={14} />Uvoz studenata
         </Button>
         <button
           onClick={onAddRow}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all"
         >
-          <Plus size={12} />Red
+          <Plus size={14} />Red
         </button>
         <button
           onClick={onAddCol}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all"
         >
-          <Plus size={12} />Kolona
+          <Plus size={14} />Kolona
         </button>
       </div>
     </div>

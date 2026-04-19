@@ -112,7 +112,7 @@ export const AttendanceTable = memo(function AttendanceTable({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-500/15">
+            <tbody className="divide-y divide-primary-50">
               {sorted.map((a) => (
                 <tr key={a.id} className="hover:bg-gray-50/70 transition-colors group">
                   <td className="px-4 py-3">
@@ -147,7 +147,7 @@ export const AttendanceTable = memo(function AttendanceTable({
                       disabled={deleting}
                       className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-all disabled:opacity-50"
                     >
-                      <X size={14} />
+                      <X size={16} className="mt-0.5" />
                       <span>Odsustvo</span>
                     </button>
                   </td>

@@ -55,17 +55,17 @@ const config: Config = {
       // Primary palette CSS variables
       addBase({
         ":root": {
-          "--color-primary-50":  "#f5f3ff",
-          "--color-primary-100": "#ede9fe",
-          "--color-primary-200": "#ddd6fe",
-          "--color-primary-300": "#c4b5fd",
-          "--color-primary-400": "#a78bfa",
-          "--color-primary-500": "#8b5cf6",
-          "--color-primary-600": "#7c3aed",
-          "--color-primary-700": "#6d28d9",
-          "--color-primary-800": "#5b21b6",
-          "--color-primary-900": "#4c1d95",
-          "--color-primary-950": "#2e1065",
+          "--color-primary-50":  "#faf7f2",
+          "--color-primary-100": "#f0e8d8",
+          "--color-primary-200": "#ddd0b0",
+          "--color-primary-300": "#c8b888",
+          "--color-primary-400": "#c0a870",
+          "--color-primary-500": "#a08040",
+          "--color-primary-600": "#7a5e28",
+          "--color-primary-700": "#603e18",
+          "--color-primary-800": "#503c14",
+          "--color-primary-900": "#38280c",
+          "--color-primary-950": "#200e04",
         },
       });
 

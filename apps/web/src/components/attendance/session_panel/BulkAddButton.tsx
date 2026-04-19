@@ -18,7 +18,7 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
         disabled={isLoading}
         className="flex items-center gap-1.5 text-xs font-medium  px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
-        {<Plus size={12} className={isLoading ? "animate-spin" : ""} />}
+        {<Plus size={16} className={isLoading ? "animate-spin" : ""} />}
         <span>Upis prisustva za {count} studenata</span>
       </Button>
     </div>

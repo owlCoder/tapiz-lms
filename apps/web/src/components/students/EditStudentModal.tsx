@@ -74,7 +74,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             <Edit size={18} className="text-primary-600" />
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900">Izmeni podatke studenta</h3>
+            <h3 className="text-base font-semibold text-gray-900">Izmena podataka studenta</h3>
             <p className="text-xs text-gray-400 mt-0.5">
               {student.lastName} {student.firstName}
             </p>
@@ -184,11 +184,11 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
 
         {}
         <div className="flex gap-2 mt-5">
-          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={14} />}>
+          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={16} />}>
             Odustani
           </Button>
-          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={14} />}>
-            Sačuvaj&nbsp;izmene
+          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={16} />}>
+            Čuvanje&nbsp;izmena
           </Button>
         </div>
       </div>

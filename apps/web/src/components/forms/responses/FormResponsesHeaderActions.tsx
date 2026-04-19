@@ -27,7 +27,7 @@ export function FormResponsesHeaderActions({
         Nazad
       </Button>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
-        Kopiraj link
+        Kopiranje linka
       </Button>
       {hasResponses && (
         <>

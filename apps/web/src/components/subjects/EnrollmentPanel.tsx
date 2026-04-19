@@ -3,7 +3,6 @@ import { useState, useMemo } from "react";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { Pagination } from "../shared/Pagination";
 import { UserPlus, UserMinus, UserCheck } from "../icons";
-import { useTheme } from "../../hooks/useTheme";
 import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { smerStyle } from "../../config/smerConfig";
@@ -109,7 +108,6 @@ export function EnrollmentPanel({
   const [enrolledYearFilter, setEnrolledYearFilter] = useState<Set<number>>(new Set());
   const [batchLoading, setBatchLoading] = useState(false);
   const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
-  const { theme } = useTheme();
 
   const sortedAvailableStudents = useMemo(
     () => [...availableStudents].sort((a, b) => a.indexNumber - b.indexNumber),
@@ -211,8 +209,6 @@ export function EnrollmentPanel({
     finally { setBatchUnenrollLoading(false); }
   };
 
-  const dividerClass = `divide-y ${theme === "dark" ? "divide-gray-700" : "divide-gray-200"}`;
-
   return (
     <div className="space-y-4">
       {}
@@ -268,7 +264,7 @@ export function EnrollmentPanel({
           </p>
         ) : (
           <>
-            <div className={dividerClass}>
+            <div className="divide-y divide-primary-50">
               {availablePageStudents.map((s) => {
                 const { bg, text } = smerStyle(s.smer);
                 return (
@@ -351,7 +347,7 @@ export function EnrollmentPanel({
           </p>
         ) : (
           <>
-            <div className={dividerClass}>
+            <div className="divide-y divide-primary-50">
               {enrolledPageStudents.map((ss) => {
                 const { bg, text } = smerStyle(ss.student.smer);
                 return (

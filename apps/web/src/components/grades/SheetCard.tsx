@@ -1,6 +1,6 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useStudentSheetView } from "../../hooks/useQueries";
-import { Check, NumberIcon, TextIcon, FormulaIcon, Table } from "../icons";
+import { NumberIcon, TextIcon, FormulaIcon, Table } from "../icons";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { ScoreBar } from "./ScoreBar";
 
@@ -40,8 +40,8 @@ export function SheetCard({ sheetId }: SheetCardProps) {
           <p className="text-xs text-gray-400">{sheet.academicYear}</p>
         </div>
         {row ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-            <Check size={11} /> Evidentirani poeni
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 bg-primary-50 px-3 py-1 rounded-full">
+            Evidentirani poeni
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">

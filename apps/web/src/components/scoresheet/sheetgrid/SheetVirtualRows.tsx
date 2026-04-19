@@ -52,7 +52,7 @@ export function SheetVirtualRows({
                 {row.transferredFromYear && (
                   <span
                     title={`Poeni preneti iz ${row.transferredFromYear}`}
-                    className="w-2 h-2 rounded-full bg-amber-400 shrink-0"
+                    className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
                   />
                 )}
                 <span className="text-xs font-medium text-gray-800 truncate">

@@ -157,7 +157,7 @@ export default function ScanPage() {
         >
           {scanState !== "scanning" ? (
             <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>
-              {scanState === "error" ? "Pokušaj ponovo" : "Pokreni kameru"}
+              {scanState === "error" ? "Pokušajte ponovo" : "Pokretanje kamere"}
             </Button>
           ) : (
             <Button

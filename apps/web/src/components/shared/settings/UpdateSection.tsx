@@ -71,7 +71,7 @@ export function UpdateCheckPage() {
               {status === "checking" &&
                 "Provera servera za najnoviju verziju..."}
               {status === "success" &&
-                "Već koristite poslednju dostupnu verziju Evidentiraj"}
+                "Već koristite poslednju dostupnu verziju Tapiz"}
             </p>
 
             {}

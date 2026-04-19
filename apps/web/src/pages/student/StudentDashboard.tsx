@@ -209,7 +209,7 @@ export default function StudentDashboard() {
               {filteredAttendances.length === 0 ? (
                 <p className="text-sm text-center py-4">Nemate evidentiranih prisustva{sessionTypeFilter ? ` za ${sessionTypeFilter}` : ""}.</p>
               ) : (
-                <div className="divide-y divide-gray-500/30">
+                <div className="divide-y divide-primary-50">
                   {[...filteredAttendances]
                     .sort((a, b) => b.session.sessionNumber - a.session.sessionNumber)
                     .map((a, i) => (

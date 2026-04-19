@@ -1,6 +1,8 @@
 // Inline form for creating or editing a subject's name, code, and absence threshold.
 import { Check, X } from "../icons";
+import { SectionTitle } from "../shared/SectionTitle";
 import { Button } from "../ui/forms/Button";
+import { Edit } from '../icons/ActionIcons';
 
 interface Props {
   mode: "create" | "edit";
@@ -18,9 +20,11 @@ interface Props {
 export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNameChange, onCodeChange, onThresholdChange, onSubmit, onCancel }: Props) {
   return (
     <div className="card border-2 border-primary-200">
-      <h3 className="text-sm font-semibold text-gray-800 mb-3">
-        {mode === "edit" ? "Izmeni predmet" : "Novi predmet"}
-      </h3>
+      <SectionTitle><span className="flex items-center gap-1.5">
+        {mode === "edit" ? <><Edit /> Izmena predmeta</> : <> Novi predmet</>}</span></SectionTitle>
+      <p className="text-xs text-primary-600 mb-4">
+        Potrebno je uneti sve potrebne podatke za željeni predmet
+      </p>
       <div className="grid sm:grid-cols-3 gap-3">
         <div>
           <label className="label">Naziv predmeta</label>
@@ -54,7 +58,7 @@ export function SubjectForm({ mode, name, code, absenceThreshold, loading, onNam
           loading={loading}
           icon={<Check size={14} />}
         >
-          {mode === "edit" ? "Sačuvaj izmene" : "Kreiraj predmet"}
+          {mode === "edit" ? "Čuvanje izmena" : "Kreiranje predmeta"}
         </Button>
         <Button variant="secondary" onClick={onCancel} icon={<X size={14} />}>
           Odustani

@@ -246,7 +246,7 @@ export function AboutSection() {
 
           <ReleaseBlock version="v1.1.0" date="januar 2026.">
             <li>
-              <strong>Prva stabilna verzija</strong> – Zvanično pokretanje aplikacije Evidentiraj.
+              <strong>Prva stabilna verzija</strong> – Zvanično pokretanje aplikacije Tapiz.
             </li>
             <li>
               <strong>Prijava i registracija</strong> – Podrška za studente i asistente.

@@ -59,15 +59,6 @@ export default function QRPage() {
             <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="w-full" />
           </div>
           <div>
-            <p className="text-sm mb-1">Broj termina</p>
-            <input
-              type="number" min="1" className="input-field" placeholder="npr. 1, 2, 3..."
-              value={sessionNumber}
-              onChange={(e) => setSessionNumber(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
-            />
-          </div>
-          <div>
             <p className="text-sm mb-1">Tip termina</p>
             <select
               className="input-field w-full"
@@ -78,6 +69,15 @@ export default function QRPage() {
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
+          </div>
+          <div>
+            <p className="text-sm mb-1">Broj termina</p>
+            <input
+              type="number" min="1" className="input-field" placeholder="npr. 1, 2, 3..."
+              value={sessionNumber}
+              onChange={(e) => setSessionNumber(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
+            />
           </div>
           {error && (
             <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2" style={{ animation: "var(--animate-shake)" }}>

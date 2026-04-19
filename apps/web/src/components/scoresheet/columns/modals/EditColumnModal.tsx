@@ -103,9 +103,9 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             fullWidth
             disabled={!isValid}
             onClick={handleSave}
-            icon={<Check size={14} />}
+            icon={<Check size={16} />}
           >
-            Sačuvaj izmene
+            Čuvanje izmena
           </Button>
         </div>
       </div>

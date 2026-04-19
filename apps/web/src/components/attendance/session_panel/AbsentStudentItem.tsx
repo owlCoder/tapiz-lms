@@ -23,7 +23,7 @@ export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: Absen
         disabled={isLoading || disabled}
         className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
-        {<Plus size={12} className={isLoading ? "animate-spin" : ""} />}
+        {<Plus size={14} className={isLoading ? "animate-spin" : "mt-0.5"} />}
         <span>Prisustvo</span>
       </button>
     </div>
