@@ -64,18 +64,17 @@ export default function StatsPage() {
     return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
   }
 
-  // Get session numbers and IDs of the selected type
+  // Get session IDs of the selected type
   const filteredSessions = sessions.filter(s => s.sessionType === sessionTypeFilter);
-  const filteredSessionNumbers = filteredSessions.map(s => s.sessionNumber);
   const filteredSessionIds = filteredSessions.map(s => s.id);
 
-  if (filteredSessionNumbers.length === 0) {
+  if (filteredSessionIds.length === 0) {
     return { filteredStats: null, filteredMatrix: null };
   }
 
-  // 1. Filter perSession stats by sessionNumber
+  // 1. Filter perSession stats by sessionId (not sessionNumber — numbers repeat across types!)
   const filteredPerSession = statsRaw.perSession.filter(s =>
-    filteredSessionNumbers.includes(Number(s.sessionNumber))
+    filteredSessionIds.includes(Number(s.sessionId))
   );
 
   // 2. Recalculate perStudent counts using matrix rows (match by indexNumber)
