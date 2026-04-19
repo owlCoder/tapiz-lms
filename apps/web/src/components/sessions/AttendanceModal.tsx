@@ -164,11 +164,11 @@ export function AttendanceModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center max-h-[80vh] sm:max-h-[90vh] bg-black/40 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
-        className="bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col max-h-[90vh]"
+        className="bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col max-h-[80vh]"
         style={{ animation: "var(--animate-scale-in)" }}
       >
         {/* Header */}
