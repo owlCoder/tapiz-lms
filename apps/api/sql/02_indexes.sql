@@ -116,3 +116,7 @@ CREATE INDEX idx_form_questions_form
 -- FormResponseService queries responses by form_id
 CREATE INDEX idx_form_responses_form
   ON form_responses (form_id);
+
+CREATE INDEX idx_sessions_qr_token ON sessions ("qrToken");
+CREATE INDEX idx_sessions_subject_number ON sessions (subject_id, "sessionNumber");
+CREATE INDEX idx_sessions_active_expires ON sessions (subject_id, "isActive", "qrExpiresAt") WHERE "isActive" = TRUE;

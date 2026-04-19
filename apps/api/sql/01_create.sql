@@ -59,6 +59,7 @@ CREATE TABLE sessions (
   "qrToken"        VARCHAR(255)  NOT NULL,
   "qrExpiresAt"    TIMESTAMPTZ   NOT NULL,
   "isActive"       BOOLEAN       NOT NULL DEFAULT TRUE,
+  "sessionType"    VARCHAR(50)   NOT NULL DEFAULT 'Računarske vežbe',
   "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   subject_id       INTEGER       NOT NULL REFERENCES subjects(id)
 );

@@ -3,18 +3,12 @@ import { Result, Err, Ok } from "../../../../core/Result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import { ITwoFactorService, TwoFaIdentity } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
+import { ITwoFactorService } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
 import { generateCode } from "../../../../helpers/twofa/GenerateSixDigitCodeHelper";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { TwoFaEntry, TwoFaIdentity } from "../../../../types";
 
 const TWO_FA_TTL = 15 * 60; // 15 minutes in seconds
-
-/** Stored value shape: { code, id, role } */
-interface TwoFaEntry {
-  code: string;
-  id: number;
-  role: "assistant" | "student";
-}
 
 export class TwoFactorService implements ITwoFactorService {
   constructor(

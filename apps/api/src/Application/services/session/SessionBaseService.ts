@@ -5,12 +5,20 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { v7 as uuidv7 } from "uuid";
+import { v4 as uuidv4 } from "uuid";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { SessionType } from "../../../types";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
+
+const VALID_SESSION_TYPES: SessionType[] = [
+  "Predavanja",
+  "Računarske vežbe",
+  "Auditorne vežbe",
+  "Labaratorijske vežbe",
+];
 
 /** Valkey key for a cached QR data-URL. TTL matches the QR token expiry. */
 const qrCacheKey = (sessionId: number) => `session:qr:${sessionId}`;
@@ -22,9 +30,17 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
-  async generateQR(assistantId: number, subjectId: number, sessionNumber: number): Promise<Result<QRGenerateResult>> {
+  async generateQR(
+    assistantId: number,
+    subjectId: number,
+    sessionNumber: number,
+    sessionType: SessionType = "Računarske vežbe",
+  ): Promise<Result<QRGenerateResult>> {
     if (isNaN(sessionNumber) || sessionNumber < 1)
       return Err("Unesite validan broj termina", StatusByCode[ErrorCode.VALIDATION]);
+    if (!VALID_SESSION_TYPES.includes(sessionType))
+      return Err("Neispravan tip termina", StatusByCode[ErrorCode.VALIDATION]);
+
     const subjectResult = await this.subjectBaseRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -34,7 +50,7 @@ export class SessionBaseService implements ISessionBaseService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberAndSubject(sessionNumber, subjectId);
     if (!deactivateResult.ok) return deactivateResult;
 
-    const token = uuidv7();
+    const token = uuidv4();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
     const existingResult = await this.sessionRepo.findByNumberAndSubject(sessionNumber, subjectId);
     if (!existingResult.ok) return existingResult;
@@ -45,12 +61,14 @@ export class SessionBaseService implements ISessionBaseService {
       existing.qrToken = token;
       existing.qrExpiresAt = expiresAt;
       existing.isActive = true;
+      existing.sessionType = sessionType;
       const updateResult = await this.sessionRepo.update(existing);
       if (!updateResult.ok) return updateResult;
       session = updateResult.value;
     } else {
       const saveResult = await this.sessionRepo.save({
-        sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true, subject: subjectResult.value,
+        sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true,
+        sessionType, subject: subjectResult.value,
       });
       if (!saveResult.ok) return saveResult;
       session = saveResult.value;
@@ -65,7 +83,14 @@ export class SessionBaseService implements ISessionBaseService {
       await getValkeyClient().setex(qrCacheKey(session.id), QR_EXPIRY_SECONDS, qrDataUrl);
     } catch { /* cache failure is non-fatal — client still gets the fresh URL */ }
 
-    return Ok({ sessionId: session.id, sessionNumber, qrDataUrl, expiresAt: expiresAt.toISOString(), expiresInSeconds: QR_EXPIRY_SECONDS });
+    return Ok({
+      sessionId: session.id,
+      sessionNumber,
+      sessionType: session.sessionType,
+      qrDataUrl,
+      expiresAt: expiresAt.toISOString(),
+      expiresInSeconds: QR_EXPIRY_SECONDS,
+    });
   }
 
   async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
@@ -101,7 +126,14 @@ export class SessionBaseService implements ISessionBaseService {
         } catch { /* non-fatal */ }
       }
 
-      results.push({ sessionId: session.id, sessionNumber: session.sessionNumber, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
+      results.push({
+        sessionId: session.id,
+        sessionNumber: session.sessionNumber,
+        sessionType: session.sessionType,
+        qrDataUrl,
+        expiresAt: session.qrExpiresAt.toISOString(),
+        expiresInSeconds: secondsLeft,
+      });
     }
     return Ok(results);
   }

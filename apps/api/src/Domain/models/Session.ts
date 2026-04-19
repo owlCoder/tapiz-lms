@@ -4,6 +4,7 @@ import {
 } from "typeorm";
 import { Attendance } from "./Attendance";
 import { Subject } from "./Subject";
+import { SessionType } from "../../types";
 
 @Entity("sessions")
 @Index("idx_sessions_qr_token", ["qrToken"])
@@ -24,6 +25,9 @@ export class Session {
 
   @Column({ default: true })
   isActive!: boolean;
+
+  @Column({type: "varchar", length: 50, default: "Računarske vežbe" })
+  sessionType!: SessionType;
 
   @CreateDateColumn()
   createdAt!: Date;

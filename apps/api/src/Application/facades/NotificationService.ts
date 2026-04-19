@@ -2,23 +2,28 @@ import { INotificationService } from "../../Domain/services/facades/INotificatio
 import { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import { Result } from "../../core/Result";
 import { Notification } from "../../Domain/models/Notification";
+import { PageQuery, PageResult } from "../../core/pagination";
 
 export class NotificationServiceFacade implements INotificationService {
   constructor(private readonly baseService: INotificationBaseService) {}
 
-  async getAll(studentId: number): Promise<Result<Notification[]>> {
+  getAll(studentId: number): Promise<Result<Notification[]>> {
     return this.baseService.getAll(studentId);
   }
 
-  async getUnreadCount(studentId: number): Promise<Result<number>> {
+  getAllPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
+    return this.baseService.getAllPaged(studentId, query);
+  }
+
+  getUnreadCount(studentId: number): Promise<Result<number>> {
     return this.baseService.getUnreadCount(studentId);
   }
 
-  async markAllRead(studentId: number): Promise<Result<void>> {
+  markAllRead(studentId: number): Promise<Result<void>> {
     return this.baseService.markAllRead(studentId);
   }
 
-  async markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
+  markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
     return this.baseService.markOneRead(notificationId, studentId);
   }
 }

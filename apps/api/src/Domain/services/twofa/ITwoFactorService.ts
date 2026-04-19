@@ -1,4 +1,4 @@
-import { Result } from "../../../../core/Result";
+import { Result } from "../../../core/Result";
 
 /** Resolved user identity stored in Valkey alongside the 2FA code. */
 export interface TwoFaIdentity {

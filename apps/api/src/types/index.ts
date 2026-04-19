@@ -9,3 +9,20 @@ export interface JwtPayload {
   iat?: number;
   exp?: number;
 }
+
+export interface TwoFaEntry {
+  code: string;
+  id: number;
+  role: "assistant" | "student";
+}
+
+export interface TwoFaIdentity {
+  id: number;
+  role: "assistant" | "student";
+}
+
+export type SessionType =
+  | "Predavanja"
+  | "Računarske vežbe"
+  | "Auditorne vežbe"
+  | "Labaratorijske vežbe";

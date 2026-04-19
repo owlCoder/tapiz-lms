@@ -9,9 +9,9 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
   const svc = sessionService;
 
   r.post("/generate", authenticate, authorize("assistant"), async (c) => {
-    const { sessionNumber, subjectId } = await c.req.json();
+    const { sessionNumber, subjectId, sessionType } = await c.req.json();
     if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    const result = await svc.generateQR(c.get("user").sub, parseInt(subjectId), parseInt(sessionNumber));
+    const result = await svc.generateQR(c.get("user").sub, parseInt(subjectId), parseInt(sessionNumber), sessionType);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
