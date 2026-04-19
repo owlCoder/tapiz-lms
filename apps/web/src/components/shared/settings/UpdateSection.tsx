@@ -3,9 +3,9 @@ import { useState, useCallback } from "react";
 import { Book, CheckCircle, Eye, Info, RefreshCw, Shield } from "../../icons";
 import { Card } from "./AccountSection";
 
-const APP_VERSION = "3.1.1";
-const RELEASE_DATE = "16.04.2026";
-const RELEASE_NAME = "A/B";
+const APP_VERSION = "4.0.1";
+const RELEASE_DATE = "20.04.2026";
+const RELEASE_NAME = "RC.12";
 
 const LATEST_FEATURES = [
   { icon: Eye, text: "Migracija na Hono backend" },
