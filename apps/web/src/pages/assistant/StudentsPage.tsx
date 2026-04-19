@@ -28,6 +28,7 @@ export default function StudentsPage() {
   const [page, setPage] = useState(1);
   const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const students = pageResult?.data ?? [];
   const totalPages = pageResult?.totalPages ?? 1;
   const total = pageResult?.total ?? 0;

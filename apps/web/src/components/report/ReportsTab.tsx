@@ -1,11 +1,12 @@
 // Tab content rendering weekly and monthly attendance report cards.
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Button } from "../ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { reportService } from "../../services/reportService";
 import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../icons";
+import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../constants/SessionTypes";
 
 type Period = "weekly" | "monthly";
 
@@ -15,12 +16,14 @@ export function ReportsTab() {
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
+  const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
 
   const load = useCallback(async (p: Period) => {
     setLoading(true);
     setLoaded(false);
     setReports([]);
     setExpandedIds(new Set());
+    setSessionTypeFilter(null);
     try {
       const res = p === "weekly" ? await reportService.getWeekly() : await reportService.getMonthly();
       setReports(res.data.reports);
@@ -48,7 +51,32 @@ export function ReportsTab() {
     });
   };
 
-  const totalAtRisk = reports.reduce((s, r) => s + r.studentsAtRisk.length, 0);
+  // Collect all session types that appear across all reports
+  const availableSessionTypes = useMemo(() => {
+    const types = new Set<SessionType>();
+    reports.forEach((r) =>
+      r.sessionAttendance.forEach((s) => {
+        if (s.sessionType) types.add(s.sessionType as SessionType);
+      })
+    );
+    return types;
+  }, [reports]);
+
+  // Filter reports and their sessionAttendance by the selected session type
+  const filteredReports = useMemo(() => {
+    if (!sessionTypeFilter) return reports;
+    return reports
+      .map((r) => ({
+        ...r,
+        sessionAttendance: r.sessionAttendance.filter(
+          (s) => s.sessionType === sessionTypeFilter
+        ),
+        lowestSessions: r.lowestSessions, // keep as-is; filtered display handled in card
+      }))
+      .filter((r) => r.sessionAttendance.length > 0);
+  }, [reports, sessionTypeFilter]);
+
+  const totalAtRisk = filteredReports.reduce((s, r) => s + r.studentsAtRisk.length, 0);
 
   if (!loaded && !loading) {
     return (
@@ -107,6 +135,38 @@ export function ReportsTab() {
         </Button>
       </div>
 
+      {/* Session type filter – only shown when there are multiple types */}
+      {availableSessionTypes.size > 1 && (
+        <div className="flex flex-wrap gap-2 items-center">
+          <span className="text-xs text-gray-400 font-medium shrink-0">Tip termina:</span>
+          <button
+            onClick={() => setSessionTypeFilter(null)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              sessionTypeFilter === null
+                ? "bg-gray-900 text-white"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            Svi vidovi
+          </button>
+          {ALL_SESSION_TYPES.filter((t) => availableSessionTypes.has(t)).map((t) => {
+            const isActive = sessionTypeFilter === t;
+            const cls = isActive
+              ? TYPE_ACTIVE_COLORS[t] ?? "bg-gray-200 text-gray-800 ring-1 ring-gray-400"
+              : (TYPE_COLORS[t] ?? "bg-gray-100 text-gray-600") + " opacity-70 hover:opacity-100";
+            return (
+              <button
+                key={t}
+                onClick={() => setSessionTypeFilter(isActive ? null : t)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${cls}`}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {totalAtRisk > 0 && (
         <div className="flex items-start gap-3 px-4 py-3.5 bg-amber-50 border border-amber-200 rounded-2xl">
           <Alert size={18} className="shrink-0 mt-0.5 text-amber-500" />
@@ -119,24 +179,39 @@ export function ReportsTab() {
         </div>
       )}
 
-      {reports.length === 0 ? (
+      {filteredReports.length === 0 ? (
         <div className="card text-center py-12 text-gray-400">
-          <p>Nemate predmeta za ovaj period.</p>
+          <p>
+            {sessionTypeFilter
+              ? `Nema podataka za tip termina „${sessionTypeFilter}".`
+              : "Nemate predmeta za ovaj period."}
+          </p>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between">
+            {sessionTypeFilter && (
+              <span className="text-xs text-gray-400">
+                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za „{sessionTypeFilter}"
+              </span>
+            )}
             <button
               onClick={() =>
-                setExpandedIds(expandedIds.size === reports.length ? new Set() : new Set(reports.map((r) => r.subjectId)))
+                setExpandedIds(expandedIds.size === filteredReports.length ? new Set() : new Set(filteredReports.map((r) => r.subjectId)))
               }
-              className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors"
+              className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors ml-auto"
             >
-              {expandedIds.size === reports.length ? "Skupi sve" : "Proširi sve"}
+              {expandedIds.size === filteredReports.length ? "Skupi sve" : "Proširi sve"}
             </button>
           </div>
-          {reports.map((r) => (
-            <SubjectReportCard key={r.subjectId} report={r} expanded={expandedIds.has(r.subjectId)} onToggle={() => toggleExpand(r.subjectId)} />
+          {filteredReports.map((r) => (
+            <SubjectReportCard
+              key={r.subjectId}
+              report={r}
+              expanded={expandedIds.has(r.subjectId)}
+              onToggle={() => toggleExpand(r.subjectId)}
+              activeSessionType={sessionTypeFilter}
+            />
           ))}
         </div>
       )}

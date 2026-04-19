@@ -4,17 +4,28 @@ import { X, Info, Calendar } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 import { SessionType } from "../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
+import { Pagination } from "../shared/Pagination";
 
 interface AttendanceTableProps {
   attendances: Attendance[];
   onDeleteClick: (att: Attendance) => void;
   deleting?: boolean;
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  totalItems: number;
+  pageSize: number;
 }
 
 export const AttendanceTable = memo(function AttendanceTable({
   attendances,
   onDeleteClick,
   deleting = false,
+  page,
+  totalPages,
+  onPageChange,
+  totalItems,
+  pageSize,
 }: AttendanceTableProps) {
   if (attendances.length === 0) {
     return (
@@ -97,6 +108,15 @@ export const AttendanceTable = memo(function AttendanceTable({
             </tbody>
           </table>
         </div>
+        <div className="px-4 pb-2">
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onChange={onPageChange}
+            totalItems={totalItems}
+            pageSize={pageSize}
+          />
+        </div>
       </div>
 
       {/* Mobile card view */}
@@ -146,6 +166,13 @@ export const AttendanceTable = memo(function AttendanceTable({
             </button>
           </div>
         ))}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onChange={onPageChange}
+          totalItems={totalItems}
+          pageSize={pageSize}
+        />
       </div>
     </div>
   );

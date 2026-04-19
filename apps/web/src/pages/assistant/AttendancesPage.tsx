@@ -21,6 +21,8 @@ import { AttendanceTable } from "../../components/attendance/SessionAttendanceTa
 import { CheckSquare, Pdf, Trash } from "../../components/icons";
 import { SessionType } from "../../constants/SessionTypes";
 
+const ATTENDANCE_PER_PAGE = 15;
+
 export default function AttendancesPage() {
   "use no memo";
   const qc = useQueryClient();
@@ -32,6 +34,7 @@ export default function AttendancesPage() {
   const [exporting, setExporting] = useState(false);
   const { toast, showToast } = useToast();
   const { exportAttendances } = usePdfExport();
+  const [attendancePage, setAttendancePage] = useState(1);
 
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
@@ -48,6 +51,7 @@ export default function AttendancesPage() {
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
+    setAttendancePage(1);
   };
 
   // Compute available session types from sessions
@@ -144,7 +148,19 @@ export default function AttendancesPage() {
     [sessions]);
 
   const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null;
-  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); };
+  const clearFilters = () => {
+    setSearch("");
+    setFilterDate("");
+    setFilterSessionNumber(null);
+    setFilterSessionType(null);
+    setAttendancePage(1);
+  };
+
+  const totalAttendancePages = Math.max(1, Math.ceil(filtered.length / ATTENDANCE_PER_PAGE));
+  const paginatedAttendances = filtered.slice(
+    (attendancePage - 1) * ATTENDANCE_PER_PAGE,
+    attendancePage * ATTENDANCE_PER_PAGE
+  );
 
   return (
     <Layout>
@@ -191,14 +207,14 @@ export default function AttendancesPage() {
             <div className="flex-1 min-w-0">
               <AttendanceFilters
                 search={search}
-                onSearchChange={setSearch}
+                onSearchChange={(v) => { setSearch(v); setAttendancePage(1); }}
                 filterDate={filterDate}
-                onDateChange={setFilterDate}
+                onDateChange={(v) => { setFilterDate(v); setAttendancePage(1); }}
                 filterSessionNumber={filterSessionNumber}
-                onSessionNumberChange={setFilterSessionNumber}
+                onSessionNumberChange={(v) => { setFilterSessionNumber(v); setAttendancePage(1); }}
                 sessionOptions={sessionOptions}
                 filterSessionType={filterSessionType}
-                onSessionTypeChange={setFilterSessionType}
+                onSessionTypeChange={(v) => { setFilterSessionType(v); setAttendancePage(1); }}
                 availableSessionTypes={availableSessionTypes}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
@@ -230,9 +246,14 @@ export default function AttendancesPage() {
           <EmptyState message="Nema evidentiranih prisustva." />
         ) : (
           <AttendanceTable
-            attendances={filtered}
+            attendances={paginatedAttendances}
             onDeleteClick={setConfirmDelete}
             deleting={deleting}
+            page={attendancePage}
+            totalPages={totalAttendancePages}
+            onPageChange={setAttendancePage}
+            totalItems={filtered.length}
+            pageSize={ATTENDANCE_PER_PAGE}
           />
         )}
       </div>

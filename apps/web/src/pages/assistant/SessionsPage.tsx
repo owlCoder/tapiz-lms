@@ -1,4 +1,3 @@
-// pages/assistant/SessionsPage.tsx
 import { useEffect, useReducer, useMemo, useCallback, useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -17,6 +16,9 @@ import { AttendanceModal } from "../../components/sessions/AttendanceModal";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { DataState, DataAction } from "../../types/dataStateTypes";
+import { Pagination } from "../../components/shared/Pagination";
+
+const SESSIONS_PER_PAGE = 10;
 
 const initialDataState: DataState = {
   loading: false,
@@ -46,6 +48,7 @@ export default function SessionsPage() {
   const [dataState, dispatch] = useReducer(dataReducer, initialDataState);
   const [modalSession, setModalSession] = useState<Session | null>(null);
   const [typeFilter, setTypeFilter] = useState<SessionType | null>(null);
+  const [sessionsPage, setSessionsPage] = useState(1);
 
   const { data: studentsPage } = useStudents(1, 200, { enabled: !!subjectId });
   const allStudents = studentsPage?.data ?? [];
@@ -84,6 +87,23 @@ export default function SessionsPage() {
     return result;
   }, [dataState.sessions, effectiveTypeFilter, dataState.pageSearch]);
 
+  // Reset to page 1 whenever filters change
+  const totalSessionPages = Math.max(1, Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE));
+  const paginatedSessions = filteredSessions.slice(
+    (sessionsPage - 1) * SESSIONS_PER_PAGE,
+    sessionsPage * SESSIONS_PER_PAGE
+  );
+
+  const handleTypeFilterChange = (t: SessionType | null) => {
+    setTypeFilter(t);
+    setSessionsPage(1);
+  };
+
+  const handlePageSearchChange = (value: string) => {
+    dispatch({ type: "SET_PAGE_SEARCH", payload: value });
+    setSessionsPage(1);
+  };
+
   const openModal = useCallback((s: Session) => setModalSession(s), []);
   const closeModal = useCallback(() => setModalSession(null), []);
 
@@ -92,10 +112,6 @@ export default function SessionsPage() {
     : effectiveTypeFilter || dataState.pageSearch
       ? `${filteredSessions.length} / ${dataState.sessions.length} termina`
       : `${dataState.sessions.length} termina`;
-
-  const handlePageSearchChange = (value: string) => {
-    dispatch({ type: "SET_PAGE_SEARCH", payload: value });
-  };
 
   return (
     <Layout>
@@ -114,7 +130,7 @@ export default function SessionsPage() {
           title="Termini"
           subtitle={subtitle}
           action={
-            <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" />
+            <SubjectSelector value={subjectId} onChange={(id) => { setSubjectId(id); setSessionsPage(1); }} role="assistant" />
           }
         />
 
@@ -130,7 +146,7 @@ export default function SessionsPage() {
               <TypeFilterBar
                 active={effectiveTypeFilter}
                 available={availableTypes}
-                onChange={setTypeFilter}
+                onChange={handleTypeFilterChange}
               />
               <div className="sm:ml-auto sm:w-56 w-full shrink-0">
                 <SearchInput
@@ -151,7 +167,7 @@ export default function SessionsPage() {
               />
             ) : (
               <>
-                {/* Desktop table – unchanged except using filteredSessions */}
+                {/* Desktop table */}
                 <div className="card overflow-hidden p-0 hidden md:block">
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
@@ -166,7 +182,7 @@ export default function SessionsPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-50/10">
-                        {filteredSessions.map((s) => {
+                        {paginatedSessions.map((s) => {
                           const expired = new Date() > new Date(s.qrExpiresAt);
                           const active = s.isActive && !expired;
                           return (
@@ -220,9 +236,9 @@ export default function SessionsPage() {
                   </div>
                 </div>
 
-                {/* Mobile cards – unchanged */}
+                {/* Mobile cards */}
                 <div className="space-y-3 md:hidden">
-                  {filteredSessions.map((s) => {
+                  {paginatedSessions.map((s) => {
                     const expired = new Date() > new Date(s.qrExpiresAt);
                     const active = s.isActive && !expired;
                     return (
@@ -270,6 +286,14 @@ export default function SessionsPage() {
                     );
                   })}
                 </div>
+
+                <Pagination
+                  page={sessionsPage}
+                  totalPages={totalSessionPages}
+                  onChange={setSessionsPage}
+                  totalItems={filteredSessions.length}
+                  pageSize={SESSIONS_PER_PAGE}
+                />
               </>
             )}
           </>

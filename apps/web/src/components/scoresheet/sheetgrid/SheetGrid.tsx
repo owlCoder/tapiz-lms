@@ -95,6 +95,7 @@ export function SheetGrid({  sheet,
     scrollRef.current?.scrollBy({ left: SCROLL_STEP, behavior: "smooth" });
   };
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,

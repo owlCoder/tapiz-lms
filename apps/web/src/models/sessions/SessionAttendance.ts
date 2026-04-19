@@ -3,4 +3,5 @@ export interface SessionAttendance {
   count: number;
   pct: number;
   createdAt: string;
+  sessionType?: string;
 }
