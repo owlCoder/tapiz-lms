@@ -1,4 +1,4 @@
-// Student home page showing attendance streak, stats, and per-session chart.
+// pages/student/StudentDashboard.tsx
 import { useState } from "react";
 import { Bar, Doughnut } from "react-chartjs-2";
 import {
@@ -7,24 +7,26 @@ import {
 } from "chart.js";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import Layout from "../../components/layout/UILayout";
-import { AttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { SkeletonBanner, SkeletonKpiCard, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
 import { Alert, Check } from "../../components/icons";
+import { TypeBadge } from "../../components/sessions/TypeBadge";
+import type { SessionType } from "../../constants/SessionTypes";
+import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
 export default function StudentDashboard() {
-  const [subjectId, setSubjectId]             = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
 
   const { data: profile, isLoading: profileLoading } = useStudentMe();
-  const { data: attendanceData, isLoading: loading }  = useMyAttendance(subjectId);
+  const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
 
-  const attendances  = attendanceData?.attendances ?? [];
+  const attendances = attendanceData?.attendances ?? [];
   const totalSessions = attendanceData?.totalSessions ?? 0;
 
   const { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, streak } =
@@ -34,9 +36,9 @@ export default function StudentDashboard() {
 
   const statCards = [
     { label: "Stopa prisustva", value: `${pct}%`, sub: `${attended}/${totalSessions} termina`, color: "text-primary-700" },
-    { label: "Prisutan",        value: attended,   sub: "termina",    color: "text-emerald-600" },
-    { label: "Izostao",         value: missing,    sub: "termina",    color: "text-red-500"     },
-    { label: "Streak",          value: streak,     sub: "uzastopnih", color: "text-amber-600"   },
+    { label: "Prisutan", value: attended, sub: "termina", color: "text-emerald-600" },
+    { label: "Izostao", value: missing, sub: "termina", color: "text-red-500" },
+    { label: "Streak", value: streak, sub: "uzastopnih", color: "text-amber-600" },
   ];
 
   return (
@@ -60,7 +62,7 @@ export default function StudentDashboard() {
 
         <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
           <label className="block text-xs font-semibold uppercase tracking-wider mb-2">Predmet</label>
-          <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full sm:w-80" />
+          <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full" />
         </div>
 
         {loading && (
@@ -77,7 +79,7 @@ export default function StudentDashboard() {
             <div className="card">
               <Skeleton className="h-4 w-32 mb-4" />
               <div className="flex items-end gap-1.5 h-32">
-                {[50,70,40,85,60,75,45,90,55,65].map((h,i) => (
+                {[50, 70, 40, 85, 60, 75, 45, 90, 55, 65].map((h, i) => (
                   <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
                 ))}
               </div>
@@ -134,7 +136,7 @@ export default function StudentDashboard() {
                   <p className="text-xs text-primary-500 mb-4">Evidentirana prisustva</p>
                   <div className="w-full overflow-x-auto">
                     <div style={{ minWidth: `${Math.max(totalSessions * 36, 200)}px`, minHeight: "160px" }}>
-                      <Bar data={barData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: true }, ticks: { font: { size: 11 } } } } }} />
+                      <Bar data={barData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { display: false, min: 0, max: 1 }, x: { grid: { display: true }, ticks: { font: { size: 11 }, color: "rgba(148, 163, 184, 0.90)" } } } }} />
                     </div>
                   </div>
                 </div>
@@ -143,7 +145,7 @@ export default function StudentDashboard() {
                   <p className="text-xs text-primary-500 mb-4 self-start">Ukupno {totalSessions} termina</p>
                   <div className="w-full flex justify-center">
                     <div className="w-40 h-40 sm:w-44 sm:h-44">
-                      <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: "75%" }} />
+                      <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 }, color: "rgba(148, 163, 184, 0.90)" } } }, cutout: "75%" }} />
                     </div>
                   </div>
                 </div>
@@ -152,33 +154,44 @@ export default function StudentDashboard() {
 
             {totalSessions > 0 && (
               <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "500ms" }}>
-                <AttendanceHeatmap attendances={attendances} totalSessions={totalSessions} />
+                <StudentAttendanceHeatmap attendances={attendances} totalSessions={totalSessions} />
               </div>
             )}
 
             <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "560ms" }}>
               <h3 className="text-sm font-semibold mb-4">
                 Evidentirani termini
-                {attended > 0 && <span className="ml-2 text-xs font-normal  bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full">{attended}</span>}
+                {attended > 0 && <span className="ml-2 text-xs font-normal bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full">{attended}</span>}
               </h3>
               {attendances.length === 0 ? (
-                <p className=" text-sm text-center py-4">Nemate evidentiranih prisustva.</p>
+                <p className="text-sm text-center py-4">Nemate evidentiranih prisustva.</p>
               ) : (
                 <div className="divide-y divide-gray-500/30">
-                  {[...attendances].sort((a, b) => b.session.sessionNumber - a.session.sessionNumber).map((a, i) => (
-                    <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform hover:scale-110">
-                          <span className="text-xs font-bold text-primary-700">#{a.session.sessionNumber}</span>
+                  {[...attendances]
+                    .sort((a, b) => b.session.sessionNumber - a.session.sessionNumber)
+                    .map((a, i) => (
+                      <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform hover:scale-110">
+                            <span className="text-xs font-bold text-primary-700">#{a.session.sessionNumber}</span>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-gray-800">Termin {a.session.sessionNumber}</span>
+                            <div className="mt-0.5">
+                              <TypeBadge type={a.session.sessionType as SessionType} />
+                            </div>
+                          </div>
                         </div>
-                        <span className="text-sm font-medium text-gray-800">Termin {a.session.sessionNumber}</span>
+                        <div className="text-right">
+                          <p className="text-xs text-primary-700">
+                            {new Date(a.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })}
+                          </p>
+                          <p className="text-xs">
+                            {new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
+                          </p>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-xs text-primary-700">{new Date(a.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })}</p>
-                        <p className="text-xs ">{new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}</p>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               )}
             </div>
