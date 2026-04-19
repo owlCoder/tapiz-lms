@@ -10,9 +10,15 @@ export function getPrimaryColor(shade: number): string {
   );
 }
 
-export function computeStreak(attendances: MyAttendance[]): number {
+// Streak is computed per session-type so that sessions from other types
+// don't break the sequence when a student attends only some types.
+export function computeStreak(attendances: MyAttendance[], sessionTypeFilter?: string | null): number {
   if (!attendances.length) return 0;
-  const sorted = [...attendances].sort(
+  const filtered = sessionTypeFilter
+    ? attendances.filter(a => a.session.sessionType === sessionTypeFilter)
+    : attendances;
+  if (!filtered.length) return 0;
+  const sorted = [...filtered].sort(
     (a, b) => b.session.sessionNumber - a.session.sessionNumber,
   );
   let s = 0;
@@ -69,6 +75,7 @@ export function computeStats(
   attendances: MyAttendance[],
   totalSessions: number,
   selectedSubject: Subject | null,
+  sessionTypeFilter?: string | null,
 ) {
   const attended = attendances.length;
   const pct = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
@@ -77,7 +84,7 @@ export function computeStats(
   const remainingAbsences = Math.max(0, absenceThreshold - missing);
   const meetsRequirement = missing <= absenceThreshold;
   const needed = Math.max(0, missing - absenceThreshold);
-  const streak = computeStreak(attendances);
+  const streak = computeStreak(attendances, sessionTypeFilter);
 
   return {
     attended,

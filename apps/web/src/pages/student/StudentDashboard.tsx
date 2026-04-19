@@ -1,5 +1,5 @@
 // pages/student/StudentDashboard.tsx
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Bar, Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -15,6 +15,7 @@ import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
 import { Alert, Check } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
+import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
@@ -22,17 +23,42 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineEleme
 export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
 
   const { data: profile, isLoading: profileLoading } = useStudentMe();
   const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
 
-  const attendances = attendanceData?.attendances ?? [];
-  const totalSessions = attendanceData?.totalSessions ?? 0;
+  const allAttendances = attendanceData?.attendances ?? [];
+  const allTotalSessions = attendanceData?.totalSessions ?? 0;
+
+  // Derive available types from the student's own attendances
+  const availableSessionTypes = useMemo(
+    () => new Set(allAttendances.map(a => a.session.sessionType as SessionType)),
+    [allAttendances],
+  );
+
+  // Reset filter when subject changes
+  const handleSubjectChange = (id: number | null) => {
+    setSubjectId(id);
+    setSessionTypeFilter(null);
+  };
+
+  // Filter attendances and totalSessions to the active type
+  const filteredAttendances = useMemo(() => {
+    if (!sessionTypeFilter) return allAttendances;
+    return allAttendances.filter(a => a.session.sessionType === sessionTypeFilter);
+  }, [allAttendances, sessionTypeFilter]);
+
+  // Total sessions for the selected type: count distinct session numbers of that type
+  const totalSessions = useMemo(() => {
+    if (!sessionTypeFilter) return allTotalSessions;
+    return new Set(filteredAttendances.map(a => a.session.sessionNumber)).size;
+  }, [sessionTypeFilter, filteredAttendances, allTotalSessions]);
 
   const { attended, pct, missing, absenceThreshold, remainingAbsences, meetsRequirement, streak } =
-    computeStats(attendances, totalSessions, selectedSubject);
+    computeStats(filteredAttendances, totalSessions, selectedSubject, sessionTypeFilter);
   const p700 = getPrimaryColor(700);
-  const { doughnut: doughnutData, bar: barData } = buildChartData(attendances, totalSessions, p700);
+  const { doughnut: doughnutData, bar: barData } = buildChartData(filteredAttendances, totalSessions, p700);
 
   const statCards = [
     { label: "Stopa prisustva", value: `${pct}%`, sub: `${attended}/${totalSessions} termina`, color: "text-primary-700" },
@@ -62,7 +88,7 @@ export default function StudentDashboard() {
 
         <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
           <label className="block text-xs font-semibold uppercase tracking-wider mb-2">Predmet</label>
-          <SubjectSelector value={subjectId} onChange={setSubjectId} onSubjectChange={setSelectedSubject} role="student" className="w-full" />
+          <SubjectSelector value={subjectId} onChange={handleSubjectChange} onSubjectChange={setSelectedSubject} role="student" className="w-full" />
         </div>
 
         {loading && (
@@ -89,6 +115,17 @@ export default function StudentDashboard() {
 
         {!loading && subjectId && (
           <>
+            {/* Session type filter — only shown when student has multiple types */}
+            {availableSessionTypes.size > 1 && (
+              <div className="flex justify-end">
+                <TypeFilterBar
+                  active={sessionTypeFilter}
+                  available={availableSessionTypes}
+                  onChange={setSessionTypeFilter}
+                />
+              </div>
+            )}
+
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {statCards.map((k, i) => (
                 <div key={k.label} className="card text-center py-4 card-hover" style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 80}ms` }}>
@@ -111,7 +148,9 @@ export default function StudentDashboard() {
                   </div>
                   <div className="flex-1 w-full">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-gray-800">Ukupno prisustvo</span>
+                      <span className="text-sm font-semibold text-gray-800">
+                        {sessionTypeFilter ? `Prisustvo — ${sessionTypeFilter}` : "Ukupno prisustvo"}
+                      </span>
                       {meetsRequirement ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><Check size={12} />Uslov ispunjen</span>
                       ) : (
@@ -154,7 +193,11 @@ export default function StudentDashboard() {
 
             {totalSessions > 0 && (
               <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "500ms" }}>
-                <StudentAttendanceHeatmap attendances={attendances} totalSessions={totalSessions} />
+                <StudentAttendanceHeatmap
+                  attendances={allAttendances}
+                  totalSessions={totalSessions}
+                  sessionTypeFilter={sessionTypeFilter}
+                />
               </div>
             )}
 
@@ -163,11 +206,11 @@ export default function StudentDashboard() {
                 Evidentirani termini
                 {attended > 0 && <span className="ml-2 text-xs font-normal bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full">{attended}</span>}
               </h3>
-              {attendances.length === 0 ? (
-                <p className="text-sm text-center py-4">Nemate evidentiranih prisustva.</p>
+              {filteredAttendances.length === 0 ? (
+                <p className="text-sm text-center py-4">Nemate evidentiranih prisustva{sessionTypeFilter ? ` za ${sessionTypeFilter}` : ""}.</p>
               ) : (
                 <div className="divide-y divide-gray-500/30">
-                  {[...attendances]
+                  {[...filteredAttendances]
                     .sort((a, b) => b.session.sessionNumber - a.session.sessionNumber)
                     .map((a, i) => (
                       <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>

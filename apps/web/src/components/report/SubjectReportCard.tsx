@@ -94,7 +94,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
     return [...filteredSessions]
       .sort((a, b) => a.pct - b.pct)
       .slice(0, 3)
-      .map(({ sessionNumber, count, pct }) => ({ sessionNumber, count, pct }));
+      .map(({ sessionNumber, sessionType, count, pct }) => ({ sessionNumber, sessionType, count, pct }));
   }, [activeSessionType, filteredSessions, report.lowestSessions]);
 
   const atRiskCount = scopedAtRisk.length;
@@ -204,8 +204,11 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                   <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
                   <div className="flex flex-wrap gap-2">
                     {lowestFiltered.map((s) => (
-                      <div key={s.sessionNumber} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+                      <div key={s.sessionNumber + (s.sessionType ?? "")} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
                         <span className="text-xs font-bold text-red-600">T{s.sessionNumber}</span>
+                        {!activeSessionType && s.sessionType && (
+                          <span className="text-xs text-red-300">{s.sessionType}</span>
+                        )}
                         <span className="text-xs text-red-400">{s.count} od {report.enrolledCount} ({s.pct}%)</span>
                       </div>
                     ))}

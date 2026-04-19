@@ -45,6 +45,13 @@ export default function StatsPage() {
 
   const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+
+  // Keep last resolved enrolledCount so the KPI card never flickers to undefined
+  // between invalidation and the refetch completing.
+  const [stableEnrolledCount, setStableEnrolledCount] = useState<number | null>(null);
+  if (matrixRaw && matrixRaw.enrolledCount !== stableEnrolledCount) {
+    setStableEnrolledCount(matrixRaw.enrolledCount);
+  }
   const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
   const { showToast } = useToast();
@@ -64,17 +71,18 @@ export default function StatsPage() {
     return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
   }
 
-  // Get session IDs of the selected type
+  // Get session numbers and IDs of the selected type
   const filteredSessions = sessions.filter(s => s.sessionType === sessionTypeFilter);
+  const filteredSessionNumbers = filteredSessions.map(s => s.sessionNumber);
   const filteredSessionIds = filteredSessions.map(s => s.id);
 
-  if (filteredSessionIds.length === 0) {
+  if (filteredSessionNumbers.length === 0) {
     return { filteredStats: null, filteredMatrix: null };
   }
 
-  // 1. Filter perSession stats by sessionId (not sessionNumber — numbers repeat across types!)
+  // 1. Filter perSession stats by sessionNumber
   const filteredPerSession = statsRaw.perSession.filter(s =>
-    filteredSessionIds.includes(Number(s.sessionId))
+    filteredSessionNumbers.includes(Number(s.sessionNumber))
   );
 
   // 2. Recalculate perStudent counts using matrix rows (match by indexNumber)
@@ -301,7 +309,7 @@ export default function StatsPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <KpiCard
                     label="Upisanih studenata"
-                    value={matrix?.enrolledCount ?? stats.totalStudents}
+                    value={stableEnrolledCount ?? matrix?.enrolledCount ?? (Array.isArray(stats.totalStudents) ? Number((stats.totalStudents as unknown as [{count:string}])[0]?.count ?? 0) : stats.totalStudents)}
                     color="text-primary-700"
                     delay={0}
                   />

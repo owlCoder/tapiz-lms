@@ -1,10 +1,13 @@
-// Table listing all attendances for a given subject with delete actions.
-import { memo } from "react";
+// Table listing all attendances for a given subject with sorting and delete actions.
+import { memo, useState, useMemo } from "react";
 import { X, Info, Calendar } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 import { SessionType } from "../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
 import { Pagination } from "../shared/Pagination";
+
+type SortKey = "student" | "session" | "type" | "date";
+type SortDir = "asc" | "desc";
 
 interface AttendanceTableProps {
   attendances: Attendance[];
@@ -17,6 +20,27 @@ interface AttendanceTableProps {
   pageSize: number;
 }
 
+function SortTh({
+  col, label, sortKey, sortDir, onToggle,
+  className = "",
+}: {
+  col: SortKey; label: string; sortKey: SortKey; sortDir: SortDir;
+  onToggle: (k: SortKey) => void; className?: string;
+}) {
+  const active = sortKey === col;
+  return (
+    <th
+      onClick={() => onToggle(col)}
+      className={`text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider cursor-pointer select-none hover:text-gray-600 transition-colors ${className}`}
+    >
+      {label}{" "}
+      <span className="inline-block w-3">
+        {active ? (sortDir === "asc" ? "↑" : "↓") : ""}
+      </span>
+    </th>
+  );
+}
+
 export const AttendanceTable = memo(function AttendanceTable({
   attendances,
   onDeleteClick,
@@ -27,7 +51,42 @@ export const AttendanceTable = memo(function AttendanceTable({
   totalItems,
   pageSize,
 }: AttendanceTableProps) {
-  if (attendances.length === 0) {
+  const [sortKey, setSortKey] = useState<SortKey>("date");
+  const [sortDir, setSortDir] = useState<SortDir>("desc");
+
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir(d => d === "asc" ? "desc" : "asc");
+    } else {
+      setSortKey(key);
+      setSortDir(key === "date" ? "desc" : "asc");
+    }
+  };
+
+  const sorted = useMemo(() => {
+    return [...attendances].sort((a, b) => {
+      let v = 0;
+      switch (sortKey) {
+        case "student":
+          v = `${a.student.lastName} ${a.student.firstName}`.localeCompare(
+            `${b.student.lastName} ${b.student.firstName}`, "sr", { sensitivity: "base" }
+          );
+          break;
+        case "session":
+          v = a.session.sessionNumber - b.session.sessionNumber;
+          break;
+        case "type":
+          v = (a.session.sessionType ?? "").localeCompare(b.session.sessionType ?? "", "sr", { sensitivity: "base" });
+          break;
+        case "date":
+          v = new Date(a.recordedAt).getTime() - new Date(b.recordedAt).getTime();
+          break;
+      }
+      return sortDir === "asc" ? v : -v;
+    });
+  }, [attendances, sortKey, sortDir]);
+
+  if (sorted.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-gray-400 gap-2">
         <Info size={32} className="text-primary-300" />
@@ -38,31 +97,23 @@ export const AttendanceTable = memo(function AttendanceTable({
 
   return (
     <div className="space-y-4">
-      {/* Desktop table view */}
+      {/* Desktop table */}
       <div className="card overflow-hidden p-0 hidden md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                  Student
-                </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                  Termin
-                </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden lg:table-cell">
-                  Tip termina
-                </th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">
-                  Evidentirano
-                </th>
+                <SortTh col="student" label="Student" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
+                <SortTh col="session" label="Termin" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
+                <SortTh col="type" label="Tip termina" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden lg:table-cell" />
+                <SortTh col="date" label="Evidentirano" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden md:table-cell" />
                 <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                   Akcije
                 </th>
-                </tr>
+              </tr>
             </thead>
             <tbody className="divide-y divide-gray-500/15">
-              {attendances.map((a) => (
+              {sorted.map((a) => (
                 <tr key={a.id} className="hover:bg-gray-50/70 transition-colors group">
                   <td className="px-4 py-3">
                     <span className="font-medium text-gray-900">
@@ -84,13 +135,10 @@ export const AttendanceTable = memo(function AttendanceTable({
                   </td>
                   <td className="px-4 py-3 text-gray-400 text-xs hidden md:table-cell">
                     {new Date(a.recordedAt).toLocaleDateString("sr-RS", {
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
+                      day: "2-digit", month: "2-digit", year: "numeric",
                     })}{" "}
                     {new Date(a.recordedAt).toLocaleTimeString("sr-RS", {
-                      hour: "2-digit",
-                      minute: "2-digit",
+                      hour: "2-digit", minute: "2-digit",
                     })}
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -121,7 +169,7 @@ export const AttendanceTable = memo(function AttendanceTable({
 
       {/* Mobile card view */}
       <div className="space-y-3 md:hidden">
-        {attendances.map((a) => (
+        {sorted.map((a) => (
           <div key={a.id} className="card p-4 space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -146,12 +194,10 @@ export const AttendanceTable = memo(function AttendanceTable({
               </span>
               <span className="text-gray-400">
                 {new Date(a.recordedAt).toLocaleDateString("sr-RS", {
-                  day: "2-digit",
-                  month: "2-digit",
+                  day: "2-digit", month: "2-digit",
                 })}{" "}
                 {new Date(a.recordedAt).toLocaleTimeString("sr-RS", {
-                  hour: "2-digit",
-                  minute: "2-digit",
+                  hour: "2-digit", minute: "2-digit",
                 })}
               </span>
             </div>

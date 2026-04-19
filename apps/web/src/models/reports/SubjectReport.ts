@@ -11,7 +11,7 @@ export interface SubjectReport {
   avgAttendancePct: number;
   studentsAtRisk: StudentAtRisk[];
   sessionAttendance: SessionAttendance[];
-  lowestSessions: { sessionNumber: number; count: number; pct: number }[];
+  lowestSessions: { sessionNumber: number; sessionType?: string; count: number; pct: number }[];
   periodStart: string;
   periodEnd: string;
 }
