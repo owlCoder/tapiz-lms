@@ -21,7 +21,7 @@ import { Refresh, Users, ChevronLeft, ChevronRight } from "../../components/icon
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 
-const LIMIT = 50;
+const LIMIT = 10;
 
 export default function StudentsPage() {
   const qc = useQueryClient();

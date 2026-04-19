@@ -112,8 +112,7 @@ export default function AttendancesPage() {
 
   const deferredSearch = useDeferredValue(search);
 
-  
-  
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const filtered = useMemo(() => {
     const q = deferredSearch.toLowerCase();
     return attendances.filter((a) => {
