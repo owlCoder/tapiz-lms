@@ -109,31 +109,31 @@ export const ColHeader = memo(({
           </button>
 
           {menu && (
-            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl py-1 w-48 text-xs">
+            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl  w-48 text-xs p-0.5">
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors"
+                className="w-full text-left px-3 py-2 hover:bg-blue-100 flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors rounded-lg"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
-                <Edit size={13} /> Preimenuj
+                <Edit size={13} /> Promena naziva kolone
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-primary-700 transition-colors"
+                className="w-full text-left px-3 py-2 hover:bg-primary-100 flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors rounded-lg"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
-                <Hash size={13} /> Izmeni kolonu
+                <Hash size={13} /> Izmena kolone
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-amber-700 transition-colors"
+                className="w-full text-left px-3 py-2 hover:bg-amber-100 flex items-center gap-2 text-gray-600 hover:text-amber-600 transition-colors rounded-lg mb-1"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
-                <EyeOff size={13} /> Sakrij kolonu
+                <EyeOff size={13} /> Sakrivanje kolone
               </button>
-              <hr className="my-1 border-gray-100" />
+              <hr className="border-1.5 border-gray-600 pb-1" />
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 text-gray-500 hover:text-red-600 transition-colors"
+                className="w-full text-left px-3 py-2 hover:bg-red-100 flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors rounded-lg"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
-                <Trash size={13} /> Obriši kolonu
+                <Trash size={13} /> Brisanje kolone
               </button>
             </div>
           )}

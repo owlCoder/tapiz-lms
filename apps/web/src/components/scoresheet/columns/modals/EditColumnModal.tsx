@@ -52,7 +52,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
     <BaseModal
       isOpen
       onClose={onClose}
-      title="Izmeni kolonu"
+      title="Izmena kolone"
       icon={<Edit size={18} className="text-primary-600" />}
       showCloseButton
     >

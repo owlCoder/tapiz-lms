@@ -1,7 +1,7 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import { useQueryClient } from "@tanstack/react-query";
-import React, { useState, useMemo, useCallback } from "react";
-import { Table, Plus, History } from "../../components/icons";
+import React, { useState, useMemo, useCallback, ReactNode } from "react";
+import { Table, Plus, History, Trash } from "../../components/icons";
 import Layout from "../../components/layout/UILayout";
 import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
 import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
@@ -37,7 +37,7 @@ export default function ScoreSheetsPage() {
   const [showAddCol, setShowAddCol] = useState(false);
   const [showTransfer, setShowTransfer] = useState(false);
   const [editingCol, setEditingCol] = useState<Column | null>(null);
-  const [confirm, setConfirm] = useState<{ title: string; description: string; onConfirm: () => void } | null>(null);
+  const [confirm, setConfirm] = useState<{ title: string; description: string; onConfirm: () => void, icon?: ReactNode, danger?: boolean } | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -93,6 +93,8 @@ export default function ScoreSheetsPage() {
     setConfirm({
       title: "Brisanje kolone",
       description: "Ova akcija je trajna.",
+      icon: <Trash size={18} className="text-red-600" />,
+      danger: true,
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.deleteColumn(id);
@@ -108,6 +110,8 @@ export default function ScoreSheetsPage() {
     setConfirm({
       title: "Brisanje reda",
       description: "Biće obrisan red i sve vrednosti.",
+      icon: <Trash size={18} className="text-red-600" />,
+      danger: true,
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.deleteRow(id);
