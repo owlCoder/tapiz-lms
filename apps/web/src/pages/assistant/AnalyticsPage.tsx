@@ -1,5 +1,5 @@
 // Assistant page with attendance charts, KPI cards, performer tables, and reports.
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -8,7 +8,7 @@ import { usePdfExport } from "../../hooks/usePdfExport";
 import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
-import { useAttendanceStats, useAttendanceMatrix } from "../../hooks/useQueries";
+import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
 import { BarChart, Download, Eye, Table, FileText, Trophy, Printer } from "../../components/icons";
 import { GitCompare } from "../../components/icons/ActionIcons";
 import { ReportsTab } from "../../components/report/ReportsTab";
@@ -23,6 +23,9 @@ import { StudentStatsTable } from "../../components/analytics/tables/StudentStat
 import { useToast } from "../../hooks/useToast";
 import { pct } from "../../utils/math";
 import type { AnalyticsTab, AnalyticsMainTab } from "../../types/analyticsTypes";
+import { SessionType } from "../../constants/SessionTypes";
+import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
+import { AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 
 const tabs = [
   { key: "overview" as AnalyticsTab,   label: "Pregled",  icon: Eye       },
@@ -37,12 +40,88 @@ export default function StatsPage() {
   const [mainTab, setMainTab] = useState<AnalyticsMainTab>("distribucija");
   const [exporting, setExporting] = useState(false);
   const [printing, setPrinting] = useState(false);
+  const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
   const { exportStats, getStatsPdfBlob } = usePdfExport();
 
-  const { data: stats, isLoading: loadingStats } = useAttendanceStats(subjectId);
-  const { data: matrix, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+  const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
+  const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+  const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
   const { showToast } = useToast();
+
+  // Available session types from sessions
+  const availableSessionTypes = useMemo(() => {
+    return new Set(sessions.map(s => s.sessionType as SessionType));
+  }, [sessions]);
+
+  // Filter matrix and stats by selected session type
+  const { filteredStats, filteredMatrix } = useMemo(() => {
+  if (!statsRaw || !matrixRaw || !subjectId) {
+    return { filteredStats: null, filteredMatrix: null };
+  }
+
+  if (!sessionTypeFilter) {
+    return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
+  }
+
+  // Get session numbers and IDs of the selected type
+  const filteredSessions = sessions.filter(s => s.sessionType === sessionTypeFilter);
+  const filteredSessionNumbers = filteredSessions.map(s => s.sessionNumber);
+  const filteredSessionIds = filteredSessions.map(s => s.id);
+
+  if (filteredSessionNumbers.length === 0) {
+    return { filteredStats: null, filteredMatrix: null };
+  }
+
+  // 1. Filter perSession stats by sessionNumber
+  const filteredPerSession = statsRaw.perSession.filter(s =>
+    filteredSessionNumbers.includes(Number(s.sessionNumber))
+  );
+
+  // 2. Recalculate perStudent counts using matrix rows (match by indexNumber)
+  // Create a map from indexNumber to attended count for filtered sessions
+  const indexToAttendedCount = new Map<string, number>();
+  for (const row of matrixRaw.rows) {
+    let attended = 0;
+    for (const sid of filteredSessionIds) {
+      if (row.sessions[sid]) attended++;
+    }
+    indexToAttendedCount.set(row.indexNumber, attended);
+  }
+
+  const filteredPerStudent = statsRaw.perStudent.map(studentStat => {
+    const attended = indexToAttendedCount.get(studentStat.indexNumber) ?? 0;
+    return {
+      ...studentStat,
+      count: String(attended),
+    };
+  });
+
+  const totalSessions = filteredPerSession.length;
+  const totalAttendances = filteredPerStudent.reduce((sum, s) => sum + parseInt(s.count), 0);
+
+  const filteredStatsResult = {
+    ...statsRaw,
+    totalSessions,
+    totalAttendances,
+    perSession: filteredPerSession,
+    perStudent: filteredPerStudent,
+  };
+
+  // 3. Update matrix rows: keep all rows, only adjust totalCount (as number)
+  const filteredMatrixResult: AttendanceMatrix = {
+    ...matrixRaw,
+    totalSessions,
+    rows: matrixRaw.rows.map(row => ({
+      ...row,
+      totalCount: indexToAttendedCount.get(row.indexNumber) ?? 0,
+    })),
+  };
+
+  return { filteredStats: filteredStatsResult, filteredMatrix: filteredMatrixResult };
+}, [statsRaw, matrixRaw, sessions, sessionTypeFilter, subjectId]);
+  const stats = filteredStats;
+  const matrix = filteredMatrix;
 
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
@@ -62,19 +141,20 @@ export default function StatsPage() {
     : 0;
 
   const handleExportPdf = async () => {
-    if (!stats || !selectedSubject) return;
+    if (!statsRaw || !selectedSubject) return;
     setExporting(true);
-    await exportStats(stats, matrix ?? null, selectedSubject);
+    // Export full (unfiltered) stats; you can change to filteredStats if desired
+    await exportStats(statsRaw, matrixRaw ?? null, selectedSubject);
     setExporting(false);
   };
 
   const handlePrintPdf = async () => {
-    if (!stats || !selectedSubject) return;
+    if (!statsRaw || !selectedSubject) return;
     setPrinting(true);
     let iframe: HTMLIFrameElement | null = null;
     let url = "";
     try {
-      const pdfBlob = await getStatsPdfBlob(stats, matrix ?? null, selectedSubject);
+      const pdfBlob = await getStatsPdfBlob(statsRaw, matrixRaw ?? null, selectedSubject);
       url = URL.createObjectURL(pdfBlob);
       iframe = document.createElement("iframe");
       iframe.style.display = "none";
@@ -124,7 +204,7 @@ export default function StatsPage() {
                 onSubjectChange={setSelectedSubject}
                 role="assistant"
               />
-              {stats && selectedSubject && mainTab !== "izvestaji" && (
+              {statsRaw && selectedSubject && mainTab !== "izvestaji" && (
                 <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
                   <Button
                     variant="secondary"
@@ -150,7 +230,7 @@ export default function StatsPage() {
           }
         />
 
-        {}
+        {/* Main tabs (Trendovi, Detalji, Izveštaji) */}
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
           {(
             [
@@ -208,6 +288,17 @@ export default function StatsPage() {
 
             {subjectId && !loading && stats && (
               <>
+                {/* Session type filter bar */}
+                {availableSessionTypes.size > 0 && (
+                  <div className="flex justify-end">
+                    <TypeFilterBar
+                      active={sessionTypeFilter}
+                      available={availableSessionTypes}
+                      onChange={setSessionTypeFilter}
+                    />
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <KpiCard
                     label="Upisanih studenata"
