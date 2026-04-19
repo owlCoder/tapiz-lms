@@ -73,17 +73,28 @@ export default function StatsPage() {
 
   // Get session numbers and IDs of the selected type
   const filteredSessions = sessions.filter(s => s.sessionType === sessionTypeFilter);
-  const filteredSessionNumbers = filteredSessions.map(s => s.sessionNumber);
   const filteredSessionIds = filteredSessions.map(s => s.id);
+  // Use a Set to get unique session numbers for this type only
+  const filteredSessionNumberSet = new Set(filteredSessions.map(s => s.sessionNumber));
 
-  if (filteredSessionNumbers.length === 0) {
+  if (filteredSessionNumberSet.size === 0) {
     return { filteredStats: null, filteredMatrix: null };
   }
 
-  // 1. Filter perSession stats by sessionNumber
-  const filteredPerSession = statsRaw.perSession.filter(s =>
-    filteredSessionNumbers.includes(Number(s.sessionNumber))
-  );
+  // 1. Filter perSession stats by sessionNumber.
+  // The backend may return multiple perSession entries with the same sessionNumber
+  // when different session types share the same number (e.g. "Predavanja" termin 1
+  // and "Računarske vežbe" termin 1). We limit to exactly one entry per unique
+  // session number in the selected type to avoid duplicates in charts.
+  const seenSessionNumbers = new Set<number>();
+  const filteredPerSession = statsRaw.perSession.filter(s => {
+    const num = Number(s.sessionNumber);
+    if (filteredSessionNumberSet.has(num) && !seenSessionNumbers.has(num)) {
+      seenSessionNumbers.add(num);
+      return true;
+    }
+    return false;
+  });
 
   // 2. Recalculate perStudent counts using matrix rows (match by indexNumber)
   // Create a map from indexNumber to attended count for filtered sessions
