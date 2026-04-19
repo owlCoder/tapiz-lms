@@ -43,31 +43,66 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <BaseModal isOpen onClose={onClose} title="Dodaj kolonu">
-      <div>
-        <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
-        <input autoFocus className="input-field" placeholder="npr. Ocena" value={name} onChange={(e) => setName(e.target.value)} />
-      </div>
-
-      <div>
-        <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
-        <ColumnTypeSelector value={type} onChange={setType} />
-      </div>
-
-      {type === "number" && (
+    <BaseModal
+      isOpen
+      onClose={onClose}
+      title="Dodavanje kolone"
+      icon={<Plus size={18} className="text-primary-600" />}
+      showCloseButton
+    >
+      <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
-          <input type="number" className="input-field" placeholder="npr. 20" value={maxPoints} onChange={(e) => setMaxPoints(e.target.value)} />
+          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
+          <input
+            autoFocus
+            className="input-field"
+            placeholder="npr. Ocena"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
-      )}
 
-      {type === "formula" && (
-        <FormulaSection numCols={numCols} formula={formula} formulaError={formulaError} onChange={handleFormulaChange} />
-      )}
+        <div>
+          <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
+          <ColumnTypeSelector value={type} onChange={setType} />
+        </div>
 
-      <div className="flex gap-2">
-        <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>Otkaži</Button>
-        <Button variant="primary" fullWidth disabled={!isValid} onClick={handleAdd} icon={<Plus size={14} />}>Dodaj</Button>
+        {type === "number" && (
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="npr. 20"
+              value={maxPoints}
+              onChange={(e) => setMaxPoints(e.target.value)}
+            />
+          </div>
+        )}
+
+        {type === "formula" && (
+          <FormulaSection
+            numCols={numCols}
+            formula={formula}
+            formulaError={formulaError}
+            onChange={handleFormulaChange}
+          />
+        )}
+
+        <div className="flex gap-2 pt-2">
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            Otkaži
+          </Button>
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={!isValid}
+            onClick={handleAdd}
+            icon={<Plus size={14} />}
+          >
+            Dodaj
+          </Button>
+        </div>
       </div>
     </BaseModal>
   );

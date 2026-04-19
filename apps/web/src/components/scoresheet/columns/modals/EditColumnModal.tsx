@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { validateFormula } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../models/sheet/Column";
-import { Check, X } from "../../../icons";
+import { Check, X, Edit } from "../../../icons";
 import { Button } from "../../../ui/forms/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "./ColumnTypeSelector";
@@ -49,46 +49,65 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <BaseModal isOpen onClose={onClose} title="Izmeni kolonu" showCloseButton>
-      <div>
-        <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
-        <input autoFocus className="input-field" value={name} onChange={(e) => setName(e.target.value)} />
-      </div>
-
-      <div>
-        <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
-        <ColumnTypeSelector value={type} onChange={setType} />
-      </div>
-
-      {type === "number" && (
+    <BaseModal
+      isOpen
+      onClose={onClose}
+      title="Izmeni kolonu"
+      icon={<Edit size={18} className="text-primary-600" />}
+      showCloseButton
+    >
+      <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
-          <input type="number" className="input-field" placeholder="npr. 20" value={maxPoints} onChange={(e) => setMaxPoints(e.target.value)} />
+          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
+          <input
+            autoFocus
+            className="input-field"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
-      )}
 
-      {type === "formula" && (
-        <FormulaSection numCols={numCols} formula={formula} formulaError={formulaError} onChange={handleFormulaChange} />
-      )}
+        <div>
+          <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
+          <ColumnTypeSelector value={type} onChange={setType} />
+        </div>
 
-      <div className="flex gap-2 pt-1">
-        <Button
-          variant="secondary"
-          onClick={onClose}
-          icon={<X size={14} />}
-          className="flex-1"
-        >
-          Otkaži
-        </Button>
-        <Button
-          variant="primary"
-          disabled={!isValid}
-          onClick={handleSave}
-          icon={<Check size={14} />}
-          className="flex-1"
-        >
-          Sačuvaj izmene
-        </Button>
+        {type === "number" && (
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="npr. 20"
+              value={maxPoints}
+              onChange={(e) => setMaxPoints(e.target.value)}
+            />
+          </div>
+        )}
+
+        {type === "formula" && (
+          <FormulaSection
+            numCols={numCols}
+            formula={formula}
+            formulaError={formulaError}
+            onChange={handleFormulaChange}
+          />
+        )}
+
+        <div className="flex gap-2 pt-2">
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            Otkaži
+          </Button>
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={!isValid}
+            onClick={handleSave}
+            icon={<Check size={14} />}
+          >
+            Sačuvaj izmene
+          </Button>
+        </div>
       </div>
     </BaseModal>
   );

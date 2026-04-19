@@ -21,7 +21,7 @@ import { AttendanceTable } from "../../components/attendance/SessionAttendanceTa
 import { CheckSquare, Pdf, Trash } from "../../components/icons";
 import { SessionType } from "../../constants/SessionTypes";
 
-const ATTENDANCE_PER_PAGE = 15;
+const ATTENDANCE_PER_PAGE = 10;
 
 export default function AttendancesPage() {
   "use no memo";
@@ -245,16 +245,18 @@ export default function AttendancesPage() {
         ) : filtered.length === 0 ? (
           <EmptyState message="Nema evidentiranih prisustva." />
         ) : (
-          <AttendanceTable
-            attendances={paginatedAttendances}
-            onDeleteClick={setConfirmDelete}
-            deleting={deleting}
-            page={attendancePage}
-            totalPages={totalAttendancePages}
-            onPageChange={setAttendancePage}
-            totalItems={filtered.length}
-            pageSize={ATTENDANCE_PER_PAGE}
-          />
+          <div key={attendancePage} className="animate-fade-in-up">
+            <AttendanceTable
+              attendances={paginatedAttendances}
+              onDeleteClick={setConfirmDelete}
+              deleting={deleting}
+              page={attendancePage}
+              totalPages={totalAttendancePages}
+              onPageChange={setAttendancePage}
+              totalItems={filtered.length}
+              pageSize={ATTENDANCE_PER_PAGE}
+            />
+          </div>
         )}
       </div>
     </Layout>

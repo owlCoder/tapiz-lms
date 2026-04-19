@@ -166,7 +166,7 @@ export default function SessionsPage() {
                 }
               />
             ) : (
-              <>
+              <div className="animate-fade-in-up">
                 {/* Desktop table */}
                 <div className="card overflow-hidden p-0 hidden md:block">
                   <div className="overflow-x-auto">
@@ -294,7 +294,7 @@ export default function SessionsPage() {
                   totalItems={filteredSessions.length}
                   pageSize={SESSIONS_PER_PAGE}
                 />
-              </>
+              </div>
             )}
           </>
         )}

@@ -1,5 +1,5 @@
 // Assistant page listing all registered students with search, edit, and password-reset.
-import { useState, useDeferredValue, useMemo } from "react";
+import { useState, useDeferredValue, useMemo, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useStudents,
@@ -17,7 +17,7 @@ import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { useToast } from "../../hooks/useToast";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
-import { Refresh, Users, ChevronLeft, ChevronRight } from "../../components/icons";
+import { Refresh, Users } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 
@@ -26,6 +26,7 @@ const LIMIT = 10;
 export default function StudentsPage() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
   const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -36,10 +37,15 @@ export default function StudentsPage() {
   const updateStudent = useUpdateStudent();
   const resetPassword = useResetStudentPassword();
 
-  const [search, setSearch] = useState("");
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
   const { toast, showToast } = useToast();
+
+  // Reset page when search changes (to avoid showing empty page)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPage(1);
+  }, [search]);
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
@@ -75,6 +81,7 @@ export default function StudentsPage() {
 
   const deferredSearch = useDeferredValue(search);
 
+  // Filter current page's students (client-side search within page)
   const filtered = useMemo(
     () =>
       students.filter((s) => {
@@ -88,6 +95,13 @@ export default function StudentsPage() {
       }),
     [students, deferredSearch],
   );
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
+
+  // Hide pagination when search is active (since we only show current page subset)
+  const showPagination = !search && totalPages > 1;
 
   return (
     <Layout>
@@ -132,7 +146,7 @@ export default function StudentsPage() {
             <PageHeader
               title="Registrovani studenti"
               icon={<Users size={18} className="text-primary-600 mt-1" />}
-              subtitle={`${total} studenata ukupno`}
+              subtitle={search ? `${filtered.length} rezultata na trenutnoj strani` : `${total} studenata ukupno`}
               action={
                 <div className="flex items-center gap-2">
                   <Button
@@ -156,31 +170,18 @@ export default function StudentsPage() {
             {filtered.length === 0 ? (
               <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
             ) : (
-              <StudentTable
-                students={filtered}
-                resetting={resetPassword.isPending ? confirmStudent?.id ?? null : null}
-                onResetRequest={setConfirmStudent}
-                onEditRequest={setEditStudent}
-              />
-            )}
-
-            {totalPages > 1 && (
-              <div className="flex items-center justify-between pt-2 px-1">
-                <button
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  disabled={page === 1}
-                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 disabled:opacity-30 transition-colors"
-                >
-                  <ChevronLeft size={14} />
-                </button>
-                <span className="text-xs text-primary-500/80">Strana {page} / {totalPages}</span>
-                <button
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  disabled={page >= totalPages}
-                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 disabled:opacity-30 transition-colors"
-                >
-                  <ChevronRight size={14} />
-                </button>
+              <div key={page} className="animate-fade-in-up">
+                <StudentTable
+                  students={filtered}
+                  resetting={resetPassword.isPending ? confirmStudent?.id ?? null : null}
+                  onResetRequest={setConfirmStudent}
+                  onEditRequest={setEditStudent}
+                  page={page}
+                  pageSize={LIMIT}
+                  totalItems={search ? filtered.length : total}
+                  onPageChange={handlePageChange}
+                  showPagination={showPagination}
+                />
               </div>
             )}
           </>
@@ -189,4 +190,3 @@ export default function StudentsPage() {
     </Layout>
   );
 }
-

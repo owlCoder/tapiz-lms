@@ -39,11 +39,12 @@ export function SheetActionBar({
       >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
+      {/* TODO IMPLEMENT!!! */}
       <Button 
-        variant="secondary" 
+        variant="ghost" 
         onClick={onTransfer} 
         icon={<Repeat size={14} />} 
-        className="w-full sm:w-auto"
+        className="w-full sm:w-auto disabled"
       >
         Prenos poena
       </Button>

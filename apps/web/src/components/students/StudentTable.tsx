@@ -1,19 +1,37 @@
 // Table of registered students with edit and password-reset actions.
-import { memo } from "react";
-import { Student } from "../../models/students/Student";
-import { StatusBadge } from "../ui/feedback/StatusBadge";
-import { Refresh, Edit } from "../icons";
-import { Button } from "../ui/forms/Button";
 
+import { memo } from "react";
+import { Edit, Refresh } from "../../components/icons";
+import { Pagination } from "../../components/shared/Pagination";
+import { Button } from "../../components/ui/forms/Button";
+import { Student } from "../../models/students/Student";
+import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
 
 interface Props {
   students: Student[];
   resetting: number | null;
   onResetRequest: (student: Student) => void;
   onEditRequest: (student: Student) => void;
+  // Pagination props
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  onPageChange: (page: number) => void;
+  showPagination?: boolean; // Add optional prop
 }
 
-export const StudentTable = memo(function StudentTable({ students, resetting, onResetRequest, onEditRequest }: Props) {
+export const StudentTable = memo(function StudentTable({
+  students,
+  resetting,
+  onResetRequest,
+  onEditRequest,
+  page,
+  pageSize,
+  totalItems,
+  onPageChange,
+  showPagination = true, // default to true
+}: Props) {
+  const totalPages = Math.ceil(totalItems / pageSize);
 
   const renderActions = (student: Student, isMobile = false) => {
     if (isMobile) {
@@ -31,9 +49,8 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
             onClick={() => onResetRequest(student)}
             disabled={resetting === student.id}
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
-
           >
-            {<Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />}
+            <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
             Reset lozinke
           </Button>
         </div>
@@ -53,7 +70,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
           disabled={resetting === student.id}
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
         >
-          {<Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />}
+          <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
           Reset lozinke
         </button>
       </div>
@@ -62,13 +79,14 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
 
   return (
     <div className="card overflow-hidden p-0">
-      {}
+      {/* Mobile card view */}
       <div className="block md:hidden">
         {students.map((s, idx) => (
           <div
             key={s.id}
-            className={`p-4 space-y-2 transition-all duration-150 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
-              } hover:bg-gray-50/80 border-b border-gray-300`}
+            className={`p-4 space-y-2 transition-all duration-150 ${
+              idx % 2 === 0 ? "bg-white" : "bg-gray-50"
+            } hover:bg-gray-50/80 border-b border-gray-300`}
           >
             <div className="flex items-start justify-between">
               <div>
@@ -84,9 +102,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
                 <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
               </div>
             </div>
-            <div className="pt-2">
-              {renderActions(s, true)}
-            </div>
+            <div className="pt-2">{renderActions(s, true)}</div>
           </div>
         ))}
         {students.length === 0 && (
@@ -94,23 +110,25 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
         )}
       </div>
 
-      {}
+      {/* Desktop table view */}
       <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-sm min-w-160">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
-              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Indeks</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Ime i prezime</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider hidden lg:table-cell">Email</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Status</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold  uppercase tracking-wider">Akcije</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Indeks</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Ime i prezime</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden lg:table-cell">Email</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Status</th>
+              <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider">Akcije</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
             {students.map((s, idx) => (
               <tr
                 key={s.id}
-                className={`${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'} hover:bg-gray-50/80 transition-all duration-150`}
+                className={`${
+                  idx % 2 === 0 ? "bg-white" : "bg-gray-50/60"
+                } hover:bg-gray-50/80 transition-all duration-150`}
               >
                 <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700 whitespace-nowrap">
                   <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
@@ -126,9 +144,7 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
                   <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <div className="flex flex-wrap items-center justify-end gap-1">
-                    {renderActions(s)}
-                  </div>
+                  <div className="flex flex-wrap items-center justify-end gap-1">{renderActions(s)}</div>
                 </td>
               </tr>
             ))}
@@ -140,6 +156,19 @@ export const StudentTable = memo(function StudentTable({ students, resetting, on
           </tbody>
         </table>
       </div>
+
+      {/* Pagination - only show if enabled and more than one page */}
+      {showPagination && totalPages > 1 && (
+        <div className="px-4 py-3 border-t border-gray-100">
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onChange={onPageChange}
+            totalItems={totalItems}
+            pageSize={pageSize}
+          />
+        </div>
+      )}
     </div>
   );
 });

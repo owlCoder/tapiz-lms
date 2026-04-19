@@ -91,7 +91,7 @@ export default function ScoreSheetsPage() {
 
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
-      title: "Obriši kolonu",
+      title: "Brisanje kolone",
       description: "Ova akcija je trajna.",
       onConfirm: async () => {
         setConfirm(null);
@@ -106,7 +106,7 @@ export default function ScoreSheetsPage() {
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
-      title: "Obriši red",
+      title: "Brisanje reda",
       description: "Biće obrisan red i sve vrednosti.",
       onConfirm: async () => {
         setConfirm(null);
