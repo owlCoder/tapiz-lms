@@ -26,11 +26,13 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         .where("session.subject_id = :subjectId", { subjectId })
         .getCount();
       const perSession = await this.repo.createQueryBuilder("a")
-        .select("s.sessionNumber", "sessionNumber")
+        .select("s.id", "sessionId")
+        .addSelect("s.sessionNumber", "sessionNumber")
+        .addSelect("s.sessionType", "sessionType")
         .addSelect("COUNT(a.id)", "count")
         .innerJoin("a.session", "s")
         .where("s.subject_id = :subjectId", { subjectId })
-        .groupBy("s.sessionNumber")
+        .groupBy("s.id, s.sessionNumber, s.sessionType")
         .orderBy("s.sessionNumber", "ASC")
         .getRawMany();
       const perStudent = await this.repo.manager.query(
@@ -86,7 +88,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         let totalCount = 0;
         sessions.forEach((sess) => {
           const present = attended.has(`${st.studentId}-${sess.id}`);
-          sessionMap[sess.sessionNumber] = present;
+          sessionMap[sess.id] = present;  // KEY: use sess.id (not sessionNumber) so frontend filter by sessionId works
           if (present) totalCount++;
         });
         return {

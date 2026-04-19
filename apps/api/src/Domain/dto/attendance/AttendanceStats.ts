@@ -2,7 +2,7 @@ export interface AttendanceStats {
   totalStudents: number;
   totalSessions: number;
   totalAttendances: number;
-  perSession: { sessionNumber: string; count: string }[];
+  perSession: { sessionId: string; sessionNumber: string; sessionType: string; count: string }[];
   perStudent: { firstName: string; lastName: string; indexNumber: string; smer: string; enrollmentYear: string; count: string }[];
 }
 
