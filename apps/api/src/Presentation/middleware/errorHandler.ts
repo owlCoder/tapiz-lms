@@ -10,7 +10,6 @@ export function errorHandler(err: unknown, c: Context): Response {
   if (err instanceof AppError) {
     return c.json({ message: err.message }, err.statusCode as any);
   }
-  console.error("[Unhandled error]", err);
   return c.json({ message: "Greška na serveru" }, 500);
 }
 

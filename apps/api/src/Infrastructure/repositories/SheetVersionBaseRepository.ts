@@ -78,8 +78,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       const fullSnapshot = await this.reconstructFullSnapshot(saved);
       saved.snapshot = fullSnapshot;
       return Ok(saved);
-    } catch (error) {
-      console.error(error);
+    } catch {
       return Err("Greška pri čuvanju verzije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -97,8 +96,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         v.snapshot = full;
       }
       return Ok(versions);
-    } catch (error) {
-      console.error(error);
+    } catch {
       return Err("Greška pri učitavanju verzija", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -113,8 +111,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       const fullSnapshot = await this.reconstructFullSnapshot(version);
       version.snapshot = fullSnapshot;
       return Ok(version);
-    } catch (error) {
-      console.error(error);
+    } catch {
       return Err("Greška pri učitavanju verzije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

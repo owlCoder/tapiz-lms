@@ -13,8 +13,8 @@ export function getValkeyClient(): Redis {
       commandTimeout: 2000,
     });
 
-    client.on("error", (err) => {
-      console.error("[Valkey] connection error:", err.message);
+    client.on("error", () => {
+      //
     });
   }
   return client;
