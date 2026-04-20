@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { 
-  Activity, Database, Server, Clock, Alert, 
-  CheckCircle, RefreshCw, Cpu, HardDrive 
+import {
+  Activity, Database, Server, Clock, Alert,
+  CheckCircle, RefreshCw, Cpu, HardDrive
 } from "../icons";
 import apiClient from "../../services/apiClient";
 import { BaseModal } from "../ui/modals/BaseModal";
@@ -96,7 +96,7 @@ export function StatusModal({ isOpen, onClose }: StatusModalProps) {
             <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50">
               <div className="flex items-center gap-2">
                 {data.status === "healthy" ? (
-                  <CheckCircle size={18} className="text-green-600" />
+                  <CheckCircle size={18} className="text-emerald-600" />
                 ) : (
                   <Alert size={18} className="text-red-600" />
                 )}
@@ -122,7 +122,8 @@ export function StatusModal({ isOpen, onClose }: StatusModalProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   {data.database.status === "connected" ? (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Povezano
                     </span>
                   ) : (
