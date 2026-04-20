@@ -1,10 +1,8 @@
-// Rolling QR card — refreshes the token every 15 seconds while the session is
-// active, so students cannot reuse a screenshot from a classmate.
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
-import { Refresh, Ban } from "../icons";
+import { Ban, Clock, Shield, Info, ArrowRight } from "../icons";
 
 const ROLL_INTERVAL_MS = 15_000;
 
@@ -29,14 +27,14 @@ export const RollingQRCard = memo(function RollingQRCard({
   const [error, setError] = useState<string | null>(null);
   const [isExpired, setIsExpired] = useState(false);
 
-  // DOM refs for countdown displays
+  // DOM refs
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const rollCounterRef = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
 
-  // Persistent rolling timer – initialized ONCE per card mount, never resets on QR update
+  // Rolling timer (persistent, never reset)
   const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
   const rotatingRef = useRef(false);
@@ -55,7 +53,6 @@ export const RollingQRCard = memo(function RollingQRCard({
       );
       setCurrent(res.data);
       onRotated?.(res.data);
-      // Advance deadline by one full interval — countdown continues from where it left off
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
       setError("Greška pri rotaciji QR koda – pokušajte ručno.");
@@ -65,7 +62,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     }
   }, [subjectId, current.sessionNumber, sessionType, onRotated, isExpired]);
 
-  // ── invalidate (poništi) session ─────────────────────────────────────────────
+  // ── invalidate session ─────────────────────────────────────────────────────
   const handleInvalidate = useCallback(async () => {
     if (invalidating) return;
     setInvalidating(true);
@@ -80,8 +77,6 @@ export const RollingQRCard = memo(function RollingQRCard({
   }, [current.sessionId, invalidating, onInvalidated]);
 
   // ── session expiry countdown (main timer) ───────────────────────────────────
-  // Captured ONCE at mount from initial prop. QR token rotation does NOT extend
-  // the session expiry, so we must never reset this timer on QR refresh.
   const expiryTimeRef = useRef<number>(new Date(initial.expiresAt).getTime());
   const totalSecondsRef = useRef<number>(initial.expiresInSeconds);
 
@@ -93,7 +88,7 @@ export const RollingQRCard = memo(function RollingQRCard({
 
       if (timerDisplayRef.current) {
         timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        timerDisplayRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
+        timerDisplayRef.current.className = `text-3xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
         const total = totalSecondsRef.current;
@@ -103,14 +98,11 @@ export const RollingQRCard = memo(function RollingQRCard({
       }
       if (expired) {
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
-        // Synchronously mark as expired so the rolling interval sees it immediately
-        // without waiting for a React re-render to update isExpiredRef.current.
         isExpiredRef.current = true;
         if (rollingIntervalRef.current) {
           clearInterval(rollingIntervalRef.current);
           rollingIntervalRef.current = null;
         }
-        // Zero out the rolling UI instantly
         if (rollCounterRef.current) rollCounterRef.current.textContent = "0s";
         if (rollProgressRef.current) rollProgressRef.current.style.width = "0%";
       }
@@ -119,11 +111,8 @@ export const RollingQRCard = memo(function RollingQRCard({
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, []); // ← runs once at mount; expiryTime never changes during a session's lifetime
+  }, []);
 
-  // ── persistent rolling countdown – starts ONCE per card mount ───────────────
-  // Reads isExpired and rotate through refs so the interval is NEVER restarted
-  // on state changes, meaning the countdown always continues from where it stopped.
   const isExpiredRef = useRef(false);
   isExpiredRef.current = isExpired;
   const rotateRef = useRef(rotate);
@@ -135,119 +124,142 @@ export const RollingQRCard = memo(function RollingQRCard({
         if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
         return;
       }
-
       const now = Date.now();
       const remainingMs = Math.max(0, nextRotationTimeRef.current - now);
       const remainingSec = Math.ceil(remainingMs / 1000);
-
-      if (rollCounterRef.current) {
-        rollCounterRef.current.textContent = `${remainingSec}s`;
-      }
+      if (rollCounterRef.current) rollCounterRef.current.textContent = `${remainingSec}s`;
       if (rollProgressRef.current) {
         const percent = (remainingMs / ROLL_INTERVAL_MS) * 100;
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
       }
-
-      // Trigger rotation when deadline passes and not already rotating
-      if (remainingMs <= 0 && !rotatingRef.current) {
-        rotateRef.current();
-      }
+      if (remainingMs <= 0 && !rotatingRef.current) rotateRef.current();
     };
-
     updateRollingUI();
     rollingIntervalRef.current = setInterval(updateRollingUI, 1000);
-
     return () => {
       if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
     };
-  }, []); // ← empty: starts once per mount, everything read via refs
+  }, []);
 
-  // Reset nextRotationTime when the component mounts (or if initial QR changes externally)
   useEffect(() => {
     nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
   }, [initial.qrDataUrl]);
 
+  // ─────────────────────────────────────────────────────────────────────────────
+  // UI – Modern, card with subtle glassmorphism, better spacing
+  // ─────────────────────────────────────────────────────────────────────────────
   return (
-    <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
-      {/* Header row */}
-      <div className="flex items-center justify-between mb-1">
-        <div className="text-left">
-          <p className="text-sm font-semibold text-gray-900">Termin #{current.sessionNumber}</p>
-          <p className="text-xs text-gray-400">{current.sessionType ?? "—"}</p>
-          <p className="text-xs text-gray-300">ID sesije: {current.sessionId}</p>
+    <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-2xl">
+      {/* Status ribbon (expired) */}
+      {isExpired && (
+        <div className="absolute top-0 left-0 right-0 bg-red-600/80 text-white text-xs font-semibold py-1 text-center z-20">
+          SESIJA JE ISTEKLA
         </div>
-        <div className="flex items-center gap-2">
-          <div className="text-right">
-            <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
-            <p className="text-xs text-gray-400">preostalo</p>
+      )}
+
+      <div className={`p-5 space-y-4 ${!isExpired ? "" : "mt-4"}`}>
+        {/* Header: Session info + timer */}
+        <div className="flex items-start justify-between gap-2">
+          <div className="space-y-0.5">
+            <h3 className="text-lg font-bold text-gray-900">
+              Termin #{current.sessionNumber}
+            </h3>
+            <p className="text-xs text-gray-400 font-mono">
+              Session UID: {current.sessionId}
+            </p>
           </div>
-          {/* Invalidate / poništi button */}
+          <div className="text-right bg-amber-100 rounded-lg px-3 py-1.5 shadow-sm">
+            <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
+            <p className="text-xs text-primary-500 -mt-0.5">{current.sessionType ?? "Sesija"}</p>
+          </div>
+        </div>
+
+        {/* QR Code container with pulse effect */}
+        <div ref={wrapperRef} className="relative flex justify-center">
+          {rotating && (
+            <div className="absolute inset-0 flex items-center justify-center bg-white/90 rounded-2xl z-10 backdrop-blur-sm">
+              <span className="w-10 h-10 rounded-full border-3 border-primary-600 border-t-transparent animate-spin" />
+            </div>
+          )}
+          <div className="relative p-2 bg-white rounded-2xl shadow-md">
+            <img
+              src={current.qrDataUrl}
+              alt="QR kod"
+              className={`w-56 h-56 sm:w-64 sm:h-64 mx-auto transition-opacity rounded-xl duration-300 ${rotating ? "opacity-30" : "opacity-100"}`}
+            />
+          </div>
+        </div>
+
+        {/* Expiry progress bar */}
+        <div className="space-y-1">
+          <div className="flex justify-between text-[12px] text-gray-600">
+            <span className="flex items-center gap-1"><Clock size={16} /> QR kod važi još: </span>
+            <span ref={timerDisplayRef} className="font-mono font-semibold" />
+          </div>
+          <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+            <div
+              ref={progressBarRef}
+              className="h-2 rounded-full transition-all duration-1000"
+              style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }}
+            />
+          </div>
+        </div>
+
+        {/* Rolling token strip (modern) */}
+        <div className="bg-primary-100 border border-primary-200 rounded-xl p-2.5">
+          <div className="flex items-center gap-3">
+            <Info size={14} className="text-primary-700 shrink-0" />
+            <span className="text-xs font-medium text-primary-800 flex-1">
+              QR kod se rotira novim za{" "}
+              <span ref={rollCounterRef} className="font-mono font-bold text-primary-900">15s</span>
+            </span>
+            <div className="w-24 h-1.5 bg-primary-200 rounded-full overflow-hidden">
+              <div
+                ref={rollProgressRef}
+                className="h-full rounded-full bg-primary-500 transition-all duration-1000"
+                style={{ width: "100%" }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Action buttons */}
+        <div className="flex flex-row gap-3 pt-2">
           <button
             onClick={handleInvalidate}
             disabled={invalidating || isExpired}
-            title="Poništi QR kod"
-            className={[
-              "ml-1 w-8 h-8 rounded-lg flex items-center justify-center transition-all shrink-0",
-              "border border-red-200 text-red-400 hover:bg-red-50 hover:text-red-600 hover:border-red-300",
-              "disabled:opacity-40 disabled:cursor-not-allowed",
-            ].join(" ")}
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+               border border-red-300 text-red-600 bg-white hover:bg-red-50 hover:border-red-400
+               disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {invalidating
-              ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-400 border-t-transparent animate-spin" />
-              : <Ban size={14} />
-            }
+            {invalidating ? (
+              <span className="w-4 h-4 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+            ) : (
+              <Ban size={16} />
+            )}
+            <span>Poništavanje QR koda</span>
+          </button>
+          <button
+            onClick={rotate}
+            disabled={rotating || isExpired}
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+               border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
+               disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Ručno osvježi QR kod"
+          >
+            <ArrowRight size={16} className={rotating ? "animate-spin" : ""} />
+            <span>Rotiranje QR koda</span>
           </button>
         </div>
-      </div>
 
-      {/* QR image */}
-      <div ref={wrapperRef} className="relative inline-block rounded-xl overflow-hidden">
-        {rotating && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-xl z-10">
-            <span className="w-8 h-8 rounded-full border-2 border-primary-600 border-t-transparent animate-spin" />
+        {/* Error message */}
+        {error && (
+          <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs">
+            <Shield size={14} className="shrink-0 mt-0.5" />
+            <span>{error}</span>
           </div>
         )}
-        <img
-          src={current.qrDataUrl}
-          alt="QR kod"
-          className={`w-64 h-64 mx-auto transition-opacity duration-300 ${rotating ? "opacity-30" : "opacity-100"}`}
-        />
-        <div
-          className="absolute inset-0 rounded-xl pointer-events-none"
-          style={{ boxShadow: "0 0 0 3px var(--color-primary-200)", animation: "var(--animate-pulse-soft)" }}
-        />
       </div>
-
-      {/* Session expiry bar */}
-      <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-        <div
-          ref={progressBarRef}
-          className="h-1.5 rounded-full transition-all duration-1000"
-          style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }}
-        />
-      </div>
-
-      {/* Rolling-token strip – continuous countdown */}
-      <div className="flex items-center gap-2 px-3 py-2 bg-primary-50 border border-primary-100 rounded-xl">
-        <Refresh size={12} className="text-primary-600 shrink-0" />
-        <span className="text-xs text-primary-700 font-medium flex-1 text-left">
-          QR rotacija za{" "}
-          <span ref={rollCounterRef} className="font-mono font-bold">15s</span>
-        </span>
-        <div className="flex-1 h-1 bg-primary-200 rounded-full overflow-hidden">
-          <div
-            ref={rollProgressRef}
-            className="h-1 rounded-full bg-primary-600 transition-all duration-1000"
-            style={{ width: "100%" }}
-          />
-        </div>
-      </div>
-
-      {error && (
-        <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg text-left">
-          {error}
-        </p>
-      )}
     </div>
   );
 });

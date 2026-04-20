@@ -73,7 +73,7 @@ export default function QRPage() {
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title="Kreiranje QR koda"
-          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta · token se menja svakih 30 s`}
+          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta · Token se periodično menja`}
         />
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
