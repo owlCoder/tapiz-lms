@@ -5,29 +5,29 @@ import type { AttendanceStats } from "../../../models/attendance/AttendanceStats
 
 Chart.register(...registerables);
 
-interface Props {
-  stats: AttendanceStats;
-}
-
 function getPrimary(shade: number) {
   return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
 }
 
-export function CumulativeAttendanceChart({ stats }: Props) {
+export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const chartRef = useRef<Chart | null>(null);
+  const chartRef  = useRef<Chart | null>(null);
+
   useEffect(() => {
     const p700 = getPrimary(700);
-    if (!canvasRef.current || !stats.perSession.length) return;
+    if (!canvasRef.current || stats.perSession.length === 0) {
+      chartRef.current?.destroy();
+      chartRef.current = null;
+      return;
+    }
 
-    const sessions = stats.perSession.map(s => `Termin ${s.sessionNumber}`);
+    const sessions   = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
     const cumulative = stats.perSession.reduce<number[]>((acc, s, idx) => {
-      const prev = idx === 0 ? 0 : acc[idx - 1];
-      acc.push(prev + Number(s.count));
+      acc.push((idx === 0 ? 0 : acc[idx - 1]) + Number(s.count));
       return acc;
     }, []);
 
-    if (chartRef.current) chartRef.current.destroy();
+    chartRef.current?.destroy();
 
     chartRef.current = new Chart(canvasRef.current, {
       type: "line",
@@ -49,30 +49,31 @@ export function CumulativeAttendanceChart({ stats }: Props) {
         maintainAspectRatio: true,
         plugins: {
           tooltip: { callbacks: { label: (ctx) => `Ukupno prisustava: ${ctx.raw}` } },
-          legend: { position: "top",  labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
+          legend: { position: "top", labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
         },
         scales: {
           y: {
             title: { display: true, text: "Broj evidentiranih prisustava", color: "rgba(148, 163, 184, 0.90)" },
             beginAtZero: true,
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
+            grid:   { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { color: "rgba(148, 163, 184, 0.90)" }
+            ticks:  { color: "rgba(148, 163, 184, 0.90)" },
           },
           x: {
-            ticks: { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" }
+            ticks:  { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
+            grid:   { color: "rgba(148, 163, 184, 0.25)" },
+            border: { color: "rgba(148, 163, 184, 0.90)" },
           },
         },
-      }
+      },
     });
 
-    return () => chartRef.current?.destroy();
+    return () => { chartRef.current?.destroy(); chartRef.current = null; };
+  // Re-build whenever the actual session data changes
+  }, [stats.perSession]);
 
-  }, [stats]);
-
-  if (!stats.perSession.length) return <p className="text-center text-gray-400 text-sm">Nema podataka terminima</p>;
+  if (stats.perSession.length === 0)
+    return <p className="text-center text-gray-400 text-sm">Nema podataka o terminima</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }

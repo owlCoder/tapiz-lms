@@ -3,15 +3,17 @@ import type { NavItem } from "../types/NavItem";
 import { Icons } from "../components/icons/LayoutIcons";
 
 export const STUDENT_NAV: NavItem[] = [
-  { label: "Pregled",        to: "/dashboard",        icon: Icons.home    },
-  { label: "Moji poeni",     to: "/dashboard/grades", icon: Icons.grades  },
-  { label: "Skeniraj QR kod",to: "/dashboard/scan",   icon: Icons.scan    },
+  { label: "Pregled",         to: "/dashboard",          icon: Icons.home        },
+  { label: "Kalendar",        to: "/dashboard/calendar", icon: Icons.calendarAlt },
+  { label: "Moji poeni",      to: "/dashboard/grades",   icon: Icons.grades      },
+  { label: "Skeniraj QR kod", to: "/dashboard/scan",     icon: Icons.scan        },
 ];
 
 export const ASSISTANT_NAV: NavItem[] = [
   { label: "Studenti",  to: "/assistant",                  icon: Icons.users       },
   { label: "Predmeti",  to: "/assistant/subjects",         icon: Icons.book        },
   { label: "Termini",   to: "/assistant/sessions",         icon: Icons.calendar    },
+  { label: "Kalendar",  to: "/assistant/calendar",         icon: Icons.calendarAlt },
   { label: "Prisustva", to: "/assistant/attendances",      icon: Icons.checkSquare },
   { label: "Analitika", to: "/assistant/analytics",        icon: Icons.barChart    },
   { label: "Tabele",    to: "/assistant/score-sheets",     icon: Icons.table       },

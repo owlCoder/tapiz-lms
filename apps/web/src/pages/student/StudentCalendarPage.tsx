@@ -1,0 +1,61 @@
+// pages/student/StudentCalendarPage.tsx
+import { useState } from "react";
+import Layout from "../../components/layout/UILayout";
+import { PageHeader } from "../../components/shared/PageHeader";
+import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
+import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
+import { EmptyState } from "../../components/shared/EmptyState";
+import { Calendar } from "../../components/icons";
+import { MinimalSession, SessionCalendar } from "../../components/calendar/SessionCalendar";
+import { useMyAttendance } from "../../hooks/useQueries";
+import type { MyAttendance } from "../../models/attendance/Attendance";
+
+export default function StudentCalendarPage() {
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
+
+  const attendances: MyAttendance[] = attendanceData?.attendances ?? [];
+
+  // Map each attendance to a MinimalSession, using recordedAt as the session date
+  const sessions: MinimalSession[] = attendances.map((a) => ({
+    id: a.session.id,
+    sessionNumber: a.session.sessionNumber,
+    sessionType: a.session.sessionType,
+    createdAt: a.recordedAt, // use attendance recorded date as the day marker
+  }));
+
+  return (
+    <Layout>
+      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+        <PageHeader
+          icon={<Calendar size={18} className="text-primary-600 mt-1" />}
+          title="Kalendar prisustva"
+          subtitle="Pregled termina i vašeg prisustva po mesecu"
+          action={
+            <SubjectSelector
+              value={subjectId}
+              onChange={setSubjectId}
+              role="student"
+            />
+          }
+        />
+
+        {!subjectId && <EmptyState message="Odaberite predmet da vidite kalendar" />}
+
+        {subjectId && isLoading && <SkeletonTable rows={6} cols={7} />}
+
+        {subjectId && !isLoading && attendances.length === 0 && (
+          <EmptyState message="Nema evidentiranih prisustva za ovaj predmet." />
+        )}
+
+        {subjectId && !isLoading && attendances.length > 0 && (
+          <SessionCalendar
+            sessions={sessions}
+            myAttendances={attendances}
+            showAttendance={true}
+          />
+        )}
+      </div>
+    </Layout>
+  );
+}

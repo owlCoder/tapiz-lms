@@ -1,5 +1,5 @@
 // Assistant page that generates and displays a session check-in QR code.
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions, qk } from "../../hooks/useQueries";
 import Layout from "../../components/layout/UILayout";
@@ -10,7 +10,7 @@ import { sessionService } from "../../services/sessionService";
 import { Skeleton } from "../../components/ui/feedback/Skeleton";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import { Alert, QrCode } from "../../components/icons";
-import { QRCard } from "../../components/qr/QrCard";
+import { RollingQRCard } from "../../components/qr/RollingQRCard";
 import { SESSION_TYPES, type SessionType } from "../../models/sessions/Session";
 
 export default function QRPage() {
@@ -30,12 +30,10 @@ export default function QRPage() {
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num, sessionType);
-
       qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
-        ...prev.filter((q) => q.sessionNumber !== num),
+        ...prev.filter((q) => q.sessionNumber !== num || q.sessionType !== sessionType),
         res.data,
       ]);
-
       qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
@@ -44,13 +42,38 @@ export default function QRPage() {
     } finally { setLoading(false); }
   };
 
+  // Called by RollingQRCard after each auto-rotation so the React Query cache
+  // is kept in sync without a full refetch.
+  const handleRotated = useCallback(
+    (next: QRGenerateResponse) => {
+      if (!subjectId) return;
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
+        ...prev.filter((q) => q.sessionId !== next.sessionId),
+        next,
+      ]);
+    },
+    [qc, subjectId],
+  );
+
+  // Called by RollingQRCard when the assistant invalidates a QR code.
+  const handleInvalidated = useCallback(
+    (sessionId: number) => {
+      if (!subjectId) return;
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) =>
+        prev.filter((q) => q.sessionId !== sessionId),
+      );
+      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
+    },
+    [qc, subjectId],
+  );
+
   return (
     <Layout>
       <div className="max-w-lg mx-auto space-y-5">
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title="Kreiranje QR koda"
-          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta`}
+          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta · Token se periodično menja`}
         />
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
@@ -106,7 +129,16 @@ export default function QRPage() {
             <p className="text-xs font-semibold uppercase tracking-wider px-1">
               Aktivni QR kodovi ({activeQRs.length})
             </p>
-            {activeQRs.map((q) => <QRCard key={q.sessionId} data={q} />)}
+            {activeQRs.map((q) => (
+              <RollingQRCard
+                key={q.sessionId}
+                initial={q}
+                subjectId={subjectId!}
+                sessionType={q.sessionType as SessionType}
+                onRotated={handleRotated}
+                onInvalidated={handleInvalidated}
+              />
+            ))}
           </div>
         )}
 

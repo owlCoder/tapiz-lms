@@ -1,0 +1,230 @@
+// Scrollable list of students with enroll/unenroll action buttons.
+import { Skeleton } from "../ui/feedback/Skeleton";
+import { Pagination } from "../shared/Pagination";
+import { UserPlus, UserMinus, UserCheck } from "../icons";
+import { Student } from "../../models/students/Student";
+import { StudentSubject } from "../../models/students/StudentSubject";
+import { smerStyle } from "../../config/smerConfig";
+
+// ── Available students list ────────────────────────────────────────────────────
+
+interface AvailableProps {
+  pageStudents: Student[];
+  filteredCount: number;
+  page: number;
+  totalPages: number;
+  enrollLoading: number | null;
+  batchLoading: boolean;
+  loadingEnrolled: boolean;
+  hasActiveFilter: boolean;
+  onEnroll: (id: number) => void;
+  onBatchEnroll: () => void;
+  onPageChange: (p: number) => void;
+  onClearFilter: () => void;
+  filterBar: React.ReactNode;
+}
+
+export function AvailableStudentList({
+  pageStudents,
+  filteredCount,
+  page,
+  totalPages,
+  enrollLoading,
+  batchLoading,
+  loadingEnrolled,
+  hasActiveFilter,
+  onEnroll,
+  onBatchEnroll,
+  onPageChange,
+  onClearFilter,
+  filterBar,
+}: AvailableProps) {
+  return (
+    <div className="card">
+      <div className="flex items-center justify-between pb-2">
+        <h3 className="flex text-sm font-semibold text-gray-800">
+          <UserCheck className="mt-0.5 mr-1" size={16} />
+          Dostupni studenti
+          <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+            {filteredCount}
+          </span>
+        </h3>
+        {pageStudents.length > 0 && (
+          <button
+            onClick={onBatchEnroll}
+            disabled={batchLoading || loadingEnrolled}
+            className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+          >
+            <UserPlus className={batchLoading ? "animate-spin" : ""} />
+            <span>Upis prikazanih</span>
+          </button>
+        )}
+      </div>
+
+      {hasActiveFilter && (
+        <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
+          Poništavanje filtera
+        </button>
+      )}
+
+      {filterBar}
+
+      {loadingEnrolled ? (
+        <SkeletonRows />
+      ) : filteredCount === 0 ? (
+        <p className="text-sm text-gray-400 text-center py-4">
+          {hasActiveFilter ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su već upisani."}
+        </p>
+      ) : (
+        <>
+          <div className="divide-y divide-primary-50">
+            {pageStudents.map((s) => {
+              const { bg, text } = smerStyle(s.smer);
+              return (
+                <div key={s.id} className="flex items-center justify-between py-2.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`px-1.5 py-0.5 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
+                      {s.smer}&nbsp;{s.indexNumber}/{s.enrollmentYear}
+                    </span>
+                    <span className="text-sm text-gray-900 truncate">{s.lastName} {s.firstName}</span>
+                  </div>
+                  <button
+                    onClick={() => onEnroll(s.id)}
+                    disabled={enrollLoading === s.id || batchLoading}
+                    className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                  >
+                    <UserPlus className={enrollLoading === s.id ? "animate-spin" : ""} />
+                    <span>Upiši</span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <Pagination page={page} totalPages={totalPages} onChange={onPageChange} />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── Enrolled students list ─────────────────────────────────────────────────────
+
+interface EnrolledProps {
+  pageStudents: StudentSubject[];
+  filteredCount: number;
+  page: number;
+  totalPages: number;
+  enrollLoading: number | null;
+  batchUnenrollLoading: boolean;
+  loadingEnrolled: boolean;
+  hasActiveFilter: boolean;
+  onUnenroll: (id: number) => void;
+  onBatchUnenroll: () => void;
+  onPageChange: (p: number) => void;
+  onClearFilter: () => void;
+  filterBar: React.ReactNode;
+}
+
+export function EnrolledStudentList({
+  pageStudents,
+  filteredCount,
+  page,
+  totalPages,
+  enrollLoading,
+  batchUnenrollLoading,
+  loadingEnrolled,
+  hasActiveFilter,
+  onUnenroll,
+  onBatchUnenroll,
+  onPageChange,
+  onClearFilter,
+  filterBar,
+}: EnrolledProps) {
+  return (
+    <div className="card">
+      <div className="flex items-center justify-between pb-2">
+        <h3 className="flex text-sm font-semibold text-gray-800">
+          <UserPlus className="mt-0.5 mr-1" size={16} />
+          Upisani studenti
+          <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+            {filteredCount}
+          </span>
+        </h3>
+        {pageStudents.length > 0 && (
+          <button
+            onClick={onBatchUnenroll}
+            disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
+            className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+          >
+            <UserMinus className={batchUnenrollLoading ? "animate-spin" : ""} />
+            <span>Ispis&nbsp;prikazanih</span>
+          </button>
+        )}
+      </div>
+
+      {hasActiveFilter && (
+        <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
+          Poništivanje filtera
+        </button>
+      )}
+
+      {filterBar}
+
+      {loadingEnrolled ? (
+        <SkeletonRows />
+      ) : filteredCount === 0 ? (
+        <p className="text-sm text-gray-400 text-center py-4">
+          {hasActiveFilter ? "Nema studenata za izabrane filtere." : "Nema upisanih studenata."}
+        </p>
+      ) : (
+        <>
+          <div className="divide-y divide-primary-50">
+            {pageStudents.map((ss) => {
+              const { bg, text } = smerStyle(ss.student.smer);
+              return (
+                <div key={ss.id} className="flex items-center justify-between py-2.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`px-1.5 py-0.5 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
+                      {ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}
+                    </span>
+                    <span className="text-sm font-medium text-gray-900 truncate">
+                      {ss.student.lastName} {ss.student.firstName}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => onUnenroll(ss.student.id)}
+                    disabled={enrollLoading === ss.student.id}
+                    className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                  >
+                    <UserMinus className={enrollLoading === ss.student.id ? "animate-spin" : ""} />
+                    <span>Ispiši</span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <Pagination page={page} totalPages={totalPages} onChange={onPageChange} />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── shared skeleton ────────────────────────────────────────────────────────────
+
+function SkeletonRows() {
+  return (
+    <div className="space-y-2 py-2">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="flex items-center justify-between py-2">
+          <div className="flex items-center gap-2 flex-1">
+            <Skeleton className="h-5 w-10 rounded-full shrink-0" />
+            <Skeleton className="h-3 w-12 shrink-0" />
+            <Skeleton className="h-4 w-32" />
+          </div>
+          <Skeleton className="h-7 w-14 rounded-lg shrink-0" />
+        </div>
+      ))}
+    </div>
+  );
+}
