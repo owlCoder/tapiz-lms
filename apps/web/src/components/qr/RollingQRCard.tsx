@@ -119,7 +119,6 @@ export const RollingQRCard = memo(function RollingQRCard({
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // ← runs once at mount; expiryTime never changes during a session's lifetime
 
   // ── persistent rolling countdown – starts ONCE per card mount ───────────────
@@ -161,7 +160,6 @@ export const RollingQRCard = memo(function RollingQRCard({
     return () => {
       if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // ← empty: starts once per mount, everything read via refs
 
   // Reset nextRotationTime when the component mounts (or if initial QR changes externally)
