@@ -103,7 +103,16 @@ export const RollingQRCard = memo(function RollingQRCard({
       }
       if (expired) {
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
-        if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
+        // Synchronously mark as expired so the rolling interval sees it immediately
+        // without waiting for a React re-render to update isExpiredRef.current.
+        isExpiredRef.current = true;
+        if (rollingIntervalRef.current) {
+          clearInterval(rollingIntervalRef.current);
+          rollingIntervalRef.current = null;
+        }
+        // Zero out the rolling UI instantly
+        if (rollCounterRef.current) rollCounterRef.current.textContent = "0s";
+        if (rollProgressRef.current) rollProgressRef.current.style.width = "0%";
       }
     };
 
