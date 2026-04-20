@@ -1,4 +1,4 @@
-// Student calendar page — shows attended/missed sessions by month.
+// pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -6,137 +6,23 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar } from "../../components/icons";
-import { TypeBadge } from "../../components/sessions/TypeBadge";
-import { SessionType, TYPE_COLORS } from "../../constants/SessionTypes";
-import { ChevronLeft, ChevronRight } from "../../components/icons";
+import { MinimalSession, SessionCalendar } from "../../components/calendar/SessionCalendar";
 import { useMyAttendance } from "../../hooks/useQueries";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
-// ── calendar helpers ───────────────────────────────────────────────────────────
-
-const WEEKDAYS = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
-const MONTHS   = ["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
-
-function weekdayMon(d: Date) { return (d.getDay() + 6) % 7; }
-function daysInMonth(y: number, m: number) { return new Date(y, m + 1, 0).getDate(); }
-function toKey(d: Date) { return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
-
-interface AttendedDay {
-  date: Date;
-  isCurrent: boolean;
-  attendances: MyAttendance[]; // sessions attended that day
-}
-
-function buildGrid(
-  year: number,
-  month: number,
-  attendancesByKey: Map<string, MyAttendance[]>,
-): AttendedDay[] {
-  const first   = new Date(year, month, 1);
-  const numDays = daysInMonth(year, month);
-  const lead    = weekdayMon(first);
-  const result: AttendedDay[] = [];
-
-  for (let i = lead - 1; i >= 0; i--) {
-    const d = new Date(year, month, -i);
-    result.push({ date: d, isCurrent: false, attendances: attendancesByKey.get(toKey(d)) ?? [] });
-  }
-  for (let day = 1; day <= numDays; day++) {
-    const d = new Date(year, month, day);
-    result.push({ date: d, isCurrent: true, attendances: attendancesByKey.get(toKey(d)) ?? [] });
-  }
-  const trailing = (7 - (result.length % 7)) % 7;
-  for (let i = 1; i <= trailing; i++) {
-    const d = new Date(year, month + 1, i);
-    result.push({ date: d, isCurrent: false, attendances: attendancesByKey.get(toKey(d)) ?? [] });
-  }
-  return result;
-}
-
-// ── DayCell ────────────────────────────────────────────────────────────────────
-
-function DayCell({ day, onSelect }: { day: AttendedDay; onSelect: (d: AttendedDay) => void }) {
-  const has     = day.attendances.length > 0;
-  const isToday = toKey(day.date) === toKey(new Date());
-
-  return (
-    <button
-      onClick={() => has && onSelect(day)}
-      disabled={!has}
-      className={[
-        "relative min-h-13.5 p-1 rounded-xl text-left transition-all",
-        day.isCurrent ? "bg-white" : "bg-gray-50",
-        has ? "hover:shadow-sm hover:ring-1 hover:ring-primary-200 cursor-pointer" : "cursor-default",
-        isToday ? "ring-2 ring-primary-400" : "",
-      ].join(" ")}
-    >
-      <span className={[
-        "text-xs font-semibold block mb-0.5",
-        isToday ? "text-primary-700" : day.isCurrent ? "text-gray-600" : "text-gray-300",
-      ].join(" ")}>
-        {day.date.getDate()}
-      </span>
-
-      {has && (
-        <div className="flex flex-col gap-0.5">
-          {day.attendances.slice(0, 2).map((a) => {
-            const cls = TYPE_COLORS[a.session.sessionType as SessionType] ?? "bg-gray-100 text-gray-600";
-            return (
-              <span key={a.id} className={[
-                "block text-[9px] font-medium px-1 rounded leading-tight truncate",
-                cls,
-              ].join(" ")}>
-                T{a.session.sessionNumber}
-              </span>
-            );
-          })}
-          {day.attendances.length > 2 && <span className="text-[9px] text-gray-400 px-1">+{day.attendances.length - 2}</span>}
-        </div>
-      )}
-
-      {has && (
-        <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-400" />
-      )}
-    </button>
-  );
-}
-
-// ── main page ──────────────────────────────────────────────────────────────────
-
 export default function StudentCalendarPage() {
-  const today = new Date();
-  const [subjectId, setSubjectId]   = useState<number | null>(null);
-  const [year, setYear]             = useState(today.getFullYear());
-  const [month, setMonth]           = useState(today.getMonth());
-  const [selected, setSelected]     = useState<AttendedDay | null>(null);
-
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
 
   const attendances: MyAttendance[] = attendanceData?.attendances ?? [];
 
-  // Map from date key → attendances that day (using recordedAt as the day marker)
-  const attendancesByKey = new Map<string, MyAttendance[]>();
-  for (const a of attendances) {
-    const k = toKey(new Date(a.recordedAt));
-    const list = attendancesByKey.get(k) ?? [];
-    list.push(a);
-    attendancesByKey.set(k, list);
-  }
-
-  const days = buildGrid(year, month, attendancesByKey);
-
-  const attendedThisMonth = days
-    .filter((d) => d.isCurrent)
-    .reduce((acc, d) => acc + d.attendances.length, 0);
-
-  const prevMonth = () => {
-    if (month === 0) { setMonth(11); setYear((y) => y - 1); } else setMonth((m) => m - 1);
-    setSelected(null);
-  };
-  const nextMonth = () => {
-    if (month === 11) { setMonth(0); setYear((y) => y + 1); } else setMonth((m) => m + 1);
-    setSelected(null);
-  };
+  // Map each attendance to a MinimalSession, using recordedAt as the session date
+  const sessions: MinimalSession[] = attendances.map((a) => ({
+    id: a.session.id,
+    sessionNumber: a.session.sessionNumber,
+    sessionType: a.session.sessionType,
+    createdAt: a.recordedAt, // use attendance recorded date as the day marker
+  }));
 
   return (
     <Layout>
@@ -148,7 +34,7 @@ export default function StudentCalendarPage() {
           action={
             <SubjectSelector
               value={subjectId}
-              onChange={(id) => { setSubjectId(id); setSelected(null); }}
+              onChange={setSubjectId}
               role="student"
             />
           }
@@ -163,71 +49,11 @@ export default function StudentCalendarPage() {
         )}
 
         {subjectId && !isLoading && attendances.length > 0 && (
-          <div className="card space-y-4">
-            {/* Nav */}
-            <div className="flex items-center justify-between">
-              <button onClick={prevMonth} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors">
-                <ChevronLeft size={16} className="text-gray-500" />
-              </button>
-              <div className="text-center">
-                <p className="text-sm font-semibold text-gray-900">{MONTHS[month]} {year}</p>
-                {attendedThisMonth > 0 ? (
-                  <p className="text-xs text-gray-400">
-                    {attendedThisMonth} {attendedThisMonth === 1 ? "termin prisustvovan" : "termina prisustvovano"}
-                  </p>
-                ) : (
-                  <p className="text-xs text-gray-400">Nema prisustva ovog meseca</p>
-                )}
-              </div>
-              <button onClick={nextMonth} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors">
-                <ChevronRight size={16} className="text-gray-500" />
-              </button>
-            </div>
-
-            {/* Weekday headers */}
-            <div className="grid grid-cols-7 gap-1">
-              {WEEKDAYS.map((w) => (
-                <div key={w} className="text-center text-[10px] font-semibold text-gray-400 py-1">{w}</div>
-              ))}
-            </div>
-
-            {/* Grid */}
-            <div className="grid grid-cols-7 gap-1">
-              {days.map((day, i) => (
-                <DayCell key={i} day={day} onSelect={setSelected} />
-              ))}
-            </div>
-
-            {/* Legend */}
-            <div className="flex items-center gap-4 pt-1 border-t border-gray-100">
-              <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />Prisutan
-              </span>
-            </div>
-
-            {/* Selected day detail */}
-            {selected && (
-              <div className="border-t border-gray-100 pt-4 space-y-2" style={{ animation: "var(--animate-fade-in-up)" }}>
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  {selected.date.toLocaleDateString("sr-RS", { day: "2-digit", month: "long", year: "numeric" })}
-                </p>
-                {selected.attendances.map((a) => (
-                  <div key={a.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50">
-                    <TypeBadge type={a.session.sessionType as SessionType} />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900">Termin #{a.session.sessionNumber}</p>
-                      <p className="text-xs text-gray-400">
-                        {new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
-                      </p>
-                    </div>
-                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                      Prisutan
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <SessionCalendar
+            sessions={sessions}
+            myAttendances={attendances}
+            showAttendance={true}
+          />
         )}
       </div>
     </Layout>

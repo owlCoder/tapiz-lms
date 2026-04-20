@@ -54,7 +54,7 @@ export default function CalendarPage() {
         )}
 
         {subjectId && !loading && sessions.length > 0 && (
-          <SessionCalendar sessions={sessions} />
+          <SessionCalendar sessions={sessions} showAttendance={false} />
         )}
       </div>
     </Layout>
