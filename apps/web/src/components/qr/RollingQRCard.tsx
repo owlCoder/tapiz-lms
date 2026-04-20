@@ -4,7 +4,7 @@ import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
-import { Refresh } from "../icons";
+import { Refresh, Ban } from "../icons";
 
 const ROLL_INTERVAL_MS = 15_000;
 
@@ -13,6 +13,7 @@ interface Props {
   subjectId: number;
   sessionType: SessionType;
   onRotated?: (next: QRGenerateResponse) => void;
+  onInvalidated?: (sessionId: number) => void;
 }
 
 export const RollingQRCard = memo(function RollingQRCard({
@@ -20,9 +21,11 @@ export const RollingQRCard = memo(function RollingQRCard({
   subjectId,
   sessionType,
   onRotated,
+  onInvalidated,
 }: Props) {
   const [current, setCurrent] = useState(initial);
   const [rotating, setRotating] = useState(false);
+  const [invalidating, setInvalidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isExpired, setIsExpired] = useState(false);
 
@@ -33,13 +36,15 @@ export const RollingQRCard = memo(function RollingQRCard({
   const rollCounterRef = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
 
-  // Persistent rolling timer – does NOT reset when `current` changes
+  // Persistent rolling timer – initialized ONCE per card mount, never resets on QR update
   const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
+  const rotatingRef = useRef(false);
+  rotatingRef.current = rotating;
 
   // ── rotate token ────────────────────────────────────────────────────────────
   const rotate = useCallback(async () => {
-    if (isExpired) return;
+    if (isExpired || rotatingRef.current) return;
     setRotating(true);
     setError(null);
     try {
@@ -50,14 +55,29 @@ export const RollingQRCard = memo(function RollingQRCard({
       );
       setCurrent(res.data);
       onRotated?.(res.data);
-      // After successful rotation, set the next rotation time
+      // Advance deadline by one full interval — countdown continues from where it left off
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
       setError("Greška pri rotaciji QR koda – pokušajte ručno.");
+      nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } finally {
       setRotating(false);
     }
   }, [subjectId, current.sessionNumber, sessionType, onRotated, isExpired]);
+
+  // ── invalidate (poništi) session ─────────────────────────────────────────────
+  const handleInvalidate = useCallback(async () => {
+    if (invalidating) return;
+    setInvalidating(true);
+    setError(null);
+    try {
+      await sessionService.delete(current.sessionId);
+      onInvalidated?.(current.sessionId);
+    } catch {
+      setError("Greška pri poništavanju QR koda.");
+      setInvalidating(false);
+    }
+  }, [current.sessionId, invalidating, onInvalidated]);
 
   // ── session expiry countdown (main timer) ───────────────────────────────────
   useEffect(() => {
@@ -90,12 +110,21 @@ export const RollingQRCard = memo(function RollingQRCard({
     return () => clearInterval(interval);
   }, [current.expiresAt, current.expiresInSeconds]);
 
-  // ── persistent rolling countdown (does NOT reset on QR update) ──────────────
-  useEffect(() => {
-    if (isExpired) return;
+  // ── persistent rolling countdown – starts ONCE per card mount ───────────────
+  // Reads isExpired and rotate through refs so the interval is NEVER restarted
+  // on state changes, meaning the countdown always continues from where it stopped.
+  const isExpiredRef = useRef(false);
+  isExpiredRef.current = isExpired;
+  const rotateRef = useRef(rotate);
+  rotateRef.current = rotate;
 
-    // Function to update rolling UI based on fixed nextRotationTime
+  useEffect(() => {
     const updateRollingUI = () => {
+      if (isExpiredRef.current) {
+        if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
+        return;
+      }
+
       const now = Date.now();
       const remainingMs = Math.max(0, nextRotationTimeRef.current - now);
       const remainingSec = Math.ceil(remainingMs / 1000);
@@ -108,22 +137,20 @@ export const RollingQRCard = memo(function RollingQRCard({
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
       }
 
-      // If time is up, rotate (but avoid overlapping rotations)
-      if (remainingMs <= 0 && !rotating) {
-        rotate();
+      // Trigger rotation when deadline passes and not already rotating
+      if (remainingMs <= 0 && !rotatingRef.current) {
+        rotateRef.current();
       }
     };
 
-    // Initial update
     updateRollingUI();
-
-    // Set up interval that ticks every second
     rollingIntervalRef.current = setInterval(updateRollingUI, 1000);
 
     return () => {
       if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
     };
-  }, [isExpired, rotate, rotating]); // No dependency on `current` – timer never resets
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // ← empty: starts once per mount, everything read via refs
 
   // Reset nextRotationTime when the component mounts (or if initial QR changes externally)
   useEffect(() => {
@@ -139,9 +166,27 @@ export const RollingQRCard = memo(function RollingQRCard({
           <p className="text-xs text-gray-400">{current.sessionType ?? "—"}</p>
           <p className="text-xs text-gray-300">ID sesije: {current.sessionId}</p>
         </div>
-        <div className="text-right">
-          <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
-          <p className="text-xs text-gray-400">preostalo</p>
+        <div className="flex items-center gap-2">
+          <div className="text-right">
+            <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
+            <p className="text-xs text-gray-400">preostalo</p>
+          </div>
+          {/* Invalidate / poništi button */}
+          <button
+            onClick={handleInvalidate}
+            disabled={invalidating || isExpired}
+            title="Poništi QR kod"
+            className={[
+              "ml-1 w-8 h-8 rounded-lg flex items-center justify-center transition-all shrink-0",
+              "border border-red-200 text-red-400 hover:bg-red-50 hover:text-red-600 hover:border-red-300",
+              "disabled:opacity-40 disabled:cursor-not-allowed",
+            ].join(" ")}
+          >
+            {invalidating
+              ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-400 border-t-transparent animate-spin" />
+              : <Ban size={14} />
+            }
+          </button>
         </div>
       </div>
 

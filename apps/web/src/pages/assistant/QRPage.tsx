@@ -55,6 +55,18 @@ export default function QRPage() {
     [qc, subjectId],
   );
 
+  // Called by RollingQRCard when the assistant invalidates a QR code.
+  const handleInvalidated = useCallback(
+    (sessionId: number) => {
+      if (!subjectId) return;
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) =>
+        prev.filter((q) => q.sessionId !== sessionId),
+      );
+      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
+    },
+    [qc, subjectId],
+  );
+
   return (
     <Layout>
       <div className="max-w-lg mx-auto space-y-5">
@@ -124,6 +136,7 @@ export default function QRPage() {
                 subjectId={subjectId!}
                 sessionType={q.sessionType as SessionType}
                 onRotated={handleRotated}
+                onInvalidated={handleInvalidated}
               />
             ))}
           </div>

@@ -9,9 +9,8 @@ import { Calendar } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import { SessionType, TYPE_COLORS } from "../../constants/SessionTypes";
 import { ChevronLeft, ChevronRight } from "../../components/icons";
-import { useMyAttendance, useSessions } from "../../hooks/useQueries";
+import { useMyAttendance } from "../../hooks/useQueries";
 import type { MyAttendance } from "../../models/attendance/Attendance";
-import type { Session } from "../../models/sessions/Session";
 
 // ── calendar helpers ───────────────────────────────────────────────────────────
 
@@ -22,47 +21,43 @@ function weekdayMon(d: Date) { return (d.getDay() + 6) % 7; }
 function daysInMonth(y: number, m: number) { return new Date(y, m + 1, 0).getDate(); }
 function toKey(d: Date) { return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
 
-interface DayData {
+interface AttendedDay {
   date: Date;
   isCurrent: boolean;
-  sessions: Session[];        // all sessions that day
-  attendedIds: Set<number>;  // sessions the student was present for
+  attendances: MyAttendance[]; // sessions attended that day
 }
 
 function buildGrid(
   year: number,
   month: number,
-  sessionsByKey: Map<string, Session[]>,
-  attendedSessionIds: Set<number>,
-): DayData[] {
+  attendancesByKey: Map<string, MyAttendance[]>,
+): AttendedDay[] {
   const first   = new Date(year, month, 1);
   const numDays = daysInMonth(year, month);
   const lead    = weekdayMon(first);
-  const result: DayData[] = [];
+  const result: AttendedDay[] = [];
 
   for (let i = lead - 1; i >= 0; i--) {
     const d = new Date(year, month, -i);
-    result.push({ date: d, isCurrent: false, sessions: sessionsByKey.get(toKey(d)) ?? [], attendedIds: attendedSessionIds });
+    result.push({ date: d, isCurrent: false, attendances: attendancesByKey.get(toKey(d)) ?? [] });
   }
   for (let day = 1; day <= numDays; day++) {
     const d = new Date(year, month, day);
-    result.push({ date: d, isCurrent: true, sessions: sessionsByKey.get(toKey(d)) ?? [], attendedIds: attendedSessionIds });
+    result.push({ date: d, isCurrent: true, attendances: attendancesByKey.get(toKey(d)) ?? [] });
   }
   const trailing = (7 - (result.length % 7)) % 7;
   for (let i = 1; i <= trailing; i++) {
     const d = new Date(year, month + 1, i);
-    result.push({ date: d, isCurrent: false, sessions: sessionsByKey.get(toKey(d)) ?? [], attendedIds: attendedSessionIds });
+    result.push({ date: d, isCurrent: false, attendances: attendancesByKey.get(toKey(d)) ?? [] });
   }
   return result;
 }
 
 // ── DayCell ────────────────────────────────────────────────────────────────────
 
-function DayCell({ day, onSelect }: { day: DayData; onSelect: (d: DayData) => void }) {
-  const has    = day.sessions.length > 0;
+function DayCell({ day, onSelect }: { day: AttendedDay; onSelect: (d: AttendedDay) => void }) {
+  const has     = day.attendances.length > 0;
   const isToday = toKey(day.date) === toKey(new Date());
-  const anyAttended = day.sessions.some((s) => day.attendedIds.has(s.id));
-  const allAttended = has && day.sessions.every((s) => day.attendedIds.has(s.id));
 
   return (
     <button
@@ -84,28 +79,23 @@ function DayCell({ day, onSelect }: { day: DayData; onSelect: (d: DayData) => vo
 
       {has && (
         <div className="flex flex-col gap-0.5">
-          {day.sessions.slice(0, 2).map((s) => {
-            const ok  = day.attendedIds.has(s.id);
-            const cls = TYPE_COLORS[s.sessionType as SessionType] ?? "bg-gray-100 text-gray-600";
+          {day.attendances.slice(0, 2).map((a) => {
+            const cls = TYPE_COLORS[a.session.sessionType as SessionType] ?? "bg-gray-100 text-gray-600";
             return (
-              <span key={s.id} className={[
+              <span key={a.id} className={[
                 "block text-[9px] font-medium px-1 rounded leading-tight truncate",
                 cls,
-                !ok ? "opacity-40 line-through" : "",
               ].join(" ")}>
-                T{s.sessionNumber}
+                T{a.session.sessionNumber}
               </span>
             );
           })}
-          {day.sessions.length > 2 && <span className="text-[9px] text-gray-400 px-1">+{day.sessions.length - 2}</span>}
+          {day.attendances.length > 2 && <span className="text-[9px] text-gray-400 px-1">+{day.attendances.length - 2}</span>}
         </div>
       )}
 
       {has && (
-        <span className={[
-          "absolute top-1 right-1 w-2 h-2 rounded-full",
-          allAttended ? "bg-emerald-400" : anyAttended ? "bg-amber-400" : "bg-red-300",
-        ].join(" ")} />
+        <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-400" />
       )}
     </button>
   );
@@ -118,36 +108,26 @@ export default function StudentCalendarPage() {
   const [subjectId, setSubjectId]   = useState<number | null>(null);
   const [year, setYear]             = useState(today.getFullYear());
   const [month, setMonth]           = useState(today.getMonth());
-  const [selected, setSelected]     = useState<DayData | null>(null);
+  const [selected, setSelected]     = useState<AttendedDay | null>(null);
 
-  const { data: attendanceData, isLoading: loadingAtt } = useMyAttendance(subjectId);
-  const { data: allSessions = [],  isLoading: loadingSess } = useSessions(subjectId);
+  const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
 
-  const loading = loadingAtt || loadingSess;
+  const attendances: MyAttendance[] = attendanceData?.attendances ?? [];
 
-  // Set of session IDs the student attended
-  const attendedSessionIds = new Set(
-    (attendanceData?.attendances ?? []).map((a: MyAttendance) => a.session.id),
-  );
-
-  // Map from date key → sessions that day (using session createdAt)
-  const sessionsByKey = new Map<string, Session[]>();
-  for (const s of allSessions) {
-    const k = toKey(new Date(s.createdAt));
-    const list = sessionsByKey.get(k) ?? [];
-    list.push(s);
-    sessionsByKey.set(k, list);
+  // Map from date key → attendances that day (using recordedAt as the day marker)
+  const attendancesByKey = new Map<string, MyAttendance[]>();
+  for (const a of attendances) {
+    const k = toKey(new Date(a.recordedAt));
+    const list = attendancesByKey.get(k) ?? [];
+    list.push(a);
+    attendancesByKey.set(k, list);
   }
 
-  const days = buildGrid(year, month, sessionsByKey, attendedSessionIds);
-
-  const sessionsThisMonth = days
-    .filter((d) => d.isCurrent)
-    .reduce((acc, d) => acc + d.sessions.length, 0);
+  const days = buildGrid(year, month, attendancesByKey);
 
   const attendedThisMonth = days
     .filter((d) => d.isCurrent)
-    .reduce((acc, d) => acc + d.sessions.filter((s) => attendedSessionIds.has(s.id)).length, 0);
+    .reduce((acc, d) => acc + d.attendances.length, 0);
 
   const prevMonth = () => {
     if (month === 0) { setMonth(11); setYear((y) => y - 1); } else setMonth((m) => m - 1);
@@ -176,13 +156,13 @@ export default function StudentCalendarPage() {
 
         {!subjectId && <EmptyState message="Odaberite predmet da vidite kalendar" />}
 
-        {subjectId && loading && <SkeletonTable rows={6} cols={7} />}
+        {subjectId && isLoading && <SkeletonTable rows={6} cols={7} />}
 
-        {subjectId && !loading && allSessions.length === 0 && (
-          <EmptyState message="Nema termina za ovaj predmet." />
+        {subjectId && !isLoading && attendances.length === 0 && (
+          <EmptyState message="Nema evidentiranih prisustva za ovaj predmet." />
         )}
 
-        {subjectId && !loading && allSessions.length > 0 && (
+        {subjectId && !isLoading && attendances.length > 0 && (
           <div className="card space-y-4">
             {/* Nav */}
             <div className="flex items-center justify-between">
@@ -191,12 +171,12 @@ export default function StudentCalendarPage() {
               </button>
               <div className="text-center">
                 <p className="text-sm font-semibold text-gray-900">{MONTHS[month]} {year}</p>
-                {sessionsThisMonth > 0 ? (
+                {attendedThisMonth > 0 ? (
                   <p className="text-xs text-gray-400">
-                    {attendedThisMonth}/{sessionsThisMonth} termina prisustvovano
+                    {attendedThisMonth} {attendedThisMonth === 1 ? "termin prisustvovan" : "termina prisustvovano"}
                   </p>
                 ) : (
-                  <p className="text-xs text-gray-400">Nema termina ovog meseca</p>
+                  <p className="text-xs text-gray-400">Nema prisustva ovog meseca</p>
                 )}
               </div>
               <button onClick={nextMonth} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors">
@@ -223,12 +203,6 @@ export default function StudentCalendarPage() {
               <span className="flex items-center gap-1.5 text-xs text-gray-500">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />Prisutan
               </span>
-              <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />Delimično
-              </span>
-              <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                <span className="w-2 h-2 rounded-full bg-red-300 inline-block" />Odsutan
-              </span>
             </div>
 
             {/* Selected day detail */}
@@ -237,23 +211,20 @@ export default function StudentCalendarPage() {
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   {selected.date.toLocaleDateString("sr-RS", { day: "2-digit", month: "long", year: "numeric" })}
                 </p>
-                {selected.sessions.map((s) => {
-                  const ok = attendedSessionIds.has(s.id);
-                  return (
-                    <div key={s.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50">
-                      <TypeBadge type={s.sessionType as SessionType} />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900">Termin #{s.sessionNumber}</p>
-                        <p className="text-xs text-gray-400">
-                          {new Date(s.createdAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
-                        </p>
-                      </div>
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${ok ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>
-                        {ok ? "Prisutan" : "Odsutan"}
-                      </span>
+                {selected.attendances.map((a) => (
+                  <div key={a.id} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50">
+                    <TypeBadge type={a.session.sessionType as SessionType} />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-900">Termin #{a.session.sessionNumber}</p>
+                      <p className="text-xs text-gray-400">
+                        {new Date(a.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
+                      </p>
                     </div>
-                  );
-                })}
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                      Prisutan
+                    </span>
+                  </div>
+                ))}
               </div>
             )}
           </div>
