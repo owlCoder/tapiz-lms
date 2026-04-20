@@ -1,33 +1,50 @@
 // Card showing a generated QR code for session check-in.
-import { memo, useRef, useEffect, useState } from "react";
+// FIX: timer no longer resets when the same session's QR is refreshed —
+//      the effect depends only on sessionId, not on expiresAt.
+//      expiresAt is stored in a ref and updated only when a genuinely
+//      new (future) expiry arrives.
+import { memo, useRef, useEffect } from "react";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 
-type QRGenerateResponseWithExpiry = QRGenerateResponse & { expiresAt: string };
+type QRCardData = QRGenerateResponse & { expiresAt: string };
 
-export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) => {
+export const QRCard = memo(({ data }: { data: QRCardData }) => {
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-  const [, setRemainingSeconds] = useState(0);
+  const progressBarRef  = useRef<HTMLDivElement>(null);
+  const wrapperRef      = useRef<HTMLDivElement>(null);
+  const intervalRef     = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
+  // Store the expiry that was captured when this session card first mounted,
+  // or the latest expiry if it moved further into the future (QR regenerated).
+  const expiryRef       = useRef<number>(new Date(data.expiresAt).getTime());
+  const totalSecondsRef = useRef<number>(data.expiresInSeconds);
+
+  // Keep expiresAt in sync across renders without restarting the interval.
+  const newExpiry = new Date(data.expiresAt).getTime();
+  if (newExpiry > expiryRef.current) {
+    expiryRef.current      = newExpiry;
+    totalSecondsRef.current = data.expiresInSeconds;
+  }
+
+  // Start the interval once per sessionId mount; never restart on QR refresh.
   useEffect(() => {
-    const expiryTime = new Date(data.expiresAt).getTime();
-    
     const updateTimer = () => {
-      const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
-      setRemainingSeconds(remaining);
+      const remaining = Math.max(
+        0,
+        Math.floor((expiryRef.current - Date.now()) / 1000),
+      );
 
       if (timerDisplayRef.current) {
         timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        timerDisplayRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
+        timerDisplayRef.current.className   = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
       }
+
       if (progressBarRef.current) {
-        const totalSeconds = (expiryTime - new Date(data.expiresAt).getTime() + (data.expiresInSeconds * 1000)) / 1000;
-        const percent = (remaining / totalSeconds) * 100;
-        progressBarRef.current.style.width = `${percent}%`;
+        const pct = (remaining / totalSecondsRef.current) * 100;
+        progressBarRef.current.style.width           = `${pct}%`;
         progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
+
       if (remaining <= 0) {
         clearInterval(intervalRef.current);
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
@@ -37,7 +54,8 @@ export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) =>
     updateTimer();
     intervalRef.current = setInterval(updateTimer, 1000);
     return () => clearInterval(intervalRef.current);
-  }, [data.expiresAt, data.expiresInSeconds]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.sessionId]); // only restart timer for a different session card
 
   return (
     <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
@@ -52,14 +70,21 @@ export const QRCard = memo(({ data }: { data: QRGenerateResponseWithExpiry }) =>
           <p className="text-xs text-gray-400">preostalo</p>
         </div>
       </div>
+
       <div ref={wrapperRef} className="relative inline-block rounded-xl overflow-hidden">
         <img src={data.qrDataUrl} alt="QR kod" className="w-64 h-64 mx-auto" />
-        <div className="absolute inset-0 rounded-xl pointer-events-none"
-          style={{ boxShadow: "0 0 0 3px var(--color-primary-20050)", animation: "var(--animate-pulse-soft)" }} />
+        <div
+          className="absolute inset-0 rounded-xl pointer-events-none"
+          style={{ boxShadow: "0 0 0 3px var(--color-primary-20050)", animation: "var(--animate-pulse-soft)" }}
+        />
       </div>
+
       <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-        <div ref={progressBarRef} className="h-1.5 rounded-full transition-all duration-1000"
-          style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }} />
+        <div
+          ref={progressBarRef}
+          className="h-1.5 rounded-full transition-all duration-1000"
+          style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }}
+        />
       </div>
     </div>
   );

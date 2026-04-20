@@ -1,4 +1,4 @@
-// Rolling QR card — refreshes the token every 30 seconds while the session is
+// Rolling QR card — refreshes the token every 15 seconds while the session is
 // active, so students cannot reuse a screenshot from a classmate.
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { sessionService } from "../../services/sessionService";
@@ -6,14 +6,12 @@ import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
 import { Refresh } from "../icons";
 
-const ROLL_INTERVAL_MS = 30_000; // rotate every 30 s
+const ROLL_INTERVAL_MS = 15_000;
 
 interface Props {
-  /** The initial QR data returned when the session was first generated. */
   initial: QRGenerateResponse & { expiresAt: string };
   subjectId: number;
   sessionType: SessionType;
-  /** Called after every successful rotation so the parent cache stays in sync. */
   onRotated?: (next: QRGenerateResponse) => void;
 }
 
@@ -26,18 +24,22 @@ export const RollingQRCard = memo(function RollingQRCard({
   const [current, setCurrent] = useState(initial);
   const [rotating, setRotating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isExpired, setIsExpired] = useState(false);
 
-  // Refs used by the DOM-mutation timer (avoids re-renders on every tick)
+  // DOM refs for countdown displays
   const timerDisplayRef = useRef<HTMLParagraphElement>(null);
-  const progressBarRef  = useRef<HTMLDivElement>(null);
-  const wrapperRef      = useRef<HTMLDivElement>(null);
-  const rollTimerRef    = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const countdownRef    = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-  const rollCounterRef  = useRef<HTMLSpanElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const rollCounterRef = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
+
+  // Persistent rolling timer – does NOT reset when `current` changes
+  const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
 
   // ── rotate token ────────────────────────────────────────────────────────────
   const rotate = useCallback(async () => {
+    if (isExpired) return;
     setRotating(true);
     setError(null);
     try {
@@ -48,67 +50,85 @@ export const RollingQRCard = memo(function RollingQRCard({
       );
       setCurrent(res.data);
       onRotated?.(res.data);
+      // After successful rotation, set the next rotation time
+      nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
       setError("Greška pri rotaciji QR koda – pokušajte ručno.");
     } finally {
       setRotating(false);
     }
-  }, [subjectId, current.sessionNumber, sessionType, onRotated]);
+  }, [subjectId, current.sessionNumber, sessionType, onRotated, isExpired]);
 
-  // ── session expiry countdown ─────────────────────────────────────────────────
+  // ── session expiry countdown (main timer) ───────────────────────────────────
   useEffect(() => {
     const expiryTime = new Date(current.expiresAt).getTime();
+    const totalSeconds = current.expiresInSeconds;
 
     const tick = () => {
       const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+      const expired = remaining <= 0;
+      setIsExpired(expired);
+
       if (timerDisplayRef.current) {
         timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
         timerDisplayRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
-        const total = current.expiresInSeconds;
-        const pct   = total > 0 ? (remaining / total) * 100 : 0;
-        progressBarRef.current.style.width = `${pct}%`;
-        progressBarRef.current.style.backgroundColor =
-          remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
+        const percent = totalSeconds > 0 ? (remaining / totalSeconds) * 100 : 0;
+        progressBarRef.current.style.width = `${percent}%`;
+        progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
-      if (remaining <= 0) {
-        clearInterval(countdownRef.current);
+      if (expired) {
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+        // Stop the rolling timer when session expires
+        if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
       }
     };
 
     tick();
-    countdownRef.current = setInterval(tick, 1_000);
-    return () => clearInterval(countdownRef.current);
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
   }, [current.expiresAt, current.expiresInSeconds]);
 
-  // ── rolling-token countdown (30 s cycle) ─────────────────────────────────────
+  // ── persistent rolling countdown (does NOT reset on QR update) ──────────────
   useEffect(() => {
-    let elapsed = 0;
+    if (isExpired) return;
 
-    const rollTick = () => {
-      elapsed += 1_000;
-      const remaining = Math.max(0, Math.round((ROLL_INTERVAL_MS - elapsed) / 1_000));
+    // Function to update rolling UI based on fixed nextRotationTime
+    const updateRollingUI = () => {
+      const now = Date.now();
+      const remainingMs = Math.max(0, nextRotationTimeRef.current - now);
+      const remainingSec = Math.ceil(remainingMs / 1000);
+
       if (rollCounterRef.current) {
-        rollCounterRef.current.textContent = `${remaining}s`;
+        rollCounterRef.current.textContent = `${remainingSec}s`;
       }
       if (rollProgressRef.current) {
-        const pct = ((ROLL_INTERVAL_MS - elapsed) / ROLL_INTERVAL_MS) * 100;
-        rollProgressRef.current.style.width = `${Math.max(0, pct)}%`;
+        const percent = (remainingMs / ROLL_INTERVAL_MS) * 100;
+        rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
+      }
+
+      // If time is up, rotate (but avoid overlapping rotations)
+      if (remainingMs <= 0 && !rotating) {
+        rotate();
       }
     };
 
-    rollTimerRef.current  = setTimeout(() => rotate(), ROLL_INTERVAL_MS);
-    const rollTickInterval = setInterval(rollTick, 1_000);
-    rollTick(); // initial paint
+    // Initial update
+    updateRollingUI();
+
+    // Set up interval that ticks every second
+    rollingIntervalRef.current = setInterval(updateRollingUI, 1000);
 
     return () => {
-      clearTimeout(rollTimerRef.current);
-      clearInterval(rollTickInterval);
+      if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
     };
-  // Re-schedule whenever `current` changes (i.e. after each rotation)
-  }, [current.qrDataUrl, rotate]);
+  }, [isExpired, rotate, rotating]); // No dependency on `current` – timer never resets
+
+  // Reset nextRotationTime when the component mounts (or if initial QR changes externally)
+  useEffect(() => {
+    nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
+  }, [initial.qrDataUrl]);
 
   return (
     <div className="card text-center space-y-3" style={{ animation: "var(--animate-scale-in)" }}>
@@ -152,14 +172,13 @@ export const RollingQRCard = memo(function RollingQRCard({
         />
       </div>
 
-      {/* Rolling-token strip */}
+      {/* Rolling-token strip – continuous countdown */}
       <div className="flex items-center gap-2 px-3 py-2 bg-primary-50 border border-primary-100 rounded-xl">
         <Refresh size={12} className="text-primary-600 shrink-0" />
         <span className="text-xs text-primary-700 font-medium flex-1 text-left">
           QR rotacija za{" "}
-          <span ref={rollCounterRef} className="font-mono font-bold">30s</span>
+          <span ref={rollCounterRef} className="font-mono font-bold">15s</span>
         </span>
-        {/* Rolling progress bar */}
         <div className="flex-1 h-1 bg-primary-200 rounded-full overflow-hidden">
           <div
             ref={rollProgressRef}
