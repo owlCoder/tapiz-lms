@@ -28,6 +28,7 @@ export default function StudentDashboard() {
   const { data: profile, isLoading: profileLoading } = useStudentMe();
   const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const allAttendances = attendanceData?.attendances ?? [];
   const allTotalSessions = attendanceData?.totalSessions ?? 0;
 

@@ -5,48 +5,49 @@ import type { AttendanceStats } from "../../../models/attendance/AttendanceStats
 
 Chart.register(...registerables);
 
-interface Props {
-  stats: AttendanceStats;
-  thresholdPercent?: number;
+function getCssVar(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-function getTotalStudents(stats: AttendanceStats): number {
-  const raw = stats.totalStudents as unknown;
+/** Normalise totalStudents — backend may send number OR [{count:string}] */
+function resolveTotalStudents(raw: unknown): number {
   if (typeof raw === "number") return raw;
   if (Array.isArray(raw) && raw.length > 0) {
     const first = raw[0];
-    if (first && typeof first === "object" && first !== null && "count" in first) {
-      const count = (first as { count: unknown }).count;
-      const val = typeof count === "string" ? Number(count) : typeof count === "number" ? count : NaN;
+    if (first && typeof first === "object" && "count" in first) {
+      const val = Number((first as { count: unknown }).count);
       return isNaN(val) ? 0 : val;
     }
   }
   return 0;
 }
 
+interface Props {
+  stats: AttendanceStats;
+  thresholdPercent?: number;
+}
+
 export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const chartRef = useRef<Chart | null>(null);
+  const chartRef  = useRef<Chart | null>(null);
 
-  const getCssVar = (varName: string) => getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
   useEffect(() => {
-    const primaryHex = getCssVar('--color-primary-700');
-    if (!canvasRef.current) return;
+    const primaryHex    = getCssVar("--color-primary-700");
+    const totalStudents = resolveTotalStudents(stats.totalStudents);
 
-    const totalStudents = getTotalStudents(stats);
-    if (!stats.perSession.length || totalStudents === 0) {
-      if (chartRef.current) chartRef.current.destroy();
+    if (!canvasRef.current || stats.perSession.length === 0 || totalStudents === 0) {
+      chartRef.current?.destroy();
+      chartRef.current = null;
       return;
     }
 
-    const sessions = stats.perSession.map(s => `Termin ${s.sessionNumber}`);
-    const absenceRates = stats.perSession.map(s => {
+    const sessions     = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
+    const absenceRates = stats.perSession.map((s) => {
       const attended = Number(s.count);
-      if (isNaN(attended)) return 0;
-      return ((totalStudents - attended) / totalStudents) * 100;
+      return isNaN(attended) ? 0 : ((totalStudents - attended) / totalStudents) * 100;
     });
 
-    if (chartRef.current) chartRef.current.destroy();
+    chartRef.current?.destroy();
 
     chartRef.current = new Chart(canvasRef.current, {
       type: "bar",
@@ -55,11 +56,11 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
         datasets: [{
           label: "Stopa odsustva (%)",
           data: absenceRates,
-          backgroundColor: absenceRates.map(rate =>
-            rate > thresholdPercent ? "rgba(239, 68, 68, 0.6)" : primaryHex
+          backgroundColor: absenceRates.map((r) =>
+            r > thresholdPercent ? "rgba(239, 68, 68, 0.6)" : primaryHex,
           ),
-          borderColor: absenceRates.map(rate =>
-            rate > thresholdPercent ? "rgb(239, 68, 68, 0.6)" : primaryHex
+          borderColor: absenceRates.map((r) =>
+            r > thresholdPercent ? "rgba(239, 68, 68, 0.8)" : primaryHex,
           ),
           borderWidth: 1,
           borderRadius: 4,
@@ -82,29 +83,32 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
         },
         scales: {
           x: {
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
+            grid:   { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks:  { color: "rgba(148, 163, 184, 0.90)" },
           },
           y: {
             title: { display: true, text: "Odsustva (%)", color: "rgba(148, 163, 184, 0.90)" },
             min: 0,
             max: 100,
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
+            grid:   { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { callback: (val) => `${val}%`, color: "rgba(148, 163, 184, 0.90)" },
+            ticks:  { callback: (v) => `${v}%`, color: "rgba(148, 163, 184, 0.90)" },
           },
         },
       },
     });
 
-    return () => chartRef.current?.destroy();
+    return () => { chartRef.current?.destroy(); chartRef.current = null; };
+  // Re-build when session data or threshold changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stats.perSession, stats.totalStudents, thresholdPercent]);
 
-  }, [stats, thresholdPercent]);
-
-  const totalStudents = getTotalStudents(stats);
-  if (!stats.perSession.length) return <p className="text-sm text-center py-8">Nema podataka o terminima</p>;
-  if (totalStudents === 0) return <p className="text-sm text-center py-8">Nema upisanih studenata</p>;
+  const totalStudents = resolveTotalStudents(stats.totalStudents);
+  if (stats.perSession.length === 0)
+    return <p className="text-sm text-center py-8">Nema podataka o terminima</p>;
+  if (totalStudents === 0)
+    return <p className="text-sm text-center py-8">Nema upisanih studenata</p>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }
