@@ -54,7 +54,6 @@ export const QRCard = memo(({ data }: { data: QRCardData }) => {
     updateTimer();
     intervalRef.current = setInterval(updateTimer, 1000);
     return () => clearInterval(intervalRef.current);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.sessionId]); // only restart timer for a different session card
 
   return (

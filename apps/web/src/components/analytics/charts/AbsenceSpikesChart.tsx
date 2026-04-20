@@ -101,7 +101,6 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
   // Re-build when session data or threshold changes
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats.perSession, stats.totalStudents, thresholdPercent]);
 
   const totalStudents = resolveTotalStudents(stats.totalStudents);
