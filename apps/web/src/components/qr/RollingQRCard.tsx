@@ -80,12 +80,14 @@ export const RollingQRCard = memo(function RollingQRCard({
   }, [current.sessionId, invalidating, onInvalidated]);
 
   // ── session expiry countdown (main timer) ───────────────────────────────────
-  useEffect(() => {
-    const expiryTime = new Date(current.expiresAt).getTime();
-    const totalSeconds = current.expiresInSeconds;
+  // Captured ONCE at mount from initial prop. QR token rotation does NOT extend
+  // the session expiry, so we must never reset this timer on QR refresh.
+  const expiryTimeRef = useRef<number>(new Date(initial.expiresAt).getTime());
+  const totalSecondsRef = useRef<number>(initial.expiresInSeconds);
 
+  useEffect(() => {
     const tick = () => {
-      const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+      const remaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
       const expired = remaining <= 0;
       setIsExpired(expired);
 
@@ -94,13 +96,13 @@ export const RollingQRCard = memo(function RollingQRCard({
         timerDisplayRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-600" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
-        const percent = totalSeconds > 0 ? (remaining / totalSeconds) * 100 : 0;
+        const total = totalSecondsRef.current;
+        const percent = total > 0 ? (remaining / total) * 100 : 0;
         progressBarRef.current.style.width = `${percent}%`;
         progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
       if (expired) {
         if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
-        // Stop the rolling timer when session expires
         if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
       }
     };
@@ -108,7 +110,8 @@ export const RollingQRCard = memo(function RollingQRCard({
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, [current.expiresAt, current.expiresInSeconds]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // ← runs once at mount; expiryTime never changes during a session's lifetime
 
   // ── persistent rolling countdown – starts ONCE per card mount ───────────────
   // Reads isExpired and rotate through refs so the interval is NEVER restarted
