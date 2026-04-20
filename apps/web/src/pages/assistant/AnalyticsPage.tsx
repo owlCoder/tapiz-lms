@@ -83,12 +83,31 @@ export default function AnalyticsPage() {
     const typedSessionNums = new Set(typedSessions.map((s) => s.sessionNumber));
     if (typedSessionNums.size === 0) return { filteredStats: null, filteredMatrix: null };
 
+    // Build per-sessionNumber attendance count from the matrix (uses session IDs,
+    // so only counts attendances that belong to the filtered session type).
+    const sessionNumToCount = new Map<number, number>();
+    for (const typedSession of typedSessions) {
+      const sid = typedSession.id;
+      let count = 0;
+      for (const row of matrixRaw.rows) {
+        if (row.sessions[sid]) count++;
+      }
+      // Accumulate in case the same sessionNumber appears multiple times for this type
+      sessionNumToCount.set(
+        typedSession.sessionNumber,
+        (sessionNumToCount.get(typedSession.sessionNumber) ?? 0) + count,
+      );
+    }
+
     const seen = new Set<number>();
-    const filteredPerSession = statsRaw.perSession.filter((s) => {
-      const num = Number(s.sessionNumber);
-      if (typedSessionNums.has(num) && !seen.has(num)) { seen.add(num); return true; }
-      return false;
-    });
+    const filteredPerSession = Array.from(sessionNumToCount.entries())
+      .sort(([a], [b]) => a - b)
+      .map(([sessionNumber, count]) => ({ sessionNumber: String(sessionNumber), count: String(count) }))
+      .filter(({ sessionNumber }) => {
+        const num = Number(sessionNumber);
+        if (!seen.has(num)) { seen.add(num); return true; }
+        return false;
+      });
 
     const indexToCount = new Map<string, number>();
     for (const row of matrixRaw.rows) {

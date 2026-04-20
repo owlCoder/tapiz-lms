@@ -80,7 +80,25 @@ export const RollingQRCard = memo(function RollingQRCard({
   const expiryTimeRef = useRef<number>(new Date(initial.expiresAt).getTime());
   const totalSecondsRef = useRef<number>(initial.expiresInSeconds);
 
+  // Keep expiry refs in sync when token rotates (current changes)
   useEffect(() => {
+    if ("expiresAt" in current && (current as { expiresAt?: string }).expiresAt) {
+      expiryTimeRef.current = new Date((current as { expiresAt: string }).expiresAt).getTime();
+    }
+    if ("expiresInSeconds" in current && typeof (current as { expiresInSeconds?: number }).expiresInSeconds === "number") {
+      totalSecondsRef.current = (current as { expiresInSeconds: number }).expiresInSeconds;
+    }
+  }, [current]);
+
+  useEffect(() => {
+    // Initialize expired state immediately on mount (handles page refresh after expiry)
+    const initialRemaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
+    if (initialRemaining <= 0) {
+      setIsExpired(true);
+      isExpiredRef.current = true;
+      if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+    }
+
     const tick = () => {
       const remaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
       const expired = remaining <= 0;
