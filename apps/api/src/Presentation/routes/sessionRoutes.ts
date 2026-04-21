@@ -63,5 +63,20 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
     return c.json({ message: "Termin je uspešno obrisan" });
   });
 
+  r.post("/invalidate", authenticate, authorize("assistant"), async (c) => {
+    const { sessionNumber, subjectId, sessionType } = await c.req.json();
+    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    if (sessionType && !VALID_SESSION_TYPES.includes(sessionType as SessionType))
+      return sendError(c, `Neispravan tip termina. Dozvoljeno: ${VALID_SESSION_TYPES.join(", ")}`, 400);
+    const result = await svc.deactivateSession(
+      c.get("user").sub,
+      parseInt(subjectId),
+      parseInt(sessionNumber),
+      (sessionType as SessionType) ?? "Računarske vežbe",
+    );
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   return r;
 }

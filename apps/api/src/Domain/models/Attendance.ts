@@ -15,7 +15,7 @@ export class Attendance {
   @JoinColumn({ name: "student_id" })
   student!: Student;
 
-  @ManyToOne(() => Session, (s) => s.attendances, { nullable: false })
+  @ManyToOne(() => Session, (s) => s.attendances, { nullable: false, onDelete: "CASCADE" })
   @JoinColumn({ name: "session_id" })
   session!: Session;
 

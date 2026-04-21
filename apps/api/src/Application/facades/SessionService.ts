@@ -27,4 +27,8 @@ export class SessionServiceFacade implements ISessionService {
   deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {
     return this.baseService.deleteSession(assistantId, sessionId);
   }
+
+  deactivateSession(assistantId: number, sessionId: number, subjectId: number, sessionType: SessionType): Promise<Result<void>> {
+    return this.baseService.deactivateSession(assistantId, sessionId, subjectId, sessionType);
+  }
 }
