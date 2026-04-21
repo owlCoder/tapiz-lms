@@ -112,7 +112,7 @@ export default function ScanPage() {
             <div className="absolute inset-0 flex items-center justify-center">
               {scanState === "success" && (
                 <div className="text-center px-6" style={{ animation: "var(--animate-bounce-in)" }}>
-                  <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Check size={32} className="text-white" />
                   </div>
                   <p className="font-semibold text-base">{message}</p>
