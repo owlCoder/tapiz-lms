@@ -139,9 +139,14 @@ export default function LoginPage() {
                     <div className="pt-0.5 shrink-0"><Alert size={15} className="text-amber-500" /></div>
                     <div>
                       <p className="font-semibold">Testno okruženje</p>
-                      <p className="text-amber-700 text-xs mt-0.5">Ovo je razvojna verzija aplikacije. 
+                      <p className="text-amber-700 text-xs mt-0.5">Ovo je razvojna verzija aplikacije.
                         Podaci nisu stvarni i slobodni ste da ih menjate bez uticaja na produkciju.</p>
+                      <br/>
+                      <h3 className="font-medium">Test login</h3>
+                      email: <span className="font-mono">assistant@example.com</span><br />
+                      lozinka: <span className="font-mono">123456</span>
                     </div>
+
                   </div>
                 )}
 
