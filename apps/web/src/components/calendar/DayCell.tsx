@@ -6,7 +6,7 @@ export interface DayCellSession {
   id: string | number;
   sessionNumber: number;
   sessionType: SessionType;
-  attended?: boolean;          // optional: for student view
+  attended?: boolean;
 }
 
 export interface DayCellProps {
@@ -14,80 +14,153 @@ export interface DayCellProps {
   isCurrentMonth: boolean;
   sessions: DayCellSession[];
   onSelect?: (date: Date, sessions: DayCellSession[]) => void;
-  attendanceMode?: 'none' | 'item' | 'dot' | 'dot-per-session';
+  attendanceMode?: "none" | "item" | "dot" | "dot-per-session";
   maxSessionsPreview?: number;
   isToday?: boolean;
   className?: string;
   disabled?: boolean;
 }
 
+// Solid dot colors per session type
+const TYPE_DOT: Record<SessionType, string> = {
+  Predavanja: "bg-emerald-500",
+  "Računarske vežbe": "bg-primary-500",
+  "Auditorne vežbe": "bg-violet-500",
+  "Labaratorijske vežbe": "bg-amber-500",
+};
+
+// Suppress unused import warning — TYPE_COLORS still exported from SessionTypes
+void TYPE_COLORS;
+
 export function DayCell({
   date,
   isCurrentMonth,
   sessions,
   onSelect,
-  attendanceMode = 'none',
-  maxSessionsPreview = 2,
+  attendanceMode = "none",
+  maxSessionsPreview = 3,
   isToday: forceToday,
-  className = '',
+  className = "",
   disabled = false,
 }: DayCellProps) {
   const hasSessions = sessions.length > 0;
   const isToday = forceToday ?? (toDateKey(date) === toDateKey(new Date()));
+  const isWeekend = date.getDay() === 0 || date.getDay() === 6;
 
-  // For 'dot' mode: check if any session is attended
   let hasAnyAttended = false;
   let hasAnySession = false;
-  if (attendanceMode === 'dot') {
-    hasAnyAttended = sessions.some(s => s.attended === true);
-    hasAnySession = sessions.some(s => s.attended !== undefined);
+  if (attendanceMode === "dot") {
+    hasAnyAttended = sessions.some((s) => s.attended === true);
+    hasAnySession = sessions.some((s) => s.attended !== undefined);
   }
 
   const handleClick = () => {
     if (!disabled && hasSessions && onSelect) onSelect(date, sessions);
   };
 
-  const visible = sessions.slice(0, maxSessionsPreview);
+  const visibleDots = sessions.slice(0, maxSessionsPreview);
   const overflow = sessions.length - maxSessionsPreview;
 
   return (
     <button
       onClick={handleClick}
       disabled={disabled || !hasSessions}
-      className={`
-        relative min-h-21 p-1.5 rounded-xl text-left transition-all w-full
-        ${isCurrentMonth ? 'bg-white' : 'bg-gray-50'}
-        ${hasSessions && !disabled ? 'hover:shadow-sm hover:ring-1 hover:ring-primary-200 cursor-pointer' : 'cursor-default'}
-        ${isToday ? 'ring-2 ring-primary-400' : ''}
-        ${className}
-      `}
+      className={[
+        "relative flex flex-col items-center justify-start pt-1.5 pb-1 px-0.5",
+        "rounded-xl w-full aspect-square transition-all duration-150",
+        !isCurrentMonth ? "opacity-25" : "",
+        isWeekend && isCurrentMonth && !isToday ? "bg-primary-50" : "",
+        hasSessions && !disabled ? "hover:bg-primary-100 cursor-pointer group" : "cursor-default",
+        isToday ? "bg-primary-600 shadow-lg shadow-primary-300/30" : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      <span className={`text-xs font-semibold block mb-1 ${isToday ? 'text-primary-700' : isCurrentMonth ? 'text-gray-600' : 'text-gray-300'}`}>
+      {/* Day number */}
+      <span
+        className={[
+          "text-xs font-semibold leading-none mb-1.5",
+          isToday
+            ? "text-white"
+            : isCurrentMonth
+            ? isWeekend
+              ? "text-gray-500"
+              : "text-gray-700"
+            : "text-gray-400",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {date.getDate()}
       </span>
 
-      {hasSessions && (
-        <div className="flex flex-col gap-0.5">
-          {visible.map(session => {
-            const color = TYPE_COLORS[session.sessionType] ?? "bg-gray-100 text-gray-600";
-            const showItemAttendance = attendanceMode === 'item' && session.attended !== undefined;
+      {/* Session type dots */}
+      {hasSessions && attendanceMode !== "dot" && (
+        <div className="flex items-center gap-0.5 flex-wrap justify-center max-w-full">
+          {visibleDots.map((session) => {
+            const dotColor = isToday
+              ? "bg-white/75"
+              : TYPE_DOT[session.sessionType] ?? "bg-gray-400";
+            const dimmed =
+              (attendanceMode === "item" || attendanceMode === "dot-per-session") &&
+              session.attended === false;
             return (
-              <div key={session.id} className="flex items-center gap-1">
-                <span className={`block text-[10px] font-medium px-1 rounded leading-tight truncate flex-1 min-w-0 ${color} ${showItemAttendance && !session.attended ? 'opacity-50 line-through' : ''}`}>
-                  T{session.sessionNumber}
-                </span>
-                {attendanceMode === 'dot-per-session' && session.attended !== undefined && (
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${session.attended ? 'bg-emerald-400' : 'bg-red-300'}`} />
-                )}
-              </div>
+              <span
+                key={session.id}
+                className={[
+                  "w-1.5 h-1.5 rounded-full shrink-0 transition-transform group-hover:scale-125",
+                  dotColor,
+                  dimmed ? "opacity-30" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              />
             );
           })}
-          {overflow > 0 && <span className="text-[9px] text-gray-400 px-1">+{overflow}</span>}
+          {overflow > 0 && (
+            <span
+              className={`text-[8px] font-bold leading-none ${
+                isToday ? "text-white/70" : "text-gray-400"
+              }`}
+            >
+              +{overflow}
+            </span>
+          )}
         </div>
       )}
 
-      {attendanceMode === 'dot' && hasAnySession && (
-        <span className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${hasAnyAttended ? 'bg-emerald-400' : 'bg-red-300'}`} />
+      {/* dot mode: single attendance indicator */}
+      {attendanceMode === "dot" && hasSessions && (
+        <div className="flex items-center gap-0.5 flex-wrap justify-center max-w-full">
+          {visibleDots.map((session) => {
+            const dotColor = isToday ? "bg-white/75" : TYPE_DOT[session.sessionType] ?? "bg-gray-400";
+            return (
+              <span
+                key={session.id}
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}`}
+              />
+            );
+          })}
+          {overflow > 0 && (
+            <span className={`text-[8px] font-bold leading-none ${isToday ? "text-white/70" : "text-gray-400"}`}>
+              +{overflow}
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Attendance status dot */}
+      {attendanceMode === "dot" && hasAnySession && (
+        <span
+          className={[
+            "absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full",
+            hasAnyAttended ? "bg-emerald-400" : "bg-red-400",
+            isToday ? "ring-1 ring-white" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        />
       )}
     </button>
   );
