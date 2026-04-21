@@ -268,10 +268,8 @@ export function SessionCalendar<TSession extends MinimalSession>({
               return (
                 <div
                   key={session.id}
-                  className="grid grid-cols-2 items-center gap-3 px-4 py-3"
-                > <div>
-                    <TypeBadge type={session.sessionType as SessionType} />
-                  </div>
+                  className="grid grid-cols-3 gap-x-4 items-center px-4 py-3"
+                >
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-gray-900">
                       Termin #{session.sessionNumber}
@@ -284,15 +282,21 @@ export function SessionCalendar<TSession extends MinimalSession>({
                     </p>
                   </div>
 
+                  <div className="flex-1 min-w-0">
+                    <TypeBadge type={session.sessionType as SessionType} />
+                  </div>
                   {showAttendance && (
-                    <span
-                      className={`text-xs font-medium px-2.5 py-1 rounded-full ${attended
-                        ? "bg-emerald-100 text-emerald-700"
-                        : "bg-red-50 text-red-500"
-                        }`}
-                    >
-                      {attended ? "Prisutan" : "Odsutan"}
-                    </span>
+
+                    <div className="flex-1 min-w-0">
+                      <span
+                        className={`text-xs font-medium px-2.5 py-0.5 rounded-md ${attended
+                          ? "bg-emerald-100 text-emerald-700"
+                          : "bg-red-50 text-red-500"
+                          }`}
+                      >
+                        {attended ? "Prisustvo" : "Odsustvo"}
+                      </span>
+                    </div>
                   )}
                 </div>
               );
