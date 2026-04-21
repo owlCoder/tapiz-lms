@@ -134,6 +134,22 @@ export default function LoginPage() {
                   <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
                 </div>
 
+                {import.meta.env.VITE_DEV_ENV === "true" && (
+                  <div className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800" style={{ animation: "var(--animate-scale-in)" }}>
+                    <div className="pt-0.5 shrink-0"><Alert size={15} className="text-amber-500" /></div>
+                    <div>
+                      <p className="font-semibold">Testno okruženje</p>
+                      <p className="text-amber-700 text-xs mt-0.5">Ovo je razvojna verzija aplikacije.
+                        Podaci nisu stvarni i slobodni ste da ih menjate bez uticaja na produkciju.</p>
+                      <br/>
+                      <h3 className="font-medium">Test login</h3>
+                      email: <span className="font-mono">assistant@example.com</span><br />
+                      lozinka: <span className="font-mono">123456</span>
+                    </div>
+
+                  </div>
+                )}
+
                 <div className="space-y-4" style={shake ? { animation: "var(--animate-shake)" } : undefined}>
                   {error && (
                     <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "var(--animate-scale-in)" }}>

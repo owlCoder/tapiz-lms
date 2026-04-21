@@ -1,27 +1,12 @@
 // Desktop table and mobile card list for the sessions page.
-import { Session } from "../../models/sessions/Session";
-import { SessionType } from "../../constants/SessionTypes";
-import { StatusBadge } from "../ui/feedback/StatusBadge";
-import { TypeBadge } from "./TypeBadge";
-import { Users } from "../icons";
-import { Trash } from "../icons/ActionIcons";
-
-function formatDate(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "2-digit" });
-}
-function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" });
-}
-function formatDateLong(iso: string) {
-  return new Date(iso).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" });
-}
-
-function isActive(s: Session) {
-  return s.isActive && new Date() < new Date(s.qrExpiresAt);
-}
-
-// ── Desktop table ──────────────────────────────────────────────────────────────
+import { Session } from "../../../models/sessions/Session";
+import { SessionType } from "../../../constants/SessionTypes";
+import { StatusBadge } from "../../ui/feedback/StatusBadge";
+import { TypeBadge } from "../TypeBadge";
+import { Users } from "../../icons";
+import { Trash } from "../../icons/ActionIcons";
+import { isActive, formatTime, formatDateLong } from "../../../helpers/dateTimeHelpers";
+import { formatDate } from "../../../utils/date";
 
 interface TableProps {
   sessions: Session[];
@@ -73,7 +58,10 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                       </button>
                       <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
                         className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap">
-                        <Trash size={13} /><span>Brisanje</span>
+                        {deletingId === s.id
+                          ? <span className="w-3 h-3 rounded-full border-2 border-red-500 border-t-transparent animate-spin" />
+                          : <Trash size={13} />}
+                        <span>Brisanje</span>
                       </button>
                     </div>
                   </td>
@@ -87,47 +75,3 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
   );
 }
 
-// ── Mobile cards ───────────────────────────────────────────────────────────────
-
-export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: TableProps) {
-  return (
-    <div className="space-y-3 md:hidden">
-      {sessions.map((s) => {
-        const active = isActive(s);
-        return (
-          <div key={s.id} className="card p-4 space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
-                  <span className="text-xs font-bold text-primary-700">Termin&nbsp;{s.sessionNumber}</span>
-                </div>
-                <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
-              </div>
-              <TypeBadge type={s.sessionType as SessionType} />
-            </div>
-            <div className="flex items-center justify-between text-xs text-gray-400">
-              <span>
-                Ističe:{" "}
-                <span className="text-gray-600 font-medium">
-                  {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
-                </span>
-              </span>
-              <span>{formatDateLong(s.createdAt)}</span>
-            </div>
-            <div className="flex gap-2">
-              <button onClick={() => onOpen(s)}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 py-2 rounded-xl transition-colors">
-                <Users size={15} />
-                Pregled prisustva
-              </button>
-              <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-40">
-                <Trash size={15} /><span>Brisanje</span>
-              </button>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}

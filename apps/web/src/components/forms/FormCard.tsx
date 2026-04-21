@@ -97,7 +97,9 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
             disabled={deleting}
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
           >
-            {<Icon.Trash size={12} className={deleting ? "animate-spin" : ""} />}
+            {deleting
+              ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+              : <Icon.Trash size={12} />}
             Brisanje
           </button>
         </div>

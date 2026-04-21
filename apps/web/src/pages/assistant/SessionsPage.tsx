@@ -15,7 +15,7 @@ import { SessionType } from "../../constants/SessionTypes";
 import { normalise } from "../../utils/search";
 import { AttendanceModal } from "../../components/sessions/AttendanceModal";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
-import { SessionsDesktopTable, SessionsMobileCards } from "../../components/sessions/SessionsTable";
+import { SessionsDesktopTable } from "../../components/sessions/desktop/SessionsDesktopTable";
 import { DataState, DataAction } from "../../types/dataStateTypes";
 import { Pagination } from "../../components/shared/Pagination";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
@@ -23,6 +23,7 @@ import { Toast } from "../../components/ui/feedback/Toast";
 import { useToast } from "../../hooks/useToast";
 import { qk } from "../../hooks/queryKeys";
 import { Trash } from "../../components/icons/ActionIcons";
+import { SessionsMobileCards } from "../../components/sessions/mobile/SessionMobileCard";
 
 const SESSIONS_PER_PAGE = 10;
 

@@ -47,7 +47,9 @@ export const StudentTable = memo(function StudentTable({
             disabled={resetting === student.id}
             className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
           >
-            <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
+            {resetting === student.id
+              ? <span className="w-3 h-3 rounded-full border-2 border-amber-700 border-t-transparent animate-spin" />
+              : <Refresh size={13} />}
             Reset lozinke
           </button>
         </div>
@@ -67,7 +69,9 @@ export const StudentTable = memo(function StudentTable({
           disabled={resetting === student.id}
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
         >
-          <Refresh size={13} className={resetting === student.id ? "animate-spin" : ""} />
+          {resetting === student.id
+            ? <span className="w-3 h-3 rounded-full border-2 border-amber-700 border-t-transparent animate-spin" />
+            : <Refresh size={13} />}
           Reset lozinke
         </button>
       </div>

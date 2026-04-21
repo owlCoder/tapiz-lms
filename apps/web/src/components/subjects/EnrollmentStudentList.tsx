@@ -1,10 +1,10 @@
 // Scrollable list of students with enroll/unenroll action buttons.
-import { Skeleton } from "../ui/feedback/Skeleton";
 import { Pagination } from "../shared/Pagination";
 import { UserPlus, UserMinus, UserCheck } from "../icons";
 import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { smerStyle } from "../../config/smerConfig";
+import { SkeletonRows } from "../ui/skeleton/SkeletonLoaderRows";
 
 // ── Available students list ────────────────────────────────────────────────────
 
@@ -55,7 +55,9 @@ export function AvailableStudentList({
             disabled={batchLoading || loadingEnrolled}
             className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
           >
-            <UserPlus className={batchLoading ? "animate-spin" : ""} />
+            {batchLoading
+              ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+              : <UserPlus />}
             <span>Upis prikazanih</span>
           </button>
         )}
@@ -93,7 +95,9 @@ export function AvailableStudentList({
                     disabled={enrollLoading === s.id || batchLoading}
                     className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
                   >
-                    <UserPlus className={enrollLoading === s.id ? "animate-spin" : ""} />
+                    {enrollLoading === s.id
+                      ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                      : <UserPlus />}
                     <span>Upiši</span>
                   </button>
                 </div>
@@ -156,7 +160,9 @@ export function EnrolledStudentList({
             disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
             className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
           >
-            <UserMinus className={batchUnenrollLoading ? "animate-spin" : ""} />
+            {batchUnenrollLoading
+              ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+              : <UserMinus />}
             <span>Ispis&nbsp;prikazanih</span>
           </button>
         )}
@@ -196,7 +202,9 @@ export function EnrolledStudentList({
                     disabled={enrollLoading === ss.student.id}
                     className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
                   >
-                    <UserMinus className={enrollLoading === ss.student.id ? "animate-spin" : ""} />
+                    {enrollLoading === ss.student.id
+                      ? <span className="w-3 h-3 rounded-full border-2 border-red-700 border-t-transparent animate-spin" />
+                      : <UserMinus />}
                     <span>Ispiši</span>
                   </button>
                 </div>
@@ -206,25 +214,6 @@ export function EnrolledStudentList({
           <Pagination page={page} totalPages={totalPages} onChange={onPageChange} />
         </>
       )}
-    </div>
-  );
-}
-
-// ── shared skeleton ────────────────────────────────────────────────────────────
-
-function SkeletonRows() {
-  return (
-    <div className="space-y-2 py-2">
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="flex items-center justify-between py-2">
-          <div className="flex items-center gap-2 flex-1">
-            <Skeleton className="h-5 w-10 rounded-full shrink-0" />
-            <Skeleton className="h-3 w-12 shrink-0" />
-            <Skeleton className="h-4 w-32" />
-          </div>
-          <Skeleton className="h-7 w-14 rounded-lg shrink-0" />
-        </div>
-      ))}
     </div>
   );
 }
