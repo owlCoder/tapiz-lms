@@ -1,6 +1,6 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
-import { X, Info, Calendar } from "../icons";
+import { Info, Calendar, Trash } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 import { SessionType } from "../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
@@ -147,8 +147,12 @@ export const AttendanceTable = memo(function AttendanceTable({
                       disabled={deleting}
                       className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-all disabled:opacity-50"
                     >
-                      <X size={16} className="mt-0.5" />
-                      <span>Odsustvo</span>
+                      {deleting
+                        ? <>
+                          <span className="w-3.5 h-3.5 rounded-full border-2 border-red-700/80  border-t-transparent animate-spin" />
+                          Brisanje...
+                        </>
+                        : <><Trash size={16} className="mt-0.5" /> Odsustvo</>}
                     </button>
                   </td>
                 </tr>
@@ -205,10 +209,14 @@ export const AttendanceTable = memo(function AttendanceTable({
             <button
               onClick={() => onDeleteClick(a)}
               disabled={deleting}
-              className="w-full flex items-center justify-center gap-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 text-sm font-medium bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-50 text-red-600"
             >
-              <X size={15} />
-              Odsustvo
+              {deleting
+                ? <>
+                  <span className="w-3.5 h-3.5 rounded-full border-2 border-red-700/80  border-t-transparent animate-spin" />
+                  Brisanje...
+                </>
+                : <><Trash size={16} className="mt-0.5" /> Odsustvo</>}
             </button>
           </div>
         ))}

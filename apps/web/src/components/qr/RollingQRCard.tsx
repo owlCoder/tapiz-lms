@@ -2,10 +2,10 @@ import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
-import { Ban, Clock, Shield, Info, ArrowRight } from "../icons";
+import { Ban, Shield, Info, ArrowRight } from "../icons";
 
 const ROLL_INTERVAL_MS = 30_000;  // rotate token every 30 s
-const PREFETCH_MS      =  5_000;  // start preparing new token 5 s before rotation
+const PREFETCH_MS      =  3_000;  // start preparing new token 3 s before rotation
 
 interface Props {
   initial: QRGenerateResponse & { expiresAt: string };
@@ -203,13 +203,11 @@ export const RollingQRCard = memo(function RollingQRCard({
             <h3 className="text-lg font-bold text-gray-900">
               Termin #{current.sessionNumber}
             </h3>
-            <p className="text-xs text-gray-400 font-mono">
-              Session UID: {current.sessionId}
+            <p className="text-xs text-primary-500 -mt-0.5 font-mono">{current.sessionType ?? "Sesija"}
             </p>
           </div>
-          <div className="text-right bg-amber-100 rounded-lg px-3 py-1.5 shadow-sm">
-            <p ref={headerTimerRef} className="text-2xl font-bold font-mono text-emerald-600" />
-            <p className="text-xs text-primary-500 -mt-0.5">{current.sessionType ?? "Sesija"}</p>
+          <div className="text-right px-3 py-1.5">
+            <p ref={headerTimerRef} className="text-2xl font-bold font-mono text-primary-600" />
           </div>
         </div>
 
@@ -231,10 +229,6 @@ export const RollingQRCard = memo(function RollingQRCard({
 
         {/* Expiry progress bar */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[12px] text-gray-600">
-            <span className="flex items-center gap-1"><Clock size={16} /> QR kod važi još: </span>
-            <span ref={timerDisplayRef} className="font-mono font-semibold" />
-          </div>
           <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
             <div
               ref={progressBarRef}
@@ -276,7 +270,8 @@ export const RollingQRCard = memo(function RollingQRCard({
             ) : (
               <Ban size={16} />
             )}
-            <span>Poništavanje QR koda</span>
+            <span className="hidden md:block">Poništavanje QR koda</span>
+            <span className="md:hidden">Invalidacija&nbsp;koda</span>
           </button>
           <button
             onClick={rotate}
@@ -291,7 +286,8 @@ export const RollingQRCard = memo(function RollingQRCard({
             ) : (
               <ArrowRight size={16} />
             )}
-            <span>Rotiranje QR koda</span>
+             <span className="hidden md:block">Rotiranje QR koda</span>
+            <span className="md:hidden">Rotacija&nbsp;koda</span>
           </button>
         </div>
 

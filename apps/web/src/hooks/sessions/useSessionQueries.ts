@@ -17,6 +17,5 @@ export function useActiveSessions(subjectId: number | null) {
     queryFn: () => sessionService.getActive(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
     staleTime: 15 * 1000,
-    refetchInterval: 30 * 1000,
   });
 }

@@ -7,7 +7,7 @@ export const LogoSection = ({ role }: { role?: "student" | "assistant" }) => {
       <div className="w-7 h-7 bg-primary-400 rounded-lg flex items-center justify-center text-white transition-transform hover:scale-110 cursor-default">
          <LogoMark />
       </div>
-      <span className="font-semibold text-gray-900 hidden sm:block text-sm tracking-tight">
+      <span className="font-semibold text-gray-900 text-sm tracking-tight">
         Tapiz
       </span>
       <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-200 text-primary-700">

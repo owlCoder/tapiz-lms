@@ -81,7 +81,7 @@ export function EnrollmentPanel({
 
   // ── filter toggle helpers ────────────────────────────────────────────────────
   const toggle = <T,>(
-    set: Set<T>,
+    _: Set<T>,
     setFn: React.Dispatch<React.SetStateAction<Set<T>>>,
     value: T,
     resetPage: () => void,
@@ -89,7 +89,6 @@ export function EnrollmentPanel({
     setFn((prev) => {
       const next = new Set(prev);
       if (next.has(value)) next.delete(value); else next.add(value);
-      console.log(set) // remove later
       resetPage();
       return next;
     });
