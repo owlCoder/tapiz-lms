@@ -12,6 +12,10 @@ export class SessionServiceFacade implements ISessionService {
     return this.baseService.generateQR(assistantId, subjectId, sessionNumber, sessionType);
   }
 
+  rotateQR(assistantId: number, sessionId: number): Promise<Result<QRGenerateResult>> {
+    return this.baseService.rotateQR(assistantId, sessionId);
+  }
+
   getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>> {
     return this.baseService.getAllBySubject(assistantId, subjectId);
   }

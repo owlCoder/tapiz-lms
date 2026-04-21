@@ -16,6 +16,14 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
   const r = new Hono();
   const svc = sessionService;
 
+  r.post("/rotate/:id", authenticate, authorize("assistant"), async (c) => {
+    const sessionId = parseInt(c.req.param("id"));
+    if (isNaN(sessionId)) return sendError(c, "Neispravan ID termina", 400);
+    const result = await svc.rotateQR(c.get("user").sub, sessionId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.post("/generate", authenticate, authorize("assistant"), async (c) => {
     const { sessionNumber, subjectId, sessionType } = await c.req.json();
     if (!subjectId) return sendError(c, "subjectId je obavezan", 400);

@@ -30,6 +30,46 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
+  async rotateQR(
+    assistantId: number,
+    sessionId: number,
+  ): Promise<Result<QRGenerateResult>> {
+    const sessionResult = await this.sessionRepo.findById(sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    const session = sessionResult.value;
+    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!session.isActive) return Err("Termin nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
+    if (!accessResult.ok || !accessResult.value)
+      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    // Check session has not expired
+    const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
+    if (secondsLeft <= 0) return Err("Sesija je istekla", StatusByCode[ErrorCode.VALIDATION]);
+
+    // Rotate only the token — expiresAt stays unchanged
+    session.qrToken = uuidv4();
+    const updateResult = await this.sessionRepo.update(session);
+    if (!updateResult.ok) return updateResult;
+
+    const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
+    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+
+    try {
+      await getValkeyClient().setex(qrCacheKey(session.id), secondsLeft, qrDataUrl);
+    } catch { /* non-fatal */ }
+
+    return Ok({
+      sessionId: session.id,
+      sessionNumber: session.sessionNumber,
+      sessionType: session.sessionType,
+      qrDataUrl,
+      expiresAt: session.qrExpiresAt.toISOString(),
+      expiresInSeconds: secondsLeft,
+    });
+  }
+
   async generateQR(
     assistantId: number,
     subjectId: number,
