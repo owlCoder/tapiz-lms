@@ -8,6 +8,8 @@ export const sessionService = {
     apiClient.post<QRGenerateResponse>("/sessions/generate", { subjectId, sessionNumber, sessionType }),
   rotate: (sessionId: number) =>
     apiClient.post<QRGenerateResponse>(`/sessions/rotate/${sessionId}`, {}),
+  invalidate: (sessionId: number) =>
+    apiClient.post<{ message: string }>("/sessions/invalidate", { sessionId }),
   getAll: (subjectId: number) =>
     apiClient.get<Session[]>(`/sessions?subjectId=${subjectId}`),
   getActive: (subjectId: number) =>
