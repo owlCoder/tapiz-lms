@@ -64,18 +64,18 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
   });
 
   r.post("/invalidate", authenticate, authorize("assistant"), async (c) => {
-    const { sessionNumber, subjectId, sessionType } = await c.req.json();
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    if (sessionType && !VALID_SESSION_TYPES.includes(sessionType as SessionType))
-      return sendError(c, `Neispravan tip termina. Dozvoljeno: ${VALID_SESSION_TYPES.join(", ")}`, 400);
+    const { sessionId } = await c.req.json();
+    if (!sessionId) return sendError(c, "sessionId je obavezan", 400);
+    const parsedId = parseInt(sessionId);
+    if (isNaN(parsedId)) return sendError(c, "Neispravan ID termina", 400);
     const result = await svc.deactivateSession(
       c.get("user").sub,
-      parseInt(subjectId),
-      parseInt(sessionNumber),
-      (sessionType as SessionType) ?? "Računarske vežbe",
+      parsedId,
+      0,   // subjectId — not used; access is checked by sessionId lookup in service
+      "Računarske vežbe", // sessionType — not used; service finds session by ID
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });
   });
 
   return r;

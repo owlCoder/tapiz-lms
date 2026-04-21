@@ -206,9 +206,10 @@ export class SessionBaseService implements ISessionBaseService {
   async deactivateSession(assistantId: number, sessionId: number, subjectId: number, sessionType: SessionType): Promise<Result<void>> {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
-    if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const session = sessionResult.value;
+    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, sessionResult.value.subject.id);
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
     if (!accessResult.ok || !accessResult.value)
       return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
@@ -217,10 +218,12 @@ export class SessionBaseService implements ISessionBaseService {
       await getValkeyClient().del(`session:qr:${sessionId}`);
     } catch { /* non-fatal */ }
 
-    // Deactivate only the matching (number + type) combination — other types are untouched.
-    const deactivateResult = await this.sessionRepo.deactivateByNumberSubjectAndType(sessionId, subjectId, sessionType);
-    if (!deactivateResult.ok) return deactivateResult;
+    // Mark session inactive and expire the QR — attendances and prisustva are preserved.
+    session.isActive = false;
+    session.qrExpiresAt = new Date(0); // force QR to appear expired immediately
+    const updateResult = await this.sessionRepo.update(session);
+    if (!updateResult.ok) return updateResult;
 
-    return deactivateResult;
+    return Ok(undefined);
   }
 }
