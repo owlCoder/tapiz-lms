@@ -6,6 +6,8 @@ import type { QRGenerateResponse } from "../models/qr/QRGenerateResponse";
 export const sessionService = {
   generate: (subjectId: number, sessionNumber: number, sessionType?: string) =>
     apiClient.post<QRGenerateResponse>("/sessions/generate", { subjectId, sessionNumber, sessionType }),
+  rotate: (sessionId: number) =>
+    apiClient.post<QRGenerateResponse>(`/sessions/rotate/${sessionId}`, {}),
   getAll: (subjectId: number) =>
     apiClient.get<Session[]>(`/sessions?subjectId=${subjectId}`),
   getActive: (subjectId: number) =>
