@@ -70,9 +70,7 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
     if (isNaN(parsedId)) return sendError(c, "Neispravan ID termina", 400);
     const result = await svc.deactivateSession(
       c.get("user").sub,
-      parsedId,
-      0,   // subjectId — not used; access is checked by sessionId lookup in service
-      "Računarske vežbe", // sessionType — not used; service finds session by ID
+      parsedId
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });

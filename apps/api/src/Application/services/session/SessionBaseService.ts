@@ -203,7 +203,7 @@ export class SessionBaseService implements ISessionBaseService {
     return this.sessionRepo.deleteById(sessionId);
   }
 
-  async deactivateSession(assistantId: number, sessionId: number, subjectId: number, sessionType: SessionType): Promise<Result<void>> {
+  async deactivateSession(assistantId: number, sessionId: number): Promise<Result<void>> {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;

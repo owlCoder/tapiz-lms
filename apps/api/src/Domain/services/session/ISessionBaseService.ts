@@ -9,5 +9,5 @@ export interface ISessionBaseService {
   getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>>;
   getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>>;
   deleteSession(assistantId: number, sessionId: number): Promise<Result<void>>;
-  deactivateSession(assistantId: number, sessionId: number, subjectId: number, sessionType: SessionType): Promise<Result<void>>;
+  deactivateSession(assistantId: number, sessionId: number): Promise<Result<void>>;
 }
