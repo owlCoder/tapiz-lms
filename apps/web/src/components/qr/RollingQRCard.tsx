@@ -86,7 +86,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     setInvalidating(true);
     setError(null);
     try {
-      await sessionService.delete(current.sessionId);
+      await sessionService.invalidate(current.sessionId);
       onInvalidated?.(current.sessionId);
     } catch {
       setError("Greška pri poništavanju QR koda.");
