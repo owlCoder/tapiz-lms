@@ -124,7 +124,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
                   title="Vrati"
                 >
-                  {restoring === v.id ? <RotateCcw size={13} className="animate-spin" /> : <RotateCcw size={13} />}
+                  {restoring === v.id
+                    ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                    : <RotateCcw size={13} />}
                   <span className="hidden sm:inline">Vrati</span>
                 </button>
                 <button
@@ -133,7 +135,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
                   title="Brisanje"
                 >
-                  {deleting === v.id ? <Trash size={13} className="animate-spin" /> : <Trash size={13} />}
+                  {deleting === v.id
+                    ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                    : <Trash size={13} />}
                   <span className="hidden sm:inline">Brisanje</span>
                 </button>
               </div>
@@ -166,14 +170,18 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   className="p-2 rounded-lg hover:bg-primary-50 text-gray-500 hover:text-primary-700"
                   title="Vrati"
                 >
-                  {restoring === v.id ? <RotateCcw size={14} className="animate-spin" /> : <RotateCcw size={14} />}
+                  {restoring === v.id
+                    ? <span className="w-3.5 h-3.5 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                    : <RotateCcw size={14} />}
                 </button>
                 <button
                   onClick={() => setConfirmDelete(v)}
                   className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-600"
                   title="Obriši"
                 >
-                  {deleting === v.id ? <Trash size={14} className="animate-spin" /> : <Trash size={14} />}
+                  {deleting === v.id
+                    ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                    : <Trash size={14} />}
                 </button>
               </div>
             </div>
@@ -248,7 +256,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
             disabled={!label.trim() || saving}
             className="rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
           >
-            {<Plus size={14} className={saving ? "animate-spin" : "-mr-1"} />}
+            {saving
+              ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
+              : <Plus size={14} className="-mr-1" />}
             Čuvanje
           </Button>
         </div>
