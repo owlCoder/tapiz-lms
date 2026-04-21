@@ -21,28 +21,45 @@ export const RollingQRCard = memo(function RollingQRCard({
   onRotated,
   onInvalidated,
 }: Props) {
-  const [current, setCurrent] = useState(initial);
+  // Freeze the initial value — we never want prop changes (e.g. from React Query
+  // refetch) to reset the countdown. All updates flow through `rotate()` instead.
+  const initialRef = useRef(initial);
+  const [current, setCurrent] = useState(initialRef.current);
   const [rotating, setRotating] = useState(false);
   const [invalidating, setInvalidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isExpired, setIsExpired] = useState(false);
+
+  // Compute initial expired state synchronously so first render is correct
+  const initialExpired = Date.now() >= new Date(initialRef.current.expiresAt).getTime();
+  const [isExpired, setIsExpired] = useState(initialExpired);
 
   // DOM refs
-  const timerDisplayRef = useRef<HTMLParagraphElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const rollCounterRef = useRef<HTMLSpanElement>(null);
+  const timerDisplayRef  = useRef<HTMLParagraphElement>(null);
+  const headerTimerRef   = useRef<HTMLParagraphElement>(null);
+  const progressBarRef   = useRef<HTMLDivElement>(null);
+  const wrapperRef      = useRef<HTMLDivElement>(null);
+  const rollCounterRef  = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
 
-  // Rolling timer (persistent, never reset)
-  const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Rolling timer refs
+  const rollingIntervalRef  = useRef<ReturnType<typeof setInterval> | null>(null);
   const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
-  const rotatingRef = useRef(false);
+  const rotatingRef         = useRef(false);
   rotatingRef.current = rotating;
+
+  // isExpired as a ref so interval callbacks always see the latest value
+  const isExpiredRef = useRef(initialExpired);
+  isExpiredRef.current = isExpired;
+
+  // Session expiry is fixed at creation time — frozen in refs, never updated.
+  // Neither token rotation nor React Query refetch may change these values.
+  const expiryTimeRef   = useRef<number>(new Date(initialRef.current.expiresAt).getTime());
+  const totalSecondsRef = useRef<number>(initialRef.current.expiresInSeconds);
 
   // ── rotate token ────────────────────────────────────────────────────────────
   const rotate = useCallback(async () => {
-    if (isExpired || rotatingRef.current) return;
+    // Guard: never rotate if session has already expired
+    if (isExpiredRef.current || rotatingRef.current) return;
     setRotating(true);
     setError(null);
     try {
@@ -51,7 +68,11 @@ export const RollingQRCard = memo(function RollingQRCard({
         current.sessionNumber,
         sessionType,
       );
-      setCurrent(res.data);
+      // After the async call, re-check expiry — session may have expired while waiting
+      if (isExpiredRef.current) return;
+      // Only update the QR image — session expiry (expiryTimeRef) stays fixed
+      // at the original creation time and must NOT be reset by token rotation.
+      setCurrent((prev) => ({ ...prev, qrDataUrl: res.data.qrDataUrl }));
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
@@ -60,7 +81,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     } finally {
       setRotating(false);
     }
-  }, [subjectId, current.sessionNumber, sessionType, onRotated, isExpired]);
+  }, [subjectId, current.sessionNumber, sessionType, onRotated]);
 
   // ── invalidate session ─────────────────────────────────────────────────────
   const handleInvalidate = useCallback(async () => {
@@ -76,95 +97,98 @@ export const RollingQRCard = memo(function RollingQRCard({
     }
   }, [current.sessionId, invalidating, onInvalidated]);
 
-  // ── session expiry countdown (main timer) ───────────────────────────────────
-  const expiryTimeRef = useRef<number>(new Date(initial.expiresAt).getTime());
-  const totalSecondsRef = useRef<number>(initial.expiresInSeconds);
-
-  // Keep expiry refs in sync when token rotates (current changes)
+  // ── session expiry countdown ───────────────────────────────────────────────
   useEffect(() => {
-    if ("expiresAt" in current && (current as { expiresAt?: string }).expiresAt) {
-      expiryTimeRef.current = new Date((current as { expiresAt: string }).expiresAt).getTime();
-    }
-    if ("expiresInSeconds" in current && typeof (current as { expiresInSeconds?: number }).expiresInSeconds === "number") {
-      totalSecondsRef.current = (current as { expiresInSeconds: number }).expiresInSeconds;
-    }
-  }, [current]);
-
-  useEffect(() => {
-    // Initialize expired state immediately on mount (handles page refresh after expiry)
-    const initialRemaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
-    if (initialRemaining <= 0) {
-      setIsExpired(true);
-      isExpiredRef.current = true;
+    // If already expired on mount, just set visual state and bail
+    if (isExpiredRef.current) {
       if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+      if (timerDisplayRef.current) timerDisplayRef.current.textContent = "0:00";
+      if (progressBarRef.current)  progressBarRef.current.style.width  = "0%";
+      return;
     }
 
     const tick = () => {
       const remaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
-      const expired = remaining <= 0;
-      setIsExpired(expired);
+      const expired   = remaining <= 0;
 
       if (timerDisplayRef.current) {
         timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        timerDisplayRef.current.className = `text-3xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
+        timerDisplayRef.current.className   = `font-mono font-semibold`;
+      }
+      if (headerTimerRef.current) {
+        headerTimerRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        headerTimerRef.current.className   = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
-        const total = totalSecondsRef.current;
+        const total   = totalSecondsRef.current;
         const percent = total > 0 ? (remaining / total) * 100 : 0;
-        progressBarRef.current.style.width = `${percent}%`;
+        progressBarRef.current.style.width           = `${percent}%`;
         progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
+
       if (expired) {
-        if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+        // Mark expired first — this stops rotate() from running even if rolling
+        // interval fires at the same tick
         isExpiredRef.current = true;
+        setIsExpired(true);
+
+        if (wrapperRef.current)   wrapperRef.current.style.opacity = "0.4";
+        if (rollCounterRef.current)  rollCounterRef.current.textContent  = "0s";
+        if (rollProgressRef.current) rollProgressRef.current.style.width = "0%";
+
+        // Stop rolling interval immediately
         if (rollingIntervalRef.current) {
           clearInterval(rollingIntervalRef.current);
           rollingIntervalRef.current = null;
         }
-        if (rollCounterRef.current) rollCounterRef.current.textContent = "0s";
-        if (rollProgressRef.current) rollProgressRef.current.style.width = "0%";
       }
     };
 
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isExpiredRef = useRef(false);
-  isExpiredRef.current = isExpired;
+  // ── rolling token UI + auto-rotate ────────────────────────────────────────
   const rotateRef = useRef(rotate);
   rotateRef.current = rotate;
 
   useEffect(() => {
+    // Don't even start rolling if already expired
+    if (isExpiredRef.current) return;
+
     const updateRollingUI = () => {
       if (isExpiredRef.current) {
-        if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
+        if (rollingIntervalRef.current) {
+          clearInterval(rollingIntervalRef.current);
+          rollingIntervalRef.current = null;
+        }
         return;
       }
-      const now = Date.now();
+      const now         = Date.now();
       const remainingMs = Math.max(0, nextRotationTimeRef.current - now);
       const remainingSec = Math.ceil(remainingMs / 1000);
-      if (rollCounterRef.current) rollCounterRef.current.textContent = `${remainingSec}s`;
+      if (rollCounterRef.current)  rollCounterRef.current.textContent  = `${remainingSec}s`;
       if (rollProgressRef.current) {
         const percent = (remainingMs / ROLL_INTERVAL_MS) * 100;
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
       }
       if (remainingMs <= 0 && !rotatingRef.current) rotateRef.current();
     };
+
     updateRollingUI();
     rollingIntervalRef.current = setInterval(updateRollingUI, 1000);
     return () => {
       if (rollingIntervalRef.current) clearInterval(rollingIntervalRef.current);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
-  }, [initial.qrDataUrl]);
+  // NOTE: We intentionally do NOT reset nextRotationTimeRef when initial prop changes.
+  // React Query's refetchInterval will push new initial props but the countdown
+  // must keep running uninterrupted — only rotate() advances it.
 
-  // ─────────────────────────────────────────────────────────────────────────────
-  // UI – Modern, card with subtle glassmorphism, better spacing
   // ─────────────────────────────────────────────────────────────────────────────
   return (
     <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-2xl">
@@ -187,12 +211,12 @@ export const RollingQRCard = memo(function RollingQRCard({
             </p>
           </div>
           <div className="text-right bg-amber-100 rounded-lg px-3 py-1.5 shadow-sm">
-            <p ref={timerDisplayRef} className="text-2xl font-bold font-mono text-emerald-600" />
+            <p ref={headerTimerRef} className="text-2xl font-bold font-mono text-emerald-600" />
             <p className="text-xs text-primary-500 -mt-0.5">{current.sessionType ?? "Sesija"}</p>
           </div>
         </div>
 
-        {/* QR Code container with pulse effect */}
+        {/* QR Code container */}
         <div ref={wrapperRef} className="relative flex justify-center">
           {rotating && (
             <div className="absolute inset-0 flex items-center justify-center bg-white/90 rounded-2xl z-10 backdrop-blur-sm">
@@ -223,7 +247,7 @@ export const RollingQRCard = memo(function RollingQRCard({
           </div>
         </div>
 
-        {/* Rolling token strip (modern) */}
+        {/* Rolling token strip */}
         <div className="bg-primary-100 border border-primary-200 rounded-xl p-2.5">
           <div className="flex items-center gap-3">
             <Info size={14} className="text-primary-700 shrink-0" />
