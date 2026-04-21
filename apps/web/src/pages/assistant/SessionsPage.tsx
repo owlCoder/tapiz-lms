@@ -9,7 +9,7 @@ import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";
 import { Calendar } from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { useStudents } from "../../hooks/useQueries";
+import { useSubjectStudents } from "../../hooks/useQueries";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { SessionType } from "../../constants/SessionTypes";
 import { normalise } from "../../utils/search";
@@ -50,8 +50,8 @@ export default function SessionsPage() {
   const { toast, showToast }              = useToast();
   const queryClient                       = useQueryClient();
 
-  const { data: studentsPage } = useStudents(1, 200, { enabled: !!subjectId });
-  const allStudents = studentsPage?.data ?? [];
+  const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
+  const allStudents = enrolledRaw.map((ss) => ss.student);
 
   // Fetch sessions when subject changes
   useEffect(() => {
