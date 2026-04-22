@@ -127,7 +127,7 @@ export default function SubjectsPage() {
 
   // ── render ────────────────────────────────────────────────────────────────────
   return (
-    <Layout>
+    <Layout wide>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       {confirmDeactivate && (

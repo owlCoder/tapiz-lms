@@ -91,8 +91,8 @@ export default function ScanPage() {
   useEffect(() => () => stopCamera(), []);
 
   return (
-    <Layout>
-      <div className="max-w-sm mx-auto space-y-5">
+    <Layout wide>
+      <div className="space-y-5">
         <div style={{ animation: "var(--animate-fade-in-up)" }}>
           <PageHeader
             icon={<QrCode size={18} className="text-primary-600 mt-1" />}
@@ -102,7 +102,7 @@ export default function ScanPage() {
         </div>
 
         <div
-          className="relative rounded-2xl overflow-hidden bg-white aspect-square shadow-lg"
+          className="md:max-w-sm md:mx-auto relative rounded-2xl overflow-hidden bg-white aspect-square shadow-lg"
           style={{ animation: "var(--animate-scale-in)", animationDelay: "80ms" }}
         >
           <video ref={videoRef} className="w-full h-full object-cover" playsInline muted />
@@ -152,7 +152,7 @@ export default function ScanPage() {
         </div>
 
         <div
-          className="flex gap-3"
+          className="flex gap-3 md:max-w-sm md:mx-auto"
           style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}
         >
           {scanState !== "scanning" ? (

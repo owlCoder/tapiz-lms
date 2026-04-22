@@ -163,7 +163,7 @@ export default function AttendancesPage() {
   );
 
   return (
-    <Layout>
+    <Layout wide>
       {confirmDelete && (
         <ConfirmDialog
           title="Brisanje prisustva"

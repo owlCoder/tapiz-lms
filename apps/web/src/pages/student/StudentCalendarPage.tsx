@@ -25,7 +25,7 @@ export default function StudentCalendarPage() {
   }));
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}

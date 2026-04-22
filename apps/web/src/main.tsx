@@ -6,8 +6,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import App from "./App";
 import "./index.css";
-
 import "./lib/chartSetup";
+import { MaintenanceProvider } from "./contexts/MaintanceContext";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,7 +26,9 @@ createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <AuthProvider>
-            <App />
+            <MaintenanceProvider>
+              <App />
+            </MaintenanceProvider>
           </AuthProvider>
         </ThemeProvider>
       </QueryClientProvider>

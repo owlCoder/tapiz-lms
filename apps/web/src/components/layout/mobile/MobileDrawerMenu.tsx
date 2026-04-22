@@ -51,13 +51,19 @@ export const MobileDrawerMenu = ({
                 key={item.to}
                 to={item.to}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3 text-sm font-normal transition-colors ${
-                  active ? "text-primary-700 bg-primary-50" : "hover:text-primary-700 hover:bg-gray-50"
+                className={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all duration-150 relative overflow-hidden ${
+                  active
+                    ? "text-primary-800"
+                    : "text-gray-700 hover:text-primary-700 hover:bg-gray-50"
                 }`}
+                  style={active ? {
+                    background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
+                    borderLeft: "3px solid var(--color-primary-600)",
+                  } : {}}
               >
                 <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
                 {item.label}
-                {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-700" />}
+                {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600" />}
               </Link>
             );
           })}

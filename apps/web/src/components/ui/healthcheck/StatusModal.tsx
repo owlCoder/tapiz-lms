@@ -7,7 +7,7 @@ import {
 import apiClient from "../../../services/apiClient";
 import { BaseModal } from "../modals/BaseModal";
 
-interface HealthData {
+export interface HealthData {
   status: "healthy" | "unhealthy";
   timestamp: string;
   uptime: number;

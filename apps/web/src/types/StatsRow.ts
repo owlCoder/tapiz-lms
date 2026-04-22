@@ -12,3 +12,16 @@ export type Row = {
   absences: number;
   status: "Ispunio" | "Rizik" | "Nedovoljno";
 };
+
+export type AtRiskStudent = {
+  studentId: number;
+  firstName: string;
+  lastName: string;
+  subjectName: string;
+  subjectCode: string;
+  attended: number;
+  totalSessions: number;
+  attendancePct: number;
+  remainingAllowed: number;
+  threshold: number;
+};

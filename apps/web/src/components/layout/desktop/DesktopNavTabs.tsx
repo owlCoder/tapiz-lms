@@ -2,10 +2,18 @@
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
 
-export const DesktopNavTabs = ({ navItems, location, wide }: { navItems: NavItem[]; location: ReturnType<typeof useLocation>; wide?: boolean }) => (
+export const DesktopNavTabs = ({
+  navItems,
+  location,
+  wide,
+}: {
+  navItems: NavItem[];
+  location: ReturnType<typeof useLocation>;
+  wide?: boolean;
+}) => (
   <nav className="bg-white border-b border-gray-200 hidden sm:block">
     <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
-      <div className="flex gap-0.5">
+      <div className="flex gap-0.5 py-1.5">
         {navItems.map((item, i) => {
           const active = location.pathname === item.to;
           return (
@@ -13,26 +21,38 @@ export const DesktopNavTabs = ({ navItems, location, wide }: { navItems: NavItem
               key={item.to}
               to={item.to}
               className={[
-                "group flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap",
-                "border-b-2 rounded-t-lg mx-0.5",
-                "transition-all duration-150 animate-fade-in-down",
+                "group relative flex items-center gap-2 px-3 py-2 text-sm font-medium whitespace-nowrap",
+                " transition-all duration-150",
                 active
-                  ? "border-primary-700 text-primary-700"
-                  : "border-transparent text-gray-600 hover:text-primary-700 hover:border-primary-300",
+                  ? "bg-primary-50 text-primary-700"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-primary-700",
               ].join(" ")}
-              style={{ animationDelay: `${i * 40}ms` }}
+              style={{
+                animation: "var(--animate-fade-in-down)",
+                animationDelay: `${i * 40}ms`,
+              }}
             >
+              {/* left accent bar — visible on active item only */}
+              {active && (
+                <span className="absolute left-0 top-1 bottom-1 w-0.75 rounded-r-full bg-primary-600" />
+              )}
+
               <span
                 className={[
                   "transition-all duration-150",
                   active
                     ? "text-primary-700 scale-110"
-                    : "text-gray-700 group-hover:text-primary-600 group-hover:scale-105",
+                    : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
                 ].join(" ")}
               >
                 {item.icon}
               </span>
+
               {item.label}
+
+              {active && (
+                <span className="ml-1 w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0" />
+              )}
             </Link>
           );
         })}

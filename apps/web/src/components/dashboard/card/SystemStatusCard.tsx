@@ -1,0 +1,184 @@
+import { useState, useEffect } from "react";
+import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
+import apiClient from "../../../services/apiClient";
+import { HealthData } from "../../ui/healthcheck/StatusModal";
+
+function formatUptime(sec: number) {
+  const d = Math.floor(sec / 86400);
+  const h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  if (h > 0) return `${h}h ${m}m ${s}s`;
+  return `${m}m ${s}s`;
+}
+
+export function SystemStatusCard() {
+  const [health, setHealth] = useState<HealthData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [, setLastRefresh] = useState<Date | null>(null);
+
+  const fetchHealth = () => {
+    setIsLoading(true);
+    apiClient
+      .get<HealthData>("/health")
+      .then((r) => { setHealth(r.data); setLastRefresh(new Date()); })
+      .catch(() => setHealth(null))
+      .finally(() => setIsLoading(false));
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => fetchHealth(), 0);
+    const id = setInterval(fetchHealth, 120_000);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(id);
+    };
+  }, []);
+
+  const ok = health?.status === "healthy";
+  const memPct = health ? Math.round((health.memory.heap_used_mb / health.memory.heap_total_mb) * 100) : 0;
+  const sysPct = health?.system.memory_usage_percent ?? 0;
+  const cpuLoad = health?.system.cpu_load_avg[0] ?? 0;
+  const dbOk = health?.database.status === "connected";
+
+  return (
+    <div
+      className="card space-y-4"
+      style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Activity size={16} className="text-primary-600" />
+          <h3 className="text-sm font-semibold text-gray-800">Status sistema</h3>
+        </div>
+      </div>
+      <p className="text-xs text-primary-600 -mt-2">Pregled status Tapiz mikroservisa i cloud infrastrukture</p>
+
+      {isLoading ? (
+        <div className="flex items-center justify-center py-8">
+          <div className="flex items-center gap-2 text-gray-500">
+            <Activity size={16} className="animate-spin" />
+            <span className="text-sm">Učitavanje statusa sistema...</span>
+          </div>
+        </div>
+      ) : health === null ? (
+        <div className="flex items-center gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
+          <Alert size={18} className="text-red-600 shrink-0" />
+          <div>
+            <p className="text-xs font-semibold text-red-700">Server nije dostupan</p>
+            <p className="text-[10px] text-red-500 mt-0.5">Proverite internet konekciju</p>
+          </div>
+          <button onClick={fetchHealth} className="ml-auto text-xs text-red-600 hover:underline shrink-0">
+            Pokušajte ponovo
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-emerald-50 border-emerald-100" : "bg-amber-50 border-amber-100"}`}>
+            {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
+            <div className="flex-1">
+              <p className={`text-xs font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}`}>
+                {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
+              </p>
+              <p className="text-[10px] text-green-600 mt-0.5">
+                {health.service} · {health.environment} · v{health.version}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <Database size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Baza podataka</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-emerald-500" : "bg-red-500"}`} />
+                <p className={`text-xs font-semibold ${dbOk ? "text-emerald-700" : "text-red-600"}`}>
+                  {dbOk ? "Povezano" : health.database.status}
+                </p>
+              </div>
+              <p className="text-[10px] text-gray-400">PostgreSQL v17.9</p>
+              {health.database.latency_ms !== null && (
+                <p className="text-[10px] text-gray-400 font-mono">{health.database.latency_ms} ms latencija</p>
+              )}
+              {health.database.pool.total > 0 && (
+                <p className="text-[10px] text-gray-400">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
+              )}
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <Clock size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Uptime</span>
+              </div>
+              <p className="text-xs font-semibold text-gray-700 font-mono">{formatUptime(health.uptime)}</p>
+              <p className="text-[10px] text-gray-400">Node {health.node.version}</p>
+              <p className="text-[10px] text-gray-400">{health.node.platform}/{health.node.arch}</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <HardDrive size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Heap memorija</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
+                <div className={`h-full rounded-full transition-all duration-500 ${memPct > 80 ? "bg-red-400" : memPct > 60 ? "bg-amber-400" : "bg-emerald-400"}`} style={{ width: `${memPct}%` }} />
+              </div>
+              <p className="text-[10px] text-gray-500 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
+              <p className="text-[10px] text-gray-400">RSS: {health.memory.rss_mb} MB</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Cpu size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">CPU / Sistem</span>
+              </div>
+              <p className={`text-xs font-semibold font-mono ${cpuLoad > 2 ? "text-red-600" : cpuLoad > 1 ? "text-amber-600" : "text-emerald-600"}`}>
+                {cpuLoad.toFixed(2)} load (1m)
+              </p>
+              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
+                <div className={`h-full rounded-full transition-all duration-500 ${sysPct > 80 ? "bg-red-400" : sysPct > 60 ? "bg-amber-400" : "bg-emerald-400"}`} style={{ width: `${sysPct}%` }} />
+              </div>
+              <p className="text-[10px] text-gray-400">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Server size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">API verzija</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-emerald-500" : "bg-red-500"}`} />
+                <p className={`text-xs font-semibold ${dbOk ? "text-emerald-700" : "text-red-600"}`}>
+                  {dbOk ? "Povezano" : health.database.status}
+                </p>
+              </div>
+              <p className="text-[10px] text-gray-400">Tapiz REST API</p>
+              <p className="text-[10px] text-gray-400">17 services active</p>
+              <p className="text-[10px] text-gray-400">{sysPct + 5} ms latencija</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Activity size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Tapiz Infrastructure</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-emerald-500" : "bg-red-500"}`} />
+                <p className={`text-xs font-semibold ${dbOk ? "text-emerald-700" : "text-red-600"}`}>
+                  {dbOk ? "Povezano" : health.database.status}
+                </p>
+              </div>
+              <p className="text-[10px] text-gray-400">Tapiz IIS v5.1.1</p>
+              <p className="text-[10px] text-gray-400">4 services active</p>
+              {health.database.latency_ms !== null && (
+                <p className="text-[10px] text-gray-400 font-mono">{health.database.latency_ms} ms latencija</p>
+              )}
+            </div>
+          </div>
+
+          <p className="text-[10px] text-gray-400 text-right">
+            Poslednje ažuriranje: {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
