@@ -34,7 +34,7 @@ export const DesktopNavTabs = ({
             >
               {/* left accent bar — visible on active item only */}
               {active && (
-                <span className="absolute left-0 top-1 bottom-1 w-[3px] rounded-r-full bg-primary-600" />
+                <span className="absolute left-0 top-1 bottom-1 w-0.75 rounded-r-full bg-primary-600" />
               )}
 
               <span
