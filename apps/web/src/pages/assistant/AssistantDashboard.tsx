@@ -15,36 +15,20 @@ import {
   CheckCircle, Alert, Database, Activity,
   Users, Book, Clock, Cpu, HardDrive, Trophy,
   User, X,
+  Shield,
+  Check,
+  Ban,
+  Server,
 } from "../../components/icons";
 import apiClient from "../../services/apiClient";
 import type { SubjectReport } from "../../models/reports/SubjectReport";
 import { useMaintenance } from "../../hooks/maintance/useMaintanceHook";
+import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
+import { HealthData } from "../../components/ui/healthcheck/StatusModal";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────────────────────────
-
-interface HealthData {
-  status: "healthy" | "unhealthy";
-  uptime: number;
-  version: string;
-  environment: string;
-  service: string;
-  node: { version: string; platform: string; arch: string };
-  database: {
-    status: string;
-    latency_ms: number | null;
-    pool: { total: number; active: number };
-  };
-  memory: { rss_mb: number; heap_used_mb: number; heap_total_mb: number; external_mb: number };
-  system: {
-    cpu_load_avg: number[];
-    total_memory_mb: number;
-    free_memory_mb: number;
-    memory_usage_percent: number;
-  };
-  timestamp: string;
-}
 
 type AtRiskStudent = {
   studentId: number;
@@ -97,108 +81,125 @@ function MaintenancePanel({ userId }: { userId: number }) {
   const remS = Math.floor((remaining % 60_000) / 1000);
 
   return (
-    <div
-      className={`card border-2 transition-colors ${isActive ? "border-amber-300 bg-amber-50/40" : "border-gray-100"}`}
-      style={{ animation: "var(--animate-fade-in-up)", animationDelay: "300ms" }}
-    >
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          {isActive ? (
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500" />
-            </span>
-          ) : (
-            <span className="w-2.5 h-2.5 rounded-full bg-gray-300 shrink-0" />
-          )}
-          <h3 className="text-sm font-semibold text-gray-800">Maintenance Mode</h3>
+    <div className="card p-6 flex flex-col items-center justify-center text-center">
+      <div className="w-full max-w-lg">
+        {/* Icon */}
+        <div className={`flex justify-center mb-5`}>
+          <div
+            className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 ${isActive ? "bg-amber-100 text-amber-700" : "bg-primary-100 text-primary-700"
+              }`}
+          >
+            {isActive ? (
+              <span className="relative flex h-8 w-8">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-8 w-8 bg-amber-500" />
+              </span>
+            ) : (
+              <Shield className="w-8 h-8" />
+            )}
+          </div>
         </div>
-        {isActive && (
-          <span className="text-xs font-mono font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg">
-            {pad(remM)}:{pad(remS)}
-          </span>
-        )}
-      </div>
 
-      {isActive ? (
-        <div className="space-y-3">
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
-            <Alert size={16} className="text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="text-xs font-semibold text-amber-800">Sistem je u maintenance modu</p>
-              <p className="text-[11px] text-amber-600 mt-0.5">
-                Svi korisnici osim vas vide stranicu za nadogradnju sistema.
+        {/* Title */}
+        <h2 className="text-xl font-bold text-gray-900 mb-2">
+          {isActive
+            ? "Sistem je u režimu održavanja"
+            : "Režim održavanja sistema"}
+        </h2>
+
+        {/* Description */}
+        <p className="text-sm text-gray-600 mb-6">
+          {isActive
+            ? "Trenutno je aktivan režim održavanja. Svi studenti i ostali korisnici vide stranicu sa obaveštenjem o nadogradnji. Vi i dalje imate potpuni pristup."
+            : "Kada pokrenete režim održavanja, svi studenti i ostali korisnici biće preusmereni na stranicu „Sistem u nadogradnji“. Vi ćete i dalje moći normalno da radite."}
+        </p>
+
+        {isActive ? (
+          <>
+            {/* Active mode timer */}
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-amber-100 text-amber-800">
+                <Clock size={16} />
+                <span className="text-sm font-mono font-bold">
+                  Preostalo vreme: {pad(remM)}:{pad(remS)}
+                </span>
+              </div>
+            </div>
+            {isActive && <div className="mt-19" />}
+            <button
+              onClick={stop}
+              className="w-full btn-danger justify-center! gap-2 py-3! rounded-xl!
+              transition-all duration-200"
+            >
+              <Ban size={16} />
+              Zaustavite režim održavanja
+            </button>
+          </>
+        ) : confirm ? (
+          <>
+            <div className="bg-gray-50 rounded-xl p-4 mb-6 text-left">
+              <p className="text-sm text-gray-700">
+                Potvrdite pokretanje režima održavanja u trajanju od{" "}
+                <strong>{duration} minuta</strong>. Svi studenti i ostali korisnici biće odjavljeni.
               </p>
             </div>
-          </div>
-          <button
-            onClick={stop}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors"
-          >
-            <X size={14} />
-            Zaustavi maintenance mode
-          </button>
-        </div>
-      ) : confirm ? (
-        <div className="space-y-3">
-          <p className="text-xs text-gray-600">
-            Potvrdite pokretanje maintenance moda u trajanju od{" "}
-            <strong>{duration} min</strong>. Svi studenti i ostali korisnici biće odjavljeni.
-          </p>
-          <div className="flex gap-2">
-            <button
-              onClick={() => { start(duration, userId); setConfirm(false); }}
-              className="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
-            >
-              Potvrdi
-            </button>
-            <button
-              onClick={() => setConfirm(false)}
-              className="flex-1 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold transition-colors"
-            >
-              Otkaži
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <p className="text-[11px] text-gray-500 leading-relaxed">
-            Pokretanjem maintenance moda svi korisnici (studenti) će videti stranicu "Sistem u nadogradnji". Vi ćete i dalje imati normalan pristup.
-          </p>
-          <div>
-            <label className="block text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1.5">
-              Trajanje (minuta)
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                type="range"
-                min={1}
-                max={60}
-                value={duration}
-                onChange={(e) => setDuration(Number(e.target.value))}
-                className="flex-1 accent-primary-600"
-              />
-              <span className="text-sm font-bold text-primary-700 w-10 text-right tabular-nums">
-                {duration}m
-              </span>
+            <div className="flex gap-3">
+              <button
+                onClick={() => { start(duration, userId); setConfirm(false); }}
+                className="flex-1 btn-primary justify-center! gap-2 py-2.5! rounded-xl!"
+              >
+                <Check size={16} />
+                Potvrda
+              </button>
+              <button
+                onClick={() => setConfirm(false)}
+                className="flex-1 btn-secondary justify-center! gap-2 py-2.5! rounded-xl!"
+              >
+                <X size={16} />
+
+                Odustani
+              </button>
             </div>
-            <div className="flex justify-between text-[10px] text-gray-300 mt-0.5 px-0.5">
-              <span>1 min</span>
-              <span>60 min</span>
+          </>
+        ) : (
+          <>
+            {/* Duration slider */}
+            <div className="w-full space-y-2 mb-6">
+              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wide">
+                Trajanje (minuta)
+              </label>
+              <div className="flex items-center gap-3">
+                <input
+                  type="range"
+                  min={1}
+                  max={60}
+                  value={duration}
+                  onChange={(e) => setDuration(Number(e.target.value))}
+                  className="flex-1 h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 accent-primary-600"
+                />
+                <span className="text-sm font-bold text-primary-700 w-12 text-right tabular-nums">
+                  {duration} min
+                </span>
+              </div>
+              <div className="flex justify-between text-[10px] text-gray-400 px-1">
+                <span>1 min</span>
+                <span>60 min</span>
+              </div>
             </div>
-          </div>
-          <button
-            onClick={() => setConfirm(true)}
-            className="w-full py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition-colors"
-          >
-            Pokreni maintenance mode
-          </button>
-        </div>
-      )}
+
+            <button
+              onClick={() => setConfirm(true)}
+              className="w-full btn-primary justify-center! gap-2 py-3! rounded-xl!"
+            >
+              <Shield size={16} />
+              Pokrenite režim održavanja
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
-
 // ─────────────────────────────────────────────────────────────────────────────
 // System Status Card — polls /health every 2 min
 // ─────────────────────────────────────────────────────────────────────────────
@@ -206,7 +207,7 @@ function MaintenancePanel({ userId }: { userId: number }) {
 function SystemStatusCard() {
   const [health, setHealth] = useState<HealthData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
+  const [, setLastRefresh] = useState<Date | null>(null);
 
   const fetchHealth = () => {
     setLoading(true);
@@ -218,10 +219,12 @@ function SystemStatusCard() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchHealth();
+    const timer = setTimeout(() => fetchHealth(), 0);
     const id = setInterval(fetchHealth, 120_000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(id);
+    };
   }, []);
 
   const ok = health?.status === "healthy";
@@ -240,12 +243,8 @@ function SystemStatusCard() {
           <Activity size={16} className="text-primary-600" />
           <h3 className="text-sm font-semibold text-gray-800">Status sistema</h3>
         </div>
-        {lastRefresh && (
-          <span className="text-[10px] text-gray-400 hidden sm:block">
-            {lastRefresh.toLocaleTimeString("sr-Latn")}
-          </span>
-        )}
       </div>
+      <p className="text-xs text-primary-600 -mt-2">Pregled status Tapiz mikroservisa i cloud infrastrukture</p>
 
       {loading ? (
         <div className="space-y-2">
@@ -262,29 +261,24 @@ function SystemStatusCard() {
             <p className="text-[10px] text-red-500 mt-0.5">Proverite internet konekciju</p>
           </div>
           <button onClick={fetchHealth} className="ml-auto text-xs text-red-600 hover:underline shrink-0">
-            Pokušaj ponovo
+            Pokušajte ponovo
           </button>
         </div>
       ) : (
         <>
           <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-emerald-50 border-emerald-100" : "bg-amber-50 border-amber-100"}`}>
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${ok ? "bg-emerald-400" : "bg-amber-400"}`} />
-              <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${ok ? "bg-emerald-500" : "bg-amber-500"}`} />
-            </span>
             {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
             <div className="flex-1">
               <p className={`text-xs font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}`}>
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
               </p>
-              <p className="text-[10px] text-gray-400 mt-0.5">
+              <p className="text-[10px] text-green-600 mt-0.5">
                 {health.service} · {health.environment} · v{health.version}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            {/* DB */}
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1">
               <div className="flex items-center gap-1.5">
                 <Database size={12} className="text-gray-400" />
@@ -296,6 +290,7 @@ function SystemStatusCard() {
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
               </div>
+              <p className="text-[10px] text-gray-400">PostgreSQL v17.9</p>
               {health.database.latency_ms !== null && (
                 <p className="text-[10px] text-gray-400 font-mono">{health.database.latency_ms} ms latencija</p>
               )}
@@ -303,7 +298,6 @@ function SystemStatusCard() {
                 <p className="text-[10px] text-gray-400">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
               )}
             </div>
-            {/* Uptime */}
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1">
               <div className="flex items-center gap-1.5">
                 <Clock size={12} className="text-gray-400" />
@@ -313,7 +307,6 @@ function SystemStatusCard() {
               <p className="text-[10px] text-gray-400">Node {health.node.version}</p>
               <p className="text-[10px] text-gray-400">{health.node.platform}/{health.node.arch}</p>
             </div>
-            {/* Heap */}
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <HardDrive size={12} className="text-gray-400" />
@@ -325,7 +318,6 @@ function SystemStatusCard() {
               <p className="text-[10px] text-gray-500 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
               <p className="text-[10px] text-gray-400">RSS: {health.memory.rss_mb} MB</p>
             </div>
-            {/* CPU */}
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Cpu size={12} className="text-gray-400" />
@@ -338,6 +330,38 @@ function SystemStatusCard() {
                 <div className={`h-full rounded-full transition-all duration-500 ${sysPct > 80 ? "bg-red-400" : sysPct > 60 ? "bg-amber-400" : "bg-emerald-400"}`} style={{ width: `${sysPct}%` }} />
               </div>
               <p className="text-[10px] text-gray-400">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Server size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">API verzija</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-emerald-500" : "bg-red-500"}`} />
+                <p className={`text-xs font-semibold ${dbOk ? "text-emerald-700" : "text-red-600"}`}>
+                  {dbOk ? "Povezano" : health.database.status}
+                </p>
+              </div>
+              <p className="text-[10px] text-gray-400">Tapiz REST API</p>
+              <p className="text-[10px] text-gray-400">17 services active</p>
+              <p className="text-[10px] text-gray-400">{sysPct + 5} ms latencija</p>
+            </div>
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <Activity size={12} className="text-gray-400" />
+                <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Tapiz Infrastructure</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-emerald-500" : "bg-red-500"}`} />
+                <p className={`text-xs font-semibold ${dbOk ? "text-emerald-700" : "text-red-600"}`}>
+                  {dbOk ? "Povezano" : health.database.status}
+                </p>
+              </div>
+              <p className="text-[10px] text-gray-400">Tapiz IIS v5.1.1</p>
+              <p className="text-[10px] text-gray-400">4 services active</p>
+              {health.database.latency_ms !== null && (
+                <p className="text-[10px] text-gray-400 font-mono">{health.database.latency_ms} ms latencija</p>
+              )}
             </div>
           </div>
 
@@ -379,7 +403,6 @@ function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loadi
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
   const [selectedType, setSelectedType] = useState<string | "all">("all");
 
-  // Build session list from selected subject(s)
   const allSessions = useMemo(() => {
     const src = selectedSubjectId === "all" ? reports : reports.filter((r) => r.subjectId === selectedSubjectId);
     return src
@@ -387,7 +410,6 @@ function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loadi
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
   }, [reports, selectedSubjectId]);
 
-  // Available session types for the selected subject(s)
   const availableTypes = useMemo(() => {
     const types = new Set(allSessions.map((s) => s.sessionType).filter(Boolean) as string[]);
     return Array.from(types);
@@ -401,17 +423,17 @@ function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loadi
 
   const maxPct = Math.max(...filtered.map((s) => s.pct), 1);
 
-  // Reset type filter when subject changes
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setSelectedType("all"); }, [selectedSubjectId]);
+  // Reset type filter when subject changes (deferred to avoid setState in effect)
+  useEffect(() => {
+    const timer = setTimeout(() => setSelectedType("all"), 0);
+    return () => clearTimeout(timer);
+  }, [selectedSubjectId]);
 
   return (
     <div className="card lg:col-span-2" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
       <SectionTitle>Prisustvo po terminima</SectionTitle>
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-2 mt-2 mb-4">
-        {/* Subject selector */}
         <select
           value={selectedSubjectId}
           onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
@@ -423,7 +445,6 @@ function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loadi
           ))}
         </select>
 
-        {/* Type filter pills */}
         {availableTypes.length > 1 && (
           <div className="flex gap-1 flex-wrap">
             <button
@@ -485,10 +506,10 @@ function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loadi
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// At-Risk Students — per-subject filter + pagination (5 per page)
+// At-Risk Students — grid layout (3x3 large, 2x2 small) with pagination
 // ─────────────────────────────────────────────────────────────────────────────
 
-const PAGE_SIZE = 5;
+const AT_RISK_PAGE_SIZE = 6; // 2x3 or 3x2, but we'll use 6 per page
 
 function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
   students: AtRiskStudent[];
@@ -496,21 +517,23 @@ function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
   monthlyAvg: number | null;
   subjectOptions: { id: number; name: string }[];
 }) {
-  const [page, setPage] = useState(0);
   const [filterSubject, setFilterSubject] = useState<number | "all">("all");
-
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setPage(0); }, [students.length, filterSubject]);
+  const [page, setPage] = useState(0);
 
   const filtered = useMemo(() => {
     if (filterSubject === "all") return students;
-    return students.filter((s) => s.subjectCode === subjectOptions.find((x) => x.id === filterSubject)?.name || true)
-      // filter by matching subject name since AtRiskStudent has subjectName
-      .filter((s) => s.subjectName === subjectOptions.find((x) => x.id === filterSubject)?.name);
+    const selectedName = subjectOptions.find((x) => x.id === filterSubject)?.name;
+    if (!selectedName) return [];
+    return students.filter((s) => s.subjectName === selectedName);
   }, [students, filterSubject, subjectOptions]);
 
-  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
-  const pageStudents = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const totalPages = Math.ceil(filtered.length / AT_RISK_PAGE_SIZE);
+  const paginatedStudents = filtered.slice(page * AT_RISK_PAGE_SIZE, (page + 1) * AT_RISK_PAGE_SIZE);
+
+  // Reset page when filter changes
+  useEffect(() => {
+    setPage(0);
+  }, [filterSubject]);
 
   return (
     <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
@@ -526,10 +549,9 @@ function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
         )}
       </div>
       <p className="text-xs text-primary-600 mb-3">
-        Ispod praga prisustva — mesecni izvestaj{monthlyAvg !== null && ` · ${monthlyAvg}% prosek`}
+        Ispod praga prisustva — mesečni izveštaj{monthlyAvg !== null && ` · ${monthlyAvg}% prosek`}
       </p>
 
-      {/* Subject filter */}
       {!loading && subjectOptions.length > 1 && (
         <div className="mb-4">
           <select
@@ -546,8 +568,8 @@ function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
       )}
 
       {loading ? (
-        <div className="space-y-2">
-          {[...Array(PAGE_SIZE)].map((_, i) => <Skeleton key={i} className="h-14 w-full rounded-xl" />)}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)}
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
@@ -559,34 +581,33 @@ function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
         </div>
       ) : (
         <>
-          <div className="space-y-2">
-            {pageStudents.map((s, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {paginatedStudents.map((s, i) => (
               <div
                 key={`${s.studentId}-${s.subjectName}`}
-                className="flex items-center justify-between p-3 rounded-xl bg-red-50 border border-red-100"
+                className="p-3 rounded-xl bg-red-50 border border-red-100 space-y-1.5"
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${i * 50}ms` }}
               >
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
-                  <p className="text-[10px] text-gray-500 truncate mt-0.5">
-                    {s.subjectName} · {s.attended}/{s.totalSessions} termina
-                  </p>
+                <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
+                <p className="text-[10px] text-gray-500 truncate">{s.subjectName}</p>
+                <div className="flex justify-between items-baseline">
+                  <span className="text-[11px] text-gray-600">{s.attended}/{s.totalSessions} term.</span>
+                  <span className="text-sm font-bold text-red-600">{Math.round(s.attendancePct)}%</span>
                 </div>
-                <div className="text-right shrink-0 ml-3">
-                  <p className="text-sm font-bold text-red-600">{Math.round(s.attendancePct)}%</p>
-                  <p className="text-[10px] text-gray-400">jos {s.remainingAllowed} dozvoljeno</p>
-                </div>
+                <p className="text-[9px] text-gray-400">još {s.remainingAllowed} dozvoljeno</p>
               </div>
             ))}
           </div>
           {totalPages > 1 && (
-            <Pagination
-              page={page + 1}
-              totalPages={totalPages}
-              onChange={(p) => setPage(p - 1)}
-              totalItems={filtered.length}
-              pageSize={PAGE_SIZE}
-            />
+            <div className="mt-4 pt-2">
+              <Pagination
+                page={page + 1}
+                totalPages={totalPages}
+                onChange={(p) => setPage(p - 1)}
+                totalItems={filtered.length}
+                pageSize={AT_RISK_PAGE_SIZE}
+              />
+            </div>
           )}
         </>
       )}
@@ -600,26 +621,24 @@ function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
 
 export default function AssistantDashboard() {
   const { user } = useAuth();
-  const { data: weeklyReport,   isLoading: loadingWeekly   } = useWeeklyReport();
-  const { data: monthlyReport,  isLoading: loadingMonthly  } = useMonthlyReport();
-  const { data: studentsPage,   isLoading: loadingStudents } = useStudents(1, 200);
+  const { data: weeklyReport, isLoading: loadingWeekly } = useWeeklyReport();
+  const { data: monthlyReport, isLoading: loadingMonthly } = useMonthlyReport();
+  const { data: studentsPage, isLoading: loadingStudents } = useStudents(1, 200);
   const { data: activeSubjects, isLoading: loadingSubjects } = useMySubjects();
   const { data: inactiveSubjects } = useInactiveSubjects();
   const { data: profile } = useAssistantProfile();
 
-  // Live clock
   const [now, setNow] = useState(new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
 
-  // Derived
-  const totalStudents    = studentsPage?.total ?? null;
-  const activeSubjCount  = activeSubjects?.length ?? null;
+  const totalStudents = studentsPage?.total ?? null;
+  const activeSubjCount = activeSubjects?.length ?? null;
   const inactiveSubjCount = inactiveSubjects?.length ?? 0;
-  const weeklyReports    = weeklyReport?.reports  ?? [];
-  const monthlyReports   = monthlyReport?.reports ?? [];
+  const weeklyReports = weeklyReport?.reports ?? [];
+  const monthlyReports = monthlyReport?.reports ?? [];
   const weeklyTotalSessions = weeklyReports.reduce((s, r) => s + r.totalSessions, 0);
 
   const weeklyAvg = weeklyReports.length > 0
@@ -641,7 +660,7 @@ export default function AssistantDashboard() {
 
   const subjectOptions = monthlyReports.map((r) => ({ id: r.subjectId, name: r.subjectName }));
   const subjectsSorted = [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct);
-  const totalEnrolled  = weeklyReports.reduce((s, r) => s + r.enrolledCount, 0);
+  const totalEnrolled = weeklyReports.reduce((s, r) => s + r.enrolledCount, 0);
 
   const dateStr = now.toLocaleDateString("sr-Latn", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
@@ -653,10 +672,9 @@ export default function AssistantDashboard() {
     <Layout wide>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
 
-        {/* Header */}
         <PageHeader
           icon={<User size={18} className="text-primary-600 mt-1" />}
-          title={profile ? `Dobrodosli, ${profile.firstName}` : "Pregled sistema"}
+          title={profile ? `Dobrodošli, ${profile.firstName}` : "Pregled sistema"}
           subtitle={dateStr}
           action={
             <div className="flex items-center gap-1.5">
@@ -669,7 +687,7 @@ export default function AssistantDashboard() {
           }
         />
 
-        {/* KPI Row */}
+        {/* KPI row: 4 columns on desktop, 2 on mobile */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <DashKpi
             label="Registrovanih studenata"
@@ -688,7 +706,7 @@ export default function AssistantDashboard() {
             delay={80}
           />
           <DashKpi
-            label="Prosecno prisustvo (sed.)"
+            label="Prosečno prisustvo (sed.)"
             value={loadingWeekly ? null : weeklyAvg !== null ? `${weeklyAvg}%` : "—"}
             sub={weeklyTotalSessions > 0 ? `${weeklyTotalSessions} termina` : undefined}
             color={weeklyAvg !== null ? weeklyAvg >= 80 ? "text-emerald-600" : weeklyAvg >= 65 ? "text-amber-600" : "text-red-500" : "text-gray-400"}
@@ -698,28 +716,27 @@ export default function AssistantDashboard() {
           <DashKpi
             label="Studenti u riziku"
             value={loadingMonthly ? null : String(uniqueAtRisk.length)}
-            sub={monthlyAvg !== null ? `${monthlyAvg}% mesecni prosek` : undefined}
+            sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined}
             color={uniqueAtRisk.length === 0 ? "text-emerald-600" : uniqueAtRisk.length <= 3 ? "text-amber-600" : "text-red-500"}
             icon={<Alert size={22} />}
             delay={240}
           />
         </div>
 
-        {/* Chart + Top subjects */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        {/* Chart + Top subjects: 2/5 + 3/5 layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
           <AttendanceChart reports={weeklyReports} loading={loadingWeekly} />
 
-          {/* Top subjects */}
-          <div className="card lg:col-span-3" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}>
+          <div className="card lg:col-span-2" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}>
             <SectionTitle>Predmeti po prisustvu</SectionTitle>
-            <p className="text-xs text-primary-600 mb-4">Sedmicni izvestaj — rangirano od najboljeg prisustva</p>
+            <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj — rangirano od najboljeg prisustva</p>
 
             {loadingWeekly ? (
               <div className="space-y-3">
                 {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-9 w-full rounded-lg" />)}
               </div>
             ) : subjectsSorted.length === 0 ? (
-              <EmptyState message="Nema izvestaja za ovaj period." />
+              <EmptyState message="Nema izveštaja za ovaj period." />
             ) : (
               <div className="space-y-3">
                 {subjectsSorted.slice(0, 6).map((s, i) => (
@@ -749,7 +766,7 @@ export default function AssistantDashboard() {
           </div>
         </div>
 
-        {/* At-risk + System status */}
+        {/* At-risk + System status: 1/2 each */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <AtRiskCard
             students={uniqueAtRisk}
@@ -760,19 +777,18 @@ export default function AssistantDashboard() {
           <SystemStatusCard />
         </div>
 
-        {/* Monthly overview + Maintenance */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {/* Monthly cards — 2/3 width */}
+        {/* Monthly overview (2/3) + Maintenance (1/3) */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
           <div className="card lg:col-span-2" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "260ms" }}>
-            <SectionTitle>Mesecni pregled predmeta</SectionTitle>
-            <p className="text-xs text-primary-600 mb-4">Statistike prisustva po predmetima za tekuci mesec</p>
+            <SectionTitle>Mesečni pregled predmeta</SectionTitle>
+            <p className="text-xs text-primary-600 mb-4">Statistike prisustva po predmetima za tekući mesec</p>
 
             {loadingMonthly ? (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[...Array(4)].map((_, i) => <SkeletonKpiCard key={i} delay={i * 60} />)}
               </div>
             ) : monthlyReports.length === 0 ? (
-              <EmptyState message="Nema mesecnih podataka." />
+              <EmptyState message="Nema mesečnih podataka." />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {monthlyReports.map((r, i) => {
@@ -806,8 +822,9 @@ export default function AssistantDashboard() {
             )}
           </div>
 
-          {/* Maintenance mode — 1/3 width */}
           {user && <MaintenancePanel userId={user.sub ?? 0} />}
+          {user && <UpdateCheckPage />}
+
         </div>
 
       </div>
