@@ -6,11 +6,15 @@ interface Props {
   subtitle?: string;
   action?: ReactNode;
   icon?: ReactNode;
+  className?: string; 
 }
 
-export function PageHeader({ title, subtitle, action, icon }: Props) {
+export function PageHeader({ title, subtitle, action, icon, className = "" }: Props) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div
+      className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${className}`}
+      style={{ animation: "var(--animate-fade-in-up)" }}
+    >
       <div>
         <div className="flex gap-x-2">
           {icon}

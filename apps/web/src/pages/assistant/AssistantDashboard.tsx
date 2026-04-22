@@ -70,15 +70,17 @@ export default function AssistantDashboard() {
         <PageHeader
           icon={<User size={18} className="text-primary-600 mt-1" />}
           title={profile ? `Dobrodošli, ${profile.firstName}` : "Pregled sistema"}
-          subtitle={dateStr}
+          subtitle={"Danas je " + dateStr}
           action={
-            <div className="flex items-center gap-1.5">
-              <Clock size={16} className="text-primary-500" />
-              <span className="text-xl sm:text-2xl font-mono font-semibold text-gray-800">
-                <span className="hidden sm:inline">{timeStr}</span><span className="sm:hidden">{timeShort}</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <Clock size={20} className="text-primary-600" />
+              <span className="text-2xl sm:text-3xl font-mono font-semibold text-primary-600 whitespace-nowrap">
+                <span className="hidden sm:inline">{timeStr}</span>
+                <span className="sm:hidden">{timeShort}</span>
               </span>
             </div>
           }
+          className="flex-row! justify-between! items-start!"
         />
 
         {/* KPI row */}
