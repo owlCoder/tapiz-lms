@@ -48,6 +48,8 @@ export default function Layout({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const isStudent = user?.role === "student";
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <SpeedInsights />
@@ -62,7 +64,7 @@ export default function Layout({
           <div className="flex items-center justify-between h-14">
             <LogoSection />
             <div className="flex items-center gap-1.5">
-              {user?.role === "student" && <NotificationBell />}
+              {isStudent && <NotificationBell />}
               <MobileMenuButton
                 isOpen={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
@@ -151,17 +153,38 @@ export default function Layout({
           </nav>
 
           {/* Sidebar footer */}
-          <div className="border-t border-gray-100 px-2 py-3 space-y-1">
-            {!sidebarCollapsed && (
-              <div className="flex items-center gap-2 px-2 py-1.5 mb-1">
-                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
-                  <p className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-200 text-primary-700 mt-0.5">{user?.role === "assistant" ? "Nastavno osoblje" : "Student"}</p>
+          <div className="border-t border-gray-100 px-2 py-3 space-y-2">
+            {/* User profile row (avatar, name, role) + actions (bell & logout) */}
+            <div className={`flex items-center ${sidebarCollapsed ? "justify-center gap-2" : "justify-between gap-2"}`}>
+              {/* Left side: avatar + name/role (only when expanded) */}
+              {!sidebarCollapsed ? (
+                <div className="flex items-center gap-2 min-w-0">
+                  <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
+                    <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-200 text-primary-700">
+                      {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+                    </span>
+                  </div>
                 </div>
+              ) : (
+                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
+              )}
+
+              {/* Right side: action icons (bell for students, logout) */}
+              <div className="flex items-center gap-1 shrink-0">
+                {isStudent && <NotificationBell />}
+                <button
+                  onClick={handleLogout}
+                  title="Odjava"
+                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                >
+                  {Icons.logOut}
+                </button>
               </div>
-            )}
-            {user?.role === "student" && !sidebarCollapsed && <NotificationBell />}
+            </div>
+
+            {/* Settings button */}
             <button
               onClick={() => setShowSettings(true)}
               title="Podešavanja"
@@ -170,14 +193,7 @@ export default function Layout({
               {Icons.gear}
               {!sidebarCollapsed && <span>Podešavanja</span>}
             </button>
-            <button
-              onClick={handleLogout}
-              title="Odjava"
-              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
-            >
-              {Icons.logOut}
-              {!sidebarCollapsed && <span>Odjava</span>}
-            </button>
+
             {/* Collapse toggle */}
             <button
               onClick={() => setSidebarCollapsed((v) => !v)}
