@@ -64,7 +64,6 @@ export function NotificationBell({ className = "" }: NotificationBellProps) {
         className={`relative flex items-center justify-center text-sm font-medium rounded-lg transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-300 ${
           open ? "text-primary-700 bg-primary-50" : "text-gray-500 hover:text-primary-700 hover:bg-primary-50"
         } ${className}`}
-        style={{ width: "2rem", height: "2rem" }}
       >
         <BellIcon />
         {unreadCount > 0 && (

@@ -1,31 +1,40 @@
-// Assistant page — calendar overview of sessions per subject.
-import { useState } from "react";
+// pages/assistant/CalendarPage.tsx
+import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { SessionCalendar } from "../../components/calendar/SessionCalendar";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar } from "../../components/icons";
 import { sessionService } from "../../services/sessionService";
+import { subjectService } from "../../services/subjectService";
 import type { Session } from "../../models/sessions/Session";
-import { useEffect } from "react";
+
+type EnrichedSession = Session & { subjectName: string };
 
 export default function CalendarPage() {
-  const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [sessions, setSessions]   = useState<Session[]>([]);
-  const [loading, setLoading]     = useState(false);
+  const [sessions, setSessions] = useState<EnrichedSession[]>([]);
+  const [loading, setLoading] = useState(true); // ← start as true
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!subjectId) { setSessions([]); return; }
-    setLoading(true);
-    sessionService
-      .getAll(subjectId)
-      .then((r) => setSessions(r.data))
+    // No setLoading(true) here – already true from initial state
+    subjectService
+      .getMy()
+      .then((r) =>
+        Promise.all(
+          r.data.map((subject) =>
+            sessionService
+              .getAll(subject.id)
+              .then((r) =>
+                r.data.map((session) => ({ ...session, subjectName: subject.name }))
+              )
+          )
+        )
+      )
+      .then((arrays) => setSessions(arrays.flat()))
       .catch(() => setSessions([]))
-      .finally(() => setLoading(false));
-  }, [subjectId]);
+      .finally(() => setLoading(false)); // ← still set to false when done
+  }, []); // dependency array stays empty
 
   return (
     <Layout wide>
@@ -33,27 +42,16 @@ export default function CalendarPage() {
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title="Kalendar termina"
-          subtitle="Pregled kada su termini održani po predmetu"
-          action={
-            <SubjectSelector
-              value={subjectId}
-              onChange={setSubjectId}
-              role="assistant"
-            />
-          }
+          subtitle="Pregled svih termina po predmetima"
         />
 
-        {!subjectId && (
-          <EmptyState message="Odaberite predmet da vidite kalendar termina" />
+        {loading && <SkeletonTable rows={6} cols={7} />}
+
+        {!loading && sessions.length === 0 && (
+          <EmptyState message="Nema kreiranih termina." />
         )}
 
-        {subjectId && loading && <SkeletonTable rows={6} cols={7} />}
-
-        {subjectId && !loading && sessions.length === 0 && (
-          <EmptyState message="Nema kreiranih termina za ovaj predmet." />
-        )}
-
-        {subjectId && !loading && sessions.length > 0 && (
+        {!loading && sessions.length > 0 && (
           <SessionCalendar sessions={sessions} showAttendance={false} />
         )}
       </div>

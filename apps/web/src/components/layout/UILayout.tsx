@@ -64,7 +64,7 @@ export default function Layout({
           <div className="flex items-center justify-between h-14">
             <LogoSection />
             <div className="flex items-center gap-1.5">
-              {isStudent && <NotificationBell />}
+              {isStudent && <NotificationBell className="px-3 py-2.5" />}
               <MobileMenuButton
                 isOpen={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
@@ -129,6 +129,7 @@ export default function Layout({
                       background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
                       borderLeft: "3px solid var(--color-primary-600)",
                       paddingLeft: "calc(0.5rem - 3px)",
+                      borderRadius: "4px !important",
                     } : {}),
                     ...(active && sidebarCollapsed ? {
                       background: "linear-gradient(135deg, var(--color-primary-100), var(--color-primary-50))",
@@ -173,7 +174,7 @@ export default function Layout({
 
               {/* Right side: action icons (bell for students, logout) */}
               <div className="flex items-center gap-1 shrink-0">
-                {isStudent && <NotificationBell />}
+                {isStudent && <NotificationBell className="px-1.5 py-1" />}
                 <button
                   onClick={handleLogout}
                   title="Odjava"
