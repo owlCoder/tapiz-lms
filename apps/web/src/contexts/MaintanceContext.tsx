@@ -1,58 +1,97 @@
-// Global maintenance mode — stores expiry in localStorage so it survives refresh.
-import { useState, useEffect, ReactNode, useCallback } from "react";
+// Server-side maintenance mode — state is stored in Valkey (via REST API),
+// polled every 10 s so all clients reflect the real server state.
+import { useState, useEffect, useCallback, ReactNode } from "react";
 import { Ctx } from "../hooks/maintance/useMaintanceHook";
 
+const API_BASE = import.meta.env.VITE_API_URL ?? "/api";
+const POLL_INTERVAL_MS = 10_000;
 
+interface StatusResponse {
+  isActive: boolean;
+  expiresAt: number | null;
+  activatedBy: number | null;
+}
 
-const KEY = "maintenance";
-
-function readStorage(): { expiresAt: number; activatedBy: number } | null {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const obj = JSON.parse(raw);
-    if (obj.expiresAt > Date.now()) return obj;
-    localStorage.removeItem(KEY);
-    return null;
-  } catch { return null; }
+async function fetchStatus(): Promise<StatusResponse> {
+  const res = await fetch(`${API_BASE}/maintenance/status`);
+  if (!res.ok) throw new Error("maintenance status fetch failed");
+  return res.json() as Promise<StatusResponse>;
 }
 
 export function MaintenanceProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<{ expiresAt: number; activatedBy: number } | null>(readStorage);
+  const [state, setState] = useState<StatusResponse>({
+    isActive: false,
+    expiresAt: null,
+    activatedBy: null,
+  });
 
-  // Auto-expire: tick every 10s
+  const poll = useCallback(async () => {
+    try {
+      const data = await fetchStatus();
+      setState(data);
+    } catch {
+      // Network/server error — leave last known state, don't crash
+    }
+  }, []);
+
   useEffect(() => {
-    const id = setInterval(() => {
-      setData((d) => {
-        if (d && d.expiresAt <= Date.now()) {
-          localStorage.removeItem(KEY);
-          return null;
-        }
-        return d;
-      });
-    }, 10_000);
+    const timer = setTimeout(() => poll(), 0);
+    return () => clearTimeout(timer);
+  }, [poll]);
+
+  useEffect(() => {
+    const id = setInterval(poll, POLL_INTERVAL_MS);
     return () => clearInterval(id);
+  }, [poll]);
+
+  const start = useCallback(async (durationMinutes: number) => {
+    const token = localStorage.getItem("token");
+    try {
+      const res = await fetch(`${API_BASE}/maintenance/start`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ durationMinutes }),
+      });
+      if (res.ok) {
+        const data: StatusResponse = await res.json();
+        setState(data);
+      }
+    } catch {
+      // ignore
+    }
   }, []);
 
-  const start = useCallback((minutes: number, byUserId: number) => {
-    const obj = { expiresAt: Date.now() + minutes * 60_000, activatedBy: byUserId };
-    localStorage.setItem(KEY, JSON.stringify(obj));
-    setData(obj);
-  }, []);
-
-  const stop = useCallback(() => {
-    localStorage.removeItem(KEY);
-    setData(null);
+  const stop = useCallback(async () => {
+    const token = localStorage.getItem("token");
+    try {
+      const res = await fetch(`${API_BASE}/maintenance/stop`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (res.ok) {
+        setState({ isActive: false, expiresAt: null, activatedBy: null });
+      }
+    } catch {
+      // ignore
+    }
   }, []);
 
   return (
-    <Ctx.Provider value={{
-      isActive: !!data,
-      expiresAt: data?.expiresAt ?? null,
-      activatedBy: data?.activatedBy ?? null,
-      start,
-      stop,
-    }}>
+    <Ctx.Provider
+      value={{
+        isActive: state.isActive,
+        expiresAt: state.expiresAt,
+        activatedBy: state.activatedBy,
+        start,
+        stop,
+      }}
+    >
       {children}
     </Ctx.Provider>
   );

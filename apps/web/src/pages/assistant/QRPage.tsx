@@ -129,16 +129,18 @@ export default function QRPage() {
             <p className="text-xs font-semibold uppercase tracking-wider px-1">
               Aktivni QR kodovi ({activeQRs.length})
             </p>
-            {activeQRs.map((q) => (
-              <RollingQRCard
-                key={q.sessionId}
-                initial={q}
-                subjectId={subjectId!}
-                sessionType={q.sessionType as SessionType}
-                onRotated={handleRotated}
-                onInvalidated={handleInvalidated}
-              />
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {activeQRs.map((q) => (
+                <RollingQRCard
+                  key={q.sessionId}
+                  initial={q}
+                  subjectId={subjectId!}
+                  sessionType={q.sessionType as SessionType}
+                  onRotated={handleRotated}
+                  onInvalidated={handleInvalidated}
+                />
+              ))}
+            </div>
           </div>
         )}
 

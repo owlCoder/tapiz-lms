@@ -1,19 +1,26 @@
 // Full-screen maintenance mode page shown to non-activating users.
-import { useEffect, useState } from "react";
-import { LogoMark } from "../../components/icons";
+import { useEffect, useState, useRef } from "react";
 import { useMaintenance } from "../../hooks/maintance/useMaintanceHook";
+import { LogoMark } from "../../components/icons";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-const dtn = Date.now();
-
 function Countdown({ expiresAt }: { expiresAt: number }) {
-  const [remaining, setRemaining] = useState(Math.max(0, expiresAt - dtn));
+  const [remaining, setRemaining] = useState(0);
+  const expiresAtRef = useRef(expiresAt);
 
   useEffect(() => {
-    const id = setInterval(() => setRemaining(Math.max(0, expiresAt - dtn)), 1000);
-    return () => clearInterval(id);
+    expiresAtRef.current = expiresAt;
   }, [expiresAt]);
+
+  useEffect(() => {
+    const updateRemaining = () => {
+      setRemaining(Math.max(0, expiresAtRef.current - Date.now()));
+    };
+    updateRemaining();
+    const id = setInterval(updateRemaining, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const m = Math.floor(remaining / 60_000);
   const s = Math.floor((remaining % 60_000) / 1000);
@@ -36,32 +43,40 @@ function Countdown({ expiresAt }: { expiresAt: number }) {
 export default function MaintenancePage() {
   const { expiresAt } = useMaintenance();
 
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, []);
+
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
       style={{ background: "linear-gradient(135deg, var(--color-primary-900,#1e1b4b) 0%, var(--color-primary-700,#4338ca) 100%)" }}
     >
-      {/* Decorative blobs */}
-      <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-10 bg-white -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-10 bg-white -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-10 bg-white translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
       <div className="relative z-10 max-w-md w-full space-y-6" style={{ animation: "var(--animate-fade-in-up,fadeIn 0.4s ease)" }}>
-        {/* Logo */}
         <div className="flex justify-center">
-          <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center">
-            <LogoMark size={40} bgFill="transparent" bgOpacity={0} />
+          <div className="track">
+            <div className="pulse-line" />
+            <div className="sliding-logo">
+              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center">
+                <LogoMark size={40} bgFill="transparent" bgOpacity={0} />
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Animated spinner ring */}
-        <div className="flex justify-center">
-          <div className="w-16 h-16 border-4 border-white/20 border-t-white rounded-full animate-spin" />
-        </div>
-
         <div>
-          <h1 className="text-2xl font-bold text-white">Sistem u nadogradnji</h1>
-          <p className="text-white/70 text-sm mt-2 leading-relaxed">
-            Trenutno vršimo nadogradnju sistema. Molimo vas da sačekate — bićete automatski preusmereni čim bude gotovo.
+          <h1 className="text-2xl font-bold text-white">Nadogradnja Tapiz sistema</h1>
+          <p className="text-white/70 text-sm mt-2 leading-relaxed text-justify">
+            Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje, povremeno se dogodi da je obim nadogradnje značajan pa je potrebno ponovo pokrenuti mikroservise.
+            <br/><br/>
+            Bez brige, bićete automatski preusmereni čim nadogradnja bude gotova.
           </p>
         </div>
 
@@ -71,14 +86,6 @@ export default function MaintenancePage() {
             <Countdown expiresAt={expiresAt} />
           </div>
         )}
-
-        <div className="flex items-center gap-2 justify-center">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
-          </span>
-          <span className="text-xs text-white/60">Tapiz · Maintenance Mode</span>
-        </div>
       </div>
     </div>
   );
