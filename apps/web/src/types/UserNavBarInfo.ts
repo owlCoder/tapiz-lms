@@ -3,3 +3,4 @@ export interface UserNavBarInfo {
   firstName?: string;
   lastName?: string;
 }
+
