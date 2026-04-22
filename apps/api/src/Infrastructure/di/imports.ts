@@ -77,6 +77,9 @@ export { EnrollmentService }            from "../../Application/services/scoresh
 export { TransferService }              from "../../Application/services/scoresheet/transfer/TransferService";
 export { ScoreSheetServiceFacade }      from "../../Application/facades/ScoreSheetService";
 
+// ── Application: maintenance ─────────────────────────────────────────────────
+export { MaintenanceService }           from "../../Application/services/maintenance/MaintenanceService";
+
 // ── Application: other ───────────────────────────────────────────────────────
 export { ReportBaseService }            from "../../Application/services/report/ReportBaseService";
 export { SessionBaseService as SessionService } from "../../Application/services/session/SessionBaseService";
@@ -95,3 +98,4 @@ export { createStudentRouter }          from "../../Presentation/routes/studentR
 export { createSubjectRouter }          from "../../Presentation/routes/subjectRoutes";
 export { createSheetVersionRouter }     from "../../Presentation/routes/scoresheetVersionRoutes";
 export { createHealthRouter }           from "../../Presentation/routes/healthRoutes";
+export { createMaintenanceRouter }      from "../../Presentation/routes/maintenanceRoutes";

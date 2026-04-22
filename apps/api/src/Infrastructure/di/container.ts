@@ -15,6 +15,7 @@ export interface AppRouters {
   subject: Hono;
   versionHistory: Hono;
   health: Hono;
+  maintenance: Hono;
 }
 
 export function buildContainer(dataSource: DataSource): AppRouters {
@@ -116,6 +117,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);
   const sessionService      = new di.SessionService(sessionRepo, subjectBaseRepo, subjectAssistantRepo);
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
+  const maintenanceService  = new di.MaintenanceService();
 
   // ── Presentation: routers ───────────────────────────────────────────────────
   return {
@@ -131,5 +133,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
     subject:        di.createSubjectRouter(subjectService),
     versionHistory: di.createSheetVersionRouter(sheetVersionService),
     health:         di.createHealthRouter(),
+    maintenance:    di.createMaintenanceRouter(maintenanceService),
   };
 }
