@@ -1108,3 +1108,4 @@ html.dark .bg-primary-500 { background-color: var(--dm-teal-accent) !important; 
 html.dark .bg-primary-600 { background-color: var(--dm-teal-accent) !important; }
 html.dark .text-primary-600 { color: var(--dm-teal-accent) !important; }
 html.dark .hover\:bg-primary-500:hover { background-color: var(--dm-teal-bright) !important; }
+

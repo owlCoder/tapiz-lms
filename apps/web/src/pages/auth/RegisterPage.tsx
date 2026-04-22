@@ -52,40 +52,103 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex">
-      { }
-      <div className="hidden lg:flex lg:w-[46%] flex-col justify-between p-10 relative overflow-hidden"
-        style={{ background: "linear-gradient(145deg, var(--color-primary-900) 0%, var(--color-primary-700) 60%, var(--color-primary-500) 100%)" }}>
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
-        <div className="relative z-10 flex items-center gap-3">
-          <LogoMark />
-          <div><p className="text-white font-semibold text-sm leading-tight">Tapiz</p><p className="text-white/50 text-xs">FTN · UNS</p></div>
+      {/* LEFT PANEL – modern, same as LoginPage */}
+      <div
+        className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden"
+        style={{
+          background: "radial-gradient(ellipse at 30% 40%, hsl(var(--primary-500)), hsl(var(--primary-700)) 50%, hsl(var(--primary-900)) 100%)",
+        }}
+      >
+        {/* Animated gradient sweep */}
+        <div
+          className="absolute inset-0 opacity-30 animate-gradient-sweep pointer-events-none"
+          style={{
+            background: "linear-gradient(125deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)",
+            backgroundSize: "200% 100%",
+          }}
+        />
+
+        {/* Grain texture overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.04] pointer-events-none mix-blend-overlay"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E")`,
+          }}
+        />
+
+        {/* Floating orbs */}
+        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-primary-400/20 blur-3xl animate-float-slow" />
+        <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-primary-300/15 blur-2xl animate-float-reverse" />
+        <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary-700/70 blur-2xl animate-pulse" />
+        <div className="absolute bottom-20 right-20 w-48 h-48 rounded-full bg-primary-500/20 blur-3xl animate-float" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-primary-600/10 blur-3xl animate-spin-slow" />
+
+        {/* Top brand – glass card */}
+        <div className="relative z-10 flex items-center gap-3 p-8" style={{ animation: "var(--animate-fade-in-down)" }}>
+          <div className="transition-all duration-300 hover:scale-105">
+            <LogoMark size={38} />
+          </div>
+          <div>
+            <p className="text-white font-bold text-xl tracking-tight drop-shadow-lg">Tapiz</p>
+            <p className="text-white/40 text-xs font-medium">Fakultet tehničkih nauka, UNS</p>
+          </div>
         </div>
-        <div className="relative z-10 space-y-5">
+
+        {/* Step wizard – glassmorphic list (preserved original content) */}
+        <div className="relative z-10 flex-1 flex flex-col justify-center px-8 py-6">
           <p className="text-white/60 text-xs uppercase tracking-widest mb-6">Koraci registracije</p>
-          {STEPS.map((s, i) => {
-            const done = i < step, current = i === step;
-            return (
-              <div key={i} className="flex items-center gap-4">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all ${done ? "bg-white text-primary-700" : current ? "bg-white/20 border-2 border-white text-white" : "bg-white/10 border border-white/20 text-white/40"}`}>
-                  {done ? <Check size={12} /> : <span>{i + 1}</span>}
+          <div className="space-y-6">
+            {STEPS.map((s, i) => {
+              const done = i < step;
+              const current = i === step;
+              return (
+                <div key={i} className="relative flex items-start gap-4 group">
+                  {/* Step icon with glass background */}
+                  <div className="relative z-10">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${done
+                        ? "bg-white text-primary-700 shadow-lg"
+                        : current
+                          ? "bg-white/20 backdrop-blur-sm border-2 border-white text-white shadow-md"
+                          : "bg-white/10 backdrop-blur-sm border border-white/20 text-white/40"
+                      }`}>
+                      {done ? <Check size={14} /> : <span>{i + 1}</span>}
+                    </div>
+                    {/* Connecting line */}
+                    {i < STEPS.length - 1 && (
+                      <div
+                        className={`absolute left-5 top-10 w-px h-12 transition-all duration-500 ${i < step ? "bg-white/50" : "bg-white/15"
+                          }`}
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <p className={`text-sm font-medium transition-colors ${current || done ? "text-white" : "text-white/40"}`}>
+                      {s.label}
+                    </p>
+                    <p className={`text-xs mt-0.5 transition-colors ${current || done ? "text-white/60" : "text-white/25"}`}>
+                      {s.desc}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className={`text-sm font-medium ${current || done ? "text-white" : "text-white/40"}`}>{s.label}</p>
-                  <p className={`text-xs ${current || done ? "text-white/60" : "text-white/25"}`}>{s.desc}</p>
-                </div>
-                {i < STEPS.length - 1 && <div className="absolute" style={{ left: "2.75rem", top: `calc(${i * 5 + 4}rem)`, width: "1px", height: "2.5rem", background: i < step ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.15)" }} />}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-        <div className="relative z-10">
-          <p className="text-white/50 text-sm">Već imate nalog?{" "}<Link to="/login" className="text-white font-medium hover:underline">Prijavite se</Link></p>
+
+        {/* Bottom link – glassmorphic card */}
+        <div className="relative z-10 p-8 border-t border-white/10">
+          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3 flex items-center justify-between">
+            <p className="text-white/70 text-sm">Već imate nalog?</p>
+            <Link to="/login" className="text-white font-medium  transition-all hover:scale-105">Prijavite se →</Link>
+          </div>
         </div>
-        <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
-        <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
+
+        {/* Edge light reflections */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
       </div>
 
-      { }
+      {/* RIGHT PANEL – unchanged (form) */}
       <div className="flex-1 flex flex-col bg-white">
         <div className="h-0.5 bg-gray-100 w-full">
           <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />
@@ -93,7 +156,6 @@ export default function RegisterPage() {
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-2">
             <LogoMark bgClassName="fill-primary-700/80" size={50} />
-
           </div>
           <p className="text-sm font-semibold text-gray-900">Tapiz</p>
           <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>

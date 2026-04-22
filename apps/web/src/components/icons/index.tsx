@@ -39,7 +39,6 @@ export {
   UserCheck,
   Hash,
   LogOut,
-  DecorativeIllustration
 } from "./AuthIcons";
 
 export {
