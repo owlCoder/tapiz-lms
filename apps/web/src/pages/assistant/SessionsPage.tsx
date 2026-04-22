@@ -118,7 +118,7 @@ export default function SessionsPage() {
       : `${dataState.sessions.length} termina`;
 
   return (
-    <Layout>
+    <Layout wide>
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       {confirmDeleteId && (

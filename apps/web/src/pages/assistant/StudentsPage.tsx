@@ -104,7 +104,7 @@ export default function StudentsPage() {
   const showPagination = !search && totalPages > 1;
 
   return (
-    <Layout>
+    <Layout wide>
       {confirmStudent && (
         <ConfirmDialog
           title="Resetovanje lozinke"

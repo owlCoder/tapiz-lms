@@ -68,8 +68,8 @@ export default function QRPage() {
   );
 
   return (
-    <Layout>
-      <div className="max-w-lg mx-auto space-y-5">
+    <Layout wide>
+      <div className="mx-auto space-y-5">
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title="Kreiranje QR koda"

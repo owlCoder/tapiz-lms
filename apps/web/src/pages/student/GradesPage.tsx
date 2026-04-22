@@ -17,7 +17,7 @@ export default function GradesPage() {
   );
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Table size={18} className="text-primary-600 mt-1" />}

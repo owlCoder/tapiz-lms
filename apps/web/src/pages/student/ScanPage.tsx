@@ -91,7 +91,7 @@ export default function ScanPage() {
   useEffect(() => () => stopCamera(), []);
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="max-w-sm mx-auto space-y-5">
         <div style={{ animation: "var(--animate-fade-in-up)" }}>
           <PageHeader

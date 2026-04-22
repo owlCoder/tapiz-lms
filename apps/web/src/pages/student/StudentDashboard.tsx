@@ -69,7 +69,7 @@ export default function StudentDashboard() {
   ];
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="space-y-5">
         {profileLoading ? (
           <SkeletonBanner />

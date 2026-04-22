@@ -151,7 +151,7 @@ export default function AnalyticsPage() {
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="space-y-5">
 
         <PageHeader

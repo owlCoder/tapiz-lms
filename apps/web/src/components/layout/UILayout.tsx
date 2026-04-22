@@ -1,16 +1,15 @@
-// Main app shell with sticky header, desktop nav tabs, mobile drawer, and back-to-top button.
+// Main app shell — sidebar on desktop, drawer on mobile.
 import { ReactNode, useState, useEffect, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import { DesktopActionButtons } from "./desktop/DesktopActionButtons";
-import { DesktopNavTabs } from "./desktop/DesktopNavTabs";
-import { DesktopUserInfo } from "./desktop/DesktopUserInfo";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
+import { Icons } from "../icons/LayoutIcons";
+import { UserInitialsAvatar } from "./avatar/UserInitialsAvatar";
 
 import { STUDENT_NAV, ASSISTANT_NAV } from "../../config/navConfig";
 
@@ -27,6 +26,7 @@ export default function Layout({
   const [showSettings, setShowSettings] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const navItems = user?.role === "assistant" ? ASSISTANT_NAV : STUDENT_NAV;
 
@@ -50,24 +50,19 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      {}
       <SpeedInsights />
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
 
+      {/* ── Mobile header ── */}
       <header
-        className="bg-white border-b border-gray-200 sticky top-0 z-30"
+        className="bg-white border-b border-gray-200 sticky top-0 z-30 sm:hidden"
         style={{ animation: "var(--animate-fade-in-down)" }}
       >
-        <div className={`${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto px-4`}>
+        <div className="mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <LogoSection role={user?.role} />
             <div className="flex items-center gap-1.5">
-              <DesktopUserInfo user={user} />
               {user?.role === "student" && <NotificationBell />}
-              <DesktopActionButtons
-                onSettingsClick={() => setShowSettings(true)}
-                onLogout={handleLogout}
-              />
               <MobileMenuButton
                 isOpen={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
@@ -87,11 +82,132 @@ export default function Layout({
         onLogout={handleLogout}
       />
 
-      <DesktopNavTabs navItems={navItems} location={location} wide={wide} />
+      {/* ── Desktop layout: sidebar + content ── */}
+      <div className="hidden sm:flex flex-1 min-h-0">
 
-      <main
-        className={`flex-1 ${wide ? "max-w-screen-2xl" : "max-w-6xl"} mx-auto w-full px-4 py-6`}
-      >
+        {/* Sidebar */}
+        <aside
+          className={`
+            sticky top-0 h-screen flex flex-col shrink-0
+            bg-white border-r border-gray-200
+            transition-all duration-300 ease-in-out
+            ${sidebarCollapsed ? "w-[60px]" : "w-[220px]"}
+          `}
+          style={{ animation: "var(--animate-slide-in-left)" }}
+        >
+          {/* Logo */}
+          <div className={`flex items-center h-14 border-b border-gray-100 px-3 ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
+            {!sidebarCollapsed && <LogoSection role={user?.role} />}
+            {sidebarCollapsed && (
+              <div className="w-7 h-7 bg-primary-400 rounded-lg flex items-center justify-center text-white text-xs font-bold cursor-default">
+                T
+              </div>
+            )}
+          </div>
+
+          {/* Nav items */}
+          <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+            {navItems.map((item, i) => {
+              const active = location.pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  title={sidebarCollapsed ? item.label : undefined}
+                  className={[
+                    "flex items-center rounded-lg px-2 py-2 text-sm font-medium",
+                    "transition-all duration-150 group",
+                    sidebarCollapsed ? "justify-center" : "gap-3",
+                    active ? "text-primary-800" : "text-gray-600 hover:bg-gray-50 hover:text-primary-700",
+                  ].join(" ")}
+                  style={{
+                    animation: "var(--animate-fade-in)",
+                    animationDelay: `${i * 30}ms`,
+                    ...(active && !sidebarCollapsed ? {
+                      background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
+                      borderLeft: "3px solid var(--color-primary-600)",
+                      paddingLeft: "calc(0.5rem - 3px)",
+                    } : {}),
+                    ...(active && sidebarCollapsed ? {
+                      background: "linear-gradient(135deg, var(--color-primary-100), var(--color-primary-50))",
+                    } : {}),
+                  }}
+                >
+                  <span className={[
+                    "shrink-0 transition-all duration-150",
+                    active ? "text-primary-700 scale-110" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
+                  ].join(" ")}>
+                    {item.icon}
+                  </span>
+                  {!sidebarCollapsed && (
+                    <span className="truncate leading-none">{item.label}</span>
+                  )}
+                  {!sidebarCollapsed && active && (
+                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Sidebar footer */}
+          <div className="border-t border-gray-100 px-2 py-3 space-y-1">
+            {!sidebarCollapsed && (
+              <div className="flex items-center gap-2 px-2 py-1.5 mb-1">
+                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
+                  <p className="text-[10px] text-gray-400 truncate">{user?.role === "assistant" ? "Nastavno osoblje" : "Student"}</p>
+                </div>
+              </div>
+            )}
+            {user?.role === "student" && !sidebarCollapsed && <NotificationBell />}
+            <button
+              onClick={() => setShowSettings(true)}
+              title="Podešavanja"
+              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+            >
+              {Icons.gear}
+              {!sidebarCollapsed && <span>Podešavanja</span>}
+            </button>
+            <button
+              onClick={handleLogout}
+              title="Odjava"
+              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+            >
+              {Icons.logOut}
+              {!sidebarCollapsed && <span>Odjava</span>}
+            </button>
+            {/* Collapse toggle */}
+            <button
+              onClick={() => setSidebarCollapsed((v) => !v)}
+              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-400 hover:bg-gray-50 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+              title={sidebarCollapsed ? "Proširi meni" : "Skupi meni"}
+            >
+              <svg
+                className={`w-4 h-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`}
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+              </svg>
+              {!sidebarCollapsed && <span>Skupi</span>}
+            </button>
+          </div>
+        </aside>
+
+        {/* Main content */}
+        <main className="flex-1 min-w-0 overflow-y-auto">
+          <div
+            className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6 py-6`}
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
+          >
+            {children}
+          </div>
+        </main>
+      </div>
+
+      {/* ── Mobile main content ── */}
+      <main className="sm:hidden flex-1 px-4 py-6">
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>
@@ -104,12 +220,7 @@ export default function Layout({
           aria-label="Back to top"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 10l7-7m0 0l7 7m-7-7v18"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
         </button>
       )}

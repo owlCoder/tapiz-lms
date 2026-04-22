@@ -23,7 +23,7 @@ export default function FormsPage() {
 
   if (view === "builder") {
     return (
-      <Layout>
+      <Layout wide>
         <FormBuilder
           onSave={async (data) => {
             const res = await formService.create(data);
@@ -40,7 +40,7 @@ export default function FormsPage() {
 
   if (view === "edit" && selectedForm) {
     return (
-      <Layout>
+      <Layout wide>
         <FormBuilder
           initialForm={selectedForm}
           onSave={async (data) => {
@@ -57,14 +57,14 @@ export default function FormsPage() {
 
   if (view === "responses" && selectedForm) {
     return (
-      <Layout>
+      <Layout wide>
         <FormResponsesView form={selectedForm} onBack={backToList} />
       </Layout>
     );
   }
 
   return (
-    <Layout>
+    <Layout wide>
       <FormList
         forms={forms}
         loading={loading}
