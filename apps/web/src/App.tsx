@@ -37,7 +37,7 @@ function PageSkeleton() {
 function HomeRedirect() {
   const { user, isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <Navigate to={user?.role === "assistant" ? "/assistant/dashboard" : "/dashboard"} replace />;
+  return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
 }
 
 export default function App() {
@@ -54,8 +54,8 @@ export default function App() {
         <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
         <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
 
-        <Route path="/assistant/dashboard"    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
-        <Route path="/assistant"              element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
+        <Route path="/assistant"              element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
+        <Route path="/assistant/students"     element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
         <Route path="/assistant/subjects"     element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
         <Route path="/assistant/sessions"     element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
         <Route path="/assistant/calendar"     element={<ProtectedRoute requiredRole="assistant"><CalendarPage /></ProtectedRoute>} />

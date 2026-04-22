@@ -10,8 +10,8 @@ export const STUDENT_NAV: NavItem[] = [
 ];
 
 export const ASSISTANT_NAV: NavItem[] = [
-  { label: "Pregled",   to: "/assistant/dashboard",        icon: Icons.home        },
-  { label: "Studenti",  to: "/assistant",                  icon: Icons.users       },
+  { label: "Početna",  to: "/assistant",                   icon: Icons.home        },
+  { label: "Studenti",  to: "/assistant/students",         icon: Icons.users       },
   { label: "Predmeti",  to: "/assistant/subjects",         icon: Icons.book        },
   { label: "Termini",   to: "/assistant/sessions",         icon: Icons.calendar    },
   { label: "Prisustva", to: "/assistant/attendances",      icon: Icons.checkSquare },

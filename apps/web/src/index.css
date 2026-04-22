@@ -977,6 +977,7 @@ html.dark aside a[style*="gradient"] {
 html.dark aside a[style*="gradient"] {
   background: linear-gradient(90deg, var(--dm-teal-muted) 0%, var(--dm-teal-subtle) 60%, transparent 100%) !important;
   border-left-color: var(--dm-teal-accent) !important;
+  border-radius: 4px !important;
 }
 html.dark aside button {
   color: var(--dm-t3) !important;

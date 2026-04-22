@@ -60,7 +60,7 @@ export default function Layout({
       >
         <div className="mx-auto px-4">
           <div className="flex items-center justify-between h-14">
-            <LogoSection role={user?.role} />
+            <LogoSection />
             <div className="flex items-center gap-1.5">
               {user?.role === "student" && <NotificationBell />}
               <MobileMenuButton
@@ -91,13 +91,13 @@ export default function Layout({
             sticky top-0 h-screen flex flex-col shrink-0
             bg-white border-r border-gray-200
             transition-all duration-300 ease-in-out
-            ${sidebarCollapsed ? "w-[60px]" : "w-[220px]"}
+            ${sidebarCollapsed ? "w-15" : "w-55"}
           `}
           style={{ animation: "var(--animate-slide-in-left)" }}
         >
           {/* Logo */}
           <div className={`flex items-center h-14 border-b border-gray-100 px-3 ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
-            {!sidebarCollapsed && <LogoSection role={user?.role} />}
+            {!sidebarCollapsed && <LogoSection />}
             {sidebarCollapsed && (
               <div className="w-7 h-7 bg-primary-400 rounded-lg flex items-center justify-center text-white text-xs font-bold cursor-default">
                 T
@@ -157,7 +157,7 @@ export default function Layout({
                 <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
-                  <p className="text-[10px] text-gray-400 truncate">{user?.role === "assistant" ? "Nastavno osoblje" : "Student"}</p>
+                  <p className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-200 text-primary-700 mt-0.5">{user?.role === "assistant" ? "Nastavno osoblje" : "Student"}</p>
                 </div>
               </div>
             )}

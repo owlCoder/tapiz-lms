@@ -56,10 +56,10 @@ export const MobileDrawerMenu = ({
                     ? "text-primary-800"
                     : "text-gray-700 hover:text-primary-700 hover:bg-gray-50"
                 }`}
-                style={active ? {
-                  background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
-                  borderLeft: "3px solid var(--color-primary-600)",
-                } : {}}
+                  style={active ? {
+                    background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
+                    borderLeft: "3px solid var(--color-primary-600)",
+                  } : {}}
               >
                 <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
                 {item.label}
