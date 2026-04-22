@@ -38,7 +38,7 @@ export function createHealthRouter(): Hono {
       status: dbStatus === "connected" ? "healthy" : "unhealthy",
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
-      service: "evident-rest-api",
+      service: "tapiz-rest-api",
       version: process.env.NPM_PACKAGE_VERSION ?? "1.0.0",
       environment: process.env.NODE_ENV ?? "development",
       node: {
