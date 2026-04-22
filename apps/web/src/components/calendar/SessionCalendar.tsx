@@ -130,7 +130,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
     }));
 
   return (
-    <div className="card overflow-hidden p-0">
+    <div className="card overflow-hidden p-0 ">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div className="px-5 pt-5 pb-4 border-b border-gray-100">
         <div className="flex items-center justify-between">
