@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
-import { Skeleton } from "../../../components/ui/feedback/Skeleton";
 import apiClient from "../../../services/apiClient";
 import { HealthData } from "../../ui/healthcheck/StatusModal";
 
@@ -16,16 +15,16 @@ function formatUptime(sec: number) {
 
 export function SystemStatusCard() {
   const [health, setHealth] = useState<HealthData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [, setLastRefresh] = useState<Date | null>(null);
 
   const fetchHealth = () => {
-    setLoading(true);
+    setIsLoading(true);
     apiClient
       .get<HealthData>("/health")
       .then((r) => { setHealth(r.data); setLastRefresh(new Date()); })
       .catch(() => setHealth(null))
-      .finally(() => setLoading(false));
+      .finally(() => setIsLoading(false));
   };
 
   useEffect(() => {
@@ -56,11 +55,11 @@ export function SystemStatusCard() {
       </div>
       <p className="text-xs text-primary-600 -mt-2">Pregled status Tapiz mikroservisa i cloud infrastrukture</p>
 
-      {loading ? (
-        <div className="space-y-2">
-          <Skeleton className="h-10 w-full rounded-lg" />
-          <div className="grid grid-cols-2 gap-2">
-            {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-16 rounded-lg" />)}
+      {isLoading ? (
+        <div className="flex items-center justify-center py-8">
+          <div className="flex items-center gap-2 text-gray-500">
+            <Activity size={16} className="animate-spin" />
+            <span className="text-sm">Učitavanje statusa sistema...</span>
           </div>
         </div>
       ) : health === null ? (

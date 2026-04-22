@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SectionTitle } from "../../components/shared/SectionTitle";
-import { Skeleton, SkeletonKpiCard } from "../../components/ui/feedback/Skeleton";
+import { DashboardSkeleton } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
 import { useStudents } from "../../hooks/students/useStudentQueries";
@@ -20,6 +20,7 @@ import { AtRiskStudent } from "../../types/StatsRow";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
+
 export default function AssistantDashboard() {
   const { user } = useAuth();
   const { data: weeklyReport, isLoading: loadingWeekly } = useWeeklyReport();
@@ -35,6 +36,13 @@ export default function AssistantDashboard() {
     return () => clearInterval(id);
   }, []);
 
+  // Show full-page skeleton until all essential data is loaded
+  const isLoading = loadingWeekly || loadingMonthly || loadingStudents || loadingSubjects;
+  if (isLoading) {
+    return <DashboardSkeleton />;
+  }
+
+  // Data is ready – render actual dashboard
   const totalStudents = studentsPage?.total ?? null;
   const activeSubjCount = activeSubjects?.length ?? null;
   const inactiveSubjCount = inactiveSubjects?.length ?? 0;
@@ -59,7 +67,6 @@ export default function AssistantDashboard() {
   return (
     <Layout wide>
       <div className="space-y-5">
-        {/* Header – no skeleton, always visible */}
         <PageHeader
           icon={<User size={18} className="text-primary-600 mt-1" />}
           title={profile ? `Dobrodošli, ${profile.firstName}` : "Pregled sistema"}
@@ -74,28 +81,21 @@ export default function AssistantDashboard() {
           }
         />
 
-        {/* KPI row – each DashKpi shows its own skeleton when value === null */}
+        {/* KPI row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <DashKpi label="Registrovanih studenata" value={loadingStudents ? null : String(totalStudents ?? "—")} sub={totalEnrolled > 0 ? `${totalEnrolled} upisano aktivno` : undefined} color="text-primary-700" icon={<Users size={22} />} delay={0} />
-          <DashKpi label="Aktivnih predmeta" value={loadingSubjects ? null : String(activeSubjCount ?? "—")} sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"} color="text-sky-600" icon={<Book size={22} />} delay={80} />
-          <DashKpi label="Prosečno prisustvo (sed.)" value={loadingWeekly ? null : weeklyAvg !== null ? `${weeklyAvg}%` : "—"} sub={weeklyTotalSessions > 0 ? `${weeklyTotalSessions} termina` : undefined} color={weeklyAvg !== null ? (weeklyAvg >= 80 ? "text-emerald-600" : weeklyAvg >= 65 ? "text-amber-600" : "text-red-500") : "text-gray-400"} icon={<Activity size={22} />} delay={160} />
-          <DashKpi label="Studenti u riziku" value={loadingMonthly ? null : String(uniqueAtRisk.length)} sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined} color={uniqueAtRisk.length === 0 ? "text-emerald-600" : uniqueAtRisk.length <= 3 ? "text-amber-600" : "text-red-500"} icon={<Alert size={22} />} delay={240} />
+          <DashKpi label="Registrovanih studenata" value={String(totalStudents ?? "—")} sub={totalEnrolled > 0 ? `${totalEnrolled} upisano aktivno` : undefined} color="text-primary-700" icon={<Users size={22} />} delay={0} />
+          <DashKpi label="Aktivnih predmeta" value={String(activeSubjCount ?? "—")} sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"} color="text-sky-600" icon={<Book size={22} />} delay={80} />
+          <DashKpi label="Prosečno prisustvo (sed.)" value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"} sub={weeklyTotalSessions > 0 ? `${weeklyTotalSessions} termina` : undefined} color={weeklyAvg !== null ? (weeklyAvg >= 80 ? "text-emerald-600" : weeklyAvg >= 65 ? "text-amber-600" : "text-red-500") : "text-gray-400"} icon={<Activity size={22} />} delay={160} />
+          <DashKpi label="Studenti u riziku" value={String(uniqueAtRisk.length)} sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined} color={uniqueAtRisk.length === 0 ? "text-emerald-600" : uniqueAtRisk.length <= 3 ? "text-amber-600" : "text-red-500"} icon={<Alert size={22} />} delay={240} />
         </div>
 
         {/* Chart + Top subjects */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          {/* AttendanceChart has its own skeleton inside (SkeletonChart) */}
-          <AttendanceChart reports={weeklyReports} loading={loadingWeekly} />
-
-          {/* Top subjects – custom skeleton when loadingWeekly */}
+          <AttendanceChart reports={weeklyReports} />
           <div className="card lg:col-span-2">
             <SectionTitle>Predmeti po prisustvu</SectionTitle>
             <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj — rangirano od najboljeg prisustva</p>
-            {loadingWeekly ? (
-              <div className="space-y-3">
-                {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-9 w-full rounded-lg" />)}
-              </div>
-            ) : subjectsSorted.length === 0 ? (
+            {subjectsSorted.length === 0 ? (
               <EmptyState message="Nema izveštaja za ovaj period." />
             ) : (
               <div className="space-y-3">
@@ -122,9 +122,9 @@ export default function AssistantDashboard() {
           </div>
         </div>
 
-        {/* At-risk + System status – both have internal skeletons */}
+        {/* At-risk + System status */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <AtRiskCard students={uniqueAtRisk} loading={loadingMonthly} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
+          <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
           <SystemStatusCard />
         </div>
 
@@ -133,11 +133,7 @@ export default function AssistantDashboard() {
           <div className="card lg:col-span-2">
             <SectionTitle>Mesečni pregled predmeta</SectionTitle>
             <p className="text-xs text-primary-600 mb-4">Statistike prisustva po predmetima za tekući mesec</p>
-            {loadingMonthly ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {[...Array(4)].map((_, i) => <SkeletonKpiCard key={i} delay={i * 60} />)}
-              </div>
-            ) : monthlyReports.length === 0 ? (
+            {monthlyReports.length === 0 ? (
               <EmptyState message="Nema mesečnih podataka." />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -166,9 +162,7 @@ export default function AssistantDashboard() {
               </div>
             )}
           </div>
-          {/* MaintenancePanel – no async data, no skeleton needed */}
           {user && <MaintenancePanel userId={user.sub ?? 0} />}
-          {/* UpdateCheckPage – manages its own loading state internally */}
           <UpdateCheckPage />
         </div>
       </div>

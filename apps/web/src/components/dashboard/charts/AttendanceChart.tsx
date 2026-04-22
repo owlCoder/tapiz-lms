@@ -1,10 +1,9 @@
 import { useState, useEffect, useMemo } from "react";
 import { SectionTitle } from "../../../components/shared/SectionTitle";
-import { SkeletonChart } from "../../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../../components/shared/EmptyState";
 import type { SubjectReport } from "../../../models/reports/SubjectReport";
 
-export function AttendanceChart({ reports, loading }: { reports: SubjectReport[]; loading: boolean }) {
+export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
   const [selectedType, setSelectedType] = useState<string | "all">("all");
 
@@ -53,9 +52,7 @@ export function AttendanceChart({ reports, loading }: { reports: SubjectReport[]
         )}
       </div>
 
-      {loading ? (
-        <SkeletonChart height="h-40" />
-      ) : filtered.length === 0 ? (
+      {filtered.length === 0 ? (
         <EmptyState message="Nema podataka za ovaj period." />
       ) : (
         <>

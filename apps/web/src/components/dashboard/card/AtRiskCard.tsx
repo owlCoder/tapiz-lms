@@ -1,16 +1,13 @@
-// AtRiskCard.tsx
 import { useState, useEffect, useMemo } from "react";
 import { AtRiskStudent } from "../../../types/StatsRow";
 import { Trophy, CheckCircle } from "../../icons";
 import { Pagination } from "../../shared/Pagination";
 import { SectionTitle } from "../../shared/SectionTitle";
-import { Skeleton } from "../../ui/feedback/Skeleton";
 
 const AT_RISK_PAGE_SIZE = 6;
 
-export function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
+export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
   students: AtRiskStudent[];
-  loading: boolean;
   monthlyAvg: number | null;
   subjectOptions: { id: number; name: string }[];
 }) {
@@ -40,7 +37,7 @@ export function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
           <Trophy size={16} className="text-primary-600" />
           <SectionTitle>Studenti u riziku</SectionTitle>
         </div>
-        {!loading && students.length > 0 && (
+        {students.length > 0 && (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-600">
             {students.length} studenata
           </span>
@@ -50,7 +47,7 @@ export function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
         Ispod praga prisustva — mesečni izveštaj{monthlyAvg !== null && ` · ${monthlyAvg}% prosek`}
       </p>
 
-      {!loading && subjectOptions.length > 1 && (
+      {subjectOptions.length > 1 && (
         <div className="mb-4">
           <select
             value={filterSubject}
@@ -65,11 +62,7 @@ export function AtRiskCard({ students, loading, monthlyAvg, subjectOptions }: {
         </div>
       )}
 
-      {loading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)}
-        </div>
-      ) : filtered.length === 0 ? (
+      {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
           <CheckCircle size={32} className="text-emerald-400" />
           <p className="text-xs font-semibold text-gray-600">
