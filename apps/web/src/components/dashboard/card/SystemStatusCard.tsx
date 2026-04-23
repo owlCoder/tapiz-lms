@@ -53,7 +53,7 @@ export function SystemStatusCard() {
           <h3 className="text-sm font-semibold text-gray-800">Status sistema</h3>
         </div>
       </div>
-      <p className="text-xs text-primary-600 -mt-2">Pregled status Tapiz mikroservisa i cloud infrastrukture</p>
+      <p className="text-xs text-primary-600 -mt-2">Pregled statusa Tapiz mikroservisa i cloud infrastrukture</p>
 
       {isLoading ? (
         <div className="flex items-center justify-center py-8">
