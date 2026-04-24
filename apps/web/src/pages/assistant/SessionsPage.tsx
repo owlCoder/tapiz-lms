@@ -1,121 +1,111 @@
 // Assistant page listing all sessions for a subject with filter, search, and attendance modal.
-import { useEffect, useReducer, useMemo, useCallback, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMemo, useCallback, useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { sessionService } from "../../services/sessionService";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";
-import { Calendar } from "../../components/icons";
+import { Calendar, Info } from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { useSubjectStudents } from "../../hooks/useQueries";
+import { qk, useSubjectStudents } from "../../hooks/useQueries";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { SessionType } from "../../constants/SessionTypes";
 import { normalise } from "../../utils/search";
 import { AttendanceModal } from "../../components/sessions/AttendanceModal";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { SessionsDesktopTable } from "../../components/sessions/desktop/SessionsDesktopTable";
-import { DataState, DataAction } from "../../types/dataStateTypes";
 import { Pagination } from "../../components/shared/Pagination";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { useToast } from "../../hooks/useToast";
-import { qk } from "../../hooks/queryKeys";
-import { Trash } from "../../components/icons/ActionIcons";
+import { Pdf, Refresh, Trash } from "../../components/icons/ActionIcons";
 import { SessionsMobileCards } from "../../components/sessions/mobile/SessionMobileCard";
+import { useDeleteSession, useSessions } from "../../hooks/sessions/useSessionQueries";
+import { Button } from "../../components/ui/forms/Button";
+import { useQueryClient } from "@tanstack/react-query";
+import { usePdfExport } from "../../hooks/usePdfExport";
+import { Subject } from "../../models/subjects/Subject";
 
 const SESSIONS_PER_PAGE = 10;
 
-const initialState: DataState = { loading: false, sessions: [], pageSearch: "" };
-
-function reducer(state: DataState, action: DataAction): DataState {
-  switch (action.type) {
-    case "FETCH_START":   return { ...state, loading: true,  sessions: [], pageSearch: "" };
-    case "FETCH_SUCCESS": return { ...state, loading: false, sessions: action.payload };
-    case "FETCH_ERROR":   return { ...state, loading: false, sessions: [] };
-    case "SET_PAGE_SEARCH": return { ...state, pageSearch: action.payload };
-    default: return state;
-  }
-}
-
 export default function SessionsPage() {
-  const [subjectId, setSubjectId]         = useState<number | null>(null);
-  const [dataState, dispatch]             = useReducer(reducer, initialState);
-  const [modalSession, setModalSession]   = useState<Session | null>(null);
-  const [typeFilter, setTypeFilter]       = useState<SessionType | null>(null);
-  const [sessionsPage, setSessionsPage]   = useState(1);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [modalSession, setModalSession] = useState<Session | null>(null);
+  const [typeFilter, setTypeFilter] = useState<SessionType | null>(null);
+  const [sessionsPage, setSessionsPage] = useState(1);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
-  const [deletingId, setDeletingId]       = useState<number | null>(null);
-  const { toast, showToast }              = useToast();
-  const queryClient                       = useQueryClient();
+  const [pageSearch, setPageSearch] = useState("");
+  const { toast, showToast } = useToast();
 
-  const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
+  const { data: sessions = [], isLoading, isFetching } = useSessions(subjectId); const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const allStudents = enrolledRaw.map((ss) => ss.student);
+  const [subjectName, setSubjectName] = useState<string>("");
 
-  // Fetch sessions when subject changes
-  useEffect(() => {
-    if (!subjectId) return;
-    dispatch({ type: "FETCH_START" });
-    sessionService.getAll(subjectId)
-      .then((r) => dispatch({ type: "FETCH_SUCCESS", payload: r.data }))
-      .catch(() => dispatch({ type: "FETCH_ERROR" }));
-  }, [subjectId]);
+  const deleteMutation = useDeleteSession(subjectId);
 
   const effectiveFilter = subjectId ? typeFilter : null;
 
   const availableTypes = useMemo(
-    () => new Set(dataState.sessions.map((s) => s.sessionType as SessionType)),
-    [dataState.sessions],
+    () => new Set(sessions.map((s) => s.sessionType as SessionType)),
+    [sessions],
   );
 
   const filteredSessions = useMemo(() => {
     let r = effectiveFilter
-      ? dataState.sessions.filter((s) => s.sessionType === effectiveFilter)
-      : dataState.sessions;
-    if (dataState.pageSearch) {
-      const q = normalise(dataState.pageSearch);
+      ? sessions.filter((s) => s.sessionType === effectiveFilter)
+      : sessions;
+    if (pageSearch) {
+      const q = normalise(pageSearch);
       r = r.filter((s) =>
         normalise(String(s.sessionNumber)).includes(q) || normalise(s.sessionType).includes(q),
       );
     }
     return r;
-  }, [dataState.sessions, effectiveFilter, dataState.pageSearch]);
+  }, [sessions, effectiveFilter, pageSearch]);
 
-  const totalPages       = Math.max(1, Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE));
   const paginatedSessions = filteredSessions.slice(
     (sessionsPage - 1) * SESSIONS_PER_PAGE,
     sessionsPage * SESSIONS_PER_PAGE,
   );
 
   const handleTypeFilter = (t: SessionType | null) => { setTypeFilter(t); setSessionsPage(1); };
-  const handleSearch     = (v: string) => { dispatch({ type: "SET_PAGE_SEARCH", payload: v }); setSessionsPage(1); };
-  const openModal        = useCallback((s: Session) => setModalSession(s), []);
-  const closeModal       = useCallback(() => setModalSession(null), []);
+  const handleSearch = (v: string) => { setPageSearch(v); setSessionsPage(1); };
+  const openModal = useCallback((s: Session) => setModalSession(s), []);
+  const closeModal = useCallback(() => setModalSession(null), []);
 
-  const handleDeleteConfirm = async () => {
-    if (!confirmDeleteId || !subjectId) return;
-    setDeletingId(confirmDeleteId);
-    try {
-      await sessionService.delete(confirmDeleteId);
-      dispatch({ type: "FETCH_SUCCESS", payload: dataState.sessions.filter((s) => s.id !== confirmDeleteId) });
-      queryClient.invalidateQueries({ queryKey: qk.attendanceStats(subjectId) });
-      queryClient.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId) });
-      queryClient.invalidateQueries({ queryKey: qk.attendances(subjectId) });
-      showToast("Termin je uspešno obrisan", true);
-    } catch {
-      showToast("Greška pri brisanju termina", false);
-    } finally {
-      setDeletingId(null);
-      setConfirmDeleteId(null);
-    }
+  const handleDeleteConfirm = () => {
+    if (!confirmDeleteId) return;
+    deleteMutation.mutate(confirmDeleteId, {
+      onSuccess: () => showToast("Termin je uspešno obrisan", true),
+      onError: () => showToast("Greška pri brisanju termina", false),
+      onSettled: () => setConfirmDeleteId(null),
+    });
   };
 
-  const subtitle = dataState.loading
+  const subtitle = isLoading
     ? ""
-    : effectiveFilter || dataState.pageSearch
-      ? `${filteredSessions.length} / ${dataState.sessions.length} termina`
-      : `${dataState.sessions.length} termina`;
+    : effectiveFilter || pageSearch
+      ? `${filteredSessions.length} / ${sessions.length} termina`
+      : `${sessions.length} termina`;
+
+
+  const queryClient = useQueryClient();
+
+  const { exportSessions } = usePdfExport();
+
+  const handleExportPdf = () => {
+    if (!subjectId || sessions.length === 0) return;
+    exportSessions(
+      sessions.map((s) => ({
+        id: s.id,
+        sessionNumber: s.sessionNumber,
+        sessionType: s.sessionType,
+        date: s.createdAt,
+      })),
+      subjectName,
+    );
+  };
 
   return (
     <Layout wide>
@@ -131,7 +121,7 @@ export default function SessionsPage() {
           }
           confirmLabel="Brisanje"
           danger
-          loading={deletingId !== null}
+          loading={deleteMutation.isPending}
           icon={<Trash size={20} className="text-red-500" />}
           onConfirm={handleDeleteConfirm}
           onCancel={() => setConfirmDeleteId(null)}
@@ -153,46 +143,70 @@ export default function SessionsPage() {
           title="Termini"
           subtitle={subtitle}
           action={
-            <SubjectSelector
-              value={subjectId}
-              onChange={(id) => { setSubjectId(id); setSessionsPage(1); }}
-              role="assistant"
-            />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={handleExportPdf}
+                  disabled={!subjectId || sessions.length === 0}
+                  icon={<Pdf size={15} />}
+                  className="flex-1 sm:flex-initial"
+                >
+                  Izvoz&nbsp;u&nbsp;PDF
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => queryClient.invalidateQueries({ queryKey: qk.sessions(subjectId!) })}
+                  loading={isFetching}
+                  disabled={!subjectId}
+                  icon={<Refresh size={15} />}
+                  className="flex-1 sm:flex-initial"
+                >
+                  Osvežavanje&nbsp;liste
+                </Button>
+              </div>
+              <SubjectSelector
+                value={subjectId}
+                onChange={(id) => { setSubjectId(id); setSessionsPage(1); }}
+                onSubjectChange={(subject: Subject) => setSubjectName(subject.name)}
+                role="assistant"
+              />
+            </div>
           }
         />
 
-        {dataState.loading ? (
+        {isLoading ? (
           <SkeletonTable rows={5} cols={4} />
         ) : !subjectId ? (
-          <EmptyState message="Odaberite predmet" />
-        ) : dataState.sessions.length === 0 ? (
-          <EmptyState message="Nema kreiranih termina za ovaj predmet." />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Odaberite predmet" />
+        ) : sessions.length === 0 ? (
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema kreiranih termina za ovaj predmet." />
         ) : (
           <>
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <TypeFilterBar active={effectiveFilter} available={availableTypes} onChange={handleTypeFilter} />
               <div className="sm:ml-auto sm:w-56 w-full shrink-0">
-                <SearchInput value={dataState.pageSearch} onChange={handleSearch} placeholder="Pretražite termin..." />
+                <SearchInput value={pageSearch} onChange={handleSearch} placeholder="Pretražite termin..." />
               </div>
             </div>
 
             {filteredSessions.length === 0 ? (
-              <EmptyState
-                message={dataState.pageSearch
-                  ? `Nema termina za "${dataState.pageSearch}".`
+              <EmptyState icon={<Info size={24} className="text-primary-700" />}
+                message={pageSearch
+                  ? `Nema termina za "${pageSearch}".`
                   : `Nema termina tipa "${effectiveFilter}".`}
               />
             ) : (
               <div className="animate-fade-in-up">
                 <SessionsDesktopTable
                   sessions={paginatedSessions}
-                  deletingId={deletingId}
+                  deletingId={deleteMutation.isPending ? deleteMutation.variables : null}
                   onOpen={openModal}
                   onDelete={setConfirmDeleteId}
                 />
                 <SessionsMobileCards
                   sessions={paginatedSessions}
-                  deletingId={deletingId}
+                  deletingId={deleteMutation.isPending ? deleteMutation.variables : null}
                   onOpen={openModal}
                   onDelete={setConfirmDeleteId}
                 />

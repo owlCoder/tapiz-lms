@@ -14,7 +14,7 @@ import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCa
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
 import { DashKpi } from "../../components/dashboard/kpi/DashKpi";
 import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { User, Clock, Users, Book, Alert, Activity } from "../../components/icons";
+import { User, Clock, Users, Book, Alert, Activity, Info } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
 import { AtRiskStudent } from "../../types/StatsRow";
 
@@ -98,38 +98,38 @@ export default function AssistantDashboard() {
             <SectionTitle>Predmeti po prisustvu</SectionTitle>
             <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva</p>
             {subjectsSorted.length === 0 ? (
-              <EmptyState message="Nema izveštaja za ovaj period." />
+              <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka o predmetima za ovaj period" />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-  {subjectsSorted.length === 0 ? (
-    <EmptyState message="Nema podataka o predmetima." />
-  ) : (
-    subjectsSorted.map((s) => {
-      const p = Math.round(s.avgAttendancePct);
-      return (
-        <div key={s.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
-          <div className="flex justify-between mb-2">
-            <div>
-              <p className="text-xs font-semibold text-gray-800 truncate">{s.subjectName}</p>
-              <p className="text-[10px] text-gray-400 font-mono">{s.subjectCode}</p>
-            </div>
-            <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
-          </div>
-          <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
-            <div 
-              className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`} 
-              style={{ width: `${p}%` }} 
-            />
-          </div>
-          <div className="flex justify-between text-[10px] text-gray-600">
-            <span>{s.enrolledCount} studenata</span>
-            <span>{s.totalSessions} termina</span>
-          </div>
-        </div>
-      );
-    })
-  )}
-</div>
+                {subjectsSorted.length === 0 ? (
+                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka o predmetima" />
+                ) : (
+                  subjectsSorted.map((s) => {
+                    const p = Math.round(s.avgAttendancePct);
+                    return (
+                      <div key={s.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
+                        <div className="flex justify-between mb-2">
+                          <div>
+                            <p className="text-xs font-semibold text-gray-800 text-wrap">{s.subjectName}</p>
+                            <p className="text-[10px] text-gray-400 font-mono">{s.subjectCode}</p>
+                          </div>
+                          <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
+                          <div
+                            className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`}
+                            style={{ width: `${p}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-[10px] text-gray-600">
+                          <span>{s.enrolledCount} studenata</span>
+                          <span>{s.totalSessions} termina</span>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
             )}
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function AssistantDashboard() {
                     <div key={r.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
                       <div className="flex justify-between mb-2">
                         <div>
-                          <p className="text-xs font-semibold text-gray-800 truncate">{r.subjectName}</p>
+                          <p className="text-xs font-semibold text-gray-800 text-wrap">{r.subjectName}</p>
                           <p className="text-[10px] text-gray-400 font-mono">{r.subjectCode}</p>
                         </div>
                         <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
