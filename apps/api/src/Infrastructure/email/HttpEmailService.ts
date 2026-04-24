@@ -11,7 +11,7 @@ export class HttpEmailService implements IEmailService {
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 15_000);
     try {
-      await fetch(`${this.baseUrl}/api/send-2fa`, {
+      await fetch(`${this.baseUrl}/api/mail/send-2fa`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ to: email, code: code, appName: "Tapiz Labs" }),
