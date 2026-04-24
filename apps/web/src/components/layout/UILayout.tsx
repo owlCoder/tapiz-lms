@@ -108,7 +108,7 @@ export default function Layout({
 
           {/* Nav items */}
           <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-            {navItems.map((item, ) => {
+            {navItems.map((item,) => {
               const active = location.pathname === item.to;
               return (
                 <Link
@@ -186,27 +186,31 @@ export default function Layout({
             <button
               onClick={() => setShowSettings(true)}
               title="Podešavanja"
-              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700  group-hover:text-primary-600 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
             >
-              {Icons.gear}
+              <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
+                {Icons.gear}
+              </span>
               {!sidebarCollapsed && <span>Podešavanja</span>}
             </button>
 
             {/* Collapse toggle */}
             <button
               onClick={() => setSidebarCollapsed((v) => !v)}
-              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-400 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-400 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
               title={sidebarCollapsed ? "Proširi meni" : "Skupi meni"}
             >
-              <svg
-                className={`w-4 h-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`}
-                fill="none" stroke="currentColor" viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-              </svg>
+              <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
+                <svg
+                  className={`w-4 h-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-180" : ""}`}
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                </svg>
+              </span>
               {!sidebarCollapsed && <span>Skupi</span>}
             </button>
-            </div>
+          </div>
         </aside>
 
         {/* Main content */}

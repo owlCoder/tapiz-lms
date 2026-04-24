@@ -143,7 +143,7 @@ function TapizCaptcha({ onVerified }: CaptchaProps) {
             })}
           </div>
           <p className="text-[11px] text-gray-400 mt-2">
-            Tapiz sistem verifikacije — odaberite tačnu ikonu
+            Tapiz sistem verifikacije: Odaberite tačnu ikonu
           </p>
         </>
       )}
