@@ -1,13 +1,32 @@
 // React Query hooks for session and active-session data.
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { sessionService } from "../../services/sessionService";
 import { qk } from "../queryKeys";
+import { Session } from "../../models/sessions/Session";
 
 export function useSessions(subjectId: number | null) {
   return useQuery({
     queryKey: qk.sessions(subjectId!),
     queryFn: () => sessionService.getAll(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+  });
+}
+
+export function useDeleteSession(subjectId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (sessionId: number) => sessionService.delete(sessionId),
+    onSuccess: (_, sessionId) => {
+      qc.setQueryData<Session[]>(
+        qk.sessions(subjectId!),
+        (prev = []) => prev.filter((s) => s.id !== sessionId)
+      );
+      if (subjectId) {
+        qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId) });
+        qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId) });
+        qc.invalidateQueries({ queryKey: qk.attendances(subjectId) });
+      }
+    },
   });
 }
 

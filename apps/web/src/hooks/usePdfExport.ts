@@ -3,8 +3,9 @@ import { useCallback } from "react";
 import type { Attendance } from "../models/attendance/Attendance";
 import { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
 import { Subject } from "../models/subjects/Subject";
+import { SessionExportRow } from "../models/sessions/SessionExportRow";
 
-const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
+const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "";
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
   const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {
@@ -65,5 +66,22 @@ export function usePdfExport() {
     }
   }, []);
 
-  return { exportStats, getStatsPdfBlob, exportAttendances };
+  const exportSessions = useCallback(async (
+    sessions: SessionExportRow[],
+    subjectName: string,
+  ) => {
+    try {
+      const slug = subjectName.toLowerCase().replace(/\s+/g, "_");
+      const filename = `termini_${slug}_${new Date().toISOString().slice(0, 10)}.pdf`;
+      await callPdfApi(
+        "sessions",
+        { subjectName, exportedAt: new Date().toISOString(), sessions },
+        filename,
+      );
+    } catch {
+      //
+    }
+  }, []);
+
+  return { exportStats, getStatsPdfBlob, exportAttendances, exportSessions };
 }

@@ -23,34 +23,34 @@ import { Book, CheckCircle, Info, Plus, UserCheck, Users, X } from "../../compon
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 
-type PanelTab  = "studenti" | "asistenti";
-type SubjectTab = "aktivni"  | "neaktivni";
+type PanelTab = "studenti" | "asistenti";
+type SubjectTab = "aktivni" | "neaktivni";
 
 export default function SubjectsPage() {
   const qc = useQueryClient();
 
   // ── data ──────────────────────────────────────────────────────────────────────
-  const { data: subjects        = [], isLoading } = useMySubjects();
-  const { data: studentsPage }                    = useStudents(1, 100);
-  const { data: inactiveSubjects = [] }           = useInactiveSubjects();
+  const { data: subjects = [], isLoading } = useMySubjects();
+  const { data: studentsPage } = useStudents(1, 100);
+  const { data: inactiveSubjects = [] } = useInactiveSubjects();
   const allStudents = studentsPage?.data ?? [];
 
-  const activateSubject   = useActivateSubject();
+  const activateSubject = useActivateSubject();
   const deactivateSubject = useDeactivateSubject();
-  const enrollStudent     = useEnrollStudent();
-  const unenrollStudent   = useUnenrollStudent();
+  const enrollStudent = useEnrollStudent();
+  const unenrollStudent = useUnenrollStudent();
 
   // ── local state ───────────────────────────────────────────────────────────────
-  const [subjectTab, setSubjectTab]             = useState<SubjectTab>("aktivni");
-  const [selectedSubject, setSelectedSubject]   = useState<Subject | null>(null);
+  const [subjectTab, setSubjectTab] = useState<SubjectTab>("aktivni");
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
-  const [confirmActivate, setConfirmActivate]   = useState<Subject | null>(null);
-  const [enrollLoading, setEnrollLoading]       = useState<number | null>(null);
-  const [availablePage, setAvailablePage]       = useState(1);
-  const [enrolledPage, setEnrolledPage]         = useState(1);
-  const [panelTab, setPanelTab]                 = useState<PanelTab>("studenti");
-  const { toast, showToast }                    = useToast();
-  const form                                    = useSubjectForm();
+  const [confirmActivate, setConfirmActivate] = useState<Subject | null>(null);
+  const [enrollLoading, setEnrollLoading] = useState<number | null>(null);
+  const [availablePage, setAvailablePage] = useState(1);
+  const [enrolledPage, setEnrolledPage] = useState(1);
+  const [panelTab, setPanelTab] = useState<PanelTab>("studenti");
+  const { toast, showToast } = useToast();
+  const form = useSubjectForm();
 
   const { data: enrolledStudents = [], isLoading: loadingEnrolled } =
     useSubjectStudents(selectedSubject?.id ?? null);
@@ -115,8 +115,8 @@ export default function SubjectsPage() {
     });
   };
 
-  const enrolledIds        = new Set(enrolledStudents.map((ss) => ss.student.id));
-  const availableStudents  = allStudents.filter((s) => !enrolledIds.has(s.id) && s.isActive);
+  const enrolledIds = new Set(enrolledStudents.map((ss) => ss.student.id));
+  const availableStudents = allStudents.filter((s) => !enrolledIds.has(s.id) && s.isActive);
 
   const selectSubject = (s: Subject) => {
     setSelectedSubject(s);
@@ -158,7 +158,7 @@ export default function SubjectsPage() {
           <>
             <SkeletonPageHeader />
             <div className="grid md:grid-cols-2 gap-5">
-              <div className="space-y-2">{[0,1,2].map((i) => <SkeletonSubjectCard key={i} />)}</div>
+              <div className="space-y-2">{[0, 1, 2].map((i) => <SkeletonSubjectCard key={i} />)}</div>
               <div className="card"><div className="h-full flex items-center justify-center py-12" /></div>
             </div>
           </>
@@ -179,14 +179,14 @@ export default function SubjectsPage() {
                 onNameChange={form.setFormName} onCodeChange={form.setFormCode} onThresholdChange={form.setFormThreshold}
                 onSubmit={form.editingSubject
                   ? () => form.handleUpdate(selectedSubject?.id, (updated, wasSelected) => {
-                      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
-                      if (wasSelected) setSelectedSubject(updated);
-                      showToast("Predmet ažuriran", true);
-                    }, (msg) => showToast(msg, false))
+                    qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
+                    if (wasSelected) setSelectedSubject(updated);
+                    showToast("Predmet ažuriran", true);
+                  }, (msg) => showToast(msg, false))
                   : () => form.handleCreate((s) => {
-                      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []), s]);
-                      showToast("Predmet kreiran", true);
-                    }, (msg) => showToast(msg, false))
+                    qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []), s]);
+                    showToast("Predmet kreiran", true);
+                  }, (msg) => showToast(msg, false))
                 }
                 onCancel={form.cancelForm}
               />
@@ -216,17 +216,16 @@ export default function SubjectsPage() {
                       <CheckCircle /> Aktiviranje predmeta
                     </Button>
                   </div>
-                ) : <EmptyState message="Izaberite neaktivni predmet." />
+                ) : <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
               ) : !selectedSubject ? (
-                <EmptyState message="Izaberite predmet da vidite detalje." />
+                <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
               ) : (
                 <div className="space-y-3">
                   <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
                     {(["studenti", "asistenti"] as PanelTab[]).map((t) => (
                       <button key={t} onClick={() => setPanelTab(t)}
-                        className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all flex items-center gap-1.5 ${
-                          panelTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                        }`}>
+                        className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all flex items-center gap-1.5 ${panelTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                          }`}>
                         {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}
                         {t === "studenti" ? "Studenti" : "Asistenti"}
                       </button>

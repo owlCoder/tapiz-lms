@@ -180,30 +180,36 @@ export default function StudentsPage() {
               icon={<Users size={18} className="text-primary-600 mt-1" />}
               subtitle={search ? `${filtered.length} rezultata na trenutnoj strani` : `${total} studenata ukupno`}
               action={
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
-                    loading={isFetching}
-                    icon={<Refresh size={15} />}
-                  >
-                    Osvežavanje
-                  </Button>
-                  <Button
-                    variant="primary"
-                    onClick={() => setAddStudentOpen(true)}
-                    icon={<UserPlus size={15} />}
-                  >
-                    Dodavanje&nbsp;studenta
-                  </Button>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+                     <Button
+                      variant="primary"
+                      onClick={() => setAddStudentOpen(true)}
+                      icon={<UserPlus size={15} />}
+                      className="flex-1 sm:flex-initial"  
+                    >
+                      Dodavanje&nbsp;studenta
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                      loading={isFetching}
+                      icon={<Refresh size={15} />}
+                      className="flex-1 sm:flex-initial"  
+                    >
+                      Osvežavanje&nbsp;liste
+                    </Button>
+                   
+                  </div>
                   <SearchInput
                     value={search}
                     onChange={setSearch}
                     placeholder="Pretražite studente..."
-                    className="w-full"
+                    className="w-full sm:w-80"
                   />
                 </div>
               }
+
             />
 
             {filtered.length === 0 ? (
