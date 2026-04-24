@@ -176,11 +176,16 @@ export default function RegisterPage() {
           <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-2">
-            <LogoMark bgClassName="fill-primary-700/80" size={50} />
+          <div
+            className="lg:hidden mb-8 text-center"
+            style={{ animation: "var(--animate-fade-in-down)" }}
+          >
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
+              <LogoMark bgClassName="fill-primary-700/80" size={50} />
+            </div>
+            <p className="text-sm font-semibold text-gray-900">Tapiz</p>
+            <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
           </div>
-          <p className="text-sm font-semibold text-gray-900">Tapiz</p>
-          <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
           <br />
           <div className="w-full max-w-100">
             <div className="mb-7">

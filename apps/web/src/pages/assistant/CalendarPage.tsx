@@ -1,40 +1,30 @@
 // pages/assistant/CalendarPage.tsx
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SessionCalendar } from "../../components/calendar/SessionCalendar";
 import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { Calendar } from "../../components/icons";
+import { Calendar, Info } from "../../components/icons";
 import { sessionService } from "../../services/sessionService";
 import { subjectService } from "../../services/subjectService";
-import type { Session } from "../../models/sessions/Session";
-
-type EnrichedSession = Session & { subjectName: string };
 
 export default function CalendarPage() {
-  const [sessions, setSessions] = useState<EnrichedSession[]>([]);
-  const [loading, setLoading] = useState(true); // ← start as true
-
-  useEffect(() => {
-    // No setLoading(true) here – already true from initial state
-    subjectService
-      .getMy()
-      .then((r) =>
-        Promise.all(
-          r.data.map((subject) =>
-            sessionService
-              .getAll(subject.id)
-              .then((r) =>
-                r.data.map((session) => ({ ...session, subjectName: subject.name }))
-              )
-          )
+  const { data: sessions = [], isLoading } = useQuery({
+  queryKey: ["calendar-sessions"],
+  queryFn: async () => {
+    const subjects = await subjectService.getMy();
+    const arrays = await Promise.all(
+      subjects.data.map((s) =>
+        sessionService.getAll(s.id).then((r) =>
+          r.data.map((session) => ({ ...session, subjectName: s.name }))
         )
       )
-      .then((arrays) => setSessions(arrays.flat()))
-      .catch(() => setSessions([]))
-      .finally(() => setLoading(false)); // ← still set to false when done
-  }, []); // dependency array stays empty
+    );
+    return arrays.flat();
+  },
+  staleTime: 5 * 60 * 1000, // 5 minuta
+});
 
   return (
     <Layout wide>
@@ -45,13 +35,13 @@ export default function CalendarPage() {
           subtitle="Pregled svih termina po predmetima"
         />
 
-        {loading && <SkeletonTable rows={6} cols={7} />}
+        {isLoading && <SkeletonTable rows={6} cols={7} />}
 
-        {!loading && sessions.length === 0 && (
-          <EmptyState message="Nema kreiranih termina." />
+        {!isLoading && sessions.length === 0 && (
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema kreiranih termina" />
         )}
 
-        {!loading && sessions.length > 0 && (
+        {!isLoading && sessions.length > 0 && (
           <SessionCalendar sessions={sessions} showAttendance={false} />
         )}
       </div>

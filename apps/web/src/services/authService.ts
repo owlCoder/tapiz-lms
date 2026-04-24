@@ -27,4 +27,10 @@ export const authService = {
 
   changePasswordAssistant: (currentPassword: string, newPassword: string) =>
     apiClient.post<{ message: string }>("/auth/change-password-assistant", { currentPassword, newPassword }),
+
+  requestPasswordReset: (email: string): Promise<{ data: { message: string } }> =>
+    apiClient.post<{ message: string }>("/auth/request-password-reset", { email }),
+
+  confirmPasswordReset: (token: string, newPassword: string): Promise<{ data: { message: string } }> =>
+    apiClient.post<{ message: string }>("/auth/confirm-password-reset", { token, newPassword }),
 };

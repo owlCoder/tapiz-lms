@@ -7,8 +7,10 @@ import { SkeletonBanner } from "./components/ui/feedback/Skeleton";
 import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
 
-const LoginPage    = lazy(() => import("./pages/auth/LoginPage"));
-const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
+const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
+const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPasswordPage"));
+const ResetPasswordPage  = lazy(() => import("./pages/auth/ResetPasswordPage"));
 
 const StudentDashboard      = lazy(() => import("./pages/student/StudentDashboard"));
 const ScanPage              = lazy(() => import("./pages/student/ScanPage"));
@@ -64,8 +66,10 @@ export default function App() {
       <MaintenanceGate>
         <Routes>
           <Route path="/"        element={<HomeRedirect />} />
-          <Route path="/login"   element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login"           element={<LoginPage />} />
+          <Route path="/register"        element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password"  element={<ResetPasswordPage />} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
 
           <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
