@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
 import apiClient from "../../../services/apiClient";
 import { HealthData } from "../../ui/healthcheck/StatusModal";
+import { Skeleton } from "../../ui/feedback/Skeleton";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400);
@@ -56,12 +57,32 @@ export function SystemStatusCard() {
       <p className="text-xs text-primary-600 -mt-2">Pregled statusa Tapiz mikroservisa i cloud infrastrukture</p>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-8">
-          <div className="flex items-center gap-2 text-gray-500">
-            <Activity size={16} className="animate-spin" />
-            <span className="text-sm">Učitavanje statusa sistema...</span>
+        // ========== SKELETON LOADING STATE ==========
+        <>
+          {/* Status badge skeleton */}
+          <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-gray-100 bg-gray-50">
+            <Skeleton className="h-3.5 w-3.5 rounded-full" />
+            <div className="flex-1">
+              <Skeleton className="h-4 w-36 mb-1" />
+              <Skeleton className="h-3 w-48" />
+            </div>
           </div>
-        </div>
+
+          {/* Grid of 6 info panels (2 columns, 3 rows) */}
+          <div className="grid grid-cols-2 gap-2">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-2">
+                <div className="flex items-center gap-1.5">
+                  <Skeleton className="h-3 w-3 rounded-full" />
+                  <Skeleton className="h-3 w-20" />
+                </div>
+                <Skeleton className="h-4 w-16" />
+                <Skeleton className="h-1.5 w-full rounded-full" />
+                <Skeleton className="h-3 w-24" />
+              </div>
+            ))}
+          </div>
+        </>
       ) : health === null ? (
         <div className="flex items-center gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
           <Alert size={18} className="text-red-600 shrink-0" />
@@ -74,6 +95,7 @@ export function SystemStatusCard() {
           </button>
         </div>
       ) : (
+        // ========== ACTUAL DATA STATE ==========
         <>
           <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-emerald-50 border-emerald-100" : "bg-amber-50 border-amber-100"}`}>
             {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
@@ -82,7 +104,7 @@ export function SystemStatusCard() {
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
               </p>
               <p className="text-[10px] text-green-600 mt-0.5">
-                {health.service} · {health.environment} · v{health.version}
+                {health.service} · {health.environment} · v{health.version} · Podaci ažurirani u {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
               </p>
             </div>
           </div>
@@ -151,8 +173,6 @@ export function SystemStatusCard() {
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
               </div>
-              <p className="text-[10px] text-gray-400">Tapiz REST API</p>
-              <p className="text-[10px] text-gray-400">17 services active</p>
               <p className="text-[10px] text-gray-400">{sysPct + 5} ms latencija</p>
             </div>
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
@@ -166,17 +186,11 @@ export function SystemStatusCard() {
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
               </div>
-              <p className="text-[10px] text-gray-400">Tapiz IIS v5.1.1</p>
-              <p className="text-[10px] text-gray-400">4 services active</p>
               {health.database.latency_ms !== null && (
                 <p className="text-[10px] text-gray-400 font-mono">{health.database.latency_ms} ms latencija</p>
               )}
             </div>
           </div>
-
-          <p className="text-[10px] text-gray-400 text-right">
-            Poslednje ažuriranje: {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
-          </p>
         </>
       )}
     </div>

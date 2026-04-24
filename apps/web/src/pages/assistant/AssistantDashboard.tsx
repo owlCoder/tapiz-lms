@@ -96,30 +96,40 @@ export default function AssistantDashboard() {
           <AttendanceChart reports={weeklyReports} />
           <div className="card lg:col-span-2">
             <SectionTitle>Predmeti po prisustvu</SectionTitle>
-            <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj — rangirano od najboljeg prisustva</p>
+            <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva</p>
             {subjectsSorted.length === 0 ? (
               <EmptyState message="Nema izveštaja za ovaj period." />
             ) : (
-              <div className="space-y-3">
-                {subjectsSorted.slice(0, 6).map((s, i) => (
-                  <div key={s.subjectId} className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-gray-300 w-4 text-right shrink-0">{i + 1}</span>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs font-medium text-gray-800 truncate">{s.subjectName}</span>
-                        <span className="text-xs font-bold text-gray-700 ml-2 shrink-0">{Math.round(s.avgAttendancePct)}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                        <div className={`h-full rounded-full ${s.avgAttendancePct >= 85 ? "bg-emerald-400" : s.avgAttendancePct >= 70 ? "bg-amber-400" : "bg-red-400"}`} style={{ width: `${s.avgAttendancePct}%` }} />
-                      </div>
-                    </div>
-                    <div className="flex gap-3 shrink-0 text-[10px] text-gray-400">
-                      <span>{s.enrolledCount} st.</span>
-                      <span>{s.totalSessions} ter.</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  {subjectsSorted.length === 0 ? (
+    <EmptyState message="Nema podataka o predmetima." />
+  ) : (
+    subjectsSorted.map((s) => {
+      const p = Math.round(s.avgAttendancePct);
+      return (
+        <div key={s.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
+          <div className="flex justify-between mb-2">
+            <div>
+              <p className="text-xs font-semibold text-gray-800 truncate">{s.subjectName}</p>
+              <p className="text-[10px] text-gray-400 font-mono">{s.subjectCode}</p>
+            </div>
+            <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
+            <div 
+              className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`} 
+              style={{ width: `${p}%` }} 
+            />
+          </div>
+          <div className="flex justify-between text-[10px] text-gray-600">
+            <span>{s.enrolledCount} studenata</span>
+            <span>{s.totalSessions} termina</span>
+          </div>
+        </div>
+      );
+    })
+  )}
+</div>
             )}
           </div>
         </div>
@@ -151,12 +161,12 @@ export default function AssistantDashboard() {
                         <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
-                        <div className={`h-full rounded-full ${p >= 85 ? "bg-emerald-400" : p >= 70 ? "bg-amber-400" : "bg-red-400"}`} style={{ width: `${p}%` }} />
+                        <div className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`} style={{ width: `${p}%` }} />
                       </div>
-                      <div className="flex justify-between text-[10px] text-gray-400">
+                      <div className="flex justify-between text-[10px] text-gray-600">
                         <span>{r.enrolledCount} studenata</span>
                         <span>{r.totalSessions} termina</span>
-                        {r.studentsAtRisk.length > 0 && <span className="text-red-500 font-medium">{r.studentsAtRisk.length} u riziku</span>}
+                        {r.studentsAtRisk.length > 0 && <span className="text-red-600 font-medium">{r.studentsAtRisk.length} u riziku</span>}
                       </div>
                     </div>
                   );

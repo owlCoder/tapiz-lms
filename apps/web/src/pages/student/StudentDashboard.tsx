@@ -241,9 +241,9 @@ export default function StudentDashboard() {
                     <>
                       <div className="divide-y divide-primary-50">
                         {paginatedAttendances.map((a, i) => (
-                          <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors hover:bg-gray-50 px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
+                          <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform hover:scale-110">
+                              <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform">
                                 <span className="text-xs font-bold text-primary-700">#{a.session.sessionNumber}</span>
                               </div>
                               <div>
