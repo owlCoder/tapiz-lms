@@ -20,6 +20,8 @@ export {
   useDeactivateSubject,
   useEnrollStudent,
   useUnenrollStudent,
+  useAddAssistant, 
+  useRemoveAssistant
 } from "./subjects/useSubjectQueries";
 
 export { useSessions, useActiveSessions } from "./sessions/useSessionQueries";

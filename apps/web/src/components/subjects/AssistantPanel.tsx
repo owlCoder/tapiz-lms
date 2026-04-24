@@ -1,6 +1,9 @@
-// Panel for adding and removing co-assistants on a subject by email.
-import { useEffect, useState } from "react";
-import { subjectService, SubjectAssistant } from "../../services/subjectService";
+import { useState } from "react";
+import {
+  useSubjectAssistants,
+  useAddAssistant,
+  useRemoveAssistant,
+} from "../../hooks/useQueries";
 import { Button } from "../ui/forms/Button";
 import { Skeleton } from "../ui/feedback/Skeleton";
 import { UserMinus, Plus, Users } from "../icons";
@@ -18,53 +21,37 @@ export function AssistantPanel({
   isOwner,
   onShowToast,
 }: AssistantPanelProps) {
-  const [assistants, setAssistants] = useState<SubjectAssistant[]>([]);
-  const [loading, setLoading] = useState(true);
   const [emailInput, setEmailInput] = useState("");
-  const [addLoading, setAddLoading] = useState(false);
-  const [removeLoading, setRemoveLoading] = useState<number | null>(null);
 
-  useEffect(() => {
-    subjectService
-      .getAssistants(subjectId)
-      .then((r) => setAssistants(r.data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [subjectId]);
+  const { data: assistants = [], isLoading } = useSubjectAssistants(subjectId);
+
+  const addMutation = useAddAssistant(subjectId);
+  const removeMutation = useRemoveAssistant(subjectId);
 
   const handleAdd = async () => {
     const email = emailInput.trim().toLowerCase();
     if (!email) return;
-    setAddLoading(true);
-    try {
-
-      const found = await subjectService.searchAssistantByEmail(email);
-      if (!found) {
-        onShowToast("Asistent sa tim emailom nije pronađen", false);
-        return;
-      }
-      await subjectService.addAssistant(subjectId, found.id);
-      setAssistants((prev) => [...prev, { ...found, isOwner: false }]);
-      setEmailInput("");
-      onShowToast("Asistent dodat", true);
-    } catch {
-      onShowToast("Greška pri dodavanju", false);
-    } finally {
-      setAddLoading(false);
-    }
+    addMutation.mutate(email, {
+      onSuccess: () => {
+        setEmailInput("");
+        onShowToast("Asistent dodat", true);
+      },
+      onError: (err: Error) => {
+        onShowToast(
+          err.message === "NOT_FOUND"
+            ? "Asistent sa tim emailom nije pronađen"
+            : "Greška pri dodavanju",
+          false
+        );
+      },
+    });
   };
 
-  const handleRemove = async (assistantId: number) => {
-    setRemoveLoading(assistantId);
-    try {
-      await subjectService.removeAssistant(subjectId, assistantId);
-      setAssistants((prev) => prev.filter((a) => a.id !== assistantId));
-      onShowToast("Asistent uklonjen", true);
-    } catch {
-      onShowToast("Greška pri uklanjanju", false);
-    } finally {
-      setRemoveLoading(null);
-    }
+  const handleRemove = (assistantId: number) => {
+    removeMutation.mutate(assistantId, {
+      onSuccess: () => onShowToast("Asistent uklonjen", true),
+      onError: () => onShowToast("Greška pri uklanjanju", false),
+    });
   };
 
   return (
@@ -77,7 +64,7 @@ export function AssistantPanel({
         <p className="text-xs text-primary-700 mt-0.5">{subjectName}</p>
       </div>
 
-      {loading ? (
+      {isLoading ? (
         <div className="space-y-2">
           {[0, 1, 2].map((i) => (
             <div
@@ -126,7 +113,7 @@ export function AssistantPanel({
                     variant="danger"
                     size="sm"
                     onClick={() => handleRemove(a.id)}
-                    loading={removeLoading === a.id}
+                    loading={removeMutation.isPending && removeMutation.variables === a.id}
                     icon={<UserMinus size={12} />}
                   >
                     Ukloni
@@ -164,7 +151,7 @@ export function AssistantPanel({
               variant="primary"
               onClick={handleAdd}
               disabled={!emailInput.trim()}
-              loading={addLoading}
+              loading={addMutation.isPending}
               icon={<Plus size={14} />}
             >
               Dodaj

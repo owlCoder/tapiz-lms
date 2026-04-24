@@ -1,6 +1,6 @@
 // React Query hooks for subject data and enroll/activate mutations.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { subjectService } from "../../services/subjectService";
+import { SubjectAssistant, subjectService } from "../../services/subjectService";
 import { qk } from "../queryKeys";
 import type { Subject } from "../../models/subjects/Subject";
 
@@ -46,6 +46,41 @@ export function useSubjectAssistants(subjectId: number | null) {
     queryKey: qk.subjectAssistants(subjectId!),
     queryFn: () => subjectService.getAssistants(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+  });
+}
+
+export function useAddAssistant(subjectId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (email: string) => {
+      const found = await subjectService.searchAssistantByEmail(email);
+      if (!found) throw new Error("NOT_FOUND");
+      await subjectService.addAssistant(subjectId, found.id);
+      return found;
+    },
+    onSuccess: (found) => {
+      // Optimistic write for instant UI
+      qc.setQueryData<SubjectAssistant[]>(
+        qk.subjectAssistants(subjectId),
+        (prev = []) => [...prev, { ...found, isOwner: false }]
+      );
+      // Then sync with server
+      qc.invalidateQueries({ queryKey: qk.subjectAssistants(subjectId) });
+    },
+  });
+}
+
+export function useRemoveAssistant(subjectId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (assistantId: number) =>
+      subjectService.removeAssistant(subjectId, assistantId),
+    onSuccess: (_, assistantId) => {
+      qc.setQueryData<SubjectAssistant[]>(
+        qk.subjectAssistants(subjectId),
+        (prev = []) => prev.filter((a) => a.id !== assistantId)
+      );
+    },
   });
 }
 
