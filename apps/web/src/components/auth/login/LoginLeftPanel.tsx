@@ -4,22 +4,22 @@ import { DecorativeIllustration } from "../../../components/shared/DecorativeIll
 
 export default function LoginLeftPanel() {
   return (
-    <div
-      className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden"
-      style={{
-        background:
-          "radial-gradient(ellipse at 30% 40%, hsl(var(--primary-500)), hsl(var(--primary-700)) 50%, hsl(var(--primary-900)) 100%)",
-      }}
-    >
-      {/* Animated gradient sweep */}
-      <div
-        className="absolute inset-0 opacity-30 animate-gradient-sweep pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(125deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)",
-          backgroundSize: "200% 100%",
-        }}
-      />
+<div
+  className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
+    /* Light mode: darker, muted browns */
+    bg-[radial-gradient(ellipse_at_30%_40%,#8a6840,#6b4e28_50%,#4a3518_100%)]
+    /* Dark mode: near-black bronze, very subtle */
+    dark:bg-[radial-gradient(ellipse_at_30%_40%,#3a2818,#2a1c10_50%,#1a1108_100%)]"
+>
+  {/* Animated gradient sweep – very subtle, almost invisible */}
+  <div
+    className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep
+      /* Light mode: barely visible warm sweep */
+      bg-[linear-gradient(125deg,transparent_0%,rgba(160,128,64,0.15)_50%,transparent_100%)]
+      /* Dark mode: minimal bronze reflection */
+      dark:bg-[linear-gradient(125deg,transparent_0%,rgba(201,159,110,0.1)_50%,transparent_100%)]"
+    style={{ backgroundSize: "200% 100%" }}
+  />
 
       {/* Grain texture overlay */}
       <div
