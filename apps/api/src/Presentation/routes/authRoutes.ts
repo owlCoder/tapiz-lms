@@ -117,5 +117,21 @@ export function createAuthRouter(authService: IAuthService): Hono {
     return c.json(result.value);
   });
 
+  r.post("/request-password-reset", async (c) => {
+    const { email } = await c.req.json();
+    if (!email) return sendError(c, "Email je obavezan", 400);
+    await svc.requestPasswordReset(email);
+    // Uvek vrati 200 — ne otkrivamo da li email postoji
+    return c.json({ message: "Ako email postoji, link za reset je poslat" });
+  });
+
+  r.post("/confirm-password-reset", async (c) => {
+    const { token, newPassword } = await c.req.json();
+    if (!token || !newPassword) return sendError(c, "Token i nova lozinka su obavezni", 400);
+    const result = await svc.confirmPasswordReset(token, newPassword);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Lozinka je uspešno resetovana" });
+  });
+
   return r;
 }

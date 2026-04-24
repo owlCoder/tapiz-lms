@@ -24,4 +24,22 @@ export class HttpEmailService implements IEmailService {
       clearTimeout(timeout);
     }
   }
+
+  async sendPasswordResetLink(email: string, resetLink: string): Promise<void> {
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 15_000);
+    try {
+      await fetch(`${this.baseUrl}/api/mail/send-password-reset`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-secret": process.env.MAIL_SERVICE_SECRET ?? "",
+        },
+        body: JSON.stringify({ to: email, resetLink, appName: "Tapiz Labs" }),
+        signal: ctrl.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 }

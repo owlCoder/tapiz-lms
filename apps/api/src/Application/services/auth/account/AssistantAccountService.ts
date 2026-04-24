@@ -5,11 +5,16 @@ import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
+import { IEmailService } from "../../../../Domain/ports/IEmailService";
+import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 
 const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
 
 export class AssistantAccountService implements IAssistantAccountService {
-  constructor(private readonly assistantRepo: IAssistantRepository) {}
+  constructor(
+    private readonly assistantRepo: IAssistantRepository,
+    private readonly emailService: IEmailService,
+  ) {}
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
     if (dto.newPassword.length < 6)
@@ -38,5 +43,36 @@ export class AssistantAccountService implements IAssistantAccountService {
     const match = await bcrypt.compare(password, result.value.passwordHash);
     if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
     return this.assistantRepo.deactivate(assistantId);
+  }
+
+  async requestPasswordReset(email: string): Promise<Result<void>> {
+    const assistantResult = await this.assistantRepo.findByEmail(email);
+    if (!assistantResult.ok) return assistantResult;
+    if (!assistantResult.value) return Ok(undefined); // silent
+    const token = crypto.randomUUID();
+    const valkey = getValkeyClient();
+    await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
+    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    await this.emailService.sendPasswordResetLink(email, resetLink);
+    return Ok(undefined);
+  }
+
+  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
+    if (newPassword.length < 6)
+      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    const valkey = getValkeyClient();
+    const raw = await valkey.get(`pwd-reset:${token}`);
+    if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const { email, role } = JSON.parse(raw) as { email: string; role: string };
+    if (role !== "assistant") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const assistantResult = await this.assistantRepo.findByEmail(email);
+    if (!assistantResult.ok) return assistantResult;
+    if (!assistantResult.value) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const assistant = assistantResult.value;
+    assistant.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
+    const updateResult = await this.assistantRepo.update(assistant);
+    if (!updateResult.ok) return updateResult;
+    await valkey.del(`pwd-reset:${token}`);
+    return Ok(undefined);
   }
 }

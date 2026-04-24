@@ -6,12 +6,17 @@ import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentD
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
+import { IEmailService } from "../../../../Domain/ports/IEmailService";
+import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 
 const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
 const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
 
 export class StudentAccountService implements IStudentAccountService {
-  constructor(private readonly studentRepo: IStudentBaseRepository) {}
+  constructor(
+    private readonly studentRepo: IStudentBaseRepository,
+    private readonly emailService: IEmailService,
+  ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
     const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = dto;
@@ -82,6 +87,37 @@ export class StudentAccountService implements IStudentAccountService {
     student.isActive = false;
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+
+  async requestPasswordReset(email: string): Promise<Result<void>> {
+    const emailResult = await this.studentRepo.findByEmail(email);
+    if (!emailResult.ok) return emailResult;
+    if (!emailResult.value) return Ok(undefined); // silent — ne otkrivamo da email ne postoji
+    const token = crypto.randomUUID();
+    const valkey = getValkeyClient();
+    await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
+    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    await this.emailService.sendPasswordResetLink(email, resetLink);
+    return Ok(undefined);
+  }
+
+  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
+    if (newPassword.length < 6)
+      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    const valkey = getValkeyClient();
+    const raw = await valkey.get(`pwd-reset:${token}`);
+    if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const { email, role } = JSON.parse(raw) as { email: string; role: string };
+    if (role !== "student") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const studentResult = await this.studentRepo.findByEmail(email);
+    if (!studentResult.ok) return studentResult;
+    if (!studentResult.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const student = studentResult.value;
+    student.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
+    const updateResult = await this.studentRepo.update(student);
+    if (!updateResult.ok) return updateResult;
+    await valkey.del(`pwd-reset:${token}`);
     return Ok(undefined);
   }
 }

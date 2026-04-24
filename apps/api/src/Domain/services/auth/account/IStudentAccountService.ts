@@ -9,4 +9,6 @@ export interface IStudentAccountService {
   changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getProfile(studentId: number): Promise<Result<StudentProfileDto>>;
   deactivate(studentId: number, password: string): Promise<Result<void>>;
+  requestPasswordReset(email: string): Promise<Result<void>>;
+  confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
 }

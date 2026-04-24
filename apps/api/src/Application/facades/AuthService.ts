@@ -75,4 +75,22 @@ export class AuthServiceFacade implements IAuthService {
   refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
     return this.loginService.refreshToken(userId, role);
   }
+
+  async requestPasswordReset(email: string): Promise<Result<void>> {
+    // Pokušaj student — ako email ne postoji tamo, probaj assistant
+    // Oba vraćaju Ok(undefined) silently ako nema korisnika, pa koristimo Valkey
+    // zapis koji će potvrditi koji role je u pitanju pri confirm koraku.
+    // Ovde pozivamo oba — jedan će naći email, drugi neće, oba su sigurna (silent).
+    await this.studentAccountService.requestPasswordReset(email);
+    await this.assistantAccountService.requestPasswordReset(email);
+    return { ok: true, value: undefined };
+  }
+
+  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
+    // Token sadrži role — student servis će odbiti assistant token i obrnuto.
+    const studentResult = await this.studentAccountService.confirmPasswordReset(token, newPassword);
+    if (studentResult.ok) return studentResult;
+    // Ako token nije za studenta, pokušaj assistant
+    return this.assistantAccountService.confirmPasswordReset(token, newPassword);
+  }
 }

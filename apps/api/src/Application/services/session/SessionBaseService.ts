@@ -5,7 +5,6 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { v4 as uuidv4 } from "uuid";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
@@ -49,7 +48,7 @@ export class SessionBaseService implements ISessionBaseService {
     if (secondsLeft <= 0) return Err("Sesija je istekla", StatusByCode[ErrorCode.VALIDATION]);
 
     // Rotate only the token — expiresAt stays unchanged
-    session.qrToken = uuidv4();
+    session.qrToken = crypto.randomUUID();
     const updateResult = await this.sessionRepo.update(session);
     if (!updateResult.ok) return updateResult;
 
@@ -91,7 +90,7 @@ export class SessionBaseService implements ISessionBaseService {
     const deactivateResult = await this.sessionRepo.deactivateByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (!deactivateResult.ok) return deactivateResult;
 
-    const token = uuidv4();
+    const token = crypto.randomUUID(); 
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
 
     // Look up by all three parts of the natural key.

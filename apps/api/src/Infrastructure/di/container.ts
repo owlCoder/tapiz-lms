@@ -52,8 +52,8 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   // TwoFactorService now uses Valkey for code storage (no DB twofa_codes writes)
   const tokenService            = new di.TokenService(studentRepo, assistantRepo);
   const twoFactorService        = new di.TwoFactorService(studentRepo, assistantRepo, emailService);
-  const studentAccountService   = new di.StudentAccountService(studentRepo);
-  const assistantAccountService = new di.AssistantAccountService(assistantRepo);
+  const studentAccountService   = new di.StudentAccountService(studentRepo, emailService);
+  const assistantAccountService = new di.AssistantAccountService(assistantRepo, emailService);
   const loginService            = new di.LoginService(studentRepo, assistantRepo, twoFactorService, tokenService);
   const seedService             = new di.AssistantSeedService(assistantRepo);
   const authService = new di.AuthServiceFacade(

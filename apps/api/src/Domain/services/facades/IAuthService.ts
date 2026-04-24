@@ -29,4 +29,8 @@ export interface IAuthService {
 
   // ───── SeedService (optional / infrastructure) ───────────────────────────
   seedAssistant(email: string, password: string, firstName: string, lastName: string, secretKey: string): Promise<Result<void>>;
+
+  // ───── Password reset ─────────────────────────────────────────────────────
+  requestPasswordReset(email: string): Promise<Result<void>>;
+  confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
 }
