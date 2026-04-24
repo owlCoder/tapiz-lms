@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { AtRiskStudent } from "../../../types/StatsRow";
-import { Trophy, CheckCircle } from "../../icons";
+import { CheckCircle, Alert } from "../../icons";
 import { Pagination } from "../../shared/Pagination";
 import { SectionTitle } from "../../shared/SectionTitle";
 
@@ -34,7 +34,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
     <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
-          <Trophy size={16} className="text-primary-600" />
+          <Alert size={16} className="text-primary-600" />
           <SectionTitle>Studenti u riziku</SectionTitle>
         </div>
         {students.length > 0 && (
@@ -44,7 +44,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
         )}
       </div>
       <p className="text-xs text-primary-600 mb-3">
-        Ispod praga prisustva — mesečni izveštaj{monthlyAvg !== null && ` · ${monthlyAvg}% prosek`}
+        Ispod praga prisustva u mesečnom izveštaju{monthlyAvg !== null && ` · Prosek prisustva: ${monthlyAvg}%`}
       </p>
 
       {subjectOptions.length > 1 && (
@@ -64,7 +64,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
-          <CheckCircle size={32} className="text-emerald-400" />
+          <CheckCircle size={32} className="text-emerald-500" />
           <p className="text-xs font-semibold text-gray-600">
             {filterSubject !== "all" ? "Nema studenata u riziku za ovaj predmet" : "Nema studenata u riziku"}
           </p>
@@ -80,12 +80,12 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${i * 50}ms` }}
               >
                 <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
-                <p className="text-[10px] text-gray-500 truncate">{s.subjectName}</p>
+                <p className="text-[10px] text-gray-600 truncate font-mono">{s.subjectName}</p>
                 <div className="flex justify-between items-baseline">
                   <span className="text-[11px] text-gray-600">{s.attended}/{s.totalSessions} term.</span>
                   <span className="text-sm font-bold text-red-600">{Math.round(s.attendancePct)}%</span>
                 </div>
-                <p className="text-[9px] text-gray-400">još {s.remainingAllowed} dozvoljeno</p>
+                <p className="text-[9px] text-gray-400">još {s.remainingAllowed < 0 ? 0 : s.remainingAllowed} dozvoljeno</p>
               </div>
             ))}
           </div>
