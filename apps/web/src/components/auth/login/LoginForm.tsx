@@ -135,6 +135,15 @@ export default function LoginForm({
           Registrujte se
         </Link>
       </p>
+
+      <p
+        className="mt-3 text-center text-sm text-gray-400"
+        style={{ animation: "var(--animate-fade-in)", animationDelay: "460ms" }}
+      >
+        <Link to="/forgot-password" className="font-medium text-gray-500 hover:text-primary-700 transition-colors">
+          Zaboravili ste lozinku?
+        </Link>
+      </p>
     </>
   );
 }
