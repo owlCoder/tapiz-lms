@@ -29,7 +29,7 @@ export class HttpEmailService implements IEmailService {
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 15_000);
     try {
-      await fetch(`${this.baseUrl}/api/mail/send-password-reset`, {
+      await fetch(`${this.baseUrl}/api/mail/send-reset-password`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
