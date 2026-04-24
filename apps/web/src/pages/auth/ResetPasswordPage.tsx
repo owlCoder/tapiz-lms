@@ -3,36 +3,10 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { LogoMark, LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../components/icons";
+import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
-
-function PasswordStrength({ password }: { password: string }) {
-  const checks = [
-    password.length >= 8,
-    /[A-Z]/.test(password),
-    /[0-9]/.test(password),
-    /[^A-Za-z0-9]/.test(password),
-  ];
-  const score = checks.filter(Boolean).length;
-  const colors = ["bg-red-400", "bg-orange-400", "bg-yellow-400", "bg-green-400"];
-  const labels = ["Slaba", "Osrednja", "Dobra", "Jaka"];
-
-  if (!password) return null;
-
-  return (
-    <div className="mt-2">
-      <div className="flex gap-1">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className={`h-1 flex-1 rounded-full transition-all duration-300 ${i < score ? colors[score - 1] : "bg-gray-200"}`}
-          />
-        ))}
-      </div>
-      <p className="text-xs text-gray-400 mt-1">{score > 0 ? labels[score - 1] : ""} lozinka</p>
-    </div>
-  );
-}
+import LoginLeftPanel from "../../components/auth/login/LoginLeftPanel";
+import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
 export default function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
@@ -67,16 +41,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-[45%] xl:w-[40%] bg-primary-700 flex-col items-center justify-center px-12 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: "radial-gradient(circle at 30% 20%, #fff 1px, transparent 1px), radial-gradient(circle at 70% 80%, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-        <div style={{ animation: "var(--animate-fade-in-down)" }} className="text-center">
-          <LogoMark bgClassName="fill-white/20" size={64} />
-          <h2 className="text-3xl font-bold text-white mt-6">Tapiz</h2>
-          <p className="text-primary-200 mt-2 text-sm">Fakultet tehničkih nauka, UNS</p>
-        </div>
-        <p className="absolute bottom-8 text-primary-300 text-xs">© {new Date().getFullYear()} Tapiz platforma</p>
-      </div>
+      <LoginLeftPanel />
 
       {/* Right panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
