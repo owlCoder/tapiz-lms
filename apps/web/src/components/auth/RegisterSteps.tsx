@@ -51,7 +51,7 @@ export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: s
   );
 }
 
-export function Step1({ form, set }: { form: RegisterForm; set: (k: string, v: string) => void }) {
+export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: string, v: string) => void; setEmail?: (v: string) => void }) {
   return (
     <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
       <div className="grid grid-cols-2 gap-3">
@@ -71,9 +71,19 @@ export function Step1({ form, set }: { form: RegisterForm; set: (k: string, v: s
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
         <FieldWrapper icon={<Mail />}>
-          <input type="email" className="input-field pl-10" placeholder="prezime.pr1.2026@uns.ac.rs" value={form.email} onChange={e => set("email", e.target.value)} autoComplete="email" />
+          <input
+            type="email"
+            className="input-field pl-10"
+            placeholder="prezime.pr1.2026@uns.ac.rs"
+            value={form.email}
+            onChange={e => setEmail ? setEmail(e.target.value) : set("email", e.target.value)}
+            autoComplete="email"
+          />
         </FieldWrapper>
-        <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1"><Info size={11} />Koristite UNS institucionalnu adresu (@uns.ac.rs)</p>
+        <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
+          <Info size={11} />
+          {form.email ? "Email je automatski generisan — možete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
+        </p>
       </div>
     </div>
   );

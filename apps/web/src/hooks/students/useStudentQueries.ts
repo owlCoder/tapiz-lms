@@ -30,6 +30,24 @@ export function useUpdateStudent() {
   });
 }
 
+export function useCreateStudent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: {
+      smer: string;
+      indexNumber: number;
+      enrollmentYear: number;
+      lastName: string;
+      firstName: string;
+      email: string;
+      password: string;
+    }) => studentService.create(data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.students() });
+    },
+  });
+}
+
 export function useResetStudentPassword() {
   return useMutation({
     mutationFn: (studentId: number) =>
