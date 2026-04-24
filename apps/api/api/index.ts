@@ -7,6 +7,7 @@ import { cors } from "hono/cors";
 import { AppDataSource } from "../src/Infrastructure/config/database";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
+import { docsHtml } from "../src/core/docs";
 
 export const config = { runtime: "nodejs" };
 
@@ -47,6 +48,8 @@ function ensureDbAndRouters(): Promise<void> {
           app.route("/api/versions",      routers.versionHistory);
           app.route("/api/health",        routers.health);
           app.route("/api/maintenance",   routers.maintenance);
+          app.get("/",          (c) => c.html(docsHtml));
+          app.get("/api/docs",  (c) => c.html(docsHtml));
           
           app.onError(errorHandler);
           routersInitialized = true;

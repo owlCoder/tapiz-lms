@@ -5,6 +5,7 @@ import { cors } from "hono/cors";
 import { AppDataSource } from "./Infrastructure/config/database";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
+import { docsHtml } from "./core/docs";
 
 const app = new Hono();
 
@@ -26,6 +27,9 @@ app.route("/api/forms",         routers.form);
 app.route("/api/versions",      routers.versionHistory);
 app.route("/api/health",        routers.health);
 app.route("/api/maintenance",   routers.maintenance);
+
+app.get("/",          (c) => c.html(docsHtml));
+app.get("/api/docs",  (c) => c.html(docsHtml));
 
 app.onError(errorHandler);
 

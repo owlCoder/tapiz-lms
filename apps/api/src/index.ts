@@ -10,6 +10,7 @@ AppDataSource.initialize()
     console.log("[DB] Connected via TypeORM (PostgreSQL)");
     serve({ fetch: app.fetch, port: PORT }, () => {
       console.log(`[Server] Running at http://localhost:${PORT}/api`);
+      console.log(`[APIDOC] Running at http://localhost:${PORT}/api/docs`);
     });
   })
   .catch((err) => {
