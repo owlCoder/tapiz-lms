@@ -1,0 +1,140 @@
+// components/auth/LoginForm.tsx
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../components/icons";
+import { Button } from "../../../components/ui/forms/Button";
+
+interface LoginFormProps {
+  loading: boolean;
+  error: string;
+  shake: boolean;
+  onSubmit: (email: string, password: string) => void;
+  onErrorClear: () => void;
+}
+
+export default function LoginForm({
+  loading,
+  error,
+  shake,
+  onSubmit,
+  onErrorClear,
+}: LoginFormProps) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
+
+  const handleSubmit = () => onSubmit(email, password);
+
+  return (
+    <>
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodošli nazad</h1>
+        <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
+      </div>
+
+      {import.meta.env.VITE_DEV_ENV === "true" && (
+        <div
+          className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800"
+          style={{ animation: "var(--animate-scale-in)" }}
+        >
+          <div className="pt-0.5 shrink-0"><Alert size={15} className="text-amber-500" /></div>
+          <div>
+            <p className="font-semibold">Testno okruženje</p>
+            <p className="text-amber-700 text-xs mt-0.5">
+              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni.
+            </p>
+            <br />
+            <h3 className="font-medium">Test login</h3>
+            email: <span className="font-mono">assistant@example.com</span><br />
+            lozinka: <span className="font-mono">123456</span>
+          </div>
+        </div>
+      )}
+
+      <div
+        className="space-y-4"
+        style={shake ? { animation: "var(--animate-shake)" } : undefined}
+      >
+        {error && (
+          <div
+            className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700"
+            style={{ animation: "var(--animate-scale-in)" }}
+          >
+            <div className="pt-0.5 shrink-0"><Alert size={15} /></div>
+            {error}
+          </div>
+        )}
+
+        <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
+          <p className="pb-1">Email adresa</p>
+          <div className="relative">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+              <Mail />
+            </span>
+            <input
+              type="email"
+              className="input-field pl-10"
+              placeholder="prezime.pr1.2026@uns.ac.rs"
+              value={email}
+              onChange={(e) => { setEmail(e.target.value); onErrorClear(); }}
+              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+              required
+              autoComplete="email"
+            />
+          </div>
+        </div>
+
+        <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
+          <p className="pb-1">Lozinka</p>
+          <div className="relative">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+              <LockIcon />
+            </span>
+            <input
+              type={showPw ? "text" : "password"}
+              className="input-field pl-10 pr-10"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => { setPassword(e.target.value); onErrorClear(); }}
+              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+              required
+              autoComplete="current-password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPw((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              tabIndex={-1}
+            >
+              {showPw ? <EyeOff /> : <Eye />}
+            </button>
+          </div>
+        </div>
+
+        <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "290ms" }}>
+          <Button
+            variant="primary"
+            fullWidth
+            size="lg"
+            onClick={handleSubmit}
+            loading={loading}
+            icon={<LockIcon size={15} />}
+            iconRight={!loading ? <ArrowRight size={15} /> : undefined}
+          >
+            {loading ? "Prijavljivanje..." : "Prijava"}
+          </Button>
+        </div>
+      </div>
+
+      <p
+        className="mt-6 text-center text-sm text-gray-400"
+        style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}
+      >
+        Nemate nalog?{" "}
+        <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
+          Registrujte se
+        </Link>
+      </p>
+    </>
+  );
+}
