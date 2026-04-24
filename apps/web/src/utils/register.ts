@@ -1,5 +1,42 @@
-// Form constants, validation, and password-strength logic for registration.
 export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
+
+/** Transliterates Serbian Cyrillic/Latin special chars to ASCII. */
+export function transliterateSrb(str: string): string {
+  return str
+    .replace(/đ/g, "dj").replace(/Đ/g, "dj")
+    .replace(/dž/g, "dz").replace(/Dž/g, "dz").replace(/DŽ/g, "dz")
+    .replace(/[čćĆČ]/g, "c")
+    .replace(/[šŠ]/g, "s")
+    .replace(/[žŽ]/g, "z")
+    .replace(/[аА]/g, "a").replace(/[бБ]/g, "b").replace(/[вВ]/g, "v")
+    .replace(/[гГ]/g, "g").replace(/[дД]/g, "d").replace(/[еЕ]/g, "e")
+    .replace(/[жЖ]/g, "z").replace(/[зЗ]/g, "z").replace(/[иИ]/g, "i")
+    .replace(/[јЈ]/g, "j").replace(/[кК]/g, "k").replace(/[лЛ]/g, "l")
+    .replace(/[мМ]/g, "m").replace(/[нН]/g, "n").replace(/[оО]/g, "o")
+    .replace(/[пП]/g, "p").replace(/[рР]/g, "r").replace(/[сС]/g, "s")
+    .replace(/[тТ]/g, "t").replace(/[уУ]/g, "u").replace(/[фФ]/g, "f")
+    .replace(/[хХ]/g, "h").replace(/[цЦ]/g, "c").replace(/[шШ]/g, "s")
+    .replace(/[^a-z0-9]/gi, "");
+}
+
+/**
+ * Generates UNS institutional email.
+ * Format: prezime.smerBrojUpisa.godinaUpisa@uns.ac.rs
+ * Example: PR 55/2020, Danijel Jovanovic → jovanovic.pr55.2020@uns.ac.rs
+ */
+export function generateEmail(
+  lastName: string,
+  smer: string,
+  indexNumber: string | number,
+  enrollmentYear: string | number,
+): string {
+  if (!lastName.trim() || !smer || !indexNumber || !enrollmentYear) return "";
+  const last = transliterateSrb(lastName.trim()).toLowerCase();
+  const smerLower = smer.toLowerCase();
+  const idx = String(indexNumber);
+  const year = String(enrollmentYear);
+  return `${last}.${smerLower}${idx}.${year}@uns.ac.rs`;
+}
 export const CURRENT_YEAR = new Date().getFullYear();
 export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => CURRENT_YEAR - i);
 

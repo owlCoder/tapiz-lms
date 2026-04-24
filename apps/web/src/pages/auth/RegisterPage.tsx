@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { STEPS, defaultForm, validateStep, type RegisterForm } from "../../utils/register";
+import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
 import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
@@ -17,7 +17,29 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
+  const [emailManuallyEdited, setEmailManuallyEdited] = useState(false);
+
+  const set = (k: string, v: string) => {
+    setForm(p => {
+      const next = { ...p, [k]: v };
+      // Auto-generate email if user hasn't manually edited it
+      if (!emailManuallyEdited && ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(k)) {
+        const auto = generateEmail(
+          k === "lastName" ? v : next.lastName,
+          k === "smer" ? v : next.smer,
+          k === "indexNumber" ? v : next.indexNumber,
+          k === "enrollmentYear" ? v : next.enrollmentYear,
+        );
+        return { ...next, email: auto };
+      }
+      return next;
+    });
+  };
+
+  const setEmail = (v: string) => {
+    setEmailManuallyEdited(true);
+    setForm(p => ({ ...p, email: v }));
+  };
   const progressPct = ((step + (success ? 1 : 0)) / STEPS.length) * 100;
 
   const handleNext = () => { const err = validateStep(step, form); if (err) { setError(err); return; } setError(""); setStep(s => s + 1); };
@@ -185,7 +207,7 @@ export default function RegisterPage() {
             )}
 
             {step === 0 && <Step0 form={form} set={set} />}
-            {step === 1 && <Step1 form={form} set={set} />}
+            {step === 1 && <Step1 form={form} set={set} setEmail={setEmail} />}
             {step === 2 && <Step2 form={form} set={set} showPw={showPw} setShowPw={setShowPw} showConfirm={showConfirm} setShowConfirm={setShowConfirm} />}
 
             <div className={`mt-7 flex gap-3 ${step > 0 ? "justify-between" : "justify-end"}`}>

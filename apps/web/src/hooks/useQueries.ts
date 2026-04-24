@@ -5,6 +5,7 @@ export {
   useStudents,
   useStudentMe,
   useUpdateStudent,
+  useCreateStudent,
   useResetStudentPassword,
 } from "./students/useStudentQueries";
 

@@ -5,6 +5,7 @@ import {
   useStudents,
   useUpdateStudent,
   useResetStudentPassword,
+  useCreateStudent,
   qk,
 } from "../../hooks/useQueries";
 import Layout from "../../components/layout/UILayout";
@@ -14,10 +15,11 @@ import { SearchInput } from "../../components/shared/SearchInput";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { StudentTable } from "../../components/students/StudentTable";
 import { EditStudentModal } from "../../components/students/EditStudentModal";
+import { AddStudentModal } from "../../components/students/AddStudentModal";
 import { useToast } from "../../hooks/useToast";
 import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
-import { Refresh, Users } from "../../components/icons";
+import { Refresh, Users, UserPlus } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 
@@ -36,9 +38,11 @@ export default function StudentsPage() {
 
   const updateStudent = useUpdateStudent();
   const resetPassword = useResetStudentPassword();
+  const createStudent = useCreateStudent();
 
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
+  const [addStudentOpen, setAddStudentOpen] = useState(false);
   const { toast, showToast } = useToast();
 
   // Reset page when search changes (to avoid showing empty page)
@@ -77,6 +81,27 @@ export default function StudentsPage() {
         },
       },
     );
+  };
+
+  const handleAddStudent = (data: {
+    smer: string;
+    indexNumber: number;
+    enrollmentYear: number;
+    lastName: string;
+    firstName: string;
+    email: string;
+    password: string;
+  }) => {
+    createStudent.mutate(data, {
+      onSuccess: () => {
+        showToast("Student je uspešno dodat", true);
+        setAddStudentOpen(false);
+      },
+      onError: (err: unknown) => {
+        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+        showToast(axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta", false);
+      },
+    });
   };
 
   const deferredSearch = useDeferredValue(search);
@@ -133,6 +158,13 @@ export default function StudentsPage() {
           onCancel={() => setEditStudent(null)}
         />
       )}
+      {addStudentOpen && (
+        <AddStudentModal
+          saving={createStudent.isPending}
+          onSave={handleAddStudent}
+          onCancel={() => setAddStudentOpen(false)}
+        />
+      )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
@@ -156,6 +188,13 @@ export default function StudentsPage() {
                     icon={<Refresh size={15} />}
                   >
                     Osvežavanje
+                  </Button>
+                  <Button
+                    variant="primary"
+                    onClick={() => setAddStudentOpen(true)}
+                    icon={<UserPlus size={15} />}
+                  >
+                    Dodavanje&nbsp;studenta
                   </Button>
                   <SearchInput
                     value={search}
