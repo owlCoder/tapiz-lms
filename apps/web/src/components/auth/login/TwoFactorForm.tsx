@@ -81,8 +81,8 @@ export default function TwoFactorForm({
       <div className="mb-8">
         {/* Icon badge */}
         <div className="relative inline-flex mb-2 -ml-1">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center justify-items-center bg-primary-50">
-            <Shield size={24} className="text-white" />
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center justify-items-center text-primary-600 bg-primary-50">
+            <Shield size={24} />
           </div>
           {/* Pulse ring */}
           <span className="absolute inset-0 rounded-2xl animate-ping opacity-20"
@@ -188,7 +188,7 @@ export default function TwoFactorForm({
       {/* Help text */}
       <p className="mt-6 text-xs text-center text-gray-400 leading-relaxed">
         Nije stigao kod?{" "}
-        <button className="text-primary-600 hover:underline font-medium">
+        <button onClick={onBack} className="text-primary-600 hover:underline font-medium">
           Pošalji ponovo
         </button>{" "}
         ili kontaktirajte administratora.

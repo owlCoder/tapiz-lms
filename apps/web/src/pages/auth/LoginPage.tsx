@@ -11,8 +11,6 @@ import LoginForm from "../../components/auth/login/LoginForm";
 import LoginLeftPanel from "../../components/auth/login/LoginLeftPanel";
 import TwoFactorForm from "../../components/auth/login/TwoFactorForm";
 
-
-
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [shake, setShake] = useState(false);

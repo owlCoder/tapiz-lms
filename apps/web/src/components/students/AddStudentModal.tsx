@@ -1,7 +1,6 @@
 // Modal for manually adding a new student account (assistant-only).
 // Email is auto-generated from prezime + smer + broj + godina, but can be overridden.
 import { useState } from "react";
-import { createPortal } from "react-dom";
 import { Button } from "../ui/forms/Button";
 import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../icons";
 import { SMERS, YEARS, generateEmail } from "../../utils/register";
@@ -50,7 +49,10 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     setForm((prev) => {
       const next = { ...prev, [field]: value };
       // Auto-regenerate email unless user manually edited it
-      if (!emailManuallyEdited && ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(field)) {
+      if (
+        !emailManuallyEdited &&
+        ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(field)
+      ) {
         const auto = generateEmail(
           field === "lastName" ? value : next.lastName,
           field === "smer" ? value : next.smer,
@@ -70,7 +72,12 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
 
   const resetEmailToAuto = () => {
     setEmailManuallyEdited(false);
-    const auto = generateEmail(form.lastName, form.smer, form.indexNumber, form.enrollmentYear);
+    const auto = generateEmail(
+      form.lastName,
+      form.smer,
+      form.indexNumber,
+      form.enrollmentYear,
+    );
     setForm((prev) => ({ ...prev, email: auto }));
   };
 
@@ -79,18 +86,24 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     if (!form.firstName.trim()) return "Ime je obavezno.";
     if (!form.smer.trim()) return "Smer je obavezan.";
     const idx = parseInt(form.indexNumber);
-    if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti između 1 i 300.";
+    if (isNaN(idx) || idx < 1 || idx > 300)
+      return "Broj indeksa mora biti između 1 i 300.";
     const year = parseInt(form.enrollmentYear);
     if (isNaN(year) || year < 2012 || year > new Date().getFullYear())
       return `Godina upisa mora biti između 2012 i ${new Date().getFullYear()}.`;
-    if (!form.email.endsWith("@uns.ac.rs")) return "Email mora završavati sa @uns.ac.rs.";
-    if (form.password.length < 6) return "Lozinka mora imati najmanje 6 karaktera.";
+    if (!form.email.endsWith("@uns.ac.rs"))
+      return "Email mora završavati sa @uns.ac.rs.";
+    if (form.password.length < 6)
+      return "Lozinka mora imati najmanje 6 karaktera.";
     return null;
   };
 
   const handleSubmit = () => {
     const err = validate();
-    if (err) { setError(err); return; }
+    if (err) {
+      setError(err);
+      return;
+    }
     setError(null);
     onSave({
       smer: form.smer,
@@ -103,45 +116,52 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     });
   };
 
-  const autoEmail = generateEmail(form.lastName, form.smer, form.indexNumber, form.enrollmentYear);
+  const autoEmail = generateEmail(
+    form.lastName,
+    form.smer,
+    form.indexNumber,
+    form.enrollmentYear,
+  );
 
-  return createPortal(
-    <div className="fixed inset-0 z-300 flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
-      <div
-        className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-md"
-        style={{ animation: "var(--animate-scale-in)" }}
-      >
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-5">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-            <UserPlus size={18} className="text-primary-600" />
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-gray-900">Dodavanje studenta</h3>
-            <p className="text-xs text-gray-400 mt-0.5">Ručno kreiranje studentskog naloga</p>
-          </div>
+  return (
+    <div className="card border-2 border-primary-200">
+      {/* Header with icon, title, and subtitle */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+          <UserPlus size={18} className="text-primary-600" />
         </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">
+            Dodavanje studenta
+          </h3>
+          <p className="text-xs text-primary-600 mt-0.5">
+            Ručno kreiranje studentskog naloga
+          </p>
+        </div>
+      </div>
 
-        {/* Error */}
-        {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
-            {error}
-          </div>
-        )}
+      {error && (
+        <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+          {error}
+        </div>
+      )}
 
-        <div className="space-y-3">
-          {/* Smer + Broj indeksa */}
-          <div className="grid grid-cols-2 gap-3">
+      <div className="space-y-3">
+        {/* First row: Smer+Index (split), Godina upisa, Lozinka */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {/* Column 1: Smer and Broj indeksa side by side */}
+          <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Smer</label>
+              <label className="label">Smer</label>
               <div className="relative">
                 <select
                   className="input-field w-full pr-8 appearance-none"
                   value={form.smer}
                   onChange={(e) => setField("smer", e.target.value)}
                 >
-                  {SMERS.map((s) => <option key={s}>{s}</option>)}
+                  {SMERS.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
                 </select>
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
                   <ChevronDown size={14} />
@@ -149,7 +169,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Broj indeksa</label>
+              <label className="label">Broj indeksa</label>
               <input
                 className="input-field w-full"
                 type="number"
@@ -162,16 +182,18 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Godina upisa */}
+          {/* Column 2: Godina upisa */}
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Godina upisa</label>
+            <label className="label">Godina upisa</label>
             <div className="relative">
               <select
                 className="input-field w-full pr-8 appearance-none"
                 value={form.enrollmentYear}
                 onChange={(e) => setField("enrollmentYear", e.target.value)}
               >
-                {YEARS.map((y) => <option key={y}>{y}</option>)}
+                {YEARS.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
               </select>
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
                 <ChevronDown size={14} />
@@ -179,33 +201,54 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Prezime + Ime */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Prezime</label>
+          {/* Column 3: Lozinka */}
+          <div>
+            <label className="label">Lozinka</label>
+            <div className="relative">
               <input
-                className="input-field w-full"
-                placeholder="Jovanović"
-                value={form.lastName}
-                onChange={(e) => setField("lastName", e.target.value)}
-                autoFocus
+                className="input-field w-full pr-10"
+                type={showPw ? "text" : "password"}
+                placeholder="Minimalno 6 karaktera"
+                value={form.password}
+                onChange={(e) => setField("password", e.target.value)}
+                autoComplete="new-password"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Ime</label>
-              <input
-                className="input-field w-full"
-                placeholder="Danijel"
-                value={form.firstName}
-                onChange={(e) => setField("firstName", e.target.value)}
-              />
+              <button
+                type="button"
+                onClick={() => setShowPw(!showPw)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                tabIndex={-1}
+              >
+                {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Email */}
+        {/* Second row: Prezime, Ime, Email */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label className="label">Prezime</label>
+            <input
+              className="input-field w-full"
+              placeholder="Jovanović"
+              value={form.lastName}
+              onChange={(e) => setField("lastName", e.target.value)}
+              autoFocus
+            />
+          </div>
+          <div>
+            <label className="label">Ime</label>
+            <input
+              className="input-field w-full"
+              placeholder="Danijel"
+              value={form.firstName}
+              onChange={(e) => setField("firstName", e.target.value)}
+            />
+          </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-medium text-gray-500">Email adresa</label>
+              <label className="label">Email adresa</label>
               {emailManuallyEdited && autoEmail && (
                 <button
                   type="button"
@@ -232,42 +275,29 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
                   : "Popunite prezime, smer i broj indeksa za automatski email"}
             </p>
           </div>
-
-          {/* Lozinka */}
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Lozinka</label>
-            <div className="relative">
-              <input
-                className="input-field w-full pr-10"
-                type={showPw ? "text" : "password"}
-                placeholder="Minimalno 6 karaktera"
-                value={form.password}
-                onChange={(e) => setField("password", e.target.value)}
-                autoComplete="new-password"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPw(!showPw)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                tabIndex={-1}
-              >
-                {showPw ? <EyeOff /> : <Eye />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-2 mt-5">
-          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={16} />}>
-            Odustani
-          </Button>
-          <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={16} />}>
-            {saving ? "Kreiranje..." : "Dodavanje"}
-          </Button>
         </div>
       </div>
-    </div>,
-    document.body,
+
+      <div className="flex gap-2 mt-5 justify-start">
+        <Button
+          variant="primary"
+          onClick={handleSubmit}
+          loading={saving}
+          icon={<Check size={16} />}
+          className="w-1/2 sm:w-auto"
+        >
+          {saving ? "Kreiranje..." : "Potvrdi"}
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={onCancel}
+          disabled={saving}
+          icon={<X size={16} />}
+          className="w-1/2 sm:w-auto"
+        >
+          Odustani
+        </Button>
+      </div>
+    </div>
   );
 }
