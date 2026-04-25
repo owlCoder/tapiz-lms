@@ -237,9 +237,9 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
     );
   }
 
-  // ── portal + loading state (sakriven sav sadržaj osim headera dok se ne učita) ──
+  // ── portal + OPACITY-BASED LOADING (no flicker) ──────────────────────────────
 
-  const modalContent = (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
@@ -267,13 +267,20 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
           </button>
         </div>
 
-        {/* Sadržaj – prikazuje se samo kada nije loading */}
-        {loading ? (
-          <div className="flex-1 flex items-center justify-center py-12">
-            <LoadingSpinner />
-          </div>
-        ) : (
-          <div className="flex flex-col flex-1 overflow-hidden fade-in">
+        {/* Content wrapper with opacity transition – always mounted, only hidden while loading */}
+        <div
+          className="relative flex flex-col flex-1 overflow-hidden transition-opacity duration-200 ease-out"
+          style={{ opacity: loading ? 0 : 1 }}
+        >
+          {/* Spinner overlay (centered, absolute) – only visible when loading */}
+          {loading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-white/60 z-10">
+              <LoadingSpinner />
+            </div>
+          )}
+
+          {/* Normal content – always rendered, but hidden behind spinner while loading */}
+          <div className="flex flex-col flex-1 overflow-hidden">
             {/* Summary chips */}
             <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0">
               <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-lg">
@@ -323,10 +330,9 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
                 : renderAbsentTab()}
             </div>
           </div>
-        )}
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
-
-  return createPortal(modalContent, document.body);
 }
