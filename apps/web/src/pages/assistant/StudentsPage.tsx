@@ -17,7 +17,10 @@ import { StudentTable } from "../../components/students/StudentTable";
 import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { AddStudentModal } from "../../components/students/AddStudentModal";
 import { useToast } from "../../hooks/useToast";
-import { SkeletonTable, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
+import {
+  SkeletonTable,
+  SkeletonPageHeader,
+} from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
 import { Refresh, Users, UserPlus } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
@@ -59,8 +62,13 @@ export default function StudentsPage() {
         setConfirmStudent(null);
       },
       onError: (err: unknown) => {
-        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
+        const axiosErr = err as import("axios").AxiosError<{
+          message?: string;
+        }>;
+        showToast(
+          axiosErr.response?.data?.message ?? "Greška pri resetovanju",
+          false,
+        );
         setConfirmStudent(null);
       },
     });
@@ -76,8 +84,13 @@ export default function StudentsPage() {
           setEditStudent(null);
         },
         onError: (err: unknown) => {
-          const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-          showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
+          const axiosErr = err as import("axios").AxiosError<{
+            message?: string;
+          }>;
+          showToast(
+            axiosErr.response?.data?.message ?? "Greška pri ažuriranju",
+            false,
+          );
         },
       },
     );
@@ -98,8 +111,13 @@ export default function StudentsPage() {
         setAddStudentOpen(false);
       },
       onError: (err: unknown) => {
-        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta", false);
+        const axiosErr = err as import("axios").AxiosError<{
+          message?: string;
+        }>;
+        showToast(
+          axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta",
+          false,
+        );
       },
     });
   };
@@ -140,7 +158,10 @@ export default function StudentsPage() {
                 {confirmStudent.firstName} {confirmStudent.lastName}
               </span>{" "}
               biće resetovana na{" "}
-              <span className="font-mono font-medium text-gray-800">{import.meta.env.VITE_DEFAULT_STUDENT_PASSWORD}</span>.
+              <span className="font-mono font-medium text-gray-800">
+                {import.meta.env.VITE_DEFAULT_STUDENT_PASSWORD}
+              </span>
+              .
             </>
           }
           confirmLabel="Potvrdi reset"
@@ -158,16 +179,12 @@ export default function StudentsPage() {
           onCancel={() => setEditStudent(null)}
         />
       )}
-      {addStudentOpen && (
-        <AddStudentModal
-          saving={createStudent.isPending}
-          onSave={handleAddStudent}
-          onCancel={() => setAddStudentOpen(false)}
-        />
-      )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
-      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div
+        className="space-y-5"
+        style={{ animation: "var(--animate-fade-in-up)" }}
+      >
         {isLoading ? (
           <>
             <SkeletonPageHeader />
@@ -178,28 +195,33 @@ export default function StudentsPage() {
             <PageHeader
               title="Registrovani studenti"
               icon={<Users size={18} className="text-primary-600 mt-1" />}
-              subtitle={search ? `${filtered.length} rezultata na trenutnoj strani` : `${total} studenata ukupno`}
+              subtitle={
+                search
+                  ? `${filtered.length} rezultata na trenutnoj strani`
+                  : `${total} studenata ukupno`
+              }
               action={
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <div className="flex flex-wrap justify-center sm:justify-start gap-2">
-                     <Button
+                    <Button
                       variant="primary"
                       onClick={() => setAddStudentOpen(true)}
                       icon={<UserPlus size={15} />}
-                      className="flex-1 sm:flex-initial"  
+                      className="flex-1 sm:flex-initial"
                     >
-                      Dodavanje&nbsp;studenta
+                      Novi&nbsp;student
                     </Button>
                     <Button
                       variant="secondary"
-                      onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                      onClick={() =>
+                        qc.invalidateQueries({ queryKey: qk.students() })
+                      }
                       loading={isFetching}
                       icon={<Refresh size={15} />}
-                      className="flex-1 sm:flex-initial"  
+                      className="flex-1 sm:flex-initial"
                     >
                       Osvežavanje&nbsp;liste
                     </Button>
-                   
                   </div>
                   <SearchInput
                     value={search}
@@ -209,8 +231,15 @@ export default function StudentsPage() {
                   />
                 </div>
               }
-
             />
+
+            {addStudentOpen && (
+              <AddStudentModal
+                saving={createStudent.isPending}
+                onSave={handleAddStudent}
+                onCancel={() => setAddStudentOpen(false)}
+              />
+            )}
 
             {filtered.length === 0 ? (
               <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
@@ -218,7 +247,11 @@ export default function StudentsPage() {
               <div key={page} className="animate-fade-in-up">
                 <StudentTable
                   students={filtered}
-                  resetting={resetPassword.isPending ? confirmStudent?.id ?? null : null}
+                  resetting={
+                    resetPassword.isPending
+                      ? (confirmStudent?.id ?? null)
+                      : null
+                  }
                   onResetRequest={setConfirmStudent}
                   onEditRequest={setEditStudent}
                   page={page}
