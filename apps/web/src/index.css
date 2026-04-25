@@ -1080,6 +1080,20 @@ html.dark #mobileMenu a[style*="gradient"] {
   color: var(--dm-teal-bright) !important;
 }
 
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ── Dashboard stat card dark mode ── */
 html.dark .stat-card {
   background-color: var(--dm-raised) !important;
