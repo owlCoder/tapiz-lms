@@ -1,12 +1,9 @@
 // Auto-dismissing notification banner for success/error feedback.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, X } from "../../icons";
 
-// Inject toast-specific CSS once — bypasses the index.css !important overrides
-// that remap bg-primary-* to light colors in dark mode (unreadable with white text).
-// Light: primary-700 = #0e4c8a (dark navy, white text ✓)
-// Dark:  deep navy surface #0e1f3a with sky-blue accent border, white text ✓
-// Error: red-600 = #dc2626 both themes ✓
+// (style injection remains unchanged)
 const TOAST_STYLE = `
   .tapiz-toast-ok {
     background-color: #0e4c8a !important;
@@ -55,7 +52,9 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
   const startRef = useRef<number | null>(null);
   const rafRef   = useRef<number | null>(null);
 
-  useEffect(() => { injectStyle(); }, []);
+  useEffect(() => {
+    injectStyle();
+  }, []);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true));
@@ -80,9 +79,9 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
   const toastCls = ok ? "tapiz-toast-ok" : "tapiz-toast-err";
   const barCls   = ok ? "tapiz-toast-bar-ok" : "tapiz-toast-bar-err";
 
-  return (
+  const toastElement = (
     <div className="fixed z-60 flex justify-center sm:justify-end pointer-events-none
-                    bottom-5 left-4 right-4
+                    bottom-4 left-4 right-4
                     sm:bottom-auto sm:top-5 sm:left-auto sm:right-5">
       <div
         className={`${toastCls} ${transform}
@@ -96,9 +95,7 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
         >
           {ok ? <Check size={12} /> : <X size={12} />}
         </span>
-
         <span className="flex-1 leading-snug">{message}</span>
-
         <div
           className={`${barCls} absolute bottom-0 left-0 h-0.75 rounded-b-xl transition-none`}
           style={{ width: `${progress}%` }}
@@ -106,4 +103,6 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
       </div>
     </div>
   );
+
+  return createPortal(toastElement, document.body);
 }
