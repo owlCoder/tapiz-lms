@@ -164,7 +164,7 @@ export default function StudentsPage() {
               .
             </>
           }
-          confirmLabel="Potvrdi reset"
+          confirmLabel="Potvrdi"
           loading={resetPassword.isPending}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}

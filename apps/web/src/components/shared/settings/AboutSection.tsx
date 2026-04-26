@@ -9,9 +9,35 @@ export function AboutSection() {
           {/* header remains same */}
 
           {/* ────────────────────────────────────────────────────────── */}
-          {/* NEW: Version 4.0.1 – Najnovije */}
+          {/* NEW: Version 5.0.3 – Najnovije */}
           {/* ────────────────────────────────────────────────────────── */}
-          <ReleaseBlock badge="Najnovije" version="v4.0.1" date="19. april 2026.">
+          <ReleaseBlock badge="Najnovije" version="v5.0.3" date="26. april 2026.">
+            <li>
+              <strong>Moderni izbornik tema</strong> – Dodata opcija „Sistemska tema“ koja automatski prati podešavanja vašeg uređaja (svetlo/tamno). Izgled teme sada je pregledniji sa minijaturama koje prikazuju sidebar i sadržaj.
+            </li>
+            <li>
+              <strong>Redizajn liste formi</strong> – Forme se sada prikazuju u responzivnoj mreži (1 kolona na mobilnom, 3 kolone na desktopu), što olakšava pregled i upravljanje.
+            </li>
+            <li>
+              <strong>Kreiranje forme direktno ispod zaglavlja</strong> – Nova forma se otvara inline (bez odlaska na posebnu stranicu), a dugme za zatvaranje menja se u „Zatvori“. Uređivanje forme i dalje koristi poseban prikaz.
+            </li>
+            <li>
+              <strong>Poboljšan modal sa opcionim X dugmetom</strong> – Komponenta <code>BaseModal</code> sada podržava prop <code>xShown</code> za kontrolu prikaza ikone za zatvaranje.
+            </li>
+            <li>
+              <strong>Unapređenje panela za prisustvo po terminima</strong> – Dodat skeleton loader tokom učitavanja (umesto prethodnog spinnera) i bolji raspored filtera na mobilnim uređajima (datum i termin u istom redu kao dve kolone).
+            </li>
+            <li>
+              <strong>Grafikon trenda odziva smanjene visine na desktopu</strong> – Kako bi bolje stao na ekran, visina je smanjena sa 128px na 96px za veće ekrane.
+            </li>
+            <li>
+              <strong>Ispravka prikaza ikone za odjavu u skupijenom sidebaru</strong> – Dugme za odjavu sada se nalazi ispod avatar korisnika, a ne pored njega.
+            </li>
+            <li>
+              <strong>Poboljšana tamna tema</strong> – Sitne korekcije kontrasta i boja za bolju čitljivost.
+            </li>
+          </ReleaseBlock>
+          <ReleaseBlock version="v4.0.1" date="19. april 2026.">
             <li>
               <strong>Filtriranje statistika po tipu termina</strong> – Na stranici <em>Statistike i izveštaji</em> sada možete odabrati željeni tip termina (Predavanja, Vežbe, Laboratorije) i svi grafikoni, tabele i KPI kartice će se automatski prilagoditi.
             </li>
