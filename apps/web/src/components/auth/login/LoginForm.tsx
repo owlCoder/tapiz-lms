@@ -34,15 +34,19 @@ export default function LoginForm({
 
       {import.meta.env.VITE_DEV_ENV === "true" && (
         <div
-          className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800"
+          className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800"
           style={{ animation: "var(--animate-scale-in)" }}
         >
-          <div className="pt-0.5 shrink-0"><Alert size={15} className="text-amber-500" /></div>
+          <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
           <div>
             <p className="font-semibold">Testno okruženje</p>
-            <p className="text-amber-700 text-xs mt-0.5">
-              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni.
+            <p className="text-primary-700 text-xs mt-0.5">
+              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne utiču na produkciono okruženje.
             </p>
+            <p className="text-primary-700 text-xs mt-2">
+              Ako ste ovde greškom, pređite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
+            </p>
+
             <br />
             <h3 className="font-medium">Test login</h3>
             email: <span className="font-mono">assistant@example.com</span><br />

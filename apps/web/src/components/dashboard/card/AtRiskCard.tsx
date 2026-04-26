@@ -42,7 +42,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
               Studenti u riziku
             </h3>
             <p className="text-xs text-primary-600 mt-0.5">
-              {monthlyAvg !== null && ` · Prosek prisustva: ${monthlyAvg}%`}
+              {monthlyAvg !== null && `Prosek prisustva: ${monthlyAvg}%`}
             </p>
           </div>
         </div>
