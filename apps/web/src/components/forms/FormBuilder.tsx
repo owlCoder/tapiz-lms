@@ -1,11 +1,10 @@
 // Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
-import { PageHeader } from "../shared/PageHeader";
 import { Button } from "../ui/forms/Button";
-import * as Icon from "../icons";
 import { Form } from "../../models/forms/Form";
 import { FormQuestion } from "../../models/forms/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
+import { Alert, Check, Edit, Plus, X } from "../icons";
 
 interface Props {
   initialForm?: Form;
@@ -19,14 +18,14 @@ interface Props {
 }
 
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
-  const [title, setTitle]             = useState(initialForm?.title ?? "");
+  const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
-  const [publicToken]                 = useState(initialForm?.publicToken ?? "");
-  const [questions, setQuestions]     = useState<FormQuestion[]>(
+  const [publicToken] = useState(initialForm?.publicToken ?? "");
+  const [questions, setQuestions] = useState<FormQuestion[]>(
     initialForm?.questions?.map((q) => ({ ...q, options: q.options ?? [] })) ?? [],
   );
   const [saving, setSaving] = useState(false);
-  const [error, setError]   = useState("");
+  const [error, setError] = useState("");
 
   const addQuestion = () =>
     setQuestions((q) => [...q, { label: "", type: "text", required: false, options: [] }]);
@@ -45,7 +44,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
     setQuestions(next);
   };
 
-  const addOption    = (idx: number) => updateQ(idx, { options: [...(questions[idx].options ?? []), ""] });
+  const addOption = (idx: number) => updateQ(idx, { options: [...(questions[idx].options ?? []), ""] });
   const updateOption = (qIdx: number, oIdx: number, val: string) => {
     const opts = [...(questions[qIdx].options ?? [])]; opts[oIdx] = val;
     updateQ(qIdx, { options: opts });
@@ -59,7 +58,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
     if (!title.trim()) { setError("Naslov je obavezan"); return; }
     if (questions.some((q) => !q.label.trim())) { setError("Svako pitanje mora imati tekst"); return; }
     const invalid = questions.find(
-      (q) => ["select","radio","checkbox"].includes(q.type) && (!q.options || q.options.length === 0),
+      (q) => ["select", "radio", "checkbox"].includes(q.type) && (!q.options || q.options.length === 0),
     );
     if (invalid) { setError("Pitanje koje koristi opcije mora imati bar jednu opciju."); return; }
     setError(""); setSaving(true);
@@ -77,22 +76,25 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title={initialForm ? "Uredi formu" : "Nova forma"}
-        subtitle="Dodajte pitanja i podelite javni link"
-        action={
-          <div className="flex gap-2">
-            <Button variant="secondary" icon={<Icon.X size={14} />} onClick={onCancel}>Odustani</Button>
-            <Button variant="primary" icon={<Icon.Check size={14} />} onClick={handleSave} loading={saving}>
-              {saving ? "Čuvanje..." : "Čuvanje forme"}
-            </Button>
-          </div>
-        }
-      />
+      {/* Header with icon, title, and subtitle */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+          {initialForm ? <Edit size={18} className="text-primary-600" /> :
+            <Plus size={18} className="text-primary-600" />}
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">
+            {initialForm ? "Uređivanje forme" : "Nova forma"}
+          </h3>
+          <p className="text-xs text-primary-600 mt-0.5">
+            Dodajte pitanja i podelite javni link
+          </p>
+        </div>
+      </div>
 
       {error && (
         <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
-          <Icon.Alert size={15} className="shrink-0 mt-0.5" /> {error}
+          <Alert size={15} className="shrink-0 mt-0.5" /> {error}
         </div>
       )}
 
@@ -129,8 +131,16 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
         <button onClick={addQuestion}
           className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50/50 rounded-2xl text-sm text-gray-400 hover:text-primary-600 transition-all">
-          <Icon.Plus size={16} />Dodaj pitanje
+          <Plus size={16} />Dodavanje pitanja
         </button>
+
+        <div className="flex gap-2 mt-5 justify-start">
+          <Button variant="primary" className="w-1/2 sm:w-auto" icon={<Check size={16} />} onClick={handleSave} loading={saving}>
+            {saving ? "Čuvanje..." : "Čuvanje forme"}
+          </Button>
+          <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
+
+        </div>
       </div>
     </div>
   );

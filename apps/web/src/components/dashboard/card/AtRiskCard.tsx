@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from "react";
 import { AtRiskStudent } from "../../../types/StatsRow";
 import { CheckCircle, Alert } from "../../icons";
 import { Pagination } from "../../shared/Pagination";
-import { SectionTitle } from "../../shared/SectionTitle";
 
 const AT_RISK_PAGE_SIZE = 6;
 
@@ -33,19 +32,27 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
   return (
     <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}>
       <div className="flex items-center justify-between mb-1">
-        <div className="flex items-center gap-2">
-          <Alert size={16} className="text-primary-600" />
-          <SectionTitle>Studenti u riziku</SectionTitle>
+        {/* Header with icon, title, and subtitle */}
+        <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+            <Alert size={18} className="text-primary-600" />
+          </div>
+          <div>
+            <h3 className="text-base font-semibold text-gray-900">
+              Studenti u riziku
+            </h3>
+            <p className="text-xs text-primary-600 mt-0.5">
+              {monthlyAvg !== null && `Prosek prisustva: ${monthlyAvg}%`}
+            </p>
+          </div>
         </div>
         {students.length > 0 && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-600">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-500/70 text-white">
             {students.length} studenata
           </span>
         )}
       </div>
-      <p className="text-xs text-primary-600 mb-3">
-        Ispod praga prisustva u mesečnom izveštaju{monthlyAvg !== null && ` · Prosek prisustva: ${monthlyAvg}%`}
-      </p>
+
 
       {subjectOptions.length > 1 && (
         <div className="mb-4">
@@ -76,7 +83,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
             {paginatedStudents.map((s, i) => (
               <div
                 key={`${s.studentId}-${s.subjectName}`}
-                className="p-3 rounded-xl bg-red-50 border border-red-100 space-y-1.5"
+                className="p-3 rounded-xl bg-primary-50/5 border border-primary-200 space-y-1.5"
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${i * 50}ms` }}
               >
                 <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
@@ -85,7 +92,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
                   <span className="text-[11px] text-gray-600">{s.attended}/{s.totalSessions} term.</span>
                   <span className="text-sm font-bold text-red-600">{Math.round(s.attendancePct)}%</span>
                 </div>
-                <p className="text-[9px] text-gray-400">još {s.remainingAllowed < 0 ? 0 : s.remainingAllowed} dozvoljeno</p>
+                <p className="text-[9px] text-primary-600">još {s.remainingAllowed < 0 ? 0 : s.remainingAllowed} dozvoljeno</p>
               </div>
             ))}
           </div>

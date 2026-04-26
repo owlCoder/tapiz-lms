@@ -1,12 +1,11 @@
 // Grid of FormCard components with an empty state.
 import { useState } from "react";
-import { PageHeader } from "../shared/PageHeader";
 import { Button } from "../ui/forms/Button";
 import { SkeletonCard, SkeletonPageHeader } from "../ui/feedback/Skeleton";
-import * as Icon from "../icons";
 import { Form } from "../../models/forms/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
+import { FormIcon, Plus } from "../icons";
 
 interface FormListProps {
   forms: Form[];
@@ -44,8 +43,8 @@ export function FormList({
     return (
       <div className="space-y-5">
         <SkeletonPageHeader />
-        <div className="space-y-3">
-          {[0, 1, 2].map((i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
             <SkeletonCard key={i} className="py-6" />
           ))}
         </div>
@@ -55,32 +54,21 @@ export function FormList({
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        icon={<Icon.FormIcon size={18} className="text-primary-600 mt-1" />}
-        title="Forme"
-        subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
-        action={
-          <Button variant="primary" icon={<Icon.Plus size={14} />} onClick={onNewForm}>
-            Nova forma
-          </Button>
-        }
-      />
-
       {forms.length === 0 ? (
         <div className="card text-center py-16">
           <div className="mb-3 opacity-30 flex justify-center">
-            <Icon.FormIcon size={44} />
+            <FormIcon size={44} />
           </div>
           <p className="text-sm font-medium">Nema formi</p>
           <p className="text-xs mt-1 mb-4">
             Kreirajte prvu formu da biste počeli da prikupljate odgovore.
           </p>
-          <Button variant="primary" icon={<Icon.Plus size={14} />} onClick={onNewForm}>
+          <Button variant="primary" icon={<Plus size={14} />} onClick={onNewForm}>
             Kreiranje forme
           </Button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {forms.map((form) => (
             <FormCard
               key={form.id}

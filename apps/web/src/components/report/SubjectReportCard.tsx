@@ -11,6 +11,7 @@ import { ChevronDown, Info, Alert, Check, Eye, Users } from "../icons";
 import { getPrimaryColor } from "../../utils/attendance";
 import { SectionTitle } from "../shared/SectionTitle";
 import { SessionType } from "../../constants/SessionTypes";
+import { EmptyState } from "../shared/EmptyState";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -23,7 +24,7 @@ function TrendMini({ report }: { report: SubjectReport }) {
   const data = {
     labels: report.sessionAttendance.map((s) => `T${s.sessionNumber}`),
     datasets: [{
-      label: "Odaziv (%)",
+      label: "Odziv (%)",
       data: report.sessionAttendance.map((s) => s.pct),
       backgroundColor: report.sessionAttendance.map((s) =>
         s.pct >= 50 ? getPrimaryColor(600) + "90" : "rgba(245,158,11,0.7)"
@@ -33,14 +34,17 @@ function TrendMini({ report }: { report: SubjectReport }) {
     }],
   };
   return (
-    <Bar data={data} options={{
-      responsive: true,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { min: 0, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { color: "rgba(148, 163, 184, 0.25)" } },
-        x: { ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { display: false } },
-      },
-    }} />
+    <div className="h-32 md:h-96">
+      <Bar data={data} options={{
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { color: "rgba(148, 163, 184, 0.25)" } },
+          x: { ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { display: false } },
+        },
+      }} />
+    </div>
   );
 }
 
@@ -143,18 +147,16 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
           <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
             <button
               onClick={() => setActiveTab("overview")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                activeTab === "overview" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-              }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "overview" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                }`}
             >
               <Eye size={14} />
               Pregled
             </button>
             <button
               onClick={() => setActiveTab("students")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                activeTab === "students" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-              }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "students" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                }`}
             >
               <Users size={14} />
               Rizični studenti
@@ -191,13 +193,18 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 ))}
               </div>
 
-              {filteredSessions.length > 0 && (
+              {filteredSessions.length > 0 ? (
                 <div>
                   <SectionTitle>Trend odziva po terminu</SectionTitle>
                   <p className="text-xs text-primary-600 mb-4">Preko ≥ 50% odziva - zelena oznaka, ispod 50% žuta oznaka</p>
                   <TrendMini report={report} />
                 </div>
-              )}
+              )
+                :
+                <>
+                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za odabrani  predmet" />
+                </>
+              }
 
               {lowestFiltered.length > 0 && (
                 <div>

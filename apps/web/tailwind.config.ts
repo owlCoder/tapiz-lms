@@ -52,20 +52,20 @@ const config: Config = {
   },
   plugins: [
     plugin(({ addBase, addComponents }) => {
-      // Primary palette CSS variables
+      // Primary palette – Prussian Navy (cool marine blue)
       addBase({
         ":root": {
-          "--color-primary-50":  "#faf7f2",
-          "--color-primary-100": "#f0e8d8",
-          "--color-primary-200": "#ddd0b0",
-          "--color-primary-300": "#c8b888",
-          "--color-primary-400": "#c0a870",
-          "--color-primary-500": "#a08040",
-          "--color-primary-600": "#7a5e28",
-          "--color-primary-700": "#603e18",
-          "--color-primary-800": "#503c14",
-          "--color-primary-900": "#38280c",
-          "--color-primary-950": "#200e04",
+          "--color-primary-50":  "#f0f7ff",
+          "--color-primary-100": "#daeeff",
+          "--color-primary-200": "#aed8ff",
+          "--color-primary-300": "#70b8ff",
+          "--color-primary-400": "#3292f8",
+          "--color-primary-500": "#0e72e8",
+          "--color-primary-600": "#0857cb",
+          "--color-primary-700": "#0e4c8a",
+          "--color-primary-800": "#0d3d6e",
+          "--color-primary-900": "#0c3159",
+          "--color-primary-950": "#071a35",
         },
       });
 

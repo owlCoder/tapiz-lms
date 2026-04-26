@@ -4,22 +4,20 @@ import { DecorativeIllustration } from "../../../components/shared/DecorativeIll
 
 export default function LoginLeftPanel() {
   return (
-<div
-  className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
-    /* Light mode: darker, muted browns */
-    bg-[radial-gradient(ellipse_at_30%_40%,#8a6840,#6b4e28_50%,#4a3518_100%)]
-    /* Dark mode: near-black bronze, very subtle */
-    dark:bg-[radial-gradient(ellipse_at_30%_40%,#3a2818,#2a1c10_50%,#1a1108_100%)]"
->
-  {/* Animated gradient sweep – very subtle, almost invisible */}
-  <div
-    className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep
-      /* Light mode: barely visible warm sweep */
-      bg-[linear-gradient(125deg,transparent_0%,rgba(160,128,64,0.15)_50%,transparent_100%)]
-      /* Dark mode: minimal bronze reflection */
-      dark:bg-[linear-gradient(125deg,transparent_0%,rgba(201,159,110,0.1)_50%,transparent_100%)]"
-    style={{ backgroundSize: "200% 100%" }}
-  />
+    <div
+      className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
+        /* Light mode: deep Prussian navy gradient */
+        bg-[radial-gradient(ellipse_at_30%_40%,#1a4a7a,#0e3a5a_50%,#05253a_100%)]
+        /* Dark mode: near‑black navy with blue undertone */
+        dark:bg-[radial-gradient(ellipse_at_30%_40%,#0a1a2e,#051525_50%,#020c18_100%)]"
+    >
+      {/* Animated gradient sweep – subtle cool reflection */}
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep
+          bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.15)_50%,transparent_100%)]
+          dark:bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.1)_50%,transparent_100%)]"
+        style={{ backgroundSize: "200% 100%" }}
+      />
 
       {/* Grain texture overlay */}
       <div
@@ -29,10 +27,10 @@ export default function LoginLeftPanel() {
         }}
       />
 
-      {/* Floating orbs */}
+      {/* Floating orbs – using new primary palette */}
       <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-primary-400/20 blur-3xl animate-float-slow" />
-      <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-primary-300/15 blur-2xl animate-float-reverse" />
-      <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary-700/70 blur-2xl animate-pulse" />
+      <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-primary-300/20 blur-2xl animate-float-reverse" />
+      <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary-800/60 blur-2xl animate-pulse" />
       <div className="absolute bottom-20 right-20 w-48 h-48 rounded-full bg-primary-500/20 blur-3xl animate-float" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-primary-600/10 blur-3xl animate-spin-slow" />
 
@@ -73,7 +71,7 @@ export default function LoginLeftPanel() {
         </p>
 
         <div className="flex flex-wrap gap-2">
-          {["QR skeniranje", "Bodovne tabele", "Statistike uživo", "2FA sigurnost"].map((feature, idx) => (
+          {["QR skeniranje", "Bodovne tabele", "Statistike", "2FA sigurnost", "Centralizovani pristup"].map((feature, idx) => (
             <span
               key={idx}
               className="px-3 py-1 text-xs font-medium rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 transition-all duration-200 hover:bg-white/20 hover:scale-105"
@@ -102,7 +100,7 @@ export default function LoginLeftPanel() {
             </div>
             <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-linear-to-r from-primary-300 to-primary-100 rounded-full animate-progress-fill"
+                className="h-full bg-linear-to-r from-primary-400 to-primary-200 rounded-full animate-progress-fill"
                 style={{ width: "92%" }}
               />
             </div>
@@ -153,15 +151,6 @@ export default function LoginLeftPanel() {
                 </p>
               </div>
             </div>
-          ))}
-        </div>
-
-        <div className="flex gap-1.5 pt-3">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className={`w-1.5 h-1.5 rounded-full transition-all duration-700 ${i === 1 ? "bg-white w-4 shadow-glow" : "bg-gray-300"}`}
-            />
           ))}
         </div>
       </div>

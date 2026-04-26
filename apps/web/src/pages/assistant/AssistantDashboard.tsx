@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SectionTitle } from "../../components/shared/SectionTitle";
 import { DashboardSkeleton } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
@@ -14,7 +13,7 @@ import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCa
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
 import { DashKpi } from "../../components/dashboard/kpi/DashKpi";
 import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { User, Clock, Users, Book, Alert, Activity, Info } from "../../components/icons";
+import { User, Clock, Users, Book, Alert, Activity, Info, CalendarMonth, CalendarWeek } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
 import { AtRiskStudent } from "../../types/StatsRow";
 
@@ -95,8 +94,20 @@ export default function AssistantDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
           <AttendanceChart reports={weeklyReports} />
           <div className="card lg:col-span-2">
-            <SectionTitle>Predmeti po prisustvu</SectionTitle>
-            <p className="text-xs text-primary-600 mb-4">Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva</p>
+            {/* Header with icon, title, and subtitle */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+                <CalendarWeek size={18} className="text-primary-600" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-gray-900">
+                  Predmeti po prisustvu
+                </h3>
+                <p className="text-xs text-primary-600 mt-0.5">
+                  Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva
+                </p>
+              </div>
+            </div>
             {subjectsSorted.length === 0 ? (
               <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka o predmetima za ovaj period" />
             ) : (
@@ -107,7 +118,7 @@ export default function AssistantDashboard() {
                   subjectsSorted.map((s) => {
                     const p = Math.round(s.avgAttendancePct);
                     return (
-                      <div key={s.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
+                      <div key={s.subjectId} className="p-3 rounded-xl border bg-primary-50/5! border-primary-200 transition-all">
                         <div className="flex justify-between mb-2">
                           <div>
                             <p className="text-xs font-semibold text-gray-800 text-wrap">{s.subjectName}</p>
@@ -117,7 +128,7 @@ export default function AssistantDashboard() {
                         </div>
                         <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
                           <div
-                            className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`}
+                            className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500/70"}`}
                             style={{ width: `${p}%` }}
                           />
                         </div>
@@ -143,8 +154,20 @@ export default function AssistantDashboard() {
         {/* Monthly overview + Maintenance + Update check */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
           <div className="card lg:col-span-2">
-            <SectionTitle>Mesečni pregled predmeta</SectionTitle>
-            <p className="text-xs text-primary-600 mb-4">Statistike prisustva po predmetima za tekući mesec</p>
+            {/* Header with icon, title, and subtitle */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+                <CalendarMonth size={18} className="text-primary-600" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-gray-900">
+                  Mesečni pregled predmeta
+                </h3>
+                <p className="text-xs text-primary-600 mt-0.5">
+                  Prisustva po predmetima za tekući mesec
+                </p>
+              </div>
+            </div>
             {monthlyReports.length === 0 ? (
               <EmptyState message="Nema mesečnih podataka." />
             ) : (
@@ -152,7 +175,7 @@ export default function AssistantDashboard() {
                 {monthlyReports.map((r) => {
                   const p = Math.round(r.avgAttendancePct);
                   return (
-                    <div key={r.subjectId} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:border-primary-200 transition-all">
+                    <div key={r.subjectId} className="p-3 rounded-xl border bg-primary-50/5! border-primary-200 transition-all">
                       <div className="flex justify-between mb-2">
                         <div>
                           <p className="text-xs font-semibold text-gray-800 text-wrap">{r.subjectName}</p>
@@ -161,7 +184,7 @@ export default function AssistantDashboard() {
                         <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
-                        <div className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500"}`} style={{ width: `${p}%` }} />
+                        <div className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500/70"}`} style={{ width: `${p}%` }} />
                       </div>
                       <div className="flex justify-between text-[10px] text-gray-600">
                         <span>{r.enrolledCount} studenata</span>

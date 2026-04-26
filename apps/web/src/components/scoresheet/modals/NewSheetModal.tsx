@@ -22,14 +22,13 @@ export function NewSheetModal({ onClose, onCreate }: {
       isOpen
       onClose={onClose}
       title="Nova tabela"
+      subtitle="Kreiranje nove tabele sa kolonama"
       icon={<Plus size={18} className="text-primary-600" />}
-      showCloseButton
     >
       <div className="space-y-4">
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1">Naziv tabele</label>
           <input
-            autoFocus
             className="input-field"
             placeholder="npr. Kolokvijum 1"
             value={name}

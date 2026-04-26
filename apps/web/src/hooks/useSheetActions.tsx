@@ -40,10 +40,18 @@ export function useSheetActions(
   const [showTransfer, setShowTransfer] = useState(false);
   const [showHistory, setShowHistory]   = useState(false);
 
-  const handleRestoreVersion = useCallback((snapshot: SheetFull) => {
+  const handleRestoreVersion = useCallback(async (snapshot: SheetFull): Promise<void> => {
     if (!activeSheetId) return;
-    qc.setQueryData(qk.sheet(activeSheetId), snapshot);
-    showToast("Tabela je vraćena na izabranu verziju.", true);
+    try {
+      await scoreSheetService.restoreSnapshot(activeSheetId, snapshot);
+      // Invalidate so the grid re-fetches the fully restored state from the server.
+      await qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+      showToast("Tabela je vraćena na izabranu verziju.", true);
+    } catch {
+      // Fallback: update local cache so the user sees the result immediately.
+      qc.setQueryData(qk.sheet(activeSheetId), snapshot);
+      showToast("Tabela je vraćena (lokalno). Osvježite stranicu radi sinhronizacije.", true);
+    }
   }, [qc, activeSheetId, showToast]);
 
   const handleRenameCol = useCallback(async (id: number, name: string) => {

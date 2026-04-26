@@ -8,53 +8,64 @@ import { FormResponsesView } from "../../components/forms/FormResponsesView";
 import { formService } from "../../services/formService";
 import { Form } from "../../models/forms/Form";
 import { useToast } from "../../hooks/useToast";
+import { PageHeader } from "../../components/shared/PageHeader";
+import { FormIcon, Plus, X, ArrowLeft } from "../../components/icons";
+import { Button } from "../../components/ui/forms/Button";
 import { FormList } from "../../components/forms/FormList";
 
-type View = "list" | "builder" | "edit" | "responses";
+type View = "list" | "edit" | "responses";
 
 export default function FormsPage() {
   const qc = useQueryClient();
   const { data: forms = [], isLoading: loading } = useForms();
-  const [view, setView]               = useState<View>("list");
+  const [view, setView] = useState<View>("list");
   const [selectedForm, setSelectedForm] = useState<Form | null>(null);
+  const [showInlineBuilder, setShowInlineBuilder] = useState(false);
   const { showToast } = useToast();
 
-  const backToList = () => { setView("list"); setSelectedForm(null); };
+  const backToList = () => {
+    setView("list");
+    setSelectedForm(null);
+    setShowInlineBuilder(false);
+  };
 
-  if (view === "builder") {
+  // Helper to open new form builder (inline)
+  const openNewForm = () => {
+    setView("list");
+    setSelectedForm(null);
+    setShowInlineBuilder(true);
+  };
+
+  // Helper to close inline builder
+  const closeInlineBuilder = () => {
+    setShowInlineBuilder(false);
+  };
+
+  // Determine header action button
+  const getHeaderAction = () => {
+    if (view === "responses") return null; // No action needed in responses view (has its own back)
+    if (view === "edit") {
+      return (
+        <Button variant="secondary" icon={<ArrowLeft size={14} />} onClick={backToList}>
+          Nazad na forme
+        </Button>
+      );
+    }
+    if (showInlineBuilder) {
+      return (
+        <Button variant="secondary" icon={<X size={14} />} onClick={closeInlineBuilder}>
+          Zatvori
+        </Button>
+      );
+    }
     return (
-      <Layout wide>
-        <FormBuilder
-          onSave={async (data) => {
-            const res = await formService.create(data);
-            qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
-            qc.invalidateQueries({ queryKey: qk.forms() });
-            backToList();
-            showToast("Forma kreirana!", true);
-          }}
-          onCancel={backToList}
-        />
-      </Layout>
+      <Button variant="primary" icon={<Plus size={14} />} onClick={openNewForm}>
+        Nova forma
+      </Button>
     );
-  }
+  };
 
-  if (view === "edit" && selectedForm) {
-    return (
-      <Layout wide>
-        <FormBuilder
-          initialForm={selectedForm}
-          onSave={async (data) => {
-            await formService.update(selectedForm.id, data);
-            qc.invalidateQueries({ queryKey: qk.forms() });
-            backToList();
-            showToast("Forma ažurirana!", true);
-          }}
-          onCancel={backToList}
-        />
-      </Layout>
-    );
-  }
-
+  // Responses view (separate full page)
   if (view === "responses" && selectedForm) {
     return (
       <Layout wide>
@@ -63,42 +74,88 @@ export default function FormsPage() {
     );
   }
 
+  // Main list/edit view
   return (
     <Layout wide>
-      <FormList
-        forms={forms}
-        loading={loading}
-        onNewForm={() => setView("builder")}
-        onEditForm={async (form) => {
-          const res = await formService.get(form.id);
-          setSelectedForm(res.data);
-          setView("edit");
-        }}
-        onViewResponses={(form) => {
-          setSelectedForm(form);
-          setView("responses");
-        }}
-        onToggleActive={async (form) => {
-          try {
-            await formService.update(form.id, { isActive: !form.isActive });
-            qc.setQueryData<Form[]>(qk.forms(), (prev) =>
-              prev?.map((f) => f.id === form.id ? { ...f, isActive: !f.isActive } : f),
-            );
-            showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
-          } catch {
-            showToast("Greška", false);
-          }
-        }}
-        onDeleteForm={async (id) => {
-          try {
-            await formService.delete(id);
-            qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
-            showToast("Forma obrisana", true);
-          } catch {
-            showToast("Greška pri brisanju", false);
-          }
-        }}
-      />
+      <div className="space-y-4">
+        <PageHeader
+          icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
+          title="Forme"
+          subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
+          action={getHeaderAction()}
+        />
+
+        {/* Edit mode (inline, but hides list and builder) */}
+        {view === "edit" && selectedForm && (
+          <div className="card border-2 border-primary-200 p-4">
+            <FormBuilder
+              initialForm={selectedForm}
+              onSave={async (data) => {
+                await formService.update(selectedForm.id, data);
+                qc.invalidateQueries({ queryKey: qk.forms() });
+                backToList();
+                showToast("Forma ažurirana!", true);
+              }}
+              onCancel={backToList}
+            />
+          </div>
+        )}
+
+        {/* New form builder (inline, above list) */}
+        {showInlineBuilder && (
+          <div className="card border-2 border-primary-200 p-4">
+            <FormBuilder
+              onSave={async (data) => {
+                const res = await formService.create(data);
+                qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
+                qc.invalidateQueries({ queryKey: qk.forms() });
+                setShowInlineBuilder(false);
+                showToast("Forma kreirana!", true);
+              }}
+              onCancel={() => setShowInlineBuilder(false)}
+            />
+          </div>
+        )}
+
+        {/* List of forms – only visible when not in edit mode */}
+        {view === "list" && (
+          <FormList
+            forms={forms}
+            loading={loading}
+            onNewForm={openNewForm}
+            onEditForm={async (form) => {
+              const res = await formService.get(form.id);
+              setSelectedForm(res.data);
+              setView("edit");
+              setShowInlineBuilder(false);
+            }}
+            onViewResponses={(form) => {
+              setSelectedForm(form);
+              setView("responses");
+            }}
+            onToggleActive={async (form) => {
+              try {
+                await formService.update(form.id, { isActive: !form.isActive });
+                qc.setQueryData<Form[]>(qk.forms(), (prev) =>
+                  prev?.map((f) => f.id === form.id ? { ...f, isActive: !f.isActive } : f),
+                );
+                showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
+              } catch {
+                showToast("Greška", false);
+              }
+            }}
+            onDeleteForm={async (id) => {
+              try {
+                await formService.delete(id);
+                qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
+                showToast("Forma obrisana", true);
+              } catch {
+                showToast("Greška pri brisanju", false);
+              }
+            }}
+          />
+        )}
+      </div>
     </Layout>
   );
 }

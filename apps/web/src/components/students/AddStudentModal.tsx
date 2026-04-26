@@ -234,7 +234,6 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               placeholder="Jovanović"
               value={form.lastName}
               onChange={(e) => setField("lastName", e.target.value)}
-              autoFocus
             />
           </div>
           <div>

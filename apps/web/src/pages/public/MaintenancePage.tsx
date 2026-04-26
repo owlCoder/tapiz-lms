@@ -53,13 +53,13 @@ export default function MaintenancePage() {
 
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
+      className="fixed inset-0 flex flex-col items-center justify-center px-6 text-center overflow-hidden"
       style={{ background: "linear-gradient(135deg, var(--color-primary-900,#1e1b4b) 0%, var(--color-primary-700,#4338ca) 100%)" }}
     >
         <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-10 bg-white -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-10 bg-white translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
-      <div className="relative z-10 max-w-md w-full space-y-6" style={{ animation: "var(--animate-fade-in-up,fadeIn 0.4s ease)" }}>
+      <div className="relative z-10 w-full max-w-md flex flex-col items-center gap-4" style={{ animation: "var(--animate-fade-in-up,fadeIn 0.4s ease)" }}>
         <div className="flex justify-center">
           <div className="track">
             <div className="pulse-line" />
@@ -72,7 +72,7 @@ export default function MaintenancePage() {
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold text-white">Nadogradnja Tapiz sistema</h1>
+          <h1 className="text-2xl font-bold text-white leading-tight">Nadogradnja Tapiz sistema</h1>
           <p className="text-white/70 text-sm mt-2 leading-relaxed text-justify">
             Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje, povremeno se dogodi da je obim nadogradnje značajan pa je potrebno ponovo pokrenuti mikroservise.
             <br/><br/>
