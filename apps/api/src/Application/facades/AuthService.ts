@@ -77,12 +77,12 @@ export class AuthServiceFacade implements IAuthService {
   }
 
   async requestPasswordReset(email: string): Promise<Result<void>> {
-    // Pokušaj student — ako email ne postoji tamo, probaj assistant
-    // Oba vraćaju Ok(undefined) silently ako nema korisnika, pa koristimo Valkey
-    // zapis koji će potvrditi koji role je u pitanju pri confirm koraku.
-    // Ovde pozivamo oba — jedan će naći email, drugi neće, oba su sigurna (silent).
-    await this.studentAccountService.requestPasswordReset(email);
-    await this.assistantAccountService.requestPasswordReset(email);
+    // Run both lookups in parallel — one will find the email, the other won't.
+    // Both are silent (return Ok silently if email not found) so running together is safe.
+    await Promise.all([
+      this.studentAccountService.requestPasswordReset(email),
+      this.assistantAccountService.requestPasswordReset(email),
+    ]);
     return { ok: true, value: undefined };
   }
 

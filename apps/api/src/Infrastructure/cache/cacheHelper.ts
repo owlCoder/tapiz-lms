@@ -33,7 +33,13 @@ export async function invalidate(key: string): Promise<void> {
 export async function invalidatePattern(pattern: string): Promise<void> {
   const redis = getValkeyClient();
   try {
-    const keys = await redis.keys(pattern);
-    if (keys.length) await redis.del(...keys);
+    let cursor = "0";
+    const collected: string[] = [];
+    do {
+      const [next, keys] = await redis.scan(cursor, "MATCH", pattern, "COUNT", 100);
+      cursor = next;
+      collected.push(...keys);
+    } while (cursor !== "0");
+    if (collected.length) await redis.del(...collected);
   } catch {}
 }
