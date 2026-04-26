@@ -13,10 +13,10 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
   return (
     <div className="p-2">
       <Button
-        variant="success"
+        variant="primary"
         onClick={onAddAll}
         disabled={isLoading}
-        className="flex items-center gap-1.5 text-xs font-medium  px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+        className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
         {isLoading
           ? <span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" />

@@ -143,7 +143,7 @@ export default function SubjectsPage() {
       )}
       {confirmActivate && (
         <ConfirmDialog
-          icon={<Info className="text-emerald-800" size={20} />}
+          icon={<Info className="text-primary-600" size={20} />}
           title="Aktiviranje predmeta"
           description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> će biti ponovo aktiviran.</>}
           confirmLabel="Aktiviranje"

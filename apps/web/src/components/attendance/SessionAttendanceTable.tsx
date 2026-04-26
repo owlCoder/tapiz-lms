@@ -1,6 +1,6 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
-import { Info, Calendar, Trash } from "../icons";
+import { Info, Trash, User } from "../icons";
 import type { Attendance } from "../../models/attendance/Attendance";
 import { SessionType } from "../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
@@ -178,7 +178,7 @@ export const AttendanceTable = memo(function AttendanceTable({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center">
-                  <Calendar size={14} className="text-primary-600" />
+                  <User size={14} className="text-primary-600" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900">

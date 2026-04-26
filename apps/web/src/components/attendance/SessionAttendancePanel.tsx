@@ -184,23 +184,26 @@ export function SessionAttendancePanel({
 
           <SearchInput value={search} onChange={handleSearchChange} />
 
-          <div className="border border-gray-100 rounded-lg divide-y divide-primary-50">
+          <>
             {activeTab === "prisutni" ? (
               paginatedPresent.length === 0 ? (
                 <p className="text-sm text-gray-400 text-center py-6">Nema prisutnih studenata.</p>
               ) : (
                 <>
-                  <div className="divide-y divide-primary-50">
+                  <div className="border border-gray-100 rounded-xl overflow-hidden">
                     {paginatedPresent.map((student) => {
                       const attendance = getAttendanceForStudent(student.id);
                       return (
-                        <PresentStudentItem
-                          key={student.id}
-                          student={student}
-                          attendance={attendance}
-                          onDelete={handleDelete}
-                          isLoading={loadingId === attendance?.id}
-                        />
+                        <>
+                          <PresentStudentItem
+                            key={student.id}
+                            student={student}
+                            attendance={attendance}
+                            onDelete={handleDelete}
+                            isLoading={loadingId === attendance?.id}
+                          />
+                          <hr className="border-b border-primary-200/30" />
+                        </>
                       );
                     })}
                   </div>
@@ -226,15 +229,18 @@ export function SessionAttendancePanel({
                   <p className="text-sm text-gray-400 text-center py-6">Svi studenti su prisutni.</p>
                 ) : (
                   <>
-                    <div className="divide-y divide-primary-50">
+                    <div className="border border-gray-100 rounded-xl overflow-hidden">
                       {paginatedAbsent.map((student) => (
-                        <AbsentStudentItem
-                          key={student.id}
-                          student={student}
-                          onAdd={handleAdd}
-                          isLoading={loadingId === student.id}
-                          disabled={bulkLoading}
-                        />
+                        <>
+                          <AbsentStudentItem
+                            key={student.id}
+                            student={student}
+                            onAdd={handleAdd}
+                            isLoading={loadingId === student.id}
+                            disabled={bulkLoading}
+                          />
+                          <hr className="border-b border-primary-200/30" />
+                        </>
                       ))}
                     </div>
                     {absentTotalPages > 1 && (
@@ -250,7 +256,7 @@ export function SessionAttendancePanel({
                 )}
               </>
             )}
-          </div>
+          </>
         </>
       )}
     </div>

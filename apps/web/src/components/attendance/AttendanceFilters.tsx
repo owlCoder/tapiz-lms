@@ -36,7 +36,7 @@ export function AttendanceFilters({
   return (
     <div className="flex flex-col gap-3">
       {/* Responsive row: stacks on mobile, row on desktop */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 gap-y-4">
         {/* Search – full width on mobile, fixed width on desktop */}
         <div className="relative w-full sm:w-64">
           <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
