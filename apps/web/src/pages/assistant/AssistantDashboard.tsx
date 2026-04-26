@@ -164,7 +164,7 @@ export default function AssistantDashboard() {
                   Mesečni pregled predmeta
                 </h3>
                 <p className="text-xs text-primary-600 mt-0.5">
-                  Statistike prisustva po predmetima za tekući mesec
+                  Prisustva po predmetima za tekući mesec
                 </p>
               </div>
             </div>
