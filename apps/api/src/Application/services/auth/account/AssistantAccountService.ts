@@ -63,11 +63,12 @@ export class AssistantAccountService implements IAssistantAccountService {
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    // Delete the token immediately after reading — before any further async work —
-    // so that concurrent requests cannot reuse the same link.
-    await valkey.del(`pwd-reset:${token}`);
     const { email, role } = JSON.parse(raw) as { email: string; role: string };
+    // Check role BEFORE deleting — if this token belongs to another role,
+    // return silently so the facade can pass it to the correct service.
     if (role !== "assistant") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    // Only delete once we know this service owns the token.
+    await valkey.del(`pwd-reset:${token}`);
     const assistantResult = await this.assistantRepo.findByEmail(email);
     if (!assistantResult.ok) return assistantResult;
     if (!assistantResult.value) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
