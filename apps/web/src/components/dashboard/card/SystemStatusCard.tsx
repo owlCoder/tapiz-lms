@@ -48,13 +48,20 @@ export function SystemStatusCard() {
       className="card space-y-4"
       style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Activity size={16} className="text-primary-600" />
-          <h3 className="text-sm font-semibold text-gray-800">Status sistema</h3>
+      {/* Header with icon, title, and subtitle */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+          <Activity size={18} className="text-primary-600" />
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">
+            Status sistema
+          </h3>
+          <p className="text-xs text-primary-600 mt-0.5">
+            Pregled statusa Tapiz mikroservisa i cloud infrastrukture
+          </p>
         </div>
       </div>
-      <p className="text-xs text-primary-600 -mt-2">Pregled statusa Tapiz mikroservisa i cloud infrastrukture</p>
 
       {isLoading ? (
         // ========== SKELETON LOADING STATE ==========
@@ -97,13 +104,13 @@ export function SystemStatusCard() {
       ) : (
         // ========== ACTUAL DATA STATE ==========
         <>
-          <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-primary-50 border-primary-100" : "bg-amber-50 border-amber-100"}`}>
-            {ok ? <CheckCircle size={14} className="text-primary-600" /> : <Alert size={14} className="text-amber-600" />}
+          <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-100"}`}>
+            {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
             <div className="flex-1">
-              <p className={`text-xs font-semibold ${ok ? "text-primary-700" : "text-amber-700"}`}>
+              <p className={`text-xs font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}`}>
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
               </p>
-              <p className="text-[10px] text-primary-600 mt-0.5">
+              <p className="text-[10px] text-emerald-600 mt-0.5">
                 {health.service} · {health.environment} · v{health.version} · Podaci ažurirani u {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
               </p>
             </div>
@@ -113,7 +120,7 @@ export function SystemStatusCard() {
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1">
               <div className="flex items-center gap-1.5">
                 <Database size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">Baza podataka</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Baza podataka</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-primary-500" : "bg-red-500/70"}`} />
@@ -121,38 +128,38 @@ export function SystemStatusCard() {
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
               </div>
-              <p className="text-[10px] text-primary-500">PostgreSQL v17.9</p>
+              <p className="text-[10px] text-gray-600">PostgreSQL v17.9</p>
               {health.database.latency_ms !== null && (
-                <p className="text-[10px] text-primary-500 font-mono">{health.database.latency_ms} ms latencija</p>
+                <p className="text-[10px] text-gray-600 font-mono">{health.database.latency_ms} ms latencija</p>
               )}
               {health.database.pool.total > 0 && (
-                <p className="text-[10px] text-primary-500">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
+                <p className="text-[10px] text-gray-600">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
               )}
             </div>
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1">
               <div className="flex items-center gap-1.5">
                 <Clock size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">Uptime</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Uptime</span>
               </div>
               <p className="text-xs font-semibold text-gray-700 font-mono">{formatUptime(health.uptime)}</p>
-              <p className="text-[10px] text-primary-500">Node {health.node.version}</p>
-              <p className="text-[10px] text-primary-500">{health.node.platform}/{health.node.arch}</p>
+              <p className="text-[10px] text-gray-600">Node {health.node.version}</p>
+              <p className="text-[10px] text-gray-600">{health.node.platform}/{health.node.arch}</p>
             </div>
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <HardDrive size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">Heap memorija</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Heap memorija</span>
               </div>
               <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
                 <div className={`h-full rounded-full transition-all duration-500 ${memPct > 80 ? "bg-red-500/70" : memPct > 60 ? "bg-amber-400" : "bg-primary-400"}`} style={{ width: `${memPct}%` }} />
               </div>
-              <p className="text-[10px] text-primary-500 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
-              <p className="text-[10px] text-primary-500">RSS: {health.memory.rss_mb} MB</p>
+              <p className="text-[10px] text-gray-600 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
+              <p className="text-[10px] text-gray-600">RSS: {health.memory.rss_mb} MB</p>
             </div>
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Cpu size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">CPU / Sistem</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">CPU / Sistem</span>
               </div>
               <p className={`text-xs font-semibold font-mono ${cpuLoad > 2 ? "text-red-600" : cpuLoad > 1 ? "text-amber-600" : "text-primary-600"}`}>
                 {cpuLoad.toFixed(2)} load (1m)
@@ -160,28 +167,28 @@ export function SystemStatusCard() {
               <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
                 <div className={`h-full rounded-full transition-all duration-500 ${sysPct > 80 ? "bg-red-500/70" : sysPct > 60 ? "bg-amber-400" : "bg-primary-400"}`} style={{ width: `${sysPct}%` }} />
               </div>
-              <p className="text-[10px] text-primary-500">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
+              <p className="text-[10px] text-gray-600">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
             </div>
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Server size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">API verzija</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">API verzija</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-primary-500" : "bg-red-500/70"}`} />
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-gray-600" : "bg-red-500/70"}`} />
                 <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
               </div>
-              <p className="text-[10px] text-primary-500">{sysPct + 5} ms latencija</p>
+              <p className="text-[10px] text-gray-600">{sysPct + 5} ms latencija</p>
             </div>
             <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <Activity size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-primary-500 uppercase tracking-wide">Tapiz Infrastructure</span>
+                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Tapiz Infrastructure</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-primary-500" : "bg-red-500/70"}`} />
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-gray-600" : "bg-red-500/70"}`} />
                 <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
                   {dbOk ? "Povezano" : health.database.status}
                 </p>

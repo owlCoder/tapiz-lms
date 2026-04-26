@@ -69,7 +69,7 @@ export function AssistantPanel({
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl"
+              className="flex items-center justify-between py-2 px-3 bg-primary-50/5! rounded-xl"
             >
               <div className="flex items-center gap-3">
                 <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
@@ -87,7 +87,7 @@ export function AssistantPanel({
           {assistants.map((a) => (
             <div
               key={a.id}
-              className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-xl"
+              className="flex items-center justify-between py-2 px-3 bg-primary-100/10 border border-primary-100 rounded-xl"
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
@@ -111,10 +111,11 @@ export function AssistantPanel({
                 ) : isOwner ? (
                   <Button
                     variant="danger"
+                    className="bg-red-700/70 text-white"
                     size="sm"
                     onClick={() => handleRemove(a.id)}
                     loading={removeMutation.isPending && removeMutation.variables === a.id}
-                    icon={<UserMinus size={12} />}
+                    icon={<UserMinus size={14} />}
                   >
                     Ukloni
                   </Button>

@@ -45,10 +45,10 @@ export const StudentTable = memo(function StudentTable({
           <button
             onClick={() => onResetRequest(student)}
             disabled={resetting === student.id}
-            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
+            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
           >
             {resetting === student.id
-              ? <span className="w-3 h-3 rounded-full border-2 border-amber-700 border-t-transparent animate-spin" />
+              ? <span className="w-3 h-3 rounded-full border-2 border-emerald-700 border-t-transparent animate-spin" />
               : <Refresh size={13} />}
             Reset lozinke
           </button>
@@ -67,10 +67,10 @@ export const StudentTable = memo(function StudentTable({
         <button
           onClick={() => onResetRequest(student)}
           disabled={resetting === student.id}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
         >
           {resetting === student.id
-            ? <span className="w-3 h-3 rounded-full border-2 border-amber-700 border-t-transparent animate-spin" />
+            ? <span className="w-3 h-3 rounded-full border-2 border-emerald-700 border-t-transparent animate-spin" />
             : <Refresh size={13} />}
           Reset lozinke
         </button>
