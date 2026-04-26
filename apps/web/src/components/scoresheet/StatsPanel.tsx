@@ -54,12 +54,20 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
         return (
           <div key={col.id} className="card p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-semibold text-gray-800">{col.name}</p>
-              {col.maxPoints && (
-                <span className="text-xs text-gray-400">
-                  max {col.maxPoints} poena
-                </span>
-              )}
+              {/* Header with icon, title, and subtitle */}
+              <div className="flex items-center gap-3 mb-5">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 text-sm">
+                  {col.type === "number" ? <>123</> : col.type === "formula" ? <>f<sub>X</sub></> : <>T</>}
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-gray-900">
+                    {col.name}
+                  </h3>
+                  <p className="text-xs text-primary-600 mt-0.5">
+                    Maksimalan broj poena: {col.maxPoints ?? "Nema"}
+                  </p>
+                </div>
+              </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
               <div className="text-center p-2 bg-gray-50 rounded-lg">
@@ -101,12 +109,9 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-2">
                   <div
-                    className="h-2 rounded-full"
-                    style={{
-                      width: `${pct}%`,
-                      backgroundColor:
-                        pct >= 70 ? "#16a34a" : pct >= 50 ? "#d97706" : "#dc2626",
-                    }}
+                    className={`h-2 rounded-full ${pct >= 70 ? "bg-green-500/70" : pct >= 50 ? "bg-amber-500/70" : "bg-red-500/70"
+                      }`}
+                    style={{ width: `${pct}%` }}
                   />
                 </div>
               </div>
