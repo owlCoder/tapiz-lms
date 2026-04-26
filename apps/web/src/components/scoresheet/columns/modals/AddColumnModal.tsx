@@ -47,6 +47,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
       isOpen
       onClose={onClose}
       title="Dodavanje kolone"
+      subtitle="Kreiranje nove kolone u tabeli"
       icon={<Plus size={18} className="text-primary-600" />}
       showCloseButton
     >
@@ -54,7 +55,6 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
           <input
-            autoFocus
             className="input-field"
             placeholder="npr. Ocena"
             value={name}

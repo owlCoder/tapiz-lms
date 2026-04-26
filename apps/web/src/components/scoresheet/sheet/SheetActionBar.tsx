@@ -40,7 +40,7 @@ export function SheetActionBar({
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
       <Button 
-        variant="ghost" 
+        variant="secondary" 
         onClick={onTransfer} 
         icon={<Repeat size={14} />} 
         className="w-full sm:w-auto disabled"

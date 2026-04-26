@@ -53,6 +53,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       isOpen
       onClose={onClose}
       title="Izmena kolone"
+      subtitle="Izmena tipa kolone u tabeli"
       icon={<Edit size={18} className="text-primary-600" />}
       showCloseButton
     >
@@ -60,7 +61,6 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
           <input
-            autoFocus
             className="input-field"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -105,7 +105,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             onClick={handleSave}
             icon={<Check size={16} />}
           >
-            Čuvanje izmena
+            Potvrdi
           </Button>
         </div>
       </div>
