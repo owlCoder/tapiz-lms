@@ -8,4 +8,5 @@ export interface ISheetService {
   createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>>;
   deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>>;
   renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>>;
+  restoreSnapshot(assistantId: number, sheetId: number, snapshot: SheetFullView): Promise<Result<void>>;
 }

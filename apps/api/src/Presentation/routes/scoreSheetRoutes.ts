@@ -87,6 +87,14 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
     return c.json({ ok: true });
   });
 
+  r.post("/:id/restore-snapshot", authenticate, authorize("assistant"), async (c) => {
+    const { snapshot } = await c.req.json();
+    if (!snapshot) return sendError(c, "snapshot je obavezan", 400);
+    const result = await svc.restoreSnapshot(c.get("user").sub, intParam(c.req.param("id")), snapshot);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ ok: true });
+  });
+
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
     const result = await svc.deleteSheet(c.get("user").sub, intParam(c.req.param("id")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);

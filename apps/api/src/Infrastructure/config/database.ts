@@ -27,7 +27,7 @@ export const AppDataSource = new DataSource({
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
 
   synchronize: false,
-  logging: false,
+  logging: true,
 
    extra: {
     max: 1,                    // MORA biti 1 za Free plan

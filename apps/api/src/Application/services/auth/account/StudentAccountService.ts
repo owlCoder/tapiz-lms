@@ -108,6 +108,9 @@ export class StudentAccountService implements IStudentAccountService {
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    // Delete the token immediately after reading — before any further async work —
+    // so that concurrent requests cannot reuse the same link.
+    await valkey.del(`pwd-reset:${token}`);
     const { email, role } = JSON.parse(raw) as { email: string; role: string };
     if (role !== "student") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
     const studentResult = await this.studentRepo.findByEmail(email);
@@ -117,7 +120,6 @@ export class StudentAccountService implements IStudentAccountService {
     student.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
-    await valkey.del(`pwd-reset:${token}`);
     return Ok(undefined);
   }
 }

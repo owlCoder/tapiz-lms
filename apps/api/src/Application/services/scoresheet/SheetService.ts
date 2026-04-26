@@ -5,6 +5,7 @@ import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/Scor
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
 import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
@@ -15,6 +16,7 @@ export class SheetService implements ISheetService {
     private subjectRepo: ISubjectBaseRepository,
     private assistantRepo: IAssistantRepository,
     private accessHelper: IAccessHelper,
+    private cellRepo: IScoreCellRepository,
   ) {}
 
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
@@ -92,5 +94,35 @@ export class SheetService implements ISheetService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.sheetBaseRepo.renameSheet(sheetId, name);
+  }
+
+  async restoreSnapshot(assistantId: number, sheetId: number, snapshot: SheetFullView): Promise<Result<void>> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) return sheetResult;
+    const sheet = sheetResult.value;
+    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
+      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    // For each row in the live sheet, find the matching row in the snapshot
+    // (by studentId if available, otherwise by position) and upsert all cell values.
+    for (const liveRow of sheet.rows) {
+      const snapRow = snapshot.rows.find(r =>
+        liveRow.studentId !== null
+          ? r.studentId === liveRow.studentId
+          : r.id === liveRow.id,
+      );
+      if (!snapRow) continue;
+
+      for (const [colIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
+        const colId = Number(colIdStr);
+        // Only restore cells for columns that still exist in the live sheet.
+        if (!sheet.columns.find(c => c.id === colId)) continue;
+        const cellResult = await this.cellRepo.upsertCell(liveRow.id, colId, value ?? "");
+        if (!cellResult.ok) return cellResult;
+      }
+    }
+
+    return Ok(undefined);
   }
 }

@@ -106,4 +106,12 @@ export class ScoreSheetServiceFacade implements IScoreSheetService {
   ): Promise<Result<{ transferred: number }>> {
     return this.transferService.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping);
   }
+
+  async restoreSnapshot(
+    assistantId: number,
+    sheetId: number,
+    snapshot: SheetFullView,
+  ): Promise<Result<void>> {
+    return this.sheetService.restoreSnapshot(assistantId, sheetId, snapshot);
+  }
 }
