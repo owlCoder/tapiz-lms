@@ -51,4 +51,7 @@ export const scoreSheetService = {
 
   transfer: (sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]) =>
     apiClient.post<{ transferred: number }>("/score-sheets/transfer", { sourceSheetId, targetSheetId, columnMapping }),
+
+  restoreSnapshot: (sheetId: number, snapshot: import("../models/sheet/SheetFull").SheetFull) =>
+    apiClient.post(`/score-sheets/${sheetId}/restore-snapshot`, { snapshot }),
 };

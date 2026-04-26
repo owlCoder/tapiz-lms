@@ -1,24 +1,54 @@
 // Step-by-step wizard for copying scores from one sheet into another.
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { SheetFull } from "../../../models/sheet/SheetFull";
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../../services/scoreSheetService";
+import { subjectService } from "../../../services/subjectService";
 import { X, Check, ArrowRight, Repeat } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/feedback/Skeleton";
 
-export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
-  sheet: SheetFull; allSheets: SheetSummary[]; onClose: () => void; onDone: () => void;
-}) {
-  const [sourceId, setSourceId]     = useState<number | "">("");
-  const [sourceSheet, setSourceSheet] = useState<SheetFull | null>(null);
-  const [mapping, setMapping]       = useState<Record<number, number>>({});
-  const [loading, setLoading]       = useState(false);
-  const [loadingSrc, setLoadingSrc] = useState(false);
-  const [result, setResult]         = useState<{ transferred: number } | null>(null);
+interface SheetOption {
+  sheet: SheetSummary;
+  subjectName: string;
+  subjectCode: string;
+}
 
-  const otherSheets = allSheets.filter(s => s.id !== sheet.id);
+export function TransferWizard({ sheet, onClose, onDone }: {
+  sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
+}) {
+  const [sourceId, setSourceId]       = useState<number | "">("");
+  const [sourceSheet, setSourceSheet] = useState<SheetFull | null>(null);
+  const [mapping, setMapping]         = useState<Record<number, number>>({});
+  const [loading, setLoading]         = useState(false);
+  const [loadingSrc, setLoadingSrc]   = useState(false);
+  const [result, setResult]           = useState<{ transferred: number } | null>(null);
+
+  // All sheets across all subjects the assistant has access to
+  const [allOptions, setAllOptions]   = useState<SheetOption[]>([]);
+  const [loadingAll, setLoadingAll]   = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      setLoadingAll(true);
+      try {
+        const subjects = await subjectService.getMy().then(r => r.data);
+        const lists = await Promise.all(
+          subjects.map(s =>
+            scoreSheetService.list(s.id)
+              .then(r => r.data.map(sh => ({ sheet: sh, subjectName: s.name, subjectCode: s.code })))
+              .catch(() => [] as SheetOption[]),
+          ),
+        );
+        // Flatten and exclude the current target sheet
+        const options = lists.flat().filter(o => o.sheet.id !== sheet.id);
+        setAllOptions(options);
+      } finally {
+        setLoadingAll(false);
+      }
+    })();
+  }, [sheet.id]);
 
   const loadSource = async (id: number) => {
     setLoadingSrc(true);
@@ -56,10 +86,22 @@ export function TransferWizard({ sheet, allSheets, onClose, onDone }: {
             <>
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1.5">Izvorna tabela</label>
-                <select className="input-field" value={sourceId} onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}>
-                  <option value="">— Odaberi —</option>
-                  {otherSheets.map(s => <option key={s.id} value={s.id}>{s.name} ({s.academicYear})</option>)}
-                </select>
+                {loadingAll ? (
+                  <Skeleton className="h-9 w-full rounded-lg" />
+                ) : (
+                  <select
+                    className="input-field"
+                    value={sourceId}
+                    onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
+                  >
+                    <option value="">— Odaberi —</option>
+                    {allOptions.map(o => (
+                      <option key={o.sheet.id} value={o.sheet.id}>
+                        [{o.subjectCode}] {o.subjectName} — {o.sheet.name} ({o.sheet.academicYear})
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
               {loadingSrc && (
                 <div className="space-y-2 py-2">
