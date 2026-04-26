@@ -16,7 +16,7 @@ export function ThemePreview({ theme }: ThemePreviewProps) {
       className="rounded-lg overflow-hidden shadow-sm"
       style={{ background: bgColor, border: `1px solid ${borderColor}` }}
     >
-      <div className="flex h-[72px]">
+      <div className="flex h-18">
         {/* Sidebar mockup */}
         <div
           className="w-8 flex flex-col items-center py-1.5 gap-1.5"
