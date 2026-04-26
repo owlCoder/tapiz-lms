@@ -14,15 +14,13 @@ import { getPrimaryColor, buildChartData, computeStats } from "../../utils/atten
 import { SkeletonKpiCard, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
-import { Alert, Check, Clock, User } from "../../components/icons";
+import { Alert, Check, User } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
-
-function pad(n: number) { return String(n).padStart(2, "0"); }
 
 const ATTENDANCE_PAGE_SIZE = 6;
 
@@ -84,8 +82,7 @@ export default function StudentDashboard() {
     (attendancePage + 1) * ATTENDANCE_PAGE_SIZE
   );
 
-  const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const timeShort = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const dateStr = now.toLocaleDateString("sr-Latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
     <Layout wide>
@@ -93,16 +90,7 @@ export default function StudentDashboard() {
         <PageHeader
           icon={<User size={18} className="text-primary-600 mt-1" />}
           title={profile ? `Dobrodošli, ${profile.firstName}` : "Moj pregled"}
-          subtitle={profile ? `${profile.smer} · ${profile.indexNumber}` : "Prisustvo na predmetima"}
-          action={
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Clock size={16} className="text-primary-500" />
-              <span className="text-xl sm:text-2xl font-mono font-semibold text-gray-800 whitespace-nowrap">
-                <span className="hidden sm:inline">{timeStr}</span>
-                <span className="sm:hidden">{timeShort}</span>
-              </span>
-            </div>
-          }
+          subtitle={"Danas je " + dateStr}
           className="flex-row! justify-between! items-start!"
         />
 
