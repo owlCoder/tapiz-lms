@@ -35,7 +35,9 @@ export function AttendanceFilters({
 }: AttendanceFiltersProps) {
   return (
     <div className="flex flex-col gap-3">
+      {/* Responsive row: stacks on mobile, row on desktop */}
       <div className="flex flex-wrap items-center gap-2">
+        {/* Search – full width on mobile, fixed width on desktop */}
         <div className="relative w-full sm:w-64">
           <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <Search size={14} className="text-gray-400" />
@@ -48,25 +50,35 @@ export function AttendanceFilters({
             className="input-field pl-9 text-sm w-full"
           />
         </div>
-        <input
-          type="date"
-          value={filterDate}
-          onChange={(e) => onDateChange(e.target.value)}
-          className="input-field text-sm w-40"
-        />
-        <select
-          className="input-field text-sm w-40"
-          value={filterSessionNumber ?? ""}
-          onChange={(e) => onSessionNumberChange(e.target.value ? Number(e.target.value) : null)}
-          disabled={sessionOptions.length === 0}
-        >
-          <option value="">Svi termini</option>
-          {sessionOptions.map(num => (
-            <option key={num} value={num}>Termin #{num}</option>
-          ))}
-        </select>
+
+        {/* Date picker – half width on mobile, fixed width on desktop */}
+        <div className="flex-1 sm:flex-initial sm:w-40">
+          <input
+            type="date"
+            value={filterDate}
+            onChange={(e) => onDateChange(e.target.value)}
+            className="input-field text-sm w-full"
+          />
+        </div>
+
+        {/* Session number select – half width on mobile, fixed width on desktop */}
+        <div className="flex-1 sm:flex-initial sm:w-40">
+          <select
+            className="input-field text-sm w-full"
+            value={filterSessionNumber ?? ""}
+            onChange={(e) => onSessionNumberChange(e.target.value ? Number(e.target.value) : null)}
+            disabled={sessionOptions.length === 0}
+          >
+            <option value="">Svi termini</option>
+            {sessionOptions.map(num => (
+              <option key={num} value={num}>Termin #{num}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Clear filters button – pushed right on desktop, wraps on mobile */}
         {hasActiveFilters && (
-          <Button variant="ghost" onClick={onClearFilters} className="text-sm">
+          <Button variant="ghost" onClick={onClearFilters} className="text-sm sm:ml-auto">
             <X size={14} className="mr-1" />
             Poništavanje filtera
           </Button>

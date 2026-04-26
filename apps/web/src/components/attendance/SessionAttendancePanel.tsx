@@ -152,9 +152,19 @@ export function SessionAttendancePanel({
 
   return (
     <div className="card p-5 space-y-4">
-      <div className="flex items-center gap-2">
-        <Calendar size={18} className="text-primary-600" />
-        <h3 className="text-base font-semibold text-gray-900">Prisustvo po terminu</h3>
+      {/* Header with icon, title, and subtitle */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+          <Calendar size={18} className="text-primary-600" />
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">
+            Prisustvo po terminu
+          </h3>
+          <p className="text-xs text-primary-600 mt-0.5">
+            Pregled i dodavanje prisustva po terminu i tipu
+          </p>
+        </div>
       </div>
 
       <SessionSelector
