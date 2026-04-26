@@ -35,7 +35,7 @@ export class HttpEmailService implements IEmailService {
           "Content-Type": "application/json",
           "x-api-secret": process.env.MAIL_SERVICE_SECRET ?? "",
         },
-        body: JSON.stringify({ to: email, resetLink, appName: "Tapiz Labs" }),
+        body: JSON.stringify({ to: email, link: resetLink, appName: "Tapiz Labs" }),
         signal: ctrl.signal,
       });
     } finally {
