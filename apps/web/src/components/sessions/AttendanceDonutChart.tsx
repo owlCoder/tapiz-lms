@@ -15,7 +15,7 @@ export function AttendanceDonutChart({ presentCount, absentCount }: Props) {
     labels: ["Prisutni", "Odsutni"],
     datasets: [{
       data: [presentCount, absentCount],
-      backgroundColor: ["#15803d", "#c2410c"],
+      backgroundColor: ["#009689", "#f0b100"],
       borderWidth: 0,
       cutout: "70%",
       borderRadius: 0,
@@ -28,7 +28,7 @@ export function AttendanceDonutChart({ presentCount, absentCount }: Props) {
     plugins: {
       legend: {
         position: "bottom" as const,
-        labels: { font: { size: 11 }, color: "#6b7280", usePointStyle: true, boxWidth: 8 },
+        labels: { font: { size: 12 }, color: "#99a1af", usePointStyle: true, boxWidth: 8 },
       },
       tooltip: {
         callbacks: {
