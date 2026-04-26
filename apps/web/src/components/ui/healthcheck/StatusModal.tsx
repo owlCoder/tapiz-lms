@@ -81,7 +81,7 @@ export function StatusModal({ isOpen, onClose }: StatusModalProps) {
   };
 
   return (
-    <BaseModal isOpen={isOpen} onClose={onClose} title="Status sistema" showCloseButton={true}>
+    <BaseModal isOpen={isOpen} onClose={onClose} title="Status sistema" xShown={true}>
       <div className="space-y-4">
         {loading ? (
           <div className="py-8 text-center text-gray-400">Učitavanje statusa sistema…</div>
