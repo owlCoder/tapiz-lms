@@ -1,6 +1,6 @@
 export function PasswordStrength({ password }: { password: string }) {
   const checks = [
-    password.length >= 8,
+    password.length >= 6,
     /[A-Z]/.test(password),
     /[0-9]/.test(password),
     /[^A-Za-z0-9]/.test(password),
