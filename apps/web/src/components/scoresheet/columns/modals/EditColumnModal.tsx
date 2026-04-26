@@ -55,7 +55,6 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       title="Izmena kolone"
       subtitle="Izmena tipa kolone u tabeli"
       icon={<Edit size={18} className="text-primary-600" />}
-      showCloseButton
     >
       <div className="space-y-4">
         <div>

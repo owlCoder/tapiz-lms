@@ -49,7 +49,6 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
       title="Dodavanje kolone"
       subtitle="Kreiranje nove kolone u tabeli"
       icon={<Plus size={18} className="text-primary-600" />}
-      showCloseButton
     >
       <div className="space-y-4">
         <div>
