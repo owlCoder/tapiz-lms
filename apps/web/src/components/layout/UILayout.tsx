@@ -3,6 +3,7 @@ import { ReactNode, useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
+import { LogoMark } from "../icons";  // ← added import
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
@@ -55,7 +56,7 @@ export default function Layout({
       <SpeedInsights />
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
 
-      {/* ── Mobile header ── */}
+      {/* Mobile header (unchanged) */}
       <header
         className="bg-white border-b border-gray-200 sticky top-0 z-30 sm:hidden"
         style={{ animation: "var(--animate-fade-in-down)" }}
@@ -84,10 +85,8 @@ export default function Layout({
         onLogout={handleLogout}
       />
 
-      {/* ── Desktop layout: sidebar + content ── */}
+      {/* Desktop layout: sidebar + content */}
       <div className="hidden sm:flex flex-1 min-h-0">
-
-        {/* ✅ FIXED: removed animation inline style → no re‑animation on route change */}
         <aside
           className={`
             sticky top-0 h-screen flex flex-col shrink-0
@@ -96,19 +95,15 @@ export default function Layout({
             ${sidebarCollapsed ? "w-15" : "w-55"}
           `}
         >
-          {/* Logo */}
+          {/* Logo area */}
           <div className={`flex items-center h-14 border-b border-gray-100 px-3 ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
             {!sidebarCollapsed && <LogoSection />}
-            {sidebarCollapsed && (
-              <div className="w-7 h-7 bg-primary-400 rounded-lg flex items-center justify-center text-white text-xs font-bold cursor-default">
-                T
-              </div>
-            )}
+            {sidebarCollapsed && <LogoMark size={24} className="bg-primary-700! rounded-md" />}
           </div>
 
-          {/* Nav items */}
+          {/* Navigation (unchanged) */}
           <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-            {navItems.map((item,) => {
+            {navItems.map((item) => {
               const active = location.pathname === item.to;
               return (
                 <Link
@@ -150,12 +145,10 @@ export default function Layout({
             })}
           </nav>
 
-          {/* Sidebar footer - unchanged */}
+          {/* Sidebar footer (unchanged from previous improved version) */}
           <div className="border-t border-gray-100 px-2 py-3 space-y-2">
-            {/* User profile row (avatar, name, role) + actions (bell & logout) */}
-            <div className={`flex items-center ${sidebarCollapsed ? "justify-center gap-2" : "justify-between gap-2"}`}>
-              {/* Left side: avatar + name/role (only when expanded) */}
-              {!sidebarCollapsed ? (
+            {!sidebarCollapsed ? (
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
                   <div className="min-w-0">
@@ -165,22 +158,32 @@ export default function Layout({
                     </span>
                   </div>
                 </div>
-              ) : (
-                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-              )}
-
-              {/* Right side: action icons (bell for students, logout) */}
-              <div className="flex items-center gap-1 shrink-0">
-                {isStudent && <NotificationBell className="px-1.5 py-1" />}
-                <button
-                  onClick={handleLogout}
-                  title="Odjava"
-                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                >
-                  {Icons.logOut}
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  {isStudent && <NotificationBell className="px-1.5 py-1" />}
+                  <button
+                    onClick={handleLogout}
+                    title="Odjava"
+                    className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  >
+                    {Icons.logOut}
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="flex flex-col items-center gap-2">
+                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
+                <div className="flex flex-col items-center gap-1.5 w-full">
+                  {isStudent && <NotificationBell className="px-1.5 py-1" />}
+                  <button
+                    onClick={handleLogout}
+                    title="Odjava"
+                    className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full flex justify-center"
+                  >
+                    {Icons.logOut}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Settings button */}
             <button
