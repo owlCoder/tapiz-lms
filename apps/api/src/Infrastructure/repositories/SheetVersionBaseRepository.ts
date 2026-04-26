@@ -77,6 +77,11 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       // After saving, reconstruct full snapshot for the returned entity
       const fullSnapshot = await this.reconstructFullSnapshot(saved);
       saved.snapshot = fullSnapshot;
+      // Populate createdByName so the response DTO matches frontend expectations
+      const a = saved.assistant as any;
+      if (a && (a.firstName || a.lastName)) {
+        (saved as any).createdByName = `${a.firstName ?? ""} ${a.lastName ?? ""}`.trim();
+      }
       return Ok(saved);
     } catch {
       return Err("Greška pri čuvanju verzije", StatusByCode[ErrorCode.INTERNAL]);
@@ -90,10 +95,15 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         order: { createdAt: "DESC" },
         relations: ["sheet", "assistant"],
       });
-      // Reconstruct full snapshot for each version
+      // For list view we do NOT reconstruct snapshots (expensive) –
+      // callers that need the full snapshot should use findById.
+      // Map assistant relation to a createdByName string so the DTO
+      // matches what the frontend expects.
       for (const v of versions) {
-        const full = await this.reconstructFullSnapshot(v);
-        v.snapshot = full;
+        const a = v.assistant as any;
+        if (a && (a.firstName || a.lastName)) {
+          (v as any).createdByName = `${a.firstName ?? ""} ${a.lastName ?? ""}`.trim();
+        }
       }
       return Ok(versions);
     } catch {
@@ -110,6 +120,10 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       if (!version) return Ok(null);
       const fullSnapshot = await this.reconstructFullSnapshot(version);
       version.snapshot = fullSnapshot;
+      const a = version.assistant as any;
+      if (a && (a.firstName || a.lastName)) {
+        (version as any).createdByName = `${a.firstName ?? ""} ${a.lastName ?? ""}`.trim();
+      }
       return Ok(version);
     } catch {
       return Err("Greška pri učitavanju verzije", StatusByCode[ErrorCode.INTERNAL]);

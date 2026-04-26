@@ -6,6 +6,8 @@ import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
 import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
@@ -17,6 +19,8 @@ export class SheetService implements ISheetService {
     private assistantRepo: IAssistantRepository,
     private accessHelper: IAccessHelper,
     private cellRepo: IScoreCellRepository,
+    private columnRepo: IScoreColumnRepository,
+    private rowRepo: IScoreRowRepository,
   ) {}
 
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
@@ -104,21 +108,90 @@ export class SheetService implements ISheetService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    // For each row in the live sheet, find the matching row in the snapshot
-    // (by studentId if available, otherwise by position) and upsert all cell values.
-    for (const liveRow of sheet.rows) {
-      const snapRow = snapshot.rows.find(r =>
-        liveRow.studentId !== null
-          ? r.studentId === liveRow.studentId
-          : r.id === liveRow.id,
-      );
-      if (!snapRow) continue;
+    // ── 1. Columns: delete columns not in snapshot, add columns missing from live ──
+    const liveColIds  = new Set(sheet.columns.map(c => c.id));
+    const snapColIds  = new Set(snapshot.columns.map(c => c.id));
 
-      for (const [colIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
-        const colId = Number(colIdStr);
-        // Only restore cells for columns that still exist in the live sheet.
-        if (!sheet.columns.find(c => c.id === colId)) continue;
-        const cellResult = await this.cellRepo.upsertCell(liveRow.id, colId, value ?? "");
+    // Delete live columns absent from snapshot
+    for (const liveCol of sheet.columns) {
+      if (!snapColIds.has(liveCol.id)) {
+        const r = await this.columnRepo.deleteColumn(liveCol.id);
+        if (!r.ok) return r;
+      }
+    }
+
+    // Add snapshot columns absent from live sheet (re-create with original id is not
+    // possible via ORM insert; create new and build a remapping table)
+    const colIdRemap = new Map<number, number>(); // snapColId → live colId
+    for (const snapCol of snapshot.columns) {
+      if (liveColIds.has(snapCol.id)) {
+        // Column still exists — update metadata in case name/maxPoints changed
+        await this.columnRepo.updateColumn(snapCol.id, {
+          name:      snapCol.name,
+          type:      snapCol.type,
+          maxPoints: snapCol.maxPoints,
+          formula:   snapCol.formula,
+          position:  snapCol.position,
+        });
+        colIdRemap.set(snapCol.id, snapCol.id);
+      } else {
+        // Column was deleted — re-create it
+        const created = await this.columnRepo.addColumn({
+          name:      snapCol.name,
+          type:      snapCol.type as any,
+          maxPoints: snapCol.maxPoints,
+          formula:   snapCol.formula,
+          position:  snapCol.position,
+          sheet:     { id: sheetId } as any,
+        });
+        if (!created.ok) return created;
+        colIdRemap.set(snapCol.id, created.value.id);
+      }
+    }
+
+    // ── 2. Rows: delete rows not in snapshot, add rows missing from live ──
+    const snapRowKey  = (r: SheetRowView) => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
+    const liveRowKey  = (r: any)          => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
+
+    const snapRowByKey = new Map(snapshot.rows.map(r => [snapRowKey(r), r]));
+    const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
+
+    // Delete live rows absent from snapshot
+    for (const liveRow of sheet.rows) {
+      if (!snapRowByKey.has(liveRowKey(liveRow))) {
+        const r = await this.rowRepo.deleteRow(liveRow.id);
+        if (!r.ok) return r;
+      }
+    }
+
+    // For rows present in snapshot: upsert cells; for missing rows: re-create
+    for (const snapRow of snapshot.rows) {
+      const key     = snapRowKey(snapRow);
+      const liveRow = liveRowByKey.get(key);
+
+      let targetRowId: number;
+
+      if (liveRow) {
+        targetRowId = liveRow.id;
+      } else {
+        // Row was deleted — re-create it
+        const created = await this.rowRepo.addRow({
+          studentId:   snapRow.studentId,
+          studentName: snapRow.studentName,
+          indexNumber: snapRow.indexNumber,
+          position:    snapRow.position,
+          sheet:       { id: sheetId } as any,
+        });
+        if (!created.ok) return created;
+        targetRowId = created.value.id;
+      }
+
+      // Upsert cells using remapped column ids
+      for (const [snapColIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
+        const snapColId  = Number(snapColIdStr);
+        const liveColId  = colIdRemap.get(snapColId);
+        if (liveColId == null) continue; // column no longer in snapshot (already handled)
+        const cellResult = await this.cellRepo.upsertCell(targetRowId, liveColId, value ?? "");
         if (!cellResult.ok) return cellResult;
       }
     }

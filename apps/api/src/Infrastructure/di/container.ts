@@ -101,7 +101,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const notificationService     = new di.NotificationServiceFacade(notificationBaseService);
 
   // ── Application: score sheet (cache-aware student query) ────────────────────
-  const sheetService        = new di.SheetService(sheetBaseRepo, subjectBaseRepo, assistantRepo, accessHelper, cellRepo);
+  const sheetService        = new di.SheetService(sheetBaseRepo, subjectBaseRepo, assistantRepo, accessHelper, cellRepo, columnRepo, rowRepo);
   const columnService       = new di.ColumnService(columnRepo, sheetBaseRepo, accessHelper);
   const rowService          = new di.RowService(rowRepo, sheetBaseRepo, accessHelper);
   const cellService         = new di.CellService(cellRepo, rowRepo, accessHelper);
