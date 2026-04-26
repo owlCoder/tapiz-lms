@@ -76,7 +76,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
             {paginatedStudents.map((s, i) => (
               <div
                 key={`${s.studentId}-${s.subjectName}`}
-                className="p-3 rounded-xl bg-red-50 border border-red-100 space-y-1.5"
+                className="p-3 rounded-xl bg-primary-50/5 border border-primary-200 space-y-1.5"
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${i * 50}ms` }}
               >
                 <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
@@ -85,7 +85,7 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
                   <span className="text-[11px] text-gray-600">{s.attended}/{s.totalSessions} term.</span>
                   <span className="text-sm font-bold text-red-600">{Math.round(s.attendancePct)}%</span>
                 </div>
-                <p className="text-[9px] text-gray-400">još {s.remainingAllowed < 0 ? 0 : s.remainingAllowed} dozvoljeno</p>
+                <p className="text-[9px] text-primary-600">još {s.remainingAllowed < 0 ? 0 : s.remainingAllowed} dozvoljeno</p>
               </div>
             ))}
           </div>

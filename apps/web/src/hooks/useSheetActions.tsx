@@ -40,17 +40,15 @@ export function useSheetActions(
   const [showTransfer, setShowTransfer] = useState(false);
   const [showHistory, setShowHistory]   = useState(false);
 
-  const handleRestoreVersion = useCallback(async (snapshot: SheetFull) => {
+  const handleRestoreVersion = useCallback(async (snapshot: SheetFull): Promise<void> => {
     if (!activeSheetId) return;
     try {
-      // Persist all cells from the snapshot to the server so the restore
-      // survives a page refresh. We update every cell in the snapshot.
       await scoreSheetService.restoreSnapshot(activeSheetId, snapshot);
-      // Invalidate the query so the page re-fetches fresh data from the server.
+      // Invalidate so the grid re-fetches the fully restored state from the server.
       await qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
       showToast("Tabela je vraćena na izabranu verziju.", true);
     } catch {
-      // Fallback: at minimum update the local cache so the user sees the result.
+      // Fallback: update local cache so the user sees the result immediately.
       qc.setQueryData(qk.sheet(activeSheetId), snapshot);
       showToast("Tabela je vraćena (lokalno). Osvježite stranicu radi sinhronizacije.", true);
     }

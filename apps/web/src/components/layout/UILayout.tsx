@@ -135,7 +135,7 @@ export default function Layout({
                 >
                   <span className={[
                     "shrink-0 transition-all duration-150",
-                    active ? "text-primary-700 scale-110" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
+                    active ? "text-primary-700 scale-110 ml-1" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
                   ].join(" ")}>
                     {item.icon}
                   </span>
@@ -160,7 +160,7 @@ export default function Layout({
                   <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
-                    <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-200 text-primary-700">
+                    <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-500 text-primary-50">
                       {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
                     </span>
                   </div>

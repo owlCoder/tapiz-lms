@@ -39,7 +39,6 @@ export function SheetActionBar({
       >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
-      {/* TODO IMPLEMENT!!! */}
       <Button 
         variant="ghost" 
         onClick={onTransfer} 

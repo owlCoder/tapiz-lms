@@ -16,7 +16,7 @@ function formatDate(iso: string) {
 
 interface Props {
   sheet: SheetFull;
-  onRestore: (snapshot: SheetFull) => void;
+  onRestore: (snapshot: SheetFull) => Promise<void>;
   onRequestClose?: () => void;
 }
 
@@ -63,16 +63,20 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     }
   };
 
+  const [restoringFull, setRestoringFull] = useState(false);
+
   const handleRestore = async () => {
     if (!confirmRestore) return;
     setRestoring(confirmRestore.id);
+    setRestoringFull(true);
+    setConfirmRestore(null);
     try {
       const snapshot = await sheetVersionService.getSnapshot(sheet.id, confirmRestore.id);
-      onRestore(snapshot);
+      await onRestore(snapshot);
       onRequestClose?.();
     } finally {
       setRestoring(null);
-      setConfirmRestore(null);
+      setRestoringFull(false);
     }
   };
 
@@ -229,7 +233,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
 
   return (
     <div className="flex flex-col">
-      {}
+      {restoringFull && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl gap-3">
+          <span className="w-8 h-8 rounded-full border-4 border-primary-200 border-t-primary-600 animate-spin" />
+          <p className="text-sm font-medium text-gray-700">Vraćanje verzije...</p>
+          <p className="text-xs text-gray-400">Molimo sačekajte</p>
+        </div>
+      )}
       <div className="mb-4 pb-3 border-b border-gray-100">
         <p className="text-xs text-gray-600">Tabela</p>
         <p className="text-sm font-medium text-gray-800">
