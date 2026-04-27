@@ -64,6 +64,8 @@ export {
   Monitor,
   Smartphone,
   Tablet,
+  ActivityMenu,
+  Compare
 } from "./FeedbackIcons";
 
 export {

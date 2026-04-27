@@ -21,4 +21,6 @@ export const Icons = {
   gear:        <Icon.Gear size={16} />,
   formIcon:    <Icon.FormIcon size={18} />,
   grades:      <Icon.BarChart size={18} />,
+  activity:    <Icon.ActivityMenu size={18} />,
+  compare:     <Icon.Compare size={18} />
 };

@@ -33,19 +33,19 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   return (
     <div className="card lg:col-span-2" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
       {/* Header with icon, title, and subtitle */}
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-                      <Calendar size={18} className="text-primary-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-semibold text-gray-900">
-                        Predmeti po prisustvu
-                      </h3>
-                      <p className="text-xs text-primary-600 mt-0.5">
-                        Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva
-                      </p>
-                    </div>
-                  </div>
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
+          <Calendar size={18} className="text-primary-600" />
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">
+            Predmeti po prisustvu
+          </h3>
+          <p className="text-xs text-primary-600 mt-0.5">
+            Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva
+          </p>
+        </div>
+      </div>
       <div className="flex flex-wrap gap-2 mt-2 mb-4">
         <select
           value={selectedSubjectId}
@@ -66,7 +66,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState  icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
+        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
       ) : (
         <>
           <div className="flex items-end gap-1.5 h-40">
