@@ -10,7 +10,7 @@ import {
   useAttendanceMatrix,
   useSessions,
 } from "../../hooks/useQueries";
-import { User, CheckCircle, Alert, Book, Search, ChevronDown, Users } from "../../components/icons";
+import { User, CheckCircle, Alert, Book, Search, ChevronDown, Users, Info } from "../../components/icons";
 import { Pagination } from "../../components/shared/Pagination";
 import { Bar } from "react-chartjs-2";
 import { attendanceService } from "../../services/attendanceService";
@@ -165,7 +165,8 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
     return (
       <div className="rounded-xl border border-primary-50 bg-white p-4 shadow-sm">
         <p className="text-sm font-medium text-gray-600">{subject.name}</p>
-        <p className="text-xs text-gray-400 mt-1">Student nije upisan ili nema podataka</p>
+        <p className="text-xs text-gray-400 mt-1 flex gap-1"><Info size={18} /> 
+        Student nije upisan ili nema podataka</p>
       </div>
     );
   }
@@ -183,8 +184,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
     .map(([sessionId, wasPresent]) => ({ sessionId, wasPresent }));
 
   return (
-    <div className={`rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden transition-all ${atRisk ? "border-l-4 border-l-red-400" : "border-l-4 border-l-emerald-400"
-      }`}>
+    <div className={`rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden transition-all`}>
       <div className="p-4">
 
         <div className="flex items-start justify-between mb-3">
@@ -416,7 +416,7 @@ export default function StudentTrendPage() {
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<User size={18} className="text-primary-600 mt-1" />}
-          title="Istorijski trend studenta"
+          title="Pregled detalja o studentu"
           subtitle="Prisustvo po terminima, sedmicama i napredak po predmetima"
         />
 
