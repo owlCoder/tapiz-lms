@@ -17,6 +17,7 @@ import { attendanceService } from "../../services/attendanceService";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 import type { Student } from "../../models/students/Student";
 import type { Subject } from "../../models/subjects/Subject";
+import type { Session } from "../../models/sessions/Session";
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -31,7 +32,7 @@ function getStudentMatrix(matrix: AttendanceMatrix, indexNumber: string) {
 // Group session attendance into "weeks" (every 4 sessions = 1 week bucket)
 function buildWeeklyBuckets(
   matrixRow: ReturnType<typeof getStudentMatrix>,
-  sessions: { id: number; sessionNumber: number; createdAt: string }[],
+  sessions: Session[], // sada puni Session tip
 ): { label: string; present: number; total: number }[] {
   if (!matrixRow || sessions.length === 0) return [];
 
@@ -93,8 +94,8 @@ function StudentPicker({
                 key={s.id}
                 onClick={() => onSelectStudent(s.id)}
                 className={`w-full text-left px-4 py-3 transition-all ${selectedStudentId === s.id
-                  ? "bg-primary-50 border-l-4 border-l-primary-600"
-                  : "hover:bg-gray-50 border-l-4 border-l-transparent"
+                    ? "bg-primary-50 border-l-4 border-l-primary-600"
+                    : "hover:bg-gray-50 border-l-4 border-l-transparent"
                   }`}
               >
                 <div className="flex items-center justify-between">
@@ -144,29 +145,53 @@ interface SubjectCardProps {
   stats: AttendanceStats;
   matrix: AttendanceMatrix;
   student: Student;
-  sessions: { id: number; sessionNumber: number; createdAt: string }[];
+  sessions: Session[]; // sada Session[]
 }
-
 
 function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: SubjectCardProps) {
   const indexNumber = String(student.indexNumber);
   const row = getStudentRow(stats, indexNumber);
   const matrixRow = getStudentMatrix(matrix, indexNumber);
 
+  // Svi hook-ovi prije bilo kakvog early return-a
   const primaryColor = useMemo(() => {
     const colorVar = getComputedStyle(document.documentElement)
       .getPropertyValue('--color-primary-700')
       .trim();
-    return colorVar || '#6d28d9'; // fallback
+    return colorVar || '#6d28d9';
   }, []);
 
+  const sessionsByType = useMemo(() => {
+    if (!matrixRow) return {};
+    const grouped: Record<string, { sessionId: number; sessionNumber: number; wasPresent: boolean }[]> = {};
+    const sortedEntries = Object.entries(matrixRow.sessions)
+      .sort(([a], [b]) => Number(a) - Number(b));
 
+    for (const [sessionId, wasPresent] of sortedEntries) {
+      const session = sessions.find(s => s.id === Number(sessionId));
+      if (!session) continue;
+      const type = session.sessionType;
+      if (!grouped[type]) grouped[type] = [];
+      grouped[type].push({
+        sessionId: Number(sessionId),
+        sessionNumber: session.sessionNumber,
+        wasPresent: wasPresent as boolean
+      });
+    }
+    for (const type in grouped) {
+      grouped[type].sort((a, b) => a.sessionNumber - b.sessionNumber);
+    }
+    return grouped;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matrixRow?.sessions, sessions]);
+
+  // Early return (nakon svih hook-ova)
   if (!row || !matrixRow) {
     return (
       <div className="rounded-xl border border-primary-50 bg-white p-4 shadow-sm">
         <p className="text-sm font-medium text-gray-600">{subject.name}</p>
-        <p className="text-xs text-gray-400 mt-1 flex gap-1"><Info size={18} /> 
-        Student nije upisan ili nema podataka</p>
+        <p className="text-xs text-gray-400 mt-1 flex gap-1"><Info size={18} />
+          Student nije upisan ili nema podataka</p>
       </div>
     );
   }
@@ -178,25 +203,18 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   const atRisk = absences > subject.absenceThreshold;
   const weeklyBuckets = buildWeeklyBuckets(matrixRow, sessions);
 
-
-  const sessionDots = Object.entries(matrixRow.sessions)
-    .sort(([a], [b]) => Number(a) - Number(b))
-    .map(([sessionId, wasPresent]) => ({ sessionId, wasPresent }));
+  const sessionTypes = Object.keys(sessionsByType).sort();
 
   return (
-    <div className={`rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden transition-all`}>
+    <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden transition-all">
       <div className="p-4">
-
         <div className="flex items-start justify-between mb-3">
-          {/* Header with icon, title, and subtitle */}
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
               <Book size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">
-                {subject.name}
-              </h3>
+              <h3 className="text-base font-semibold text-gray-900">{subject.name}</h3>
               <p className="text-xs text-primary-600 mt-0.5">
                 [{subject.code}] · Prag izostanaka: {subject.absenceThreshold}
               </p>
@@ -229,30 +247,48 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           )}
         </div>
 
-        {sessionDots.length > 0 && (
-          <div className="mb-4">
-            <p className="text-xs text-gray-600 mb-1.5">Prisustvo po terminima</p>
-            <div className="flex flex-wrap gap-1">
-              {sessionDots.map(({ sessionId, wasPresent }, i) => (
-                <div
-                  key={sessionId}
-                  title={`Termin ${i + 1}: ${wasPresent ? "Prisutan" : "Odsutan"}`}
-                  className={`w-7 h-7 rounded-sm text-[11px] font-bold flex items-center justify-center transition-all cursor-default
-                    ${wasPresent
-                      ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
-                      : "bg-red-100 text-red-600 border border-red-200"
-                    }`}
-                >
-                  {i + 1}
-                </div>
-              ))}
+        {Object.keys(sessionsByType).length > 0 && (
+          <div className="mb-5">
+            <p className="text-xs font-medium text-gray-700 mb-2">Prisustvo po terminima</p>
+            <div className="space-y-3">
+              {sessionTypes.map((type) => {
+                const dots = sessionsByType[type];
+                return (
+                  <div key={type}>
+                    <p className="text-[10px] text-primary-600 mb-1">{type}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
+                        <div
+                          key={sessionId}
+                          title={`${type} termin ${sessionNumber}: ${wasPresent ? "Prisutan" : "Odsutan"}`}
+                          className={`w-6 h-6 rounded-md text-[10px] font-bold flex items-center justify-center transition-all cursor-default
+                            ${wasPresent
+                              ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
+                              : "bg-red-100 text-red-600 border border-red-200"
+                            }`}
+                        >
+                          {sessionNumber}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
 
         {weeklyBuckets.length > 1 && (
           <div>
-            <p className="text-xs text-gray-500 mb-2">Trend prisustva (grupe od 4 termina)</p>
+            <div className="flex items-center gap-1 mb-2">
+              <p className="text-xs text-gray-600">Trend prisustva (grupe od 4 termina)</p>
+              <div className="relative group">
+                <Info size={12} className="text-gray-400 cursor-help" />
+                <div className="absolute bottom-full left-0 mb-1 w-48 p-1.5 bg-gray-800 text-white text-[10px] rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                  Prikazuje ukupno prisustvo u grupama od 4 uzastopne sesije (bez obzira na tip)
+                </div>
+              </div>
+            </div>
             <Bar
               data={{
                 labels: weeklyBuckets.map((b) => b.label),
@@ -260,7 +296,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
                   {
                     label: "Prisutan",
                     data: weeklyBuckets.map((b) => b.present),
-                    backgroundColor: primaryColor, // sada je stvarna boja
+                    backgroundColor: primaryColor,
                     borderRadius: 4,
                   },
                 ],
@@ -300,7 +336,7 @@ interface SubjectDataFetcherProps {
 function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps) {
   const { data: stats } = useAttendanceStats(subject.id);
   const { data: matrix } = useAttendanceMatrix(subject.id);
-  const { data: sessions = [] } = useSessions(subject.id);
+  const { data: sessions = [] } = useSessions(subject.id); // sessions su već Session[]
 
   if (!stats || !matrix) {
     return (
@@ -317,7 +353,7 @@ function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps) {
       stats={stats}
       matrix={matrix}
       student={student}
-      sessions={sessions}
+      sessions={sessions as Session[]}
     />
   );
 }
