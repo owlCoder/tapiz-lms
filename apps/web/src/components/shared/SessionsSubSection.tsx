@@ -236,6 +236,7 @@ export function SessionsSubSection({ onBack }: Props) {
             {logoutState === "confirming" ? (
               <>
                 <Button variant="danger" fullWidth onClick={handleLogout}>
+                <LogOut size={16} />
                   Potvrda odjave
                 </Button>
               </>
