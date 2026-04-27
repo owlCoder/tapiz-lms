@@ -140,3 +140,49 @@ export const Trophy = ({ size = 14, className, style }: IconProps) => (
     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
   </svg>
 );
+
+export const Monitor = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+    <line x1="8" y1="21" x2="16" y2="21" />
+    <line x1="12" y1="17" x2="12" y2="21" />
+  </svg>
+);
+
+export const Smartphone = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+  </svg>
+);
+
+export const Tablet = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+  </svg>
+);
+
+export const Clock = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
+
+// Aktivnost – linija otkucaja (pulse)
+export const ActivityMenu = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="8" width="3" height="8" rx="1" />
+    <rect x="9" y="4" width="3" height="16" rx="1" />
+    <rect x="15" y="6" width="3" height="12" rx="1" />
+  </svg>
+);
+// Poređenje – dva stuba sa strelicama za upoređivanje
+export const Compare = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="3" width="12" height="12" rx="1.5" fill="none" />
+    <rect x="9" y="9" width="12" height="12" rx="1.5" fill="none" />
+    <line x1="3" y1="21" x2="21" y2="3" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
+  </svg>
+);

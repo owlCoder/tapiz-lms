@@ -6,9 +6,10 @@ import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../../../hooks/useProfile";
-import { Ban, ChevronRight, LockIcon } from "../../icons";
+import { Ban, ChevronRight, LockIcon, Shield } from "../../icons";
 import { SRow } from "./SettingsSection";
 import { DeactivationForm } from "./DeactivationForm";
+import { SessionsSubSection } from "../SessionsSubSection";
 
 interface CardProps {
   children: React.ReactNode;
@@ -29,6 +30,7 @@ export function AccountSection() {
   const { profile, loading: profileLoading } = useProfile(isAssistant);
   const [pwView, setPwView] = useState<"menu" | "form">("menu");
   const [deactView, setDeactView] = useState<"menu" | "form">("menu");
+  const [showSessions, setShowSessions] = useState(false);
 
   if (profileLoading) {
     return (
@@ -75,6 +77,10 @@ export function AccountSection() {
     return <DeactivationForm onBack={() => setDeactView("menu")} isAssistant={isAssistant} />;
   }
 
+  if (showSessions) {
+    return <SessionsSubSection onBack={() => setShowSessions(false)} />;
+  }
+
   return (
     <div className="space-y-6">
       {}
@@ -100,6 +106,13 @@ export function AccountSection() {
             label="Promena lozinke"
             desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
             onClick={() => setPwView("form")}
+            right={<ChevronRight size={14} className="text-gray-400" />}
+          />
+          <SRow
+            icon={<Shield size={18} />}
+            label="Aktivna sesija"
+            desc="Pregled podataka o trenutnoj prijavi: uređaj, vreme prijave, istek tokena i opcija odjave."
+            onClick={() => setShowSessions(true)}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
           <TwoFactorRow />

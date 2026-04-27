@@ -60,7 +60,12 @@ export {
   GripVertical,
   Repeat,
   FileText,
-  Trophy
+  Trophy,
+  Monitor,
+  Smartphone,
+  Tablet,
+  ActivityMenu,
+  Compare
 } from "./FeedbackIcons";
 
 export {

@@ -10,14 +10,16 @@ export const STUDENT_NAV: NavItem[] = [
 ];
 
 export const ASSISTANT_NAV: NavItem[] = [
-  { label: "Početna",  to: "/assistant",                   icon: Icons.home        },
-  { label: "Studenti",  to: "/assistant/students",         icon: Icons.users       },
-  { label: "Predmeti",  to: "/assistant/subjects",         icon: Icons.book        },
-  { label: "Termini",   to: "/assistant/sessions",         icon: Icons.calendar    },
-  { label: "Prisustva", to: "/assistant/attendances",      icon: Icons.checkSquare },
-  { label: "Kalendar",  to: "/assistant/calendar",         icon: Icons.calendarAlt },
-  { label: "Analitika", to: "/assistant/analytics",        icon: Icons.barChart    },
-  { label: "Tabele",    to: "/assistant/score-sheets",     icon: Icons.table       },
-  { label: "Forme",     to: "/assistant/forms",            icon: Icons.formIcon    },
-  { label: "QR Kod",    to: "/assistant/qr",               icon: Icons.qrCode      },
+  { label: "Početna",     to: "/assistant",                        icon: Icons.home        },
+  { label: "Studenti",    to: "/assistant/students",               icon: Icons.users       },
+  { label: "Aktivnost",   to: "/assistant/students/trend",         icon: Icons.activity    },
+  { label: "Predmeti",    to: "/assistant/subjects",               icon: Icons.book        },
+  { label: "Termini",     to: "/assistant/sessions",               icon: Icons.calendar    },
+  { label: "Prisustva",   to: "/assistant/attendances",            icon: Icons.checkSquare },
+  { label: "Kalendar",    to: "/assistant/calendar",               icon: Icons.calendarAlt },
+  { label: "Analitika",   to: "/assistant/analytics",              icon: Icons.barChart    },
+  { label: "Komparacija", to: "/assistant/analytics/compare",      icon: Icons.compare     },
+  { label: "Tabele",      to: "/assistant/score-sheets",           icon: Icons.table       },
+  { label: "Forme",       to: "/assistant/forms",                  icon: Icons.formIcon    },
+  { label: "QR Kod",      to: "/assistant/qr",                     icon: Icons.qrCode      },
 ];
