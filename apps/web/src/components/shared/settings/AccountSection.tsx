@@ -111,7 +111,7 @@ export function AccountSection() {
           <SRow
             icon={<Shield size={18} />}
             label="Aktivna sesija"
-            desc="Pregled podataka o trenutnoj prijavi — uređaj, vreme prijave, istek tokena i opcija odjave."
+            desc="Pregled podataka o trenutnoj prijavi: uređaj, vreme prijave, istek tokena i opcija odjave."
             onClick={() => setShowSessions(true)}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />

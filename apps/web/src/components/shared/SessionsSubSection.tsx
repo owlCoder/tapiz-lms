@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { jwtDecode } from "jwt-decode";
-import { Shield, Clock, Monitor, Smartphone, Tablet, CheckCircle, ChevronLeft, X } from "../icons";
+import { Shield, Clock, Monitor, Smartphone, Tablet, CheckCircle, X, LogOut } from "../icons";
 import { Button } from "../ui/forms/Button";
 
 interface JwtClaims {
@@ -121,127 +121,136 @@ export function SessionsSubSection({ onBack }: Props) {
   const isExpiringSoon = timeRemaining === "Istekla" || timeRemaining === "Uskoro ističe";
 
   return (
-    <div className="space-y-5">
-      {/* Back nav */}
-      <button
-        onClick={onBack}
-        className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-primary-700 transition-colors"
-      >
-        <ChevronLeft size={13} />
-        Nazad na Nalog
-      </button>
+    <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      {/* Header */}
+      <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>
+        Aktivna sesija
+      </h3>
 
-      <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1">
-          Aktivna sesija
-        </h3>
-        <p className="text-xs text-gray-400 leading-relaxed mb-4">
-          Tapiz koristi JWT (JSON Web Token) za autentifikaciju. Token se čuva lokalno u pregledaču
-          i važi do isteka prikazanog ispod. Serverska evidencija sesija nije primenjena.
+      {/* Informativni blok sa ikonicom */}
+      <div className="flex items-center gap-3 mb-5 px-1">
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-primary-600 bg-primary-100">
+          <Shield size={20} />
+        </div>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
+          Tapiz koristi JSON Web Token za autentifikaciju. Token se čuva i važi do isteka prikazanog ispod.
         </p>
-
-        {!currentSession ? (
-          <div className="text-sm text-gray-400 text-center py-6">
-            Podaci o sesiji nisu dostupni.
-          </div>
-        ) : (
-          <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-            {/* Session header */}
-            <div className="flex items-start gap-3 p-4 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
-                <DeviceIcon type={currentSession.deviceType} size={20} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-medium text-gray-900">{currentSession.device}</p>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Aktivna
-                  </span>
-                </div>
-                <p className="text-xs text-gray-400 mt-0.5">
-                  Prijavljen kao{" "}
-                  <span className="font-medium text-gray-600">
-                    {user?.firstName} {user?.lastName}
-                  </span>
-                </p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-                  <span className="flex items-center gap-1 text-xs text-gray-500">
-                    <Clock size={11} />
-                    Prijava: {formatRelativeTime(currentSession.issuedAt)}
-                  </span>
-                  <span className={`flex items-center gap-1 text-xs ${isExpiringSoon ? "text-amber-600" : "text-gray-500"}`}>
-                    <CheckCircle size={11} />
-                    {timeRemaining}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Token details */}
-            <div className="grid grid-cols-3 divide-x divide-gray-100">
-              <div className="px-4 py-3">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Rola</p>
-                <p className="text-xs font-medium text-gray-700">
-                  {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
-                </p>
-              </div>
-              <div className="px-4 py-3">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Prijava</p>
-                <p className="text-xs font-medium text-gray-700">
-                  {currentSession.issuedAt.toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit" })}
-                </p>
-              </div>
-              <div className="px-4 py-3">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Istek</p>
-                <p className="text-xs font-medium text-gray-700">
-                  {currentSession.expiresAt.toLocaleDateString("sr-Latn", {
-                    day: "numeric",
-                    month: "short",
-                  })}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Logout action */}
-      <div className="rounded-xl border border-red-100 bg-white p-4">
-        <div className="flex items-start gap-2 mb-3">
-          <Shield size={14} className="text-red-500 mt-0.5 shrink-0" />
+      {/* Podaci o sesiji */}
+      {!currentSession ? (
+        <div className="text-sm text-center py-6" style={{ color: "var(--s-muted)" }}>
+          Podaci o sesiji nisu dostupni.
+        </div>
+      ) : (
+        <div className="rounded-xl border border-primary-50 bg-white overflow-hidden">
+          {/* Red sa uređajem i statusom */}
+          <div className="flex items-start gap-3 p-4 border-b border-gray-100">
+            <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
+              <DeviceIcon type={currentSession.deviceType} size={20} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-medium" style={{ color: "var(--s-text)" }}>
+                  {currentSession.device}
+                </p>
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-700 border border-primary-200 shrink-0">
+                  Aktivna
+                </span>
+              </div>
+              <p className="text-xs mt-0.5" style={{ color: "var(--s-muted)" }}>
+                Prijavljeni ste kao{" "}
+                <span className="font-medium" style={{ color: "var(--s-text)" }}>
+                  {user?.firstName} {user?.lastName}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {/* Vremenske informacije */}
+          <div className="grid grid-cols-3">
+            <div className="px-4 py-3 border-r border-gray-100">
+              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
+                Prijava
+              </p>
+              <div className="flex items-center gap-1">
+                <Clock size={11} className="text-gray-400" />
+                <span className="text-xs font-medium" style={{ color: "var(--s-text)" }}>
+                  {formatRelativeTime(currentSession.issuedAt)} ({currentSession.issuedAt.toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit" })})
+                </span>
+              </div>
+            </div>
+            <div className="px-4 py-3 border-r border-gray-100">
+              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
+                Istek tokena
+              </p>
+              <div className={`flex items-center gap-1 ${isExpiringSoon ? "text-amber-600" : ""}`}>
+                <Clock size={11} />
+                <span className="text-xs font-medium">
+                  {timeRemaining}
+                </span>
+              </div>
+              <p className="text-[10px] mt-0.5" style={{ color: "var(--s-muted)" }}>
+                {currentSession.expiresAt.toLocaleDateString("sr-Latn", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+              </p>
+            </div>
+            <div className="px-4 py-3">
+              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
+                Uloga
+              </p>
+              <span className="text-xs font-medium" style={{ color: "var(--s-text)" }}>
+                {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Odjava */}
+      <div className="pt-2">
+        <div className="flex items-start gap-3 mb-4 px-1">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-red-500 bg-red-50">
+            <LogOut size={20} />
+          </div>
           <div>
-            <p className="text-sm font-medium text-gray-800">Odjava sa ovog uređaja</p>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-sm font-medium" style={{ color: "var(--s-text)" }}>
+              Odjava sa ovog uređaja
+            </p>
+            <p className="text-xs" style={{ color: "var(--s-muted)" }}>
               Lokalni token biće obrisan i bićete preusmereni na stranicu za prijavu.
             </p>
           </div>
         </div>
 
+        {/* Dugmad – slično PasswordChangeForm */}
         {logoutState === "done" ? (
-          <div className="flex items-center gap-2 text-sm text-emerald-700 font-medium">
-            <CheckCircle size={14} className="text-emerald-500" />
+          <div className="flex items-center gap-2 text-sm text-emerald-700 font-medium px-1">
+            <CheckCircle size={16} className="text-emerald-500" />
             Odjava u toku...
           </div>
-        ) : logoutState === "confirming" ? (
-          <div className="flex items-center gap-2">
-            <Button variant="danger" size="sm" onClick={handleLogout}>
-              Potvrdi odjavu
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setLogoutState("idle")}>
-              Otkaži
-            </Button>
-          </div>
         ) : (
-          <Button
-            variant="outline-danger"
-            size="sm"
-            icon={<X size={14} />}
-            onClick={() => setLogoutState("confirming")}
-            loading={logoutState === "loading"}
-          >
-            Odjavi se
-          </Button>
+          <div className="flex gap-2 pt-1">
+            <Button variant="secondary" fullWidth icon={<X size={16} />} onClick={onBack}>
+              Odustani
+            </Button>
+            {logoutState === "confirming" ? (
+              <>
+                <Button variant="danger" fullWidth onClick={handleLogout}>
+                  Potvrda odjave
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="danger"
+                fullWidth
+                icon={<LogOut size={16} />}
+                onClick={handleLogout}
+                loading={logoutState === "loading"}
+              >
+                Odjava
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </div>
