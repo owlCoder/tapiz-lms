@@ -7,6 +7,7 @@ import { X } from "../../icons";
 import { AboutSection } from "../../shared/settings/AboutSection";
 import { AccountSection } from "../../shared/settings/AccountSection";
 import { AppearanceSection } from "../../shared/settings/AppearanceSection";
+import { SessionManagementSection } from "../../shared/settings/SessionManagementSection";
 import { MobileNav, DesktopNav } from "../../shared/settings/SettingsLeftNavbar";
 import { UpdateCheckPage } from "../../shared/settings/UpdateSection";
 
@@ -64,6 +65,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
           <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 sm:min-h-0">
             {section === "appearance" && <AppearanceSection />}
             {section === "account" && <AccountSection />}
+            {section === "sessions" && <SessionManagementSection />}
             {section === "about" && <AboutSection />}
             {section === "update" && <UpdateCheckPage />}
           </div>

@@ -140,3 +140,32 @@ export const Trophy = ({ size = 14, className, style }: IconProps) => (
     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
   </svg>
 );
+
+export const Monitor = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+    <line x1="8" y1="21" x2="16" y2="21" />
+    <line x1="12" y1="17" x2="12" y2="21" />
+  </svg>
+);
+
+export const Smartphone = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+  </svg>
+);
+
+export const Tablet = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+  </svg>
+);
+
+export const Clock = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
