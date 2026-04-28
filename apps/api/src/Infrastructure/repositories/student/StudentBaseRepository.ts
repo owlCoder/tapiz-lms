@@ -3,7 +3,7 @@ import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
-import { paginateQuery, PageQuery, PageResult } from "../../../core/pagination";
+import { PageQuery, PageResult } from "../../../core/pagination";
 
 export class StudentBaseRepository implements IStudentBaseRepository {
   private readonly repo: Repository<Student>;
@@ -24,17 +24,78 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery): Promise<Result<PageResult<Student>>> {
-    try {
-      const result = await paginateQuery(this.repo, query, {
-        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt"],
-        order: { lastName: "ASC", firstName: "ASC", indexNumber: "ASC" },
-      });
-      return Ok(result);
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+  async findAllPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
+  try {
+    const qb = this.repo.createQueryBuilder("student");
+
+    qb.select([
+      "student.id",
+      "student.smer",
+      "student.indexNumber",
+      "student.enrollmentYear",
+      "student.lastName",
+      "student.firstName",
+      "student.email",
+      "student.isActive",
+      "student.createdAt",
+    ]);
+
+    qb.orderBy("student.lastName", "ASC")
+      .addOrderBy("student.firstName", "ASC")
+      .addOrderBy("student.indexNumber", "ASC");
+
+    if (search && search.trim()) {
+      const trimmed = search.trim();
+
+      // 1. Full structured: "PR 55/2020" or "55/2020"
+      const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
+      if (fullMatch) {
+        const smer = fullMatch[1];
+        const indexNumber = parseInt(fullMatch[2], 10);
+        const enrollmentYear = parseInt(fullMatch[3], 10);
+        qb.andWhere("student.indexNumber = :indexNumber", { indexNumber })
+          .andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
+        if (smer) {
+          qb.andWhere("LOWER(student.smer) = LOWER(:smer)", { smer });
+        }
+      } else {
+        // 2. Prefix: "PR 1" or "1"
+        const prefixMatch = trimmed.match(/^(\w+)?\s*(\d+)$/);
+        if (prefixMatch) {
+          const smer = prefixMatch[1];
+          const prefix = prefixMatch[2];
+          // Match indexNumber as text with prefix (e.g., '1' matches 10, 12, 15...)
+          qb.andWhere("CAST(student.indexNumber AS TEXT) LIKE :prefix", { prefix: `${prefix}%` });
+          if (smer) {
+            qb.andWhere("LOWER(student.smer) = LOWER(:smer)", { smer });
+          }
+        } else {
+          // 3. Generic text search on name/email
+          qb.andWhere(
+            "(student.lastName ILIKE :search OR student.firstName ILIKE :search OR student.email ILIKE :search)",
+            { search: `%${trimmed}%` }
+          );
+        }
+      }
     }
+
+    const total = await qb.getCount();
+    const students = await qb
+      .skip((query.page - 1) * query.limit)
+      .take(query.limit)
+      .getMany();
+
+    return Ok({
+      data: students,
+      page: query.page,
+      limit: query.limit,
+      total,
+      totalPages: Math.ceil(total / query.limit),
+    });
+  } catch {
+    return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
   }
+}
 
   async findById(id: number): Promise<Result<Student>> {
     try {

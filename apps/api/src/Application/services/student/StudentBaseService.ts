@@ -5,12 +5,12 @@ import { Result } from "../../../core/Result";
 import { PageQuery, PageResult } from "../../../core/pagination";
 
 export class StudentBaseService implements IStudentBaseService {
-  constructor(private readonly studentRepo: IStudentBaseRepository) {}
+  constructor(private readonly studentRepo: IStudentBaseRepository) { }
 
   async getAllStudents(): Promise<Result<Student[]>> { return this.studentRepo.findAll(); }
 
-  async getAllStudentsPaged(query: PageQuery): Promise<Result<PageResult<Student>>> {
-    return this.studentRepo.findAllPaged(query);
+  async getAllStudentsPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
+    return this.studentRepo.findAllPaged(query, search);
   }
 
   async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }

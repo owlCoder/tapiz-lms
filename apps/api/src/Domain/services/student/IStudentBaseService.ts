@@ -4,7 +4,7 @@ import type { Student } from "../../models/Student";
 
 export interface IStudentBaseService {
   getAllStudents(): Promise<Result<Student[]>>;
-  getAllStudentsPaged(query: PageQuery): Promise<Result<PageResult<Student>>>;
+  getAllStudentsPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>>
   getProfile(studentId: number): Promise<Result<Student>>;
   updateStudent(id: number, data: Partial<Student>): Promise<Result<Student>>;
 }

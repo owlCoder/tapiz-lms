@@ -11,7 +11,8 @@ export function createStudentRouter(studentService: IStudentService): Hono {
   // GET /api/students?page=1&limit=50
   r.get("/", authenticate, authorize("assistant"), async (c) => {
     const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const result = await svc.getAllStudentsPaged(query);
+    const search = c.req.query("search")?.trim() || undefined;
+    const result = await svc.getAllStudentsPaged(query, search);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
