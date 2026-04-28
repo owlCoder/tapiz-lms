@@ -6,7 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { SkeletonBanner } from "./components/ui/feedback/Skeleton";
 import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
-import { OnboardingWizard, ONBOARDING_KEY } from "./components/onboarding/OnboardingWizard";
+import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
 
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));
@@ -118,6 +118,3 @@ export default function App() {
     </Suspense>
   );
 }
-
-// Re-export the key so the Layout can use it without importing from onboarding directly
-export { ONBOARDING_KEY };

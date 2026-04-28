@@ -9,11 +9,12 @@ import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
-import { OnboardingWizard, ONBOARDING_KEY } from "../onboarding/OnboardingWizard";
+import { OnboardingWizard } from "../onboarding/OnboardingWizard";
 
 import { STUDENT_NAV, ASSISTANT_NAV } from "../../config/navConfig";
 import { Icons } from "../icons/LayoutIcons";
 import { UserInitialsAvatar } from "./avatar/UserInitialsAvatar";
+import { ONBOARDING_KEY } from "../../constants/OnboardingSteps";
 
 export default function Layout({
   children,
