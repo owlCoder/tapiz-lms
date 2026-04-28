@@ -1,5 +1,6 @@
 // Assistant page with attendance charts, KPI cards, performer tables, and reports.
 import { useState, useMemo, useEffect } from "react";
+import { resolveTotalStudents } from "../../utils/math";
 import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -34,17 +35,6 @@ const MAIN_TABS = [
   { key: "izvestaji"    as AnalyticsMainTab, label: "Izveštaji", Icon: FileText  },
 ] as const;
 
-function resolveTotalStudents(raw: unknown): number {
-  if (typeof raw === "number") return raw;
-  if (Array.isArray(raw) && raw.length > 0) {
-    const first = raw[0];
-    if (first && typeof first === "object" && "count" in first) {
-      const val = Number((first as { count: unknown }).count);
-      return isNaN(val) ? 0 : val;
-    }
-  }
-  return 0;
-}
 
 export default function AnalyticsPage() {
   const [subjectId, setSubjectId]             = useState<number | null>(null);

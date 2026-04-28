@@ -5,8 +5,7 @@ import { StatusBadge } from "../../ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
 import { Users } from "../../icons";
 import { Trash } from "../../icons/ActionIcons";
-import { isActive, formatTime, formatDateLong } from "../../../helpers/dateTimeHelpers";
-import { formatDate } from "../../../utils/date";
+import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
 
 interface TableProps {
   sessions: Session[];

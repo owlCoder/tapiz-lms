@@ -1,11 +1,9 @@
 // Hook that derives per-student analytics rows from raw attendance stats.
 import { useMemo } from "react";
+import { pct } from "../utils/math";
 import { AttendanceStats } from "../models/attendance/AttendanceStats";
 import { Row, SortDir, SortKey } from "../types/StatsRow";
 
-function pct(count: number, total: number) {
-  return total > 0 ? Math.round((count / total) * 100) : 0;
-}
 
 export function useStudentStatsData(
   stats: AttendanceStats,

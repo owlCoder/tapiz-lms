@@ -1,12 +1,12 @@
 // Root router — lazy-loads all page bundles and handles auth-based redirects.
-import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { lazy, Suspense, useState } from "react";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { SkeletonBanner } from "./components/ui/feedback/Skeleton";
 import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
-import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
+import { OnboardingWizard, ONBOARDING_KEY } from "./components/onboarding/OnboardingWizard";
 
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));
@@ -47,20 +47,30 @@ function HomeRedirect() {
   return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
 }
 
-// Gate: show MaintenancePage to everyone EXCEPT the assistant who activated it.
 function MaintenanceGate({ children }: { children: React.ReactNode }) {
   const { isActive, activatedBy } = useMaintenance();
   const { user } = useAuth();
-
-  // Maintenance active + this user is NOT the one who activated → show page
-  if (isActive && user?.sub !== activatedBy) {
-    return <MaintenancePage />;
-  }
-  // Maintenance active + no logged-in user (unauthenticated visitor)
-  if (isActive && !user) {
-    return <MaintenancePage />;
-  }
+  if (isActive && user?.sub !== activatedBy) return <MaintenancePage />;
+  if (isActive && !user) return <MaintenancePage />;
   return <>{children}</>;
+}
+
+/**
+ * Auto-launch wrapper: shows the wizard if the user hasn't seen it yet.
+ * Navigates to /assistant after close.
+ */
+function OnboardingAutoLaunch() {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(true);
+  return (
+    <OnboardingWizard
+      open={open}
+      onClose={() => {
+        setOpen(false);
+        navigate("/assistant", { replace: true });
+      }}
+    />
+  );
 }
 
 export default function App() {
@@ -75,14 +85,14 @@ export default function App() {
           <Route path="/reset-password"  element={<ResetPasswordPage />} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
 
-            <Route
-    path="/onboarding"
-    element={
-      <ProtectedRoute requiredRole="assistant">
-        <OnboardingWizard />   {/* now rendered only when route matches */}
-      </ProtectedRoute>
-    }
-  />
+          <Route
+            path="/onboarding"
+            element={
+              <ProtectedRoute requiredRole="assistant">
+                <OnboardingAutoLaunch />
+              </ProtectedRoute>
+            }
+          />
 
           <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
@@ -108,3 +118,6 @@ export default function App() {
     </Suspense>
   );
 }
+
+// Re-export the key so the Layout can use it without importing from onboarding directly
+export { ONBOARDING_KEY };

@@ -1,26 +1,14 @@
 // Bar chart highlighting sessions with unusually high absence rates.
 import { useRef, useEffect } from "react";
+import { resolveTotalStudents } from "../../../utils/math";
+import { getCssVar } from "../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
 Chart.register(...registerables);
 
-function getCssVar(name: string) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
 
 /** Normalise totalStudents — backend may send number OR [{count:string}] */
-function resolveTotalStudents(raw: unknown): number {
-  if (typeof raw === "number") return raw;
-  if (Array.isArray(raw) && raw.length > 0) {
-    const first = raw[0];
-    if (first && typeof first === "object" && "count" in first) {
-      const val = Number((first as { count: unknown }).count);
-      return isNaN(val) ? 0 : val;
-    }
-  }
-  return 0;
-}
 
 interface Props {
   stats: AttendanceStats;

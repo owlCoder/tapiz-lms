@@ -3,14 +3,11 @@
  * into the attendance feature layer.
  */
 import type { MyAttendance } from "../../models/attendance/Attendance";
+import { getPrimary } from "../../utils/theme";
 import type { Subject } from "../../models/subjects/Subject";
 
 export function getPrimaryColor(shade: number): string {
-  return (
-    getComputedStyle(document.documentElement)
-      .getPropertyValue(`--color-primary-${shade}`)
-      .trim() || "#175e8d"
-  );
+  return getPrimary(shade);
 }
 
 export function computeStreak(attendances: MyAttendance[]): number {

@@ -1,14 +1,9 @@
 // Bar chart showing how many students fall into each attendance-rate bucket.
 import { Bar } from "react-chartjs-2";
+import { pct } from "../../../utils/math";
+import { getPrimary } from "../../../utils/theme";
 import type { AttendanceMatrix } from "../../../models/attendance/AttendanceStats";
 
-function getPrimary(shade: number) {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
-}
-
-function pct(count: number, total: number) {
-  return total > 0 ? Math.round((count / total) * 100) : 0;
-}
 
 export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
   const { rows, totalSessions } = matrix;

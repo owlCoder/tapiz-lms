@@ -1,13 +1,10 @@
 // Domain utilities for computing attendance streaks, stats, and chart datasets.
 import type { MyAttendance } from "../models/attendance/Attendance";
+import { getPrimary } from "./theme";
 import type { Subject } from "../models/subjects/Subject";
 
 export function getPrimaryColor(shade: number): string {
-  return (
-    getComputedStyle(document.documentElement)
-      .getPropertyValue(`--color-primary-${shade}`)
-      .trim() || "#175e8d"
-  );
+  return getPrimary(shade);
 }
 
 // Streak is computed per session-type so that sessions from other types
