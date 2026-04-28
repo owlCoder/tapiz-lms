@@ -10,7 +10,7 @@ export const LogoSection = () => {
       </div>
       <span className="font-semibold text-gray-900 text-sm tracking-tight">Tapiz</span>
       <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 rounded-md bg-sky-800 text-white">
-        5.1.0
+        5.1.1
       </span>
     </Link>
   );
