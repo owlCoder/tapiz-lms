@@ -6,6 +6,7 @@ import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } fr
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
 import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
+import { DecorativeIllustration } from "../../components/shared/DecorativeIllustration";
 
 export default function RegisterPage() {
   const [step, setStep] = useState(0);
@@ -76,18 +77,18 @@ export default function RegisterPage() {
     <div className="min-h-screen flex">
       {/* LEFT PANEL – modern, same as LoginPage */}
       <div
-        className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden"
-        style={{
-          background: "radial-gradient(ellipse at 30% 40%, hsl(var(--primary-500)), hsl(var(--primary-700)) 50%, hsl(var(--primary-900)) 100%)",
-        }}
+        className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
+        /* Light mode: deep Prussian navy gradient */
+        bg-[radial-gradient(ellipse_at_30%_40%,#1a4a7a,#0e3a5a_50%,#05253a_100%)]
+        /* Dark mode: near‑black navy with blue undertone */
+        dark:bg-[radial-gradient(ellipse_at_30%_40%,#0a1a2e,#051525_50%,#020c18_100%)]"
       >
         {/* Animated gradient sweep */}
         <div
-          className="absolute inset-0 opacity-30 animate-gradient-sweep pointer-events-none"
-          style={{
-            background: "linear-gradient(125deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)",
-            backgroundSize: "200% 100%",
-          }}
+          className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep
+          bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.15)_50%,transparent_100%)]
+          dark:bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.1)_50%,transparent_100%)]"
+          style={{ backgroundSize: "200% 100%" }}
         />
 
         {/* Grain texture overlay */}
@@ -115,9 +116,21 @@ export default function RegisterPage() {
             <p className="text-white/40 text-xs font-medium">Fakultet tehničkih nauka, UNS</p>
           </div>
         </div>
-
         {/* Step wizard – glassmorphic list (preserved original content) */}
         <div className="relative z-10 flex-1 flex flex-col justify-center px-8 py-6">
+          {/* Illustration */}
+          <div
+            className="relative z-10 flex justify-center py-4"
+            style={{ animation: "var(--animate-scale-in)", animationDelay: "150ms" }}
+          >
+            <div className="relative group">
+              <div className="absolute inset-0 rounded-3xl bg-primary-400/20 blur-2xl scale-105 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary-400/30" />
+              <div className="relative bg-white/5 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-white/20 transition-all duration-300 group-hover:border-white/30">
+                <DecorativeIllustration />
+              </div>
+            </div>
+          </div>
+
           <p className="text-white/60 text-xs uppercase tracking-widest mb-6">Koraci registracije</p>
           <div className="space-y-6">
             {STEPS.map((s, i) => {
@@ -128,10 +141,10 @@ export default function RegisterPage() {
                   {/* Step icon with glass background */}
                   <div className="relative z-10">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${done
-                        ? "bg-white text-primary-700 shadow-lg"
-                        : current
-                          ? "bg-white/20 backdrop-blur-sm border-2 border-white text-white shadow-md"
-                          : "bg-white/10 backdrop-blur-sm border border-white/20 text-white/40"
+                      ? "bg-white text-primary-700 shadow-lg"
+                      : current
+                        ? "bg-white/20 backdrop-blur-sm border-2 border-white text-white shadow-md"
+                        : "bg-white/10 backdrop-blur-sm border border-white/20 text-white/40"
                       }`}>
                       {done ? <Check size={14} /> : <span>{i + 1}</span>}
                     </div>
