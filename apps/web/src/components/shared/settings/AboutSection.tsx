@@ -7,8 +7,8 @@ export function AboutSection() {
       <div className="flex-1 overflow-y-auto overflow-x-hidden pr-1">
         <div className="max-w-3xl mx-auto">
 
-          {/* ── v5.1.0 – Najnovije ─────────────────────────────────── */}
-          <ReleaseBlock badge="Najnovije" version="v5.1.0" date="28. april 2026.">
+          {/* ── v5.1.1 – Najnovije ─────────────────────────────────── */}
+          <ReleaseBlock badge="Najnovije" version="v5.1.1" date="28. april 2026.">
             <li>
               <strong>Vodič za nove asistente</strong> – Pri prvoj prijavi na sistem, automatski se otvara vodič koji vas provodi kroz kreiranje predmeta, upis studenata i pokretanje prvog termina. Vodič je dostupan u svakom trenutku putem dugmeta <em>Vodič</em> u meniju.
             </li>
