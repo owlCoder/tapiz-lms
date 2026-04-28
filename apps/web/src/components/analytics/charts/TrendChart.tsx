@@ -1,23 +1,9 @@
 // Line chart tracking per-session attendance counts over time.
 import { Line } from "react-chartjs-2";
+import { resolveTotalStudents } from "../../../utils/math";
+import { getPrimary } from "../../../utils/theme";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
-function getPrimary(shade: number) {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
-}
-
-/** Normalise totalStudents — backend may send number OR [{count:string}] */
-function resolveTotalStudents(raw: unknown): number {
-  if (typeof raw === "number") return raw;
-  if (Array.isArray(raw) && raw.length > 0) {
-    const first = raw[0];
-    if (first && typeof first === "object" && "count" in first) {
-      const val = Number((first as { count: unknown }).count);
-      return isNaN(val) ? 0 : val;
-    }
-  }
-  return 0;
-}
 
 export function TrendChart({ stats }: { stats: AttendanceStats }) {
   if (stats.perSession.length === 0) return null;

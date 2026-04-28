@@ -156,7 +156,7 @@ export default function ResetPasswordPage() {
                     <p className="text-xs text-red-500 mt-1">Lozinke se ne poklapaju</p>
                   )}
                   {confirmPassword && newPassword === confirmPassword && (
-                    <p className="text-xs text-green-600 mt-1">✓ Lozinke se poklapaju</p>
+                    <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><CheckCircle size={12} /> Lozinke se poklapaju</p>
                   )}
                 </div>
 

@@ -1,11 +1,9 @@
 // Ranked table of top-attending students with medal icons.
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
+import { pct } from "../../../utils/math";
 import { SectionTitle } from "../../shared/SectionTitle";
 import { Icons } from "../../icons/LayoutIcons";
 
-function pct(count: number, total: number) {
-  return total > 0 ? Math.round((count / total) * 100) : 0;
-}
 
 interface Props {
   stats: AttendanceStats;

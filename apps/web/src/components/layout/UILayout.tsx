@@ -3,16 +3,18 @@ import { ReactNode, useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
-import { LogoMark } from "../icons";  // ← added import
+import { LogoMark } from "../icons";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
+import { OnboardingWizard } from "../onboarding/OnboardingWizard";
 
 import { STUDENT_NAV, ASSISTANT_NAV } from "../../config/navConfig";
 import { Icons } from "../icons/LayoutIcons";
 import { UserInitialsAvatar } from "./avatar/UserInitialsAvatar";
+import { ONBOARDING_KEY } from "../../constants/OnboardingSteps";
 
 export default function Layout({
   children,
@@ -25,6 +27,9 @@ export default function Layout({
   const navigate = useNavigate();
   const location = useLocation();
   const [showSettings, setShowSettings] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(
+    () => user?.role === "assistant" && localStorage.getItem(ONBOARDING_KEY) !== "true",
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -55,6 +60,9 @@ export default function Layout({
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <SpeedInsights />
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
+      {showOnboarding && (
+        <OnboardingWizard open={showOnboarding} onClose={() => setShowOnboarding(false)} />
+      )}
 
       {/* Mobile header (unchanged) */}
       <header
@@ -82,6 +90,7 @@ export default function Layout({
         navItems={navItems}
         location={location}
         onSettingsClick={() => setShowSettings(true)}
+        onGuideClick={!isStudent ? () => setShowOnboarding(true) : undefined}
         onLogout={handleLogout}
       />
 
@@ -196,6 +205,20 @@ export default function Layout({
               </span>
               {!sidebarCollapsed && <span>Podešavanja</span>}
             </button>
+
+            {/* Guide button — assistants only */}
+            {!isStudent && (
+              <button
+                onClick={() => setShowOnboarding(true)}
+                title="Vodič"
+                className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${sidebarCollapsed ? "justify-center" : "gap-2.5"}`}
+              >
+                <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
+                  {Icons.info}
+                </span>
+                {!sidebarCollapsed && <span>Vodič</span>}
+              </button>
+            )}
 
             {/* Collapse toggle */}
             <button

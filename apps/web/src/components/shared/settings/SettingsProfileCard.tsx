@@ -1,5 +1,5 @@
 // Card showing avatar, display name, role, email, and account dates.
-import { formatDate } from "../../../utils/date";
+import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
 import { Mail, Clock, Calendar, Copy, Check } from "../../icons";
 import { useState } from "react";
@@ -80,7 +80,7 @@ export function ProfileCard({
                 <span>
                   Poslednji pristup:{" "}
                   <time className="font-medium text-gray-800">
-                    {formatDate(lastLoginAt)}
+                    {formatDateTime(lastLoginAt)}
                   </time>
                 </span>
               </div>
@@ -91,7 +91,7 @@ export function ProfileCard({
                 <span>
                   Nalog kreiran:{" "}
                   <time className="font-medium text-gray-700">
-                    {formatDate(createdAt)}
+                    {formatDateTime(createdAt)}
                   </time>
                 </span>
               </div>

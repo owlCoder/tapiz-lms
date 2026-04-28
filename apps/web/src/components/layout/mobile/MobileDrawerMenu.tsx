@@ -12,6 +12,7 @@ export const MobileDrawerMenu = ({
   navItems,
   location,
   onSettingsClick,
+  onGuideClick,
   onLogout,
 }: {
   isOpen: boolean;
@@ -20,6 +21,7 @@ export const MobileDrawerMenu = ({
   navItems: NavItem[];
   location: ReturnType<typeof useLocation>;
   onSettingsClick: () => void;
+  onGuideClick?: () => void;
   onLogout: () => void;
 }) => {
   if (!isOpen) return null;
@@ -81,6 +83,18 @@ export const MobileDrawerMenu = ({
             <span className="">{Icons.gear}</span>
             Podešavanja
           </button>
+          {onGuideClick && user?.role === "assistant" && (
+            <button
+              onClick={() => {
+                onClose();
+                onGuideClick();
+              }}
+              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
+            >
+              <span className="">{Icons.info}</span>
+              Vodič
+            </button>
+          )}
           <button
             onClick={onLogout}
             className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"

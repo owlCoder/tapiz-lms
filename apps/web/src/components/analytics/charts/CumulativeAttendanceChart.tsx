@@ -1,13 +1,11 @@
 // Line chart showing cumulative attendance totals across sessions.
 import { useRef, useEffect } from "react";
+import { getPrimary } from "../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
 Chart.register(...registerables);
 
-function getPrimary(shade: number) {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
-}
 
 export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -1,5 +1,5 @@
 // components/ui/calendar/DayCell.tsx
-import { toDateKey } from "../../helpers/dateTimeHelpers";
+import { toDateKey } from "../../utils/date";
 import { TYPE_COLORS, SessionType } from "../../constants/SessionTypes";
 
 export interface DayCellSession {

@@ -1,7 +1,6 @@
 import { SessionType } from "../../../constants/SessionTypes";
-import { isActive, formatTime, formatDateLong } from "../../../helpers/dateTimeHelpers";
 import { Session } from "../../../models/sessions/Session";
-import { formatDate } from "../../../utils/date";
+import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
 import { Users, Trash } from "../../icons";
 import { StatusBadge } from "../../ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";

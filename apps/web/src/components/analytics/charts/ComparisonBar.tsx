@@ -1,14 +1,9 @@
 // Horizontal bar chart comparing each student's absences against the threshold.
 import { Bar } from "react-chartjs-2";
+import { pct } from "../../../utils/math";
+import { getPrimary } from "../../../utils/theme";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
-function getPrimary(shade: number) {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--color-primary-${shade}`).trim() || "#6d28d9";
-}
-
-function pct(count: number, total: number) {
-  return total > 0 ? Math.round((count / total) * 100) : 0;
-}
 
 export function ComparisonBar({ stats, absenceThreshold }: { stats: AttendanceStats; absenceThreshold: number }) {
   if (stats.perStudent.length === 0) return null;
