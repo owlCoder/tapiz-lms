@@ -2,7 +2,6 @@ import { Hono } from "hono";
 import type { IAuthService } from "../../Domain/services/facades/IAuthService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { loginRateLimiter, twoFaRateLimiter } from "../middleware/rateLimiter";
 
 export function createAuthRouter(authService: IAuthService): Hono {
   const r = new Hono();
@@ -20,14 +19,14 @@ export function createAuthRouter(authService: IAuthService): Hono {
     return c.json({ message: "Registracija uspešna" }, 201);
   });
 
-  r.post("/login", loginRateLimiter, async (c) => {
+  r.post("/login", async (c) => {
     const { email, password } = await c.req.json();
     const result = await svc.login(email, password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
-  r.post("/verify-2fa", twoFaRateLimiter, async (c) => {
+  r.post("/verify-2fa", async (c) => {
     const { email, code } = await c.req.json();
     if (!email || !code) return sendError(c, "Email i kod su obavezni", 400);
     const result = await svc.verify2FA(email, code);

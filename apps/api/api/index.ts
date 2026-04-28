@@ -80,6 +80,11 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   return bridge(req, res);
 }
 
+// Graceful shutdown
+process.on("SIGTERM", async () => {
+  if (AppDataSource.isInitialized) await AppDataSource.destroy();
+});
+
 // Bridge za Vercel
 async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const proto = (req.headers["x-forwarded-proto"] as string) ?? "https";
