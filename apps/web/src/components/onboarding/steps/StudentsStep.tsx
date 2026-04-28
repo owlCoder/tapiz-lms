@@ -30,9 +30,9 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg border border-primary-200">
+      <div className="rounded-lg">
         {steps.map(({ step, text }) => (
-          <div key={step} className="flex gap-3 p-4 bg-primary-50 rounded-lg">
+          <div key={step} className="flex gap-3 p-4 bg-primary-50 rounded-lg mb-1.5">
             <div className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
               {step}
             </div>
