@@ -6,20 +6,30 @@ export function AboutSection() {
     <div className="h-full flex flex-col overflow-hidden animate-fade-in-up">
       <div className="flex-1 overflow-y-auto overflow-x-hidden pr-1">
         <div className="max-w-3xl mx-auto">
-          {/* header remains same */}
 
-          {/* ────────────────────────────────────────────────────────── */}
-          {/* NEW: Version 5.0.3 – Najnovije */}
-          {/* ────────────────────────────────────────────────────────── */}
-          <ReleaseBlock badge="Najnovije" version="v5.0.3" date="26. april 2026.">
+          {/* ── v5.1.0 – Najnovije ─────────────────────────────────── */}
+          <ReleaseBlock badge="Najnovije" version="v5.1.0" date="28. april 2026.">
             <li>
-              <strong>Moderni izbornik tema</strong> – Dodata opcija „Sistemska tema“ koja automatski prati podešavanja vašeg uređaja (svetlo/tamno). Izgled teme sada je pregledniji sa minijaturama koje prikazuju sidebar i sadržaj.
+              <strong>Vodič za nove asistente</strong> – Pri prvoj prijavi na sistem, automatski se otvara vodič koji vas provodi kroz kreiranje predmeta, upis studenata i pokretanje prvog termina. Vodič je dostupan u svakom trenutku putem dugmeta <em>Vodič</em> u meniju.
+            </li>
+            <li>
+              <strong>Komparacija predmeta – brža i preglednija</strong> – Stranica za poređenje dva predmeta sada brže učitava podatke i prikazuje rezultate u jasnijem rasporedu.
+            </li>
+            <li>
+              <strong>Pregled studenta – stabilniji prikaz po predmetima</strong> – Otklonjena su manja vizuelna poskakivanja pri učitavanju prisustva po predmetima.
+            </li>
+          </ReleaseBlock>
+
+          {/* ── v5.0.3 ─────────────────────────────────────────────── */}
+          <ReleaseBlock version="v5.0.3" date="26. april 2026.">
+            <li>
+              <strong>Moderni izbornik tema</strong> – Dodata opcija „Sistemska tema" koja automatski prati podešavanja vašeg uređaja (svetlo/tamno). Izgled teme sada je pregledniji sa minijaturama koje prikazuju sidebar i sadržaj.
             </li>
             <li>
               <strong>Redizajn liste formi</strong> – Forme se sada prikazuju u responzivnoj mreži (1 kolona na mobilnom, 3 kolone na desktopu), što olakšava pregled i upravljanje.
             </li>
             <li>
-              <strong>Kreiranje forme direktno ispod zaglavlja</strong> – Nova forma se otvara inline (bez odlaska na posebnu stranicu), a dugme za zatvaranje menja se u „Zatvori“. Uređivanje forme i dalje koristi poseban prikaz.
+              <strong>Kreiranje forme direktno ispod zaglavlja</strong> – Nova forma se otvara inline (bez odlaska na posebnu stranicu), a dugme za zatvaranje menja se u „Zatvori". Uređivanje forme i dalje koristi poseban prikaz.
             </li>
             <li>
               <strong>Poboljšan modal sa opcionim X dugmetom</strong> – Komponenta <code>BaseModal</code> sada podržava prop <code>xShown</code> za kontrolu prikaza ikone za zatvaranje.
@@ -28,15 +38,17 @@ export function AboutSection() {
               <strong>Unapređenje panela za prisustvo po terminima</strong> – Dodat skeleton loader tokom učitavanja (umesto prethodnog spinnera) i bolji raspored filtera na mobilnim uređajima (datum i termin u istom redu kao dve kolone).
             </li>
             <li>
-              <strong>Grafikon trenda odziva smanjene visine na desktopu</strong> – Kako bi bolje stao na ekran, visina je smanjena sa 128px na 96px za veće ekrane.
+              <strong>Grafikon trenda odziva smanjen na desktopu</strong> – Visina smanjena sa 128px na 96px za veće ekrane radi boljeg uklapanja u prikaz.
             </li>
             <li>
-              <strong>Ispravka prikaza ikone za odjavu u skupijenom sidebaru</strong> – Dugme za odjavu sada se nalazi ispod avatar korisnika, a ne pored njega.
+              <strong>Ispravka ikone za odjavu u skupijenom sidebaru</strong> – Dugme za odjavu sada se nalazi ispod avatar korisnika, a ne pored njega.
             </li>
             <li>
               <strong>Poboljšana tamna tema</strong> – Sitne korekcije kontrasta i boja za bolju čitljivost.
             </li>
           </ReleaseBlock>
+
+          {/* ── v4.0.1 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v4.0.1" date="19. april 2026.">
             <li>
               <strong>Filtriranje statistika po tipu termina</strong> – Na stranici <em>Statistike i izveštaji</em> sada možete odabrati željeni tip termina (Predavanja, Vežbe, Laboratorije) i svi grafikoni, tabele i KPI kartice će se automatski prilagoditi.
@@ -45,7 +57,7 @@ export function AboutSection() {
               <strong>Isti filter u Izveštajima (nedeljni/mesečni)</strong> – Izveštaji o predmetima takođe podržavaju filtriranje po tipu termina, što vam omogućava precizniji uvid u odziv po vrstama nastave.
             </li>
             <li>
-              <strong>Tip termina prikazan u PDF izveštajima</strong> – Prilikom izvoza evidencije prisustva, dodata je kolona „Tip termina“ radi bolje preglednosti.
+              <strong>Tip termina prikazan u PDF izveštajima</strong> – Prilikom izvoza evidencije prisustva, dodata je kolona „Tip termina" radi bolje preglednosti.
             </li>
             <li>
               <strong>Pametnije poravnanje kolona u PDF tabelama</strong> – Poslednja kolona sada se automatski širi da popuni preostali prostor, čineći PDF izveštaje preglednijim.
@@ -61,7 +73,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* v3.1.1 – now without badge */}
+          {/* ── v3.1.1 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v3.1.1" date="15. april 2026.">
             <li>
               <strong>Znatno brži rad aplikacije</strong> – Ceo sistem u pozadini je unapređen tako da se stranice učitavaju i do 60% brže. Promene i prikaz podataka sada su gotovo trenutni.
@@ -77,7 +89,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
-          {/* all other release blocks remain unchanged */}
+          {/* ── v2.5 ───────────────────────────────────────────────── */}
           <ReleaseBlock version="v2.5" date="april 2026.">
             <li>
               <strong>Potpuno reorganizovane statistike i izveštaji</strong> – Sve što vas zanima o uspehu i prisustvu sada je na jednom mestu. Stranica je podeljena na jasne tabove: <em>Aktuelna distribucija</em>, <em>Detalji prisustva</em> i <em>Izveštaji</em>.
@@ -86,13 +98,13 @@ export function AboutSection() {
               <strong>Novi grafikoni</strong> – Dodati su kumulativni prikaz napretka i grafik skokova odsustva, kako biste lakše pratili trendove.
             </li>
             <li>
-              <strong>Tab „Najuspešniji“</strong> – Sada izdvojen radi preglednosti, tako da brzo možete videti ko prednjači.
+              <strong>Tab „Najuspešniji"</strong> – Sada izdvojen radi preglednosti, tako da brzo možete videti ko prednjači.
             </li>
             <li>
               <strong>Detaljniji izveštaji o predmetima</strong> – Unutar svakog predmeta sada imate dva nova taba: <em>Pregled</em> (ključne brojke i trendovi) i <em>Rizični studenti</em> (spisak studenata koji su blizu ili prešli dozvoljeni broj izostanaka).
             </li>
             <li>
-              <strong>Ispravljena logika za oznaku „Rizik“</strong> – Studenti koji su između graničnog i dozvoljenog broja izostanaka sada konačno dobijaju ispravnu oznaku.
+              <strong>Ispravljena logika za oznaku „Rizik"</strong> – Studenti koji su između graničnog i dozvoljenog broja izostanaka sada konačno dobijaju ispravnu oznaku.
             </li>
             <li>
               <strong>Timer na QR karticama više ne nestaje</strong> – Prilikom prelaska na drugu stranicu, odbrojavanje se ne resetuje – uvek vidite tačno preostalo vreme.
@@ -102,6 +114,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v2.0 ───────────────────────────────────────────────── */}
           <ReleaseBlock version="v2.0" date="april 2026.">
             <li>
               <strong>Munjevito učitavanje podataka</strong> – Aplikacija sada pamti već učitane podatke, tako da se pri ponovnom otvaranju iste stranice podaci prikazuju trenutno. Učitavanje je i do 3 puta brže.
@@ -123,6 +136,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.9.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.9.0" date="april 2026.">
             <li>
               <strong>Redizajniran panel za prisustvo po terminima</strong> – Pregledniji prikaz sa odvojenim tabovima i mogućnošću pretrage studenata.
@@ -141,6 +155,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.8.2 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.8.2" date="april 2026.">
             <li>
               <strong>Izvoz odgovora iz formi u PDF i Excel</strong> – Sada možete preuzeti sve prikupljene odgovore kao PDF dokument ili Excel tabelu.
@@ -153,6 +168,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.7.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.7.0" date="mart 2026.">
             <li>
               <strong>Provera upisa pri skeniranju QR koda</strong> – Student koji nije upisan na predmet ne može da evidentira prisustvo skeniranjem.
@@ -171,6 +187,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.6.5 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.6.5" date="mart 2026.">
             <li>
               <strong>Uslovna logika u formama</strong> – Pitanja se sada mogu dinamički prikazivati ili skrivati u zavisnosti od prethodnih odgovora.
@@ -192,6 +209,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.6.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.6.0" date="mart 2026.">
             <li>
               <strong>Dvofaktorska autentifikacija</strong> – Dodatni sloj zaštite pri prijavi – možete ga uključiti u podešavanjima.
@@ -210,6 +228,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.5.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.5.0" date="mart 2026.">
             <li>
               <strong>Poboljšan rad na mobilnim uređajima</strong> – Podešavanja i meni prilagođeni za manje ekrane.
@@ -223,6 +242,7 @@ export function AboutSection() {
             <li>Ispravke prikaza notifikacija i sortiranja termina.</li>
           </ReleaseBlock>
 
+          {/* ── v1.4.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.4.0" date="mart 2026.">
             <li>
               <strong>Redizajn dijaloga za podešavanja</strong> – Preglednija navigacija i jasniji raspored opcija.
@@ -236,6 +256,7 @@ export function AboutSection() {
             <li>Ujednačen stil svih dugmadi u aplikaciji.</li>
           </ReleaseBlock>
 
+          {/* ── v1.3.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.3.0" date="mart 2026.">
             <li>
               <strong>Tabele bodova</strong> – Dinamičke tabele za evidentiranje bodova po kolokvijumima, projektima i aktivnostima.
@@ -254,6 +275,7 @@ export function AboutSection() {
             </li>
           </ReleaseBlock>
 
+          {/* ── v1.2.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.2.0" date="februar 2026.">
             <li>
               <strong>QR kod skeniranje</strong> – Brza evidencija prisustva jednostavnim skeniranjem.
@@ -270,6 +292,7 @@ export function AboutSection() {
             <li>Filteri po datumu i tipu sesije na stranici prisustava.</li>
           </ReleaseBlock>
 
+          {/* ── v1.1.0 ─────────────────────────────────────────────── */}
           <ReleaseBlock version="v1.1.0" date="januar 2026.">
             <li>
               <strong>Prva stabilna verzija</strong> – Zvanično pokretanje aplikacije Tapiz.
@@ -290,13 +313,13 @@ export function AboutSection() {
               <strong>Responsivan dizajn</strong> – Prilagođen prikaz na računarima, tabletima i telefonima.
             </li>
           </ReleaseBlock>
+
         </div>
       </div>
     </div>
   );
 }
 
-// ReleaseBlock component remains the same
 interface ReleaseBlockProps {
   children: React.ReactNode;
   version: string;
