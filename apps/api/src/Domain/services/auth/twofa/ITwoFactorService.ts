@@ -1,5 +1,5 @@
 import { Result } from "../../../../core/Result";
-import { TwoFaIdentity } from "../../twofa/ITwoFactorService";
+import { TwoFaIdentity } from "../../../../types";
 
 export interface ITwoFactorService {
   /** Send a 2FA code to email, storing the resolved identity for use in verifyCode. */

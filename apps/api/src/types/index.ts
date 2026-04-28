@@ -26,3 +26,9 @@ export type SessionType =
   | "Računarske vežbe"
   | "Auditorne vežbe"
   | "Labaratorijske vežbe";
+
+  /** Resolved user identity stored in Valkey alongside the 2FA code. */
+export interface TwoFaIdentity {
+  id: number;
+  role: "assistant" | "student";
+}
