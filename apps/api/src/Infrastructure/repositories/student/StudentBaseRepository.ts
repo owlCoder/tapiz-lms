@@ -1,4 +1,4 @@
-import { DataSource, Repository } from "typeorm";
+import { Brackets, DataSource, Repository } from "typeorm";
 import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
@@ -25,77 +25,76 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   }
 
   async findAllPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
-  try {
-    const qb = this.repo.createQueryBuilder("student");
+    try {
+      const qb = this.repo.createQueryBuilder("student");
 
-    qb.select([
-      "student.id",
-      "student.smer",
-      "student.indexNumber",
-      "student.enrollmentYear",
-      "student.lastName",
-      "student.firstName",
-      "student.email",
-      "student.isActive",
-      "student.createdAt",
-    ]);
+      qb.select([
+        "student.id",
+        "student.smer",
+        "student.indexNumber",
+        "student.enrollmentYear",
+        "student.lastName",
+        "student.firstName",
+        "student.email",
+        "student.isActive",
+        "student.createdAt",
+      ]);
 
-    qb.orderBy("student.lastName", "ASC")
-      .addOrderBy("student.firstName", "ASC")
-      .addOrderBy("student.indexNumber", "ASC");
+      qb.orderBy("student.lastName", "ASC")
+        .addOrderBy("student.firstName", "ASC")
+        .addOrderBy("student.indexNumber", "ASC");
 
-    if (search && search.trim()) {
-      const trimmed = search.trim();
+      if (search?.trim()) {
+        const trimmed = search.trim().toLowerCase();
 
-      // 1. Full structured: "PR 55/2020" or "55/2020"
-      const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
-      if (fullMatch) {
-        const smer = fullMatch[1];
-        const indexNumber = parseInt(fullMatch[2], 10);
-        const enrollmentYear = parseInt(fullMatch[3], 10);
-        qb.andWhere("student.indexNumber = :indexNumber", { indexNumber })
-          .andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
-        if (smer) {
-          qb.andWhere("LOWER(student.smer) = LOWER(:smer)", { smer });
+        // 1. Full structured: "PR 55/2020" or "55/2020"
+        const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
+        if (fullMatch) {
+          const smer = fullMatch[1]?.toUpperCase();
+          const indexNumber = parseInt(fullMatch[2], 10);
+          const enrollmentYear = parseInt(fullMatch[3], 10);
+          qb.andWhere("student.indexNumber = :indexNumber", { indexNumber })
+            .andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
+          if (smer) qb.andWhere("student.smer = :smer", { smer });
         }
-      } else {
         // 2. Prefix: "PR 1" or "1"
-        const prefixMatch = trimmed.match(/^(\w+)?\s*(\d+)$/);
-        if (prefixMatch) {
-          const smer = prefixMatch[1];
-          const prefix = prefixMatch[2];
-          // Match indexNumber as text with prefix (e.g., '1' matches 10, 12, 15...)
+        else if (/^\w*\s*\d+$/.test(trimmed)) {
+          const parts = trimmed.split(/\s+/);
+          const smer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
+          const prefix = parts.length === 2 ? parts[1] : parts[0];
           qb.andWhere("CAST(student.indexNumber AS TEXT) LIKE :prefix", { prefix: `${prefix}%` });
-          if (smer) {
-            qb.andWhere("LOWER(student.smer) = LOWER(:smer)", { smer });
-          }
-        } else {
-          // 3. Generic text search on name/email
+          if (smer) qb.andWhere("student.smer = :smer", { smer });
+        }
+        // 3. Generic text search (name, surname, email)
+        else {
           qb.andWhere(
-            "(student.lastName ILIKE :search OR student.firstName ILIKE :search OR student.email ILIKE :search)",
+            new Brackets((qb2) => {
+              qb2.where("LOWER(student.lastName) LIKE :search")
+                .orWhere("LOWER(student.firstName) LIKE :search")
+                .orWhere("LOWER(student.email) LIKE :search");
+            }),
             { search: `%${trimmed}%` }
           );
         }
       }
+
+      const total = await qb.getCount();
+      const students = await qb
+        .skip((query.page - 1) * query.limit)
+        .take(query.limit)
+        .getMany();
+
+      return Ok({
+        data: students,
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit),
+      });
+    } catch {
+      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
-
-    const total = await qb.getCount();
-    const students = await qb
-      .skip((query.page - 1) * query.limit)
-      .take(query.limit)
-      .getMany();
-
-    return Ok({
-      data: students,
-      page: query.page,
-      limit: query.limit,
-      total,
-      totalPages: Math.ceil(total / query.limit),
-    });
-  } catch {
-    return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
   }
-}
 
   async findById(id: number): Promise<Result<Student>> {
     try {
