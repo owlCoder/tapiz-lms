@@ -1,6 +1,6 @@
-// Assistant page listing all registered students with search, edit, and password-reset.
-import { useState, useDeferredValue, useMemo, useEffect } from "react";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import {
   useStudents,
   useUpdateStudent,
@@ -32,9 +32,10 @@ export default function StudentsPage() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT);
+  const debouncedSearch = useDebounce(search, 1500);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT, debouncedSearch);
+
   const students = pageResult?.data ?? [];
   const totalPages = pageResult?.totalPages ?? 1;
   const total = pageResult?.total ?? 0;
@@ -48,11 +49,10 @@ export default function StudentsPage() {
   const [addStudentOpen, setAddStudentOpen] = useState(false);
   const { toast, showToast } = useToast();
 
-  // Reset page when search changes (to avoid showing empty page)
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPage(1);
-  }, [search]);
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1); // reset to first page immediately when search changes
+  };
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
@@ -62,13 +62,8 @@ export default function StudentsPage() {
         setConfirmStudent(null);
       },
       onError: (err: unknown) => {
-        const axiosErr = err as import("axios").AxiosError<{
-          message?: string;
-        }>;
-        showToast(
-          axiosErr.response?.data?.message ?? "Greška pri resetovanju",
-          false,
-        );
+        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+        showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
         setConfirmStudent(null);
       },
     });
@@ -84,13 +79,8 @@ export default function StudentsPage() {
           setEditStudent(null);
         },
         onError: (err: unknown) => {
-          const axiosErr = err as import("axios").AxiosError<{
-            message?: string;
-          }>;
-          showToast(
-            axiosErr.response?.data?.message ?? "Greška pri ažuriranju",
-            false,
-          );
+          const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+          showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
         },
       },
     );
@@ -111,40 +101,17 @@ export default function StudentsPage() {
         setAddStudentOpen(false);
       },
       onError: (err: unknown) => {
-        const axiosErr = err as import("axios").AxiosError<{
-          message?: string;
-        }>;
-        showToast(
-          axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta",
-          false,
-        );
+        const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
+        showToast(axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta", false);
       },
     });
   };
-
-  const deferredSearch = useDeferredValue(search);
-
-  // Filter current page's students (client-side search within page)
-  const filtered = useMemo(
-    () =>
-      students.filter((s) => {
-        const q = deferredSearch.toLowerCase();
-        return (
-          s.lastName.toLowerCase().includes(q) ||
-          s.firstName.toLowerCase().includes(q) ||
-          s.email.toLowerCase().includes(q) ||
-          String(s.indexNumber).includes(q)
-        );
-      }),
-    [students, deferredSearch],
-  );
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
   };
 
-  // Hide pagination when search is active (since we only show current page subset)
-  const showPagination = !search && totalPages > 1;
+  const showPagination = totalPages > 1;
 
   return (
     <Layout wide>
@@ -181,10 +148,7 @@ export default function StudentsPage() {
       )}
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
-      <div
-        className="space-y-5"
-        style={{ animation: "var(--animate-fade-in-up)" }}
-      >
+      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isLoading ? (
           <>
             <SkeletonPageHeader />
@@ -197,7 +161,7 @@ export default function StudentsPage() {
               icon={<Users size={18} className="text-primary-600 mt-1" />}
               subtitle={
                 search
-                  ? `${filtered.length} rezultata na trenutnoj strani`
+                  ? `${total} rezultata za upit "${search}"`
                   : `${total} studenata ukupno`
               }
               action={
@@ -213,9 +177,7 @@ export default function StudentsPage() {
                     </Button>
                     <Button
                       variant="secondary"
-                      onClick={() =>
-                        qc.invalidateQueries({ queryKey: qk.students() })
-                      }
+                      onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
                       loading={isFetching}
                       icon={<Refresh size={15} />}
                       className="flex-1 sm:flex-initial"
@@ -225,7 +187,7 @@ export default function StudentsPage() {
                   </div>
                   <SearchInput
                     value={search}
-                    onChange={setSearch}
+                    onChange={handleSearchChange}
                     placeholder="Pretražite studente..."
                     className="w-full sm:w-80"
                   />
@@ -241,22 +203,18 @@ export default function StudentsPage() {
               />
             )}
 
-            {filtered.length === 0 ? (
+            {students.length === 0 ? (
               <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
             ) : (
-              <div key={page} className="animate-fade-in-up">
+              <div className="animate-fade-in-up">
                 <StudentTable
-                  students={filtered}
-                  resetting={
-                    resetPassword.isPending
-                      ? (confirmStudent?.id ?? null)
-                      : null
-                  }
+                  students={students}
+                  resetting={resetPassword.isPending ? (confirmStudent?.id ?? null) : null}
                   onResetRequest={setConfirmStudent}
                   onEditRequest={setEditStudent}
                   page={page}
                   pageSize={LIMIT}
-                  totalItems={search ? filtered.length : total}
+                  totalItems={total}
                   onPageChange={handlePageChange}
                   showPagination={showPagination}
                 />
