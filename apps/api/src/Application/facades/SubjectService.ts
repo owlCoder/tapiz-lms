@@ -7,13 +7,15 @@ import { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDt
 import { Result } from "../../core/Result";
 import { ISubjectService } from "../../Domain/services/facades/ISubjectService";
 import { ISubjectBaseService } from "../../Domain/services/subject/ISubjectBaseService";
+import { PageQuery, PageResult } from "../../core/pagination";
+import { Student } from "../../Domain/models/Student";
 
 export class SubjectServiceFacade implements ISubjectService {
   constructor(
     private readonly baseService: ISubjectBaseService,
     private readonly assistantService: ISubjectAssistantService,
     private readonly enrollmentService: ISubjectEnrollmentService,
-  ) {}
+  ) { }
 
   // Core
   async getAll(): Promise<Result<Subject[]>> {
@@ -61,6 +63,9 @@ export class SubjectServiceFacade implements ISubjectService {
   }
   async getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
     return this.enrollmentService.getSubjectStudents(subjectId);
+  }
+  getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string; }): Promise<Result<PageResult<Student>>> {
+    return this.enrollmentService.getAvailableStudents(subjectId, query, filters);
   }
   async enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
     return this.enrollmentService.enrollStudent(assistantId, subjectId, studentId);

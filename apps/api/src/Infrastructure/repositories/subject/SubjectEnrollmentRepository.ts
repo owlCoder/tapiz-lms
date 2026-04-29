@@ -1,10 +1,11 @@
-import { DataSource, Repository } from "typeorm";
+import { Brackets, DataSource, Repository } from "typeorm";
 import { Subject } from "../../../Domain/models/Subject";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { Student } from "../../../Domain/models/Student";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
+import { PageQuery, PageResult } from "../../../core/pagination";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
   private readonly subjectRepo: Repository<Subject>;
@@ -46,7 +47,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         where: { subject: { id: subjectId } },
         relations: ["student"],
         select: {
-          id: true,              
+          id: true,
           student: {
             id: true,
             smer: true,
@@ -61,6 +62,65 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       return Ok(enrollments);
     } catch {
       return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAvailableStudentsPaged(
+    subjectId: number,
+    query: PageQuery,
+    { smer, enrollmentYear, search }: { smer?: string; enrollmentYear?: number; search?: string }
+  ): Promise<Result<PageResult<Student>>> {
+    try {
+      const qb = this.studentRepo
+        .createQueryBuilder("student")
+        .select([
+          "student.id",
+          "student.smer",
+          "student.indexNumber",
+          "student.enrollmentYear",
+          "student.lastName",
+          "student.firstName",
+        ])
+        .leftJoin("student.studentSubjects", "ss", "ss.subject.id = :subjectId", { subjectId })
+        .where("ss.id IS NULL")
+        .andWhere("student.isActive = true");
+
+      if (smer) {
+        qb.andWhere("student.smer = :smer", { smer });
+      }
+      if (enrollmentYear) {
+        qb.andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
+      }
+      if (search?.trim()) {
+        const searchTerm = `%${search.toLowerCase()}%`;
+        qb.andWhere(
+          new Brackets((qb2) => {
+            qb2.where("LOWER(student.lastName) LIKE :searchTerm")
+              .orWhere("LOWER(student.firstName) LIKE :searchTerm");
+          }),
+          { searchTerm }
+        );
+      }
+
+      qb.orderBy("student.lastName", "ASC")
+        .addOrderBy("student.firstName", "ASC")
+        .addOrderBy("student.indexNumber", "ASC");
+
+      const total = await qb.getCount();
+      const students = await qb
+        .skip((query.page - 1) * query.limit)
+        .take(query.limit)
+        .getMany();
+
+      return Ok({
+        data: students,
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit),
+      });
+    } catch {
+      return Err("Greška pri učitavanju dostupnih studenata", 500);
     }
   }
 

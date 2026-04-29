@@ -6,6 +6,8 @@ import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { PageQuery, PageResult } from "../../../core/pagination";
+import { Student } from "../../../Domain/models/Student";
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   constructor(
@@ -20,6 +22,10 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
 
   async getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
     return this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
+  }
+
+  async getAvailableStudents( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>> { 
+    return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters); 
   }
 
   async enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {

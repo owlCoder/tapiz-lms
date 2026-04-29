@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import { intParam, parsePageQuery } from "../middleware/params";
 import { ISubjectService } from "../../Domain/services/facades/ISubjectService";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
@@ -10,6 +10,18 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.get("/", authenticate, async (c) => {
     const result = await svc.getAll();
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/:subjectId/available-students", authenticate, authorize("assistant"), async (c) => {
+    const subjectId = intParam(c.req.param("subjectId"));
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const smer = c.req.query("smer");
+    const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!) : undefined;
+    const search = c.req.query("search")?.trim();
+
+    const result = await subjectService.getAvailableStudents(subjectId, query, { smer, enrollmentYear, search });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
