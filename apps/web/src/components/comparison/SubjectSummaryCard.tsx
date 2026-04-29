@@ -29,7 +29,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         : "text-red-500";
 
   return (
-    <div className={`rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden border-l-4 ${borderColor}`}>
+    <div className={`rounded-xl border bg-white shadow-sm overflow-hidden border-l-4 ${borderColor}`}>
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
@@ -78,7 +78,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
             <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-gray-400"} />
-            <p className="text-[10px] text-gray-500">At-risk studenata</p>
+            <p className="mt-0.5 text-[10px] text-gray-500">Rizičnih studenata</p>
           </div>
           <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-600" : "text-gray-500"}`}>{atRisk}</p>
         </div>
