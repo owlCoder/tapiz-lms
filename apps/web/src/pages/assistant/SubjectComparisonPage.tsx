@@ -189,9 +189,9 @@ export default function SubjectComparisonPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-4">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-md bg-red-100 flex items-center justify-center">
-                <Alert size={18} className="text-red-600" />
-              </div>
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
+                  <Alert size={16} className="text-primary-600" />
+                </div>
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">{subjectA.name}</h3>
                 <p className="text-xs text-gray-400">Studenti sa prekoračenjem praga izostanaka</p>
@@ -201,9 +201,9 @@ export default function SubjectComparisonPage() {
           </div>
           <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-4">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-md bg-amber-100 flex items-center justify-center">
-                <Alert size={18} className="text-amber-600" />
-              </div>
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
+                  <Alert size={16} className="text-primary-600" />
+                </div>
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">{subjectB.name}</h3>
                 <p className="text-xs text-gray-400">Studenti sa prekoračenjem praga izostanaka</p>

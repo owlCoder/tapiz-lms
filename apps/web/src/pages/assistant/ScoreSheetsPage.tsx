@@ -7,7 +7,6 @@ import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
 import { SheetList } from "../../components/scoresheet/sheet/SheetList";
 import { SheetModalsRenderer } from "../../components/scoresheet/sheet/SheetModalsRenderer";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { applyFormulas } from "../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../hooks/useQueries";
@@ -104,66 +103,112 @@ export default function ScoreSheetsPage() {
           }
         />
 
-        {!subjectId && (
-          <div className="text-center text-gray-400 py-16 card">
-            <Table size={40} className="mx-auto mb-3 opacity-30" />
-            Odaberite predmet da vidite tabele poena
-          </div>
-        )}
-
         {subjectId && (
-          <>
-            <SheetList
-              sheets={sheets} activeSheetId={activeSheetId}
-              onSelectSheet={setActiveSheetId}
-              onDeleteSheet={actions.handleDeleteSheet}
-              onNewSheet={() => actions.setShowNewSheet(true)}
-              loading={loadingSheets}
-            />
+  <>
+    {/* Sheet list / tabs skeleton */}
+    {loadingSheets ? (
+      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit animate-pulse mb-4">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="px-4 py-1.5 rounded-lg w-24 h-8 bg-gray-200" />
+        ))}
+      </div>
+    ) : (
+      <SheetList
+        sheets={sheets}
+        activeSheetId={activeSheetId}
+        onSelectSheet={setActiveSheetId}
+        onDeleteSheet={actions.handleDeleteSheet}
+        onNewSheet={() => actions.setShowNewSheet(true)}
+        loading={loadingSheets}
+      />
+    )}
 
-            {loadingSheet && <SkeletonTable rows={7} cols={5} />}
-
-            {!loadingSheet && sheet && (
-              <SheetContent
-                key={activeSheetId}
-                sheet={sheet}
-                visibleCols={visibleCols}
-                savingCell={savingCell}
-                layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
-                columnActions={{
-                  onRenameCol: actions.handleRenameCol,
-                  onDeleteCol: actions.handleDeleteCol,
-                  onToggleHide: actions.handleToggleHide,
-                  onEditCol: actions.setEditingCol,
-                  onUnhideAll: actions.handleUnhideAll,
-                  onAddCol: () => actions.setShowAddCol(true),
-                }}
-                rowActions={{
-                  onCellSave: handleCellSave,
-                  onDeleteRow: actions.handleDeleteRow,
-                  onImportStudents: actions.handleImportStudents,
-                  onAddRow: actions.handleAddRow,
-                }}
-                dragHandlers={{
-                  dragOverColId,
-                  onDragStart: setDragColId,
-                  onDragOver: (e: React.DragEvent, id: number) => { e.preventDefault(); setDragOverColId(id); },
-                  onDrop: handleColDrop,
-                }}
-              />
-            )}
-
-            {!loadingSheet && !sheet && !loadingSheets && sheets.length === 0 && (
-              <div className="text-center text-gray-400 py-12 card">
-                <Table size={36} className="mx-auto mb-3 opacity-30" />
-                <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
-                <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
-                  Kreirajte prvu tabelu
-                </Button>
+    {/* Sheet content skeleton (takes over when loadingSheet or no sheet but sheets exist) */}
+    {(loadingSheet || (!sheet && sheets.length > 0)) ? (
+      <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden animate-pulse">
+        {/* Column headers */}
+        <div className="flex border-b border-gray-100 bg-gray-50">
+          <div className="w-12 h-10 border-r border-gray-100 bg-gray-100" /> {/* Row index column */}
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="flex-1 h-10 border-r border-gray-100 flex items-center px-3">
+              <div className="h-3 bg-gray-200 rounded w-20" />
+            </div>
+          ))}
+          <div className="w-16 h-10 flex items-center justify-center">
+            <div className="w-5 h-5 bg-gray-200 rounded" />
+          </div>
+        </div>
+        {/* Table rows */}
+        <div className="divide-y divide-gray-100">
+          {[1, 2, 3, 4, 5, 6, 7].map((rowIdx) => (
+            <div key={rowIdx} className="flex border-b border-gray-100">
+              <div className="w-12 py-2 px-2 border-r border-gray-100 bg-gray-50">
+                <div className="h-3 bg-gray-200 rounded w-6 mx-auto" />
               </div>
-            )}
-          </>
-        )}
+              {[1, 2, 3, 4, 5].map((colIdx) => (
+                <div key={colIdx} className="flex-1 py-2 px-3 border-r border-gray-100">
+                  <div className="h-4 bg-gray-200 rounded w-12" />
+                </div>
+              ))}
+              <div className="w-16 py-2 px-2 flex justify-center">
+                <div className="w-6 h-6 bg-gray-200 rounded" />
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Footer / pagination skeleton if any */}
+        <div className="p-3 border-t border-gray-100 flex justify-between">
+          <div className="h-7 bg-gray-200 rounded w-24" />
+          <div className="h-3 bg-gray-200 rounded w-32" />
+          <div className="h-7 bg-gray-200 rounded w-24" />
+        </div>
+      </div>
+    ) : null}
+
+    {/* Empty state when no sheets exist (already handled) */}
+    {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
+      <div className="text-center text-gray-400 py-12 card">
+        <Table size={36} className="mx-auto mb-3 opacity-30" />
+        <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
+        <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
+          Kreirajte prvu tabelu
+        </Button>
+      </div>
+    )}
+
+    {/* Actual sheet content when loaded */}
+    {!loadingSheet && sheet && (
+      <SheetContent
+        key={activeSheetId}
+        sheet={sheet}
+        visibleCols={visibleCols}
+        savingCell={savingCell}
+        layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
+        columnActions={{
+          onRenameCol: actions.handleRenameCol,
+          onDeleteCol: actions.handleDeleteCol,
+          onToggleHide: actions.handleToggleHide,
+          onEditCol: actions.setEditingCol,
+          onUnhideAll: actions.handleUnhideAll,
+          onAddCol: () => actions.setShowAddCol(true),
+        }}
+        rowActions={{
+          onCellSave: handleCellSave,
+          onDeleteRow: actions.handleDeleteRow,
+          onImportStudents: actions.handleImportStudents,
+          onAddRow: actions.handleAddRow,
+        }}
+        dragHandlers={{
+          dragOverColId,
+          onDragStart: setDragColId,
+          onDragOver: (e: React.DragEvent, id: number) => { e.preventDefault(); setDragOverColId(id); },
+          onDrop: handleColDrop,
+        }}
+      />
+    )}
+  </>
+)}
+        
       </div>
 
       {actions.showHistory && sheet && (

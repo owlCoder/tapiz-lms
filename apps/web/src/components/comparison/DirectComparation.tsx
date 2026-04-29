@@ -1,5 +1,5 @@
 // components/comparison/DirectComparison.tsx
-import { BarChart } from "../../components/icons";
+import { Compare } from "../../components/icons";
 
 interface DirectComparisonProps {
   avgA: number;
@@ -113,7 +113,7 @@ export function DirectComparison({
     <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
       <div className="flex items-center gap-3 mb-5">
         <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-          <BarChart size={18} className="text-primary-600" />
+          <Compare size={18} className="text-primary-600" />
         </div>
         <div>
           <h3 className="text-base font-semibold text-gray-900">Direktno poređenje</h3>
