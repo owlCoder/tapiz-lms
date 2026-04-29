@@ -6,13 +6,11 @@ import { AppDataSource } from "./Infrastructure/config/database";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
 import { docsHtml } from "./core/docs";
-import { serveStatic } from "@hono/node-server/serve-static";
 
 const app = new Hono();
 
 const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? ['*'];
 app.use("*", cors({ origin: allowedOrigins }));
-app.use('/favicon.ico', serveStatic({ path: './public/favicon.ico' }))
 
 const routers = buildContainer(AppDataSource);
 
