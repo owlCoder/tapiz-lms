@@ -45,6 +45,17 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const enrollments = await this.ssRepo.find({
         where: { subject: { id: subjectId } },
         relations: ["student"],
+        select: {
+          id: true,              
+          student: {
+            id: true,
+            smer: true,
+            indexNumber: true,
+            enrollmentYear: true,
+            lastName: true,
+            firstName: true,
+          }
+        },
         order: { enrolledAt: "ASC" },
       });
       return Ok(enrollments);
