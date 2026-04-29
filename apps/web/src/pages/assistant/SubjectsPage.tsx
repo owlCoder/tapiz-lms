@@ -31,8 +31,7 @@ export default function SubjectsPage() {
 
   // ── data ──────────────────────────────────────────────────────────────────────
   const { data: subjects = [], isLoading } = useMySubjects();
-  const { data: studentsPage } = useStudents(1, 10000);
-  console.log(studentsPage)
+  const { data: studentsPage } = useStudents(1, 100);
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
   const allStudents = studentsPage?.data ?? [];
 
