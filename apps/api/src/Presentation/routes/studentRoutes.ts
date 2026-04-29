@@ -8,11 +8,13 @@ export function createStudentRouter(studentService: IStudentService): Hono {
   const r = new Hono();
   const svc = studentService;
 
-  // GET /api/students?page=1&limit=50
+  // GET /api/students?page=1&limit=50&search=&smer=PR&enrollmentYear=2022
   r.get("/", authenticate, authorize("assistant"), async (c) => {
     const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
     const search = c.req.query("search")?.trim() || undefined;
-    const result = await svc.getAllStudentsPaged(query, search);
+    const smer = c.req.query("smer")?.trim().toUpperCase() || undefined;
+    const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!, 10) : undefined;
+    const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

@@ -11,8 +11,8 @@ export class StudentServiceFacade implements IStudentService {
     return this.baseService.getAllStudents();
   }
 
-   getAllStudentsPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
-    return this.baseService.getAllStudentsPaged(query, search);
+   getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number): Promise<Result<PageResult<Student>>> {
+    return this.baseService.getAllStudentsPaged(query, search, smer, enrollmentYear);
   }
 
   getProfile(studentId: number): Promise<Result<Student>> {

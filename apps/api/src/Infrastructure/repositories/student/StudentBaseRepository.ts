@@ -24,7 +24,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
+  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number): Promise<Result<PageResult<Student>>> {
     try {
       const qb = this.repo.createQueryBuilder("student");
 
@@ -44,26 +44,34 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         .addOrderBy("student.firstName", "ASC")
         .addOrderBy("student.indexNumber", "ASC");
 
+      // Standalone dropdown filters (applied independently of search)
+      if (smer?.trim()) {
+        qb.andWhere("student.smer = :smer", { smer: smer.trim().toUpperCase() });
+      }
+      if (enrollmentYear) {
+        qb.andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
+      }
+
       if (search?.trim()) {
         const trimmed = search.trim().toLowerCase();
 
         // 1. Full structured: "PR 55/2020" or "55/2020"
         const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
         if (fullMatch) {
-          const smer = fullMatch[1]?.toUpperCase();
+          const searchSmer = fullMatch[1]?.toUpperCase();
           const indexNumber = parseInt(fullMatch[2], 10);
-          const enrollmentYear = parseInt(fullMatch[3], 10);
+          const searchEnrollmentYear = parseInt(fullMatch[3], 10);
           qb.andWhere("student.indexNumber = :indexNumber", { indexNumber })
-            .andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
-          if (smer) qb.andWhere("student.smer = :smer", { smer });
+            .andWhere("student.enrollmentYear = :searchEnrollmentYear", { searchEnrollmentYear });
+          if (searchSmer) qb.andWhere("student.smer = :searchSmer", { searchSmer });
         }
         // 2. Prefix: "PR 1" or "1"
         else if (/^\w*\s*\d+$/.test(trimmed)) {
           const parts = trimmed.split(/\s+/);
-          const smer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
+          const searchSmer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
           const prefix = parts.length === 2 ? parts[1] : parts[0];
           qb.andWhere("CAST(student.indexNumber AS TEXT) LIKE :prefix", { prefix: `${prefix}%` });
-          if (smer) qb.andWhere("student.smer = :smer", { smer });
+          if (searchSmer) qb.andWhere("student.smer = :searchSmer", { searchSmer });
         }
         // 3. Generic text search (name, surname, email)
         else {

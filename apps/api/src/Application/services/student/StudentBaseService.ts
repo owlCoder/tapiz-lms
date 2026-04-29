@@ -9,8 +9,8 @@ export class StudentBaseService implements IStudentBaseService {
 
   async getAllStudents(): Promise<Result<Student[]>> { return this.studentRepo.findAll(); }
 
-  async getAllStudentsPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Student>>> {
-    return this.studentRepo.findAllPaged(query, search);
+  async getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number): Promise<Result<PageResult<Student>>> {
+    return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear);
   }
 
   async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }
