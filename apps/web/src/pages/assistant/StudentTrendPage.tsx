@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useStudents, useMySubjects } from "../../hooks/useQueries";
+import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import { User, Book, Search, ChevronDown } from "../../components/icons";
 import { StudentPicker } from "../../components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
@@ -13,14 +14,21 @@ const PAGE_SIZE = 5;
 
 export default function StudentTrendPage() {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 1500);
   const [selectedSmer, setSelectedSmer] = useState<string>("");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedSubjectForStudentFilter, setSelectedSubjectForStudentFilter] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
 
-  const { data: studentsData, isLoading: loadingStudents } = useStudents(1, 9999);
-  const allStudents = useMemo(() => studentsData?.data ?? [], [studentsData]);
+  const { data: studentsData, isLoading: loadingStudents } = useStudents(page, PAGE_SIZE, debouncedSearch);
+  const paginatedStudents = useMemo(() => studentsData?.data ?? [], [studentsData]);
+  const totalItems = studentsData?.total ?? 0;
+  const totalPages = studentsData?.totalPages ?? 1;
+
+  // Fetch all students (no search) once to derive smer/year filter options
+  const { data: allStudentsData } = useStudents(1, 9999);
+  const allStudents = useMemo(() => allStudentsData?.data ?? [], [allStudentsData]);
 
   const { data: subjectAttendanceStats, isLoading: loadingSubjectStats } = useQuery({
     queryKey: ["attendance-stats", selectedSubjectForStudentFilter],
@@ -34,37 +42,31 @@ export default function StudentTrendPage() {
     return new Set(subjectAttendanceStats.perStudent.map((s) => String(s.indexNumber)));
   }, [subjectAttendanceStats]);
 
+  // Client-side filter for smer/year/subject (applied on top of server search results)
   const filteredStudents = useMemo(() => {
-    return allStudents.filter((student) => {
-      const matchesSearch =
-        search === "" ||
-        student.firstName.toLowerCase().includes(search.toLowerCase()) ||
-        student.lastName.toLowerCase().includes(search.toLowerCase()) ||
-        String(student.indexNumber).includes(search) ||
-        student.email.toLowerCase().includes(search.toLowerCase());
+    return paginatedStudents.filter((student) => {
       const matchesSmer = selectedSmer === "" || student.smer === selectedSmer;
       const matchesYear = selectedYear === "" || String(student.enrollmentYear) === selectedYear;
       const matchesSubject =
         !selectedSubjectForStudentFilter ||
         (enrolledIndexNumbers && enrolledIndexNumbers.has(String(student.indexNumber)));
-      return matchesSearch && matchesSmer && matchesYear && matchesSubject;
+      return matchesSmer && matchesYear && matchesSubject;
     });
-  }, [allStudents, search, selectedSmer, selectedYear, selectedSubjectForStudentFilter, enrolledIndexNumbers]);
-
-  const totalItems = filteredStudents.length;
-  const totalPages = Math.ceil(totalItems / PAGE_SIZE);
-  const paginatedStudents = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredStudents.slice(start, start + PAGE_SIZE);
-  }, [filteredStudents, page]);
+  }, [paginatedStudents, selectedSmer, selectedYear, selectedSubjectForStudentFilter, enrolledIndexNumbers]);
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
-  const selectedStudent = paginatedStudents.find((s) => s.id === selectedStudentId) ?? null;
+  const selectedStudent = filteredStudents.find((s) => s.id === selectedStudentId) ?? null;
 
   const resetPageAndSelection = useCallback(() => {
     setPage(1);
     setSelectedStudentId(null);
   }, []);
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1);
+    setSelectedStudentId(null);
+  };
 
   const handleStudentFilterChange = (updater: () => void) => {
     updater();
@@ -119,7 +121,7 @@ export default function StudentTrendPage() {
                     placeholder="Pretražite po imenu, prezimenu, indeksu..."
                     className="input-field text-sm w-full pl-9 pr-3"
                     value={search}
-                    onChange={(e) => handleStudentFilterChange(() => setSearch(e.target.value))}
+                    onChange={(e) => handleSearchChange(e.target.value)}
                   />
                 </div>
 
@@ -170,7 +172,7 @@ export default function StudentTrendPage() {
               )}
 
               <StudentPicker
-                students={paginatedStudents}
+                students={filteredStudents}
                 currentPage={page}
                 totalPages={totalPages}
                 totalItems={totalItems}

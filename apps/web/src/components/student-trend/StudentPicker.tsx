@@ -1,6 +1,8 @@
 import { User, CheckCircle } from "../icons";
 import { Pagination } from "../shared/Pagination";
+import { Skeleton, SkeletonTable } from "../ui/feedback/Skeleton";
 import type { Student } from "../../models/students/Student";
+import { UserInitialsAvatar } from "../layout/avatar/UserInitialsAvatar";
 
 export interface StudentPickerProps {
   students: Student[];
@@ -28,7 +30,12 @@ export function StudentPicker({
   return (
     <div className="space-y-4">
       {loading ? (
-        <div className="text-sm text-gray-400 p-4 text-center">Učitavanje studenata...</div>
+        <>
+          <Skeleton className="h-3 w-32" />
+          <div className="rounded-xl border border-primary-50 overflow-hidden divide-y divide-gray-50">
+            <SkeletonTable rows={5} cols={3} />
+          </div>
+        </>
       ) : (
         <>
           <div className="text-xs text-gray-400">
@@ -39,22 +46,28 @@ export function StudentPicker({
               <button
                 key={s.id}
                 onClick={() => onSelectStudent(s.id)}
-                className={`w-full text-left px-4 py-3 transition-all ${
-                  selectedStudentId === s.id
-                    ? "bg-primary-50 border-l-4 border-l-primary-600"
-                    : "hover:bg-gray-50 border-l-4 border-l-transparent"
-                }`}
+                className={`w-full text-left px-4 py-3 transition-all ${selectedStudentId === s.id
+                  ? "bg-primary-50 border-l-4 border-l-primary-600"
+                  : "hover:bg-gray-50 border-l-4 border-l-transparent"
+                  }`}
               >
                 <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">
-                      {s.lastName} {s.firstName}
-                    </p>
-                    <div className="flex items-center gap-2 mt-0.5">
+                  <div className="flex items-center gap-x-3">
+                    {/* Avatar on the left */}
+                    <UserInitialsAvatar
+                      firstName={s.firstName}
+                      lastName={s.lastName}
+                      size="sm"
+                    />
+
+                    {/* Vertical stack of text next to the avatar */}
+                    <div className="flex flex-col">
+                      <p className="font-medium text-gray-900 text-sm">
+                        {s.lastName} {s.firstName}
+                      </p>
                       <span className="text-xs text-gray-500 font-mono">
                         {s.smer} {s.indexNumber}/{s.enrollmentYear}
                       </span>
-                      <span className="text-[10px] text-gray-400 truncate max-w-37.5">{s.email}</span>
                     </div>
                   </div>
                   {selectedStudentId === s.id && (
