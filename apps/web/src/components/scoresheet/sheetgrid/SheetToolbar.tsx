@@ -32,7 +32,7 @@ export function SheetToolbar({
           type="text"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
-          placeholder="Pretraži tabelu..."
+          placeholder="Pretražite tabelu..."
           className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
         />
         {searchQuery && (

@@ -15,7 +15,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Pretraži studente..."
+        placeholder="Pretražite studente..."
         className="input-field text-sm pl-9"
       />
     </div>
