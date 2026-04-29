@@ -2,6 +2,8 @@
 import apiClient from "./apiClient";
 import type { Subject } from "../models/subjects/Subject";
 import { StudentSubject } from "../models/students/StudentSubject";
+import { Student } from "../models/students/Student";
+import { PageResult } from "../types/pagination";
 
 export interface SubjectAssistant {
   id: number;
@@ -25,6 +27,13 @@ export const subjectService = {
   getInactive: () => apiClient.get<Subject[]>("/subjects/my/inactive"),
   getStudents: (subjectId: number) =>
     apiClient.get<StudentSubject[]>(`/subjects/${subjectId}/students`),
+  getAvailableStudents: (
+  subjectId: number,
+  page: number,
+  limit: number,
+  filters?: { smer?: string; enrollmentYear?: number; search?: string }
+) =>
+  apiClient.get<PageResult<Student>>(`/subjects/${subjectId}/available-students`, { params: { page, limit, ...filters }, }).then((r) => r.data),
   create: (name: string, code: string, absenceThreshold: number) =>
     apiClient.post<Subject>("/subjects", { name, code, absenceThreshold }),
   update: (

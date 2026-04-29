@@ -24,7 +24,7 @@ export default function AssistantDashboard() {
   const { user } = useAuth();
   const { data: weeklyReport, isLoading: loadingWeekly } = useWeeklyReport();
   const { data: monthlyReport, isLoading: loadingMonthly } = useMonthlyReport();
-  const { data: studentsPage, isLoading: loadingStudents } = useStudents(1, 200);
+  const { data: studentsPage, isLoading: loadingStudents } = useStudents(1, 1);
   const { data: activeSubjects, isLoading: loadingSubjects } = useMySubjects();
   const { data: inactiveSubjects } = useInactiveSubjects();
   const { data: profile } = useAssistantProfile();

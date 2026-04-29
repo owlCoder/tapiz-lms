@@ -8,131 +8,162 @@ import { AvailableStudentList, EnrolledStudentList } from "./EnrollmentStudentLi
 const STUDENTS_PER_PAGE = 10;
 
 interface Props {
+  // Available side (server-paginated)
   availableStudents: Student[];
+  availableTotalCount: number;
+  availablePage: number;
+  availableTotalPages: number;
+  loadingAvailable: boolean;
+  availableFilters: { smer: string; enrollmentYear: string | number; search: string };
+  onAvailableFilterChange: (key: string, value: unknown) => void;
+  onAvailablePageChange: (p: number) => void;
+  onEnroll: (studentId: number) => Promise<void> | void;
+  onEnrollBulk: (studentIds: number[]) => Promise<void>;
+  batchEnrollLoading?: boolean;
+
+  // Enrolled side (client‑side – unchanged)
   enrolledStudents: StudentSubject[];
   enrollLoading: number | null;
   loadingEnrolled: boolean;
-  availablePage: number;
   enrolledPage: number;
-  subjectName: string;
-  onAvailablePageChange: (p: number) => void;
   onEnrolledPageChange: (p: number) => void;
-  onEnroll: (studentId: number) => Promise<void> | void;
-  onEnrollBulk: (studentIds: number[]) => Promise<void>;
   onUnenroll: (studentId: number) => void;
+  // New props for batch unenroll (handled by parent)
+  batchUnenrollLoading?: boolean;
+  onBatchUnenroll?: (studentIds: number[]) => Promise<void>;
 }
 
 export function EnrollmentPanel({
   availableStudents,
+  availableTotalCount,
+  availablePage,
+  availableTotalPages,
+  loadingAvailable,
+  availableFilters,
+  onAvailableFilterChange,
+  onAvailablePageChange,
+  onEnroll,
+  onEnrollBulk,
+  batchEnrollLoading = false,
   enrolledStudents,
   enrollLoading,
   loadingEnrolled,
-  availablePage,
   enrolledPage,
-  onAvailablePageChange,
   onEnrolledPageChange,
-  onEnroll,
-  onEnrollBulk,
   onUnenroll,
+  batchUnenrollLoading = false,
+  onBatchUnenroll,
 }: Props) {
-  const [availableFilterSmers, setAvailableFilterSmers] = useState<Set<string>>(new Set());
-  const [enrolledFilterSmers,  setEnrolledFilterSmers]  = useState<Set<string>>(new Set());
-  const [availableYearFilter,  setAvailableYearFilter]  = useState<Set<number>>(new Set());
-  const [enrolledYearFilter,   setEnrolledYearFilter]   = useState<Set<number>>(new Set());
-  const [batchLoading, setBatchLoading]                 = useState(false);
-  const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
+  // Enrolled side local state (only filters, no batch loading)
+  const [enrolledFilterSmers, setEnrolledFilterSmers] = useState<Set<string>>(new Set());
+  const [enrolledYearFilter, setEnrolledYearFilter] = useState<Set<number>>(new Set());
 
-  // ── sorted source arrays ─────────────────────────────────────────────────────
-  const sortedAvailable = useMemo(
-    () => [...availableStudents].sort((a, b) => a.indexNumber - b.indexNumber),
-    [availableStudents],
-  );
   const sortedEnrolled = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.student.indexNumber - b.student.indexNumber),
     [enrolledStudents],
   );
 
-  // ── filter options ───────────────────────────────────────────────────────────
-  const availableSmers = useMemo(() => [...new Set(sortedAvailable.map((s) => s.smer))].sort(), [sortedAvailable]);
-  const enrolledSmers  = useMemo(() => [...new Set(sortedEnrolled.map((ss) => ss.student.smer))].sort(), [sortedEnrolled]);
-  const availableYears = useMemo(() => [...new Set(sortedAvailable.map((s) => s.enrollmentYear))].sort((a, b) => b - a), [sortedAvailable]);
-  const enrolledYears  = useMemo(() => [...new Set(sortedEnrolled.map((ss) => ss.student.enrollmentYear))].sort((a, b) => b - a), [sortedEnrolled]);
-
-  // ── filtered lists ───────────────────────────────────────────────────────────
-  const filteredAvailable = useMemo(() => {
-    let f = sortedAvailable;
-    if (availableFilterSmers.size > 0) f = f.filter((s) => availableFilterSmers.has(s.smer));
-    if (availableYearFilter.size > 0)  f = f.filter((s) => availableYearFilter.has(s.enrollmentYear));
-    return f;
-  }, [sortedAvailable, availableFilterSmers, availableYearFilter]);
+  const enrolledSmers = useMemo(
+    () => [...new Set(sortedEnrolled.map((ss) => ss.student.smer))].sort(),
+    [sortedEnrolled],
+  );
+  const enrolledYears = useMemo(
+    () => [...new Set(sortedEnrolled.map((ss) => ss.student.enrollmentYear))].sort((a, b) => b - a),
+    [sortedEnrolled],
+  );
 
   const filteredEnrolled = useMemo(() => {
     let f = sortedEnrolled;
     if (enrolledFilterSmers.size > 0) f = f.filter((ss) => enrolledFilterSmers.has(ss.student.smer));
-    if (enrolledYearFilter.size > 0)  f = f.filter((ss) => enrolledYearFilter.has(ss.student.enrollmentYear));
+    if (enrolledYearFilter.size > 0) f = f.filter((ss) => enrolledYearFilter.has(ss.student.enrollmentYear));
     return f;
   }, [sortedEnrolled, enrolledFilterSmers, enrolledYearFilter]);
 
-  // ── pagination ───────────────────────────────────────────────────────────────
-  const availableTotalPages = Math.max(1, Math.ceil(filteredAvailable.length / STUDENTS_PER_PAGE));
-  const enrolledTotalPages  = Math.max(1, Math.ceil(filteredEnrolled.length  / STUDENTS_PER_PAGE));
-  const availablePageStudents = filteredAvailable.slice((availablePage - 1) * STUDENTS_PER_PAGE, availablePage * STUDENTS_PER_PAGE);
-  const enrolledPageStudents  = filteredEnrolled.slice( (enrolledPage  - 1) * STUDENTS_PER_PAGE, enrolledPage  * STUDENTS_PER_PAGE);
+  const enrolledTotalPages = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
+  const enrolledPageStudents = filteredEnrolled.slice(
+    (enrolledPage - 1) * STUDENTS_PER_PAGE,
+    enrolledPage * STUDENTS_PER_PAGE
+  );
 
-  // ── filter toggle helpers ────────────────────────────────────────────────────
   const toggle = <T,>(
-    _: Set<T>,
     setFn: React.Dispatch<React.SetStateAction<Set<T>>>,
     value: T,
     resetPage: () => void,
   ) => {
     setFn((prev) => {
       const next = new Set(prev);
-      if (next.has(value)) next.delete(value); else next.add(value);
+      if (next.has(value)) next.delete(value);
+      else next.add(value);
       resetPage();
       return next;
     });
   };
 
-  // ── batch actions ────────────────────────────────────────────────────────────
-  const handleBatchEnroll = async () => {
-    const ids = availablePageStudents.map((s) => s.id);
-    if (!ids.length) return;
-    setBatchLoading(true);
-    try { await onEnrollBulk(ids); } catch { void 0; } finally { setBatchLoading(false); }
-  };
+  const availableSmers = useMemo(
+    () => [...new Set(availableStudents.map((s) => s.smer))].sort(),
+    [availableStudents],
+  );
+  const availableYears = useMemo(
+    () => [...new Set(availableStudents.map((s) => s.enrollmentYear))].sort((a, b) => b - a),
+    [availableStudents],
+  );
 
-  const handleBatchUnenroll = async () => {
-    const ids = enrolledPageStudents.map((ss) => ss.student.id);
-    if (!ids.length) return;
-    setBatchUnenrollLoading(true);
-    try { for (const id of ids) await onUnenroll(id); } catch { void 0; } finally { setBatchUnenrollLoading(false); }
-  };
+  const hasAvailableFilter =
+    availableFilters.smer !== "" ||
+    availableFilters.enrollmentYear !== "" ||
+    availableFilters.search !== "";
 
-  // ── render ───────────────────────────────────────────────────────────────────
+  const activeSmerSet = new Set(availableFilters.smer ? [availableFilters.smer] : []);
+  const activeYearSet = new Set(
+    availableFilters.enrollmentYear ? [Number(availableFilters.enrollmentYear)] : []
+  );
+
   return (
     <div className="space-y-4">
+      {/* AVAILABLE SIDE – server‑paginated */}
       <AvailableStudentList
-        pageStudents={availablePageStudents}
-        filteredCount={filteredAvailable.length}
+        pageStudents={availableStudents}
+        filteredCount={availableTotalCount}
         page={availablePage}
         totalPages={availableTotalPages}
         enrollLoading={enrollLoading}
-        batchLoading={batchLoading}
-        loadingEnrolled={loadingEnrolled}
-        hasActiveFilter={availableFilterSmers.size > 0 || availableYearFilter.size > 0}
-        onEnroll={(id) => onEnroll(id)}
-        onBatchEnroll={handleBatchEnroll}
+        batchLoading={batchEnrollLoading}
+        loadingEnrolled={loadingAvailable}
+        hasActiveFilter={hasAvailableFilter}
+        onEnroll={onEnroll}
+        onBatchEnroll={() => onEnrollBulk(availableStudents.map((s) => s.id))}
         onPageChange={onAvailablePageChange}
-        onClearFilter={() => { setAvailableFilterSmers(new Set()); setAvailableYearFilter(new Set()); onAvailablePageChange(1); }}
+        onClearFilter={() => {
+          onAvailableFilterChange("smer", "");
+          onAvailableFilterChange("enrollmentYear", "");
+          onAvailableFilterChange("search", "");
+          onAvailablePageChange(1);
+        }}
         filterBar={
           <>
-            <YearFilterBar years={availableYears} active={availableYearFilter} onToggle={(y) => toggle(availableYearFilter, setAvailableYearFilter, y, () => onAvailablePageChange(1))} />
-            <SmerFilterBar smers={availableSmers} active={availableFilterSmers} onToggle={(s) => toggle(availableFilterSmers, setAvailableFilterSmers, s, () => onAvailablePageChange(1))} />
+            <YearFilterBar
+              years={availableYears}
+              active={activeYearSet}
+              onToggle={(y) => {
+                const newValue = activeYearSet.has(y) ? "" : y;
+                onAvailableFilterChange("enrollmentYear", newValue);
+                onAvailablePageChange(1);
+              }}
+            />
+            <SmerFilterBar
+              smers={availableSmers}
+              active={activeSmerSet}
+              onToggle={(s) => {
+                const newValue = activeSmerSet.has(s) ? "" : s;
+                onAvailableFilterChange("smer", newValue);
+                onAvailablePageChange(1);
+              }}
+            />
           </>
         }
       />
 
+      {/* ENROLLED SIDE – client‑side */}
       <EnrolledStudentList
         pageStudents={enrolledPageStudents}
         filteredCount={filteredEnrolled.length}
@@ -142,14 +173,30 @@ export function EnrollmentPanel({
         batchUnenrollLoading={batchUnenrollLoading}
         loadingEnrolled={loadingEnrolled}
         hasActiveFilter={enrolledFilterSmers.size > 0 || enrolledYearFilter.size > 0}
-        onUnenroll={(id) => onUnenroll(id)}
-        onBatchUnenroll={handleBatchUnenroll}
+        onUnenroll={onUnenroll}
+        onBatchUnenroll={() => {
+          if (onBatchUnenroll) {
+            onBatchUnenroll(enrolledPageStudents.map((ss) => ss.student.id));
+          }
+        }}
         onPageChange={onEnrolledPageChange}
-        onClearFilter={() => { setEnrolledFilterSmers(new Set()); setEnrolledYearFilter(new Set()); onEnrolledPageChange(1); }}
+        onClearFilter={() => {
+          setEnrolledFilterSmers(new Set());
+          setEnrolledYearFilter(new Set());
+          onEnrolledPageChange(1);
+        }}
         filterBar={
           <>
-            <YearFilterBar years={enrolledYears} active={enrolledYearFilter} onToggle={(y) => toggle(enrolledYearFilter, setEnrolledYearFilter, y, () => onEnrolledPageChange(1))} />
-            <SmerFilterBar smers={enrolledSmers} active={enrolledFilterSmers} onToggle={(s) => toggle(enrolledFilterSmers, setEnrolledFilterSmers, s, () => onEnrolledPageChange(1))} />
+            <YearFilterBar
+              years={enrolledYears}
+              active={enrolledYearFilter}
+              onToggle={(y) => toggle(setEnrolledYearFilter, y, () => onEnrolledPageChange(1))}
+            />
+            <SmerFilterBar
+              smers={enrolledSmers}
+              active={enrolledFilterSmers}
+              onToggle={(s) => toggle(setEnrolledFilterSmers, s, () => onEnrolledPageChange(1))}
+            />
           </>
         }
       />

@@ -69,8 +69,7 @@ export default function StudentTrendPage() {
   const [page, setPage] = useState(1);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
 
-  // Fetch ALL students (no server search) – used for filtering & pagination
-  const { data: allStudentsData, isLoading: loadingAllStudents } = useStudents(1, 9999);
+  const { data: allStudentsData, isLoading: loadingAllStudents } = useStudents(1, 100);
   const allStudents = useMemo(() => allStudentsData?.data ?? [], [allStudentsData]);
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
@@ -106,7 +105,6 @@ export default function StudentTrendPage() {
     if (selectedSubjectForStudentFilter && enrolledIndexNumbers) {
       filtered = filtered.filter(s => enrolledIndexNumbers.has(String(s.indexNumber)));
     }
-    // 4. Search query parsing
     // 4. Search query parsing
     if (searchFilters.smer) {
       filtered = filtered.filter(s => s.smer === searchFilters.smer);
