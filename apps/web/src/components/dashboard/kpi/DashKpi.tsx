@@ -1,4 +1,4 @@
-import { SkeletonKpiCard } from "../../ui/feedback/Skeleton";
+import { SkeletonKpiCard } from "../../ui/skeleton/CardSkeletons";
 
 export function DashKpi({ label, value, sub, color, icon, delay = 0, loading = false }: {
   label: string;

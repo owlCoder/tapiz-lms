@@ -1,3 +1,5 @@
+import { AvailableStudentFilters } from "../types/studentFilters";
+
 // Centralised React Query key factory for all data domains.
 export const qk = {
   students:          ()               => ["students"]                         as const,
@@ -26,6 +28,7 @@ export const qk = {
   reportMonthly:     ()               => ["reports", "monthly"]               as const,
   assistantProfile:  ()               => ["profile", "assistant"]             as const,
   studentProfile:    ()               => ["profile", "student"]               as const,
+  availableStudents: (subjectId: number, page: number, limit: number, filters: AvailableStudentFilters) => ["available-students", subjectId, page, limit, filters] as const,
 };
 
 export const studentScoreQk = {

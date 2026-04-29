@@ -2,7 +2,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { Button } from "../ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "../ui/feedback/Skeleton";
+import { Skeleton } from "../ui/skeleton/Skeleton";
 import { SubjectReport } from "../../models/reports/SubjectReport";
 import { reportService } from "../../services/reportService";
 import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../icons";

@@ -7,7 +7,7 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/forms/Button";
 import { sessionService } from "../../services/sessionService";
-import { Skeleton } from "../../components/ui/feedback/Skeleton";
+import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import { Alert, QrCode } from "../../components/icons";
 import { RollingQRCard } from "../../components/qr/RollingQRCard";

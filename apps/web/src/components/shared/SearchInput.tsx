@@ -1,5 +1,5 @@
 // Controlled text input with a search icon and clear button.
-import { Search } from "../icons";
+import { Search, X } from "../icons";
 
 interface Props {
   value: string;
@@ -21,6 +21,14 @@ export function SearchInput({ value, onChange, placeholder = "Pretražite...", c
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
+      {value && <button
+        onClick={() => onChange("")}
+        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+        title="Brisanje pretrage"
+      >
+        <X size={14} />
+      </button>
+      }
     </div>
   );
 }

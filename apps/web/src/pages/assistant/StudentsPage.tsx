@@ -17,16 +17,14 @@ import { StudentTable } from "../../components/students/StudentTable";
 import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { AddStudentModal } from "../../components/students/AddStudentModal";
 import { useToast } from "../../hooks/useToast";
-import {
-  SkeletonTable,
-  SkeletonPageHeader,
-} from "../../components/ui/feedback/Skeleton";
 import { Student } from "../../models/students/Student";
 import { Refresh, Users, UserPlus } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
+import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
-const LIMIT = 10;
+const LIMIT = 12;
 
 export default function StudentsPage() {
   const qc = useQueryClient();

@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Button } from "../../components/ui/forms/Button";
-import { Skeleton } from "../../components/ui/feedback/Skeleton";
+import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
 import { FormQuestion } from "../../models/forms/FormQuestion";

@@ -1,7 +1,7 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useStudentSheetView } from "../../hooks/useQueries";
 import { NumberIcon, TextIcon, FormulaIcon, Table } from "../icons";
-import { Skeleton } from "../ui/feedback/Skeleton";
+import { Skeleton } from "../ui/skeleton/Skeleton";
 import { ScoreBar } from "./ScoreBar";
 
 interface SheetCardProps {

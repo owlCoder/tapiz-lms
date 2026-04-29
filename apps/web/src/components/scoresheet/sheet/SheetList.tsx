@@ -2,7 +2,7 @@
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { Table, X, Plus } from "../../icons";
 import { Button } from "../../ui/forms/Button";
-import { Skeleton } from "../../ui/feedback/Skeleton";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 
 interface SheetListProps {
   sheets: SheetSummary[];

@@ -11,7 +11,6 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { Pagination } from "../../components/shared/Pagination";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
-import { SkeletonKpiCard, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance } from "../../hooks/useQueries";
 import { Alert, Check, User } from "../../components/icons";
@@ -19,6 +18,8 @@ import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
+import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
+import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 

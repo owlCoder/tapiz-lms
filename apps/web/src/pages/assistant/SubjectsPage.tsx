@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  useMySubjects, useStudents, useSubjectStudents, useInactiveSubjects,
-  useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent, qk,
+  useMySubjects, useSubjectStudents, useInactiveSubjects,
+  useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent,
+  qk,
 } from "../../hooks/useQueries";
 import { subjectService } from "../../services/subjectService";
 import Layout from "../../components/layout/UILayout";
@@ -16,24 +17,26 @@ import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectListPanel } from "../../components/subjects/SubjectListPanel";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
-import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
 import { Book, CheckCircle, Info, Plus, UserCheck, Users, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
+import { useAvailableStudents } from "../../hooks/subjects/useSubjectQueries";
+import { SkeletonSubjectCard } from "../../components/ui/skeleton/CardSkeletons";
+import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
 
 type PanelTab = "studenti" | "asistenti";
 type SubjectTab = "aktivni" | "neaktivni";
+
+const STUDENTS_PER_PAGE = 10;
 
 export default function SubjectsPage() {
   const qc = useQueryClient();
 
   // ── data ──────────────────────────────────────────────────────────────────────
   const { data: subjects = [], isLoading } = useMySubjects();
-  const { data: studentsPage } = useStudents(1, 100);
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
-  const allStudents = studentsPage?.data ?? [];
 
   const activateSubject = useActivateSubject();
   const deactivateSubject = useDeactivateSubject();
@@ -46,14 +49,62 @@ export default function SubjectsPage() {
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
   const [confirmActivate, setConfirmActivate] = useState<Subject | null>(null);
   const [enrollLoading, setEnrollLoading] = useState<number | null>(null);
+  const [batchEnrollLoading, setBatchEnrollLoading] = useState(false);
+  const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
   const [availablePage, setAvailablePage] = useState(1);
   const [enrolledPage, setEnrolledPage] = useState(1);
   const [panelTab, setPanelTab] = useState<PanelTab>("studenti");
   const { toast, showToast } = useToast();
   const form = useSubjectForm();
 
+  // Filters for available students (server-side)
+  const [availableFilters, setAvailableFilters] = useState({
+    smer: "",
+    enrollmentYear: "",
+    search: "",
+  });
+
   const { data: enrolledStudents = [], isLoading: loadingEnrolled } =
     useSubjectStudents(selectedSubject?.id ?? null);
+
+  // Server‑side paginated available students
+  const {
+    data: availablePageResult,
+    isLoading: loadingAvailableBase,
+    isFetching: fetchingAvailable,
+  } = useAvailableStudents(
+    selectedSubject?.id ?? null,
+    availablePage,
+    STUDENTS_PER_PAGE,
+    {
+      smer: availableFilters.smer || undefined,
+      enrollmentYear: availableFilters.enrollmentYear ? Number(availableFilters.enrollmentYear) : undefined,
+      search: availableFilters.search || undefined,
+    }
+  );
+
+  const availableStudents = availablePageResult?.data ?? [];
+  const availableTotalCount = availablePageResult?.total ?? 0;
+  const availableTotalPages = availablePageResult?.totalPages ?? 1;
+  // isLoading is false when keepPreviousData holds stale data; isFetching catches filter changes too
+  const loadingAvailable = loadingAvailableBase || fetchingAvailable;
+
+  // Helper to invalidate available students query (forces refetch)
+  const invalidateAvailableStudents = () => {
+    if (!selectedSubject) return;
+    qc.invalidateQueries({
+      queryKey: qk.availableStudents(
+        selectedSubject.id,
+        availablePage,
+        STUDENTS_PER_PAGE,
+        {
+          smer: availableFilters.smer || undefined,
+          enrollmentYear: availableFilters.enrollmentYear ? Number(availableFilters.enrollmentYear) : undefined,
+          search: availableFilters.search || undefined,
+        }
+      ),
+    });
+  };
 
   // ── prefetch on hover ─────────────────────────────────────────────────────────
   const handleHover = (subjectId: number) => {
@@ -84,45 +135,82 @@ export default function SubjectsPage() {
   const handleEnroll = async (studentId: number) => {
     if (!selectedSubject) return;
     setEnrollLoading(studentId);
-    enrollStudent.mutate({ subjectId: selectedSubject.id, studentId }, {
-      onSuccess: () => showToast("Student upisan", true),
-      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greška", false),
-      onSettled: () => setEnrollLoading(null),
-    });
+    enrollStudent.mutate(
+      { subjectId: selectedSubject.id, studentId },
+      {
+        onSuccess: () => {
+          showToast("Student upisan", true);
+          invalidateAvailableStudents();
+        },
+        onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greška", false),
+        onSettled: () => setEnrollLoading(null),
+      }
+    );
   };
 
   const handleEnrollBulk = async (studentIds: number[]) => {
     if (!selectedSubject) return;
+    setBatchEnrollLoading(true);
     try {
       const res = await subjectService.enrollStudentBulk(selectedSubject.id, studentIds);
       qc.invalidateQueries({ queryKey: qk.subjectStudents(selectedSubject.id) });
+      invalidateAvailableStudents();
       showToast(res.data.message, true);
     } catch (e) {
       showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greška pri grupnom upisu", false);
+    } finally {
+      setBatchEnrollLoading(false);
     }
   };
 
   const handleUnenroll = (studentId: number) => {
     if (!selectedSubject) return;
     setEnrollLoading(studentId);
-    unenrollStudent.mutate({ subjectId: selectedSubject.id, studentId }, {
-      onSuccess: () => {
-        qc.setQueryData<StudentSubject[]>(qk.subjectStudents(selectedSubject.id), (prev) => prev?.filter((ss) => ss.student.id !== studentId));
-        showToast("Student ispisan", true);
-      },
-      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greška", false),
-      onSettled: () => setEnrollLoading(null),
-    });
+    unenrollStudent.mutate(
+      { subjectId: selectedSubject.id, studentId },
+      {
+        onSuccess: () => {
+          qc.setQueryData<StudentSubject[]>(
+            qk.subjectStudents(selectedSubject.id),
+            (prev) => prev?.filter((ss) => ss.student.id !== studentId)
+          );
+          invalidateAvailableStudents();
+          showToast("Student ispisan", true);
+        },
+        onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greška", false),
+        onSettled: () => setEnrollLoading(null),
+      }
+    );
   };
 
-  const enrolledIds = new Set(enrolledStudents.map((ss) => ss.student.id));
-  const availableStudents = allStudents.filter((s) => !enrolledIds.has(s.id) && s.isActive);
+  const handleBatchUnenroll = async (studentIds: number[]) => {
+    if (!selectedSubject) return;
+    setBatchUnenrollLoading(true);
+    try {
+      // Since no bulk unenroll endpoint, we execute sequentially
+      for (const studentId of studentIds) {
+        await new Promise((resolve, reject) => {
+          unenrollStudent.mutate(
+            { subjectId: selectedSubject.id, studentId },
+            { onSuccess: resolve, onError: reject }
+          );
+        });
+      }
+      invalidateAvailableStudents();
+      showToast(`Uspešno ispisano ${studentIds.length} studenata`, true);
+    } catch {
+      showToast("Greška pri grupnom ispisu", false);
+    } finally {
+      setBatchUnenrollLoading(false);
+    }
+  };
 
   const selectSubject = (s: Subject) => {
     setSelectedSubject(s);
     setPanelTab("studenti");
     setEnrolledPage(1);
     setAvailablePage(1);
+    setAvailableFilters({ smer: "", enrollmentYear: "", search: "" });
   };
 
   // ── render ────────────────────────────────────────────────────────────────────
@@ -233,18 +321,30 @@ export default function SubjectsPage() {
                   </div>
                   {panelTab === "studenti" ? (
                     <EnrollmentPanel
+                      // Available side (server-paginated)
                       availableStudents={availableStudents}
+                      availableTotalCount={availableTotalCount}
+                      availablePage={availablePage}
+                      availableTotalPages={availableTotalPages}
+                      loadingAvailable={loadingAvailable}
+                      availableFilters={availableFilters}
+                      onAvailableFilterChange={(key: string, value: unknown) => {
+                        setAvailableFilters((prev) => ({ ...prev, [key]: value as string | number }));
+                        setAvailablePage(1);
+                      }}
+                      onAvailablePageChange={setAvailablePage}
+                      onEnroll={handleEnroll}
+                      onEnrollBulk={handleEnrollBulk}
+                      batchEnrollLoading={batchEnrollLoading}
+                      // Enrolled side (client‑side paginated)
                       enrolledStudents={enrolledStudents}
                       enrollLoading={enrollLoading}
                       loadingEnrolled={loadingEnrolled}
-                      availablePage={availablePage}
                       enrolledPage={enrolledPage}
-                      subjectName={selectedSubject.name}
-                      onAvailablePageChange={setAvailablePage}
                       onEnrolledPageChange={setEnrolledPage}
-                      onEnroll={handleEnroll}
-                      onEnrollBulk={handleEnrollBulk}
                       onUnenroll={handleUnenroll}
+                      batchUnenrollLoading={batchUnenrollLoading}
+                      onBatchUnenroll={handleBatchUnenroll}
                     />
                   ) : (
                     <AssistantPanel

@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../hooks/useQueries";
 import { Subject } from "../../../models/subjects/Subject";
-import { Skeleton } from "../feedback/Skeleton";
+import { Skeleton } from "../skeleton/Skeleton";
 
 interface SubjectSelectorProps {
   value: number | null;

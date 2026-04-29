@@ -3,28 +3,28 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SessionCalendar } from "../../components/calendar/SessionCalendar";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar, Info } from "../../components/icons";
 import { sessionService } from "../../services/sessionService";
 import { subjectService } from "../../services/subjectService";
+import { SkeletonCalendarPage } from "../../components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {
   const { data: sessions = [], isLoading } = useQuery({
-  queryKey: ["calendar-sessions"],
-  queryFn: async () => {
-    const subjects = await subjectService.getMy();
-    const arrays = await Promise.all(
-      subjects.data.map((s) =>
-        sessionService.getAll(s.id).then((r) =>
-          r.data.map((session) => ({ ...session, subjectName: s.name }))
+    queryKey: ["calendar-sessions"],
+    queryFn: async () => {
+      const subjects = await subjectService.getMy();
+      const arrays = await Promise.all(
+        subjects.data.map((s) =>
+          sessionService.getAll(s.id).then((r) =>
+            r.data.map((session) => ({ ...session, subjectName: s.name }))
+          )
         )
-      )
-    );
-    return arrays.flat();
-  },
-  staleTime: 5 * 60 * 1000, // 5 minuta
-});
+      );
+      return arrays.flat();
+    },
+    staleTime: 5 * 60 * 1000, // 5 minuta
+  });
 
   return (
     <Layout wide>
@@ -35,7 +35,9 @@ export default function CalendarPage() {
           subtitle="Pregled svih termina po predmetima"
         />
 
-        {isLoading && <SkeletonTable rows={6} cols={7} />}
+        {isLoading && (
+          <SkeletonCalendarPage />
+        )}
 
         {!isLoading && sessions.length === 0 && (
           <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema kreiranih termina" />

@@ -1,7 +1,7 @@
 // Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
 import { useAuth } from "../../../hooks/useAuth";
-import { Skeleton } from "../../ui/feedback/Skeleton";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";

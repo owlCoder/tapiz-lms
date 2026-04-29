@@ -5,7 +5,6 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { usePdfActions } from "../../hooks/usePdfActions";
-import { SkeletonKpiCard, SkeletonTable, Skeleton } from "../../components/ui/feedback/Skeleton";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
@@ -22,25 +21,27 @@ import type { AnalyticsTab, AnalyticsMainTab } from "../../types/analyticsTypes"
 import type { SessionType } from "../../constants/SessionTypes";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import type { AttendanceMatrix } from "../../models/attendance/AttendanceStats";
+import { SkeletonAnalyticsPage } from "../../components/ui/skeleton/AnalyticsSkeleton";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
-  { key: "overview"   as AnalyticsTab, label: "Pregled",   icon: Eye       },
-  { key: "performers" as AnalyticsTab, label: "Najbolji",  icon: Trophy    },
-  { key: "compare"    as AnalyticsTab, label: "Poređenje", icon: GitCompare },
+  { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
+  { key: "performers" as AnalyticsTab, label: "Najbolji", icon: Trophy },
+  { key: "compare" as AnalyticsTab, label: "Poređenje", icon: GitCompare },
 ];
 
 const MAIN_TABS = [
-  { key: "distribucija" as AnalyticsMainTab, label: "Trendovi",  Icon: BarChart  },
-  { key: "detalji"      as AnalyticsMainTab, label: "Detalji",   Icon: Table     },
-  { key: "izvestaji"    as AnalyticsMainTab, label: "Izveštaji", Icon: FileText  },
+  { key: "distribucija" as AnalyticsMainTab, label: "Trendovi", Icon: BarChart },
+  { key: "detalji" as AnalyticsMainTab, label: "Detalji", Icon: Table },
+  { key: "izvestaji" as AnalyticsMainTab, label: "Izveštaji", Icon: FileText },
 ] as const;
 
 
 export default function AnalyticsPage() {
-  const [subjectId, setSubjectId]             = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [activeTab, setActiveTab]             = useState<AnalyticsTab>("overview");
-  const [mainTab, setMainTab]                 = useState<AnalyticsMainTab>("distribucija");
+  const [activeTab, setActiveTab] = useState<AnalyticsTab>("overview");
+  const [mainTab, setMainTab] = useState<AnalyticsMainTab>("distribucija");
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
   const { exporting, printing, handleExportPdf, handlePrintPdf } = usePdfActions();
 
@@ -49,9 +50,9 @@ export default function AnalyticsPage() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setSessionTypeFilter(null); }, [subjectId]);
 
-  const { data: statsRaw, isLoading: loadingStats }   = useAttendanceStats(subjectId);
+  const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
-  const { data: sessions = [] }                       = useSessions(subjectId);
+  const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
 
   const [stableEnrolledCount, setStableEnrolledCount] = useState<number | null>(null);
@@ -68,8 +69,8 @@ export default function AnalyticsPage() {
     if (!statsRaw || !matrixRaw || !subjectId) return { filteredStats: null, filteredMatrix: null };
     if (!sessionTypeFilter) return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
 
-    const typedSessions    = sessions.filter((s) => s.sessionType === sessionTypeFilter);
-    const typedSessionIds  = new Set(typedSessions.map((s) => s.id));
+    const typedSessions = sessions.filter((s) => s.sessionType === sessionTypeFilter);
+    const typedSessionIds = new Set(typedSessions.map((s) => s.id));
     const typedSessionNums = new Set(typedSessions.map((s) => s.sessionNumber));
     if (typedSessionNums.size === 0) return { filteredStats: null, filteredMatrix: null };
 
@@ -111,9 +112,9 @@ export default function AnalyticsPage() {
       count: String(indexToCount.get(s.indexNumber) ?? 0),
     }));
 
-    const totalSessions    = filteredPerSession.length;
+    const totalSessions = filteredPerSession.length;
     const totalAttendances = filteredPerStudent.reduce((a, s) => a + parseInt(s.count), 0);
-    const totalStudents    = resolveTotalStudents(statsRaw.totalStudents);
+    const totalStudents = resolveTotalStudents(statsRaw.totalStudents);
 
     const filteredStatsResult = {
       ...statsRaw,
@@ -136,8 +137,8 @@ export default function AnalyticsPage() {
     return { filteredStats: filteredStatsResult, filteredMatrix: filteredMatrixResult };
   }, [statsRaw, matrixRaw, sessions, sessionTypeFilter, subjectId]);
 
-  const stats            = filteredStats;
-  const matrix           = filteredMatrix;
+  const stats = filteredStats;
+  const matrix = filteredMatrix;
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   return (
@@ -181,27 +182,8 @@ export default function AnalyticsPage() {
 
         {mainTab === "distribucija" && (
           <>
-            {!subjectId && (
-              <div className="text-center text-gray-400 py-16 card">
-                <BarChart size={40} className="mx-auto mb-3 opacity-30" />
-                Odaberite predmet da vidite statistike
-              </div>
-            )}
             {subjectId && loading && (
-              <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {[0,1,2,3].map((i) => <SkeletonKpiCard key={i} delay={i * 80} />)}
-                </div>
-                <SkeletonTable rows={6} cols={5} />
-                <div className="card">
-                  <Skeleton className="h-4 w-32 mb-4" />
-                  <div className="flex items-end gap-2 h-40">
-                    {[60,80,45,90,70,55,85,40,75,65].map((h, i) => (
-                      <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <SkeletonAnalyticsPage />
             )}
             {subjectId && !loading && stats && (
               <>

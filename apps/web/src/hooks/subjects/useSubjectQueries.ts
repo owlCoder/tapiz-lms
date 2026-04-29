@@ -1,8 +1,9 @@
 // React Query hooks for subject data and enroll/activate mutations.
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { SubjectAssistant, subjectService } from "../../services/subjectService";
 import { qk } from "../queryKeys";
 import type { Subject } from "../../models/subjects/Subject";
+import { AvailableStudentFilters } from "../../types/studentFilters";
 
 export function useMySubjects() {
   return useQuery({
@@ -38,6 +39,20 @@ export function useSubjectStudents(subjectId: number | null) {
     queryKey: qk.subjectStudents(subjectId!),
     queryFn: () => subjectService.getStudents(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+  });
+}
+
+export function useAvailableStudents(
+  subjectId: number | null,
+  page: number,
+  limit: number = 10,
+  filters: AvailableStudentFilters = {}
+) {
+  return useQuery({
+    queryKey: qk.availableStudents(subjectId!, page, limit, filters),
+    queryFn: () => subjectService.getAvailableStudents(subjectId!, page, limit, filters),
+    enabled: !!subjectId,
+    placeholderData: keepPreviousData,
   });
 }
 

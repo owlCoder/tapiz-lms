@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Line, Bar } from "react-chartjs-2";
 import { getPrimaryColor, resolveEnrolled } from "../../utils/comparisonHelpers";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
+import { BarChart as BarChartIcon } from "../../components/icons"; 
 
 const AMBER = "#f59e0b";
 
@@ -14,6 +15,17 @@ export interface TrendCompareChartProps {
 
 export function TrendCompareChart({ statsA, statsB, nameA, nameB }: TrendCompareChartProps) {
   const primaryColor = useMemo(() => getPrimaryColor(), []);
+
+  const hasData = statsA?.perSession?.length > 0 || statsB?.perSession?.length > 0;
+
+  if (!hasData) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+        <BarChartIcon size={32} className="mb-2 opacity-50" />
+        <p className="text-sm">Nema dostupnih podataka za trend prisustva</p>
+      </div>
+    );
+  }
 
   const maxLen = Math.max(statsA.perSession.length, statsB.perSession.length);
   const labels = Array.from({ length: maxLen }, (_, i) => `T${i + 1}`);
@@ -91,6 +103,17 @@ export interface DistCompareChartProps {
 
 export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompareChartProps) {
   const primaryColor = useMemo(() => getPrimaryColor(), []);
+
+  const hasData = matrixA?.rows?.length > 0 && matrixB?.rows?.length > 0;
+
+  if (!hasData) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+        <BarChartIcon size={32} className="mb-2 opacity-50" />
+        <p className="text-sm">Nema dostupnih podataka za distribuciju prisustva</p>
+      </div>
+    );
+  }
 
   const toBuckets = (matrix: AttendanceMatrix) => {
     const buckets = Array(5).fill(0);

@@ -7,7 +7,6 @@ import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
 import { SheetList } from "../../components/scoresheet/sheet/SheetList";
 import { SheetModalsRenderer } from "../../components/scoresheet/sheet/SheetModalsRenderer";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { applyFormulas } from "../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../hooks/useQueries";
@@ -18,14 +17,15 @@ import { Button } from "../../components/ui/forms/Button";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
 import { BaseModal } from "../../components/ui/modals/BaseModal";
+import { SkeletonSheetTabs, SkeletonSheetContent } from "../../components/ui/skeleton/SheetSkeletons";
 
 export default function ScoreSheetsPage() {
-  const [subjectId, setSubjectId]       = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
-  const [activeTab, setActiveTab]       = useState<"grid" | "stats">("grid");
+  const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
-  const { data: rawSheet, isLoading: loadingSheet }     = useSheet(activeSheetId);
+  const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId);
 
   const sheet = useMemo<SheetFull | null>(() => {
     if (!rawSheet) return null;
@@ -41,7 +41,7 @@ export default function ScoreSheetsPage() {
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
 
-  const { savingCell, handleCellSave }                         = useCellSaveQueue(activeSheetId);
+  const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
 
   const actions = useSheetActions(activeSheetId, subjectId, sheet, sheets, setActiveSheetId);
@@ -104,25 +104,39 @@ export default function ScoreSheetsPage() {
           }
         />
 
-        {!subjectId && (
-          <div className="text-center text-gray-400 py-16 card">
-            <Table size={40} className="mx-auto mb-3 opacity-30" />
-            Odaberite predmet da vidite tabele poena
-          </div>
-        )}
-
         {subjectId && (
           <>
-            <SheetList
-              sheets={sheets} activeSheetId={activeSheetId}
-              onSelectSheet={setActiveSheetId}
-              onDeleteSheet={actions.handleDeleteSheet}
-              onNewSheet={() => actions.setShowNewSheet(true)}
-              loading={loadingSheets}
-            />
+            {/* Sheet list / tabs skeleton */}
+            {loadingSheets ? (
+              <SkeletonSheetTabs />
+            ) : (
+              <SheetList
+                sheets={sheets}
+                activeSheetId={activeSheetId}
+                onSelectSheet={setActiveSheetId}
+                onDeleteSheet={actions.handleDeleteSheet}
+                onNewSheet={() => actions.setShowNewSheet(true)}
+                loading={loadingSheets}
+              />
+            )}
 
-            {loadingSheet && <SkeletonTable rows={7} cols={5} />}
+            {/* Sheet content skeleton (takes over when loadingSheet or no sheet but sheets exist) */}
+            {(loadingSheet || (!sheet && sheets.length > 0)) ? (
+              <SkeletonSheetContent />
+            ) : null}
 
+            {/* Empty state when no sheets exist (already handled) */}
+            {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
+              <div className="text-center text-gray-400 py-12 card">
+                <Table size={36} className="mx-auto mb-3 opacity-30" />
+                <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
+                <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
+                  Kreirajte prvu tabelu
+                </Button>
+              </div>
+            )}
+
+            {/* Actual sheet content when loaded */}
             {!loadingSheet && sheet && (
               <SheetContent
                 key={activeSheetId}
@@ -152,18 +166,9 @@ export default function ScoreSheetsPage() {
                 }}
               />
             )}
-
-            {!loadingSheet && !sheet && !loadingSheets && sheets.length === 0 && (
-              <div className="text-center text-gray-400 py-12 card">
-                <Table size={36} className="mx-auto mb-3 opacity-30" />
-                <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
-                <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
-                  Kreirajte prvu tabelu
-                </Button>
-              </div>
-            )}
           </>
         )}
+
       </div>
 
       {actions.showHistory && sheet && (

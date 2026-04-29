@@ -5,7 +5,7 @@ import {
   useRemoveAssistant,
 } from "../../hooks/useQueries";
 import { Button } from "../ui/forms/Button";
-import { Skeleton } from "../ui/feedback/Skeleton";
+import { Skeleton } from "../ui/skeleton/Skeleton";
 import { UserMinus, Plus, Users } from "../icons";
 
 interface AssistantPanelProps {

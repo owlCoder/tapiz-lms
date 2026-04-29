@@ -3,12 +3,12 @@ import { useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar } from "../../components/icons";
 import { MinimalSession, SessionCalendar } from "../../components/calendar/SessionCalendar";
 import { useMyAttendance } from "../../hooks/useQueries";
 import type { MyAttendance } from "../../models/attendance/Attendance";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 export default function StudentCalendarPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

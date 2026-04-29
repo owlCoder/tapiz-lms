@@ -3,10 +3,10 @@ import { lazy, Suspense, useState } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { SkeletonBanner } from "./components/ui/feedback/Skeleton";
 import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
 import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
+import { SkeletonBanner } from "./components/ui/skeleton/CardSkeletons";
 
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));
