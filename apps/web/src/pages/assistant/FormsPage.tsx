@@ -12,6 +12,7 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { FormIcon, Plus, X, ArrowLeft } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
 import { FormList } from "../../components/forms/FormList";
+import { SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 
 type View = "list" | "edit" | "responses";
 
@@ -78,12 +79,16 @@ export default function FormsPage() {
   return (
     <Layout wide>
       <div className="space-y-4">
-        <PageHeader
-          icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
-          title="Forme"
-          subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
-          action={getHeaderAction()}
-        />
+        {loading ? (
+          <SkeletonPageHeader />
+        ) : (
+          <PageHeader
+            icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
+            title="Forme"
+            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
+            action={getHeaderAction()}
+          />
+        )}
 
         {/* Edit mode (inline, but hides list and builder) */}
         {view === "edit" && selectedForm && (

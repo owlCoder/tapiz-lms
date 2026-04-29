@@ -190,6 +190,12 @@ export default function AttendancesPage() {
           }
         />
 
+        {subjectId && isLoading && (
+          <div className="card animate-pulse h-24 flex items-center justify-center">
+            <div className="h-4 bg-gray-200 rounded w-48" />
+          </div>
+        )}
+
         {subjectId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
