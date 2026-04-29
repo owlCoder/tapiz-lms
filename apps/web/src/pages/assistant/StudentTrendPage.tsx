@@ -1,135 +1,68 @@
 // Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { useStudents, useMySubjects } from "../../hooks/useQueries";
+import { useStudents, useMySubjects, useSubjectStudents } from "../../hooks/useQueries";
 import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import { User, Book, Search, ChevronDown, X } from "../../components/icons";
 import { StudentPicker } from "../../components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
-import { attendanceService } from "../../services/attendanceService";
 
 const PAGE_SIZE = 5;
 
-// Helper: parse search query like "PR 5" or "PR 5/2025"
-function parseSearchQuery(query: string): {
-  smer?: string;
-  indexPrefix?: string;
-  year?: number;
-} {
-  const trimmed = query.trim();
-  if (!trimmed) return {};
-
-  // Try to match pattern: [smer] index/year   or   index/year   or just index
-  // Examples: "PR 5/2025", "PR 5", "5/2025", "5"
-  const parts = trimmed.split(/\s+/);
-  let smer: string | undefined;
-  let indexPart: string | undefined;
-  let year: number | undefined;
-
-  if (parts.length === 1) {
-    // Only one token: could be "5" or "5/2025"
-    const token = parts[0];
-    if (token.includes("/")) {
-      const [idx, yr] = token.split("/");
-      indexPart = idx;
-      if (yr && !isNaN(Number(yr))) year = Number(yr);
-    } else {
-      indexPart = token;
-    }
-  } else if (parts.length >= 2) {
-    // Last token might contain "/"
-    const last = parts[parts.length - 1];
-    const rest = parts.slice(0, -1).join(" ");
-    // Assume rest is smer (e.g., "PR", "SI", etc.)
-    smer = rest;
-    if (last.includes("/")) {
-      const [idx, yr] = last.split("/");
-      indexPart = idx;
-      if (yr && !isNaN(Number(yr))) year = Number(yr);
-    } else {
-      indexPart = last;
-    }
-  }
-
-  return {
-    smer: smer ? smer.toUpperCase() : undefined,
-    indexPrefix: indexPart,
-    year,
-  };
-}
-
 export default function StudentTrendPage() {
   const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search, 300); // shorter debounce for better UX
+  const debouncedSearch = useDebounce(search, 400);
   const [selectedSmer, setSelectedSmer] = useState<string>("");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedSubjectForStudentFilter, setSelectedSubjectForStudentFilter] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
 
-  const { data: allStudentsData, isLoading: loadingAllStudents } = useStudents(1, 100);
-  const allStudents = useMemo(() => allStudentsData?.data ?? [], [allStudentsData]);
+  // ── Server-side paginated + filtered student list ─────────────────────────────
+  const { data: pageResult, isLoading: loadingStudents } = useStudents(
+    page,
+    PAGE_SIZE,
+    debouncedSearch || undefined,
+    selectedSmer || undefined,
+    selectedYear ? Number(selectedYear) : undefined,
+  );
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const students = pageResult?.data ?? [];
+  const totalItems = pageResult?.total ?? 0;
+  const totalPages = pageResult?.totalPages ?? 1;
+
+  // ── Subject filter: get enrolled student IDs from the existing endpoint ───────
+  const { data: enrolledRaw = [], isLoading: loadingEnrolled } = useSubjectStudents(selectedSubjectForStudentFilter);
+  const enrolledIds = useMemo(() => {
+    if (!selectedSubjectForStudentFilter) return null;
+    return new Set(enrolledRaw.map((ss) => ss.student.id));
+  }, [enrolledRaw, selectedSubjectForStudentFilter]);
+
+  // When subject filter is active, filter the current page client-side.
+  // The server already scoped by smer/year/search; subject enrollment is a secondary pass.
+  const visibleStudents = useMemo(() => {
+    if (!enrolledIds) return students;
+    return students.filter((s) => enrolledIds.has(s.id));
+  }, [students, enrolledIds]);
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
 
-  const { data: subjectAttendanceStats, isLoading: loadingSubjectStats } = useQuery({
-    queryKey: ["attendance-stats", selectedSubjectForStudentFilter],
-    queryFn: () =>
-      attendanceService.getStats(selectedSubjectForStudentFilter!).then((r) => r.data),
-    enabled: !!selectedSubjectForStudentFilter,
-  });
+  // ── Options for dropdowns (first 100 students, no filters) ────────────────────
+  const { data: allForOptions } = useStudents(1, 100);
+  const smerOptions = useMemo(() => {
+    const set = new Set((allForOptions?.data ?? []).map((s) => s.smer).filter(Boolean));
+    return Array.from(set).sort();
+  }, [allForOptions]);
+  const yearOptions = useMemo(() => {
+    const set = new Set((allForOptions?.data ?? []).map((s) => String(s.enrollmentYear)).filter(Boolean));
+    return Array.from(set).sort((a, b) => Number(b) - Number(a));
+  }, [allForOptions]);
 
-  const enrolledIndexNumbers = useMemo(() => {
-    if (!subjectAttendanceStats) return null;
-    return new Set(subjectAttendanceStats.perStudent.map((s) => String(s.indexNumber)));
-  }, [subjectAttendanceStats]);
+  const selectedStudent = visibleStudents.find((s) => s.id === selectedStudentId) ?? null;
 
-  // Parse search query once (debounced)
-  const searchFilters = useMemo(() => parseSearchQuery(debouncedSearch), [debouncedSearch]);
-
-  // Apply all filters (dropdowns + parsed search)
-  const filteredStudents = useMemo(() => {
-    let filtered = allStudents;
-
-    // 1. Smer dropdown
-    if (selectedSmer) {
-      filtered = filtered.filter(s => s.smer === selectedSmer);
-    }
-    // 2. Year dropdown
-    if (selectedYear) {
-      filtered = filtered.filter(s => String(s.enrollmentYear) === selectedYear);
-    }
-    // 3. Subject filter (student must be enrolled in the selected subject)
-    if (selectedSubjectForStudentFilter && enrolledIndexNumbers) {
-      filtered = filtered.filter(s => enrolledIndexNumbers.has(String(s.indexNumber)));
-    }
-    // 4. Search query parsing
-    if (searchFilters.smer) {
-      filtered = filtered.filter(s => s.smer === searchFilters.smer);
-    }
-    if (searchFilters.indexPrefix) {
-      filtered = filtered.filter(s => String(s.indexNumber).startsWith(searchFilters.indexPrefix!));
-    }
-    if (searchFilters.year) {
-      filtered = filtered.filter(s => s.enrollmentYear === searchFilters.year);
-    }
-
-    return filtered;
-  }, [allStudents, selectedSmer, selectedYear, selectedSubjectForStudentFilter, enrolledIndexNumbers, searchFilters]);
-
-  // Client-side pagination
-  const totalItems = filteredStudents.length;
-  const totalPages = Math.ceil(totalItems / PAGE_SIZE);
-  const paginatedStudents = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredStudents.slice(start, start + PAGE_SIZE);
-  }, [filteredStudents, page]);
-
-  const selectedStudent = paginatedStudents.find(s => s.id === selectedStudentId) ?? null;
-
-  // Reset all filters
+  // ── Handlers ─────────────────────────────────────────────────────────────────
   const resetFilters = useCallback(() => {
     setSearch("");
     setSelectedSmer("");
@@ -139,33 +72,26 @@ export default function StudentTrendPage() {
     setSelectedStudentId(null);
   }, []);
 
-  // Handlers
   const handleSearchChange = (value: string) => {
     setSearch(value);
     setPage(1);
     setSelectedStudentId(null);
   };
 
-  const handleStudentFilterChange = (updater: () => void) => {
+  const handleFilterChange = (updater: () => void) => {
     updater();
     setPage(1);
     setSelectedStudentId(null);
   };
 
-  const smerOptions = useMemo(() => {
-    const smerSet = new Set(allStudents.map(s => s.smer).filter(Boolean));
-    return Array.from(smerSet).sort();
-  }, [allStudents]);
+  const subjectOptions = useMemo(() => subjects.map((s) => ({ id: s.id, name: s.name })), [subjects]);
 
-  const yearOptions = useMemo(() => {
-    const yearSet = new Set(allStudents.map(s => String(s.enrollmentYear)).filter(Boolean));
-    return Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
-  }, [allStudents]);
+  const isSubjectFilterLoading = selectedSubjectForStudentFilter ? loadingEnrolled : false;
+  const studentPickerLoading = loadingStudents || isSubjectFilterLoading;
 
-  const subjectOptions = useMemo(() => subjects.map(s => ({ id: s.id, name: s.name })), [subjects]);
-
-  const isSubjectFilterLoading = selectedSubjectForStudentFilter ? loadingSubjectStats : false;
-  const studentPickerLoading = loadingAllStudents || isSubjectFilterLoading;
+  // When subject filter is active, pagination is collapsed to just the visible results
+  const displayTotal = enrolledIds ? visibleStudents.length : totalItems;
+  const displayPages = enrolledIds ? 1 : totalPages;
 
   return (
     <Layout wide>
@@ -205,21 +131,22 @@ export default function StudentTrendPage() {
                     value={search}
                     onChange={(e) => handleSearchChange(e.target.value)}
                   />
-                  {search && <button
-                    onClick={resetFilters}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-                    title="Obriši pretragu"
-                  >
-                    <X size={14} />
-                  </button>
-                  }
+                  {search && (
+                    <button
+                      onClick={resetFilters}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                      title="Obriši pretragu"
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex gap-2">
                   <div className="flex-1 relative">
                     <select
                       value={selectedSmer}
-                      onChange={(e) => handleStudentFilterChange(() => setSelectedSmer(e.target.value))}
+                      onChange={(e) => handleFilterChange(() => setSelectedSmer(e.target.value))}
                       className="input-field text-sm w-full appearance-none pr-8"
                     >
                       <option value="">Svi smerovi</option>
@@ -230,7 +157,7 @@ export default function StudentTrendPage() {
                   <div className="flex-1 relative">
                     <select
                       value={selectedYear}
-                      onChange={(e) => handleStudentFilterChange(() => setSelectedYear(e.target.value))}
+                      onChange={(e) => handleFilterChange(() => setSelectedYear(e.target.value))}
                       className="input-field text-sm w-full appearance-none pr-8"
                     >
                       <option value="">Sve godine</option>
@@ -244,7 +171,7 @@ export default function StudentTrendPage() {
                   <select
                     value={selectedSubjectForStudentFilter ?? ""}
                     onChange={(e) =>
-                      handleStudentFilterChange(() =>
+                      handleFilterChange(() =>
                         setSelectedSubjectForStudentFilter(e.target.value ? Number(e.target.value) : null)
                       )
                     }
@@ -262,10 +189,10 @@ export default function StudentTrendPage() {
               )}
 
               <StudentPicker
-                students={paginatedStudents}
+                students={visibleStudents}
                 currentPage={page}
-                totalPages={totalPages}
-                totalItems={totalItems}
+                totalPages={displayPages}
+                totalItems={displayTotal}
                 pageSize={PAGE_SIZE}
                 onPageChange={(newPage) => setPage(newPage)}
                 selectedStudentId={selectedStudentId}
@@ -299,8 +226,8 @@ export default function StudentTrendPage() {
           </div>
 
           {/* Right column: subject cards */}
-          <div className="lg:col-span-2 space-y-4">
-            {!selectedStudent && !loadingAllStudents && (
+          <div className="lg:col-span-2">
+            {!selectedStudent && !loadingStudents && (
               <div className="rounded-xl border border-primary-50 bg-white shadow-sm text-center py-16 text-gray-400">
                 <User size={40} className="mx-auto mb-3 opacity-30" />
                 <p>Odaberite studenta sa liste</p>
@@ -322,11 +249,13 @@ export default function StudentTrendPage() {
               </div>
             )}
 
-            {selectedStudent &&
-              !loadingSubjects &&
-              subjects.map((subject) => (
-                <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
-              ))}
+            {selectedStudent && !loadingSubjects && subjects.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {subjects.map((subject) => (
+                  <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

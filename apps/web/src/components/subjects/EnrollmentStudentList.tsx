@@ -45,11 +45,13 @@ export function AvailableStudentList({
         <h3 className="flex text-sm font-semibold text-gray-800">
           <UserCheck className="mt-0.5 mr-1" size={16} />
           Dostupni studenti
-          <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
-            {filteredCount}
-          </span>
+          {!loadingEnrolled && (
+            <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+              {filteredCount}
+            </span>
+          )}
         </h3>
-        {pageStudents.length > 0 && (
+        {!loadingEnrolled && pageStudents.length > 0 && (
           <button
             onClick={onBatchEnroll}
             disabled={batchLoading || loadingEnrolled}
@@ -63,13 +65,13 @@ export function AvailableStudentList({
         )}
       </div>
 
-      {hasActiveFilter && (
+      {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
           Poništavanje filtera
         </button>
       )}
 
-      {filterBar}
+      {!loadingEnrolled && filterBar}
 
       {loadingEnrolled ? (
         <SkeletonRows />
@@ -153,11 +155,13 @@ export function EnrolledStudentList({
         <h3 className="flex text-sm font-semibold text-gray-800">
           <UserPlus className="mt-0.5 mr-1" size={16} />
           Upisani studenti
-          <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
-            {filteredCount}
-          </span>
+          {!loadingEnrolled && (
+            <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+              {filteredCount}
+            </span>
+          )}
         </h3>
-        {pageStudents.length > 0 && (
+        {!loadingEnrolled && pageStudents.length > 0 && (
           <button
             onClick={onBatchUnenroll}
             disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
@@ -171,13 +175,13 @@ export function EnrolledStudentList({
         )}
       </div>
 
-      {hasActiveFilter && (
+      {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
           Poništivanje filtera
         </button>
       )}
 
-      {filterBar}
+      {!loadingEnrolled && filterBar}
 
       {loadingEnrolled ? (
         <SkeletonRows />

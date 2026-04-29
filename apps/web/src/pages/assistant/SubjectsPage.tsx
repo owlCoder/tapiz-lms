@@ -69,7 +69,8 @@ export default function SubjectsPage() {
   // Server‑side paginated available students
   const {
     data: availablePageResult,
-    isLoading: loadingAvailable,
+    isLoading: loadingAvailableBase,
+    isFetching: fetchingAvailable,
   } = useAvailableStudents(
     selectedSubject?.id ?? null,
     availablePage,
@@ -84,6 +85,8 @@ export default function SubjectsPage() {
   const availableStudents = availablePageResult?.data ?? [];
   const availableTotalCount = availablePageResult?.total ?? 0;
   const availableTotalPages = availablePageResult?.totalPages ?? 1;
+  // isLoading is false when keepPreviousData holds stale data; isFetching catches filter changes too
+  const loadingAvailable = loadingAvailableBase || fetchingAvailable;
 
   // Helper to invalidate available students query (forces refetch)
   const invalidateAvailableStudents = () => {
