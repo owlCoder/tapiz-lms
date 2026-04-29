@@ -12,6 +12,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.100.6",
     "@tanstack/react-virtual": "^3.13.24",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "axios": "^1.15.2",
     "chart.js": "^4.5.1",
