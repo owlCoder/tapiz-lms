@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { DashboardSkeleton } from "../../components/ui/feedback/Skeleton";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
 import { useStudents } from "../../hooks/students/useStudentQueries";
@@ -16,6 +15,7 @@ import { MaintenancePanel } from "../../components/dashboard/maintenance/Mainten
 import { User, Clock, Users, Book, Alert, Activity, Info, CalendarMonth, CalendarWeek } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
 import { AtRiskStudent } from "../../types/StatsRow";
+import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

@@ -7,7 +7,7 @@ import { scoreSheetService } from "../../../services/scoreSheetService";
 import { subjectService } from "../../../services/subjectService";
 import { X, Check, ArrowRight, Repeat } from "../../icons";
 import { Button } from "../../ui/forms/Button";
-import { Skeleton } from "../../ui/feedback/Skeleton";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 
 interface SheetOption {
   sheet: SheetSummary;

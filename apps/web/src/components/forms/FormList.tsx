@@ -1,11 +1,12 @@
 // Grid of FormCard components with an empty state.
 import { useState } from "react";
 import { Button } from "../ui/forms/Button";
-import { SkeletonCard, SkeletonPageHeader } from "../ui/feedback/Skeleton";
 import { Form } from "../../models/forms/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
 import { FormIcon, Plus } from "../icons";
+import { SkeletonCard } from "../ui/skeleton/CardSkeletons";
+import { SkeletonPageHeader } from "../ui/skeleton/PageSkeletons";
 
 interface FormListProps {
   forms: Form[];

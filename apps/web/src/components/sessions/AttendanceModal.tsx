@@ -10,8 +10,8 @@ import type { Session } from "../../models/sessions/Session";
 import { matchesQuery } from "../../utils/search";
 import { AttendanceDonutChart } from "./AttendanceDonutChart";
 import { PresentStudentRow, AbsentStudentRow } from "./AttendanceStudentRow";
-import { AttendanceModalSkeleton } from "../ui/feedback/Skeleton";
 import { EmptyState } from "../shared/EmptyState";
+import { AttendanceModalSkeleton } from "../ui/skeleton/ModalSkeletons";
 type AttendanceTab = "svi" | "prisutni" | "odsutni";
 
 interface Props {

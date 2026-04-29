@@ -17,13 +17,14 @@ import { SubjectForm } from "../../components/subjects/SubjectForm";
 import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectListPanel } from "../../components/subjects/SubjectListPanel";
 import { AssistantPanel } from "../../components/subjects/AssistantPanel";
-import { SkeletonSubjectCard, SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
 import { Book, CheckCircle, Info, Plus, UserCheck, Users, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { useAvailableStudents } from "../../hooks/subjects/useSubjectQueries";
+import { SkeletonSubjectCard } from "../../components/ui/skeleton/CardSkeletons";
+import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
 
 type PanelTab = "studenti" | "asistenti";
 type SubjectTab = "aktivni" | "neaktivni";

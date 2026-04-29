@@ -1,8 +1,9 @@
 import { User, CheckCircle } from "../icons";
 import { Pagination } from "../shared/Pagination";
-import { Skeleton, SkeletonTable } from "../ui/feedback/Skeleton";
+import { Skeleton } from "../ui/skeleton/Skeleton";
 import type { Student } from "../../models/students/Student";
 import { UserInitialsAvatar } from "../layout/avatar/UserInitialsAvatar";
+import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
 
 export interface StudentPickerProps {
   students: Student[];

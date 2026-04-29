@@ -7,7 +7,7 @@ import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import { User, Book, Search, ChevronDown, X } from "../../components/icons";
 import { StudentPicker } from "../../components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
-import { SkeletonStudentsTrendPage } from "../../components/ui/feedback/Skeleton";
+import { SkeletonStudentsTrendPage } from "../../components/ui/skeleton/StudentsTrendSkeleton";
 
 const PAGE_SIZE = 5;
 

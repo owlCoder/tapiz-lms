@@ -17,7 +17,7 @@ import { Button } from "../../components/ui/forms/Button";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
 import { BaseModal } from "../../components/ui/modals/BaseModal";
-import { SkeletonSheetContent, SkeletonSheetTabs } from "../../components/ui/feedback/Skeleton";
+import { SkeletonSheetTabs, SkeletonSheetContent } from "../../components/ui/skeleton/SheetSkeletons";
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

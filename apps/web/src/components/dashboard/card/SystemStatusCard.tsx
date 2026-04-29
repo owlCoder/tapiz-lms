@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
 import apiClient from "../../../services/apiClient";
 import { HealthData } from "../../ui/healthcheck/StatusModal";
-import { Skeleton } from "../../ui/feedback/Skeleton";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400);

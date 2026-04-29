@@ -7,7 +7,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar, Info } from "../../components/icons";
 import { sessionService } from "../../services/sessionService";
 import { subjectService } from "../../services/subjectService";
-import { SkeletonCalendarPage } from "../../components/ui/feedback/Skeleton";
+import { SkeletonCalendarPage } from "../../components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {
   const { data: sessions = [], isLoading } = useQuery({

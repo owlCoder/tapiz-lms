@@ -12,7 +12,7 @@ import { TrendCompareChart, DistCompareChart } from "../../components/comparison
 import { AtRiskList } from "../../components/comparison/AtRiskList";
 import type { Subject } from "../../models/subjects/Subject";
 import { DirectComparison } from "../../components/comparison/DirectComparation";
-import { SkeletonSubjectComparationPage } from "../../components/ui/feedback/Skeleton";
+import { SkeletonSubjectComparationPage } from "../../components/ui/skeleton/SubjectCompareSkeleton";
 
 export default function SubjectComparisonPage() {
   const { data: subjects = [] } = useMySubjects();

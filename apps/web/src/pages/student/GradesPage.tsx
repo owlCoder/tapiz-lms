@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { Skeleton } from "../../components/ui/feedback/Skeleton";
+import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { Table } from "../../components/icons";
 import { useStudentScoreSubjects } from "../../hooks/useQueries";
 import { SubjectSection } from "../../components/grades/SubjectSection";

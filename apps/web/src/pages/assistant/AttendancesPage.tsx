@@ -9,7 +9,6 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { Button } from "../../components/ui/forms/Button";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { SessionAttendancePanel } from "../../components/attendance/SessionAttendancePanel";
 import { AttendanceFilters } from "../../components/attendance/AttendanceFilters";
 import { attendanceService } from "../../services/attendanceService";
@@ -20,6 +19,7 @@ import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
 import { CheckSquare, Pdf, Trash } from "../../components/icons";
 import { SessionType } from "../../constants/SessionTypes";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const ATTENDANCE_PER_PAGE = 10;
 

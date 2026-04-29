@@ -5,7 +5,6 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { usePdfActions } from "../../hooks/usePdfActions";
-import { SkeletonAnalyticsPage, SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
@@ -22,6 +21,8 @@ import type { AnalyticsTab, AnalyticsMainTab } from "../../types/analyticsTypes"
 import type { SessionType } from "../../constants/SessionTypes";
 import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import type { AttendanceMatrix } from "../../models/attendance/AttendanceStats";
+import { SkeletonAnalyticsPage } from "../../components/ui/skeleton/AnalyticsSkeleton";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },

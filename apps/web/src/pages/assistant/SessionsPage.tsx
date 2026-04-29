@@ -3,7 +3,6 @@ import { useMemo, useCallback, useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Session } from "../../models/sessions/Session";
 import { Calendar, Info } from "../../components/icons";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
@@ -25,6 +24,7 @@ import { Button } from "../../components/ui/forms/Button";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { Subject } from "../../models/subjects/Subject";
+import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const SESSIONS_PER_PAGE = 10;
 

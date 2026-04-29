@@ -12,7 +12,7 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { FormIcon, Plus, X, ArrowLeft } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
 import { FormList } from "../../components/forms/FormList";
-import { SkeletonPageHeader } from "../../components/ui/feedback/Skeleton";
+import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
 
 type View = "list" | "edit" | "responses";
 

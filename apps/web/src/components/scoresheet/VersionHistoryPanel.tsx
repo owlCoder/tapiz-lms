@@ -5,8 +5,8 @@ import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
 import { History, RotateCcw, Plus, Trash, ChevronLeft, ChevronRight } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
-import { SkeletonVersionList } from "../ui/feedback/Skeleton";
 import { Button } from "../ui/forms/Button";
+import { SkeletonVersionList } from "../ui/skeleton/PageSkeletons";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
