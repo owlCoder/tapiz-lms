@@ -5,13 +5,13 @@ interface SkeletonProps {
   className?: string;
 }
 
-export function Skeleton({ className = "" }: SkeletonProps) {
+export const Skeleton: React.FC<SkeletonProps> = ({ className = "" }) => {
   return (
     <div
-      className={`skeleton animate-pulse bg-gray-200 rounded ${className}`}
+      className={`animate-pulse bg-gray-100 rounded-md ${className}`}
     />
   );
-}
+};
 
 export function SkeletonCard({ className = "" }: SkeletonProps) {
   return (
@@ -149,7 +149,7 @@ export function SkeletonVersionList({ rows = 3 }: { rows?: number }) {
 }
 
 export // Full-page skeleton that exactly matches the layout of the loaded dashboard
-function DashboardSkeleton() {
+  function DashboardSkeleton() {
   return (
     <Layout wide>
       <div className="space-y-5 animate-pulse">
@@ -345,4 +345,371 @@ export function AttendanceModalSkeleton() {
       </div>
     </div>
   );
+}
+
+export function SkeletonAnalyticsPage() {
+  return (
+    <div className="space-y-5 animate-pulse">
+      {/* KPI cards row */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 space-y-2">
+            <div className="h-3 bg-gray-200 rounded w-24" />
+            <div className="h-7 bg-gray-200 rounded w-16" />
+            <div className="h-2 bg-gray-200 rounded w-32" />
+          </div>
+        ))}
+      </div>
+
+      {/* Type filter bar skeleton */}
+      <div className="flex gap-2">
+        <div className="h-8 bg-gray-200 rounded-full w-20" />
+        <div className="h-8 bg-gray-200 rounded-full w-24" />
+        <div className="h-8 bg-gray-200 rounded-full w-28" />
+      </div>
+
+      {/* Inner tabs skeleton (overview, compare, performers) */}
+      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="px-4 py-1.5 rounded-lg w-24 h-8 bg-gray-200" />
+        ))}
+      </div>
+
+      {/* Content area depending on activeTab – we show a generic skeleton that looks like Overview + Compare + Performers combined */}
+      <div className="space-y-5">
+        {/* Overview content skeleton */}
+        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-4">
+          <div className="h-4 bg-gray-200 rounded w-40" />
+          <div className="grid md:grid-cols-4 gap-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="space-y-2">
+                <div className="h-2 bg-gray-200 rounded w-20" />
+                <div className="h-8 bg-gray-200 rounded w-full" />
+              </div>
+            ))}
+          </div>
+          <div className="h-40 bg-gray-100 rounded-lg mt-4" />
+        </div>
+
+        {/* Compare skeleton (bar chart) */}
+        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-3">
+          <div className="h-4 bg-gray-200 rounded w-48" />
+          <div className="flex items-end gap-2 h-40">
+            {[65, 45, 80, 30, 70, 55, 90, 40, 75, 60].map((h, i) => (
+              <div key={i} className="flex-1 bg-gray-200 rounded-t" style={{ height: `${h}%` }} />
+            ))}
+          </div>
+        </div>
+
+        {/* Performers skeleton (top students table) */}
+        <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-gray-100">
+            <div className="h-4 bg-gray-200 rounded w-32" />
+          </div>
+          <div className="divide-y divide-gray-100">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="p-3 flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-gray-200" />
+                  <div className="space-y-1">
+                    <div className="h-3 bg-gray-200 rounded w-32" />
+                    <div className="h-2 bg-gray-200 rounded w-24" />
+                  </div>
+                </div>
+                <div className="h-6 w-12 bg-gray-200 rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SkeletonCalendarPage() {
+  return (
+    <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-6 animate-pulse">
+      {/* View toggle / month navigation placeholder */}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex gap-2">
+          <div className="w-10 h-9 bg-gray-200 rounded-lg" />
+          <div className="w-10 h-9 bg-gray-200 rounded-lg" />
+          <div className="h-9 bg-gray-200 rounded-lg w-32" />
+        </div>
+        <div className="flex gap-2">
+          <div className="w-20 h-9 bg-gray-200 rounded-lg" />
+          <div className="w-20 h-9 bg-gray-200 rounded-lg" />
+        </div>
+      </div>
+
+      {/* Calendar header (days of week) */}
+      <div className="grid grid-cols-7 gap-1 mb-2">
+        {["PON", "UTO", "SRE", "ČET", "PET", "SUB", "NED"].map((i) => (
+          <div key={i} className="h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+            <div className="h-3 w-8 bg-gray-200 rounded" />
+          </div>
+        ))}
+      </div>
+
+      {/* Calendar grid (5 rows of weeks) */}
+      <div className="grid grid-cols-7 grid-rows-5 gap-1">
+        {Array.from({ length: 35 }).map((_, i) => (
+          <div key={i} className="aspect-square p-1 border border-gray-100 rounded-lg bg-gray-50">
+            <div className="h-5 w-5 bg-gray-200 rounded-full mb-1" />
+            <div className="space-y-1">
+              <div className="h-2 bg-gray-200 rounded w-3/4" />
+              <div className="h-2 bg-gray-200 rounded w-1/2" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Optional: legend or extra controls */}
+      <div className="flex justify-between mt-4 pt-2">
+        <div className="flex gap-3">
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-full bg-gray-200" />
+            <div className="h-2 bg-gray-200 rounded w-16" />
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-full bg-gray-200" />
+            <div className="h-2 bg-gray-200 rounded w-16" />
+          </div>
+        </div>
+        <div className="h-3 bg-gray-200 rounded w-24" />
+      </div>
+    </div>
+  )
+}
+
+export function SkeletonSheetTabs() {
+  return (
+    <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit animate-pulse mb-4">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="px-4 py-1.5 rounded-lg w-24 h-8 bg-gray-200" />
+      ))}
+    </div>
+  )
+}
+
+export function SkeletonSheetContent() {
+  return (
+    <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden animate-pulse">
+      {/* Column headers */}
+      <div className="flex border-b border-gray-100 bg-gray-50">
+        <div className="w-12 h-10 border-r border-gray-100 bg-gray-100" /> {/* Row index column */}
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="flex-1 h-10 border-r border-gray-100 flex items-center px-3">
+            <div className="h-3 bg-gray-200 rounded w-20" />
+          </div>
+        ))}
+        <div className="w-16 h-10 flex items-center justify-center">
+          <div className="w-5 h-5 bg-gray-200 rounded" />
+        </div>
+      </div>
+      {/* Table rows */}
+      <div className="divide-y divide-gray-100">
+        {[1, 2, 3, 4, 5, 6, 7].map((rowIdx) => (
+          <div key={rowIdx} className="flex border-b border-gray-100">
+            <div className="w-12 py-2 px-2 border-r border-gray-100 bg-gray-50">
+              <div className="h-3 bg-gray-200 rounded w-6 mx-auto" />
+            </div>
+            {[1, 2, 3, 4, 5].map((colIdx) => (
+              <div key={colIdx} className="flex-1 py-2 px-3 border-r border-gray-100">
+                <div className="h-4 bg-gray-200 rounded w-12" />
+              </div>
+            ))}
+            <div className="w-16 py-2 px-2 flex justify-center">
+              <div className="w-6 h-6 bg-gray-200 rounded" />
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* Footer / pagination skeleton if any */}
+      <div className="p-3 border-t border-gray-100 flex justify-between">
+        <div className="h-7 bg-gray-200 rounded w-24" />
+        <div className="h-3 bg-gray-200 rounded w-32" />
+        <div className="h-7 bg-gray-200 rounded w-24" />
+      </div>
+    </div>
+  )
+}
+
+export function SkeletonStudentsTrendPage() {
+  return (
+    <div className="space-y-5 animate-pulse">
+      {/* Page header skeleton */}
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-xl bg-gray-200" />
+        <div className="space-y-2">
+          <div className="h-5 bg-gray-200 rounded w-48" />
+          <div className="h-3 bg-gray-200 rounded w-64" />
+        </div>
+      </div>
+
+      {/* Two column layout skeleton */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Left column: student selector skeleton */}
+        <div className="lg:col-span-1">
+          <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 sticky top-6">
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gray-200" />
+                <div className="space-y-1">
+                  <div className="h-4 bg-gray-200 rounded w-20" />
+                  <div className="h-3 bg-gray-200 rounded w-32" />
+                </div>
+              </div>
+            </div>
+            <div className="h-3 bg-gray-200 rounded w-48 mb-4" />
+
+            {/* Filter input skeletons */}
+            <div className="space-y-3 mb-4">
+              <div className="h-9 bg-gray-200 rounded w-full" />
+              <div className="flex gap-2">
+                <div className="h-9 bg-gray-200 rounded flex-1" />
+                <div className="h-9 bg-gray-200 rounded flex-1" />
+              </div>
+              <div className="h-9 bg-gray-200 rounded w-full" />
+            </div>
+
+            {/* Student list skeleton (3 items) */}
+            <div className="space-y-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="flex items-center gap-3 p-2 rounded-lg">
+                  <div className="w-8 h-8 rounded-full bg-gray-200" />
+                  <div className="flex-1 space-y-1">
+                    <div className="h-3 bg-gray-200 rounded w-24" />
+                    <div className="h-2 bg-gray-200 rounded w-16" />
+                  </div>
+                </div>
+              ))}
+              {/* Pagination skeleton */}
+              <div className="flex justify-between items-center mt-3 pt-2">
+                <div className="h-7 bg-gray-200 rounded w-20" />
+                <div className="h-3 bg-gray-200 rounded w-12" />
+                <div className="h-7 bg-gray-200 rounded w-20" />
+              </div>
+            </div>
+
+            {/* Selected student card skeleton */}
+            <div className="mt-4 p-3 rounded-xl bg-gray-50 border border-gray-100">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-full bg-gray-200" />
+                <div className="flex-1 space-y-1">
+                  <div className="h-3 bg-gray-200 rounded w-32" />
+                  <div className="h-2 bg-gray-200 rounded w-24" />
+                  <div className="h-2 bg-gray-200 rounded w-40" />
+                </div>
+              </div>
+              <div className="mt-2 flex items-center gap-1">
+                <div className="h-2 bg-gray-200 rounded w-16" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right column: subject cards skeleton (2 columns grid) */}
+        <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 space-y-3">
+                {/* Card header */}
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-gray-200" />
+                  <div className="flex-1 space-y-1">
+                    <div className="h-4 bg-gray-200 rounded w-32" />
+                    <div className="h-3 bg-gray-200 rounded w-24" />
+                  </div>
+                </div>
+                {/* Chart placeholder */}
+                <div className="h-40 bg-gray-100 rounded-lg" />
+                {/* Footer stats */}
+                <div className="flex justify-between">
+                  <div className="h-3 bg-gray-200 rounded w-20" />
+                  <div className="h-3 bg-gray-200 rounded w-16" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SkeletonSubjectComparationPage() {
+  return (
+    <div className="space-y-2.5">
+      {/* Row 1: two subject summary card skeletons */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[0, 1].map((i) => (
+          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 animate-pulse">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-lg bg-gray-200" />
+              <div className="flex-1 space-y-2">
+                <div className="h-4 bg-gray-200 rounded w-3/4" />
+                <div className="h-3 bg-gray-200 rounded w-1/2" />
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div className="h-3 bg-gray-200 rounded" />
+                  <div className="h-3 bg-gray-200 rounded" />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Row 2: Direct comparison skeleton (full width) */}
+      <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-4 animate-pulse">
+        <div className="flex gap-3">
+          <div className="w-8 h-8 rounded-full bg-gray-200" />
+          <div className="flex-1 space-y-2">
+            <div className="h-4 bg-gray-200 rounded w-40" />
+            <div className="h-3 bg-gray-200 rounded w-full" />
+            <div className="h-3 bg-gray-200 rounded w-5/6" />
+          </div>
+        </div>
+      </div>
+
+      {/* Row 3: Distribution + Trend charts skeletons */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {[0, 1].map((i) => (
+          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 animate-pulse">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-8 rounded-lg bg-gray-200" />
+              <div className="space-y-1">
+                <div className="h-4 bg-gray-200 rounded w-32" />
+                <div className="h-3 bg-gray-200 rounded w-48" />
+              </div>
+            </div>
+            <div className="h-48 bg-gray-100 rounded-lg" />
+          </div>
+        ))}
+      </div>
+
+      {/* Row 4: At-risk students skeletons (two columns) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[0, 1].map((i) => (
+          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 animate-pulse">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-8 h-8 rounded-md bg-gray-200" />
+              <div className="space-y-1">
+                <div className="h-4 bg-gray-200 rounded w-32" />
+                <div className="h-3 bg-gray-200 rounded w-40" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              {[1, 2, 3].map((j) => (
+                <div key={j} className="flex items-center justify-between">
+                  <div className="h-3 bg-gray-200 rounded w-24" />
+                  <div className="h-3 bg-gray-200 rounded w-12" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }

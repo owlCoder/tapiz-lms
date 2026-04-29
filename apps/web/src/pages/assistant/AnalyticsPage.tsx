@@ -5,7 +5,7 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { usePdfActions } from "../../hooks/usePdfActions";
-import { SkeletonTable } from "../../components/ui/feedback/Skeleton";
+import { SkeletonAnalyticsPage, SkeletonTable } from "../../components/ui/feedback/Skeleton";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
@@ -24,23 +24,23 @@ import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import type { AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 
 const INNER_TABS = [
-  { key: "overview"   as AnalyticsTab, label: "Pregled",   icon: Eye       },
-  { key: "performers" as AnalyticsTab, label: "Najbolji",  icon: Trophy    },
-  { key: "compare"    as AnalyticsTab, label: "Poređenje", icon: GitCompare },
+  { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
+  { key: "performers" as AnalyticsTab, label: "Najbolji", icon: Trophy },
+  { key: "compare" as AnalyticsTab, label: "Poređenje", icon: GitCompare },
 ];
 
 const MAIN_TABS = [
-  { key: "distribucija" as AnalyticsMainTab, label: "Trendovi",  Icon: BarChart  },
-  { key: "detalji"      as AnalyticsMainTab, label: "Detalji",   Icon: Table     },
-  { key: "izvestaji"    as AnalyticsMainTab, label: "Izveštaji", Icon: FileText  },
+  { key: "distribucija" as AnalyticsMainTab, label: "Trendovi", Icon: BarChart },
+  { key: "detalji" as AnalyticsMainTab, label: "Detalji", Icon: Table },
+  { key: "izvestaji" as AnalyticsMainTab, label: "Izveštaji", Icon: FileText },
 ] as const;
 
 
 export default function AnalyticsPage() {
-  const [subjectId, setSubjectId]             = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [activeTab, setActiveTab]             = useState<AnalyticsTab>("overview");
-  const [mainTab, setMainTab]                 = useState<AnalyticsMainTab>("distribucija");
+  const [activeTab, setActiveTab] = useState<AnalyticsTab>("overview");
+  const [mainTab, setMainTab] = useState<AnalyticsMainTab>("distribucija");
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
   const { exporting, printing, handleExportPdf, handlePrintPdf } = usePdfActions();
 
@@ -49,9 +49,9 @@ export default function AnalyticsPage() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setSessionTypeFilter(null); }, [subjectId]);
 
-  const { data: statsRaw, isLoading: loadingStats }   = useAttendanceStats(subjectId);
+  const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
-  const { data: sessions = [] }                       = useSessions(subjectId);
+  const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
 
   const [stableEnrolledCount, setStableEnrolledCount] = useState<number | null>(null);
@@ -68,8 +68,8 @@ export default function AnalyticsPage() {
     if (!statsRaw || !matrixRaw || !subjectId) return { filteredStats: null, filteredMatrix: null };
     if (!sessionTypeFilter) return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
 
-    const typedSessions    = sessions.filter((s) => s.sessionType === sessionTypeFilter);
-    const typedSessionIds  = new Set(typedSessions.map((s) => s.id));
+    const typedSessions = sessions.filter((s) => s.sessionType === sessionTypeFilter);
+    const typedSessionIds = new Set(typedSessions.map((s) => s.id));
     const typedSessionNums = new Set(typedSessions.map((s) => s.sessionNumber));
     if (typedSessionNums.size === 0) return { filteredStats: null, filteredMatrix: null };
 
@@ -111,9 +111,9 @@ export default function AnalyticsPage() {
       count: String(indexToCount.get(s.indexNumber) ?? 0),
     }));
 
-    const totalSessions    = filteredPerSession.length;
+    const totalSessions = filteredPerSession.length;
     const totalAttendances = filteredPerStudent.reduce((a, s) => a + parseInt(s.count), 0);
-    const totalStudents    = resolveTotalStudents(statsRaw.totalStudents);
+    const totalStudents = resolveTotalStudents(statsRaw.totalStudents);
 
     const filteredStatsResult = {
       ...statsRaw,
@@ -136,8 +136,8 @@ export default function AnalyticsPage() {
     return { filteredStats: filteredStatsResult, filteredMatrix: filteredMatrixResult };
   }, [statsRaw, matrixRaw, sessions, sessionTypeFilter, subjectId]);
 
-  const stats            = filteredStats;
-  const matrix           = filteredMatrix;
+  const stats = filteredStats;
+  const matrix = filteredMatrix;
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   return (
@@ -181,82 +181,9 @@ export default function AnalyticsPage() {
 
         {mainTab === "distribucija" && (
           <>
-           {subjectId && loading && (
-  <div className="space-y-5 animate-pulse">
-    {/* KPI cards row */}
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 space-y-2">
-          <div className="h-3 bg-gray-200 rounded w-24" />
-          <div className="h-7 bg-gray-200 rounded w-16" />
-          <div className="h-2 bg-gray-200 rounded w-32" />
-        </div>
-      ))}
-    </div>
-
-    {/* Type filter bar skeleton */}
-    <div className="flex gap-2">
-      <div className="h-8 bg-gray-200 rounded-full w-20" />
-      <div className="h-8 bg-gray-200 rounded-full w-24" />
-      <div className="h-8 bg-gray-200 rounded-full w-28" />
-    </div>
-
-    {/* Inner tabs skeleton (overview, compare, performers) */}
-    <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-      {[1, 2, 3].map((i) => (
-        <div key={i} className="px-4 py-1.5 rounded-lg w-24 h-8 bg-gray-200" />
-      ))}
-    </div>
-
-    {/* Content area depending on activeTab – we show a generic skeleton that looks like Overview + Compare + Performers combined */}
-    <div className="space-y-5">
-      {/* Overview content skeleton */}
-      <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-4">
-        <div className="h-4 bg-gray-200 rounded w-40" />
-        <div className="grid md:grid-cols-4 gap-3">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="space-y-2">
-              <div className="h-2 bg-gray-200 rounded w-20" />
-              <div className="h-8 bg-gray-200 rounded w-full" />
-            </div>
-          ))}
-        </div>
-        <div className="h-40 bg-gray-100 rounded-lg mt-4" />
-      </div>
-
-      {/* Compare skeleton (bar chart) */}
-      <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-3">
-        <div className="h-4 bg-gray-200 rounded w-48" />
-        <div className="flex items-end gap-2 h-40">
-          {[65, 45, 80, 30, 70, 55, 90, 40, 75, 60].map((h, i) => (
-            <div key={i} className="flex-1 bg-gray-200 rounded-t" style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
-
-      {/* Performers skeleton (top students table) */}
-      <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-gray-100">
-          <div className="h-4 bg-gray-200 rounded w-32" />
-        </div>
-        <div className="divide-y divide-gray-100">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="p-3 flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-gray-200" />
-                <div className="space-y-1">
-                  <div className="h-3 bg-gray-200 rounded w-32" />
-                  <div className="h-2 bg-gray-200 rounded w-24" />
-                </div>
-              </div>
-              <div className="h-6 w-12 bg-gray-200 rounded-full" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+            {subjectId && loading && (
+              <SkeletonAnalyticsPage />
+            )}
             {subjectId && !loading && stats && (
               <>
                 {availableSessionTypes.size > 1 && (
