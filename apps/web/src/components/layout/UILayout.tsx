@@ -8,6 +8,7 @@ import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react"
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
 import { OnboardingWizard } from "../onboarding/OnboardingWizard";
 
@@ -59,6 +60,7 @@ export default function Layout({
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <SpeedInsights />
+      <Analytics />
       {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} />}
       {showOnboarding && (
         <OnboardingWizard open={showOnboarding} onClose={() => setShowOnboarding(false)} />
