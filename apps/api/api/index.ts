@@ -8,11 +8,13 @@ import { AppDataSource } from "../src/Infrastructure/config/database";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
 import { docsHtml } from "../src/core/docs";
+import { serveStatic } from "@hono/node-server/serve-static";
 
 export const config = { runtime: "nodejs" };
 
 const app = new Hono();
 app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
+app.use('/favicon.ico', serveStatic({ path: './public/favicon.ico' }))
 
 let routersInitialized = false;
 let initPromise: Promise<void> | null = null;
