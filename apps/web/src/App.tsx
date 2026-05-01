@@ -42,9 +42,20 @@ function PageSkeleton() {
 }
 
 function HomeRedirect() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
+}
+
+// Redirects already-authenticated users away from public auth pages
+function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (isAuthenticated) {
+    return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
+  }
+  return <>{children}</>;
 }
 
 function MaintenanceGate({ children }: { children: React.ReactNode }) {
@@ -78,11 +89,11 @@ export default function App() {
     <Suspense fallback={<PageSkeleton />}>
       <MaintenanceGate>
         <Routes>
-          <Route path="/"        element={<HomeRedirect />} />
-          <Route path="/login"           element={<LoginPage />} />
-          <Route path="/register"        element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/reset-password"  element={<ResetPasswordPage />} />
+          <Route path="/" element={<HomeRedirect />} />
+          <Route path="/login"           element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
+          <Route path="/register"        element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
+          <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />
+          <Route path="/reset-password"  element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
 
           <Route
