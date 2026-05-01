@@ -156,6 +156,7 @@ export default function AnalyticsPage() {
                 onChange={setSubjectId}
                 onSubjectChange={setSelectedSubject}
                 role="assistant"
+                className="sm:w-90"
               />
               {statsRaw && selectedSubject && mainTab !== "izvestaji" && (
                 <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">

@@ -170,6 +170,7 @@ export default function SessionsPage() {
                 onChange={(id) => { setSubjectId(id); setSessionsPage(1); }}
                 onSubjectChange={(subject: Subject) => setSubjectName(subject.name)}
                 role="assistant"
+                className="sm:w-90"
               />
             </div>
           }

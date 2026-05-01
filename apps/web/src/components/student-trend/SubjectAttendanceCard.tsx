@@ -69,7 +69,7 @@ export function SubjectAttendanceCard({
   }
 
   const present = parseInt(row.count);
-  const total = stats.totalSessions;
+  const total = matrix.totalSessions;
   const absences = total - present;
   const pctVal = total > 0 ? Math.round((present / total) * 100) : 0;
   const atRisk = absences > subject.absenceThreshold;

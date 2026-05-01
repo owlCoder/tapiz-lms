@@ -46,9 +46,6 @@ export function NewSheetModal({ onClose, onCreate }: {
           />
         </div>
         <div className="flex gap-2 pt-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Odustani
-          </Button>
           <Button
             variant="primary"
             fullWidth
@@ -57,6 +54,9 @@ export function NewSheetModal({ onClose, onCreate }: {
             icon={<Plus size={14} />}
           >
             Kreiraj
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            Odustani
           </Button>
         </div>
       </div>

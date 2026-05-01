@@ -99,7 +99,7 @@ export default function ScoreSheetsPage() {
                   exportingPdf={actions.exportingPdf}
                 />
               )}
-              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-100" />
+              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-90" />
             </div>
           }
         />
