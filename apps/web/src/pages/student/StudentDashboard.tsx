@@ -23,7 +23,7 @@ import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
-const ATTENDANCE_PAGE_SIZE = 6;
+const ATTENDANCE_PAGE_SIZE = 2;
 
 export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -228,9 +228,9 @@ export default function StudentDashboard() {
                     <p className="text-sm text-center py-4">Nemate evidentiranih prisustva{sessionTypeFilter ? ` za ${sessionTypeFilter}` : ""}.</p>
                   ) : (
                     <>
-                      <div className="divide-y divide-primary-50">
+                      <div>
                         {paginatedAttendances.map((a, i) => (
-                          <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors px-1" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
+                          <div key={a.id} className="flex items-center justify-between py-2.5 transition-colors px-2 rounded-xl bg-primary-50/3 border my-2" style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${i * 30}ms` }}>
                             <div className="flex items-center gap-3">
                               <div className="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center transition-transform">
                                 <span className="text-xs font-bold text-primary-700">#{a.session.sessionNumber}</span>
