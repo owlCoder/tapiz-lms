@@ -3,9 +3,10 @@ import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
 import { Ban, Shield, Info, ArrowRight } from "../icons";
+import { Button } from "../ui/forms/Button";
 
 const ROLL_INTERVAL_MS = 30_000;  // rotate token every 30 s
-const PREFETCH_MS      =  3_000;  // start preparing new token 3 s before rotation
+const PREFETCH_MS = 3_000;  // start preparing new token 3 s before rotation
 
 interface Props {
   initial: QRGenerateResponse & { expiresAt: string };
@@ -34,17 +35,17 @@ export const RollingQRCard = memo(function RollingQRCard({
   const [isExpired, setIsExpired] = useState(initialExpired);
 
   // DOM refs
-  const timerDisplayRef  = useRef<HTMLParagraphElement>(null);
-  const headerTimerRef   = useRef<HTMLParagraphElement>(null);
-  const progressBarRef   = useRef<HTMLDivElement>(null);
-  const wrapperRef      = useRef<HTMLDivElement>(null);
-  const rollCounterRef  = useRef<HTMLSpanElement>(null);
+  const timerDisplayRef = useRef<HTMLParagraphElement>(null);
+  const headerTimerRef = useRef<HTMLParagraphElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const rollCounterRef = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
 
   // Rolling timer refs
-  const rollingIntervalRef  = useRef<ReturnType<typeof setInterval> | null>(null);
+  const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
-  const rotatingRef         = useRef(false);
+  const rotatingRef = useRef(false);
   rotatingRef.current = rotating;
 
   // isExpired as a ref so interval callbacks always see the latest value
@@ -53,7 +54,7 @@ export const RollingQRCard = memo(function RollingQRCard({
 
   // Session expiry is fixed at creation time — frozen in refs, never updated.
   // Neither token rotation nor React Query refetch may change these values.
-  const expiryTimeRef   = useRef<number>(new Date(initialRef.current.expiresAt).getTime());
+  const expiryTimeRef = useRef<number>(new Date(initialRef.current.expiresAt).getTime());
   const totalSecondsRef = useRef<number>(initialRef.current.expiresInSeconds);
 
   // ── rotate token ────────────────────────────────────────────────────────────
@@ -100,26 +101,26 @@ export const RollingQRCard = memo(function RollingQRCard({
     if (isExpiredRef.current) {
       if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
       if (timerDisplayRef.current) timerDisplayRef.current.textContent = "0:00";
-      if (progressBarRef.current)  progressBarRef.current.style.width  = "0%";
+      if (progressBarRef.current) progressBarRef.current.style.width = "0%";
       return;
     }
 
     const tick = () => {
       const remaining = Math.max(0, Math.floor((expiryTimeRef.current - Date.now()) / 1000));
-      const expired   = remaining <= 0;
+      const expired = remaining <= 0;
 
       if (timerDisplayRef.current) {
         timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        timerDisplayRef.current.className   = `font-mono font-semibold`;
+        timerDisplayRef.current.className = `font-mono font-semibold`;
       }
       if (headerTimerRef.current) {
         headerTimerRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        headerTimerRef.current.className   = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
+        headerTimerRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
       }
       if (progressBarRef.current) {
-        const total   = totalSecondsRef.current;
+        const total = totalSecondsRef.current;
         const percent = total > 0 ? (remaining / total) * 100 : 0;
-        progressBarRef.current.style.width           = `${percent}%`;
+        progressBarRef.current.style.width = `${percent}%`;
         progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
       }
 
@@ -129,8 +130,8 @@ export const RollingQRCard = memo(function RollingQRCard({
         isExpiredRef.current = true;
         setIsExpired(true);
 
-        if (wrapperRef.current)   wrapperRef.current.style.opacity = "0.4";
-        if (rollCounterRef.current)  rollCounterRef.current.textContent  = "0s";
+        if (wrapperRef.current) wrapperRef.current.style.opacity = "0.4";
+        if (rollCounterRef.current) rollCounterRef.current.textContent = "0s";
         if (rollProgressRef.current) rollProgressRef.current.style.width = "0%";
 
         // Stop rolling interval immediately
@@ -162,10 +163,10 @@ export const RollingQRCard = memo(function RollingQRCard({
         }
         return;
       }
-      const now         = Date.now();
+      const now = Date.now();
       const remainingMs = Math.max(0, nextRotationTimeRef.current - now);
       const remainingSec = Math.ceil(remainingMs / 1000);
-      if (rollCounterRef.current)  rollCounterRef.current.textContent  = `${remainingSec}s`;
+      if (rollCounterRef.current) rollCounterRef.current.textContent = `${remainingSec}s`;
       if (rollProgressRef.current) {
         const percent = (remainingMs / ROLL_INTERVAL_MS) * 100;
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
@@ -258,37 +259,31 @@ export const RollingQRCard = memo(function RollingQRCard({
 
         {/* Action buttons */}
         <div className="flex flex-row gap-3 pt-2">
-          <button
+          <Button
             onClick={handleInvalidate}
             disabled={invalidating || isExpired}
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                border border-red-300 text-red-600 bg-white hover:bg-red-50 hover:border-red-400
                disabled:opacity-40 disabled:cursor-not-allowed"
+            loading={invalidating}
+            icon={<Ban size={16} />}
           >
-            {invalidating ? (
-              <span className="w-4 h-4 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
-            ) : (
-              <Ban size={16} />
-            )}
             <span className="hidden md:block">Poništavanje QR koda</span>
             <span className="md:hidden">Invalidacija&nbsp;koda</span>
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={rotate}
             disabled={rotating || isExpired}
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
                disabled:opacity-40 disabled:cursor-not-allowed"
             title="Ručno osvježi QR kod"
+            loading={rotating}
+            icon={<ArrowRight size={16} />}
           >
-            {rotating ? (
-              <span className="w-4 h-4 rounded-full border-2 border-gray-600 border-t-transparent animate-spin" />
-            ) : (
-              <ArrowRight size={16} />
-            )}
-             <span className="hidden md:block">Rotiranje QR koda</span>
+            <span className="hidden md:block">Rotiranje QR koda</span>
             <span className="md:hidden">Rotacija&nbsp;koda</span>
-          </button>
+          </Button>
         </div>
 
         {/* Error message */}

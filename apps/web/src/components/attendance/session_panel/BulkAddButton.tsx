@@ -11,7 +11,7 @@ interface BulkAddButtonProps {
 export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps) {
   if (count === 0) return null;
   return (
-    <div className="p-2">
+    <div>
       <Button
         variant="primary"
         onClick={onAddAll}
