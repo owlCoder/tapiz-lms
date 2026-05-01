@@ -4,6 +4,19 @@ import type { Session } from "../models/sessions/Session";
 
 type MatrixRow = AttendanceMatrix["rows"][number];
 
+/**
+ * Compute present/total counts for a given set of sessions (may be filtered by type).
+ * When filteredSessions is the full list this equals matrix.totalSessions / matrixRow.totalCount.
+ */
+export function computeFilteredStats(
+  matrixRow: MatrixRow,
+  filteredSessions: Session[],
+): { present: number; total: number } {
+  const total = filteredSessions.length;
+  const present = filteredSessions.filter((s) => matrixRow.sessions[s.id]).length;
+  return { present, total };
+}
+
 export function getStudentRow(
   stats: { perStudent: { indexNumber: string | number; count: string }[] },
   indexNumber: string,

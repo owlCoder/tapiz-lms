@@ -10,7 +10,8 @@ interface Props {
 }
 
 export default function ProtectedRoute({ children, requiredRole }: Props) {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (user?.role !== requiredRole) {
     return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;

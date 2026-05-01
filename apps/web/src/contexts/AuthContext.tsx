@@ -18,22 +18,31 @@ export interface AuthContextType {
   login: (token: string, role: string, firstName: string, lastName: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
+  isLoading: boolean;
+}
+
+function initAuthState(): AuthUser | null {
+  try {
+    const token = localStorage.getItem("token");
+    const stored = localStorage.getItem("user");
+    if (token && stored) {
+      const decoded = jwtDecode<JwtClaims>(token);
+      if (decoded.exp * 1000 > Date.now()) {
+        return JSON.parse(stored) as AuthUser;
+      }
+    }
+  } catch { void 0; }
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  return null;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(() => {
-    try {
-      const token = localStorage.getItem("token");
-      const stored = localStorage.getItem("user");
-      if (token && stored) {
-        const decoded = jwtDecode<JwtClaims>(token);
-        if (decoded.exp * 1000 > Date.now()) return JSON.parse(stored) as AuthUser;
-      }
-    } catch { void 0; }
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    return null;
-  });
+  const [user, setUser] = useState<AuthUser | null>(() => initAuthState());
+  // isLoading is always false — init is synchronous via lazy useState above.
+  // It exists so consumers (HomeRedirect, ProtectedRoute) can guard
+  // against future async init without further changes.
+  const isLoading = false;
 
   const login = (token: string, role: string, firstName: string, lastName: string) => {
     const decoded = jwtDecode<JwtClaims>(token);
@@ -50,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user }}>
+    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isLoading }}>
       {children}
     </AuthContext.Provider>
   );
