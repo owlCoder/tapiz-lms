@@ -94,9 +94,6 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
         )}
 
         <div className="flex gap-2 pt-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaži
-          </Button>
           <Button
             variant="primary"
             fullWidth
@@ -105,6 +102,9 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             icon={<Check size={16} />}
           >
             Potvrdi
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            Otkaži
           </Button>
         </div>
       </div>

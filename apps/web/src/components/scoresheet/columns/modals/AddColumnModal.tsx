@@ -89,9 +89,6 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
         )}
 
         <div className="flex gap-2 pt-2">
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaži
-          </Button>
           <Button
             variant="primary"
             fullWidth
@@ -100,6 +97,9 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
             icon={<Plus size={14} />}
           >
             Dodaj
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            Otkaži
           </Button>
         </div>
       </div>
