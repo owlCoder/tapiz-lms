@@ -1,3 +1,4 @@
+-- Active: 1775978715499@@***REMOVED***@18786@defaultdb
 -- Run after 01_create.sql
 
 -- 1. Subject ordering
@@ -18,7 +19,7 @@ ALTER TABLE subjects ALTER COLUMN academic_year SET NOT NULL, ALTER COLUMN acade
 
 -- 3. Fix unique constraint (name + code + academic_year instead of code alone)
 ALTER TABLE subjects DROP CONSTRAINT IF EXISTS subjects_code_key;
-ALTER TABLE subjects ADD CONSTRAINT IF NOT EXISTS subjects_name_code_year_unique UNIQUE (name, code, academic_year);
+ALTER TABLE subjects ADD CONSTRAINT subjects_name_code_year_unique UNIQUE (name, code, academic_year);
 
 -- 4. TOTP 2FA columns
 ALTER TABLE assistants
