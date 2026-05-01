@@ -1,10 +1,21 @@
 import { Result } from "../../../../core/Result";
 import { TwoFaIdentity } from "../../../../types";
 
+export type TwoFactorMethod = "email" | "totp";
+
+export interface TotpSetupResult {
+  otpauthUrl: string;
+  secret: string;
+  recoveryCodes: string[];
+}
+
 export interface ITwoFactorService {
-  /** Send a 2FA code to email, storing the resolved identity for use in verifyCode. */
   sendCode(email: string, identity: TwoFaIdentity): Promise<Result<void>>;
+  /** Store identity in Valkey for TOTP users (no email sent). */
+  storeIdentity(email: string, identity: TwoFaIdentity): Promise<Result<void>>;
   verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>>;
-  toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean): Promise<Result<void>>;
-  get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<boolean>>;
+  toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>>;
+  get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;
+  initTotpSetup(userId: number, role: "assistant" | "student", appName?: string): Promise<Result<TotpSetupResult>>;
+  confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>>;
 }

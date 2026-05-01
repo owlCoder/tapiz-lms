@@ -3,7 +3,7 @@ export interface LoginResult {
   role?: string;
   firstName?: string;
   lastName?: string;
-
   twoFactorRequired?: boolean;
+  twoFactorMethod?: "email" | "totp";
   email?: string;
 }

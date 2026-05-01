@@ -23,8 +23,8 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   async findAllByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
       const subjects = await this.repo.find({
-        where: { assistant: { id: assistantId } },
-        order: { name: "ASC" },
+        where: { assistant: { id: assistantId }, isActive: true },
+        order: { sortOrder: "ASC", name: "ASC" },
       });
       return Ok(subjects);
     } catch {
@@ -44,6 +44,15 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   async findByCode(code: string): Promise<Result<Subject | null>> {
     try {
       const subject = await this.repo.findOneBy({ code });
+      return Ok(subject);
+    } catch {
+      return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByNameCodeYear(name: string, code: string, academicYear: string): Promise<Result<Subject | null>> {
+    try {
+      const subject = await this.repo.findOne({ where: { name, code, academicYear } });
       return Ok(subject);
     } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
@@ -81,6 +90,19 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       return Ok(subjects);
     } catch {
       return Err("Greška pri učitavanju neaktivnih predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    try {
+      await this.repo.manager.transaction(async (em) => {
+        for (let i = 0; i < orderedIds.length; i++) {
+          await em.update(Subject, { id: orderedIds[i], assistant: { id: assistantId } }, { sortOrder: i });
+        }
+      });
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri čuvanju redosleda predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

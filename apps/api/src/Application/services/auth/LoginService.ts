@@ -8,10 +8,6 @@ import { ILoginService } from "../../../Domain/services/auth/ILoginService";
 import { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
 
-/**
- * Dummy hash used for constant-time comparison when no user is found,
- * preventing timing-based email enumeration attacks.
- */
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 
 export class LoginService implements ILoginService {
@@ -32,12 +28,22 @@ export class LoginService implements ILoginService {
     if (assistant && assistant.isActive) {
       const match = await bcrypt.compare(password, assistant.passwordHash);
       if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
       if (assistant.twoFactorEnabled) {
-        // Store the resolved identity alongside the code so verify2FA
-        // doesn't need to re-query both repos.
-        await this.twoFactorService.sendCode(email, { id: assistant.id, role: "assistant" });
-        return Ok({ twoFactorRequired: true, email });
+        const method = (assistant.twoFactorMethod as "email" | "totp") ?? "email";
+
+        // Only send email OTP when method is "email".
+        // For TOTP, the code comes from the authenticator app — nothing to send.
+        if (method === "email") {
+          await this.twoFactorService.sendCode(email, { id: assistant.id, role: "assistant" });
+        } else {
+          // Store identity in Valkey so verify2FA can resolve it without re-querying DB
+          await this.twoFactorService.storeIdentity(email, { id: assistant.id, role: "assistant" });
+        }
+
+        return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
       }
+
       await this.assistantRepo.updateLastLogin(assistant.id, new Date());
       const token = this.tokenService.generateToken(assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName);
       return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
@@ -45,24 +51,30 @@ export class LoginService implements ILoginService {
 
     const student = studentResult.value;
     if (!student || !student.isActive) {
-      // No matching active user — still run a bcrypt compare to keep
-      // response time constant and prevent email enumeration via timing.
       await bcrypt.compare(password, DUMMY_HASH);
       return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
+
     const match = await bcrypt.compare(password, student.passwordHash);
     if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
     if (student.twoFactorEnabled) {
-      await this.twoFactorService.sendCode(email, { id: student.id, role: "student" });
-      return Ok({ twoFactorRequired: true, email });
+      const method = (student.twoFactorMethod as "email" | "totp") ?? "email";
+
+      if (method === "email") {
+        await this.twoFactorService.sendCode(email, { id: student.id, role: "student" });
+      } else {
+        await this.twoFactorService.storeIdentity(email, { id: student.id, role: "student" });
+      }
+
+      return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
     }
+
     const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
-    // verifyCode now returns the identity that was stored during login(),
-    // so we never need to re-query both repos here.
     const verifyResult = await this.twoFactorService.verifyCode(email, code);
     if (!verifyResult.ok) return verifyResult;
 

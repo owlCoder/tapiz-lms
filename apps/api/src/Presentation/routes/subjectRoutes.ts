@@ -20,7 +20,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     const smer = c.req.query("smer");
     const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!) : undefined;
     const search = c.req.query("search")?.trim();
-
     const result = await subjectService.getAvailableStudents(subjectId, query, { smer, enrollmentYear, search });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -32,6 +31,12 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/my/inactive", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getInactiveSubjects(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.get("/enrolled", authenticate, authorize("student", "assistant"), async (c) => {
     const result = await svc.getStudentSubjects(c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -39,11 +44,26 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const { name, code, absenceThreshold } = await c.req.json();
+    const { name, code, academicYear, absenceThreshold } = await c.req.json();
     if (!name || !code) return sendError(c, "Naziv i šifra su obavezni", 400);
-    const result = await svc.create(c.get("user").sub, { name, code, absenceThreshold });
+    const result = await svc.create(c.get("user").sub, { name, code, academicYear, absenceThreshold });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
+  });
+
+  r.patch("/reorder", authenticate, authorize("assistant"), async (c) => {
+    const { orderedIds } = await c.req.json();
+    if (!Array.isArray(orderedIds) || orderedIds.length === 0)
+      return sendError(c, "orderedIds mora biti neprazan niz", 400);
+    const result = await svc.reorder(c.get("user").sub, orderedIds);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Redosled predmeta sačuvan" });
+  });
+
+  r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.activate(c.get("user").sub, intParam(c.req.param("id")));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Predmet aktiviran" });
   });
 
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
@@ -78,9 +98,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
       return sendError(c, "studentIds mora biti neprazan niz", 400);
     const subjectId = intParam(c.req.param("id"));
     const results = await Promise.allSettled(
-      studentIds.map((id: number) => svc.enrollStudent(c.get("user").sub, subjectId, id))
+      studentIds.map((id: number) => svc.enrollStudent(c.get("user").sub, subjectId, id)),
     );
-    const enrolled = results.filter(r => r.status === "fulfilled" && (r as PromiseFulfilledResult<any>).value.ok).length;
+    const enrolled = results.filter((r) => r.status === "fulfilled" && (r as PromiseFulfilledResult<{ ok: boolean }>).value.ok).length;
     const failed = results.length - enrolled;
     return c.json({ message: `Upisano ${enrolled} studenata${failed > 0 ? `, ${failed} neuspešno` : ""}`, enrolled, failed });
   });
@@ -109,19 +129,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     const result = await svc.removeAssistant(c.get("user").sub, intParam(c.req.param("id")), intParam(c.req.param("assistantId")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent uklonjen sa predmeta" });
-  });
-
-  r.get("/my/inactive", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getInactiveSubjects(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intParam(c.req.param("id"));
-    const result = await svc.activate(c.get("user").sub, subjectId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Predmet aktiviran" });
   });
 
   return r;

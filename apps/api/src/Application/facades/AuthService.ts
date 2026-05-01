@@ -9,7 +9,7 @@ import { Result } from "../../core/Result";
 import { IAssistantSeedService } from "../../Domain/services/auth/seed/IAssistantSeedService";
 import { IAssistantAccountService } from "../../Domain/services/auth/account/IAssistantAccountService";
 import { IStudentAccountService } from "../../Domain/services/auth/account/IStudentAccountService";
-import { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
+import { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
 
 export class AuthServiceFacade implements IAuthService {
   constructor(
@@ -20,65 +20,36 @@ export class AuthServiceFacade implements IAuthService {
     private readonly seedService: IAssistantSeedService,
   ) {}
 
-  registerStudent(dto: RegisterStudentDto): Promise<Result<void>> {
-    return this.studentAccountService.register(dto);
-  }
+  registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
+  login(email: string, password: string): Promise<Result<LoginResult>> { return this.loginService.login(email, password); }
+  verify2FA(email: string, code: string): Promise<Result<LoginResult>> { return this.loginService.verify2FA(email, code); }
 
-  login(email: string, password: string): Promise<Result<LoginResult>> {
-    return this.loginService.login(email, password);
+  toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>> {
+    return this.twoFactorService.toggle2FA(userId, role, enabled, method);
   }
-
-  verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
-    return this.loginService.verify2FA(email, code);
-  }
-
-  toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean): Promise<Result<void>> {
-    return this.twoFactorService.toggle2FA(userId, role, enabled);
-  }
-
-  get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<boolean>> {
+  get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>> {
     return this.twoFactorService.get2FAStatus(userId, role);
+  }
+  initTotpSetup(userId: number, role: "assistant" | "student"): Promise<Result<TotpSetupResult>> {
+    return this.twoFactorService.initTotpSetup(userId, role);
+  }
+  confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>> {
+    return this.twoFactorService.confirmTotpSetup(userId, role, totpCode);
   }
 
   seedAssistant(email: string, password: string, firstName: string, lastName: string, secretKey: string): Promise<Result<void>> {
     return this.seedService.seedAssistant(email, password, firstName, lastName, secretKey);
   }
-
-  resetStudentPassword(studentId: number): Promise<Result<string>> {
-    return this.studentAccountService.resetPassword(studentId);
-  }
-
-  changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    return this.studentAccountService.changePassword(studentId, dto);
-  }
-
-  changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    return this.assistantAccountService.changePassword(assistantId, dto);
-  }
-
-  getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> {
-    return this.assistantAccountService.getProfile(assistantId);
-  }
-
-  deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> {
-    return this.assistantAccountService.deactivate(assistantId, password);
-  }
-
-  getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> {
-    return this.studentAccountService.getProfile(studentId);
-  }
-
-  deactivateStudent(studentId: number, password: string): Promise<Result<void>> {
-    return this.studentAccountService.deactivate(studentId, password);
-  }
-
-  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
-    return this.loginService.refreshToken(userId, role);
-  }
+  resetStudentPassword(studentId: number): Promise<Result<string>> { return this.studentAccountService.resetPassword(studentId); }
+  changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
+  changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.assistantAccountService.changePassword(assistantId, dto); }
+  getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> { return this.assistantAccountService.getProfile(assistantId); }
+  deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
+  getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
+  deactivateStudent(studentId: number, password: string): Promise<Result<void>> { return this.studentAccountService.deactivate(studentId, password); }
+  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> { return this.loginService.refreshToken(userId, role); }
 
   async requestPasswordReset(email: string): Promise<Result<void>> {
-    // Run both lookups in parallel — one will find the email, the other won't.
-    // Both are silent (return Ok silently if email not found) so running together is safe.
     await Promise.all([
       this.studentAccountService.requestPasswordReset(email),
       this.assistantAccountService.requestPasswordReset(email),
@@ -87,10 +58,8 @@ export class AuthServiceFacade implements IAuthService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    // Token sadrži role — student servis će odbiti assistant token i obrnuto.
     const studentResult = await this.studentAccountService.confirmPasswordReset(token, newPassword);
     if (studentResult.ok) return studentResult;
-    // Ako token nije za studenta, pokušaj assistant
     return this.assistantAccountService.confirmPasswordReset(token, newPassword);
   }
 }

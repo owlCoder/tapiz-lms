@@ -9,6 +9,7 @@ import { SubjectAssistant } from "./SubjectAssistant";
 
 @Entity("subjects")
 @Index("idx_subjects_assistant_active", ["assistant", "isActive"], { where: `"isActive" = TRUE` })
+@Index("idx_subjects_sort_order", ["assistant", "sortOrder"])
 export class Subject {
   @PrimaryGeneratedColumn()
   id!: number;
@@ -18,6 +19,12 @@ export class Subject {
 
   @Column({ length: 20 })
   code!: string;
+
+  @Column({ name: "academic_year", length: 9, default: "" })
+  academicYear!: string;
+
+  @Column({ name: "sort_order", default: 0 })
+  sortOrder!: number;
 
   @Column({ default: 5 })
   absenceThreshold!: number;

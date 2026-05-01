@@ -1,6 +1,7 @@
 import { DataSource } from "typeorm";
 import * as di from "./imports";
 import type { Hono } from "hono";
+import { startAttendanceFlushWorker } from "../cache/attendanceBuffer";
 
 export interface AppRouters {
   auth: Hono;
@@ -49,7 +50,6 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const accessHelper = new di.AccessHelper(subjectAssistantRepo);
 
   // ── Application: auth ───────────────────────────────────────────────────────
-  // TwoFactorService now uses Valkey for code storage (no DB twofa_codes writes)
   const tokenService            = new di.TokenService(studentRepo, assistantRepo);
   const twoFactorService        = new di.TwoFactorService(studentRepo, assistantRepo, emailService);
   const studentAccountService   = new di.StudentAccountService(studentRepo, emailService);
@@ -72,9 +72,9 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const studentBaseService = new di.StudentBaseService(studentRepo);
   const studentService     = new di.StudentServiceFacade(studentBaseService);
 
-  // ── Application: subject (cache-aware) ──────────────────────────────────────
-  const subjectBaseService      = new di.SubjectBaseService(subjectBaseRepo, assistantRepo, subjectAssistantRepo);
-  const subjectAssistantService = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
+  // ── Application: subject ────────────────────────────────────────────────────
+  const subjectBaseService       = new di.SubjectBaseService(subjectBaseRepo, assistantRepo, subjectAssistantRepo);
+  const subjectAssistantService  = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
   const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo);
   const subjectService = new di.SubjectServiceFacade(
     subjectBaseService,
@@ -90,6 +90,11 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);
   const attendanceService      = new di.AttendanceServiceFacade(attendanceCoreService, attendanceStatsService);
 
+  // ── Application: session (now receives subjectEnrollmentRepo for warm cache) ─
+  const sessionService = new di.SessionService(
+    sessionRepo, subjectBaseRepo, subjectAssistantRepo, subjectEnrollmentRepo,
+  );
+
   // ── Application: form ───────────────────────────────────────────────────────
   const formBaseService     = new di.FormBaseService(formBaseRepo);
   const formResponseService = new di.FormResponseService(formResponseRepo);
@@ -100,7 +105,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const notificationBaseService = new di.NotificationBaseService(notificationRepo);
   const notificationService     = new di.NotificationServiceFacade(notificationBaseService);
 
-  // ── Application: score sheet (cache-aware student query) ────────────────────
+  // ── Application: score sheet ─────────────────────────────────────────────────
   const sheetService        = new di.SheetService(sheetBaseRepo, subjectBaseRepo, assistantRepo, accessHelper, cellRepo, columnRepo, rowRepo);
   const columnService       = new di.ColumnService(columnRepo, sheetBaseRepo, accessHelper);
   const rowService          = new di.RowService(rowRepo, sheetBaseRepo, accessHelper);
@@ -115,15 +120,17 @@ export function buildContainer(dataSource: DataSource): AppRouters {
 
   // ── Application: other ──────────────────────────────────────────────────────
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);
-  const sessionService      = new di.SessionService(sessionRepo, subjectBaseRepo, subjectAssistantRepo);
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
   const maintenanceService  = new di.MaintenanceService();
+
+  // ── Start attendance flush worker ────────────────────────────────────────────
+  startAttendanceFlushWorker(dataSource);
 
   // ── Presentation: routers ───────────────────────────────────────────────────
   return {
     auth:           di.createAuthRouter(authService),
     attendance:     di.createAttendanceRouter(attendanceService),
-    assistant:      di.createAssistantRouter(assistantService),   // ← facade, not raw repo
+    assistant:      di.createAssistantRouter(assistantService),
     form:           di.createFormRouter(formService),
     notification:   di.createNotificationRouter(notificationService),
     report:         di.createReportRouter(reportService),

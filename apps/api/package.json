@@ -20,7 +20,8 @@
     "pg": "^8.20.0",
     "qrcode": "^1.5.4",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.28"
+    "typeorm": "^0.3.28",
+    "otpauth": "^9.3.6"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",

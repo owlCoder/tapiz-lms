@@ -1,14 +1,35 @@
+import * as bcrypt from "bcryptjs";
+import * as crypto from "crypto";
 import { StatusByCode, ErrorCode } from "../../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../../core/Result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import { ITwoFactorService } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
+import {
+  ITwoFactorService, TotpSetupResult, TwoFactorMethod,
+} from "../../../../Domain/services/auth/twofa/ITwoFactorService";
 import { generateCode } from "../../../../helpers/twofa/GenerateSixDigitCodeHelper";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { TwoFaEntry, TwoFaIdentity } from "../../../../types";
 
-const TWO_FA_TTL = 15 * 60; // 15 minutes in seconds
+const TWO_FA_TTL    = 15 * 60;   // 15 min — email OTP + TOTP identity window
+const TOTP_SETUP_TTL = 10 * 60;  // 10 min — TOTP setup confirmation window
+const RECOVERY_CODE_COUNT = 8;
+const BCRYPT_ROUNDS = 10;
+
+async function getTOTP(secret: string): Promise<{ validate: (opts: { token: string; window: number }) => number | null }> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const OTPAuth = await import("otpauth") as any;
+  return new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secret), digits: 6, period: 30 });
+}
+
+async function generateTOTPSetup(email: string, appName: string): Promise<{ otpauthUrl: string; base32: string }> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const OTPAuth = await import("otpauth") as any;
+  const secret = new OTPAuth.Secret({ size: 20 });
+  const totp = new OTPAuth.TOTP({ issuer: appName, label: email, algorithm: "SHA1", digits: 6, period: 30, secret });
+  return { otpauthUrl: totp.toString(), base32: secret.base32 };
+}
 
 export class TwoFactorService implements ITwoFactorService {
   constructor(
@@ -16,6 +37,8 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
   ) {}
+
+  // ── Email OTP send ────────────────────────────────────────────────────────
 
   async sendCode(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
     const code = generateCode();
@@ -25,57 +48,231 @@ export class TwoFactorService implements ITwoFactorService {
     } catch {
       return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
+    try { await this.emailService.send2FACode(email, code); } catch { /* fire-and-forget */ }
+    return Ok(undefined);
+  }
+
+  // ── TOTP identity store (no email) ────────────────────────────────────────
+  // For TOTP users: we store the identity in Valkey under the same key pattern
+  // so verify2FA can resolve the user without re-querying the DB.
+  // We do NOT store a code — the code is validated against the TOTP secret instead.
+
+  async storeIdentity(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
+    // Use a sentinel code that can never match a real 6-digit OTP so the email
+    // OTP branch in verifyCode always misses and falls through to TOTP validation.
+    const entry: TwoFaEntry = { code: "__totp__", id: identity.id, role: identity.role };
     try {
-      await this.emailService.send2FACode(email, code);
+      await getValkeyClient().setex(`2fa:${email}`, TWO_FA_TTL, JSON.stringify(entry));
     } catch {
-      // fire-and-forget — email failure doesn't block the response
+      return Err("Greška pri čuvanju identiteta", StatusByCode[ErrorCode.INTERNAL]);
     }
     return Ok(undefined);
   }
 
+  // ── Code verification ─────────────────────────────────────────────────────
+
   async verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
+    let cachedEntry: TwoFaEntry | null = null;
     try {
       const raw = await getValkeyClient().get(`2fa:${email}`);
-      if (!raw) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
-
-      const entry: TwoFaEntry = JSON.parse(raw);
-      if (entry.code !== code) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
-
-      await getValkeyClient().del(`2fa:${email}`);
-      // Return the identity so LoginService.verify2FA can skip the double-fetch
-      return Ok({ id: entry.id, role: entry.role });
+      if (raw) cachedEntry = JSON.parse(raw);
     } catch {
       return Err("Greška pri proveri 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
+
+    // ── Email OTP path ────────────────────────────────────────────────────
+    // Only accept as email OTP if the stored code is a real 6-digit number
+    // (not the TOTP sentinel "__totp__").
+    if (cachedEntry && cachedEntry.code !== "__totp__") {
+      if (cachedEntry.code !== code)
+        return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      await getValkeyClient().del(`2fa:${email}`);
+      return Ok({ id: cachedEntry.id, role: cachedEntry.role });
+    }
+
+    // ── TOTP / recovery code path ─────────────────────────────────────────
+    // Identity is already in Valkey (storeIdentity was called in login).
+    // Validate the code against the user's totpSecret.
+    if (cachedEntry && cachedEntry.code === "__totp__") {
+      const identity = { id: cachedEntry.id, role: cachedEntry.role };
+      const totpResult = await this._verifyTotpCode(identity, code);
+      if (totpResult === "ok") {
+        await getValkeyClient().del(`2fa:${email}`);
+        return Ok(identity);
+      }
+      if (totpResult === "invalid")
+        return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      // totpResult === "no_secret" — fall through to DB lookup as last resort
+    }
+
+    // ── Fallback: no Valkey entry (e.g. expired) — try DB ─────────────────
+    return this._verifyTotpOrRecoveryFromDB(email, code);
   }
 
-  async toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean): Promise<Result<void>> {
-    if (role === "assistant") {
-      const assistantResult = await this.assistantRepo.findById(userId);
-      if (!assistantResult.ok) return assistantResult;
-      const assistant = assistantResult.value;
-      assistant.twoFactorEnabled = enabled;
-      const updateResult = await this.assistantRepo.update(assistant);
-      if (!updateResult.ok) return updateResult;
-      return Ok(undefined);
+  private async _verifyTotpCode(
+    identity: TwoFaIdentity,
+    code: string,
+  ): Promise<"ok" | "invalid" | "no_secret"> {
+    let totpSecret: string | null = null;
+    let totpRecoveryCodes: string | null = null;
+
+    if (identity.role === "assistant") {
+      const r = await this.assistantRepo.findById(identity.id);
+      if (!r.ok || !r.value) return "no_secret";
+      totpSecret = r.value.totpSecret;
+      totpRecoveryCodes = r.value.totpRecoveryCodes;
+    } else {
+      const r = await this.studentRepo.findByIdFull(identity.id);
+      if (!r.ok || !r.value) return "no_secret";
+      totpSecret = r.value.totpSecret;
+      totpRecoveryCodes = r.value.totpRecoveryCodes;
     }
-    const studentResult = await this.studentRepo.findByIdFull(userId);
-    if (!studentResult.ok) return studentResult;
-    const student = studentResult.value;
-    student.twoFactorEnabled = enabled;
-    const updateResult = await this.studentRepo.update(student);
-    if (!updateResult.ok) return updateResult;
-    return Ok(undefined);
+
+    // Try TOTP
+    if (totpSecret) {
+      try {
+        const totp = await getTOTP(totpSecret);
+        const delta = totp.validate({ token: code, window: 1 });
+        if (delta !== null) return "ok";
+      } catch { /* otpauth not available */ }
+    }
+
+    // Try recovery codes
+    if (totpRecoveryCodes) {
+      const hashed: string[] = JSON.parse(totpRecoveryCodes);
+      for (let i = 0; i < hashed.length; i++) {
+        const match = await bcrypt.compare(code, hashed[i]);
+        if (match) {
+          hashed.splice(i, 1);
+          // Burn used recovery code
+          if (identity.role === "assistant") {
+            const r = await this.assistantRepo.findById(identity.id);
+            if (r.ok && r.value) {
+              r.value.totpRecoveryCodes = JSON.stringify(hashed);
+              await this.assistantRepo.update(r.value).catch(() => {});
+            }
+          } else {
+            const r = await this.studentRepo.findByIdFull(identity.id);
+            if (r.ok && r.value) {
+              r.value.totpRecoveryCodes = JSON.stringify(hashed);
+              await this.studentRepo.update(r.value).catch(() => {});
+            }
+          }
+          return "ok";
+        }
+      }
+    }
+
+    return totpSecret || totpRecoveryCodes ? "invalid" : "no_secret";
   }
 
-  async get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<boolean>> {
+  // Fallback when Valkey entry is gone (expired TTL) — look up user by email
+  private async _verifyTotpOrRecoveryFromDB(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
+    const [aResult, sResult] = await Promise.all([
+      this.assistantRepo.findByEmail(email).catch(() => null),
+      this.studentRepo.findByEmail(email).catch(() => null),
+    ]);
+    const assistant = aResult?.ok ? aResult.value : null;
+    const student   = sResult?.ok ? sResult.value : null;
+    const user      = assistant ?? student;
+    if (!user) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    const role: "assistant" | "student" = assistant ? "assistant" : "student";
+
+    const result = await this._verifyTotpCode({ id: user.id, role }, code);
+    if (result === "ok") return Ok({ id: user.id, role });
+    return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+  }
+
+  // ── toggle / status ───────────────────────────────────────────────────────
+
+  async toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method: TwoFactorMethod = "email"): Promise<Result<void>> {
     if (role === "assistant") {
-      const result = await this.assistantRepo.findById(userId);
-      if (!result.ok) return result;
-      return Ok(result.value.twoFactorEnabled);
+      const r = await this.assistantRepo.findById(userId);
+      if (!r.ok) return r;
+      r.value.twoFactorEnabled = enabled;
+      r.value.twoFactorMethod  = enabled ? method : "email";
+      if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
+      const upd = await this.assistantRepo.update(r.value);
+      return upd.ok ? Ok(undefined) : upd;
     }
-    const result = await this.studentRepo.findByIdFull(userId);
-    if (!result.ok) return result;
-    return Ok(result.value.twoFactorEnabled);
+    const r = await this.studentRepo.findByIdFull(userId);
+    if (!r.ok) return r;
+    r.value.twoFactorEnabled = enabled;
+    r.value.twoFactorMethod  = enabled ? method : "email";
+    if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
+    const upd = await this.studentRepo.update(r.value);
+    return upd.ok ? Ok(undefined) : upd;
+  }
+
+  async get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>> {
+    if (role === "assistant") {
+      const r = await this.assistantRepo.findById(userId);
+      if (!r.ok) return r;
+      return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
+    }
+    const r = await this.studentRepo.findByIdFull(userId);
+    if (!r.ok) return r;
+    return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
+  }
+
+  // ── TOTP setup ────────────────────────────────────────────────────────────
+
+  async initTotpSetup(userId: number, role: "assistant" | "student", appName = "Tapiz"): Promise<Result<TotpSetupResult>> {
+    let email = "";
+    if (role === "assistant") {
+      const r = await this.assistantRepo.findById(userId);
+      if (!r.ok) return r;
+      email = r.value.email;
+    } else {
+      const r = await this.studentRepo.findByIdFull(userId);
+      if (!r.ok) return r;
+      email = r.value.email;
+    }
+    const { otpauthUrl, base32 } = await generateTOTPSetup(email, appName);
+    const plainCodes = Array.from({ length: RECOVERY_CODE_COUNT }, () =>
+      crypto.randomBytes(5).toString("hex").toUpperCase()
+    );
+    await getValkeyClient().setex(
+      `totp-setup:${role}:${userId}`,
+      TOTP_SETUP_TTL,
+      JSON.stringify({ secret: base32, plainCodes }),
+    );
+    return Ok({ otpauthUrl, secret: base32, recoveryCodes: plainCodes });
+  }
+
+  async confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>> {
+    const raw = await getValkeyClient().get(`totp-setup:${role}:${userId}`);
+    if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+    const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
+    const totp = await getTOTP(secret);
+    const delta = totp.validate({ token: totpCode, window: 1 });
+    if (delta === null)
+      return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+    const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
+
+    if (role === "assistant") {
+      const r = await this.assistantRepo.findById(userId);
+      if (!r.ok) return r;
+      r.value.twoFactorEnabled    = true;
+      r.value.twoFactorMethod     = "totp";
+      r.value.totpSecret          = secret;
+      r.value.totpRecoveryCodes   = JSON.stringify(hashedCodes);
+      const upd = await this.assistantRepo.update(r.value);
+      if (!upd.ok) return upd;
+    } else {
+      const r = await this.studentRepo.findByIdFull(userId);
+      if (!r.ok) return r;
+      r.value.twoFactorEnabled    = true;
+      r.value.twoFactorMethod     = "totp";
+      r.value.totpSecret          = secret;
+      r.value.totpRecoveryCodes   = JSON.stringify(hashedCodes);
+      const upd = await this.studentRepo.update(r.value);
+      if (!upd.ok) return upd;
+    }
+
+    await getValkeyClient().del(`totp-setup:${role}:${userId}`);
+    return Ok(plainCodes);
   }
 }

@@ -15,62 +15,26 @@ export class SubjectServiceFacade implements ISubjectService {
     private readonly baseService: ISubjectBaseService,
     private readonly assistantService: ISubjectAssistantService,
     private readonly enrollmentService: ISubjectEnrollmentService,
-  ) { }
+  ) {}
 
-  // Core
-  async getAll(): Promise<Result<Subject[]>> {
-    return this.baseService.getAll();
-  }
-  async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
-    return this.baseService.getByAssistant(assistantId);
-  }
-  async getById(id: number): Promise<Result<Subject>> {
-    return this.baseService.getById(id);
-  }
-  async create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> {
-    return this.baseService.create(assistantId, dto);
-  }
-  async update(assistantId: number, subjectId: number, dto: Partial<CreateSubjectDto>): Promise<Result<Subject>> {
-    return this.baseService.update(assistantId, subjectId, dto);
-  }
-  async deactivate(assistantId: number, subjectId: number): Promise<Result<void>> {
-    return this.baseService.deactivate(assistantId, subjectId);
-  }
-  async activate(assistantId: number, subjectId: number): Promise<Result<void>> {
-    return this.baseService.activate(assistantId, subjectId);
-  }
-  async getInactiveSubjects(assistantId: number): Promise<Result<Subject[]>> {
-    return this.baseService.getInactiveSubjects(assistantId);
-  }
+  getAll(): Promise<Result<Subject[]>> { return this.baseService.getAll(); }
+  getByAssistant(assistantId: number): Promise<Result<Subject[]>> { return this.baseService.getByAssistant(assistantId); }
+  getById(id: number): Promise<Result<Subject>> { return this.baseService.getById(id); }
+  create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> { return this.baseService.create(assistantId, dto); }
+  update(assistantId: number, subjectId: number, dto: Partial<CreateSubjectDto>): Promise<Result<Subject>> { return this.baseService.update(assistantId, subjectId, dto); }
+  deactivate(assistantId: number, subjectId: number): Promise<Result<void>> { return this.baseService.deactivate(assistantId, subjectId); }
+  activate(assistantId: number, subjectId: number): Promise<Result<void>> { return this.baseService.activate(assistantId, subjectId); }
+  getInactiveSubjects(assistantId: number): Promise<Result<Subject[]>> { return this.baseService.getInactiveSubjects(assistantId); }
+  reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.baseService.reorder(assistantId, orderedIds); }
 
-  // Assistant management
-  async getMySubjects(assistantId: number): Promise<Result<Subject[]>> {
-    return this.assistantService.getMySubjects(assistantId);
-  }
-  async getSubjectAssistants(assistantId: number, subjectId: number): Promise<Result<SubjectAssistantDto[]>> {
-    return this.assistantService.getSubjectAssistants(assistantId, subjectId);
-  }
-  async addAssistant(ownerId: number, subjectId: number, assistantId: number): Promise<Result<void>> {
-    return this.assistantService.addAssistant(ownerId, subjectId, assistantId);
-  }
-  async removeAssistant(ownerId: number, subjectId: number, targetAssistantId: number): Promise<Result<void>> {
-    return this.assistantService.removeAssistant(ownerId, subjectId, targetAssistantId);
-  }
+  getMySubjects(assistantId: number): Promise<Result<Subject[]>> { return this.assistantService.getMySubjects(assistantId); }
+  getSubjectAssistants(assistantId: number, subjectId: number): Promise<Result<SubjectAssistantDto[]>> { return this.assistantService.getSubjectAssistants(assistantId, subjectId); }
+  addAssistant(ownerId: number, subjectId: number, assistantId: number): Promise<Result<void>> { return this.assistantService.addAssistant(ownerId, subjectId, assistantId); }
+  removeAssistant(ownerId: number, subjectId: number, targetAssistantId: number): Promise<Result<void>> { return this.assistantService.removeAssistant(ownerId, subjectId, targetAssistantId); }
 
-  // Enrollment
-  async getStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
-    return this.enrollmentService.getStudentSubjects(studentId);
-  }
-  async getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
-    return this.enrollmentService.getSubjectStudents(subjectId);
-  }
-  getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string; }): Promise<Result<PageResult<Student>>> {
-    return this.enrollmentService.getAvailableStudents(subjectId, query, filters);
-  }
-  async enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
-    return this.enrollmentService.enrollStudent(assistantId, subjectId, studentId);
-  }
-  async unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
-    return this.enrollmentService.unenrollStudent(assistantId, subjectId, studentId);
-  }
+  getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentService.getStudentSubjects(studentId); }
+  getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentService.getSubjectStudents(subjectId); }
+  getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> { return this.enrollmentService.getAvailableStudents(subjectId, query, filters); }
+  enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.enrollStudent(assistantId, subjectId, studentId); }
+  unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.unenrollStudent(assistantId, subjectId, studentId); }
 }

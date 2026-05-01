@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import type { IAuthService } from "../../Domain/services/facades/IAuthService";
+import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 
@@ -38,16 +39,34 @@ export function createAuthRouter(authService: IAuthService): Hono {
     const user = c.get("user");
     const result = await svc.get2FAStatus(user.sub, user.role as "assistant" | "student");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ enabled: result.value });
+    return c.json(result.value);
   });
 
   r.post("/toggle-2fa", authenticate, async (c) => {
-    const { enabled } = await c.req.json();
+    const { enabled, method } = await c.req.json();
     if (typeof enabled !== "boolean") return sendError(c, "enabled mora biti boolean", 400);
     const user = c.get("user");
-    const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled);
+    const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled, method as TwoFactorMethod | undefined);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
+  });
+
+  // TOTP setup — step 1: get QR code + secret
+  r.post("/2fa/totp/init", authenticate, async (c) => {
+    const user = c.get("user");
+    const result = await svc.initTotpSetup(user.sub, user.role as "assistant" | "student");
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // TOTP setup — step 2: verify first code and persist secret + recovery codes
+  r.post("/2fa/totp/confirm", authenticate, async (c) => {
+    const { totpCode } = await c.req.json();
+    if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
+    const user = c.get("user");
+    const result = await svc.confirmTotpSetup(user.sub, user.role as "assistant" | "student", totpCode);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
   });
 
   r.post("/seed-assistant", async (c) => {
@@ -120,7 +139,6 @@ export function createAuthRouter(authService: IAuthService): Hono {
     const { email } = await c.req.json();
     if (!email) return sendError(c, "Email je obavezan", 400);
     await svc.requestPasswordReset(email);
-    // Uvek vrati 200 — ne otkrivamo da li email postoji
     return c.json({ message: "Ako email postoji, link za reset je poslat" });
   });
 

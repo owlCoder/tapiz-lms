@@ -37,6 +37,15 @@ export class Student {
   @Column({ default: false })
   twoFactorEnabled!: boolean;
 
+  @Column({ name: "twoFactorMethod", length: 10, default: "email" })
+  twoFactorMethod!: string;
+
+  @Column({ name: "totpSecret", type: "text", nullable: true, default: null })
+  totpSecret!: string | null;
+
+  @Column({ name: "totpRecoveryCodes", type: "text", nullable: true, default: null })
+  totpRecoveryCodes!: string | null;
+
   @CreateDateColumn()
   createdAt!: Date;
 

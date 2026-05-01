@@ -7,8 +7,15 @@ import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
+import { getCurrentAcademicYear } from "../../../helpers/academicYear";
 
-const SUBJECT_TTL = 60; // seconds
+const SUBJECT_TTL = 60;
+
+function isValidAcademicYear(value: string): boolean {
+  const match = value.match(/^(\d{4})\/(\d{4})$/);
+  if (!match) return false;
+  return parseInt(match[2]) === parseInt(match[1]) + 1;
+}
 
 export class SubjectBaseService implements ISubjectBaseService {
   constructor(
@@ -19,7 +26,7 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async getAll(): Promise<Result<Subject[]>> {
     const data = await getOrSet("subjects:all", SUBJECT_TTL, () =>
-      this.subjectRepo.findAll().then(r => { if (!r.ok) throw new Error(r.error); return r.value; })
+      this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAll();
@@ -34,7 +41,7 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     const data = await getOrSet(`subjects:assistant:${assistantId}`, SUBJECT_TTL, () =>
-      this.subjectRepo.findAllByAssistant(assistantId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; })
+      this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAllByAssistant(assistantId);
@@ -43,15 +50,31 @@ export class SubjectBaseService implements ISubjectBaseService {
   async create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> {
     if (!dto.name?.trim() || !dto.code?.trim())
       return Err("Naziv i šifra predmeta su obavezni", StatusByCode[ErrorCode.VALIDATION]);
-    const existingResult = await this.subjectRepo.findByCode(dto.code.trim().toUpperCase());
+
+    const academicYear = dto.academicYear?.trim() || getCurrentAcademicYear();
+    if (!isValidAcademicYear(academicYear))
+      return Err("Akademska godina mora biti u formatu 20YY/20YY (npr. 2024/2025)", StatusByCode[ErrorCode.VALIDATION]);
+
+    const name = dto.name.trim();
+    const code = dto.code.trim().toUpperCase();
+
+    const existingResult = await this.subjectRepo.findByNameCodeYear(name, code, academicYear);
     if (!existingResult.ok) return existingResult;
-    if (existingResult.value) return Err("Predmet sa tom šifrom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+    if (existingResult.value)
+      return Err("Predmet sa istim nazivom, šifrom i akademskom godinom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
+
+    const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
+    const nextOrder = allResult.ok ? allResult.value.length : 0;
+
     const saveResult = await this.subjectRepo.save({
-      name: dto.name.trim(),
-      code: dto.code.trim().toUpperCase(),
+      name,
+      code,
+      academicYear,
       absenceThreshold: dto.absenceThreshold ?? 30,
+      sortOrder: nextOrder,
       assistant: assistantResult.value,
     });
     if (!saveResult.ok) return saveResult;
@@ -67,14 +90,46 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
-    if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!accessResult.ok || !accessResult.value)
+      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    if (dto.name) subject.name = dto.name.trim();
-    if (dto.code) subject.code = dto.code.trim().toUpperCase();
+    const newName = dto.name?.trim() ?? subject.name;
+    const newCode = dto.code?.trim().toUpperCase() ?? subject.code;
+    const newYear = dto.academicYear?.trim() ?? subject.academicYear;
+
+    if (dto.academicYear && !isValidAcademicYear(newYear))
+      return Err("Akademska godina mora biti u formatu 20YY/20YY", StatusByCode[ErrorCode.VALIDATION]);
+
+    const keyChanged = newName !== subject.name || newCode !== subject.code || newYear !== subject.academicYear;
+    if (keyChanged) {
+      const existingResult = await this.subjectRepo.findByNameCodeYear(newName, newCode, newYear);
+      if (!existingResult.ok) return existingResult;
+      if (existingResult.value && existingResult.value.id !== subjectId)
+        return Err("Predmet sa istim nazivom, šifrom i akademskom godinom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+    }
+
+    subject.name = newName;
+    subject.code = newCode;
+    subject.academicYear = newYear;
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
     const updateResult = await this.subjectRepo.update(subject);
     if (updateResult.ok) await invalidatePattern("subjects:*");
     return updateResult;
+  }
+
+  async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    if (!Array.isArray(orderedIds) || orderedIds.length === 0)
+      return Err("Lista predmeta je prazna", StatusByCode[ErrorCode.VALIDATION]);
+
+    const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
+    if (!allResult.ok) return allResult;
+    const ownedIds = new Set(allResult.value.map((s) => s.id));
+    if (!orderedIds.every((id) => ownedIds.has(id)))
+      return Err("Jedan ili više predmeta ne pripada vašem nalogu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    const result = await this.subjectRepo.reorder(assistantId, orderedIds);
+    if (result.ok) await invalidatePattern("subjects:*");
+    return result;
   }
 
   async deactivate(assistantId: number, subjectId: number): Promise<Result<void>> {
@@ -95,12 +150,9 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
-
     if (subject.isActive) return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
-
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;

@@ -8,6 +8,7 @@ import { AppDataSource } from "../src/Infrastructure/config/database";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
 import { docsHtml } from "../src/core/docs";
+import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
 
 export const config = { runtime: "nodejs" };
 
@@ -18,12 +19,8 @@ let routersInitialized = false;
 let initPromise: Promise<void> | null = null;
 
 function ensureDbAndRouters(): Promise<void> {
-  // Hot path: already up, do nothing
-  if (routersInitialized && AppDataSource.isInitialized) {
-    return Promise.resolve();
-  }
+  if (routersInitialized && AppDataSource.isInitialized) return Promise.resolve();
 
-  // Deduplicate concurrent cold-start calls
   if (!initPromise) {
     initPromise = (async () => {
       try {
@@ -32,7 +29,6 @@ function ensureDbAndRouters(): Promise<void> {
           await AppDataSource.initialize();
           console.log("[DB] Connected");
         }
-
         if (!routersInitialized) {
           const routers = buildContainer(AppDataSource);
           app.route("/api/auth",          routers.auth);
@@ -48,30 +44,25 @@ function ensureDbAndRouters(): Promise<void> {
           app.route("/api/versions",      routers.versionHistory);
           app.route("/api/health",        routers.health);
           app.route("/api/maintenance",   routers.maintenance);
-          app.get("/",          (c) => c.html(docsHtml));
-          app.get("/api/docs",  (c) => c.html(docsHtml));
-          
+          app.get("/",         (c) => c.html(docsHtml));
+          app.get("/api/docs", (c) => c.html(docsHtml));
           app.onError(errorHandler);
           routersInitialized = true;
         }
       } catch (err) {
-        // Allow retry on next request
         initPromise = null;
         throw err;
       }
     })();
   }
-
   return initPromise;
 }
 
-// Main handler
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     await ensureDbAndRouters();
   } catch (err) {
     console.error("[DB] Init failed:", err);
-    // Reset so the next request tries again (e.g. transient Aiven timeout)
     routersInitialized = false;
     res.writeHead(503, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ message: "Servis privremeno nedostupan" }));
@@ -80,12 +71,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   return bridge(req, res);
 }
 
-// Graceful shutdown
 process.on("SIGTERM", async () => {
+  console.log("[SIGTERM] Flushing attendance buffer...");
+  await stopAttendanceFlushWorker(AppDataSource).catch(console.error);
   if (AppDataSource.isInitialized) await AppDataSource.destroy();
+  console.log("[SIGTERM] Shutdown complete");
 });
 
-// Bridge za Vercel
 async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const proto = (req.headers["x-forwarded-proto"] as string) ?? "https";
   const host = req.headers.host ?? "localhost";
@@ -101,11 +93,8 @@ async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers)) {
     if (value === undefined) continue;
-    if (Array.isArray(value)) {
-      value.forEach((v) => headers.append(key, v));
-    } else {
-      headers.set(key, value);
-    }
+    if (Array.isArray(value)) value.forEach((v) => headers.append(key, v));
+    else headers.set(key, value);
   }
 
   const method = req.method ?? "GET";

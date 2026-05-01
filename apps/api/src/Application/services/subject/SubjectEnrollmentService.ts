@@ -8,13 +8,14 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { PageQuery, PageResult } from "../../../core/pagination";
 import { Student } from "../../../Domain/models/Student";
+import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   constructor(
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
-) {}
+  ) {}
 
   async getStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
     return this.subjectEnrollmentRepo.findStudentSubjects(studentId);
@@ -24,8 +25,8 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     return this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
   }
 
-  async getAvailableStudents( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>> { 
-    return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters); 
+  async getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> {
+    return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters);
   }
 
   async enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
@@ -36,6 +37,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
+    addEnrolledStudent(studentId, subjectId).catch(() => {});
     return Ok(undefined);
   }
 
@@ -45,6 +47,9 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
+    const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
+    if (!result.ok) return result;
+    removeEnrolledStudent(studentId, subjectId).catch(() => {});
+    return Ok(undefined);
   }
 }
