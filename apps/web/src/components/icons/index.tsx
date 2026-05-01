@@ -39,6 +39,8 @@ export {
   UserCheck,
   Hash,
   LogOut,
+  TwoFAIcon,
+  FingerprintIcon
 } from "./AuthIcons";
 
 export {

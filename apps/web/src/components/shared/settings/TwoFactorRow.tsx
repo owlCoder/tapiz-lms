@@ -2,8 +2,9 @@
 import { useState, useEffect } from "react";
 import { authService } from "../../../services/authService";
 import { SRow, ErrBanner } from "./SettingsSection";
-import { CheckCircle, ChevronRight, Shield } from "../../icons";
+import { CheckCircle, Shield, FingerprintIcon, TwoFAIcon } from "../../icons";
 import TotpSetupWizard from "../../auth/TotpSetupWizard";
+import { Button } from "../../ui/forms/Button";
 
 type View = "row" | "totp-setup";
 
@@ -122,13 +123,14 @@ export function TwoFactorRow() {
       {enabled && method === "email" && (
         <>
           {" "}
-          <button
-            onClick={(e) => { e.stopPropagation(); startTotpSetup(); }}
+          <Button
+          variant="secondary"
+            onClick={() => { startTotpSetup(); }}
             disabled={loading}
-            className="inline-flex items-center gap-1 mt-2 text-emerald-600 font-medium text-xs hover:cursor-pointer transition-colors"
+            className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors"
           >
-            Podesite autentifikator aplikaciju <ChevronRight size={14} />
-          </button>
+            <TwoFAIcon size={16} /> Podesite autentifikator
+          </Button>
         </>
       )}
       {enabled && method === "totp" && (
@@ -150,7 +152,7 @@ export function TwoFactorRow() {
   return (
     <>
       <SRow
-        icon={<Shield />}
+        icon={<FingerprintIcon size={18} />}
         label="Dvofaktorska autentifikacija"
         desc={desc}
         right={toggleEl}

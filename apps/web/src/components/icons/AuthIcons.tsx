@@ -14,6 +14,52 @@ export const LockIcon = ({ size = 16, className, style }: IconProps) => (
   </svg>
 );
 
+export const TwoFAIcon = ({ size = 16, className, style }: IconProps) => (
+  <svg
+    {...base(null, size, style)}
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    {/* Smartphone */}
+    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+    {/* Key overlay */}
+    <circle cx="10" cy="10" r="1.5" />
+    <line x1="11" y1="10" x2="16" y2="10" />
+    <line x1="13" y1="7.5" x2="13" y2="6" />
+    <line x1="15" y1="8.5" x2="15" y2="7.5" />
+  </svg>
+);
+
+export const FingerprintIcon = ({ size = 20, className, style }: IconProps) => (
+  <svg
+    {...base(null, size, style)}
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+    <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+    <path d="M2 12a10 10 0 0 1 18-6" />
+    <path d="M2 16h.01" />
+    <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+    <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+    <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+  </svg>
+);
+
 export const Eye = ({ size = 16, className, style }: IconProps) => (
   <svg {...base(null, size, style)} className={className}>
     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
