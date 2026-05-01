@@ -18,7 +18,7 @@ export function AppearanceSection() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <Card>
+    <Card className="animate-fade-in-up">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
         Tema aplikacije
       </h3>

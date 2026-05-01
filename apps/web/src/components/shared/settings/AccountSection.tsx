@@ -82,7 +82,7 @@ export function AccountSection() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
       {}
       <ProfileCard
         initials={initials}

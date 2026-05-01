@@ -48,7 +48,7 @@ export function AboutSection() {
 
   if (loading) {
     return (
-      <div className="h-full flex flex-col overflow-hidden animate-fade-in-up">
+      <div style={{ animation: "var(--animate-fade-in-up)" }} className="h-full flex flex-col overflow-hidden">
         <div className="flex-1 overflow-y-auto overflow-x-hidden pr-1">
           <div className="max-w-3xl mx-auto text-center text-gray-500 py-12">
             Učitavanje izmena...
@@ -63,7 +63,7 @@ export function AboutSection() {
   const pageNumbers = getPageNumbers(pageNumber, totalPages);
 
   return (
-    <div className="h-full flex flex-col overflow-hidden animate-fade-in-up">
+    <div style={{ animation: "var(--animate-fade-in-up)" }} className="h-full flex flex-col overflow-hidden">
       <div className="flex-1 overflow-y-auto overflow-x-hidden pr-1">
         <div className="max-w-3xl mx-auto pb-6">
           {/* Release block for the current version */}

@@ -37,7 +37,7 @@ export function UpdateCheckPage() {
   }, []);
 
   return (
-    <Card className="p-6 flex flex-col items-center justify-center text-center">
+    <Card className="p-6 flex flex-col items-center justify-center text-center animate-fade-in-up">
       <div className="w-full max-w-lg">
         {/* Icon */}
         <div className="flex justify-center mb-5">
