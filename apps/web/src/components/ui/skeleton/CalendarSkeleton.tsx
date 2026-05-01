@@ -10,7 +10,6 @@ export function SkeletonCalendarPage() {
         </div>
         <div className="flex gap-2">
           <div className="w-20 h-9 bg-gray-200 rounded-lg" />
-          <div className="w-20 h-9 bg-gray-200 rounded-lg" />
         </div>
       </div>
 

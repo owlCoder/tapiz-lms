@@ -28,10 +28,18 @@ export const SubjectCard = memo(function SubjectCard({
     <div
       onClick={onSelect}
       onMouseEnter={onMouseEnter}
-      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md ${isSelected ? "border-2 border-primary-500" : ""} ${!subject.isActive ? "opacity-70 bg-gray-50" : ""} ${isDragging ? "shadow-xl ring-2 ring-primary-400 opacity-80" : ""}`}
+      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md 
+        ${isSelected ? "border-2 border-primary-500" : ""} 
+        ${!subject.isActive ? "opacity-70 bg-gray-50" : ""} 
+        ${isDragging ? "shadow-xl ring-2 ring-primary-400 opacity-80" : ""}
+        p-3 sm:p-4
+      `}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0">
+      {/* On desktop (sm+): original horizontal layout with no wrap */}
+      {/* On mobile: allow wrap with smaller gaps, and the buttons row can shift below if needed */}
+      <div className="flex flex-wrap items-start sm:flex-nowrap sm:items-center gap-x-3 gap-y-2 sm:gap-x-4">
+        {/* Drag handle + core info group */}
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           {dragHandleProps && (
             <div
               {...dragHandleProps}
@@ -46,20 +54,60 @@ export const SubjectCard = memo(function SubjectCard({
               </svg>
             </div>
           )}
-          <span className="font-mono text-xs bg-primary-100 text-primary-700 px-2 py-0.5 rounded font-semibold shrink-0">{subject.code}</span>
-          <span className="font-medium text-gray-900 truncate">{subject.name}</span>
-          {subject.academicYear && (
-            <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full shrink-0">{subject.academicYear}</span>
-          )}
-          {!subject.isActive && (
-            <span className="text-xs bg-gray-200 text-gray-500 px-2 py-0.5 rounded-full shrink-0">neaktivan</span>
-          )}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:flex-nowrap sm:gap-x-2">
+            <span className="font-mono text-xs bg-primary-100 text-primary-700 px-2 py-0.5 rounded font-semibold shrink-0">
+              {subject.code}
+            </span>
+            <span className="font-medium text-gray-900 truncate max-w-40 sm:max-w-none">
+              {subject.name}
+            </span>
+            {subject.academicYear && (
+              <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full shrink-0">
+                {subject.academicYear}
+              </span>
+            )}
+            {!subject.isActive && (
+              <span className="text-xs bg-gray-200 text-gray-500 px-2 py-0.5 rounded-full shrink-0">
+                neaktivan
+              </span>
+            )}
+          </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
-          <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full" title="Maksimalni broj izostanaka">≤{subject.absenceThreshold} izost.</span>
-          {onEdit && <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors" title="Izmena"><Edit /></button>}
-          {onDeactivate && <button onClick={onDeactivate} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors" title="Arhiviranje predmeta"><EyeOff /></button>}
-          {onActivate && <button onClick={onActivate} className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors text-xs font-medium px-2" title="Aktivacija predmeta"><CheckCircle size={14} /></button>}
+
+        {/* Badge + action buttons - on mobile this may wrap to next line */}
+        <div className="flex items-center gap-2 shrink-0 ml-auto sm:ml-0" onClick={(e) => e.stopPropagation()}>
+          <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full whitespace-nowrap" title="Maksimalni broj izostanaka">
+            ≤{subject.absenceThreshold} izost.
+          </span>
+          <div className="flex items-center gap-1">
+            {onEdit && (
+              <button
+                onClick={onEdit}
+                className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors"
+                title="Izmena"
+              >
+                <Edit size={16} />
+              </button>
+            )}
+            {onDeactivate && (
+              <button
+                onClick={onDeactivate}
+                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
+                title="Arhiviranje predmeta"
+              >
+                <EyeOff size={16} />
+              </button>
+            )}
+            {onActivate && (
+              <button
+                onClick={onActivate}
+                className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors text-xs font-medium px-2"
+                title="Aktivacija predmeta"
+              >
+                <CheckCircle size={14} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

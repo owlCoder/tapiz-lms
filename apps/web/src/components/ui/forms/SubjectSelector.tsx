@@ -49,7 +49,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     >
       {subjects.map((s) => (
         <option key={s.id} value={s.id}>
-          [{s.code}] {s.name}{s.academicYear ? ` — ${s.academicYear}` : ""}
+          {s.name}{s.academicYear ? `` : ""} {s.academicYear}
         </option>
       ))}
     </select>

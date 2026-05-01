@@ -2,8 +2,9 @@
 import { useState, useEffect } from "react";
 import { authService } from "../../../services/authService";
 import { SRow, ErrBanner } from "./SettingsSection";
-import { CheckCircle, ChevronRight, Shield } from "../../icons";
+import { FingerprintIcon, TwoFAIcon, Gear } from "../../icons";
 import TotpSetupWizard from "../../auth/TotpSetupWizard";
+import { Button } from "../../ui/forms/Button";
 
 type View = "row" | "totp-setup";
 
@@ -117,40 +118,43 @@ export function TwoFactorRow() {
       {enabled
         ? method === "totp"
           ? "Autentifikator aplikacija je aktivna. Kliknite za isključivanje."
-          : "Email OTP je aktivan. Kliknite za isključivanje ili podesite autentifikator aplikaciju."
+          : "Kodovi se šalju na registrovani email. Kliknite za isključivanje ili podesite autentifikator aplikaciju."
         : "Uključite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
       {enabled && method === "email" && (
         <>
           {" "}
-          <button
-            onClick={(e) => { e.stopPropagation(); startTotpSetup(); }}
+          <Button
+            variant="secondary"
+            onClick={() => { startTotpSetup(); }}
             disabled={loading}
-            className="inline-flex items-center gap-1 mt-2 text-emerald-600 font-medium text-xs hover:cursor-pointer transition-colors"
+            className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors"
           >
-            Podesite autentifikator aplikaciju <ChevronRight size={14} />
-          </button>
+            <TwoFAIcon size={16} /> Podesite autentifikator
+          </Button>
         </>
       )}
       {enabled && method === "totp" && (
-        <span className="inline-flex items-center gap-2 mt-1">
-          <span className="text-green-600 font-medium text-xs flex">Autentifikator aktivan <CheckCircle className="mt-0.5 ml-1" size={14} /></span>
-          <span className="text-gray-300">·</span>
-          <button
-            onClick={(e) => { e.stopPropagation(); startTotpSetup(); }}
-            disabled={loading}
-            className="text-gray-500 hover:text-gray-700 text-xs flex gap-x-2 hover:cursor-pointer"
-          >
-            Promena aplikacije <Shield className="mt-0.5" size={14} />
-          </button>
-        </span>
-      )}
+  <div className="mt-2">
+    <span onClick={(e) => e.stopPropagation()}>
+      <Button
+        variant="secondary"
+        onClick={startTotpSetup}
+        disabled={loading}
+        className="inline-flex items-center gap-1 text-xs"
+      >
+        <Gear size={14} className="shrink-0" />
+        Podešavanje
+      </Button>
+    </span>
+  </div>
+)}
     </>
   );
 
   return (
     <>
       <SRow
-        icon={<Shield />}
+        icon={<FingerprintIcon size={18} />}
         label="Dvofaktorska autentifikacija"
         desc={desc}
         right={toggleEl}
