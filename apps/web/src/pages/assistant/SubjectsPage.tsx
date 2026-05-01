@@ -39,20 +39,20 @@ export default function SubjectsPage() {
   // Sort by sortOrder to show user-defined order
   const subjects = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
-  const activateSubject   = useActivateSubject();
+  const activateSubject = useActivateSubject();
   const deactivateSubject = useDeactivateSubject();
-  const enrollStudent     = useEnrollStudent();
-  const unenrollStudent   = useUnenrollStudent();
+  const enrollStudent = useEnrollStudent();
+  const unenrollStudent = useUnenrollStudent();
 
-  const [subjectTab, setSubjectTab]         = useState<SubjectTab>("aktivni");
+  const [subjectTab, setSubjectTab] = useState<SubjectTab>("aktivni");
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
-  const [confirmActivate, setConfirmActivate]     = useState<Subject | null>(null);
-  const [enrollLoading, setEnrollLoading]         = useState<number | null>(null);
-  const [batchEnrollLoading, setBatchEnrollLoading]   = useState(false);
+  const [confirmActivate, setConfirmActivate] = useState<Subject | null>(null);
+  const [enrollLoading, setEnrollLoading] = useState<number | null>(null);
+  const [batchEnrollLoading, setBatchEnrollLoading] = useState(false);
   const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
   const [availablePage, setAvailablePage] = useState(1);
-  const [enrolledPage, setEnrolledPage]   = useState(1);
+  const [enrolledPage, setEnrolledPage] = useState(1);
   const [panelTab, setPanelTab] = useState<PanelTab>("studenti");
   const { toast, showToast } = useToast();
   const form = useSubjectForm();
@@ -72,10 +72,10 @@ export default function SubjectsPage() {
       },
     );
 
-  const availableStudents   = availablePageResult?.data ?? [];
+  const availableStudents = availablePageResult?.data ?? [];
   const availableTotalCount = availablePageResult?.total ?? 0;
   const availableTotalPages = availablePageResult?.totalPages ?? 1;
-  const loadingAvailable    = loadingAvailableBase || fetchingAvailable;
+  const loadingAvailable = loadingAvailableBase || fetchingAvailable;
 
   const invalidateAvailableStudents = () => {
     if (!selectedSubject) return;
@@ -202,97 +202,139 @@ export default function SubjectsPage() {
           onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)} />
       )}
 
-      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-4 sm:space-y-5 px-2 sm:px-0" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isLoading ? (
           <>
             <SkeletonPageHeader />
-            <div className="grid md:grid-cols-2 gap-5">
-              <div className="space-y-2">{[0, 1, 2].map((i) => <SkeletonSubjectCard key={i} />)}</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+              <div className="space-y-3 sm:space-y-4">{[0, 1, 2].map((i) => <SkeletonSubjectCard key={i} />)}</div>
               <div className="card"><div className="h-full flex items-center justify-center py-12" /></div>
             </div>
           </>
         ) : (
           <>
-            <PageHeader title="Predmeti" subtitle={`${subjects.length} aktivnih predmeta`}
-              icon={<Book size={18} className="text-primary-600 mt-1" />}
-              action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>Novi predmet</Button>}
-            />
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+              <PageHeader
+                title="Predmeti"
+                subtitle={`${subjects.length} aktivnih predmeta`}
+                icon={<Book size={18} className="text-primary-600 mt-1 shrink-0" />}
+                action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />} className="w-full sm:w-auto">Novi predmet</Button>}
+              />
+            </div>
 
             {(form.showCreateForm || form.editingSubject) && (
-              <SubjectForm
-                mode={form.editingSubject ? "edit" : "create"}
-                name={form.formName} code={form.formCode}
-                academicYear={form.formAcademicYear} absenceThreshold={form.formThreshold}
-                loading={form.formLoading}
-                onNameChange={form.setFormName} onCodeChange={form.setFormCode}
-                onAcademicYearChange={form.setFormAcademicYear} onThresholdChange={form.setFormThreshold}
-                onSubmit={form.editingSubject
-                  ? () => form.handleUpdate(selectedSubject?.id, (updated, wasSelected) => {
-                    qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
-                    if (wasSelected) setSelectedSubject(updated);
-                    showToast("Predmet ažuriran", true);
-                  }, (msg) => showToast(msg, false))
-                  : () => form.handleCreate((s) => {
-                    qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []), s]);
-                    showToast("Predmet kreiran", true);
-                  }, (msg) => showToast(msg, false))
-                }
-                onCancel={form.cancelForm}
-              />
+              <div className="max-w-full overflow-x-auto">
+                <SubjectForm
+                  mode={form.editingSubject ? "edit" : "create"}
+                  name={form.formName} code={form.formCode}
+                  academicYear={form.formAcademicYear} absenceThreshold={form.formThreshold}
+                  loading={form.formLoading}
+                  onNameChange={form.setFormName} onCodeChange={form.setFormCode}
+                  onAcademicYearChange={form.setFormAcademicYear} onThresholdChange={form.setFormThreshold}
+                  onSubmit={form.editingSubject
+                    ? () => form.handleUpdate(selectedSubject?.id, (updated, wasSelected) => {
+                      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
+                      if (wasSelected) setSelectedSubject(updated);
+                      showToast("Predmet ažuriran", true);
+                    }, (msg) => showToast(msg, false))
+                    : () => form.handleCreate((s) => {
+                      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []), s]);
+                      showToast("Predmet kreiran", true);
+                    }, (msg) => showToast(msg, false))
+                  }
+                  onCancel={form.cancelForm}
+                />
+              </div>
             )}
 
-            <div className="grid md:grid-cols-2 gap-5">
-              <SubjectListPanel
-                subjects={subjects} inactiveSubjects={inactiveSubjects}
-                tab={subjectTab} selectedSubjectId={selectedSubject?.id ?? null}
-                onTabChange={(t) => { setSubjectTab(t); setSelectedSubject(null); }}
-                onSelect={(s) => subjectTab === "aktivni" ? selectSubject(s) : setSelectedSubject(s)}
-                onEdit={(s) => form.startEdit(s)}
-                onDeactivate={(s) => setConfirmDeactivate(s)}
-                onActivate={(s) => setConfirmActivate(s)}
-                onHover={handleHover}
-                onReorder={handleReorder}
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+              <div className="overflow-x-auto">
+                <SubjectListPanel
+                  subjects={subjects} inactiveSubjects={inactiveSubjects}
+                  tab={subjectTab} selectedSubjectId={selectedSubject?.id ?? null}
+                  onTabChange={(t) => { setSubjectTab(t); setSelectedSubject(null); }}
+                  onSelect={(s) => subjectTab === "aktivni" ? selectSubject(s) : setSelectedSubject(s)}
+                  onEdit={(s) => form.startEdit(s)}
+                  onDeactivate={(s) => setConfirmDeactivate(s)}
+                  onActivate={(s) => setConfirmActivate(s)}
+                  onHover={handleHover}
+                  onReorder={handleReorder}
+                />
+              </div>
 
               {subjectTab === "neaktivni" ? (
                 selectedSubject ? (
-                  <div className="card flex flex-col items-center justify-center py-12 text-center gap-3">
-                    <span className="text-gray-400 text-sm">Predmet <strong>{selectedSubject.name}</strong> je neaktivan.</span>
-                    <Button variant="primary" onClick={() => setConfirmActivate(selectedSubject)}><CheckCircle /> Aktiviranje predmeta</Button>
+                  <div>
+                    <div className="flex gap-1 bg-gray-100 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto lg:pb-5">
+
+                      <button
+                        className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                        &nbsp;
+                      </button>
+
+                    </div>
+                    <div className="card flex flex-col items-center justify-center py-8 sm:py-12 text-center gap-3 p-4 sm:p-6">
+                      <span className="text-gray-400 text-xs sm:text-sm wrap-break-word">Predmet <strong>{selectedSubject.name}</strong> je neaktivan.</span>
+                      <Button variant="primary" onClick={() => setConfirmActivate(selectedSubject)} className="w-full sm:w-auto"><CheckCircle /> Aktiviranje predmeta</Button>
+                    </div>
                   </div>
-                ) : <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
+                ) : <div className="hidden md:block space-y-3 sm:space-y-4">
+                  <div className="flex gap-1 bg-gray-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
+
+                    <button
+                      className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                      &nbsp;
+                    </button>
+
+                  </div>
+                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
+                </div>
               ) : !selectedSubject ? (
-                <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
+                <div className="hidden md:block space-y-3 sm:space-y-4">
+                  <div className="flex gap-1 bg-gray-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
+
+                    <button
+                      className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                      &nbsp;
+                    </button>
+
+                  </div>
+                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
+                </div>
               ) : (
-                <div className="space-y-3">
-                  <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit overflow-x-auto">
                     {(["studenti", "asistenti"] as PanelTab[]).map((t) => (
                       <button key={t} onClick={() => setPanelTab(t)}
-                        className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all flex items-center gap-1.5 ${panelTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                        className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap ${panelTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
                         {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}
                         {t === "studenti" ? "Studenti" : "Asistenti"}
                       </button>
                     ))}
                   </div>
                   {panelTab === "studenti" ? (
-                    <EnrollmentPanel
-                      availableStudents={availableStudents} availableTotalCount={availableTotalCount}
-                      availablePage={availablePage} availableTotalPages={availableTotalPages}
-                      loadingAvailable={loadingAvailable} availableFilters={availableFilters}
-                      onAvailableFilterChange={(key: string, value: unknown) => {
-                        setAvailableFilters((prev) => ({ ...prev, [key]: value as string | number }));
-                        setAvailablePage(1);
-                      }}
-                      onAvailablePageChange={setAvailablePage}
-                      onEnroll={handleEnroll} onEnrollBulk={handleEnrollBulk}
-                      batchEnrollLoading={batchEnrollLoading}
-                      enrolledStudents={enrolledStudents} enrollLoading={enrollLoading}
-                      loadingEnrolled={loadingEnrolled} enrolledPage={enrolledPage}
-                      onEnrolledPageChange={setEnrolledPage} onUnenroll={handleUnenroll}
-                      batchUnenrollLoading={batchUnenrollLoading} onBatchUnenroll={handleBatchUnenroll}
-                    />
+                    <div className="overflow-x-auto -mx-2 sm:mx-0 px-2 sm:px-0">
+                      <EnrollmentPanel
+                        availableStudents={availableStudents} availableTotalCount={availableTotalCount}
+                        availablePage={availablePage} availableTotalPages={availableTotalPages}
+                        loadingAvailable={loadingAvailable} availableFilters={availableFilters}
+                        onAvailableFilterChange={(key: string, value: unknown) => {
+                          setAvailableFilters((prev) => ({ ...prev, [key]: value as string | number }));
+                          setAvailablePage(1);
+                        }}
+                        onAvailablePageChange={setAvailablePage}
+                        onEnroll={handleEnroll} onEnrollBulk={handleEnrollBulk}
+                        batchEnrollLoading={batchEnrollLoading}
+                        enrolledStudents={enrolledStudents} enrollLoading={enrollLoading}
+                        loadingEnrolled={loadingEnrolled} enrolledPage={enrolledPage}
+                        onEnrolledPageChange={setEnrolledPage} onUnenroll={handleUnenroll}
+                        batchUnenrollLoading={batchUnenrollLoading} onBatchUnenroll={handleBatchUnenroll}
+                      />
+                    </div>
                   ) : (
-                    <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />
+                    <div className="overflow-x-auto">
+                      <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />
+                    </div>
                   )}
                 </div>
               )}
