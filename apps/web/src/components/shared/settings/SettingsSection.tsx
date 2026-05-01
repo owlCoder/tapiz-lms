@@ -24,7 +24,7 @@ export function SRow({
 }: {
   icon: React.ReactNode;
   label: string;
-  desc: string;
+  desc: React.ReactNode;
   onClick?: () => void;
   danger?: boolean;
   right?: React.ReactNode;

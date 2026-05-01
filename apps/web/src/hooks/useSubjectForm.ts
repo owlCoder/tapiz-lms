@@ -1,11 +1,14 @@
-// Hook managing create/edit form state for subjects.
 import { useState } from "react";
 import { subjectService } from "../services/subjectService";
 import { Subject } from "../models/subjects/Subject";
+import { getCurrentAcademicYear } from "../utils/academicYear";
+
+const DEFAULT_YEAR = getCurrentAcademicYear();
 
 interface UseSubjectFormReturn {
   formName: string; setFormName: (v: string) => void;
   formCode: string; setFormCode: (v: string) => void;
+  formAcademicYear: string; setFormAcademicYear: (v: string) => void;
   formThreshold: number; setFormThreshold: (v: number) => void;
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
@@ -22,22 +25,35 @@ interface UseSubjectFormReturn {
 }
 
 export function useSubjectForm(): UseSubjectFormReturn {
-  const [formName, setFormName]           = useState("");
-  const [formCode, setFormCode]           = useState("");
-  const [formThreshold, setFormThreshold] = useState(30);
-  const [formLoading, setFormLoading]     = useState(false);
-  const [showCreateForm, setShowCreateForm] = useState(false);
-  const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
+  const [formName, setFormName]               = useState("");
+  const [formCode, setFormCode]               = useState("");
+  const [formAcademicYear, setFormAcademicYear] = useState(DEFAULT_YEAR);
+  const [formThreshold, setFormThreshold]     = useState(30);
+  const [formLoading, setFormLoading]         = useState(false);
+  const [showCreateForm, setShowCreateForm]   = useState(false);
+  const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
 
-  const cancelForm = () => { setShowCreateForm(false); setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); };
-  const startCreate = () => { setEditingSubject(null); setFormName(""); setFormCode(""); setFormThreshold(30); setShowCreateForm(true); };
-  const startEdit   = (s: Subject) => { setEditingSubject(s); setFormName(s.name); setFormCode(s.code); setFormThreshold(s.absenceThreshold); setShowCreateForm(false); };
+  const cancelForm = () => {
+    setShowCreateForm(false); setEditingSubject(null);
+    setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30);
+  };
+
+  const startCreate = () => {
+    setEditingSubject(null); setFormName(""); setFormCode("");
+    setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setShowCreateForm(true);
+  };
+
+  const startEdit = (s: Subject) => {
+    setEditingSubject(s); setFormName(s.name); setFormCode(s.code);
+    setFormAcademicYear(s.academicYear || DEFAULT_YEAR);
+    setFormThreshold(s.absenceThreshold); setShowCreateForm(false);
+  };
 
   const handleCreate = async (onDone: (s: Subject) => void, onError: (msg: string) => void) => {
-    if (!formName.trim() || !formCode.trim()) return;
+    if (!formName.trim() || !formCode.trim() || !formAcademicYear) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.create(formName, formCode, formThreshold);
+      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold);
       cancelForm(); onDone(res.data);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -53,7 +69,9 @@ export function useSubjectForm(): UseSubjectFormReturn {
     if (!editingSubject) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.update(editingSubject.id, { name: formName, code: formCode, absenceThreshold: formThreshold });
+      const res = await subjectService.update(editingSubject.id, {
+        name: formName, code: formCode, academicYear: formAcademicYear, absenceThreshold: formThreshold,
+      });
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -61,5 +79,11 @@ export function useSubjectForm(): UseSubjectFormReturn {
     } finally { setFormLoading(false); }
   };
 
-  return { formName, setFormName, formCode, setFormCode, formThreshold, setFormThreshold, formLoading, showCreateForm, setShowCreateForm, editingSubject, startCreate, startEdit, cancelForm, handleCreate, handleUpdate };
+  return {
+    formName, setFormName, formCode, setFormCode,
+    formAcademicYear, setFormAcademicYear,
+    formThreshold, setFormThreshold,
+    formLoading, showCreateForm, setShowCreateForm,
+    editingSubject, startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
+  };
 }

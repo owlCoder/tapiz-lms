@@ -1,4 +1,3 @@
-// API calls for subject management, enrollment, and assistant search.
 import apiClient from "./apiClient";
 import type { Subject } from "../models/subjects/Subject";
 import { StudentSubject } from "../models/students/StudentSubject";
@@ -28,20 +27,29 @@ export const subjectService = {
   getStudents: (subjectId: number) =>
     apiClient.get<StudentSubject[]>(`/subjects/${subjectId}/students`),
   getAvailableStudents: (
-  subjectId: number,
-  page: number,
-  limit: number,
-  filters?: { smer?: string; enrollmentYear?: number; search?: string }
-) =>
-  apiClient.get<PageResult<Student>>(`/subjects/${subjectId}/available-students`, { params: { page, limit, ...filters }, }).then((r) => r.data),
-  create: (name: string, code: string, absenceThreshold: number) =>
-    apiClient.post<Subject>("/subjects", { name, code, absenceThreshold }),
+    subjectId: number,
+    page: number,
+    limit: number,
+    filters?: { smer?: string; enrollmentYear?: number; search?: string },
+  ) =>
+    apiClient
+      .get<PageResult<Student>>(`/subjects/${subjectId}/available-students`, { params: { page, limit, ...filters } })
+      .then((r) => r.data),
+
+  create: (name: string, code: string, academicYear: string, absenceThreshold: number) =>
+    apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold }),
+
   update: (
     id: number,
-    data: Partial<{ name: string; code: string; absenceThreshold: number }>,
+    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number }>,
   ) => apiClient.patch<Subject>(`/subjects/${id}`, data),
+
   deactivate: (id: number) => apiClient.delete(`/subjects/${id}`),
   activate: (id: number) => apiClient.patch<Subject>(`/subjects/${id}/activate`, {}),
+
+  reorder: (orderedIds: number[]) =>
+    apiClient.patch<void>("/subjects/reorder", { orderedIds }),
+
   enrollStudent: (subjectId: number, studentId: number) =>
     apiClient.post(`/subjects/${subjectId}/enroll`, { studentId }),
   enrollStudentBulk: (subjectId: number, studentIds: number[]) =>
@@ -63,10 +71,7 @@ export const subjectService = {
   removeAssistant: (subjectId: number, assistantId: number) =>
     apiClient.delete(`/subjects/${subjectId}/assistants/${assistantId}`),
 
-  
-  searchAssistantByEmail: async (
-    email: string,
-  ): Promise<AssistantSearchResult | null> => {
+  searchAssistantByEmail: async (email: string): Promise<AssistantSearchResult | null> => {
     const res = await apiClient.get<AssistantSearchResult[]>("/assistants");
     return res.data.find((a) => a.email.toLowerCase() === email.toLowerCase()) ?? null;
   },
