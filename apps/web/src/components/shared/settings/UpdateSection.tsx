@@ -3,7 +3,8 @@ import { useState, useCallback } from "react";
 import { Book, CheckCircle, Info, RefreshCw } from "../../icons";
 import { Card } from "./AccountSection";
 
-const APP_VERSION = "5.1.1";
+declare const __APP_VERSION__: string;
+const APP_VERSION = __APP_VERSION__;
 const RELEASE_DATE = "25.04.2026";
 const RELEASE_NAME = "R.2";
 
