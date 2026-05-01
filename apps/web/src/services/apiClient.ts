@@ -11,6 +11,8 @@ const REFRESH_THRESHOLD_SECONDS = 30 * 60;
 let refreshInFlight: Promise<string | null> | null = null;
 
 export const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register"] as const;
+export const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
+
 export const isAuthEndpoint = (url?: string) =>
   AUTH_ENDPOINTS.some((e) => url?.includes(e));
 
@@ -75,7 +77,9 @@ apiClient.interceptors.request.use(async (config) => {
 apiClient.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401 && !isAuthEndpoint(err.config?.url)) {
+    const url = err.config?.url;
+    const isSafe = SAFE_401_ENDPOINTS.some((safe) => url?.includes(safe));
+    if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       window.location.href = "/login";

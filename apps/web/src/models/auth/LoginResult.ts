@@ -4,5 +4,6 @@ export interface LoginResult {
   firstName?: string;
   lastName?: string;
   twoFactorRequired?: boolean;
+  twoFactorMethod?: "email" | "totp";
   email?: string;
 }

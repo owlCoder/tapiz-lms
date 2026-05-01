@@ -1,4 +1,3 @@
-// Dropdown to pick an active subject; prefetches subject list on mount.
 import { useEffect } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../hooks/useQueries";
 import { Subject } from "../../../models/subjects/Subject";
@@ -15,14 +14,16 @@ interface SubjectSelectorProps {
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
   const assistantQ = useMySubjects();
   const studentQ   = useEnrolledSubjects();
-  const { data: subjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
+  const { data: rawSubjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
+
+  // Sort by sortOrder so dropdown reflects user's preferred order
+  const subjects = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
   useEffect(() => {
     if (subjects.length > 0 && !value) {
       onChange(subjects[0].id);
       onSubjectChange?.(subjects[0]);
     }
-
   }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (isLoading) return <Skeleton className={`h-9 w-48 ${className}`} />;
@@ -48,7 +49,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     >
       {subjects.map((s) => (
         <option key={s.id} value={s.id}>
-          [{s.code}] {s.name}
+          [{s.code}] {s.name}{s.academicYear ? ` — ${s.academicYear}` : ""}
         </option>
       ))}
     </select>

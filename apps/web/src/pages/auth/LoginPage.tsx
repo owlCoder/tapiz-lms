@@ -1,8 +1,6 @@
-// pages/LoginPage.tsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AxiosError } from "axios";
-
 import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoMark } from "../../components/icons";
@@ -13,11 +11,12 @@ import TwoFactorForm from "../../components/auth/login/TwoFactorForm";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
-  const [shake, setShake] = useState(false);
-  const [error, setError] = useState("");
+  const [shake, setShake]     = useState(false);
+  const [error, setError]     = useState("");
 
   const [twoFactorPending, setTwoFactorPending] = useState(false);
-  const [twoFactorEmail, setTwoFactorEmail] = useState("");
+  const [twoFactorEmail, setTwoFactorEmail]     = useState("");
+  const [twoFactorMethod, setTwoFactorMethod]   = useState<"email" | "totp">("email");
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -36,6 +35,7 @@ export default function LoginPage() {
       if (res.data.twoFactorRequired) {
         setTwoFactorPending(true);
         setTwoFactorEmail(res.data.email!);
+        setTwoFactorMethod(res.data.twoFactorMethod ?? "email");
         setLoading(false);
         return;
       }
@@ -59,7 +59,7 @@ export default function LoginPage() {
   };
 
   const handle2FASubmit = async (code: string) => {
-    if (code.length !== 6) { triggerShake("Unesite 6-cifreni kod"); return; }
+    if (code.length < 6) { triggerShake("Unesite kod"); return; }
     setLoading(true);
     setError("");
     try {
@@ -72,28 +72,15 @@ export default function LoginPage() {
     }
   };
 
-  const handleBack = () => {
-    setTwoFactorPending(false);
-    setError("");
-  };
+  const handleBack = () => { setTwoFactorPending(false); setError(""); };
 
   return (
     <div className="min-h-screen flex">
       <LoginLeftPanel />
-
-      {/* Right panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white relative">
-        {/* Status badge */}
-        <div className="absolute top-6 right-6 z-10">
-          <StatusBadge />
-        </div>
-
-        {/* Mobile logo — only on login step */}
+        <div className="absolute top-6 right-6 z-10"><StatusBadge /></div>
         {!twoFactorPending && (
-          <div
-            className="lg:hidden mb-8 text-center"
-            style={{ animation: "var(--animate-fade-in-down)" }}
-          >
+          <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
               <LogoMark bgClassName="fill-primary-700/80" size={50} />
             </div>
@@ -101,14 +88,11 @@ export default function LoginPage() {
             <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
           </div>
         )}
-
-        <div
-          className="w-full max-w-90"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
-        >
+        <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
           {twoFactorPending ? (
             <TwoFactorForm
               email={twoFactorEmail}
+              method={twoFactorMethod}
               loading={loading}
               error={error}
               shake={shake}
@@ -117,13 +101,7 @@ export default function LoginPage() {
               onErrorClear={() => setError("")}
             />
           ) : (
-            <LoginForm
-              loading={loading}
-              error={error}
-              shake={shake}
-              onSubmit={handleLogin}
-              onErrorClear={() => setError("")}
-            />
+            <LoginForm loading={loading} error={error} shake={shake} onSubmit={handleLogin} onErrorClear={() => setError("")} />
           )}
         </div>
       </div>

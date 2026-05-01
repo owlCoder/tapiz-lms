@@ -1,7 +1,17 @@
-// API calls for login, register, token refresh, and password reset.
 import { LoginResult } from "../models/auth/LoginResult";
 import { RegisterDto } from "../models/auth/RegisterDto";
 import apiClient from "./apiClient";
+
+export interface TwoFAStatus {
+  enabled: boolean;
+  method: "email" | "totp";
+}
+
+export interface TotpSetupResult {
+  otpauthUrl: string;
+  secret: string;
+  recoveryCodes: string[];
+}
 
 export const authService = {
   login: (email: string, password: string) =>
@@ -11,10 +21,16 @@ export const authService = {
     apiClient.post<LoginResult>("/auth/verify-2fa", { email, code }),
 
   get2FAStatus: () =>
-    apiClient.get<{ enabled: boolean }>("/auth/2fa-status"),
+    apiClient.get<TwoFAStatus>("/auth/2fa-status"),
 
-  toggle2FA: (enabled: boolean) =>
-    apiClient.post<{ message: string }>("/auth/toggle-2fa", { enabled }),
+  toggle2FA: (enabled: boolean, method?: "email" | "totp") =>
+    apiClient.post<{ message: string }>("/auth/toggle-2fa", { enabled, method }),
+
+  initTotpSetup: () =>
+    apiClient.post<TotpSetupResult>("/auth/2fa/totp/init", {}),
+
+  confirmTotpSetup: (totpCode: string) =>
+    apiClient.post<{ recoveryCodes: string[]; message: string }>("/auth/2fa/totp/confirm", { totpCode }),
 
   register: (data: RegisterDto) =>
     apiClient.post<{ message: string }>("/auth/register", data),
