@@ -4,7 +4,6 @@ import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoMark } from "../../components/icons";
-import StatusBadge from "../../components/ui/feedback/StatusBadge";
 import LoginForm from "../../components/auth/login/LoginForm";
 import LoginLeftPanel from "../../components/auth/login/LoginLeftPanel";
 import TwoFactorForm from "../../components/auth/login/TwoFactorForm";
@@ -77,8 +76,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       <LoginLeftPanel />
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white relative">
-        <div className="absolute top-6 right-6 z-10"><StatusBadge /></div>
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
         {!twoFactorPending && (
           <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">

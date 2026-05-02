@@ -16,6 +16,7 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Predmeti",    to: "/assistant/subjects",               icon: Icons.book        },
   { label: "Termini",     to: "/assistant/sessions",               icon: Icons.calendar    },
   { label: "Prisustva",   to: "/assistant/attendances",            icon: Icons.checkSquare },
+  { label: "Izostanci",   to: "/assistant/absences",               icon: Icons.userMinus   },
   { label: "Kalendar",    to: "/assistant/calendar",               icon: Icons.calendarAlt },
   { label: "Analitika",   to: "/assistant/analytics",              icon: Icons.barChart    },
   { label: "Komparacija", to: "/assistant/analytics/compare",      icon: Icons.compare     },

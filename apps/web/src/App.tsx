@@ -2,8 +2,8 @@
 import { lazy, Suspense, useState } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
-import ProtectedRoute from "./components/ProtectedRoute";
-import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import { useMaintenance } from "./hooks/maintenance/useMaintenanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
 import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
 import { SkeletonBanner } from "./components/ui/skeleton/CardSkeletons";
@@ -26,6 +26,7 @@ const AttendancesPage = lazy(() => import("./pages/assistant/AttendancesPage"));
 const AnalyticsPage   = lazy(() => import("./pages/assistant/AnalyticsPage"));
 const ScoreSheetsPage = lazy(() => import("./pages/assistant/ScoreSheetsPage"));
 const QRPage          = lazy(() => import("./pages/assistant/QRPage"));
+const AbsencesReportPage   = lazy(() => import("./pages/assistant/AbsencesReportPage"));
 const FormsPage       = lazy(() => import("./pages/assistant/FormsPage"));
 const CalendarPage    = lazy(() => import("./pages/assistant/CalendarPage"));
 const SubjectComparisonPage = lazy(() => import("./pages/assistant/SubjectComparisonPage"));
@@ -122,6 +123,7 @@ export default function App() {
           <Route path="/assistant/score-sheets"      element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
           <Route path="/assistant/qr"                element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
           <Route path="/assistant/forms"             element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />
+          <Route path="/assistant/absences"          element={<ProtectedRoute requiredRole="assistant"><AbsencesReportPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

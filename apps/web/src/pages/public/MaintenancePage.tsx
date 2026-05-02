@@ -1,6 +1,6 @@
 // Full-screen maintenance mode page shown to non-activating users.
 import { useEffect, useState, useRef } from "react";
-import { useMaintenance } from "../../hooks/maintance/useMaintanceHook";
+import { useMaintenance } from "../../hooks/maintenance/useMaintenanceHook";
 import { LogoMark } from "../../components/icons";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }

@@ -7,7 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import App from "./App";
 import "./index.css";
 import "./lib/chartSetup";
-import { MaintenanceProvider } from "./contexts/MaintanceContext";
+import { MaintenanceProvider } from "./contexts/MaintenanceContext";
 
 const queryClient = new QueryClient({
   defaultOptions: {
