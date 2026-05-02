@@ -1,8 +1,8 @@
 // Guards a route by role; redirects to /login if unauthenticated or wrong role.
 import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import type { UserRole } from "../types/UserRole";
-import { useAuth } from "../hooks/useAuth";
+import type { UserRole } from "../../types/UserRole";
+import { useAuth } from "../../hooks/useAuth";
 
 interface Props {
   children: ReactNode;

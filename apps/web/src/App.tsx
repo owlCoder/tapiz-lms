@@ -2,8 +2,8 @@
 import { lazy, Suspense, useState } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
-import ProtectedRoute from "./components/ProtectedRoute";
-import { useMaintenance } from "./hooks/maintance/useMaintanceHook";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import { useMaintenance } from "./hooks/maintenance/useMaintenanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
 import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
 import { SkeletonBanner } from "./components/ui/skeleton/CardSkeletons";

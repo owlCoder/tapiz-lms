@@ -8,22 +8,20 @@ import {
 import { subjectService } from "../../services/subjectService";
 import Layout from "../../components/layout/UILayout";
 import { Toast } from "../../components/ui/feedback/Toast";
-import { EmptyState } from "../../components/shared/EmptyState";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useToast } from "../../hooks/useToast";
 import { useSubjectForm } from "../../hooks/useSubjectForm";
 import { SubjectForm } from "../../components/subjects/SubjectForm";
-import { EnrollmentPanel } from "../../components/subjects/EnrollmentPanel";
 import { SubjectListPanel } from "../../components/subjects/SubjectListPanel";
-import { AssistantPanel } from "../../components/subjects/AssistantPanel";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { Subject } from "../../models/subjects/Subject";
-import { Book, CheckCircle, Info, Plus, UserCheck, Users, X } from "../../components/icons";
+import { Book, Info, Plus, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { useAvailableStudents } from "../../hooks/subjects/useSubjectQueries";
 import { SkeletonSubjectCard } from "../../components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { SubjectDetailPanel } from "../../components/subjects/SubjectDetailPanel";
 
 type PanelTab = "studenti" | "asistenti";
 type SubjectTab = "aktivni" | "neaktivni";
@@ -262,82 +260,36 @@ export default function SubjectsPage() {
                 />
               </div>
 
-              {subjectTab === "neaktivni" ? (
-                selectedSubject ? (
-                  <div>
-                    <div className="flex gap-1 bg-gray-100 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto lg:pb-5">
-
-                      <button
-                        className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                        &nbsp;
-                      </button>
-
-                    </div>
-                    <div className="card flex flex-col items-center justify-center py-8 sm:py-12 text-center gap-3 p-4 sm:p-6">
-                      <span className="text-gray-400 text-xs sm:text-sm wrap-break-word">Predmet <strong>{selectedSubject.name}</strong> je neaktivan.</span>
-                      <Button variant="primary" onClick={() => setConfirmActivate(selectedSubject)} className="w-full sm:w-auto"><CheckCircle /> Aktiviranje predmeta</Button>
-                    </div>
-                  </div>
-                ) : <div className="hidden md:block space-y-3 sm:space-y-4">
-                  <div className="flex gap-1 bg-gray-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
-
-                    <button
-                      className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                      &nbsp;
-                    </button>
-
-                  </div>
-                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
-                </div>
-              ) : !selectedSubject ? (
-                <div className="hidden md:block space-y-3 sm:space-y-4">
-                  <div className="flex gap-1 bg-gray-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
-
-                    <button
-                      className={`opacity-0  px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                      &nbsp;
-                    </button>
-
-                  </div>
-                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
-                </div>
-              ) : (
-                <div className="space-y-3 sm:space-y-4">
-                  <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit overflow-x-auto">
-                    {(["studenti", "asistenti"] as PanelTab[]).map((t) => (
-                      <button key={t} onClick={() => setPanelTab(t)}
-                        className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center gap-1.5 whitespace-nowrap ${panelTab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
-                        {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}
-                        {t === "studenti" ? "Studenti" : "Asistenti"}
-                      </button>
-                    ))}
-                  </div>
-                  {panelTab === "studenti" ? (
-                    <div className="overflow-x-auto -mx-2 sm:mx-0 px-2 sm:px-0">
-                      <EnrollmentPanel
-                        availableStudents={availableStudents} availableTotalCount={availableTotalCount}
-                        availablePage={availablePage} availableTotalPages={availableTotalPages}
-                        loadingAvailable={loadingAvailable} availableFilters={availableFilters}
-                        onAvailableFilterChange={(key: string, value: unknown) => {
-                          setAvailableFilters((prev) => ({ ...prev, [key]: value as string | number }));
-                          setAvailablePage(1);
-                        }}
-                        onAvailablePageChange={setAvailablePage}
-                        onEnroll={handleEnroll} onEnrollBulk={handleEnrollBulk}
-                        batchEnrollLoading={batchEnrollLoading}
-                        enrolledStudents={enrolledStudents} enrollLoading={enrollLoading}
-                        loadingEnrolled={loadingEnrolled} enrolledPage={enrolledPage}
-                        onEnrolledPageChange={setEnrolledPage} onUnenroll={handleUnenroll}
-                        batchUnenrollLoading={batchUnenrollLoading} onBatchUnenroll={handleBatchUnenroll}
-                      />
-                    </div>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <AssistantPanel subjectId={selectedSubject.id} subjectName={selectedSubject.name} isOwner={true} onShowToast={showToast} />
-                    </div>
-                  )}
-                </div>
-              )}
+              <SubjectDetailPanel
+                selectedSubject={selectedSubject}
+                subjectTab={subjectTab}
+                panelTab={panelTab}
+                onPanelTabChange={setPanelTab}
+                availableStudents={availableStudents}
+                availableTotalCount={availableTotalCount}
+                availablePage={availablePage}
+                availableTotalPages={availableTotalPages}
+                loadingAvailable={loadingAvailable}
+                availableFilters={availableFilters}
+                enrolledStudents={enrolledStudents}
+                enrollLoading={enrollLoading}
+                loadingEnrolled={loadingEnrolled}
+                enrolledPage={enrolledPage}
+                batchEnrollLoading={batchEnrollLoading}
+                batchUnenrollLoading={batchUnenrollLoading}
+                onAvailableFilterChange={(key, value) => {
+                  setAvailableFilters((prev) => ({ ...prev, [key]: value as string }));
+                  setAvailablePage(1);
+                }}
+                onAvailablePageChange={setAvailablePage}
+                onEnroll={handleEnroll}
+                onEnrollBulk={handleEnrollBulk}
+                onEnrolledPageChange={setEnrolledPage}
+                onUnenroll={handleUnenroll}
+                onBatchUnenroll={handleBatchUnenroll}
+                onActivate={(s) => setConfirmActivate(s)}
+                onShowToast={showToast}
+              />
             </div>
           </>
         )}

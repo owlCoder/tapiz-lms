@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Shield, Clock, X, Ban, Check } from "../../../components/icons";
-import { useMaintenance } from "../../../hooks/maintance/useMaintanceHook";
+import { useMaintenance } from "../../../hooks/maintenance/useMaintenanceHook";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

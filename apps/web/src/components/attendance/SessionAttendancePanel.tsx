@@ -3,15 +3,12 @@ import { useState, useMemo } from "react";
 import type { Session } from "../../models/sessions/Session";
 import type { Attendance } from "../../models/attendance/Attendance";
 import type { Student } from "../../models/students/Student";
-import { Tab } from "../../types/SessionAttendaceTabs";
-import { Alert, Calendar, CheckCircle, UserCheck, UserMinus } from "../icons";
+import { Tab } from "../../types/SessionAttendanceTabs";
+import { Calendar } from "../icons";
 import { SearchInput } from "../shared/SearchInput";
-import { Pagination } from "../shared/Pagination";
-import { AbsentStudentItem } from "./session_panel/AbsentStudentItem";
-import { BulkAddButton } from "./session_panel/BulkAddButton";
-import { PresentStudentItem } from "./session_panel/PresentStudentItem";
 import { SessionSelector } from "./session_panel/SessionSelector";
 import { TabButtons } from "./session_panel/TabButtons";
+import { AttendanceColumn } from "./session_panel/AttendanceColumn";
 
 const STUDENTS_PER_PAGE = 10;
 
@@ -39,8 +36,6 @@ export function SessionAttendancePanel({
   const [bulkLoading, setBulkLoading] = useState(false);
   const [presentPage, setPresentPage] = useState(1);
   const [absentPage, setAbsentPage] = useState(1);
-
-  const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
 
   const sessionAttendances = useMemo(
     () => (selectedSessionId ? attendances.filter((a) => a.session.id === selectedSessionId) : []),
@@ -84,28 +79,17 @@ export function SessionAttendancePanel({
   const presentTotalPages = Math.max(1, Math.ceil(filteredPresent.length / STUDENTS_PER_PAGE));
   const absentTotalPages = Math.max(1, Math.ceil(filteredAbsent.length / STUDENTS_PER_PAGE));
 
-  const paginatedPresent = filteredPresent.slice(
-    (presentPage - 1) * STUDENTS_PER_PAGE,
-    presentPage * STUDENTS_PER_PAGE
-  );
-  const paginatedAbsent = filteredAbsent.slice(
-    (absentPage - 1) * STUDENTS_PER_PAGE,
-    absentPage * STUDENTS_PER_PAGE
-  );
+  const paginatedPresent = filteredPresent.slice((presentPage - 1) * STUDENTS_PER_PAGE, presentPage * STUDENTS_PER_PAGE);
+  const paginatedAbsent = filteredAbsent.slice((absentPage - 1) * STUDENTS_PER_PAGE, absentPage * STUDENTS_PER_PAGE);
 
   const getAttendanceForStudent = (studentId: number) =>
     sessionAttendances.find((a) => a.student.id === studentId);
 
-  const handleDelete = (att: Attendance) => onDeleteRequest(att);
-
   const handleAdd = async (studentId: number) => {
     if (!selectedSessionId) return;
     setLoadingId(studentId);
-    try {
-      await onAdd(studentId, Number(selectedSessionId));
-    } finally {
-      setLoadingId(null);
-    }
+    try { await onAdd(studentId, Number(selectedSessionId)); }
+    finally { setLoadingId(null); }
   };
 
   const handleAddAllAbsent = async () => {
@@ -113,25 +97,16 @@ export function SessionAttendancePanel({
     setBulkLoading(true);
     try {
       const ids = paginatedAbsent.map((s) => s.id);
-      if (ids.length === 1) {
-        await onAdd(ids[0], Number(selectedSessionId));
-      } else {
-        await onAddBulk(ids, Number(selectedSessionId));
-      }
-    } finally {
-      setBulkLoading(false);
-    }
-  };
-
-  const resetPagination = (tab: Tab) => {
-    if (tab === "prisutni") setPresentPage(1);
-    else setAbsentPage(1);
+      if (ids.length === 1) await onAdd(ids[0], Number(selectedSessionId));
+      else await onAddBulk(ids, Number(selectedSessionId));
+    } finally { setBulkLoading(false); }
   };
 
   const handleTabChange = (tab: Tab) => {
     setActiveTab(tab);
     setSearch("");
-    resetPagination(tab);
+    if (tab === "prisutni") setPresentPage(1);
+    else setAbsentPage(1);
   };
 
   const handleSessionChange = (id: number | "") => {
@@ -150,6 +125,8 @@ export function SessionAttendancePanel({
 
   if (sessions.length === 0) return null;
 
+  const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
+
   return (
     <div className="card p-5 space-y-4">
       {/* Header */}
@@ -158,16 +135,12 @@ export function SessionAttendancePanel({
           <Calendar size={18} className="text-primary-600" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">
-            Prisustvo po terminu
-          </h3>
-          <p className="text-xs text-primary-600 mt-0.5">
-            Pregled i dodavanje prisustva po terminu i tipu
-          </p>
+          <h3 className="text-base font-semibold text-gray-900">Prisustvo po terminu</h3>
+          <p className="text-xs text-primary-600 mt-0.5">Pregled i dodavanje prisustva po terminu i tipu</p>
         </div>
       </div>
 
-      {/* Top row: SessionSelector + SearchInput */}
+      {/* Session selector + search */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <SessionSelector
           sessions={sessions}
@@ -182,215 +155,81 @@ export function SessionAttendancePanel({
 
       {selectedSession && (
         <>
-          {/* Mobile layout (below md) - tabs with styled cards */}
-          <div className="block md:hidden ">
+          {/* Mobile — tabbed */}
+          <div className="block md:hidden">
             <TabButtons
               activeTab={activeTab}
               presentCount={presentStudents.length}
               absentCount={absentStudents.length}
               onTabChange={handleTabChange}
             />
-
-            {activeTab === "prisutni" && (
-              <div className="bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2 space-y-3 mt-3">
-                <div className="flex items-center min-h-12 bg-gray-50 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
-                  <h4 className="flex items-center gap-1.5 text-sm font-medium">
-                    <UserCheck size={16} className="text-green-600 mt-0.5" />
-                    Prisutni ({presentStudents.length})
-                  </h4>
-                </div>
-                {paginatedPresent.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full">
-                    <Alert size={32} className="text-red-500" />
-                    <p className="text-xs font-semibold mt-1 text-gray-600">
-                      Nema prisutnih studenata
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-1 gap-3">
-                      {paginatedPresent.map((student) => {
-                        const attendance = getAttendanceForStudent(student.id);
-                        return (
-                          <div
-                            key={student.id}
-                            className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm"
-                          >
-                            <PresentStudentItem
-                              student={student}
-                              attendance={attendance}
-                              onDelete={handleDelete}
-                              isLoading={loadingId === attendance?.id}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                    {presentTotalPages > 1 && (
-                      <div className="py-3 ">
-                        <Pagination
-                          page={presentPage}
-                          totalPages={presentTotalPages}
-                          onChange={(p) => setPresentPage(p)}
-                        />
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-
-            {activeTab === "odsutni" && (
-              <div className="bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2 space-y-3 mt-3">
-                <div className="flex items-center justify-between min-h-12 bg-gray-50 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
-                  <h4 className="flex items-center gap-1.5 text-sm font-medium">
-                    <UserMinus size={16} className="text-red-600 mt-0.5" />
-                    Odsutni ({absentStudents.length})
-                  </h4>
-                  <BulkAddButton
-                    count={paginatedAbsent.length}
-                    onAddAll={handleAddAllAbsent}
-                    isLoading={bulkLoading}
-                  />
-                </div>
-                {paginatedAbsent.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full">
-                    <CheckCircle size={32} className="text-emerald-500" />
-                    <p className="text-xs font-semibold mt-1 text-gray-600">
-                      Svi studenti su prisutni
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-1 gap-3">
-                      {paginatedAbsent.map((student) => (
-                        <div
-                          key={student.id}
-                          className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm"
-                        >
-                          <AbsentStudentItem
-                            student={student}
-                            onAdd={handleAdd}
-                            isLoading={loadingId === student.id}
-                            disabled={bulkLoading}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                    {absentTotalPages > 1 && (
-                      <div className="py-3">
-                        <Pagination
-                          page={absentPage}
-                          totalPages={absentTotalPages}
-                          onChange={(p) => setAbsentPage(p)}
-                        />
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
+            <div className="mt-3">
+              {activeTab === "prisutni" ? (
+                <AttendanceColumn
+                  mode="present"
+                  students={paginatedPresent}
+                  totalCount={presentStudents.length}
+                  page={presentPage}
+                  totalPages={presentTotalPages}
+                  loadingId={loadingId}
+                  bulkLoading={bulkLoading}
+                  getAttendance={getAttendanceForStudent}
+                  onAdd={handleAdd}
+                  onDelete={onDeleteRequest}
+                  onAddAll={handleAddAllAbsent}
+                  onPageChange={setPresentPage}
+                />
+              ) : (
+                <AttendanceColumn
+                  mode="absent"
+                  students={paginatedAbsent}
+                  totalCount={absentStudents.length}
+                  page={absentPage}
+                  totalPages={absentTotalPages}
+                  loadingId={loadingId}
+                  bulkLoading={bulkLoading}
+                  getAttendance={getAttendanceForStudent}
+                  onAdd={handleAdd}
+                  onDelete={onDeleteRequest}
+                  onAddAll={handleAddAllAbsent}
+                  onPageChange={setAbsentPage}
+                />
+              )}
+            </div>
           </div>
 
-          {/* Desktop layout (md and up) - two columns */}
+          {/* Desktop — two columns */}
           <div className="hidden md:grid md:grid-cols-2 gap-6">
-            {/* Left column – Present students */}
-            <div className="space-y-3 bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2">
-              <div className="flex items-center min-h-12 bg-gray-50 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
-                <h4 className="flex items-center gap-1.5 text-sm font-medium transition-all">
-                  <UserCheck size={16} className="text-green-600 mt-0.5" />
-                  Prisutni ({presentStudents.length})
-                </h4>
-              </div>
-              {paginatedPresent.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full">
-                  <Alert size={32} className="text-red-500" />
-                  <p className="text-xs font-semibold mt-1 text-gray-600">
-                    Nema prisutnih studenata
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {paginatedPresent.map((student) => {
-                      const attendance = getAttendanceForStudent(student.id);
-                      return (
-                        <div
-                          key={student.id}
-                          className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow"
-                        >
-                          <PresentStudentItem
-                            student={student}
-                            attendance={attendance}
-                            onDelete={handleDelete}
-                            isLoading={loadingId === attendance?.id}
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                  {presentTotalPages > 1 && (
-                    <div className="py-3 ">
-                      <Pagination
-                        page={presentPage}
-                        totalPages={presentTotalPages}
-                        onChange={(p) => setPresentPage(p)}
-                      />
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            {/* Right column – Absent students */}
-            <div className="space-y-3 bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2">
-              <div className="flex items-center justify-between min-h-12 bg-gray-50 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
-                <h4 className="flex items-center gap-1.5 text-sm font-medium transition-all">
-                  <UserMinus size={16} className="text-red-600 mt-0.5" />
-                  Odsutni ({absentStudents.length})
-                </h4>
-                <BulkAddButton
-                  count={paginatedAbsent.length}
-                  onAddAll={handleAddAllAbsent}
-                  isLoading={bulkLoading}
-                />
-              </div>
-              {paginatedAbsent.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full">
-                  <CheckCircle size={32} className="text-emerald-500" />
-                  <p className="text-xs font-semibold mt-1 text-gray-600">
-                    Svi studenti su prisutni
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {paginatedAbsent.map((student) => (
-                      <div
-                        key={student.id}
-                        className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow"
-                      >
-                        <AbsentStudentItem
-                          student={student}
-                          onAdd={handleAdd}
-                          isLoading={loadingId === student.id}
-                          disabled={bulkLoading}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {absentTotalPages > 1 && (
-                    <div className="py-3">
-                      <Pagination
-                        page={absentPage}
-                        totalPages={absentTotalPages}
-                        onChange={(p) => setAbsentPage(p)}
-                      />
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
+            <AttendanceColumn
+              mode="present"
+              students={paginatedPresent}
+              totalCount={presentStudents.length}
+              page={presentPage}
+              totalPages={presentTotalPages}
+              loadingId={loadingId}
+              bulkLoading={bulkLoading}
+              getAttendance={getAttendanceForStudent}
+              onAdd={handleAdd}
+              onDelete={onDeleteRequest}
+              onAddAll={handleAddAllAbsent}
+              onPageChange={setPresentPage}
+              gridCols="grid-cols-1 md:grid-cols-2"
+            />
+            <AttendanceColumn
+              mode="absent"
+              students={paginatedAbsent}
+              totalCount={absentStudents.length}
+              page={absentPage}
+              totalPages={absentTotalPages}
+              loadingId={loadingId}
+              bulkLoading={bulkLoading}
+              getAttendance={getAttendanceForStudent}
+              onAdd={handleAdd}
+              onDelete={onDeleteRequest}
+              onAddAll={handleAddAllAbsent}
+              onPageChange={setAbsentPage}
+              gridCols="grid-cols-1 md:grid-cols-2"
+            />
           </div>
         </>
       )}
