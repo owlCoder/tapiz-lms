@@ -24,7 +24,7 @@ export default function AbsencesReportPage() {
               onChange={setSubjectId}
               onSubjectChange={setSubject}
               role="assistant"
-              className="w-56"
+              className="sm:w-90"
             />
           }
         />
