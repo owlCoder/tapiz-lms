@@ -28,7 +28,7 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
           <option value="">— Odaberite predmet —</option>
           {available.map((s) => (
             <option key={s.id} value={s.id}>
-              [{s.code}] {s.name}
+              {s.name} {s.academicYear}
             </option>
           ))}
         </select>
