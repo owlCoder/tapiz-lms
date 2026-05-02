@@ -1,18 +1,18 @@
 // Full QR no-show report for one subject: stats, filters, table, CSV export.
 import { useState, useMemo } from "react";
-import { useQrNoShows } from "../../hooks/attendance/useQrNoShows";
-import { NoShowStatsBar } from "./NoShowStatsBar";
-import { NoShowFilterBar } from "./NoShowFilterBar";
-import { NoShowTable } from "./NoShowTable";
+import { useAbsences } from "../../hooks/attendance/useAbsences";
+import { AbsenceStatsBar } from "./AbsenceStatsBar";
+import { AbsenceFilterBar } from "./AbsenceFilterBar";
+import { AbsenceTable } from "./AbsenceTable";
 import { EmptyState } from "../shared/EmptyState";
 import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
-import type { NoShowFilter } from "../../models/attendance/QrNoShow";
+import type { AbsenceFilter } from "../../models/attendance/Absence";
 import type { Subject } from "../../models/subjects/Subject";
-import { EyeOff } from "../icons";
+import { UserMinus } from "../icons";
 
 const PAGE_SIZE = 15;
 
-const FILTER_LABELS: Record<NoShowFilter, string> = {
+const FILTER_LABELS: Record<AbsenceFilter, string> = {
   zero: "Nula prisustva",
   low:  "Ispod 25%",
   all:  "Svi studenti",
@@ -23,7 +23,7 @@ interface Props {
 }
 
 function exportToCsv(
-  students: ReturnType<typeof useQrNoShows>["report"],
+  students: ReturnType<typeof useAbsences>["report"],
   subjectName: string,
   totalSessions: number,
 ) {
@@ -36,18 +36,18 @@ function exportToCsv(
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `qr-izostanci-${subjectName.replace(/\s+/g, "-").toLowerCase()}.csv`;
+  a.download = `izostanci-${subjectName.replace(/\s+/g, "-").toLowerCase()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
-export function NoShowPanel({ subject }: Props) {
-  const [filter, setFilter]     = useState<NoShowFilter>("zero");
+export function AbsencePanel({ subject }: Props) {
+  const [filter, setFilter]     = useState<AbsenceFilter>("zero");
   const [search, setSearch]     = useState("");
   const [page, setPage]         = useState(1);
   const [exporting, setExporting] = useState(false);
 
-  const { report, isLoading, totalEnrolled, totalSessions } = useQrNoShows(subject.id, filter);
+  const { report, isLoading, totalEnrolled, totalSessions } = useAbsences(subject.id, filter);
 
   const filtered = useMemo(() => {
     if (!search.trim()) return report;
@@ -64,7 +64,7 @@ export function NoShowPanel({ subject }: Props) {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated  = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const handleFilterChange = (f: NoShowFilter) => { setFilter(f); setSearch(""); setPage(1); };
+  const handleFilterChange = (f: AbsenceFilter) => { setFilter(f); setSearch(""); setPage(1); };
   const handleSearchChange = (s: string)        => { setSearch(s); setPage(1); };
   const handleExport = async () => {
     setExporting(true);
@@ -77,7 +77,7 @@ export function NoShowPanel({ subject }: Props) {
   if (totalSessions === 0) {
     return (
       <EmptyState
-        icon={<EyeOff size={28} className="text-gray-400" />}
+        icon={<UserMinus size={28} className="text-gray-400" />}
         message="Ovaj predmet nema evidentiranih termina."
       />
     );
@@ -85,14 +85,14 @@ export function NoShowPanel({ subject }: Props) {
 
   return (
     <div className="space-y-4">
-      <NoShowStatsBar
+      <AbsenceStatsBar
         totalEnrolled={totalEnrolled}
         noShowCount={report.length}
         totalSessions={totalSessions}
         filterLabel={FILTER_LABELS[filter]}
       />
 
-      <NoShowFilterBar
+      <AbsenceFilterBar
         filter={filter}
         search={search}
         exporting={exporting}
@@ -102,7 +102,7 @@ export function NoShowPanel({ subject }: Props) {
         onExport={handleExport}
       />
 
-      <NoShowTable
+      <AbsenceTable
         students={paginated}
         totalItems={filtered.length}
         totalSessions={totalSessions}

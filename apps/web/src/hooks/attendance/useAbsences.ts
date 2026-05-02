@@ -2,18 +2,18 @@
 // No new API endpoint required — all data is already fetched on the Attendances page.
 import { useMemo } from "react";
 import { useAttendances, useSessions, useSubjectStudents } from "../useQueries";
-import type { QrNoShowStudent, NoShowFilter } from "../../models/attendance/QrNoShow";
+import type { AbsenceStudent, AbsenceFilter } from "../../models/attendance/Absence";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 
-export function useQrNoShows(subjectId: number | null, filter: NoShowFilter = "zero") {
+export function useAbsences(subjectId: number | null, filter: AbsenceFilter = "zero") {
   const { data: attendances = [], isLoading: loadingAtt }     = useAttendances(subjectId);
   const { data: sessions    = [], isLoading: loadingSess }    = useSessions(subjectId);
   const { data: enrolledRaw = [], isLoading: loadingEnrolled } = useSubjectStudents(subjectId);
 
   const isLoading = loadingAtt || loadingSess || loadingEnrolled;
 
-  const report = useMemo((): QrNoShowStudent[] => {
+  const report = useMemo((): AbsenceStudent[] => {
     if (!subjectId || isLoading) return [];
 
     const enrolledStudents = enrolledRaw.map((ss) => ss.student);
@@ -32,7 +32,7 @@ export function useQrNoShows(subjectId: number | null, filter: NoShowFilter = "z
       attendedMap.get(a.student.id)!.add(a.session.id);
     }
 
-    const rows: QrNoShowStudent[] = enrolledStudents.map((student) => {
+    const rows: AbsenceStudent[] = enrolledStudents.map((student) => {
       const attended = attendedMap.get(student.id) ?? new Set<number>();
       const totalSessions = sessions.length;
       const attendedSessions = sessions.filter((s) => attended.has(s.id)).length;

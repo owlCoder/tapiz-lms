@@ -1,7 +1,7 @@
 // Derived client-side model: students who never attended a single session via QR.
 import type { SessionType } from "../../constants/SessionTypes";
 
-export interface QrNoShowStudent {
+export interface AbsenceStudent {
   id: number;
   firstName: string;
   lastName: string;
@@ -16,4 +16,4 @@ export interface QrNoShowStudent {
   byType: Record<SessionType, { total: number; attended: number }>;
 }
 
-export type NoShowFilter = "zero" | "low" | "all";
+export type AbsenceFilter = "zero" | "low" | "all";

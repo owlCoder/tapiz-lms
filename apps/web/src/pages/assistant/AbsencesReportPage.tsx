@@ -3,11 +3,11 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { NoShowPanel } from "../../components/qr/NoShowPanel";
-import { EyeOff, Info, UserMinus } from "../../components/icons";
+import { AbsencePanel } from "../../components/qr/AbsencePanel";
+import { UserMinus, Info } from "../../components/icons";
 import type { Subject } from "../../models/subjects/Subject";
 
-export default function QrNoShowPage() {
+export default function AbsencesReportPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [subject, setSubject]     = useState<Subject | null>(null);
 
@@ -33,18 +33,18 @@ export default function QrNoShowPage() {
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
             Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
-            (ili su ispod zadatog praga) putem QR koda ili ručnog unosa.
+            (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili ručnog unosa.
             Koristite filtere za preciznije pretraživanje.
           </p>
         </div>
 
         {!subject ? (
           <EmptyState
-            icon={<EyeOff size={28} />}
+            icon={<UserMinus size={28} />}
             message="Odaberite predmet za prikaz QR izostanaka."
           />
         ) : (
-          <NoShowPanel subject={subject} />
+          <AbsencePanel subject={subject} />
         )}
       </div>
     </Layout>

@@ -1,11 +1,11 @@
 // Responsive table/card list of QR no-show students.
 import { Pagination } from "../shared/Pagination";
-import type { QrNoShowStudent } from "../../models/attendance/QrNoShow";
+import type { AbsenceStudent } from "../../models/attendance/Absence";
 import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
 
 interface Props {
-  students: QrNoShowStudent[];
+  students: AbsenceStudent[];
   totalItems: number;
   totalSessions: number;
   page: number;
@@ -30,7 +30,7 @@ function AttendanceBar({ attended, total }: { attended: number; total: number })
   );
 }
 
-function TypeBreakdown({ byType }: { byType: QrNoShowStudent["byType"] }) {
+function TypeBreakdown({ byType }: { byType: AbsenceStudent["byType"] }) {
   return (
     <div className="flex flex-wrap gap-1">
       {ALL_SESSION_TYPES.filter((t) => byType[t]?.total > 0).map((t) => {
@@ -51,7 +51,7 @@ function TypeBreakdown({ byType }: { byType: QrNoShowStudent["byType"] }) {
   );
 }
 
-export function NoShowTable({ students, totalItems, totalSessions, page, totalPages, pageSize, onPageChange }: Props) {
+export function AbsenceTable({ students, totalItems, totalSessions, page, totalPages, pageSize, onPageChange }: Props) {
   if (students.length === 0) {
     return (
       <div className="card text-center py-12 text-gray-400">

@@ -8,7 +8,7 @@ interface Props {
   filterLabel: string;
 }
 
-export function NoShowStatsBar({ totalEnrolled, noShowCount, totalSessions, filterLabel }: Props) {
+export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, filterLabel }: Props) {
   const pct = totalEnrolled > 0 ? Math.round((noShowCount / totalEnrolled) * 100) : 0;
   const safe = totalEnrolled - noShowCount;
 
