@@ -1,0 +1,52 @@
+import { useState } from "react";
+import Layout from "../../components/layout/UILayout";
+import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../components/shared/PageHeader";
+import { EmptyState } from "../../components/shared/EmptyState";
+import { NoShowPanel } from "../../components/qr/NoShowPanel";
+import { EyeOff, Info, UserMinus } from "../../components/icons";
+import type { Subject } from "../../models/subjects/Subject";
+
+export default function QrNoShowPage() {
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [subject, setSubject]     = useState<Subject | null>(null);
+
+  return (
+    <Layout wide>
+      <div className="space-y-6">
+        <PageHeader
+          title="Izostanci"
+          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili održanog termina"
+          icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
+          action={
+            <SubjectSelector
+              value={subjectId}
+              onChange={setSubjectId}
+              onSubjectChange={setSubject}
+              role="assistant"
+              className="w-56"
+            />
+          }
+        />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
+            (ili su ispod zadatog praga) putem QR koda ili ručnog unosa.
+            Koristite filtere za preciznije pretraživanje.
+          </p>
+        </div>
+
+        {!subject ? (
+          <EmptyState
+            icon={<EyeOff size={28} />}
+            message="Odaberite predmet za prikaz QR izostanaka."
+          />
+        ) : (
+          <NoShowPanel subject={subject} />
+        )}
+      </div>
+    </Layout>
+  );
+}
