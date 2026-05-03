@@ -6,7 +6,7 @@ declare const __APP_VERSION__: string;
 
 export const LogoSection = () => {
   return (
-    <Link to={"/"} className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
+    <Link to={"/login"} className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
       <div className="w-7 h-7 bg-primary-700! rounded-lg flex items-center justify-center text-white transition-transform hover:scale-110">
         <LogoMark />
       </div>
