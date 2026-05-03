@@ -1,8 +1,17 @@
 [
   {
+    "version": "v5.2.8",
+    "date": "3. maj 2026.",
+    "badge": "Najnovije",
+    "changes": [
+      "<strong>Landing page</strong> – Sada je dostupna početna stranica sa pregledom funkcionalnosti koje Tapiz nudi.",
+      "<strong>Ispravke grešaka</strong> – Navigacioni meni je sada konzistentan na različitim uređajima."
+    ]
+  },
+  {
     "version": "v5.2.2",
     "date": "1. maj 2026.",
-    "badge": "Najnovije",
+    "badge": null,
     "changes": [
       "<strong>Proizvoljni redosled predmeta</strong> – Sada možete sami odrediti redosled predmeta na listi. Jednostavno prevucite predmet na željeno mesto – novi raspored se odmah čuva.",
       "<strong>Predmeti po akademskim godinama</strong> – Svaki predmet sada pripada određenoj akademskoj godini (npr. 2024/2025). Isti naziv i kod mogu postojati u različitim godinama, bez preklapanja.",
