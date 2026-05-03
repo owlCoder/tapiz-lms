@@ -33,6 +33,7 @@ const SubjectComparisonPage = lazy(() => import("./pages/assistant/SubjectCompar
 const StudentTrendPage      = lazy(() => import("./pages/assistant/StudentTrendPage"));
 
 const PublicFormPage = lazy(() => import("./pages/public/PublicFormPage"));
+const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
 
 function PageSkeleton() {
   return (
@@ -90,7 +91,8 @@ export default function App() {
     <Suspense fallback={<PageSkeleton />}>
       <MaintenanceGate>
         <Routes>
-          <Route path="/" element={<HomeRedirect />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/home" element={<HomeRedirect />} />
           <Route path="/login"           element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
           <Route path="/register"        element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
           <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />
