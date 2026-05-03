@@ -127,27 +127,29 @@ export function TwoFactorRow() {
             variant="secondary"
             onClick={() => { startTotpSetup(); }}
             disabled={loading}
-            className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors"
+            className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors py-2 px-3"
+            size="xs"
           >
             <TwoFAIcon size={16} /> Podesite autentifikator
           </Button>
         </>
       )}
       {enabled && method === "totp" && (
-  <div className="mt-2">
-    <span onClick={(e) => e.stopPropagation()}>
-      <Button
-        variant="secondary"
-        onClick={startTotpSetup}
-        disabled={loading}
-        className="inline-flex items-center gap-1 text-xs"
-      >
-        <Gear size={14} className="shrink-0" />
-        Podešavanje
-      </Button>
-    </span>
-  </div>
-)}
+        <div className="mt-2">
+          <span onClick={(e) => e.stopPropagation()}>
+            <Button
+              variant="secondary"
+              onClick={startTotpSetup}
+              disabled={loading}
+              className="text-xs py-2 px-3"
+              size="xs"
+            >
+              <Gear size={14} className="shrink-0" />
+              Podešavanje
+            </Button>
+          </span>
+        </div>
+      )}
     </>
   );
 
