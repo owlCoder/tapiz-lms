@@ -122,7 +122,7 @@ export default function AssistantDashboard() {
                         <div className="flex justify-between mb-2">
                           <div>
                             <p className="text-xs font-semibold text-gray-800 text-wrap">{s.subjectName}</p>
-                            <p className="text-[10px] text-gray-400 font-mono">{s.subjectCode}</p>
+                            <p className="text-[10px] text-gray-400 font-mono">{s.academicYear}</p>
                           </div>
                           <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
                         </div>
