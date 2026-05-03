@@ -4,6 +4,7 @@ import { StudentAtRisk } from "./StudentAtRisk";
 export interface SubjectReport {
   subjectId: number;
   subjectName: string;
+  academicYear: string;
   subjectCode: string;
   absenceThreshold: number;
   totalSessions: number;

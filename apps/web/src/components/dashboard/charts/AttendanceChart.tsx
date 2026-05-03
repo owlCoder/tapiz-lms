@@ -42,7 +42,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
             Predmeti po prisustvu
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
-            Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva
+            Mesečni izveštaj, opadajuće od predmeta sa najviše prisustva
           </p>
         </div>
       </div>
