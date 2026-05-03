@@ -2,6 +2,7 @@ export interface ReportData {
   subjectId: number;
   subjectName: string;
   subjectCode: string;
+  academicYear: string;
   absenceThreshold: number;
   totalSessions: number;
   enrolledCount: number;

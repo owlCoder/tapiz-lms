@@ -104,6 +104,7 @@ export class ReportBaseService implements IReportBaseService {
           subjectName: subject.name,
           subjectCode: subject.code,
           absenceThreshold: subject.absenceThreshold,
+          academicYear: subject.academicYear,
           totalSessions,
           enrolledCount,
           avgAttendancePct,
