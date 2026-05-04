@@ -1,4 +1,3 @@
-// components/landing/index.ts
 export { Navbar } from "./Navbar";
 export { Hero } from "./Hero";
 export { Features } from "./Features";
@@ -6,4 +5,8 @@ export { RolesSection } from "./RolesSection";
 export { CTA } from "./CTA";
 export { Footer } from "./Footer";
 export { DashboardMockup } from "./DashboardMockup";
+export { StatsStrip } from "./StatsStrip";
+export { LogoMarquee } from "./LogoMarquee";
+export { WhyTapiz } from "./WhyTapiz";
+export { Testimonials } from "./Testimonials";
 export { ArrowRight, Check, Star, AppleIcon, GooglePlayIcon } from "./LandingIcons";

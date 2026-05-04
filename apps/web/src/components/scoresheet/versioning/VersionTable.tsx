@@ -1,0 +1,114 @@
+// Desktop table showing saved sheet versions with diff-select and vs-current support.
+import React from "react";
+import { RotateCcw, Trash, Compare } from "../../icons";
+import { Button } from "../../ui/forms/Button";
+import type { SheetVersionSummary } from "../../../models/sheet/SheetVersion";
+
+interface Props {
+  versions: SheetVersionSummary[];
+  restoring: number | null;
+  deleting: number | null;
+  onRestore: (v: SheetVersionSummary) => void;
+  onDelete: (v: SheetVersionSummary) => void;
+  formatDate: (iso: string) => string;
+  /** If provided, shows a "vs Trenutna" quick-compare button per row */
+  onVsCurrent?: (v: SheetVersionSummary) => void;
+  vsCurrentLoading?: number | null;
+}
+
+export function VersionTable({
+  versions,
+  restoring,
+  deleting,
+  onRestore,
+  onDelete,
+  formatDate,
+  onVsCurrent,
+  vsCurrentLoading,
+}: Props) {
+  return (
+    <div className="hidden md:block overflow-x-auto rounded-xl border border-gray-100">
+      <table className="w-full text-sm min-w-full">
+        <thead>
+          <tr className="bg-gray-50 border-b border-gray-100">
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Autor</th>
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
+            <th className="text-right px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {versions.map((v, idx) => {
+            const isVsCurrentLoading = vsCurrentLoading === v.id;
+
+            return (
+              <tr
+                key={v.id}
+                className={[
+                  "transition-colors duration-100 hover:bg-primary-50/40",
+                  idx % 2 === 0 ? "bg-white" : "bg-gray-50/60",
+                ].join(" ")}
+              >
+                <td className="px-4 py-3 font-medium text-gray-800 wrap-break-word max-w-50">
+                  {v.label}
+                </td>
+                <td className="px-4 py-3 text-xs text-gray-500">
+                  {v.createdByName ?? <span className="text-gray-300">—</span>}
+                </td>
+                <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">
+                  {formatDate(v.createdAt)}
+                </td>
+                <td className="px-4 py-3 text-right whitespace-nowrap">
+                  <div className="flex items-center justify-end gap-1">
+                    {onVsCurrent && (
+                      <Button
+                        variant="outline-secondary"
+                        onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
+                        disabled={isVsCurrentLoading}
+                        className="gap-1! text-xs! px-2! py-1.5! border-0! text-amber-600! hover:bg-amber-50!"
+                        title="Uporedi sa trenutnom tabelom"
+                      >
+                        {isVsCurrentLoading
+                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
+                          : <Compare size={12} />}
+                      </Button>
+                    )}
+                    <Button
+                      variant="outline-secondary"
+                      onClick={() => onRestore(v)}
+                      disabled={restoring === v.id}
+                      className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
+                      title="Vrati"
+                    >
+                      {restoring === v.id
+                        ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                        : <RotateCcw size={13} />}
+                    </Button>
+                    <Button
+                      variant="outline-danger"
+                      onClick={() => onDelete(v)}
+                      disabled={deleting === v.id}
+                      className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
+                      title="Brisanje"
+                    >
+                      {deleting === v.id
+                        ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                        : <Trash size={13} />}
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+          {versions.length === 0 && (
+            <tr>
+              <td colSpan={4} className="text-center text-gray-400 text-sm py-10">
+                Nema verzija na ovoj stranici
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
