@@ -9,7 +9,8 @@ interface Props {
   restoring: number | null;
   deleting: number | null;
   onRestore: (v: SheetVersionSummary) => void;
-  onDelete: (v: SheetVersionSummary) => void;
+  /** Optional — when not provided the delete button is hidden */
+  onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
   onVsCurrent?: (v: SheetVersionSummary) => void;
@@ -84,17 +85,19 @@ export function VersionTable({
                         ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
                         : <RotateCcw size={13} />}
                     </Button>
-                    <Button
-                      variant="outline-danger"
-                      onClick={() => onDelete(v)}
-                      disabled={deleting === v.id}
-                      className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
-                      title="Brisanje"
-                    >
-                      {deleting === v.id
-                        ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
-                        : <Trash size={13} />}
-                    </Button>
+                    {onDelete && (
+                      <Button
+                        variant="outline-danger"
+                        onClick={() => onDelete(v)}
+                        disabled={deleting === v.id}
+                        className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
+                        title="Brisanje"
+                      >
+                        {deleting === v.id
+                          ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                          : <Trash size={13} />}
+                      </Button>
+                    )}
                   </div>
                 </td>
               </tr>

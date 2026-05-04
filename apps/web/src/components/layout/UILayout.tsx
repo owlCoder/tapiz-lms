@@ -10,7 +10,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { STUDENT_NAV, ASSISTANT_NAV } from "../../config/navConfig";
-import { ONBOARDING_KEY } from "../../constants/OnboardingSteps";
 
 export default function Layout({
   children,
@@ -24,9 +23,7 @@ export default function Layout({
   const location = useLocation();
 
   const [showSettings, setShowSettings] = useState(false);
-  const [showOnboarding, setShowOnboarding] = useState(
-    () => user?.role === "assistant" && localStorage.getItem(ONBOARDING_KEY) !== "true",
-  );
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);

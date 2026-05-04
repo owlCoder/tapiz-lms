@@ -195,6 +195,11 @@ export function useSheetActions(
     finally { setExportingPdf(false); }
   }, [sheet, showToast]);
 
+  const handleRefetchSheet = useCallback(async () => {
+    if (!activeSheetId) return;
+    await qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+  }, [qc, activeSheetId]);
+
   return {
     toast, showToast,
     confirm, setConfirm,
@@ -208,6 +213,6 @@ export function useSheetActions(
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
     handleAddRow, handleDeleteSheet, handleCreateSheet,
-    handleExcelExport, handlePdfExport,
+    handleExcelExport, handlePdfExport, handleRefetchSheet,
   };
 }

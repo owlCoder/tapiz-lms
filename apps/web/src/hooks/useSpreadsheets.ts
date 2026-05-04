@@ -5,11 +5,13 @@ import { applyFormulas } from "../utils/scoreSheet";
 import { SheetFull } from "../models/sheet/SheetFull";
 import { scoreSheetService } from "../services/scoreSheetService";
 import { qk } from "./useQueries";
+import { useAutoVersion } from "./useAutoVersion";
 
 export function useCellSaveQueue(activeSheetId: number | null) {
   const qc = useQueryClient();
   const [savingCell, setSavingCell] = useState(false);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const { scheduleVersion } = useAutoVersion(activeSheetId);
 
   const handleCellSave = useCallback(
     (rowId: number, colId: number, value: string) => {
@@ -17,7 +19,7 @@ export function useCellSaveQueue(activeSheetId: number | null) {
 
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
         if (!prev) return prev;
-        return {
+        const updated: SheetFull = {
           ...prev,
           rows: prev.rows.map((r) =>
             r.id !== rowId
@@ -31,6 +33,9 @@ export function useCellSaveQueue(activeSheetId: number | null) {
                 },
           ),
         };
+        // Schedule an auto-version with the latest snapshot
+        scheduleVersion(updated);
+        return updated;
       });
 
       saveQueue.current = saveQueue.current.then(async () => {
@@ -42,7 +47,7 @@ export function useCellSaveQueue(activeSheetId: number | null) {
         }
       });
     },
-    [qc, activeSheetId],
+    [qc, activeSheetId, scheduleVersion],
   );
 
   return { savingCell, handleCellSave };

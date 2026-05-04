@@ -63,8 +63,10 @@ export function TransferWizard({ sheet, onClose, onDone }: {
     const cm = Object.entries(mapping).filter(([,t]) => t).map(([s,t]) => ({ sourceColId: Number(s), targetColId: Number(t) }));
     if (!cm.length) return;
     setLoading(true);
-    try { const r = await scoreSheetService.transfer(Number(sourceId), sheet.id, cm); setResult(r.data); }
-    finally { setLoading(false); }
+    try {
+      const r = await scoreSheetService.transfer(Number(sourceId), sheet.id, cm);
+      setResult(r.data);
+    } finally { setLoading(false); }
   };
 
 

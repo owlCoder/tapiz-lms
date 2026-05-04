@@ -1,11 +1,10 @@
 // Root router — lazy-loads all page bundles and handles auth-based redirects.
-import { lazy, Suspense, useState } from "react";
-import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { useMaintenance } from "./hooks/maintenance/useMaintenanceHook";
 import MaintenancePage from "./pages/public/MaintenancePage";
-import { OnboardingWizard } from "./components/onboarding/OnboardingWizard";
 import { SkeletonBanner } from "./components/ui/skeleton/CardSkeletons";
 
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
@@ -68,24 +67,6 @@ function MaintenanceGate({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-/**
- * Auto-launch wrapper: shows the wizard if the user hasn't seen it yet.
- * Navigates to /assistant after close.
- */
-function OnboardingAutoLaunch() {
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(true);
-  return (
-    <OnboardingWizard
-      open={open}
-      onClose={() => {
-        setOpen(false);
-        navigate("/assistant", { replace: true });
-      }}
-    />
-  );
-}
-
 export default function App() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -98,15 +79,6 @@ export default function App() {
           <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />
           <Route path="/reset-password"  element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
-
-          <Route
-            path="/onboarding"
-            element={
-              <ProtectedRoute requiredRole="assistant">
-                <OnboardingAutoLaunch />
-              </ProtectedRoute>
-            }
-          />
 
           <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
