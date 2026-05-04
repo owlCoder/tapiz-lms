@@ -17,16 +17,4 @@ export class ScoresheetVersionServiceFacade implements IScoresheetVersionService
   async getVersionById(versionId: number): Promise<Result<SheetVersion | null>> {
     return this.baseService.getVersionById(versionId);
   }
-
-  async deleteVersion(versionId: number): Promise<Result<void>> {
-    return this.baseService.deleteVersion(versionId);
-  }
-
-  async getLatestVersion(sheetId: number): Promise<Result<SheetVersion | null>> {
-    return this.baseService.getLatestVersion(sheetId);
-  }
-
-  async enforceVersionLimit(sheetId: number, maxVersions: number): Promise<Result<void>> {
-    return this.baseService.enforceVersionLimit(sheetId, maxVersions);
-  }
 }

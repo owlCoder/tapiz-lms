@@ -5,6 +5,8 @@ import { IScoresheetVersionBaseService } from "../../../../Domain/services/score
 import { SheetVersion } from "../../../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
 
+const MAX_VERSIONS = 30;
+
 export class ScoresheetVersionBaseService implements IScoresheetVersionBaseService {
   constructor(private readonly versionRepo: ISheetVersionBaseRepository) {}
 
@@ -31,6 +33,9 @@ export class ScoresheetVersionBaseService implements IScoresheetVersionBaseServi
     });
 
     if (!saveResult.ok) return saveResult;
+
+    await this.pruneOldVersions(sheetId);
+
     return Ok(saveResult.value);
   }
 
@@ -48,49 +53,11 @@ export class ScoresheetVersionBaseService implements IScoresheetVersionBaseServi
     return this.versionRepo.findById(versionId);
   }
 
-  async deleteVersion(versionId: number): Promise<Result<void>> {
-    if (!versionId) {
-      return Err("ID verzije je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    }
-    return this.versionRepo.delete(versionId);
-  }
-
-  async getLatestVersion(sheetId: number): Promise<Result<SheetVersion | null>> {
-    if (!sheetId) {
-      return Err("ID lista je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    }
-
-    const versionsResult = await this.versionRepo.listBySheet(sheetId);
-    if (!versionsResult.ok) return versionsResult;
-
-    const versions = versionsResult.value;
-    if (versions.length === 0) return Ok(null);
-
-    // listBySheet returns ordered by createdAt DESC (newest first)
-    return Ok(versions[0]);
-  }
-
-  async enforceVersionLimit(
-    sheetId: number,
-    maxVersions: number
-  ): Promise<Result<void>> {
-    if (!sheetId) {
-      return Err("ID lista je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    }
-    if (maxVersions <= 0) {
-      return Ok(undefined); // no limit or invalid limit
-    }
-
+  private async pruneOldVersions(sheetId: number): Promise<void> {
     const currentCount = await this.versionRepo.countBySheet(sheetId);
-    const toDelete = currentCount - maxVersions;
-
-    if (toDelete > 0) {
-      for (let i = 0; i < toDelete; i++) {
-        const deleteResult = await this.versionRepo.deleteOldest(sheetId);
-        if (!deleteResult.ok) return deleteResult;
-      }
+    const toDelete = currentCount - MAX_VERSIONS;
+    for (let i = 0; i < toDelete; i++) {
+      await this.versionRepo.deleteOldest(sheetId);
     }
-
-    return Ok(undefined);
   }
 }

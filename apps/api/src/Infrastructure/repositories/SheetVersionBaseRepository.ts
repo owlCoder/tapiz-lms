@@ -130,15 +130,6 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
     }
   }
 
-  async delete(versionId: number): Promise<Result<void>> {
-    try {
-      await this.repo.delete(versionId);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju verzije", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
   async countBySheet(sheetId: number): Promise<number> {
     try {
       return await this.repo.count({ where: { sheet: { id: sheetId } } });
