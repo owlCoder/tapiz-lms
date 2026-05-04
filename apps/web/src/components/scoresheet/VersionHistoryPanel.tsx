@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
-import { History, RotateCcw, Plus, Trash, GitCompare, X, Compare } from "../icons";
+import { History, RotateCcw, Plus, Trash } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
 import { Button } from "../ui/forms/Button";
@@ -41,17 +41,12 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
   const [page, setPage] = useState(1);
   const [prevVersionCount, setPrevVersionCount] = useState(0);
 
-  const [diffSelecting, setDiffSelecting] = useState(false);
-  const [diffSelected, setDiffSelected] = useState<number[]>([]);
-  const [diffLoading, setDiffLoading] = useState(false);
   const [diffResult, setDiffResult] = useState<{
     base: SheetVersionSummary;
-    compare: SheetVersionSummary;
     baseSnapshot: SheetFull;
-    compareSnapshot: SheetFull;
   } | null>(null);
 
-  // ── Vs-Current state (quick compare single version vs live sheet) ──────────
+  // ── Vs-Current state ──────────────────────────────────────────────────────
   const [vsCurrentLoading, setVsCurrentLoading] = useState<number | null>(null);
 
   if (versions.length !== prevVersionCount) {
@@ -112,58 +107,12 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
     }
   };
 
-  // ── Diff handlers ──────────────────────────────────────────────────────────
-
-  const handleDiffSelect = (id: number) => {
-    setDiffSelected(prev => {
-      if (prev.includes(id)) return prev.filter(x => x !== id);
-      if (prev.length < 2) return [...prev, id];
-      return prev;
-    });
-  };
-
-  const handleStartDiff = () => {
-    setDiffSelecting(true);
-    setDiffSelected([]);
-    setDiffResult(null);
-  };
-
-  const handleCancelDiff = () => {
-    setDiffSelecting(false);
-    setDiffSelected([]);
-  };
-
-  const handleRunDiff = async () => {
-    if (diffSelected.length !== 2) return;
-    setDiffLoading(true);
-    try {
-      const [snapA, snapB] = await Promise.all([
-        sheetVersionService.getSnapshot(sheet.id, diffSelected[0]),
-        sheetVersionService.getSnapshot(sheet.id, diffSelected[1]),
-      ]);
-      const versionA = versions.find(v => v.id === diffSelected[0])!;
-      const versionB = versions.find(v => v.id === diffSelected[1])!;
-      setDiffResult({
-        base: versionA,
-        compare: versionB,
-        baseSnapshot: snapA,
-        compareSnapshot: snapB,
-      });
-      setDiffSelecting(false);
-      setDiffSelected([]);
-    } finally {
-      setDiffLoading(false);
-    }
-  };
-
   // Quick "compare this version vs current table" – opens diff modal directly
   const handleVsCurrent = async (v: SheetVersionSummary) => {
     setVsCurrentLoading(v.id);
     try {
       const snap = await sheetVersionService.getSnapshot(sheet.id, v.id);
-      // We pass the same version as both base/compare — the modal will use
-      // the "version-vs-current" mode automatically since currentSheet is provided.
-      setDiffResult({ base: v, compare: v, baseSnapshot: snap, compareSnapshot: snap });
+      setDiffResult({ base: v, baseSnapshot: snap });
     } finally {
       setVsCurrentLoading(null);
     }
@@ -191,10 +140,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           isOpen={true}
           onClose={() => setDiffResult(null)}
           baseVersion={diffResult.base}
-          compareVersion={diffResult.compare}
           baseSnapshot={diffResult.baseSnapshot}
-          compareSnapshot={diffResult.compareSnapshot}
-          formatDate={formatDate}
           currentSheet={currentSheet}
         />
       )}
@@ -241,52 +187,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             </p>
           </div>
 
-          {/* ── Diff toolbar ── */}
-          {versions.length >= 2 && (
-            <div className="mb-3">
-              {!diffSelecting ? (
-                <button
-                  onClick={handleStartDiff}
-                  className="flex items-center gap-2 w-full px-3 py-2 rounded-lg border border-dashed border-primary-200 text-primary-600 hover:bg-primary-50 hover:border-primary-300 transition-all text-xs font-semibold"
-                >
-                  <Compare size={14} />
-                  Poređenje 2 verzije izmene
-                </button>
-              ) : (
-                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-50 border border-primary-200">
-                  <GitCompare size={14} className="text-primary-600 shrink-0" />
-                  <p className="text-xs text-primary-700 font-medium flex-1">
-                    {diffSelected.length === 0 && "Izaberite prvu verziju za poređenje"}
-                    {diffSelected.length === 1 && "Izaberite drugu verziju za poređenje"}
-                    {diffSelected.length === 2 && "Obe verzije izabrane"}
-                  </p>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {diffSelected.length === 2 && (
-                      <Button
-                        variant="outline-secondary"
-                        onClick={handleRunDiff}
-                        disabled={diffLoading}
-                        className="text-xs! py-1! px-2.5! gap-1! bg-primary-100 hover:bg-primary-100/70 border-primary-200 text-primary-600"
-                      >
-                        {diffLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-primary-500 border-t-transparent animate-spin" />
-                          : <Compare size={12} />}
-                        Poređenje
-                      </Button>
-                    )}
-                    <button
-                      onClick={handleCancelDiff}
-                      className="p-1 rounded hover:bg-primary-100 text-primary-500 transition-colors"
-                      title="Otkaži"
-                    >
-                      <X size={13} />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Version list */}
           <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
             {loading ? (
@@ -305,9 +205,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                   onRestore={setConfirmRestore}
                   onDelete={setConfirmDelete}
                   formatDate={formatDate}
-                  diffSelecting={diffSelecting}
-                  diffSelected={diffSelected}
-                  onDiffSelect={handleDiffSelect}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                 />
@@ -318,9 +215,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                   onRestore={setConfirmRestore}
                   onDelete={setConfirmDelete}
                   formatDate={formatDate}
-                  diffSelecting={diffSelecting}
-                  diffSelected={diffSelected}
-                  onDiffSelect={handleDiffSelect}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                 />
