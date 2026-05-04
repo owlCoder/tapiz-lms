@@ -38,9 +38,7 @@ export function VersionMobileCards({
         return (
           <div
             key={v.id}
-            className={[
-              "p-4 rounded-xl border transition-all duration-150"
-            ].join(" ")}
+            className="p-4 rounded-xl border border-gray-200 transition-all duration-150"
           >
             <div className="flex items-start justify-between gap-3">
               {/* Left: checkbox + label */}

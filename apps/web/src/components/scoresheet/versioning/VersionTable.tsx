@@ -62,17 +62,17 @@ export function VersionTable({
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-1">
                     {onVsCurrent && (
-                      <Button
-                        variant="outline-secondary"
+                      <button
+                        type="button"
                         onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
                         disabled={isVsCurrentLoading}
-                        className="gap-1! text-xs! px-2! py-1.5! border-0! text-amber-600! hover:bg-amber-50!"
+                        className="p-1.5 rounded-md text-amber-500 hover:bg-amber-50 transition-colors disabled:opacity-40"
                         title="Uporedi sa trenutnom tabelom"
                       >
                         {isVsCurrentLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
+                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
                           : <Compare size={12} />}
-                      </Button>
+                      </button>
                     )}
                     <Button
                       variant="outline-secondary"
