@@ -30,7 +30,7 @@ export function RolesSection() {
           Student, asistent,<br />ili profesor?
         </h2>
         <p className="text-base text-white/50 max-w-lg mx-auto">
-          Tapiz pokriva ceo tok nevezano da li ste student ili deo nastavnog osoblja.
+          Tapiz pokriva sve što je potrebno, bez obzira jeste li student ili deo nastavnog osoblja.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export function RolesSection() {
             Upravljajte predmetima<br />bez frke.
           </h3>
           <p className="text-sm text-white/50 leading-relaxed mb-6">
-            QR evidencija, bodovne tabele i analitike — sve na jednom mestu.
+            QR evidencija, bodovne tabele i analitika — sve na jednom mestu.
           </p>
           <ul className="list-none p-0 m-0 mb-8 flex flex-col gap-2.5">
             {assistantFeatures.map((item, i) => (

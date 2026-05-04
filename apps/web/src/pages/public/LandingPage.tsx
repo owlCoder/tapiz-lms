@@ -1,6 +1,7 @@
 import { Navbar, Hero, Features, RolesSection, CTA, Footer } from "../../components/landing";
 import { StatsStrip } from "../../components/landing/StatsStrip";
 import { LogoMarquee } from "../../components/landing/LogoMarquee";
+import { HowItWorks } from "../../components/landing/HowItWorks";
 import { WhyTapiz } from "../../components/landing/WhyTapiz";
 import { Testimonials } from "../../components/landing/Testimonials";
 
@@ -22,6 +23,7 @@ export default function LandingPage() {
       <StatsStrip />
       <LogoMarquee />
       <Features />
+      <HowItWorks />
       <WhyTapiz />
       <RolesSection />
       <Testimonials />

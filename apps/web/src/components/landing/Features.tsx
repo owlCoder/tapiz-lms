@@ -63,7 +63,7 @@ const FEATURES: Feature[] = [
     ),
     label: "KALENDAR",
     title: "Pregled svih sesija",
-    body: "Kalendar predavanja i vežbi za asistente i studente. Uvek znate kada je sledeća sesija na repertoaru.",
+    body: "Pregled svih predavanja i vežbi na jednom mestu. Asistenti planiraju, studenti uvek znaju kada je sledeća sesija.",
     accent: "#534AB7",
   },
   {
@@ -141,7 +141,7 @@ export function Features() {
             Sve što vam treba,<br />na jednom mestu.
           </h2>
           <p className="text-base text-white/50 max-w-lg mx-auto">
-            Tapiz pokriva ceo tok od evidencije prisustva do detaljne analitike napretka studenata.
+            Tapiz pokriva sve — od evidencije prisustva do detaljnog praćenja napretka svakog studenta.
           </p>
         </div>
 
