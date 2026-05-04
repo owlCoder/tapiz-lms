@@ -6,7 +6,7 @@ interface Props {
   restoring: number | null;
   deleting: number | null;
   onRestore: (v: SheetVersionSummary) => void;
-  onDelete: (v: SheetVersionSummary) => void;
+  onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   onVsCurrent?: (v: SheetVersionSummary) => void;
   vsCurrentLoading?: number | null;
@@ -38,9 +38,7 @@ export function VersionMobileCards({
         return (
           <div
             key={v.id}
-            className={[
-              "p-4 rounded-xl border transition-all duration-150"
-            ].join(" ")}
+            className="p-4 rounded-xl border border-gray-200 transition-all duration-150"
           >
             <div className="flex items-start justify-between gap-3">
               {/* Left: checkbox + label */}
@@ -77,16 +75,18 @@ export function VersionMobileCards({
                     ? <span className="w-3.5 h-3.5 rounded-full border-2 border-primary-700 border-t-transparent animate-spin block" />
                     : <RotateCcw size={14} />}
                 </button>
-                <button
-                  onClick={() => onDelete(v)}
-                  disabled={deleting === v.id}
-                  className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors disabled:opacity-50"
-                  title="Obriši"
-                >
-                  {deleting === v.id
-                    ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin block" />
-                    : <Trash size={14} />}
-                </button>
+                {onDelete && (
+                  <button
+                    onClick={() => onDelete(v)}
+                    disabled={deleting === v.id}
+                    className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors disabled:opacity-50"
+                    title="Obriši"
+                  >
+                    {deleting === v.id
+                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin block" />
+                      : <Trash size={14} />}
+                  </button>
+                )}
               </div>
 
             </div>

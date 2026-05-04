@@ -197,7 +197,7 @@ export function VersionDiffModal({
                             ) : (
                               <>
                                 Kolona{" "}
-                                <span className="font-semibold font-mono" style={{ color: change.kind === "added" ? "#16a34a" : "#ef4444" }}>
+                                <span className={`font-semibold font-mono ${change.kind === "added" ? "text-emerald-600" : "text-red-500"}`}>
                                   {change.name}
                                 </span>{" "}
                                 {change.kind === "added" ? "dodata" : "uklonjena"}

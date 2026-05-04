@@ -157,17 +157,17 @@ export function DesktopSidebar({
             {!collapsed && <span>Podešavanja</span>}
           </button>
 
-          {/* Guide — assistants only */}
+          {/* eUputstvo — assistants only */}
           {!isStudent && (
             <button
               onClick={onGuideOpen}
-              title="Vodič"
+              title="eUputstvo"
               className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${collapsed ? "justify-center" : "gap-2.5"}`}
             >
               <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
                 {Icons.info}
               </span>
-              {!collapsed && <span>Vodič</span>}
+              {!collapsed && <span>eUputstvo</span>}
             </button>
           )}
 

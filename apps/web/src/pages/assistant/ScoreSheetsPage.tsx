@@ -75,7 +75,13 @@ export default function ScoreSheetsPage() {
         onSaveEditCol={actions.handleEditCol}
         showTransfer={actions.showTransfer}
         onCloseTransfer={() => actions.setShowTransfer(false)}
-        onTransferDone={() => activeSheetId && actions.showToast("Prenos završen", true)}
+        onTransferDone={() => {
+          if (activeSheetId) {
+            actions.showToast("Prenos završen", true);
+            // Refetch fresh data after transfer
+            void actions.handleRefetchSheet();
+          }
+        }}
         confirm={actions.confirm}
         onConfirmCancel={() => actions.setConfirm(null)}
         sheet={sheet}

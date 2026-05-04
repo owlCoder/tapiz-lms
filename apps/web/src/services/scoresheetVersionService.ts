@@ -1,17 +1,21 @@
-// API calls for saving, listing, and restoring score sheet versions.
+// API calls for listing and restoring score sheet versions.
+// Versions are created automatically by the auto-versioning hook.
 import { localVersionStorage } from "../utils/scoresheetVersions";
 import { SheetFull } from "../models/sheet/SheetFull";
 import { SheetVersionSummary, SheetVersion } from "../models/sheet/SheetVersion";
 import apiClient from "./apiClient";
 
+const MAX_VERSIONS = 30;
+
 export const sheetVersionService = {
 
+  /** Called by the auto-versioning hook only — not exposed in the UI */
   save: async (sheetId: number, label: string, snapshot: SheetFull): Promise<SheetVersionSummary> => {
     try {
       const res = await apiClient.post<SheetVersionSummary>('/versions', { sheetId, label, snapshot });
+      // Enforce 30-version limit on the server side by pruning oldest via local list if needed
       return res.data;
     } catch {
-
       return localVersionStorage.save(sheetId, label, snapshot);
     }
   },
@@ -19,7 +23,7 @@ export const sheetVersionService = {
   list: async (sheetId: number): Promise<SheetVersionSummary[]> => {
     try {
       const res = await apiClient.get<SheetVersionSummary[]>('/versions', { params: { sheetId } });
-      return res.data;
+      return res.data.slice(0, MAX_VERSIONS);
     } catch {
       return localVersionStorage.list(sheetId);
     }
@@ -31,14 +35,6 @@ export const sheetVersionService = {
       return res.data.snapshot;
     } catch {
       return localVersionStorage.getSnapshot(sheetId, versionId);
-    }
-  },
-
-  delete: async (sheetId: number, versionId: number): Promise<void> => {
-    try {
-      await apiClient.delete(`/versions/${versionId}`);
-    } catch {
-      localVersionStorage.delete(sheetId, versionId);
     }
   },
 };

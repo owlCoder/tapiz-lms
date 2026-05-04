@@ -1,11 +1,10 @@
-// VersionHistoryContent.tsx (prilagođen za VersionDiffModal)
+// VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
-import { History, RotateCcw, Plus, Trash } from "../icons";
+import { History, RotateCcw } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
-import { Button } from "../ui/forms/Button";
 import { SkeletonVersionList } from "../ui/skeleton/PageSkeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
@@ -31,13 +30,9 @@ const PAGE_SIZE = 3;
 export function VersionHistoryContent({ sheet, onRestore, onRequestClose, currentSheet }: Props) {
   const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [restoring, setRestoring] = useState<number | null>(null);
-  const [deleting, setDeleting] = useState<number | null>(null);
   const [restoringFull, setRestoringFull] = useState(false);
-  const [label, setLabel] = useState("");
   const [confirmRestore, setConfirmRestore] = useState<SheetVersionSummary | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<SheetVersionSummary | null>(null);
   const [page, setPage] = useState(1);
   const [prevVersionCount, setPrevVersionCount] = useState(0);
 
@@ -46,7 +41,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
     baseSnapshot: SheetFull;
   } | null>(null);
 
-  // ── Vs-Current state ──────────────────────────────────────────────────────
   const [vsCurrentLoading, setVsCurrentLoading] = useState<number | null>(null);
 
   if (versions.length !== prevVersionCount) {
@@ -66,20 +60,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
   useEffect(() => { (async () => { await loadVersions(); })(); }, [loadVersions]);
 
-  // ── Handlers ─────────────────────────────────────────────────────────────
-
-  const handleSave = async () => {
-    if (!label.trim()) return;
-    setSaving(true);
-    try {
-      const v = await sheetVersionService.save(sheet.id, label.trim(), sheet);
-      setVersions(prev => [v, ...prev]);
-      setLabel("");
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const handleRestore = async () => {
     if (!confirmRestore) return;
     setRestoring(confirmRestore.id);
@@ -95,19 +75,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
     }
   };
 
-  const handleDelete = async () => {
-    if (!confirmDelete) return;
-    setDeleting(confirmDelete.id);
-    try {
-      await sheetVersionService.delete(sheet.id, confirmDelete.id);
-      setVersions(prev => prev.filter(v => v.id !== confirmDelete.id));
-    } finally {
-      setDeleting(null);
-      setConfirmDelete(null);
-    }
-  };
-
-  // Quick "compare this version vs current table" – opens diff modal directly
   const handleVsCurrent = async (v: SheetVersionSummary) => {
     setVsCurrentLoading(v.id);
     try {
@@ -122,8 +89,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
   const startIndex = (page - 1) * PAGE_SIZE;
   const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
 
-  // ── Render ─────────────────────────────────────────────────────────────────
-
   return (
     <div className="flex flex-col relative">
       {restoringFull && (
@@ -134,7 +99,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
         </div>
       )}
 
-      {/* ── Modal za diff ── */}
+      {/* Modal za diff */}
       {diffResult && (
         <VersionDiffModal
           isOpen={true}
@@ -145,7 +110,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
         />
       )}
 
-      {/* ── Normal view (sakriven dok je modal otvoren) ── */}
+      {/* Normal view */}
       {!diffResult && (
         <>
           {/* Sheet info */}
@@ -157,33 +122,11 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             </p>
           </div>
 
-          {/* Save current state */}
-          <div className="mb-4">
-            <p className="text-xs font-medium text-gray-600 mb-2">Čuvanje trenutnog stanja</p>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={label}
-                onChange={e => setLabel(e.target.value)}
-                onKeyDown={e => { if (e.key === "Enter") handleSave(); }}
-                placeholder="Naziv verzije (npr. 'Pre ispita')"
-                className="flex-1 px-3 py-2 text-xs border border-gray-200 rounded-lg outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 bg-white"
-                maxLength={80}
-              />
-              <Button
-                variant="primary"
-                onClick={handleSave}
-                disabled={!label.trim() || saving}
-                className="rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
-              >
-                {saving
-                  ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                  : <Plus size={14} className="-mr-1" />}
-                Čuvanje
-              </Button>
-            </div>
-            <p className="text-[11px] text-gray-400 mt-1.5">
-              Čuvaju se podaci svih redova, kolona i vrednosti.
+          {/* Info about auto-versioning */}
+          <div className="mb-4 px-3 py-2.5 bg-primary-50 rounded-lg border border-primary-100">
+            <p className="text-xs text-primary-700 font-medium">Automatsko čuvanje verzija</p>
+            <p className="text-[11px] text-primary-500 mt-0.5">
+              Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Čuva se poslednjih 30 verzija.
             </p>
           </div>
 
@@ -195,15 +138,16 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
               <div className="text-center py-8 text-gray-400">
                 <History size={28} className="mx-auto mb-2 opacity-30" />
                 <p className="text-sm">Nema sačuvanih verzija</p>
+                <p className="text-xs mt-1 opacity-70">Verzija će biti kreirana nakon prve izmene</p>
               </div>
             ) : (
               <>
                 <VersionTable
                   versions={paginatedVersions}
                   restoring={restoring}
-                  deleting={deleting}
+                  deleting={null}
                   onRestore={setConfirmRestore}
-                  onDelete={setConfirmDelete}
+                  onDelete={undefined}
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
@@ -211,9 +155,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                 <VersionMobileCards
                   versions={paginatedVersions}
                   restoring={restoring}
-                  deleting={deleting}
+                  deleting={null}
                   onRestore={setConfirmRestore}
-                  onDelete={setConfirmDelete}
+                  onDelete={undefined}
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
@@ -232,7 +176,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
           {/* Usage */}
           <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
-            Upotreba limita verzija: {versions.length}/50
+            Sačuvane verzije: {versions.length}/30
           </div>
         </>
       )}
@@ -253,25 +197,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           onConfirm={handleRestore}
           onCancel={() => setConfirmRestore(null)}
           icon={<RotateCcw size={22} className="text-primary-600" />}
-        />
-      )}
-
-      {confirmDelete && (
-        <ConfirmDialog
-          title="Brisanje verzije"
-          description={
-            <>
-              Verzija{" "}
-              <span className="font-medium text-gray-800">„{confirmDelete.label}"</span>{" "}
-              će biti trajno obrisana.
-            </>
-          }
-          confirmLabel="Brisanje"
-          loading={deleting === confirmDelete.id}
-          onConfirm={handleDelete}
-          onCancel={() => setConfirmDelete(null)}
-          icon={<Trash size={22} className="text-red-600" />}
-          danger
         />
       )}
     </div>

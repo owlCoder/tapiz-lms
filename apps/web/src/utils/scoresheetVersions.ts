@@ -1,5 +1,7 @@
 // LocalStorage-backed version snapshot storage for score sheets.
+// Versions are created automatically; manual save/delete is not exposed.
 const LS_KEY = (sheetId: number) => `sheet_versions_${sheetId}`;
+const MAX_VERSIONS = 30;
 
 interface LocalVersion {
   id: number;
@@ -24,10 +26,11 @@ export const localVersionStorage = {
       sheetId,
       label,
       createdAt: new Date().toISOString(),
-      createdByName: "Ti",
+      createdByName: "Auto",
       snapshot,
     };
-    const updated = [newVersion, ...existing].slice(0, 50);
+    // Keep newest MAX_VERSIONS, drop oldest first
+    const updated = [newVersion, ...existing].slice(0, MAX_VERSIONS);
     localStorage.setItem(LS_KEY(sheetId), JSON.stringify(updated));
 
     const summary: import("../models/sheet/SheetVersion").SheetVersionSummary = {
@@ -41,7 +44,6 @@ export const localVersionStorage = {
   },
 
   list: (sheetId: number): import("../models/sheet/SheetVersion").SheetVersionSummary[] => {
-
     return localVersionStorage.getAll(sheetId).map((v) => ({
       id: v.id,
       sheetId: v.sheetId,
@@ -57,7 +59,8 @@ export const localVersionStorage = {
     return v.snapshot;
   },
 
-  delete: (sheetId: number, versionId: number): void => {
+  // Internal use only — exposed for restore, not manual delete
+  _delete: (sheetId: number, versionId: number): void => {
     const updated = localVersionStorage.getAll(sheetId).filter(x => x.id !== versionId);
     localStorage.setItem(LS_KEY(sheetId), JSON.stringify(updated));
   },

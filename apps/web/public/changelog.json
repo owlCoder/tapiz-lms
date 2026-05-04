@@ -1,11 +1,12 @@
 [
   {
-    "version": "v5.2.8",
-    "date": "3. maj 2026.",
+    "version": "v5.2.9",
+    "date": "4. maj 2026.",
     "badge": "Najnovije",
     "changes": [
       "<strong>Landing page</strong> – Sada je dostupna početna stranica sa pregledom funkcionalnosti koje Tapiz nudi.",
-      "<strong>Ispravke grešaka</strong> – Navigacioni meni je sada konzistentan na različitim uređajima."
+      "<strong>Ispravke grešaka</strong> – Navigacioni meni je sada konzistentan na različitim uređajima.",
+      "<strong>Ispravke istoriji izmena</strong> – Istorija verzija sada automatski čuva istoriju izmena nad tabelama."
     ]
   },
   {

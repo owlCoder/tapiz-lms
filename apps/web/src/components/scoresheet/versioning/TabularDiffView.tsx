@@ -43,7 +43,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
             </div>
 
             {/* Scrollable table */}
-            <div className="overflow-auto rounded-xl border border-gray-200 max-h-[50vh]">
+            <div className="diff-table overflow-auto rounded-xl border border-gray-200 max-h-[50vh]">
                 <table className="w-full text-[11px] border-collapse min-w-max">
                     <thead className="sticky top-0 z-50">
                         <tr className="bg-gray-50">
@@ -170,10 +170,10 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
 
             {/* Legend */}
             <div className="flex flex-wrap gap-3 text-[10px] text-gray-500 pt-1">
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-100! border border-emerald-300" /> Dodato</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-red-100! border border-red-300" /> Uklonjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-blue-100! border border-blue-300" /> Izmenjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-white!  border border-gray-200" /> Nepromenjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-200" /> Dodato</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-red-100 border border-red-200" /> Uklonjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-blue-200" /> Izmenjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-white border border-gray-200" /> Nepromenjeno</span>
                 <span className="ml-auto text-gray-400">{olderLabel} → {newerLabel}</span>
             </div>
         </div>

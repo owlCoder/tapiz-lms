@@ -62,7 +62,7 @@ export function Hero() {
 
           {/* Subtitle */}
           <p className="text-base leading-relaxed text-white/50 max-w-md mx-auto md:mx-0 mb-8 animate-fade-up" style={{ animationDelay: "0.16s" }}>
-            Tapiz digitalizuje ceo tok — QR skeniranje, bodovne tabele i duboka analitika za asistente i studente FTN-a.
+            Tapiz digitalizuje ceo proces — QR skeniranje, bodovne tabele i napredna analitika za asistente i studente.
           </p>
 
           {/* CTA Buttons */}

@@ -9,7 +9,8 @@ interface Props {
   restoring: number | null;
   deleting: number | null;
   onRestore: (v: SheetVersionSummary) => void;
-  onDelete: (v: SheetVersionSummary) => void;
+  /** Optional — when not provided the delete button is hidden */
+  onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
   onVsCurrent?: (v: SheetVersionSummary) => void;
@@ -61,17 +62,17 @@ export function VersionTable({
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-1">
                     {onVsCurrent && (
-                      <Button
-                        variant="outline-secondary"
+                      <button
+                        type="button"
                         onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
                         disabled={isVsCurrentLoading}
-                        className="gap-1! text-xs! px-2! py-1.5! border-0! text-amber-600! hover:bg-amber-50!"
+                        className="p-1.5 rounded-md text-amber-500 hover:bg-amber-50 transition-colors disabled:opacity-40"
                         title="Uporedi sa trenutnom tabelom"
                       >
                         {isVsCurrentLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
+                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
                           : <Compare size={12} />}
-                      </Button>
+                      </button>
                     )}
                     <Button
                       variant="outline-secondary"
@@ -84,17 +85,19 @@ export function VersionTable({
                         ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
                         : <RotateCcw size={13} />}
                     </Button>
-                    <Button
-                      variant="outline-danger"
-                      onClick={() => onDelete(v)}
-                      disabled={deleting === v.id}
-                      className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
-                      title="Brisanje"
-                    >
-                      {deleting === v.id
-                        ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
-                        : <Trash size={13} />}
-                    </Button>
+                    {onDelete && (
+                      <Button
+                        variant="outline-danger"
+                        onClick={() => onDelete(v)}
+                        disabled={deleting === v.id}
+                        className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
+                        title="Brisanje"
+                      >
+                        {deleting === v.id
+                          ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                          : <Trash size={13} />}
+                      </Button>
+                    )}
                   </div>
                 </td>
               </tr>
