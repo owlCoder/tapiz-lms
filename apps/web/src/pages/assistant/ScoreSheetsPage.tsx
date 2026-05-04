@@ -15,9 +15,9 @@ import { useSheetActions } from "../../hooks/useSheetActions";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { Button } from "../../components/ui/forms/Button";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
 import { BaseModal } from "../../components/ui/modals/BaseModal";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../components/ui/skeleton/SheetSkeletons";
+import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -172,11 +172,12 @@ export default function ScoreSheetsPage() {
       </div>
 
       {actions.showHistory && sheet && (
-        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sačuvane istorije verzija tabele">
+        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sačuvane istorije verzija tabele" size="lg">
           <VersionHistoryContent
             sheet={sheet}
             onRestore={actions.handleRestoreVersion}
             onRequestClose={() => actions.setShowHistory(false)}
+            currentSheet={sheet}
           />
         </BaseModal>
       )}

@@ -1,5 +1,5 @@
-// Mobile card list showing saved sheet versions with diff-select support.
-import { RotateCcw, Trash } from "../../icons";
+// Mobile card list showing saved sheet versions with diff-select and vs-current support.
+import { RotateCcw, Trash, Table } from "../../icons";
 import type { SheetVersionSummary } from "../../../models/sheet/SheetVersion";
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
   diffSelecting: boolean;
   diffSelected: number[];
   onDiffSelect: (id: number) => void;
+  onVsCurrent?: (v: SheetVersionSummary) => void;
+  vsCurrentLoading?: number | null;
 }
 
 export function VersionMobileCards({
@@ -24,6 +26,8 @@ export function VersionMobileCards({
   diffSelecting,
   diffSelected,
   onDiffSelect,
+  onVsCurrent,
+  vsCurrentLoading,
 }: Props) {
   if (versions.length === 0) {
     return (
@@ -38,6 +42,7 @@ export function VersionMobileCards({
       {versions.map((v, idx) => {
         const isSelected = diffSelected.includes(v.id);
         const isDisabled = diffSelecting && diffSelected.length === 2 && !isSelected;
+        const isVsCurrentLoading = vsCurrentLoading === v.id;
 
         return (
           <div
@@ -47,7 +52,7 @@ export function VersionMobileCards({
               "p-4 rounded-xl border transition-all duration-150",
               diffSelecting ? "cursor-pointer select-none" : "",
               isSelected
-                ? "bg-primary-50 border-primary-200 ring-1 ring-primary-200"
+                ? "bg-primary-50 border-primary-200"
                 : idx % 2 === 0
                   ? "bg-white border-gray-100"
                   : "bg-gray-50 border-gray-100",
@@ -60,7 +65,7 @@ export function VersionMobileCards({
                 {diffSelecting && (
                   <div
                     className={[
-                      "w-4 h-4 rounded border-2 flex items-center justify-center transition-colors shrink-0",
+                      "w-4 h-4 rounded border-0 flex items-center justify-center transition-colors shrink-0",
                       isSelected ? "bg-primary-600 border-primary-600" : "border-gray-300 bg-white",
                     ].join(" ")}
                   >
@@ -89,6 +94,18 @@ export function VersionMobileCards({
                 )
               ) : (
                 <div className="flex items-center gap-1 shrink-0">
+                  {onVsCurrent && (
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onVsCurrent(v); }}
+                      disabled={isVsCurrentLoading}
+                      className="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-500 transition-colors disabled:opacity-50"
+                      title="Uporedi sa trenutnom tabelom"
+                    >
+                      {isVsCurrentLoading
+                        ? <span className="w-3.5 h-3.5 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
+                        : <Table size={14} />}
+                    </button>
+                  )}
                   <button
                     onClick={() => onRestore(v)}
                     disabled={restoring === v.id}

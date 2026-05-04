@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
-import { History, RotateCcw, Plus, Trash, GitCompare, X } from "../icons";
+import { History, RotateCcw, Plus, Trash, GitCompare, X, Compare } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
 import { Button } from "../ui/forms/Button";
@@ -22,11 +22,13 @@ interface Props {
   sheet: SheetFull;
   onRestore: (snapshot: SheetFull) => Promise<void>;
   onRequestClose?: () => void;
+  /** Live current sheet passed down so VersionDiffModal can offer "vs Current" mode */
+  currentSheet?: SheetFull;
 }
 
 const PAGE_SIZE = 3;
 
-export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Props) {
+export function VersionHistoryContent({ sheet, onRestore, onRequestClose, currentSheet }: Props) {
   const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -39,7 +41,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   const [page, setPage] = useState(1);
   const [prevVersionCount, setPrevVersionCount] = useState(0);
 
-  // ── Diff state ──────────────────────────────────────────────────────────────
   const [diffSelecting, setDiffSelecting] = useState(false);
   const [diffSelected, setDiffSelected] = useState<number[]>([]);
   const [diffLoading, setDiffLoading] = useState(false);
@@ -49,6 +50,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     baseSnapshot: SheetFull;
     compareSnapshot: SheetFull;
   } | null>(null);
+
+  // ── Vs-Current state (quick compare single version vs live sheet) ──────────
+  const [vsCurrentLoading, setVsCurrentLoading] = useState<number | null>(null);
 
   if (versions.length !== prevVersionCount) {
     setPrevVersionCount(versions.length);
@@ -152,6 +156,19 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     }
   };
 
+  // Quick "compare this version vs current table" – opens diff modal directly
+  const handleVsCurrent = async (v: SheetVersionSummary) => {
+    setVsCurrentLoading(v.id);
+    try {
+      const snap = await sheetVersionService.getSnapshot(sheet.id, v.id);
+      // We pass the same version as both base/compare — the modal will use
+      // the "version-vs-current" mode automatically since currentSheet is provided.
+      setDiffResult({ base: v, compare: v, baseSnapshot: snap, compareSnapshot: snap });
+    } finally {
+      setVsCurrentLoading(null);
+    }
+  };
+
   const totalPages = Math.ceil(versions.length / PAGE_SIZE);
   const startIndex = (page - 1) * PAGE_SIZE;
   const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
@@ -178,6 +195,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
           baseSnapshot={diffResult.baseSnapshot}
           compareSnapshot={diffResult.compareSnapshot}
           formatDate={formatDate}
+          currentSheet={currentSheet}
         />
       )}
 
@@ -231,29 +249,29 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   onClick={handleStartDiff}
                   className="flex items-center gap-2 w-full px-3 py-2 rounded-lg border border-dashed border-primary-200 text-primary-600 hover:bg-primary-50 hover:border-primary-300 transition-all text-xs font-semibold"
                 >
-                  <GitCompare size={14} />
-                  Uporedi dve verzije (diff)
+                  <Compare size={14} />
+                  Poređenje 2 verzije izmene
                 </button>
               ) : (
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-50 border border-primary-200">
                   <GitCompare size={14} className="text-primary-600 shrink-0" />
                   <p className="text-xs text-primary-700 font-medium flex-1">
-                    {diffSelected.length === 0 && "Izaberi prvu verziju za poređenje"}
-                    {diffSelected.length === 1 && "Izaberi drugu verziju za poređenje"}
-                    {diffSelected.length === 2 && "Obe verzije izabrane — spremi za diff"}
+                    {diffSelected.length === 0 && "Izaberite prvu verziju za poređenje"}
+                    {diffSelected.length === 1 && "Izaberite drugu verziju za poređenje"}
+                    {diffSelected.length === 2 && "Obe verzije izabrane"}
                   </p>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {diffSelected.length === 2 && (
                       <Button
-                        variant="primary"
+                        variant="outline-secondary"
                         onClick={handleRunDiff}
                         disabled={diffLoading}
-                        className="text-xs! py-1! px-2.5! gap-1!"
+                        className="text-xs! py-1! px-2.5! gap-1! bg-primary-100 hover:bg-primary-100/70 border-primary-200 text-primary-600"
                       >
                         {diffLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                          : <GitCompare size={12} />}
-                        Diff
+                          ? <span className="w-3 h-3 rounded-full border-2 border-primary-500 border-t-transparent animate-spin" />
+                          : <Compare size={12} />}
+                        Poređenje
                       </Button>
                     )}
                     <button
@@ -290,6 +308,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   diffSelecting={diffSelecting}
                   diffSelected={diffSelected}
                   onDiffSelect={handleDiffSelect}
+                  vsCurrentLoading={vsCurrentLoading}
+                  onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                 />
                 <VersionMobileCards
                   versions={paginatedVersions}
@@ -301,6 +321,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
                   diffSelecting={diffSelecting}
                   diffSelected={diffSelected}
                   onDiffSelect={handleDiffSelect}
+                  vsCurrentLoading={vsCurrentLoading}
+                  onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                 />
                 <VersionPagination
                   page={page}

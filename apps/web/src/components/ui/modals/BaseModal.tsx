@@ -11,9 +11,18 @@ interface BaseModalProps {
   children: ReactNode;
   xShown?: boolean;
   icon?: ReactNode;
+  /** Controls max-width. Default is "md" (28rem). Use "lg" for wider content like version history. */
+  size?: "sm" | "md" | "lg" | "xl";
 }
 
-export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xShown = false }: BaseModalProps) {
+const sizeClass: Record<NonNullable<BaseModalProps["size"]>, string> = {
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-lg",
+  xl: "max-w-2xl",
+};
+
+export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xShown = false, size = "md" }: BaseModalProps) {
   if (!isOpen) return null;
 
   return createPortal(
@@ -21,7 +30,7 @@ export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xS
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4" style={{ animation: "var(--animate-scale-in)" }}>
+      <div className={`bg-white rounded-2xl shadow-2xl w-full ${sizeClass[size]} p-6 space-y-4`} style={{ animation: "var(--animate-scale-in)" }}>
         {/* Header with icon, title, and optional X button */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
