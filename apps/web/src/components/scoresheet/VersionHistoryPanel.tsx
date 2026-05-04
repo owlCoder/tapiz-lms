@@ -1,15 +1,16 @@
-// Panel for saving, restoring, and deleting named snapshots of a score sheet.
+// VersionHistoryContent.tsx (prilagođen za VersionDiffModal)
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../models/sheet/SheetFull";
 import { SheetVersionSummary } from "../../models/sheet/SheetVersion";
-import { History, RotateCcw, Plus, Trash } from "../icons";
+import { History, RotateCcw, Plus, Trash, GitCompare, X } from "../icons";
 import { sheetVersionService } from "../../services/scoresheetVersionService";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
 import { Button } from "../ui/forms/Button";
 import { SkeletonVersionList } from "../ui/skeleton/PageSkeletons";
-import { VersionTable } from "./VersionTable";
-import { VersionMobileCards } from "./VersionMobileCards";
-import { VersionPagination } from "./VersionPagination";
+import { VersionMobileCards } from "./versioning/VersionMobileCards";
+import { VersionTable } from "./versioning/VersionTable";
+import { VersionPagination } from "./versioning/VersionPagination";
+import { VersionDiffModal } from "./versioning/VersionDiffPanel";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -38,6 +39,17 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   const [page, setPage] = useState(1);
   const [prevVersionCount, setPrevVersionCount] = useState(0);
 
+  // ── Diff state ──────────────────────────────────────────────────────────────
+  const [diffSelecting, setDiffSelecting] = useState(false);
+  const [diffSelected, setDiffSelected] = useState<number[]>([]);
+  const [diffLoading, setDiffLoading] = useState(false);
+  const [diffResult, setDiffResult] = useState<{
+    base: SheetVersionSummary;
+    compare: SheetVersionSummary;
+    baseSnapshot: SheetFull;
+    compareSnapshot: SheetFull;
+  } | null>(null);
+
   if (versions.length !== prevVersionCount) {
     setPrevVersionCount(versions.length);
     setPage(1);
@@ -54,6 +66,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
   }, [sheet.id]);
 
   useEffect(() => { (async () => { await loadVersions(); })(); }, [loadVersions]);
+
+  // ── Handlers ─────────────────────────────────────────────────────────────
 
   const handleSave = async () => {
     if (!label.trim()) return;
@@ -94,12 +108,58 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
     }
   };
 
+  // ── Diff handlers ──────────────────────────────────────────────────────────
+
+  const handleDiffSelect = (id: number) => {
+    setDiffSelected(prev => {
+      if (prev.includes(id)) return prev.filter(x => x !== id);
+      if (prev.length < 2) return [...prev, id];
+      return prev;
+    });
+  };
+
+  const handleStartDiff = () => {
+    setDiffSelecting(true);
+    setDiffSelected([]);
+    setDiffResult(null);
+  };
+
+  const handleCancelDiff = () => {
+    setDiffSelecting(false);
+    setDiffSelected([]);
+  };
+
+  const handleRunDiff = async () => {
+    if (diffSelected.length !== 2) return;
+    setDiffLoading(true);
+    try {
+      const [snapA, snapB] = await Promise.all([
+        sheetVersionService.getSnapshot(sheet.id, diffSelected[0]),
+        sheetVersionService.getSnapshot(sheet.id, diffSelected[1]),
+      ]);
+      const versionA = versions.find(v => v.id === diffSelected[0])!;
+      const versionB = versions.find(v => v.id === diffSelected[1])!;
+      setDiffResult({
+        base: versionA,
+        compare: versionB,
+        baseSnapshot: snapA,
+        compareSnapshot: snapB,
+      });
+      setDiffSelecting(false);
+      setDiffSelected([]);
+    } finally {
+      setDiffLoading(false);
+    }
+  };
+
   const totalPages = Math.ceil(versions.length / PAGE_SIZE);
   const startIndex = (page - 1) * PAGE_SIZE;
   const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
 
+  // ── Render ─────────────────────────────────────────────────────────────────
+
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col relative">
       {restoringFull && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl gap-3">
           <span className="w-8 h-8 rounded-full border-4 border-primary-200 border-t-primary-600 animate-spin" />
@@ -108,85 +168,170 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
         </div>
       )}
 
-      {/* Sheet info */}
-      <div className="mb-4 pb-3 border-b border-gray-100">
-        <p className="text-xs text-gray-600">Tabela</p>
-        <p className="text-sm font-medium text-gray-800">
-          {sheet.name} <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
-        </p>
-      </div>
+      {/* ── Modal za diff ── */}
+      {diffResult && (
+        <VersionDiffModal
+          isOpen={true}
+          onClose={() => setDiffResult(null)}
+          baseVersion={diffResult.base}
+          compareVersion={diffResult.compare}
+          baseSnapshot={diffResult.baseSnapshot}
+          compareSnapshot={diffResult.compareSnapshot}
+          formatDate={formatDate}
+        />
+      )}
 
-      {/* Save current state */}
-      <div className="mb-4">
-        <p className="text-xs font-medium text-gray-600 mb-2">Čuvanje trenutnog stanja</p>
-        <div className="flex gap-2">
-          <input
-            type="text" value={label}
-            onChange={e => setLabel(e.target.value)}
-            onKeyDown={e => { if (e.key === "Enter") handleSave(); }}
-            placeholder="Naziv verzije (npr. 'Pre ispita')"
-            className="flex-1 px-3 py-2 text-xs border border-gray-200 rounded-lg outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 bg-white"
-            maxLength={80}
-          />
-          <Button variant="primary" onClick={handleSave} disabled={!label.trim() || saving}
-            className="rounded-lg text-xs font-medium transition-colors disabled:opacity-40">
-            {saving
-              ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
-              : <Plus size={14} className="-mr-1" />}
-            Čuvanje
-          </Button>
-        </div>
-        <p className="text-[11px] text-gray-400 mt-1.5">Čuvaju se podaci svih redova, kolona i vrednosti.</p>
-      </div>
-
-      {/* Version list */}
-      <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
-        {loading ? (
-          <SkeletonVersionList rows={3} />
-        ) : versions.length === 0 ? (
-          <div className="text-center py-8 text-gray-400">
-            <History size={28} className="mx-auto mb-2 opacity-30" />
-            <p className="text-sm">Nema sačuvanih verzija</p>
+      {/* ── Normal view (sakriven dok je modal otvoren) ── */}
+      {!diffResult && (
+        <>
+          {/* Sheet info */}
+          <div className="mb-4 pb-3 border-b border-gray-100">
+            <p className="text-xs text-gray-600">Tabela</p>
+            <p className="text-sm font-medium text-gray-800">
+              {sheet.name}{" "}
+              <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
+            </p>
           </div>
-        ) : (
-          <>
-            <VersionTable
-              versions={paginatedVersions}
-              restoring={restoring}
-              deleting={deleting}
-              onRestore={setConfirmRestore}
-              onDelete={setConfirmDelete}
-              formatDate={formatDate}
-            />
-            <VersionMobileCards
-              versions={paginatedVersions}
-              restoring={restoring}
-              deleting={deleting}
-              onRestore={setConfirmRestore}
-              onDelete={setConfirmDelete}
-              formatDate={formatDate}
-            />
-            <VersionPagination
-              page={page}
-              totalPages={totalPages}
-              totalCount={versions.length}
-              pageSize={PAGE_SIZE}
-              onPrev={() => setPage(p => p - 1)}
-              onNext={() => setPage(p => p + 1)}
-            />
-          </>
-        )}
-      </div>
 
-      {/* Usage */}
-      <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
-        Upotreba limita verzija: {versions.length}/50
-      </div>
+          {/* Save current state */}
+          <div className="mb-4">
+            <p className="text-xs font-medium text-gray-600 mb-2">Čuvanje trenutnog stanja</p>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={label}
+                onChange={e => setLabel(e.target.value)}
+                onKeyDown={e => { if (e.key === "Enter") handleSave(); }}
+                placeholder="Naziv verzije (npr. 'Pre ispita')"
+                className="flex-1 px-3 py-2 text-xs border border-gray-200 rounded-lg outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 bg-white"
+                maxLength={80}
+              />
+              <Button
+                variant="primary"
+                onClick={handleSave}
+                disabled={!label.trim() || saving}
+                className="rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
+              >
+                {saving
+                  ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  : <Plus size={14} className="-mr-1" />}
+                Čuvanje
+              </Button>
+            </div>
+            <p className="text-[11px] text-gray-400 mt-1.5">
+              Čuvaju se podaci svih redova, kolona i vrednosti.
+            </p>
+          </div>
+
+          {/* ── Diff toolbar ── */}
+          {versions.length >= 2 && (
+            <div className="mb-3">
+              {!diffSelecting ? (
+                <button
+                  onClick={handleStartDiff}
+                  className="flex items-center gap-2 w-full px-3 py-2 rounded-lg border border-dashed border-primary-200 text-primary-600 hover:bg-primary-50 hover:border-primary-300 transition-all text-xs font-semibold"
+                >
+                  <GitCompare size={14} />
+                  Uporedi dve verzije (diff)
+                </button>
+              ) : (
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-50 border border-primary-200">
+                  <GitCompare size={14} className="text-primary-600 shrink-0" />
+                  <p className="text-xs text-primary-700 font-medium flex-1">
+                    {diffSelected.length === 0 && "Izaberi prvu verziju za poređenje"}
+                    {diffSelected.length === 1 && "Izaberi drugu verziju za poređenje"}
+                    {diffSelected.length === 2 && "Obe verzije izabrane — spremi za diff"}
+                  </p>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {diffSelected.length === 2 && (
+                      <Button
+                        variant="primary"
+                        onClick={handleRunDiff}
+                        disabled={diffLoading}
+                        className="text-xs! py-1! px-2.5! gap-1!"
+                      >
+                        {diffLoading
+                          ? <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                          : <GitCompare size={12} />}
+                        Diff
+                      </Button>
+                    )}
+                    <button
+                      onClick={handleCancelDiff}
+                      className="p-1 rounded hover:bg-primary-100 text-primary-500 transition-colors"
+                      title="Otkaži"
+                    >
+                      <X size={13} />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Version list */}
+          <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
+            {loading ? (
+              <SkeletonVersionList rows={3} />
+            ) : versions.length === 0 ? (
+              <div className="text-center py-8 text-gray-400">
+                <History size={28} className="mx-auto mb-2 opacity-30" />
+                <p className="text-sm">Nema sačuvanih verzija</p>
+              </div>
+            ) : (
+              <>
+                <VersionTable
+                  versions={paginatedVersions}
+                  restoring={restoring}
+                  deleting={deleting}
+                  onRestore={setConfirmRestore}
+                  onDelete={setConfirmDelete}
+                  formatDate={formatDate}
+                  diffSelecting={diffSelecting}
+                  diffSelected={diffSelected}
+                  onDiffSelect={handleDiffSelect}
+                />
+                <VersionMobileCards
+                  versions={paginatedVersions}
+                  restoring={restoring}
+                  deleting={deleting}
+                  onRestore={setConfirmRestore}
+                  onDelete={setConfirmDelete}
+                  formatDate={formatDate}
+                  diffSelecting={diffSelecting}
+                  diffSelected={diffSelected}
+                  onDiffSelect={handleDiffSelect}
+                />
+                <VersionPagination
+                  page={page}
+                  totalPages={totalPages}
+                  totalCount={versions.length}
+                  pageSize={PAGE_SIZE}
+                  onPrev={() => setPage(p => p - 1)}
+                  onNext={() => setPage(p => p + 1)}
+                />
+              </>
+            )}
+          </div>
+
+          {/* Usage */}
+          <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
+            Upotreba limita verzija: {versions.length}/50
+          </div>
+        </>
+      )}
 
       {confirmRestore && (
         <ConfirmDialog
           title="Vraćanje verzije"
-          description={<>Da li želite da vratite tabelu na verziju <span className="font-medium text-gray-800">„{confirmRestore.label}"</span>?<br />Trenutno stanje će biti izgubljeno ako nije sačuvano.</>}
+          description={
+            <>
+              Da li želite da vratite tabelu na verziju{" "}
+              <span className="font-medium text-gray-800">„{confirmRestore.label}"</span>?
+              <br />
+              Trenutno stanje će biti izgubljeno ako nije sačuvano.
+            </>
+          }
           confirmLabel="Vraćanje"
           loading={restoring === confirmRestore.id}
           onConfirm={handleRestore}
@@ -198,7 +343,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose }: Prop
       {confirmDelete && (
         <ConfirmDialog
           title="Brisanje verzije"
-          description={<>Verzija <span className="font-medium text-gray-800">„{confirmDelete.label}"</span> će biti trajno obrisana.</>}
+          description={
+            <>
+              Verzija{" "}
+              <span className="font-medium text-gray-800">„{confirmDelete.label}"</span>{" "}
+              će biti trajno obrisana.
+            </>
+          }
           confirmLabel="Brisanje"
           loading={deleting === confirmDelete.id}
           onConfirm={handleDelete}

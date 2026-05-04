@@ -6,36 +6,15 @@ interface LogoMarkProps {
   bgOpacity?: number;
 }
 
-export const LogoMark = ({ 
-  size = 28, 
-  className, 
-  bgClassName,
-  bgFill = "white", 
-  bgOpacity = 0.15 
+export const LogoMark = ({
+  size = 28,
+  className
 }: LogoMarkProps) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    className={className}
-  >
-    <rect 
-      width="32" 
-      height="32" 
-      rx="8" 
-      className={bgClassName}
-      fill={bgClassName ? undefined : bgFill}
-      fillOpacity={bgClassName ? undefined : bgOpacity}
-    />
-    {/* QR corner markers */}
-    <rect x="7" y="7" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" fill="none" />
-    <rect x="9.5" y="9.5" width="2" height="2" rx="0.5" fill="white" />
-    <rect x="18" y="7" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" fill="none" />
-    <rect x="20.5" y="9.5" width="2" height="2" rx="0.5" fill="white" />
-    <rect x="7" y="18" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" fill="none" />
-    <rect x="9.5" y="20.5" width="2" height="2" rx="0.5" fill="white" />
-    {/* Bottom-right: tap/check mark */}
-    <polyline points="19,21 21,23 25,18" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  <svg width={size} height={size} className={className} viewBox="0 0 32 32" fill="none">
+    <rect width="32" height="32" rx="8" fill="#185FA5" />
+    <rect x="7" y="7" width="8" height="8" rx="2" fill="white" opacity="0.9" />
+    <rect x="17" y="7" width="8" height="8" rx="2" fill="white" opacity="0.5" />
+    <rect x="7" y="17" width="8" height="8" rx="2" fill="white" opacity="0.5" />
+    <rect x="17" y="17" width="8" height="8" rx="2" fill="#85B7EB" />
   </svg>
 );

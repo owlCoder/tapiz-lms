@@ -1,42 +1,30 @@
-// pages/public/LandingPage.tsx
-// Refactored: components split into /components/landing/
 import { Navbar, Hero, Features, RolesSection, CTA, Footer } from "../../components/landing";
+import { StatsStrip } from "../../components/landing/StatsStrip";
+import { LogoMarquee } from "../../components/landing/LogoMarquee";
+import { WhyTapiz } from "../../components/landing/WhyTapiz";
+import { Testimonials } from "../../components/landing/Testimonials";
 
 export default function LandingPage() {
   return (
-    <div className="bg-[#020810] min-h-screen scroll-smooth">
+    <div className="bg-[#040c1e] min-h-screen text-white" style={{ fontFamily: "'DM Sans', -apple-system, system-ui, sans-serif" }}>
       <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(18px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50%       { transform: translateY(-28px); }
-        }
-        @keyframes floatReverse {
-          0%, 100% { transform: translateY(0); }
-          50%       { transform: translateY(28px); }
-        }
-        @keyframes beamSlide {
-          0%   { transform: rotate(10deg) translateX(-5%) translateY(-5%); opacity: 0.4; }
-          100% { transform: rotate(20deg) translateX(8%)  translateY(8%);  opacity: 1; }
-        }
-        .animate-fade-up {
-          animation: fadeUp 0.5s ease both;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar       { width: 6px; }
-        ::-webkit-scrollbar-track { background: #020810; }
-        ::-webkit-scrollbar-thumb { background: #185FA5; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #378ADD; }
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,400&display=swap');
+        html { scroll-behavior: smooth; }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        @keyframes marquee { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+        @keyframes floatReverse { 0%,100%{transform:translateY(0)} 50%{transform:translateY(20px)} }
+        .animate-fade-up { animation: fadeUp 0.6s ease both; }
       `}</style>
-
       <Navbar />
       <Hero />
+      <StatsStrip />
+      <LogoMarquee />
       <Features />
+      <WhyTapiz />
       <RolesSection />
+      <Testimonials />
       <CTA />
       <Footer />
     </div>
