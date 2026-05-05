@@ -5,7 +5,6 @@ import { NoStudentsState } from "../shared/NoStudentsState";
 import type { AbsenceStudent } from "../../models/attendance/Absence";
 import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
-import { CheckCircle } from "../icons";
 
 type SortKey = "name" | "index" | "attendance";
 type SortDir = "asc" | "desc";
