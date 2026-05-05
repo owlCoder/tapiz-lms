@@ -9,6 +9,7 @@ export function useSessions(subjectId: number | null) {
     queryKey: qk.sessions(subjectId!),
     queryFn: () => sessionService.getAll(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+    staleTime: 30 * 1000,
   });
 }
 

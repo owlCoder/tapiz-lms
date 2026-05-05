@@ -9,6 +9,7 @@ export function useMySubjects() {
   return useQuery({
     queryKey: qk.subjectsMy(),
     queryFn: () => subjectService.getMy().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
@@ -17,6 +18,7 @@ export function useInactiveSubjects() {
     queryKey: qk.subjectsMyInactive(),
     queryFn: () =>
       subjectService.getInactive().then((r) => r.data).catch(() => [] as Subject[]),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
@@ -24,6 +26,7 @@ export function useAllSubjects() {
   return useQuery({
     queryKey: qk.subjects(),
     queryFn: () => subjectService.getAll().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
@@ -31,6 +34,7 @@ export function useEnrolledSubjects() {
   return useQuery({
     queryKey: qk.subjectsEnrolled(),
     queryFn: () => subjectService.getEnrolled().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
@@ -39,6 +43,7 @@ export function useSubjectStudents(subjectId: number | null) {
     queryKey: qk.subjectStudents(subjectId!),
     queryFn: () => subjectService.getStudents(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+    staleTime: 5 * 60 * 1000,
   });
 }
 
@@ -61,6 +66,7 @@ export function useSubjectAssistants(subjectId: number | null) {
     queryKey: qk.subjectAssistants(subjectId!),
     queryFn: () => subjectService.getAssistants(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
+    staleTime: 5 * 60 * 1000,
   });
 }
 
@@ -147,6 +153,7 @@ export function useBrowsableSubjects() {
   return useQuery({
     queryKey: qk.subjectsBrowsable(),
     queryFn: () => subjectService.getBrowsable().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
   });
 }
 

@@ -19,6 +19,6 @@ export function useUnreadCount(isStudent = false) {
     queryFn: () => notificationService.getUnreadCount().then((r) => r.data.count),
     enabled: isStudent,
     staleTime: 30 * 1000,
-    refetchInterval: isStudent ? 60 * 1000 : false,
+    refetchInterval: isStudent ? 120 * 1000 : false,
   });
 }
