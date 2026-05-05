@@ -3,4 +3,5 @@ export interface CreateSubjectDto {
   code: string;
   academicYear?: string;
   absenceThreshold?: number;
+  allowSelfEnrollment?: boolean;
 }

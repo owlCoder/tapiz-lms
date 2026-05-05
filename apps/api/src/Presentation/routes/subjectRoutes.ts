@@ -43,6 +43,24 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/browsable", authenticate, authorize("student"), async (c) => {
+    const result = await svc.getBrowsableSubjects(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
+    const result = await svc.selfEnrollStudent(c.get("user").sub, intParam(c.req.param("id")));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Uspešno ste se upisali na predmet" });
+  });
+
+  r.delete("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
+    const result = await svc.selfUnenrollStudent(c.get("user").sub, intParam(c.req.param("id")));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Uspešno ste se odjavili sa predmeta" });
+  });
+
   r.post("/", authenticate, authorize("assistant"), async (c) => {
     const { name, code, academicYear, absenceThreshold } = await c.req.json();
     if (!name || !code) return sendError(c, "Naziv i šifra su obavezni", 400);

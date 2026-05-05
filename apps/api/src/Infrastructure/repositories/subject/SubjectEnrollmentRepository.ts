@@ -124,6 +124,22 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
     }
   }
 
+  async findBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
+    try {
+      const subjects = await this.subjectRepo
+        .createQueryBuilder("subject")
+        .leftJoin("subject.studentSubjects", "ss", "ss.student.id = :studentId", { studentId })
+        .where("ss.id IS NULL")
+        .andWhere("subject.isActive = true")
+        .andWhere("subject.allowSelfEnrollment = true")
+        .orderBy("subject.name", "ASC")
+        .getMany();
+      return Ok(subjects);
+    } catch {
+      return Err("Greška pri učitavanju predmeta za upis", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>> {
     try {
       const student = await this.studentRepo.findOneBy({ id: studentId });

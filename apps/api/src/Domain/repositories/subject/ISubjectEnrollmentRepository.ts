@@ -9,6 +9,7 @@ export interface ISubjectEnrollmentRepository {
   findStudentSubjects(studentId: number): Promise<Result<Subject[]>>;
   findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;
   findAvailableStudentsPaged( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>>;
+  findBrowsableSubjects(studentId: number): Promise<Result<Subject[]>>;
   enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>>;
   unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
 }

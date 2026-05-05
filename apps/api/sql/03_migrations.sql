@@ -1,6 +1,9 @@
 -- Active: 1775978715499@@***REMOVED***@18786@defaultdb
 -- Run after 01_create.sql
 
+-- 5. Self-enrollment flag
+ALTER TABLE subjects ADD COLUMN IF NOT EXISTS "allowSelfEnrollment" BOOLEAN NOT NULL DEFAULT FALSE;
+
 -- 1. Subject ordering
 ALTER TABLE subjects ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 0;
 UPDATE subjects s SET sort_order = sub.rn - 1

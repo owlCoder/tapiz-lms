@@ -112,6 +112,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.code = newCode;
     subject.academicYear = newYear;
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
+    if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
     if (updateResult.ok) await invalidatePattern("subjects:*");
     return updateResult;

@@ -32,6 +32,9 @@ export class Subject {
   @Column({ default: true })
   isActive!: boolean;
 
+  @Column({ default: false })
+  allowSelfEnrollment!: boolean;
+
   @CreateDateColumn()
   createdAt!: Date;
 

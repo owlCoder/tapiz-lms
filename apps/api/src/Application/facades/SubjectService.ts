@@ -15,7 +15,7 @@ export class SubjectServiceFacade implements ISubjectService {
     private readonly baseService: ISubjectBaseService,
     private readonly assistantService: ISubjectAssistantService,
     private readonly enrollmentService: ISubjectEnrollmentService,
-  ) {}
+  ) { }
 
   getAll(): Promise<Result<Subject[]>> { return this.baseService.getAll(); }
   getByAssistant(assistantId: number): Promise<Result<Subject[]>> { return this.baseService.getByAssistant(assistantId); }
@@ -35,6 +35,9 @@ export class SubjectServiceFacade implements ISubjectService {
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentService.getStudentSubjects(studentId); }
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentService.getSubjectStudents(subjectId); }
   getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> { return this.enrollmentService.getAvailableStudents(subjectId, query, filters); }
+  getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentService.getBrowsableSubjects(studentId); }
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.enrollStudent(assistantId, subjectId, studentId); }
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.unenrollStudent(assistantId, subjectId, studentId); }
+  selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentService.selfEnrollStudent(studentId, subjectId); }
+  selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentService.selfUnenrollStudent(studentId, subjectId); }
 }

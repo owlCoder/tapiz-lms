@@ -52,4 +52,31 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     removeEnrolledStudent(studentId, subjectId).catch(() => {});
     return Ok(undefined);
   }
+
+  async getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
+    return this.subjectEnrollmentRepo.findBrowsableSubjects(studentId);
+  }
+
+  async selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
+    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    if (!subjectResult.ok) return subjectResult;
+    if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subjectResult.value.isActive) return Err("Predmet nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!subjectResult.value.allowSelfEnrollment) return Err("Samostalni upis nije dozvoljen za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
+    if (!enrollResult.ok) return enrollResult;
+    addEnrolledStudent(studentId, subjectId).catch(() => {});
+    return Ok(undefined);
+  }
+
+  async selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
+    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    if (!subjectResult.ok) return subjectResult;
+    if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subjectResult.value.allowSelfEnrollment) return Err("Samostalni ispis nije dozvoljen za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
+    if (!result.ok) return result;
+    removeEnrolledStudent(studentId, subjectId).catch(() => {});
+    return Ok(undefined);
+  }
 }
