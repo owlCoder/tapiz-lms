@@ -138,7 +138,7 @@ export function SystemStatusCard() {
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Baza podataka</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-primary-500" : "bg-red-500/70"}`} />
+                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
                 <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
@@ -190,7 +190,7 @@ export function SystemStatusCard() {
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">API verzija</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-gray-600" : "bg-red-500/70"}`} />
+                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
                 <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
                   {dbOk ? "Povezano" : health.database.status}
                 </p>
@@ -203,9 +203,9 @@ export function SystemStatusCard() {
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Tapiz Infrastructure</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dbOk ? "bg-gray-600" : "bg-red-500/70"}`} />
-                <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
-                  {dbOk ? "Povezano" : health.database.status}
+                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
+                <p className={`text-xs font-semibold text-gray-700`}>
+                  Povezano
                 </p>
               </div>
               {health.database.latency_ms !== null && (
