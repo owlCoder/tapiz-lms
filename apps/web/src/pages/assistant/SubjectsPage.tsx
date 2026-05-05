@@ -177,6 +177,17 @@ export default function SubjectsPage() {
     finally { setBatchUnenrollLoading(false); }
   };
 
+  const handleToggleSelfEnrollment = async (subject: Subject, enabled: boolean) => {
+    try {
+      const updated = await subjectService.update(subject.id, { allowSelfEnrollment: enabled });
+      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === subject.id ? updated.data : s));
+      if (selectedSubject?.id === subject.id) setSelectedSubject(updated.data);
+      showToast(enabled ? "Samostalni upis omogućen" : "Samostalni upis onemogućen", true);
+    } catch {
+      showToast("Greška pri promeni podešavanja upisa", false);
+    }
+  };
+
   const selectSubject = (s: Subject) => {
     setSelectedSubject(s); setPanelTab("studenti");
     setEnrolledPage(1); setAvailablePage(1);
@@ -255,6 +266,7 @@ export default function SubjectsPage() {
                   onEdit={(s) => form.startEdit(s)}
                   onDeactivate={(s) => setConfirmDeactivate(s)}
                   onActivate={(s) => setConfirmActivate(s)}
+                  onToggleSelfEnrollment={handleToggleSelfEnrollment}
                   onHover={handleHover}
                   onReorder={handleReorder}
                 />

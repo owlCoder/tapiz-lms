@@ -41,7 +41,7 @@ export const subjectService = {
 
   update: (
     id: number,
-    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number }>,
+    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number; allowSelfEnrollment: boolean }>,
   ) => apiClient.patch<Subject>(`/subjects/${id}`, data),
 
   deactivate: (id: number) => apiClient.delete(`/subjects/${id}`),
@@ -70,6 +70,10 @@ export const subjectService = {
     apiClient.post(`/subjects/${subjectId}/assistants`, { assistantId }),
   removeAssistant: (subjectId: number, assistantId: number) =>
     apiClient.delete(`/subjects/${subjectId}/assistants/${assistantId}`),
+
+  getBrowsable: () => apiClient.get<Subject[]>("/subjects/browsable"),
+  selfEnroll: (subjectId: number) => apiClient.post(`/subjects/${subjectId}/self-enroll`, {}),
+  selfUnenroll: (subjectId: number) => apiClient.delete(`/subjects/${subjectId}/self-enroll`),
 
   searchAssistantByEmail: async (email: string): Promise<AssistantSearchResult | null> => {
     const res = await apiClient.get<AssistantSearchResult[]>("/assistants");

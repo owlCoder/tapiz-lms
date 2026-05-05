@@ -17,12 +17,13 @@ interface Props {
   onEdit?: () => void;
   onDeactivate?: () => void;
   onActivate?: () => void;
+  onToggleSelfEnrollment?: (enabled: boolean) => void;
   onMouseEnter?: () => void;
 }
 
 export const SubjectCard = memo(function SubjectCard({
   subject, isSelected, dragHandleProps, isDragging,
-  onSelect, onEdit, onDeactivate, onActivate, onMouseEnter,
+  onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onMouseEnter,
 }: Props) {
   return (
     <div
@@ -80,6 +81,23 @@ export const SubjectCard = memo(function SubjectCard({
             ≤{subject.absenceThreshold} izost.
           </span>
           <div className="flex items-center gap-1">
+            {onToggleSelfEnrollment && (
+              <button
+                onClick={() => onToggleSelfEnrollment(!subject.allowSelfEnrollment)}
+                title={subject.allowSelfEnrollment ? "Onemogući samostalni upis" : "Dozvoli samostalni upis"}
+                className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-colors ${
+                  subject.allowSelfEnrollment
+                    ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                    : "bg-gray-100 text-gray-400 hover:bg-gray-200 hover:text-gray-600"
+                }`}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                  <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+                </svg>
+                <span className="hidden sm:inline">{subject.allowSelfEnrollment ? "Upis ON" : "Upis OFF"}</span>
+              </button>
+            )}
             {onEdit && (
               <button
                 onClick={onEdit}
