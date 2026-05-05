@@ -20,7 +20,6 @@ export function Testimonials() {
           </span>
           <h2
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black text-white tracking-tight leading-tight"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Šta kažu korisnici?
           </h2>

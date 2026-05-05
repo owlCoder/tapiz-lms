@@ -33,7 +33,7 @@ export function WhyTapiz() {
             POREĐENJE
           </span>
           <h2 className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black text-white tracking-tight leading-tight"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}>
+>
             Zašto baš Tapiz?
           </h2>
           <p className="text-sm text-white/45 mt-3 max-w-sm mx-auto">

@@ -26,7 +26,9 @@ export default function Layout({
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem("sidebar-collapsed") === "true"
+  );
 
   const navItems = user?.role === "assistant" ? ASSISTANT_NAV : STUDENT_NAV;
   const isStudent = user?.role === "student";
@@ -93,7 +95,10 @@ export default function Layout({
           isStudent={isStudent}
           showSettings={showSettings}
           showOnboarding={showOnboarding}
-          onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+          onToggleCollapse={() => setSidebarCollapsed((v) => {
+            localStorage.setItem("sidebar-collapsed", String(!v));
+            return !v;
+          })}
           onSettingsOpen={() => setShowSettings(true)}
           onSettingsClose={() => setShowSettings(false)}
           onOnboardingClose={() => setShowOnboarding(false)}
