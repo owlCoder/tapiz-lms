@@ -20,6 +20,7 @@ import { TypeFilterBar } from "../../components/sessions/TypeFilterBar";
 import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
+import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
@@ -94,6 +95,8 @@ export default function StudentDashboard() {
           subtitle={"Danas je " + dateStr}
           className="flex-row! justify-between! items-start!"
         />
+
+        <SelfEnrollmentPanel />
 
         <div className="card" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
           <label className="block text-xs font-semibold uppercase tracking-wider mb-2">Predmet</label>

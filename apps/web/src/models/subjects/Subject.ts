@@ -6,5 +6,6 @@ export interface Subject {
   sortOrder: number;
   absenceThreshold: number;
   isActive: boolean;
+  allowSelfEnrollment: boolean;
   createdAt: string;
 }

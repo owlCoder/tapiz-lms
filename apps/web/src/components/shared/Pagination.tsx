@@ -47,6 +47,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
         <button
           onClick={() => onChange(Math.max(1, page - 1))}
           disabled={page === 1}
+          title="Prethodna strana"
           className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
         >
           <Icon.ChevronLeft size={14} />
@@ -80,6 +81,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
         <button
           onClick={() => onChange(Math.min(totalPages, page + 1))}
           disabled={page >= totalPages}
+          title="Sledeća strana"
           className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
         >
           <span className="hidden sm:inline">Sledeća</span>

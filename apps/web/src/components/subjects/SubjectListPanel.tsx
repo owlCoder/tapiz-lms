@@ -23,13 +23,15 @@ interface Props {
   onEdit?: (s: Subject) => void;
   onDeactivate?: (s: Subject) => void;
   onActivate?: (s: Subject) => void;
+  onToggleSelfEnrollment?: (s: Subject, enabled: boolean) => void;
   onHover: (id: number) => void;
   onReorder?: (orderedIds: number[]) => void;
 }
 
-function SortableSubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onHover }: {
+function SortableSubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onToggleSelfEnrollment, onHover }: {
   subject: Subject; isSelected: boolean;
-  onSelect: () => void; onEdit?: () => void; onDeactivate?: () => void; onHover: () => void;
+  onSelect: () => void; onEdit?: () => void; onDeactivate?: () => void;
+  onToggleSelfEnrollment?: (enabled: boolean) => void; onHover: () => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: subject.id });
   return (
@@ -37,7 +39,8 @@ function SortableSubjectCard({ subject, isSelected, onSelect, onEdit, onDeactiva
       <SubjectCard
         subject={subject} isSelected={isSelected} isDragging={isDragging}
         dragHandleProps={{ ...attributes, ...listeners }}
-        onSelect={onSelect} onEdit={onEdit} onDeactivate={onDeactivate} onMouseEnter={onHover}
+        onSelect={onSelect} onEdit={onEdit} onDeactivate={onDeactivate}
+        onToggleSelfEnrollment={onToggleSelfEnrollment} onMouseEnter={onHover}
       />
     </div>
   );
@@ -45,7 +48,7 @@ function SortableSubjectCard({ subject, isSelected, onSelect, onEdit, onDeactiva
 
 export function SubjectListPanel({
   subjects, inactiveSubjects, tab, selectedSubjectId,
-  onTabChange, onSelect, onEdit, onDeactivate, onActivate, onHover, onReorder,
+  onTabChange, onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
 }: Props) {
   const [localOrder, setLocalOrder] = useState<number[]>(() => subjects.map((s) => s.id));
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -108,6 +111,7 @@ export function SubjectListPanel({
                   onSelect={() => onSelect(s)}
                   onEdit={onEdit ? () => onEdit(s) : undefined}
                   onDeactivate={onDeactivate ? () => onDeactivate(s) : undefined}
+                  onToggleSelfEnrollment={onToggleSelfEnrollment ? (enabled) => onToggleSelfEnrollment(s, enabled) : undefined}
                   onHover={() => onHover(s.id)}
                 />
               ))}

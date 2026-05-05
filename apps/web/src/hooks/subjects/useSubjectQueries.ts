@@ -142,3 +142,32 @@ export function useUnenrollStudent() {
     },
   });
 }
+
+export function useBrowsableSubjects() {
+  return useQuery({
+    queryKey: qk.subjectsBrowsable(),
+    queryFn: () => subjectService.getBrowsable().then((r) => r.data),
+  });
+}
+
+export function useSelfEnroll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (subjectId: number) => subjectService.selfEnroll(subjectId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.subjectsEnrolled() });
+      qc.invalidateQueries({ queryKey: qk.subjectsBrowsable() });
+    },
+  });
+}
+
+export function useSelfUnenroll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (subjectId: number) => subjectService.selfUnenroll(subjectId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.subjectsEnrolled() });
+      qc.invalidateQueries({ queryKey: qk.subjectsBrowsable() });
+    },
+  });
+}

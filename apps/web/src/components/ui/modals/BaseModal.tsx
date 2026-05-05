@@ -49,6 +49,7 @@ export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xS
               onClick={onClose}
               className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors shrink-0"
               aria-label="Zatvori"
+              title="Zatvori"
             >
               <X size={16} />
             </button>
