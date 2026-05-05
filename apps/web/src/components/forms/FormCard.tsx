@@ -2,6 +2,7 @@
 import { useState } from "react";
 import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
+import { Tooltip } from "../ui/Tooltip";
 
 interface FormCardProps {
   form: Form;
@@ -66,42 +67,51 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
 
         {}
         <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
-          <button
-            onClick={() => copyLink(form.publicToken)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-600 bg-primary-50 hover:bg-zinc-100 rounded-lg transition-colors"
-            title="Kopiranje javnog linka"
-          >
-            <Icon.Copy size={12} /> Link
-          </button>
-          <button
-            onClick={onResponses}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-600 bg-sky-50 hover:bg-sky-200 rounded-lg transition-colors"
-          >
-            <Icon.Table size={12} /> Odgovori
-          </button>
-          <button
-            onClick={onEdit}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-600 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors"
-          >
-            <Icon.Edit size={12} /> Izmena
-          </button>
-          <button
-            onClick={onToggleActive}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-600 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
-          >
-            {form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
-            {form.isActive ? "Deaktivacija" : "Aktivacija"}
-          </button>
-          <button
-            onClick={handleDelete}
-            disabled={deleting}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
-          >
-            {deleting
-              ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
-              : <Icon.Trash size={12} />}
-            Brisanje
-          </button>
+          <Tooltip text="Kopiraj javni link za deljenje forme sa studentima">
+            <button
+              onClick={() => copyLink(form.publicToken)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-600 bg-primary-50 hover:bg-zinc-100 rounded-lg transition-colors"
+            >
+              <Icon.Copy size={12} /> Link
+            </button>
+          </Tooltip>
+          <Tooltip text="Pregledaj sve pristigle odgovore na ovu formu">
+            <button
+              onClick={onResponses}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-sky-600 bg-sky-50 hover:bg-sky-200 rounded-lg transition-colors"
+            >
+              <Icon.Table size={12} /> Odgovori
+            </button>
+          </Tooltip>
+          <Tooltip text="Izmeni pitanja i postavke forme">
+            <button
+              onClick={onEdit}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-600 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors"
+            >
+              <Icon.Edit size={12} /> Izmena
+            </button>
+          </Tooltip>
+          <Tooltip text={form.isActive ? "Deaktiviraj formu — zatvori primanje novih odgovora" : "Aktiviraj formu — dozvoli slanje odgovora"}>
+            <button
+              onClick={onToggleActive}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-600 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
+            >
+              {form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
+              {form.isActive ? "Deaktivacija" : "Aktivacija"}
+            </button>
+          </Tooltip>
+          <Tooltip text="Trajno obriši formu i sve njene odgovore">
+            <button
+              onClick={handleDelete}
+              disabled={deleting}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+            >
+              {deleting
+                ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                : <Icon.Trash size={12} />}
+              Brisanje
+            </button>
+          </Tooltip>
         </div>
       </div>
     </div>

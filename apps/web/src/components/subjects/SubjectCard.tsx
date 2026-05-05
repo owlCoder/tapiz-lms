@@ -1,6 +1,7 @@
 import { memo } from "react";
 import type { Subject } from "../../models/subjects/Subject";
 import { CheckCircle, Edit, EyeOff } from "../icons";
+import { Tooltip } from "../ui/Tooltip";
 
 interface DragHandleProps {
   onMouseDown?: React.MouseEventHandler;
@@ -76,9 +77,11 @@ export const SubjectCard = memo(function SubjectCard({
 
         {/* Actions — always shrink-0, never compete with name */}
         <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-          <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full whitespace-nowrap hidden xs:inline" title="Maksimalni broj izostanaka">
-            ≤{subject.absenceThreshold} izost.
-          </span>
+          <Tooltip text="Maksimalan dozvoljen broj izostanaka">
+            <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full whitespace-nowrap hidden xs:inline">
+              ≤{subject.absenceThreshold} izost.
+            </span>
+          </Tooltip>
 
           {onToggleSelfEnrollment && (
             <div className="relative group/selfenroll">
@@ -108,31 +111,34 @@ export const SubjectCard = memo(function SubjectCard({
           )}
 
           {onEdit && (
-            <button
-              onClick={onEdit}
-              className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors"
-              title="Izmena"
-            >
-              <Edit size={16} />
-            </button>
+            <Tooltip text="Izmeni podatke predmeta" align="right">
+              <button
+                onClick={onEdit}
+                className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors"
+              >
+                <Edit size={16} />
+              </button>
+            </Tooltip>
           )}
           {onDeactivate && (
-            <button
-              onClick={onDeactivate}
-              className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
-              title="Arhiviranje predmeta"
-            >
-              <EyeOff size={16} />
-            </button>
+            <Tooltip text="Arhiviraj predmet" align="right">
+              <button
+                onClick={onDeactivate}
+                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
+              >
+                <EyeOff size={16} />
+              </button>
+            </Tooltip>
           )}
           {onActivate && (
-            <button
-              onClick={onActivate}
-              className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors"
-              title="Aktivacija predmeta"
-            >
-              <CheckCircle size={14} />
-            </button>
+            <Tooltip text="Aktiviraj predmet" align="right">
+              <button
+                onClick={onActivate}
+                className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors"
+              >
+                <CheckCircle size={14} />
+              </button>
+            </Tooltip>
           )}
         </div>
       </div>

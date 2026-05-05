@@ -2,12 +2,13 @@
 import { Download, Alert, Users, UserMinus } from "../icons";
 import { Button } from "../ui/forms/Button";
 import { SearchInput } from "../shared/SearchInput";
+import { Tooltip } from "../ui/Tooltip";
 import type { AbsenceFilter } from "../../models/attendance/Absence";
 
-const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode }[] = [
-  { id: "zero", label: "Nula prisustva",  icon: <UserMinus size={13} /> },
-  { id: "low",  label: "Ispod 25%",       icon: <Alert size={13} /> },
-  { id: "all",  label: "Svi studenti",    icon: <Users size={13} /> },
+const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [
+  { id: "zero", label: "Nula prisustva", icon: <UserMinus size={13} />, tooltip: "Studenti koji nisu evidentirani ni na jednom terminu" },
+  { id: "low",  label: "Ispod 25%",      icon: <Alert size={13} />,     tooltip: "Studenti čija je stopa prisustva ispod 25% od ukupnog broja termina" },
+  { id: "all",  label: "Svi studenti",   icon: <Users size={13} />,     tooltip: "Prikaži sve upisane studente bez filtriranja" },
 ];
 
 interface Props {
@@ -29,18 +30,19 @@ export function AbsenceFilterBar({
       {/* Filter tabs — same style as SubjectDetailPanel / AttendancesPage */}
       <div className="flex gap-1 bg-gray-100 p-1 rounded-xl overflow-x-auto">
         {FILTER_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            onClick={() => onFilterChange(opt.id)}
-            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
-              filter === opt.id
-                ? "bg-white text-gray-900 shadow-sm"
-                : "text-gray-500 hover:text-gray-700"
-            }`}
-          >
-            {opt.icon}
-            {opt.label}
-          </button>
+          <Tooltip key={opt.id} text={opt.tooltip} position="bottom">
+            <button
+              onClick={() => onFilterChange(opt.id)}
+              className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                filter === opt.id
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              {opt.icon}
+              {opt.label}
+            </button>
+          </Tooltip>
         ))}
       </div>
 

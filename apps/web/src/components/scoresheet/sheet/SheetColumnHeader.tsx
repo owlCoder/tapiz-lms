@@ -2,6 +2,7 @@
 import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../models/sheet/Column";
 import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../icons";
+import { Tooltip } from "../../ui/Tooltip";
 
 interface Props {
   col: Column;
@@ -46,6 +47,10 @@ export const ColHeader = memo(({
   const typeBg =
     col.type === "formula" ? "bg-primary-50" :
       col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
+  const typeTooltip =
+    col.type === "formula" ? "Formula — vrednost se automatski izračunava" :
+      col.type === "text" ? "Tekst — slobodan unos teksta" :
+        "Broj — unos bodova ili ocene";
 
   return (
     <th
@@ -67,9 +72,11 @@ export const ColHeader = memo(({
         }
 
         {}
-        <span className={`text-[10px] font-bold px-1 py-0.5 rounded shrink-0 ${typeBg} ${typeColor}`}>
-          {col.type === "formula" ? "fx" : col.type === "text" ? "T" : "#"}
-        </span>
+        <Tooltip text={typeTooltip} position="bottom">
+          <span className={`text-[10px] font-bold px-1 py-0.5 rounded shrink-0 ${typeBg} ${typeColor}`}>
+            {col.type === "formula" ? "fx" : col.type === "text" ? "T" : "#"}
+          </span>
+        </Tooltip>
 
         {}
         {editing ? (
@@ -101,12 +108,14 @@ export const ColHeader = memo(({
 
         {}
         <div className="relative shrink-0" ref={menuRef} onClick={e => e.stopPropagation()}>
-          <button
-            onClick={() => setMenu(v => !v)}
-            className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
-          >
-            <Edit size={12} />
-          </button>
+          <Tooltip text="Opcije kolone" position="bottom">
+            <button
+              onClick={() => setMenu(v => !v)}
+              className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
+            >
+              <Edit size={12} />
+            </button>
+          </Tooltip>
 
           {menu && (
             <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl  w-48 text-xs p-0.5">

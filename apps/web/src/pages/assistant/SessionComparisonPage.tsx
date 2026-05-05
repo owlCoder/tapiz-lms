@@ -8,9 +8,10 @@ import { useSessions } from "../../hooks/sessions/useSessionQueries";
 import { useAttendanceMatrix } from "../../hooks/attendance/useAttendanceQueries";
 import type { AttendanceMatrixRow } from "../../models/attendance/AttendanceStats";
 import { UserInitialsAvatar } from "../../components/layout/avatar/UserInitialsAvatar";
-import { ChevronDown, Compare } from "../../components/icons";
+import { ChevronDown, Compare, Info } from "../../components/icons";
 import { NoStudentsState } from "../../components/shared/NoStudentsState";
 import { SearchInput } from "../../components/shared/SearchInput";
+import { Tooltip } from "../../components/ui/Tooltip";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 
@@ -19,21 +20,25 @@ const TAB_CONFIG = [
     id: "both" as CompareGroup,
     label: "Oba termina",
     badgeActive: "bg-emerald-100 text-emerald-700",
+    tooltip: "Studenti koji su prisustvovali i terminu A i terminu B",
   },
   {
     id: "only-a" as CompareGroup,
     label: "Samo A",
     badgeActive: "bg-primary-100 text-primary-700",
+    tooltip: "Studenti koji su bili na terminu A, ali nisu prisustvovali terminu B",
   },
   {
     id: "only-b" as CompareGroup,
     label: "Samo B",
     badgeActive: "bg-amber-100 text-amber-700",
+    tooltip: "Studenti koji su bili na terminu B, ali nisu prisustvovali terminu A",
   },
   {
     id: "neither" as CompareGroup,
     label: "Ni jedan",
     badgeActive: "bg-red-100 text-red-600",
+    tooltip: "Studenti koji nisu prisustvovali ni terminu A ni terminu B",
   },
 ] as const;
 
@@ -297,6 +302,9 @@ export default function SessionComparisonPage() {
                     }`}>
                       {counts[tab.id]}
                     </span>
+                    <Tooltip text={tab.tooltip} position="top" width="max-w-[220px]">
+                      <Info size={12} className="shrink-0 opacity-40" />
+                    </Tooltip>
                   </button>
                 ))}
               </div>

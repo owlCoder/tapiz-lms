@@ -186,3 +186,11 @@ export const Compare = ({ size = 18, className, style }: IconProps) => (
     <line x1="3" y1="21" x2="21" y2="3" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
   </svg>
 );
+
+// Presečni status – Venn dijagram (dva presječena kruga)
+export const Intersect = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.75}>
+    <circle cx="9" cy="12" r="6" />
+    <circle cx="15" cy="12" r="6" />
+  </svg>
+);
