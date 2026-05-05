@@ -10,6 +10,7 @@ import type { AttendanceMatrixRow } from "../../models/attendance/AttendanceStat
 import { UserInitialsAvatar } from "../../components/layout/avatar/UserInitialsAvatar";
 import { ChevronDown, Compare } from "../../components/icons";
 import { NoStudentsState } from "../../components/shared/NoStudentsState";
+import { SearchInput } from "../../components/shared/SearchInput";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 
@@ -36,17 +37,18 @@ const TAB_CONFIG = [
   },
 ] as const;
 
-function SessionPicker({ label, sessions, value, onChange, exclude, colorClass = "text-gray-500", className = "min-w-0" }: {
+// sessionA/sessionB hold session IDs (not sessionNumbers); matrix is keyed by session ID
+function SessionPicker({ label, sessions, value, onChange, excludeId, colorClass = "text-gray-500", className = "min-w-0" }: {
   label: string;
   sessions: Array<{ id: number; sessionNumber: number; sessionType: string }>;
   value: number | null;
-  onChange: (n: number) => void;
-  exclude: number | null;
+  onChange: (sessionId: number) => void;
+  excludeId: number | null;
   colorClass?: string;
   className?: string;
 }) {
   const available = [...sessions]
-    .filter((s) => s.sessionNumber !== exclude)
+    .filter((s) => s.id !== excludeId)
     .sort((a, b) => a.sessionNumber - b.sessionNumber);
 
   return (
@@ -63,7 +65,7 @@ function SessionPicker({ label, sessions, value, onChange, exclude, colorClass =
         >
           <option value="">— Odaberite termin —</option>
           {available.map((s) => (
-            <option key={s.id} value={s.sessionNumber}>
+            <option key={s.id} value={s.id}>
               #{s.sessionNumber} — {s.sessionType}
             </option>
           ))}
@@ -112,7 +114,9 @@ function StudentRow({ row, delay }: { row: AttendanceMatrixRow; delay: number })
       <UserInitialsAvatar firstName={row.firstName} lastName={row.lastName} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-gray-800">{row.firstName} {row.lastName}</p>
-        <span className="text-xs font-mono text-primary-700">{row.indexNumber}</span>
+        <span className="text-xs font-mono text-primary-700">
+          {row.smer} {row.indexNumber}/{row.enrollmentYear}
+        </span>
       </div>
       <span className="text-xs text-gray-400 shrink-0 tabular-nums">{row.totalCount} pris.</span>
     </div>
@@ -124,6 +128,7 @@ export default function SessionComparisonPage() {
   const [sessionA, setSessionA] = useState<number | null>(null);
   const [sessionB, setSessionB] = useState<number | null>(null);
   const [activeGroup, setActiveGroup] = useState<CompareGroup>("both");
+  const [search, setSearch] = useState("");
 
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: matrix, isLoading } = useAttendanceMatrix(subjectId);
@@ -154,14 +159,30 @@ export default function SessionComparisonPage() {
     "neither": groups.neither.length,
   };
 
-  const activeList: AttendanceMatrixRow[] =
+  const rawList: AttendanceMatrixRow[] =
     activeGroup === "both"    ? groups.both :
     activeGroup === "only-a"  ? groups.onlyA :
     activeGroup === "only-b"  ? groups.onlyB :
     groups.neither;
 
-  const sessionAMeta = sessions.find((s) => s.sessionNumber === sessionA);
-  const sessionBMeta = sessions.find((s) => s.sessionNumber === sessionB);
+  const activeList = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    if (!q) return rawList;
+    return rawList.filter(
+      (r) =>
+        r.firstName.toLowerCase().includes(q) ||
+        r.lastName.toLowerCase().includes(q) ||
+        `${r.smer} ${r.indexNumber}/${r.enrollmentYear}`.toLowerCase().includes(q)
+    );
+  }, [rawList, search]);
+
+  const sessionAMeta = sessions.find((s) => s.id === sessionA);
+  const sessionBMeta = sessions.find((s) => s.id === sessionB);
+
+  const handleGroupChange = (group: CompareGroup) => {
+    setActiveGroup(group);
+    setSearch("");
+  };
 
   return (
     <Layout wide>
@@ -201,7 +222,7 @@ export default function SessionComparisonPage() {
               sessions={sessions}
               value={sessionA}
               onChange={setSessionA}
-              exclude={sessionB}
+              excludeId={sessionB}
               colorClass="text-primary-600"
               className="sm:flex-3 min-w-0"
             />
@@ -217,7 +238,7 @@ export default function SessionComparisonPage() {
               sessions={sessions}
               value={sessionB}
               onChange={setSessionB}
-              exclude={sessionA}
+              excludeId={sessionA}
               colorClass="text-amber-600"
               className="sm:flex-3 min-w-0"
             />
@@ -249,7 +270,6 @@ export default function SessionComparisonPage() {
 
         {bothSelected && !isLoading && matrix && (
           <div className="space-y-4">
-            {/* Non-clickable KPI stats — grid same as AnalyticsKpiRow */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <KpiCard label="Oba termina"    value={counts["both"]}    color="text-emerald-600" delay={0}   />
               <KpiCard label="Samo termin A"  value={counts["only-a"]}  color="text-primary-700" delay={60}  />
@@ -259,12 +279,12 @@ export default function SessionComparisonPage() {
 
             {/* Student list card with tabs */}
             <div className="card">
-              {/* Tabs — flex-1 buttons fill full width, responsive at any breakpoint */}
+              {/* Tabs */}
               <div className="grid grid-cols-2 sm:flex gap-1 bg-gray-100 p-1 rounded-xl mb-4">
                 {TAB_CONFIG.map((tab) => (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveGroup(tab.id)}
+                    onClick={() => handleGroupChange(tab.id)}
                     className={`sm:flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-sm font-medium transition-all ${
                       activeGroup === tab.id
                         ? "bg-white text-gray-900 shadow-sm"
@@ -281,12 +301,21 @@ export default function SessionComparisonPage() {
                 ))}
               </div>
 
+              {/* Search */}
+              <div className="mb-3">
+                <SearchInput
+                  value={search}
+                  onChange={(v) => setSearch(v)}
+                  placeholder="Pretraži studente..."
+                />
+              </div>
+
               {activeList.length === 0 ? (
-                <NoStudentsState message="Nema studenata u ovoj grupi" />
+                <NoStudentsState message={search ? "Nema rezultata za unijetu pretragu" : "Nema studenata u ovoj grupi"} />
               ) : (
-                <div className="space-y-1.5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
                   {activeList.map((row, i) => (
-                    <StudentRow key={row.studentId} row={row} delay={i * 25} />
+                    <StudentRow key={row.studentId} row={row} delay={i * 20} />
                   ))}
                 </div>
               )}
