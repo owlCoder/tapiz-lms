@@ -23,11 +23,11 @@ export const ASSISTANT_NAV: NavItem[] = [
 
   { label: "Prisustva", to: "/assistant/attendances", icon: Icons.checkSquare, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencija },
   { label: "Izostanci", to: "/assistant/absences",    icon: Icons.userMinus                                                                                                },
+  { label: "Presečni status", to: "/assistant/sessions/compare",  icon: Icons.intersect                                                                                          },
   { label: "QR Kod",    to: "/assistant/qr",          icon: Icons.qrCode                                                                                                  },
 
   { label: "Analitika",    to: "/assistant/analytics",         icon: Icons.barChart, sectionHeader: "Analitika",  sectionKey: "analitika", sectionIcon: SectionIcons.analitika },
   { label: "Komparacija",  to: "/assistant/analytics/compare", icon: Icons.compare                                                                                            },
-  { label: "Por. termina", to: "/assistant/sessions/compare",  icon: Icons.repeat                                                                                             },
   { label: "Tabele",       to: "/assistant/score-sheets",      icon: Icons.table                                                                                              },
 
   { label: "Forme", to: "/assistant/forms", icon: Icons.formIcon, sectionHeader: "Forme", sectionKey: "forme", sectionIcon: SectionIcons.forme },

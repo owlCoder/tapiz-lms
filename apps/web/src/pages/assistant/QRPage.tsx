@@ -9,7 +9,7 @@ import { Button } from "../../components/ui/forms/Button";
 import { sessionService } from "../../services/sessionService";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
-import { Alert, QrCode } from "../../components/icons";
+import { Alert, QrCode, Info } from "../../components/icons";
 import { RollingQRCard } from "../../components/qr/RollingQRCard";
 import { SESSION_TYPES, type SessionType } from "../../models/sessions/Session";
 
@@ -77,6 +77,14 @@ export default function QRPage() {
           title="Kreiranje QR koda"
           subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta · Token se periodično menja`}
         />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Generišite QR kod za određeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
+            automatski menja radi bezbednosti i važi ograničeno vreme.
+          </p>
+        </div>
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">

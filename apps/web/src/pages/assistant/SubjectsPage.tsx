@@ -229,6 +229,14 @@ export default function SubjectsPage() {
               action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>Novi predmet</Button>}
             />
 
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+              <Info size={14} className="shrink-0 mt-0.5" />
+              <p>
+                Upravljajte predmetima — dodajte nove, uređujte podatke, menjajte redosled prevlačenjem i upravljajte
+                upisom studenata. Kliknite na predmet za prikaz upisanih studenata i asistenata.
+              </p>
+            </div>
+
             {(form.showCreateForm || form.editingSubject) && (
               <div className="max-w-full overflow-x-auto">
                 <SubjectForm

@@ -6,6 +6,7 @@ import { TypeBadge } from "../TypeBadge";
 import { Users } from "../../icons";
 import { Trash } from "../../icons/ActionIcons";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
+import { Tooltip } from "../../ui/Tooltip";
 
 interface TableProps {
   sessions: Session[];
@@ -49,19 +50,23 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                   <td className="px-4 py-3 text-sm text-gray-400">{formatDateLong(s.createdAt)}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2 flex-nowrap">
-                      <button onClick={() => onOpen(s)}
-                        className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap">
-                        <Users size={13} />
-                        <span className="hidden sm:inline">Pregled prisustva</span>
-                        <span className="sm:hidden">Pregled</span>
-                      </button>
-                      <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
-                        className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap">
-                        {deletingId === s.id
-                          ? <span className="w-3 h-3 rounded-full border-2 border-red-500 border-t-transparent animate-spin" />
-                          : <Trash size={13} />}
-                        <span>Brisanje</span>
-                      </button>
+                      <Tooltip text="Prikaži listu studenata i njihovo prisustvo na ovom terminu">
+                        <button onClick={() => onOpen(s)}
+                          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap">
+                          <Users size={13} />
+                          <span className="hidden sm:inline">Pregled prisustva</span>
+                          <span className="sm:hidden">Pregled</span>
+                        </button>
+                      </Tooltip>
+                      <Tooltip text="Obriši termin i sva prisustva vezana za njega — akcija je nepovratna">
+                        <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
+                          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap">
+                          {deletingId === s.id
+                            ? <span className="w-3 h-3 rounded-full border-2 border-red-500 border-t-transparent animate-spin" />
+                            : <Trash size={13} />}
+                          <span>Brisanje</span>
+                        </button>
+                      </Tooltip>
                     </div>
                   </td>
                 </tr>

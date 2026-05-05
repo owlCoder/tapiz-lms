@@ -1,6 +1,6 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
-import { Table, Plus, History } from "../../components/icons";
+import { Table, Plus, History, Info } from "../../components/icons";
 import Layout from "../../components/layout/UILayout";
 import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
 import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
@@ -109,6 +109,14 @@ export default function ScoreSheetsPage() {
             </div>
           }
         />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone (numeričke, tekstualne ili
+            formule), unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.
+          </p>
+        </div>
 
         {subjectId && (
           <>

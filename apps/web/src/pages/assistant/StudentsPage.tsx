@@ -18,7 +18,7 @@ import { EditStudentModal } from "../../components/students/EditStudentModal";
 import { AddStudentModal } from "../../components/students/AddStudentModal";
 import { useToast } from "../../hooks/useToast";
 import { Student } from "../../models/students/Student";
-import { Refresh, Users, UserPlus } from "../../components/icons";
+import { Refresh, Users, UserPlus, Info } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
@@ -192,6 +192,14 @@ export default function StudentsPage() {
                 </div>
               }
             />
+
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+              <Info size={14} className="shrink-0 mt-0.5" />
+              <p>
+                Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka, dodavanja novih studenata
+                i resetovanja lozinke.
+              </p>
+            </div>
 
             {addStudentOpen && (
               <AddStudentModal

@@ -67,7 +67,8 @@ export {
   Smartphone,
   Tablet,
   ActivityMenu,
-  Compare
+  Compare,
+  Intersect,
 } from "./FeedbackIcons";
 
 export {

@@ -1,6 +1,7 @@
 // Toolbar above the sheet with subject selector and export/import actions.
 import { Repeat, History, Pdf, Table } from "../../icons";
 import { Button } from "../../ui/forms/Button";
+import { Tooltip } from "../../ui/Tooltip";
 
 interface SheetActionBarProps {
   onExcelExport: () => void;
@@ -39,22 +40,27 @@ export function SheetActionBar({
       >
         {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
       </Button>
-      <Button 
-        variant="secondary" 
-        onClick={onTransfer} 
-        icon={<Repeat size={14} />} 
-        className="w-full sm:w-auto disabled"
-      >
-        Prenos poena
-      </Button>
-      <Button 
-        variant="secondary" 
-        onClick={onHistory} 
-        icon={<History size={14} />} 
-        className="w-full sm:w-auto"
-      >
-        Istorija izmena
-      </Button>
+      <Tooltip text="Prenesi poene iz prethodne verzije tabele u trenutnu" position="bottom">
+        <Button
+          variant="secondary"
+          onClick={onTransfer}
+          icon={<Repeat size={14} />}
+          className="w-full sm:w-auto disabled"
+        >
+          Prenos poena
+        </Button>
+      </Tooltip>
+      <Tooltip text="Pregledaj sve prethodne verzije i izmene ove tabele" position="bottom">
+        <Button
+          variant="secondary"
+          onClick={onHistory}
+          icon={<History size={14} />}
+          className="w-full sm:w-auto"
+        >
+          Istorija izmena
+        </Button>
+      </Tooltip>
+
     </div>
   );
 }
