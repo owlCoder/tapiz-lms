@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { AtRiskStudent } from "../../../types/StatsRow";
-import { CheckCircle, Alert } from "../../icons";
+import { Alert } from "../../icons";
+import { AllPresentState } from "../../shared/AllPresentState";
 import { Pagination } from "../../shared/Pagination";
 
 const AT_RISK_PAGE_SIZE = 6;
@@ -70,13 +71,10 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
       )}
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
-          <CheckCircle size={32} className="text-emerald-500" />
-          <p className="text-xs font-semibold text-gray-600">
-            {filterSubject !== "all" ? "Nema studenata u riziku za ovaj predmet" : "Nema studenata u riziku"}
-          </p>
-          <p className="text-[11px] text-gray-400">Svi studenti su u okviru praga prisustva</p>
-        </div>
+        <AllPresentState
+          message={filterSubject !== "all" ? "Nema studenata u riziku za ovaj predmet" : "Nema studenata u riziku"}
+          sub="Svi studenti su u okviru praga prisustva"
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

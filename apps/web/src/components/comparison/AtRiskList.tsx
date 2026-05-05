@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { CheckCircle } from "../icons";
 import { Pagination } from "../shared/Pagination";
+import { AllPresentState } from "../shared/AllPresentState";
 import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
 
 const ITEMS_PER_PAGE = 6;
@@ -28,13 +28,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const textColorClass = colorTheme === "primary" ? "text-primary-600" : "text-amber-600";
 
   if (totalItems === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
-        <CheckCircle size={32} className="text-emerald-500" />
-        <p className="text-xs font-semibold text-gray-600">Svi studenti su u normi</p>
-        <p className="text-[11px] text-gray-400">Nijedan student nije prekoračio prag izostanaka</p>
-      </div>
-    );
+    return <AllPresentState message="Svi studenti su u normi" sub="Nijedan student nije prekoračio prag izostanaka" />;
   }
 
   return (

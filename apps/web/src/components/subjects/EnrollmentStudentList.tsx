@@ -1,5 +1,6 @@
 // Scrollable list of students with enroll/unenroll action buttons.
 import { Pagination } from "../shared/Pagination";
+import { NoStudentsState } from "../shared/NoStudentsState";
 import { UserPlus, UserMinus, UserCheck } from "../icons";
 import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
@@ -76,9 +77,10 @@ export function AvailableStudentList({
       {loadingEnrolled ? (
         <SkeletonRows />
       ) : filteredCount === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-4">
-          {hasActiveFilter ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su već upisani."}
-        </p>
+        <NoStudentsState
+          message={hasActiveFilter ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su već upisani."}
+          className="py-6"
+        />
       ) : (
         <>
           <div className="">
@@ -186,9 +188,10 @@ export function EnrolledStudentList({
       {loadingEnrolled ? (
         <SkeletonRows />
       ) : filteredCount === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-4">
-          {hasActiveFilter ? "Nema studenata za izabrane filtere." : "Nema upisanih studenata."}
-        </p>
+        <NoStudentsState
+          message={hasActiveFilter ? "Nema studenata za izabrane filtere." : "Nema upisanih studenata."}
+          className="py-6"
+        />
       ) : (
         <>
           <div>

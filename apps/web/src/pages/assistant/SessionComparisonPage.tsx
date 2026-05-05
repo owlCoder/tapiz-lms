@@ -9,6 +9,7 @@ import { useAttendanceMatrix } from "../../hooks/attendance/useAttendanceQueries
 import type { AttendanceMatrixRow } from "../../models/attendance/AttendanceStats";
 import { UserInitialsAvatar } from "../../components/layout/avatar/UserInitialsAvatar";
 import { ChevronDown, Compare } from "../../components/icons";
+import { NoStudentsState } from "../../components/shared/NoStudentsState";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 
@@ -281,15 +282,7 @@ export default function SessionComparisonPage() {
               </div>
 
               {activeList.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                  </div>
-                  <p className="text-sm text-gray-500">Nema studenata u ovoj grupi</p>
-                </div>
+                <NoStudentsState message="Nema studenata u ovoj grupi" />
               ) : (
                 <div className="space-y-1.5">
                   {activeList.map((row, i) => (
