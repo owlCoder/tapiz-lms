@@ -61,11 +61,11 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       });
       const sessionNumbers = sessions.map((s) => s.sessionNumber);
 
-      interface EnrolledRow { studentId: string; firstName: string; lastName: string; indexNumber: string }
+      interface EnrolledRow { studentId: string; firstName: string; lastName: string; indexNumber: string; smer: string; enrollmentYear: string }
       interface AttendedRow { studentId: string; sessionId: string }
 
       const enrolled = await this.repo.manager.query<EnrolledRow[]>(
-        `SELECT s.id as "studentId", s."firstName", s."lastName", s."indexNumber"
+        `SELECT s.id as "studentId", s."firstName", s."lastName", s."indexNumber", s."smer", s."enrollmentYear"
          FROM student_subjects ss
          JOIN students s ON s.id = ss.student_id
          WHERE ss.subject_id = $1
@@ -96,6 +96,8 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
           firstName: st.firstName,
           lastName: st.lastName,
           indexNumber: st.indexNumber,
+          smer: st.smer,
+          enrollmentYear: st.enrollmentYear,
           sessions: sessionMap,
           totalCount,
         };

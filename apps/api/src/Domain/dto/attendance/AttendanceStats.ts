@@ -11,6 +11,8 @@ export interface AttendanceMatrixRow {
   firstName: string;
   lastName: string;
   indexNumber: string;
+  smer: string;
+  enrollmentYear: string;
   sessions: Record<number, boolean>;
   totalCount: number;
 }
