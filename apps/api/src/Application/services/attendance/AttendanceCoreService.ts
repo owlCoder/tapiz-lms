@@ -86,17 +86,11 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
       if (!saveResult.ok) return saveResult;
-      if (subjectId) this.checkAndNotify(studentId, subjectId, studentResult.value).catch(() => {});
+      if (subjectId) await this.checkAndNotify(studentId, subjectId, studentResult.value);
       return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: saveResult.value.recordedAt });
     }
 
     if (bufferResult === "duplicate") return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
-
-    if (subjectId) {
-      this.studentRepo.findByIdFull(studentId)
-        .then((r) => { if (r.ok) this.checkAndNotify(studentId, subjectId!, r.value).catch(() => {}); })
-        .catch(() => {});
-    }
 
     return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: new Date(recordedAt) });
   }

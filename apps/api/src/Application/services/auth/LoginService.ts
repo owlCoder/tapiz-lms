@@ -71,7 +71,7 @@ export class LoginService implements ILoginService {
     }
 
     const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
-    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
+    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
@@ -96,7 +96,7 @@ export class LoginService implements ILoginService {
       const student = result.value;
       if (!student || !student.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
       const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
-      return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
+      return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
     }
 
     return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);

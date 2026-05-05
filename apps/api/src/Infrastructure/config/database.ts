@@ -32,7 +32,7 @@ export const AppDataSource = new DataSource({
   extra: {
     max: 1,                       // Ostavi 1 — jedan pool po serverless instanci
     min: 0,
-    idleTimeoutMillis: 1000,       // Smanji sa 3000 → 1000 da brže pušta konekcije
+    idleTimeoutMillis: 200,        // Agresivno puštanje idle konekcija u serverless
     connectionTimeoutMillis: 5000, // Povećaj sa 3000 → 5000 da ne failuje prebrzo
     statement_timeout: 8000,       // Ubij querije koji traju > 8s
     query_timeout: 8000,
