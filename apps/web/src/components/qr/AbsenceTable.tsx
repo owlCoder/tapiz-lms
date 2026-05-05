@@ -1,6 +1,7 @@
 // Responsive table/card list of absence students with sortable columns.
 import { useState } from "react";
 import { Pagination } from "../shared/Pagination";
+import { NoStudentsState } from "../shared/NoStudentsState";
 import type { AbsenceStudent } from "../../models/attendance/Absence";
 import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
@@ -117,11 +118,8 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
 
   if (sorted.length === 0) {
     return (
-      <div className="card text-center py-12 text-gray-400">
-        <div className="flex flex-col items-center justify-center h-full">
-          <CheckCircle size={32} className="text-emerald-500 mb-1" />
-          <p className="text-sm">Nema studenata koji odgovaraju ovom filteru.</p>
-        </div>
+      <div className="card">
+        <NoStudentsState message="Nema studenata koji odgovaraju ovom filteru." />
       </div>
     );
   }

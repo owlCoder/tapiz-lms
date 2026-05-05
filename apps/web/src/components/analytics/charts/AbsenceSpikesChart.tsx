@@ -4,6 +4,8 @@ import { resolveTotalStudents } from "../../../utils/math";
 import { getCssVar } from "../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
+import { BarChart } from "../../icons";
+import { NoStudentsState } from "../../shared/NoStudentsState";
 
 Chart.register(...registerables);
 
@@ -17,10 +19,10 @@ interface Props {
 
 export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const chartRef  = useRef<Chart | null>(null);
+  const chartRef = useRef<Chart | null>(null);
 
   useEffect(() => {
-    const primaryHex    = getCssVar("--color-primary-700");
+    const primaryHex = getCssVar("--color-primary-700");
     const totalStudents = resolveTotalStudents(stats.totalStudents);
 
     if (!canvasRef.current || stats.perSession.length === 0 || totalStudents === 0) {
@@ -29,7 +31,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
       return;
     }
 
-    const sessions     = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
+    const sessions = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
     const absenceRates = stats.perSession.map((s) => {
       const attended = Number(s.count);
       return isNaN(attended) ? 0 : ((totalStudents - attended) / totalStudents) * 100;
@@ -56,7 +58,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
+        maintainAspectRatio: false,
         plugins: {
           tooltip: {
             callbacks: {
@@ -71,31 +73,38 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
         },
         scales: {
           x: {
-            grid:   { color: "rgba(148, 163, 184, 0.25)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks:  { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { color: "rgba(148, 163, 184, 0.90)" },
           },
           y: {
             title: { display: true, text: "Odsustva (%)", color: "rgba(148, 163, 184, 0.90)" },
             min: 0,
             max: 100,
-            grid:   { color: "rgba(148, 163, 184, 0.25)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks:  { callback: (v) => `${v}%`, color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { callback: (v) => `${v}%`, color: "rgba(148, 163, 184, 0.90)" },
           },
         },
       },
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  // Re-build when session data or threshold changes
+    // Re-build when session data or threshold changes
   }, [stats.perSession, stats.totalStudents, thresholdPercent]);
 
   const totalStudents = resolveTotalStudents(stats.totalStudents);
-  if (stats.perSession.length === 0)
-    return <p className="text-sm text-center py-8">Nema podataka o terminima</p>;
+if (stats.perSession.length === 0)
+  return (
+    <div className="flex flex-col items-center justify-center h-full text-center">
+      <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+        <BarChart size={18} className="text-gray-500" />
+      </div>
+      <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+    </div>
+  );
   if (totalStudents === 0)
-    return <p className="text-sm text-center py-8">Nema upisanih studenata</p>;
+    return <NoStudentsState message="Nema upisanih studenata" />;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }

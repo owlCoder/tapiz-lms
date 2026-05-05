@@ -1,6 +1,7 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
-import { Info, Trash, User } from "../icons";
+import { Trash, User } from "../icons";
+import { NoStudentsState } from "../shared/NoStudentsState";
 import type { Attendance } from "../../models/attendance/Attendance";
 import { SessionType } from "../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
@@ -87,12 +88,7 @@ export const AttendanceTable = memo(function AttendanceTable({
   }, [attendances, sortKey, sortDir]);
 
   if (sorted.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-12 text-gray-400 gap-2">
-        <Info size={32} className="text-primary-300" />
-        <p className="text-sm">Nema evidentiranih prisustava.</p>
-      </div>
-    );
+    return <NoStudentsState message="Nema evidentiranih prisustava." className="py-12" />;
   }
 
   return (

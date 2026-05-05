@@ -1,5 +1,7 @@
 // Reusable column showing either present or absent students with pagination.
-import { Alert, CheckCircle, UserCheck, UserMinus } from "../../icons";
+import { UserCheck, UserMinus } from "../../icons";
+import { NoStudentsState } from "../../shared/NoStudentsState";
+import { AllPresentState } from "../../shared/AllPresentState";
 import { PresentStudentItem } from "./PresentStudentItem";
 import { AbsentStudentItem } from "./AbsentStudentItem";
 import { BulkAddButton } from "./BulkAddButton";
@@ -41,15 +43,9 @@ export function AttendanceColumn({
   const isPresent = mode === "present";
 
   const emptyState = isPresent ? (
-    <div className="flex flex-col items-center justify-center h-full">
-      <Alert size={32} className="text-red-500" />
-      <p className="text-xs font-semibold mt-1 text-gray-600">Nema prisutnih studenata</p>
-    </div>
+    <NoStudentsState message="Nema prisutnih studenata" className="py-4" />
   ) : (
-    <div className="flex flex-col items-center justify-center h-full">
-      <CheckCircle size={32} className="text-emerald-500" />
-      <p className="text-xs font-semibold mt-1 text-gray-600">Svi studenti su prisutni</p>
-    </div>
+    <AllPresentState message="Svi studenti su prisutni" className="py-4" />
   );
 
   return (

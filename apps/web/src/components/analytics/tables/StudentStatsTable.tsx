@@ -1,6 +1,7 @@
 // Paginated table of per-student attendance statistics with search and sort.
 import { useState } from "react";
 import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
+import { NoStudentsState } from "../../shared/NoStudentsState";
 import { StudentStatsMobile } from "./StudentStatsMobile";
 import { useStudentStatsData } from "../../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../models/attendance/AttendanceStats";
@@ -61,11 +62,8 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
             <tbody className="divide-y divide-primary-50">
               {rows.length === 0 && (
                 <tr>
-                  <td
-                    colSpan={6}
-                    className="text-center py-8 text-gray-400 text-sm"
-                  >
-                    Nema rezultata.
+                  <td colSpan={6}>
+                    <NoStudentsState message="Nema rezultata za uneti filter." className="py-6" />
                   </td>
                 </tr>
               )}

@@ -1,6 +1,8 @@
 // Ranked table of top-attending students with medal icons.
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 import { pct } from "../../../utils/math";
+import { NoStudentsState } from "../../shared/NoStudentsState";
+import { AllPresentState } from "../../shared/AllPresentState";
 import { SectionTitle } from "../../shared/SectionTitle";
 import { Icons } from "../../icons/LayoutIcons";
 
@@ -54,14 +56,14 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} Najprisutniji studenti</span></SectionTitle>
         {passing.length > 0
           ? passing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good />)
-          : <p className="text-sm text-gray-400 text-center py-4">Nema studenata koji ispunjavaju normu (≤{absenceThreshold} izost.)</p>
+          : <NoStudentsState message={`Nema studenata koji ispunjavaju normu (≤${absenceThreshold} izost.)`} className="py-4" />
         }
       </div>
       <div className="card">
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Često odsutni studenti</span></SectionTitle>
         {failing.length > 0
           ? failing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good={false} />)
-          : <p className="text-sm text-gray-400 text-center py-4">Svi studenti ispunjavaju normu (≤{absenceThreshold} izost.)</p>
+          : <AllPresentState message={`Svi studenti ispunjavaju normu (≤${absenceThreshold} izost.)`} className="py-4" />
         }
       </div>
     </div>

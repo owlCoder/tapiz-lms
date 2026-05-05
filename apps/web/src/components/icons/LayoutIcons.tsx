@@ -23,6 +23,7 @@ export const Icons = {
   grades:      <Icon.BarChart size={18} />,
   activity:    <Icon.ActivityMenu size={18} />,
   compare:     <Icon.Compare size={18} />,
+  repeat:      <Icon.Repeat size={18} />,
   info:        <Icon.Info size={16} />,
   eyeOff:      <Icon.EyeOff size={18} />,
   userMinus:   <Icon.UserMinus size={18} />,

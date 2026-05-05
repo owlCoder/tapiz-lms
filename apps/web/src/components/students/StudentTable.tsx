@@ -2,6 +2,7 @@
 import { memo } from "react";
 import { Edit, Refresh } from "../../components/icons";
 import { Pagination } from "../../components/shared/Pagination";
+import { NoStudentsState } from "../../components/shared/NoStudentsState";
 import { Student } from "../../models/students/Student";
 import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
 
@@ -106,9 +107,7 @@ export const StudentTable = memo(function StudentTable({
             <div className="pt-2">{renderActions(s, true)}</div>
           </div>
         ))}
-        {students.length === 0 && (
-          <div className="text-center text-gray-500 text-sm py-8">Nema registrovanih studenata.</div>
-        )}
+        {students.length === 0 && <NoStudentsState message="Nema registrovanih studenata." />}
       </div>
 
       {/* Desktop table view */}
@@ -151,7 +150,7 @@ export const StudentTable = memo(function StudentTable({
             ))}
             {students.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-center text-gray-400 text-sm py-8">Nema studenata.</td>
+                <td colSpan={5}><NoStudentsState message="Nema registrovanih studenata." /></td>
               </tr>
             )}
           </tbody>

@@ -20,6 +20,7 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Kalendar",    to: "/assistant/calendar",          icon: Icons.calendarAlt },
   { label: "Analitika",   to: "/assistant/analytics",         icon: Icons.barChart,    sectionHeader: "Analitika" },
   { label: "Komparacija", to: "/assistant/analytics/compare", icon: Icons.compare     },
+  { label: "Por. termina", to: "/assistant/sessions/compare",  icon: Icons.repeat      },
   { label: "Tabele",      to: "/assistant/score-sheets",      icon: Icons.table       },
   { label: "Forme",       to: "/assistant/forms",             icon: Icons.formIcon    },
   { label: "QR Kod",      to: "/assistant/qr",                icon: Icons.qrCode,      sectionHeader: "Evidencija"    },
