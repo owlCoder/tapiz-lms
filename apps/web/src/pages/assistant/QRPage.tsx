@@ -122,12 +122,14 @@ export default function QRPage() {
         {subjectId && loadingActive && (
           <div className="space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
             <Skeleton className="h-3 w-36" />
-            {[0, 1].map(i => (
-              <div key={i} className="card flex flex-col items-center gap-4 py-8">
-                <Skeleton className="h-48 w-48 rounded-xl" />
-                <Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-24" />
-              </div>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[0, 1].map(i => (
+                <div key={i} className="card flex flex-col items-center gap-4 py-8">
+                  <Skeleton className="h-48 w-48 rounded-xl" />
+                  <Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-24" />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

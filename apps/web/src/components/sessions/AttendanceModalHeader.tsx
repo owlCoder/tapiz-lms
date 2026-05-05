@@ -19,7 +19,7 @@ export function AttendanceModalHeader({ session, onClose }: Props) {
           <p className="text-xs text-gray-400">{session.sessionType}</p>
         </div>
       </div>
-      <button onClick={onClose}
+      <button onClick={onClose} title="Zatvori"
         className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 transition-colors">
         <X size={14} />
       </button>
