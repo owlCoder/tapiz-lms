@@ -47,22 +47,22 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
   };
 
   // No data state
-  if (stats.perSession.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center text-center py-12">
-        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-          <Info size={18} className="text-gray-500" />
-        </div>
-        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+ if (stats.perSession.length === 0)
+  return (
+    <div className="flex flex-col items-center justify-center h-full text-center">
+      <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+        <Info size={18} className="text-gray-500" />
       </div>
-    );
-  }
+      <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+    </div>
+  );
 
   return (
     <Line
       data={data}
       options={{
         responsive: true,
+         maintainAspectRatio: false,
         plugins: {
           legend: {
             position: "bottom",

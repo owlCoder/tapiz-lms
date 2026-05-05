@@ -11,7 +11,7 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
   // No data state
   if (rows.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center text-center py-12">
+      <div className="flex flex-col items-center justify-center h-full text-center">
         <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
           <BarChart size={18} className="text-gray-500" />
         </div>
@@ -38,6 +38,7 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
       }}
       options={{
         responsive: true,
+        maintainAspectRatio: false,
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} studenata` } } },
         scales: {
           y: {

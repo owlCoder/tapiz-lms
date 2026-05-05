@@ -13,6 +13,9 @@ interface Props {
 }
 
 export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props) {
+  // Fixed height for all chart containers (adjust as needed)
+  const chartHeight = "h-80"; // 320px
+
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }} className="space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -26,7 +29,9 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <p className="text-xs text-primary-600 mt-0.5">Trend ukupnog broja evidentiranih prisustva po terminima</p>
             </div>
           </div>
-          <TrendChart stats={stats} />
+          <div className={chartHeight}>
+            <TrendChart stats={stats} />
+          </div>
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
@@ -38,7 +43,9 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <p className="text-xs text-primary-600 mt-0.5">Broj studenata po procentu prisustva u normi ≤{absenceThreshold} izostanaka</p>
             </div>
           </div>
-          {matrix && <DistributionChart matrix={matrix} />}
+          <div className={chartHeight}>
+            {matrix && <DistributionChart matrix={matrix} />}
+          </div>
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -52,7 +59,9 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <p className="text-xs text-primary-600 mt-0.5">Ukupno evidentiranih prisustava kroz termine</p>
             </div>
           </div>
-          <CumulativeAttendanceChart stats={stats} />
+          <div className={chartHeight}>
+            <CumulativeAttendanceChart stats={stats} />
+          </div>
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
@@ -62,10 +71,13 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             <div>
               <h3 className="text-base font-semibold text-gray-900">Neuobičajeni trend odsustva</h3>
               <p className="text-xs text-primary-600 mt-0.5">
-                Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)</p>
+                Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)
+              </p>
             </div>
           </div>
-          <AbsenceSpikesChart stats={stats} thresholdPercent={20} />
+          <div className={chartHeight}>
+            <AbsenceSpikesChart stats={stats} thresholdPercent={20} />
+          </div>
         </div>
       </div>
     </div>

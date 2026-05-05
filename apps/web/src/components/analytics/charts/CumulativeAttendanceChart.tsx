@@ -45,7 +45,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
+        maintainAspectRatio: false,
         plugins: {
           tooltip: { callbacks: { label: (ctx) => `Ukupno prisustava: ${ctx.raw}` } },
           legend: { position: "top", labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
@@ -72,12 +72,16 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
   }, [stats.perSession]);
 
   if (stats.perSession.length === 0)
-    return <div className="flex flex-col items-center justify-center text-center py-12">
-      <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-        <Info size={18} className="text-gray-500" />
+    return (
+      <div className="flex flex-col items-center justify-center h-full text-center">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+          <Info size={18} className="text-gray-500" />
+        </div>
+        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
       </div>
-      <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
-    </div>;
-
-  return <canvas ref={canvasRef} height={250} className="w-full" />;
+    );
+    
+  return <div className="w-full h-full">
+    <canvas ref={canvasRef} className="w-full h-full" />
+  </div>;
 }
