@@ -17,6 +17,7 @@ export function useStudentMe() {
   return useQuery({
     queryKey: qk.studentMe(),
     queryFn: () => studentService.getMe().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
