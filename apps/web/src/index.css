@@ -533,6 +533,27 @@ html.dark {
     border-left-color: var(--dm-teal-accent) !important;
     color: var(--dm-teal-bright) !important;
   }
+
+  /* ─── Mobile bottom navbar & drawer sheet ────────────────────── */
+  html.dark .mobile-nav-bar {
+    background: rgba(9, 22, 42, 0.86) !important;
+    border-top-color: rgba(20, 45, 82, 0.55) !important;
+  }
+  html.dark .mobile-drawer-sheet {
+    background: rgba(9, 22, 42, 0.97) !important;
+  }
+  html.dark .mobile-drawer-sheet .border-gray-200\/60 { border-color: var(--dm-border-s) !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   MOBILE NAV — bottom bar & drawer sheet backgrounds
+   ════════════════════════════════════════════════════════════════ */
+.mobile-nav-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-top-color: rgba(255, 255, 255, 0.35);
+}
+.mobile-drawer-sheet {
+  background: rgba(255, 255, 255, 0.84);
 }
 
 /* ════════════════════════════════════════════════════════════════
