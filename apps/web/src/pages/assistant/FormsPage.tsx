@@ -9,7 +9,7 @@ import { formService } from "../../services/formService";
 import { Form } from "../../models/forms/Form";
 import { useToast } from "../../hooks/useToast";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { FormIcon, Plus, X, ArrowLeft } from "../../components/icons";
+import { FormIcon, Plus, X, ArrowLeft, Info } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
 import { FormList } from "../../components/forms/FormList";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
@@ -88,6 +88,16 @@ export default function FormsPage() {
             subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
             action={getHeaderAction()}
           />
+        )}
+
+        {view === "list" && (
+          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+            <Info size={14} className="shrink-0 mt-0.5" />
+            <p>
+              Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi
+              studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.
+            </p>
+          </div>
         )}
 
         {/* Edit mode (inline, but hides list and builder) */}

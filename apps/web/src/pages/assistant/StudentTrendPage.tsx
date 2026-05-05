@@ -4,7 +4,7 @@ import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useStudents, useMySubjects, useSubjectStudents } from "../../hooks/useQueries";
 import { useDebounce } from "../../hooks/debouncer/useDebounce";
-import { User, Book, Search, ChevronDown, X } from "../../components/icons";
+import { User, Book, Search, ChevronDown, X, Info } from "../../components/icons";
 import { StudentPicker } from "../../components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../components/ui/skeleton/StudentsTrendSkeleton";
@@ -106,6 +106,14 @@ export default function StudentTrendPage() {
             title="Pregled detalja o studentu"
             subtitle="Prisustvo po terminima, sedmicama i napredak po predmetima"
           />
+
+          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+            <Info size={14} className="shrink-0 mt-0.5" />
+            <p>
+              Detaljan pregled prisustva i napretka po studentu — sedmična aktivnost, poeni po predmetima i istorija
+              pohađanja tokom semestra. Odaberite studenta na levoj strani.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Left column: student selector */}

@@ -176,6 +176,14 @@ export default function SessionsPage() {
           }
         />
 
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Lista svih termina za izabrani predmet sa mogućnošću pregleda evidentiranih studenata po terminu, ručnog
+            unosa prisustva, brisanja termina i PDF izvoza.
+          </p>
+        </div>
+
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />
         ) : !subjectId ? (

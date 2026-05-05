@@ -198,6 +198,14 @@ export default function SessionComparisonPage() {
           subtitle="Uporedite prisustvo studenata između dva termina"
         />
 
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Presek prisustva između dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom.
+            Korisno za otkrivanje neravnomernog pohađanja nastave.
+          </p>
+        </div>
+
         {/* Selector card */}
         <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
           <div className="flex items-center gap-3 mb-5">

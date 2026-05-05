@@ -17,7 +17,7 @@ import { useToast } from "../../hooks/useToast";
 import type { Attendance } from "../../models/attendance/Attendance";
 import type { Subject } from "../../models/subjects/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
-import { CheckSquare, Pdf, Trash } from "../../components/icons";
+import { CheckSquare, Pdf, Trash, Info } from "../../components/icons";
 import { SessionType } from "../../constants/SessionTypes";
 import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
@@ -189,6 +189,14 @@ export default function AttendancesPage() {
             </div>
           }
         />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili ručno.
+            Možete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
+          </p>
+        </div>
 
         {subjectId && isLoading && (
           <div className="card animate-pulse h-24 flex items-center justify-center">

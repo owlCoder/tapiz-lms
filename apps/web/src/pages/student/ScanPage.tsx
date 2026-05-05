@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
 import Layout from "../../components/layout/UILayout";
 import { Button } from "../../components/ui/forms/Button";
-import { Check, X, Scan, ArrowLeft, QrCode } from "../../components/icons";
+import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../components/icons";
 import { PageHeader } from "../../components/shared/PageHeader";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
@@ -99,6 +99,14 @@ export default function ScanPage() {
             title="Skenirajte QR kod"
             subtitle="Usmerite kameru prema QR kodu na ekranu asistenta"
           />
+        </div>
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na
+            terminu. Usmerite kameru prema kodu i sačekajte potvrdu.
+          </p>
         </div>
 
         <div

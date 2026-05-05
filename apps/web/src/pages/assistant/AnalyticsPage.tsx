@@ -8,7 +8,7 @@ import { usePdfActions } from "../../hooks/usePdfActions";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
-import { BarChart, Download, Eye, Table, FileText, Trophy, Printer } from "../../components/icons";
+import { BarChart, Download, Eye, Table, FileText, Trophy, Printer, Info } from "../../components/icons";
 import { GitCompare } from "../../components/icons/ActionIcons";
 import { ReportsTab } from "../../components/report/ReportsTab";
 import { AnalyticsKpiRow } from "../../components/analytics/AnalyticsKpiRow";
@@ -171,6 +171,14 @@ export default function AnalyticsPage() {
             </div>
           }
         />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Pregled prisustva za izabrani predmet — grafici po terminima, rang lista studenata po redovnosti i periodični
+            izveštaji. Koristite filtere za prikaz određenih tipova nastave ili izvoz podataka u PDF.
+          </p>
+        </div>
 
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
           {MAIN_TABS.map(({ key, label, Icon }) => (

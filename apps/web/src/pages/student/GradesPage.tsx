@@ -4,7 +4,7 @@ import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import { Table } from "../../components/icons";
+import { Table, Info } from "../../components/icons";
 import { useStudentScoreSubjects } from "../../hooks/useQueries";
 import { SubjectSection } from "../../components/grades/SubjectSection";
 
@@ -30,6 +30,14 @@ export default function GradesPage() {
               : "Nema tabela poena"
           }
         />
+
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Pregled vaših poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa
+            kolonama koje je asistent kreirao.
+          </p>
+        </div>
 
         {}
         {isLoading && (
