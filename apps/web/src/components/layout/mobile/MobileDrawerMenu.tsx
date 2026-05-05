@@ -1,4 +1,5 @@
 // Slide-in drawer menu with navigation links for mobile viewports.
+import { Fragment } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
@@ -44,29 +45,36 @@ export const MobileDrawerMenu = ({
           </div>
         </div>
 
-        {}
         <nav className="flex-1 overflow-y-auto py-2">
           {navItems.map((item) => {
             const active = location.pathname === item.to;
             return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all duration-150 relative overflow-hidden ${
-                  active
-                    ? "text-primary-800"
-                    : "text-gray-700 hover:text-primary-700 hover:bg-gray-50"
-                }`}
+              <Fragment key={item.to}>
+                {item.sectionHeader && (
+                  <div className="px-4 pt-4 pb-1">
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 select-none">
+                      {item.sectionHeader}
+                    </p>
+                  </div>
+                )}
+                <Link
+                  to={item.to}
+                  onClick={onClose}
+                  className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-all duration-150 relative overflow-hidden ${
+                    active
+                      ? "text-primary-800"
+                      : "text-gray-700 hover:text-primary-700 hover:bg-gray-50"
+                  }`}
                   style={active ? {
                     background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
                     borderLeft: "3px solid var(--color-primary-600)",
                   } : {}}
-              >
-                <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
-                {item.label}
-                {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600" />}
-              </Link>
+                >
+                  <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
+                  {item.label}
+                  {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600" />}
+                </Link>
+              </Fragment>
             );
           })}
         </nav>

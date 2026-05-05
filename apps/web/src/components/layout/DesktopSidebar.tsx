@@ -1,4 +1,5 @@
 // Collapsible desktop sidebar — navigation, user info, and settings.
+import { Fragment } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LogoSection } from "./logo/LogoSection";
 import { LogoMark } from "../icons";
@@ -66,41 +67,55 @@ export function DesktopSidebar({
           {navItems.map((item) => {
             const active = location.pathname === item.to;
             return (
-              <Link
-                key={item.to}
-                to={item.to}
-                title={collapsed ? item.label : undefined}
-                className={[
-                  "flex items-center rounded-lg px-2 py-2 text-sm font-medium",
-                  "transition-all duration-150 group",
-                  collapsed ? "justify-center" : "gap-3",
-                  active ? "text-primary-800" : "text-gray-600 hover:bg-gray-50 hover:text-primary-700",
-                ].join(" ")}
-                style={{
-                  ...(active && !collapsed ? {
-                    background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
-                    borderLeft: "3px solid var(--color-primary-600)",
-                    paddingLeft: "calc(0.5rem - 3px)",
-                    borderRadius: "4px !important",
-                  } : {}),
-                  ...(active && collapsed ? {
-                    background: "linear-gradient(135deg, var(--color-primary-100), var(--color-primary-50))",
-                  } : {}),
-                }}
-              >
-                <span className={[
-                  "shrink-0 transition-all duration-150",
-                  active ? "text-primary-700 scale-110 ml-1" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
-                ].join(" ")}>
-                  {item.icon}
-                </span>
-                {!collapsed && (
-                  <span className="truncate leading-none">{item.label}</span>
+              <Fragment key={item.to}>
+                {item.sectionHeader && (
+                  collapsed ? (
+                    <div className="pt-2 pb-1 flex justify-center">
+                      <div className="w-5 h-px bg-gray-200" />
+                    </div>
+                  ) : (
+                    <div className="pt-3 pb-1 px-2">
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 select-none">
+                        {item.sectionHeader}
+                      </p>
+                    </div>
+                  )
                 )}
-                {!collapsed && active && (
-                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0" />
-                )}
-              </Link>
+                <Link
+                  to={item.to}
+                  title={collapsed ? item.label : undefined}
+                  className={[
+                    "flex items-center rounded-lg px-2 py-2 text-sm font-medium",
+                    "transition-all duration-150 group",
+                    collapsed ? "justify-center" : "gap-3",
+                    active ? "text-primary-800" : "text-gray-600 hover:bg-gray-50 hover:text-primary-700",
+                  ].join(" ")}
+                  style={{
+                    ...(active && !collapsed ? {
+                      background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
+                      borderLeft: "3px solid var(--color-primary-600)",
+                      paddingLeft: "calc(0.5rem - 3px)",
+                      borderRadius: "4px !important",
+                    } : {}),
+                    ...(active && collapsed ? {
+                      background: "linear-gradient(135deg, var(--color-primary-100), var(--color-primary-50))",
+                    } : {}),
+                  }}
+                >
+                  <span className={[
+                    "shrink-0 transition-all duration-150",
+                    active ? "text-primary-700 scale-110 ml-1" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
+                  ].join(" ")}>
+                    {item.icon}
+                  </span>
+                  {!collapsed && (
+                    <span className="truncate leading-none">{item.label}</span>
+                  )}
+                  {!collapsed && active && (
+                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0" />
+                  )}
+                </Link>
+              </Fragment>
             );
           })}
         </nav>
