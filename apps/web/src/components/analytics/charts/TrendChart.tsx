@@ -3,17 +3,15 @@ import { Line } from "react-chartjs-2";
 import { resolveTotalStudents } from "../../../utils/math";
 import { getPrimary } from "../../../utils/theme";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
-
+import { Info } from "../../icons"; // Make sure the import path matches your project
 
 export function TrendChart({ stats }: { stats: AttendanceStats }) {
-  if (stats.perSession.length === 0) return null;
-
   const p700 = getPrimary(700);
   const p400 = getPrimary(400);
 
   const enrolled = resolveTotalStudents(stats.totalStudents);
-  const labels   = stats.perSession.map((s) => `T${s.sessionNumber}`);
-  const counts   = stats.perSession.map((s) => parseInt(s.count));
+  const labels = stats.perSession.map((s) => `T${s.sessionNumber}`);
+  const counts = stats.perSession.map((s) => parseInt(s.count));
 
   const runningAvg = counts.map((_, i) => {
     const slice = counts.slice(0, i + 1);
@@ -47,6 +45,18 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
       },
     ],
   };
+
+  // No data state
+  if (stats.perSession.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center text-center py-12">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+          <Info size={18} className="text-gray-500" />
+        </div>
+        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+      </div>
+    );
+  }
 
   return (
     <Line

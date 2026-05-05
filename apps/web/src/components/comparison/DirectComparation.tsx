@@ -148,7 +148,7 @@ export function DirectComparison({
 
               <div className="flex items-stretch gap-2">
                 {/* Left side: Subject A */}
-                <div className="flex-1 text-center border-r border-primary-100 pr-2">
+                <div className="flex-1 text-center pr-2">
                   <div className="text-[10px] text-gray-400 truncate" title={nameA}>
                     {shortNameA}
                   </div>
@@ -188,7 +188,7 @@ export function DirectComparison({
               </div>
 
               {metric.valueA === metric.valueB && (
-                <div className="text-center text-[10px] text-gray-400 pt-2 mt-1 border-t border-primary-50">
+                <div className="text-center text-[10px] text-gray-400 pt-2 mt-1 border-t border-primary-200">
                   izjednačeno
                 </div>
               )}

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Line, Bar } from "react-chartjs-2";
 import { getPrimaryColor, resolveEnrolled } from "../../utils/comparisonHelpers";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
-import { BarChart as BarChartIcon } from "../../components/icons"; 
+import { BarChart as BarChartIcon } from "../../components/icons";
 
 const AMBER = "#f59e0b";
 
@@ -20,9 +20,11 @@ export function TrendCompareChart({ statsA, statsB, nameA, nameB }: TrendCompare
 
   if (!hasData) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-gray-400">
-        <BarChartIcon size={32} className="mb-2 opacity-50" />
-        <p className="text-sm">Nema dostupnih podataka za trend prisustva</p>
+      <div className="flex flex-col items-center justify-center text-center py-12">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+          <BarChartIcon size={18} className="text-gray-500" />
+        </div>
+        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za distribuciju prisustva</p>
       </div>
     );
   }
@@ -108,9 +110,11 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
 
   if (!hasData) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-gray-400">
-        <BarChartIcon size={32} className="mb-2 opacity-50" />
-        <p className="text-sm">Nema dostupnih podataka za distribuciju prisustva</p>
+      <div className="flex flex-col items-center justify-center text-center py-12">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+          <BarChartIcon size={18} className="text-gray-500" />
+        </div>
+        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za distribuciju prisustva</p>
       </div>
     );
   }

@@ -3,13 +3,14 @@ import { useRef, useEffect } from "react";
 import { getPrimary } from "../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
+import { Info } from "../../icons";
 
 Chart.register(...registerables);
 
 
 export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const chartRef  = useRef<Chart | null>(null);
+  const chartRef = useRef<Chart | null>(null);
 
   useEffect(() => {
     const p700 = getPrimary(700);
@@ -19,7 +20,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
       return;
     }
 
-    const sessions   = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
+    const sessions = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
     const cumulative = stats.perSession.reduce<number[]>((acc, s, idx) => {
       acc.push((idx === 0 ? 0 : acc[idx - 1]) + Number(s.count));
       return acc;
@@ -53,13 +54,13 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
           y: {
             title: { display: true, text: "Broj evidentiranih prisustava", color: "rgba(148, 163, 184, 0.90)" },
             beginAtZero: true,
-            grid:   { color: "rgba(148, 163, 184, 0.25)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks:  { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { color: "rgba(148, 163, 184, 0.90)" },
           },
           x: {
-            ticks:  { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
-            grid:   { color: "rgba(148, 163, 184, 0.25)" },
+            ticks: { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: "rgba(148, 163, 184, 0.25)" },
             border: { color: "rgba(148, 163, 184, 0.90)" },
           },
         },
@@ -67,11 +68,16 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  // Re-build whenever the actual session data changes
+    // Re-build whenever the actual session data changes
   }, [stats.perSession]);
 
   if (stats.perSession.length === 0)
-    return <p className="text-center text-gray-400 text-sm">Nema podataka o terminima</p>;
+    return <div className="flex flex-col items-center justify-center text-center py-12">
+      <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+        <Info size={18} className="text-gray-500" />
+      </div>
+      <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+    </div>;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }
