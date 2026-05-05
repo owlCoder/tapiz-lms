@@ -9,7 +9,7 @@ const STATS = [
 
 export function StatsStrip() {
   return (
-    <div className="bg-white/[0.025] border-y border-white/[0.06] py-7 px-6">
+    <div className="bg-white/2.5 border-y border-white/6 py-7 px-6">
       <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
         {STATS.map((s, i) => (
           <div key={i} className="text-center">
