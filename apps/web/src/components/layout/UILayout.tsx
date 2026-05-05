@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
-import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
@@ -72,10 +71,6 @@ export default function Layout({
             <LogoSection />
             <div className="flex items-center gap-1.5">
               {isStudent && <NotificationBell className="px-3 py-2.5" />}
-              <MobileMenuButton
-                isOpen={mobileMenuOpen}
-                onClick={() => setMobileMenuOpen((v) => !v)}
-              />
             </div>
           </div>
         </div>
