@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
-import { MobileMenuButton } from "./mobile/MobileMenuButton";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
@@ -72,10 +71,6 @@ export default function Layout({
             <LogoSection />
             <div className="flex items-center gap-1.5">
               {isStudent && <NotificationBell className="px-3 py-2.5" />}
-              <MobileMenuButton
-                isOpen={mobileMenuOpen}
-                onClick={() => setMobileMenuOpen((v) => !v)}
-              />
             </div>
           </div>
         </div>
@@ -134,7 +129,7 @@ export default function Layout({
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
+          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
           aria-label="Back to top"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

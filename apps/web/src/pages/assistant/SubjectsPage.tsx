@@ -222,14 +222,12 @@ export default function SubjectsPage() {
           </>
         ) : (
           <>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-              <PageHeader
-                title="Predmeti"
-                subtitle={`${subjects.length} aktivnih predmeta`}
-                icon={<Book size={18} className="text-primary-600 mt-1 shrink-0" />}
-                action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />} className="w-full sm:w-auto">Novi predmet</Button>}
-              />
-            </div>
+            <PageHeader
+              title="Predmeti"
+              subtitle={`${subjects.length} aktivnih predmeta`}
+              icon={<Book size={18} className="text-primary-600 mt-1 shrink-0" />}
+              action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>Novi predmet</Button>}
+            />
 
             {(form.showCreateForm || form.editingSubject) && (
               <div className="max-w-full overflow-x-auto">

@@ -1,16 +1,16 @@
-// Slide-in drawer menu with navigation links for mobile viewports.
-import { useState, type ReactNode } from "react";
+// Mobile bottom navigation bar + "Više" bottom sheet – svetli blur stil
+import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
-import { ChevronDown } from "../../icons";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../types/UserNavBarInfo";
+import { User } from "../../icons";
 
 interface NavSection {
   key?: string;
   header?: string;
-  icon?: ReactNode;
+  icon?: React.ReactNode;
   items: NavItem[];
 }
 
@@ -21,7 +21,12 @@ function buildSections(items: NavItem[]): NavSection[] {
   for (const item of items) {
     if (item.sectionKey) {
       if (current.items.length > 0) sections.push(current);
-      current = { key: item.sectionKey, header: item.sectionHeader, icon: item.sectionIcon, items: [item] };
+      current = {
+        key: item.sectionKey,
+        header: item.sectionHeader,
+        icon: item.sectionIcon,
+        items: [item],
+      };
     } else {
       current.items.push(item);
     }
@@ -30,16 +35,7 @@ function buildSections(items: NavItem[]): NavSection[] {
   return sections;
 }
 
-function loadSectionState(): Record<string, boolean> {
-  try {
-    return JSON.parse(localStorage.getItem("nav-sections-collapsed") || "{}");
-  } catch {
-    return {};
-  }
-}
-
 export const MobileDrawerMenu = ({
-  isOpen,
   onClose,
   user,
   navItems,
@@ -48,7 +44,7 @@ export const MobileDrawerMenu = ({
   onGuideClick,
   onLogout,
 }: {
-  isOpen: boolean;
+  isOpen?: boolean;
   onClose: () => void;
   user: UserNavBarInfo | null;
   navItems: NavItem[];
@@ -57,123 +53,174 @@ export const MobileDrawerMenu = ({
   onGuideClick?: () => void;
   onLogout: () => void;
 }) => {
-  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>(loadSectionState);
+  const [showMoreSheet, setShowMoreSheet] = useState(false);
 
-  const toggleSection = (key: string) => {
-    setCollapsedSections((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      localStorage.setItem("nav-sections-collapsed", JSON.stringify(next));
-      return next;
-    });
-  };
+  const primaryItems = navItems.slice(0, 4);
+  const extraItems = navItems.slice(4);
+  const extraSections = buildSections(extraItems);
 
-  if (!isOpen) return null;
-
-  const sections = buildSections(navItems);
+  if (navItems.length === 0) return null;
 
   return (
-    <div className="sm:hidden fixed inset-0 z-40" onClick={onClose}>
-      <div className="absolute top-14 left-0 right-0 bottom-0 bg-black/20 backdrop-blur-sm" />
-      <div id="mobileMenu"
-        className="absolute top-14 right-0 bottom-0 w-64 bg-white shadow-xl flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-        style={{ animation: "var(--animate-slide-in-right)" }}
-      >
-        {/* User info */}
-        <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-3">
-          <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
-          <div>
-            <p className="text-sm font-medium text-gray-900">{user?.firstName} {user?.lastName}</p>
-            <span className="shrink-0 inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-100 text-primary-600">
-              {user?.role === "assistant" ? "Nastavno Osoblje" : "Student"}
-            </span>
-          </div>
-        </div>
-
-        <nav className="flex-1 overflow-y-auto py-2">
-          {sections.map((section, si) => {
-            const isSectionCollapsed = !!section.key && !!collapsedSections[section.key];
-
+    <>
+      {/* Donja navigaciona traka – providna bela sa blur-om */}
+      <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t shadow-lg sm:hidden pb-safe">
+        <div className="flex justify-around items-center px-2 py-2">
+          {primaryItems.map((item) => {
+            const active = location.pathname === item.to;
             return (
-              <div key={section.key ?? `root-${si}`}>
-                {section.header && (
-                  <div className="flex items-center justify-between px-4 pt-4 pb-1 group/section">
-                    <div className="flex items-center gap-1.5">
-                      {section.icon && <span className="text-gray-400">{section.icon}</span>}
-                      <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 select-none">
-                        {section.header}
-                      </p>
-                    </div>
-                    {section.key && (
-                      <button
-                        onClick={() => toggleSection(section.key!)}
-                        className="p-0.5 rounded text-gray-300 hover:text-gray-500 hover:bg-gray-100 transition-all"
-                        title={isSectionCollapsed ? "Proširi" : "Skupi"}
-                      >
-                        <ChevronDown
-                          size={12}
-                          className={`transition-transform duration-200 ${isSectionCollapsed ? "-rotate-90" : ""}`}
-                        />
-                      </button>
-                    )}
-                  </div>
-                )}
-
-                {!isSectionCollapsed && section.items.map((item) => {
-                  const active = location.pathname === item.to;
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={onClose}
-                      className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-all duration-150 relative overflow-hidden ${
-                        active
-                          ? "text-primary-800"
-                          : "text-gray-700 hover:text-primary-700 hover:bg-gray-50"
-                      }`}
-                      style={active ? {
-                        background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
-                        borderLeft: "3px solid var(--color-primary-600)",
-                      } : {}}
-                    >
-                      <span className={active ? "text-primary-700" : ""}>{item.icon}</span>
-                      {item.label}
-                      {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600" />}
-                    </Link>
-                  );
-                })}
-              </div>
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onClose}
+                className={`flex flex-col items-center gap-1 px-2 py-1 rounded-lg transition-all ${
+                  active
+                    ? "text-primary-600 drop-shadow-sm"
+                    : "text-gray-700 hover:text-primary-500"
+                }`}
+              >
+                <span className="flex items-center justify-center [&_svg]:w-7 [&_svg]:h-7">{item.icon}</span>
+                <span className="text-[11px] font-medium">{item.label}</span>
+              </Link>
             );
           })}
-        </nav>
-
-        {/* Footer actions */}
-        <div className="border-t border-gray-100 p-3 space-y-1">
           <button
-            onClick={() => { onClose(); onSettingsClick(); }}
-            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
+            onClick={() => setShowMoreSheet(true)}
+            className="flex flex-col items-center gap-1 px-2 py-1 rounded-lg transition-colors text-gray-700 hover:text-primary-500"
           >
-            <span>{Icons.gear}</span>
-            Podešavanja
-          </button>
-          {onGuideClick && user?.role === "assistant" && (
-            <button
-              onClick={() => { onClose(); onGuideClick(); }}
-              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
-            >
-              <span>{Icons.info}</span>
-              eUputstvo
-            </button>
-          )}
-          <button
-            onClick={onLogout}
-            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-          >
-            {Icons.logOut}
-            Odjava
+            <span className="text-3xl leading-none">⋮</span>
+            <span className="text-[11px] font-medium">Više</span>
           </button>
         </div>
       </div>
-    </div>
+
+      {/* Bottom sheet "Više" – isti svetli blur fazon kao i navbar */}
+      {showMoreSheet && (
+        <div className="sm:hidden fixed inset-0 z-50" onClick={() => setShowMoreSheet(false)}>
+          {/* Poluprovidna tamna podloga – da se fokusira na sheet */}
+          <div className="absolute inset-0 bg-black/30 backdrop-blur-sm transition-all" />
+          <div
+            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 backdrop-blur-xl rounded-t-2xl shadow-2xl flex flex-col pb-safe"
+            style={{ maxHeight: "85vh", animation: "slide-up 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="overflow-y-auto py-2">
+              {/* Korisnički podaci – tamni tekst na svetloj podlozi */}
+              <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-200 mb-2">
+                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="lg" />
+                <div>
+                  <p className="text-base font-semibold text-gray-900">
+                    {user?.firstName} {user?.lastName}
+                  </p>
+                  <span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-md bg-primary-100 text-primary-700">
+                    {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Sekcija: Nalog – svetle pločice sa senkom */}
+              <div className="mb-4">
+                <div className="flex items-center gap-1.5 px-4 pt-4 pb-2">
+                  <User className="text-gray-600 text-base" />
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+                    Nalog
+                  </p>
+                </div>
+                <div className="grid grid-cols-3 gap-4 px-4">
+                  <button
+                    onClick={() => {
+                      setShowMoreSheet(false);
+                      onSettingsClick();
+                    }}
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">{Icons.gear}</span>
+                    <span className="text-sm font-medium text-center">Podešavanja</span>
+                  </button>
+                  {onGuideClick && user?.role === "assistant" && (
+                    <button
+                      onClick={() => {
+                        setShowMoreSheet(false);
+                        onGuideClick();
+                      }}
+                      className="flex flex-col items-center gap-2 p-3 rounded-xl bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+                    >
+                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">{Icons.info}</span>
+                      <span className="text-sm font-medium text-center">eUputstvo</span>
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      setShowMoreSheet(false);
+                      onLogout();
+                    }}
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-red-50 shadow-sm border border-red-200 text-red-700 hover:bg-red-100 active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-red-500">{Icons.logOut}</span>
+                    <span className="text-sm font-medium text-center">Odjava</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Dodatne navigacijske sekcije – ista svetla tema */}
+              {extraSections.length > 0 && (
+                <div className="mt-2 border-t border-gray-200/60 pt-2">
+                  {extraSections.map((section, idx) => (
+                    <div key={section.key ?? `section-${idx}`} className="mb-5">
+                      {section.header && (
+                        <div className="flex items-center gap-2 px-4 pt-4 pb-2">
+                          {section.icon && <span className="text-gray-500 text-base">{section.icon}</span>}
+                          <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            {section.header}
+                          </p>
+                        </div>
+                      )}
+                      <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
+                        {section.items.map((item) => {
+                          const active = location.pathname === item.to;
+                          return (
+                            <Link
+                              key={item.to}
+                              to={item.to}
+                              onClick={() => {
+                                setShowMoreSheet(false);
+                                onClose();
+                              }}
+                              className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
+                                active
+                                  ? "bg-primary-100 text-primary-700 border border-primary-200"
+                                  : "bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95"
+                              }`}
+                            >
+                              <span className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${active ? "text-primary-600" : "text-gray-500"}`}>
+                                {item.icon}
+                              </span>
+                              <span className="text-sm font-medium text-center leading-tight">
+                                {item.label}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <style>{`
+        @keyframes slide-up {
+          from {
+            transform: translateY(100%);
+          }
+          to {
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </>
   );
 };
