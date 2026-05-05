@@ -125,11 +125,15 @@ export async function flushAll(dataSource: DataSource): Promise<void> {
 }
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;
+let flushRunning = false;
 
 export function startAttendanceFlushWorker(dataSource: DataSource): void {
   if (flushTimer) return;
   flushTimer = setInterval(async () => {
+    if (flushRunning) return;
+    flushRunning = true;
     try { await flushAll(dataSource); } catch (err) { console.error("[AttendanceBuffer] error:", err); }
+    finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
   console.log(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);

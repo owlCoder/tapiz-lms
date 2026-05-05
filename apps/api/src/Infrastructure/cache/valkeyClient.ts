@@ -6,11 +6,12 @@ let client: Redis | null = null;
 export function getValkeyClient(): Redis {
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
-      tls: {},               // Aiven always requires TLS
-      lazyConnect: true,     // Don't block cold start
-      maxRetriesPerRequest: 1,
+      tls: {},
+      lazyConnect: true,
+      maxRetriesPerRequest: 3,
       connectTimeout: 4000,
       commandTimeout: 2000,
+      reconnectOnError: (err) => err.message.includes("READONLY") || err.message.includes("NR_CLOSED"),
     });
 
     client.on("error", () => {

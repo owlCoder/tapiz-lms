@@ -19,9 +19,11 @@ export class LoginService implements ILoginService {
   ) {}
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    const assistantResult = await this.assistantRepo.findByEmail(email);
+    const [assistantResult, studentResult] = await Promise.all([
+      this.assistantRepo.findByEmail(email),
+      this.studentRepo.findByEmail(email),
+    ]);
     if (!assistantResult.ok) return assistantResult;
-    const studentResult = await this.studentRepo.findByEmail(email);
     if (!studentResult.ok) return studentResult;
 
     const assistant = assistantResult.value;
