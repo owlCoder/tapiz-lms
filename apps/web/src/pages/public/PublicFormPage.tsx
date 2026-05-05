@@ -11,14 +11,14 @@ import { formService } from "../../services/formService";
 type Answers = Record<string, string | string[]>;
 
 export default function PublicFormPage() {
-  const { token }           = useParams<{ token: string }>();
-  const [form, setForm]     = useState<Form | null>(null);
+  const { token } = useParams<{ token: string }>();
+  const [form, setForm] = useState<Form | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [answers, setAnswers] = useState<Answers>({});
-  const [errors, setErrors]  = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted]   = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
@@ -30,7 +30,15 @@ export default function PublicFormPage() {
     }
     formService
       .getPublic(token)
-      .then((r) => setForm(r.data))
+      .then((r) => {
+        const fetchedForm = r.data;
+        // Provera da li je forma validna (npr. ima title i pitanja)
+        if (!fetchedForm || !fetchedForm.title || !Array.isArray(fetchedForm.questions)) {
+          setNotFound(true);
+        } else {
+          setForm(fetchedForm);
+        }
+      })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [token]);
@@ -71,7 +79,7 @@ export default function PublicFormPage() {
   if (loading) return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
-        {}
+        { }
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="h-2 skeleton rounded-none" />
           <div className="px-6 py-5 space-y-3">
@@ -84,14 +92,14 @@ export default function PublicFormPage() {
             <Skeleton className="h-4 w-2/3" />
           </div>
         </div>
-        {}
+        { }
         {[0, 1, 2].map(i => (
           <div key={i} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-10 w-full rounded-lg" />
           </div>
         ))}
-        {}
+        { }
         <Skeleton className="h-11 w-full rounded-xl" />
       </div>
     </div>
@@ -100,9 +108,8 @@ export default function PublicFormPage() {
   if (notFound) return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="text-center">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
-          style={{ background: "linear-gradient(135deg, #e0eeff, #c7dcff)" }}>
-          <Icon.Alert size={28} className="text-primary-600" />
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-red-200">
+          <Icon.Alert size={28} className="text-red-600" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 mb-2">Forma nije dostupna</h1>
         <p className="text-gray-400 text-sm">Ova forma ne postoji ili je deaktivirana.</p>
@@ -126,17 +133,17 @@ export default function PublicFormPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
-        {}
+        { }
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="h-2" style={{ background: "linear-gradient(90deg, var(--color-primary-700), var(--color-primary-500))" }} />
           <div className="px-6 py-5">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                 style={{ background: "linear-gradient(135deg, var(--color-primary-700), var(--color-primary-500))" }}>
-                <Icon.FormIcon size={16} className="text-white" />
+                <Icon.LogoMark size={32} className="text-white" />
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz · Forma</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz · Forme</p>
               </div>
             </div>
             <h1 className="text-xl font-bold text-gray-900">{form!.title}</h1>
@@ -146,7 +153,7 @@ export default function PublicFormPage() {
           </div>
         </div>
 
-        {}
+        { }
         {(form!.questions ?? []).map((q: FormQuestion, idx) => (
           <div key={q.id ?? idx} className="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-5 space-y-3">
             <label className="block">
@@ -206,7 +213,7 @@ export default function PublicFormPage() {
           </div>
         ))}
 
-        {}
+        { }
         {submitError && (
           <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
             <Icon.Alert size={14} className="shrink-0 mt-0.5" /> {submitError}
@@ -225,7 +232,7 @@ export default function PublicFormPage() {
         </Button>
 
         <p className="text-center text-xs text-gray-300 pb-6">
-          Tapiz · FTN UNS
+          Tapiz · &copy; Tapiz Labs {new Date().getFullYear()} · Sva prava zadržana.
         </p>
       </div>
     </div>
