@@ -15,7 +15,6 @@ export function StatsStrip() {
           <div key={i} className="text-center">
             <div
               className="text-[clamp(1.6rem,3vw,2.25rem)] font-black text-white tracking-tight leading-none"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
               {s.value}
             </div>
