@@ -74,8 +74,13 @@ export function DesktopSidebar({
                       <div className="w-5 h-px bg-gray-200" />
                     </div>
                   ) : (
-                    <div className="pt-3 pb-1 px-2">
-                      <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 select-none">
+                    <div className={`pt-3 pb-1 px-2 flex gap-x-1.5`}>
+                      {item.sectionIcon && (
+                        <span className={`text-xs text-gray-600`}>
+                          {item.sectionIcon}
+                        </span>
+                      )}
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-600 select-none">
                         {item.sectionHeader}
                       </p>
                     </div>
@@ -122,7 +127,8 @@ export function DesktopSidebar({
 
         {/* Footer */}
         <div className="border-t border-gray-100 px-2 py-3 space-y-2">
-          {!collapsed ? (
+          {/* Profile section — expanded */}
+          {!collapsed && (
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
@@ -144,64 +150,66 @@ export function DesktopSidebar({
                 </button>
               </div>
             </div>
-          ) : (
-            <div className="flex flex-col items-center gap-2">
+          )}
+
+          {/* Profile section — collapsed: avatar + notification only */}
+          {collapsed && (
+            <div className="flex flex-col items-center gap-3">
               <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-              <div className="flex flex-col items-center gap-1.5 w-full">
-                {isStudent && <NotificationBell className="px-1.5 py-1" />}
-                <button
-                  onClick={onLogout}
-                  title="Odjava"
-                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full flex justify-center"
-                >
-                  {Icons.logOut}
-                </button>
-              </div>
+              {isStudent && <NotificationBell className="px-1.5 py-1" />}
             </div>
           )}
 
-          {/* Settings */}
-          <button
-            onClick={onSettingsOpen}
-            title="Podešavanja"
-            className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${collapsed ? "justify-center" : "gap-2.5"}`}
-          >
-            <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
-              {Icons.gear}
-            </span>
-            {!collapsed && <span>Podešavanja</span>}
-          </button>
-
-          {/* eUputstvo — assistants only */}
-          {!isStudent && (
+          {/* Settings / eUputstvo / Collapse — icon-only row (+ logout last when collapsed) */}
+          <div className={`flex items-center ${collapsed ? "flex-col gap-3" : "justify-around"}`}>
             <button
-              onClick={onGuideOpen}
-              title="eUputstvo"
-              className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${collapsed ? "justify-center" : "gap-2.5"}`}
+              onClick={onSettingsOpen}
+              title="Podešavanja"
+              className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
             >
-              <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
-                {Icons.info}
+              <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
+                {Icons.gear}
               </span>
-              {!collapsed && <span>eUputstvo</span>}
             </button>
-          )}
 
-          {/* Collapse toggle */}
-          <button
-            onClick={onToggleCollapse}
-            className={`w-full flex items-center px-2 py-2 text-xs font-medium text-gray-400 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group ${collapsed ? "justify-center" : "gap-2.5"}`}
-            title={collapsed ? "Proširi meni" : "Skupi meni"}
-          >
-            <span className="shrink-0 transition-all duration-150 text-gray-500 group-hover:text-primary-600 group-hover:scale-105">
-              <svg
-                className={`w-4 h-4 transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`}
-                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            {!isStudent && (
+              <button
+                onClick={onGuideOpen}
+                title="eUputstvo"
+                className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-              </svg>
-            </span>
-            {!collapsed && <span>Skupi</span>}
-          </button>
+                <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
+                  {Icons.info}
+                </span>
+              </button>
+            )}
+
+            <button
+              onClick={onToggleCollapse}
+              title={collapsed ? "Proširi meni" : "Skupi meni"}
+              className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
+            >
+              <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
+                <svg
+                  className={`w-4 h-4 transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`}
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                </svg>
+              </span>
+            </button>
+
+            {/* Logout at the very bottom when collapsed */}
+            {collapsed && (
+              <button
+                onClick={onLogout}
+                title="Odjava"
+                className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full flex justify-center"
+              >
+                {Icons.logOut}
+              </button>
+            )}
+          </div>
         </div>
       </aside>
     </>

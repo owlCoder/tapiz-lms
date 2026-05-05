@@ -1,5 +1,15 @@
 import * as Icon from "./index";
 
+export const SectionIcons = {
+  studenti:   <Icon.Users size={13} />,
+  nastava:    <Icon.Book size={13} />,
+  evidencija: <Icon.CheckSquare size={13} />,
+  analitika:  <Icon.BarChart size={13} />,
+  forme:      <Icon.FormIcon size={13} />,
+  nastavaS:   <Icon.CalendarWeek size={13} />,
+  evidencijaS:<Icon.CheckSquare size={13} />,
+};
+
 export const Icons = {
   clipboard:   <Icon.Clipboard size={18} />,
   users:       <Icon.Users size={18} />,

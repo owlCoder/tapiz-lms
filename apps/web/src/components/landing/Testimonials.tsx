@@ -29,7 +29,7 @@ export function Testimonials() {
           {REVIEWS.map((r, i) => (
             <div
               key={i}
-              className="p-7 rounded-2xl bg-white/[0.03] border border-white/[0.08] transition-all duration-200 hover:border-white/15 hover:bg-white/[0.045]"
+              className="p-7 rounded-2xl bg-white/3 border border-white/8 transition-all duration-200 hover:border-white/15 hover:bg-white/4.5"
             >
               <div className="flex gap-1 mb-4 text-[#F5B042]">
                 {Array.from({ length: r.stars }).map((_, si) => <Star key={si} />)}

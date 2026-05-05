@@ -5,4 +5,6 @@ export interface NavItem {
   to: string;
   icon: ReactNode;
   sectionHeader?: string;
+  sectionKey?: string;
+  sectionIcon?: ReactNode;
 }
