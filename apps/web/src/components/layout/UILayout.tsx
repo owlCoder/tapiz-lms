@@ -1,5 +1,5 @@
 // Main app shell — sidebar on desktop, drawer on mobile.
-import { ReactNode, useState, useEffect, useCallback } from "react";
+import { ReactNode, useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
@@ -26,6 +26,7 @@ export default function Layout({
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem("sidebar-collapsed") === "true"
   );
@@ -46,6 +47,11 @@ export default function Layout({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -107,8 +113,9 @@ export default function Layout({
         />
 
         {/* Main content */}
-        <main className="flex-1 min-w-0 overflow-y-auto">
+        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
           <div
+            key={location.pathname}
             className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6 py-6`}
             style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
           >
@@ -119,7 +126,7 @@ export default function Layout({
 
       {/* Mobile main content */}
       <main className="sm:hidden flex-1 px-4 py-6">
-        <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+        <div key={location.pathname} style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>
       </main>
