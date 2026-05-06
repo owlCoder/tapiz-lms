@@ -12,11 +12,11 @@ interface AbsentStudentItemProps {
 export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: AbsentStudentItemProps) {
   return (
     <div className="flex items-center justify-between py-2.5 px-3">
-      <div className="flex items-center gap-2 min-w-0">
-        <span className="px-1.5 py-0.5 bg-red-50 text-red-700 rounded text-xs font-semibold shrink-0">
+      <div className="flex flex-col gap-0.5 min-w-0">
+        <span className="text-sm text-gray-700 truncate font-medium">{student.lastName} {student.firstName}</span>
+        <span className="px-1.5 py-0.5 bg-red-50 text-red-700 rounded text-xs font-semibold self-start">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>
-        <span className="text-sm text-gray-700 truncate">{student.lastName} {student.firstName}</span>
       </div>
       <button
         onClick={() => onAdd(student.id)}

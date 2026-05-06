@@ -14,11 +14,11 @@ export function PresentStudentItem({ student, attendance, onDelete, isLoading }:
   if (!attendance) return null;
   return (
     <div className="flex items-center justify-between py-2.5 px-3 group">
-      <div className="flex items-center gap-2 min-w-0">
-        <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold shrink-0">
+      <div className="flex flex-col gap-0.5 min-w-0">
+        <span className="text-sm text-gray-900 truncate font-medium">{student.lastName} {student.firstName}</span>
+        <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold self-start">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>
-        <span className="text-sm text-gray-900 truncate">{student.lastName} {student.firstName}</span>
       </div>
       <button
         onClick={() => onDelete(attendance)}
