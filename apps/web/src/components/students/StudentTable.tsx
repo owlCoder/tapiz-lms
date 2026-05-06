@@ -11,12 +11,14 @@ interface Props {
   resetting: number | null;
   onResetRequest: (student: Student) => void;
   onEditRequest: (student: Student) => void;
-  // Pagination props
   page: number;
   pageSize: number;
   totalItems: number;
   onPageChange: (page: number) => void;
-  showPagination?: boolean; 
+  showPagination?: boolean;
+  sortField?: string;
+  sortDir?: "asc" | "desc";
+  onSort?: (field: string) => void;
 }
 
 export const StudentTable = memo(function StudentTable({
@@ -28,9 +30,31 @@ export const StudentTable = memo(function StudentTable({
   pageSize,
   totalItems,
   onPageChange,
-  showPagination = true, // default to true
+  showPagination = true,
+  sortField,
+  sortDir,
+  onSort,
 }: Props) {
   const totalPages = Math.ceil(totalItems / pageSize);
+
+  const SortIcon = ({ field }: { field: string }) => {
+    const active = sortField === field;
+    const arrow = active && sortDir === "desc" ? "↑" : "↓";
+    return (
+      <span className={`ml-1 text-xs ${active ? "text-primary-600" : "text-gray-300"}`}>
+        {active ? arrow : "↕"}
+      </span>
+    );
+  };
+
+  const thSort = (field: string, label: string, extraCls = "") => (
+    <th
+      className={`text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider cursor-pointer select-none hover:bg-gray-100 transition-colors ${extraCls}`}
+      onClick={() => onSort?.(field)}
+    >
+      {label}<SortIcon field={field} />
+    </th>
+  );
 
   const renderActions = (student: Student, isMobile = false) => {
     if (isMobile) {
@@ -116,11 +140,11 @@ export const StudentTable = memo(function StudentTable({
         <table className="w-full text-sm min-w-160">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
-              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Indeks</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Ime i prezime</th>
+              {thSort("indexNumber", "Indeks")}
+              {thSort("lastName", "Ime i prezime")}
               <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden lg:table-cell">Email</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden xl:table-cell">Grupa</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Status</th>
+              {thSort("grupa", "Grupa", "hidden xl:table-cell")}
+              {thSort("isActive", "Status")}
               <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider">Akcije</th>
             </tr>
           </thead>

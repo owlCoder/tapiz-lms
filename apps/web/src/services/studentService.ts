@@ -5,11 +5,13 @@ import type { PageResult } from "../types/pagination";
 import { RegisterDto } from "../models/auth/RegisterDto";
 
 export const studentService = {
-  getAll: (page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number) => {
+  getAll: (page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") => {
     const params = new URLSearchParams({ page: String(page), limit: String(limit) });
     if (search) params.set("search", search);
     if (smer) params.set("smer", smer);
     if (enrollmentYear) params.set("enrollmentYear", String(enrollmentYear));
+    if (sortField) params.set("sortField", sortField);
+    if (sortDir) params.set("sortDir", sortDir);
     return apiClient.get<PageResult<Student>>(`/students?${params}`);
   },
   getMe: () => apiClient.get<Student>("/students/me"),

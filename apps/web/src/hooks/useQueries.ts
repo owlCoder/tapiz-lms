@@ -59,4 +59,4 @@ export {
 
 export { useWeeklyReport, useMonthlyReport } from "./reports/useReportQueries";
 
-export { useAssistantProfile, useStudentProfile } from "./profile/useProfileQueries";
+export { useAssistantProfile, useStudentProfile, useUpdateStudentProfile, useUpdateAssistantProfile } from "./profile/useProfileQueries";

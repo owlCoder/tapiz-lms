@@ -10,6 +10,14 @@ export interface AssistantProfile {
   createdAt: string;
 }
 
+export interface StudentProfile {
+  email: string;
+  firstName: string;
+  lastName: string;
+  grupa: number | null;
+  createdAt: string;
+}
+
 export interface ProfileCardProps {
   initials: string;
   displayName: string;
