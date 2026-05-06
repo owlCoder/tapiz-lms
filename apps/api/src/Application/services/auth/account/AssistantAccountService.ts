@@ -37,6 +37,24 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(result.value);
   }
 
+  async updateProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string }): Promise<Result<void>> {
+    const result = await this.assistantRepo.findById(assistantId);
+    if (!result.ok) return result;
+    const assistant = result.value;
+    if (dto.firstName?.trim()) assistant.firstName = dto.firstName.trim();
+    if (dto.lastName?.trim()) assistant.lastName = dto.lastName.trim();
+    if (dto.email?.trim()) {
+      const existing = await this.assistantRepo.findByEmail(dto.email.trim());
+      if (!existing.ok) return existing;
+      if (existing.value && existing.value.id !== assistantId)
+        return Err("Email je već u upotrebi", StatusByCode[ErrorCode.CONFLICT]);
+      assistant.email = dto.email.trim();
+    }
+    const updateResult = await this.assistantRepo.update(assistant);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
+  }
+
   async deactivate(assistantId: number, password: string): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;

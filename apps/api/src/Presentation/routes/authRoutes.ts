@@ -107,6 +107,13 @@ export function createAuthRouter(authService: IAuthService): Hono {
     return c.json(result.value);
   });
 
+  r.patch("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
+    const { firstName, lastName, email } = await c.req.json();
+    const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName, lastName, email });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Podaci su uspešno ažurirani" });
+  });
+
   r.post("/deactivate-account", authenticate, authorize("assistant"), async (c) => {
     const { password } = await c.req.json();
     if (!password) return sendError(c, "Lozinka je obavezna", 400);
@@ -119,6 +126,14 @@ export function createAuthRouter(authService: IAuthService): Hono {
     const result = await svc.getStudentProfile(c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
+  });
+
+  r.patch("/student-profile", authenticate, authorize("student"), async (c) => {
+    const { firstName, lastName, grupa } = await c.req.json();
+    const grupaVal = grupa !== undefined ? (grupa === null ? null : parseInt(String(grupa), 10)) : undefined;
+    const result = await svc.updateStudentProfile(c.get("user").sub, { firstName, lastName, grupa: grupaVal });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Podaci su uspešno ažurirani" });
   });
 
   r.post("/deactivate-student-account", authenticate, authorize("student"), async (c) => {

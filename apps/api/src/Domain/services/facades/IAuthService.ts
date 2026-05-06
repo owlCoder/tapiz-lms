@@ -11,10 +11,12 @@ export interface IAuthService {
   resetStudentPassword(studentId: number): Promise<Result<string>>;
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>>;
+  updateStudentProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null }): Promise<Result<void>>;
   deactivateStudent(studentId: number, password: string): Promise<Result<void>>;
 
   changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>>;
+  updateAssistantProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string }): Promise<Result<void>>;
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>>;
 
   login(email: string, password: string): Promise<Result<LoginResult>>;

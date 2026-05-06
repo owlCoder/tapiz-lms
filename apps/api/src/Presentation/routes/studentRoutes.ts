@@ -14,7 +14,9 @@ export function createStudentRouter(studentService: IStudentService): Hono {
     const search = c.req.query("search")?.trim() || undefined;
     const smer = c.req.query("smer")?.trim().toUpperCase() || undefined;
     const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!, 10) : undefined;
-    const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear);
+    const sortField = c.req.query("sortField") || undefined;
+    const sortDir = (c.req.query("sortDir") === "desc" ? "desc" : "asc") as "asc" | "desc";
+    const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear, sortField, sortDir);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

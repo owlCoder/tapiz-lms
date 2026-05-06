@@ -44,8 +44,10 @@ export class AuthServiceFacade implements IAuthService {
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
   changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.assistantAccountService.changePassword(assistantId, dto); }
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> { return this.assistantAccountService.getProfile(assistantId); }
+  updateAssistantProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string }): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
+  updateStudentProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null }): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }
   deactivateStudent(studentId: number, password: string): Promise<Result<void>> { return this.studentAccountService.deactivate(studentId, password); }
   refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> { return this.loginService.refreshToken(userId, role); }
 

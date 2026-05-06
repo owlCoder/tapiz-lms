@@ -1,4 +1,4 @@
-import { eq, and, asc, or, ilike, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
@@ -31,7 +31,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number): Promise<Result<PageResult<Student>>> {
+  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc"): Promise<Result<PageResult<Student>>> {
     try {
       const conditions: ReturnType<typeof eq>[] = [];
       if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()) as any);
@@ -63,9 +63,16 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       const allConds = [...conditions, ...(searchCondition ? [searchCondition] : [])];
       const where = allConds.length > 0 ? and(...allConds as any) : undefined;
 
+      const orderFn = sortDir === "desc" ? desc : asc;
+      const primaryOrder = sortField === "indexNumber" ? orderFn(students.indexNumber)
+        : sortField === "grupa" ? orderFn(students.grupa)
+        : sortField === "isActive" ? orderFn(students.isActive)
+        : orderFn(students.lastName);
+      const secondaryOrder = sortField === "indexNumber" ? asc(students.lastName) : asc(students.firstName);
+
       const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
       const rows = await this.db.select(PUBLIC_COLS).from(students).where(where as any)
-        .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+        .orderBy(primaryOrder, secondaryOrder)
         .limit(query.limit).offset((query.page - 1) * query.limit);
 
       return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });

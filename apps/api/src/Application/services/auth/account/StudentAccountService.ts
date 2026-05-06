@@ -79,7 +79,23 @@ export class StudentAccountService implements IStudentAccountService {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const s = result.value;
-    return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, createdAt: s.createdAt });
+    return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, grupa: s.grupa, createdAt: s.createdAt });
+  }
+
+  async updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null }): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(studentId);
+    if (!result.ok) return result;
+    const student = result.value;
+    if (dto.firstName?.trim()) student.firstName = dto.firstName.trim();
+    if (dto.lastName?.trim()) student.lastName = dto.lastName.trim();
+    if (dto.grupa !== undefined) {
+      if (dto.grupa !== null && (dto.grupa < 1 || dto.grupa > 100))
+        return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
+      student.grupa = dto.grupa;
+    }
+    const updateResult = await this.studentRepo.update(student);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
   }
 
   async deactivate(studentId: number, password: string): Promise<Result<void>> {
