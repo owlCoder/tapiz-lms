@@ -7,9 +7,9 @@ const ORGS = [
 
 export function LogoMarquee() {
   return (
-    <div className="bg-white/[0.02] border-t border-white/[0.06] py-5 overflow-hidden">
+    <div className="bg-white/2 border-t border-white/6 py-5 overflow-hidden">
       <div
-        className="text-[11px] text-white/25 text-center mb-4 tracking-[0.1em] font-semibold uppercase"
+        className="text-[11px] text-white/25 text-center mb-4 tracking-widest font-semibold uppercase"
       >
         Korišćeno na vodećim tehničkim fakultetima
       </div>

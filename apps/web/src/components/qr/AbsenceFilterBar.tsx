@@ -28,9 +28,9 @@ export function AbsenceFilterBar({
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
       {/* Filter tabs — same style as SubjectDetailPanel / AttendancesPage */}
-      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl overflow-x-auto">
+      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
         {FILTER_OPTIONS.map((opt) => (
-          <Tooltip key={opt.id} text={opt.tooltip} position="bottom">
+          <Tooltip key={opt.id} text={opt.tooltip} position="bottom" width="max-w-[220px]">
             <button
               onClick={() => onFilterChange(opt.id)}
               className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${

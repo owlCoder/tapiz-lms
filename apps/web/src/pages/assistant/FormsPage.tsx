@@ -90,7 +90,7 @@ export default function FormsPage() {
           />
         )}
 
-        {view === "list" && (
+        {view === "list" && !loading && (
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
@@ -105,8 +105,8 @@ export default function FormsPage() {
           <div className="card border-2 border-primary-200 p-4">
             <FormBuilder
               initialForm={selectedForm}
-              onSave={async (data) => {
-                await formService.update(selectedForm.id, data);
+              onSave={async ({ openAt, closeAt, ...data }) => {
+                await formService.update(selectedForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
                 qc.invalidateQueries({ queryKey: qk.forms() });
                 backToList();
                 showToast("Forma ažurirana!", true);

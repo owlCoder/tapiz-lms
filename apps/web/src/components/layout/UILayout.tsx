@@ -120,7 +120,7 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 px-4 py-6">
+      <main className="sm:hidden flex-1 px-4 pt-6 pb-24 overflow-x-hidden">
         <div key={location.pathname} style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>

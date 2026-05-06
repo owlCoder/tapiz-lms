@@ -5,17 +5,11 @@ import { DecorativeIllustration } from "../../../components/shared/DecorativeIll
 export default function LoginLeftPanel() {
   return (
     <div
-      className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
-        /* Light mode: deep Prussian navy gradient */
-        bg-[radial-gradient(ellipse_at_30%_40%,#1a4a7a,#0e3a5a_50%,#05253a_100%)]
-        /* Dark mode: near‑black navy with blue undertone */
-        dark:bg-[radial-gradient(ellipse_at_30%_40%,#0a1a2e,#051525_50%,#020c18_100%)]"
+      className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden auth-panel-bg"
     >
       {/* Animated gradient sweep – subtle cool reflection */}
       <div
-        className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep
-          bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.15)_50%,transparent_100%)]
-          dark:bg-[linear-gradient(125deg,transparent_0%,rgba(124,185,244,0.1)_50%,transparent_100%)]"
+        className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep auth-panel-sweep"
         style={{ backgroundSize: "200% 100%" }}
       />
 

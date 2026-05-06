@@ -35,6 +35,15 @@ export default function CalendarPage() {
           subtitle="Pregled svih termina po predmetima"
         />
 
+        {!isLoading && (
+          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+            <Info size={14} className="shrink-0 mt-0.5" />
+            <p>
+              Pregled svih termina raspoređenih po datumu i predmetu. Kliknite na termin da biste videli detalje — tip, broj i predmet.
+            </p>
+          </div>
+        )}
+
         {isLoading && (
           <SkeletonCalendarPage />
         )}
