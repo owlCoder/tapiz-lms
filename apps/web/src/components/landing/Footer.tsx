@@ -8,8 +8,8 @@ export function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <LogoMark size={20} bgFill="#185FA5" bgOpacity={1} />
-          <span className="text-sm text-white/40 font-medium">
-            Tapiz · &copy; Tapiz Labs {new Date().getFullYear()} · Sva prava zadržana.
+          <span className="text-sm text-gray-500 font-medium">
+            Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
           </span>
         </div>
         <div className="flex gap-6">
@@ -17,8 +17,7 @@ export function Footer() {
             [
               ["Funkcionalnosti", "#features"],
               ["Za koga", "#roles"],
-              ["Prijava", "/login"],
-              ["Registracija", "/register"],
+
             ] as [string, string][]
           ).map(([label, to]) =>
             to.startsWith("#") ? (
