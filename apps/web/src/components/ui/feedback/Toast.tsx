@@ -81,7 +81,7 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
 
   const toastElement = (
     <div className="fixed z-60 flex justify-center sm:justify-end pointer-events-none
-                    bottom-4 left-4 right-4
+                    bottom-20 left-4 right-4
                     sm:bottom-auto sm:top-5 sm:left-auto sm:right-5">
       <div
         className={`${toastCls} ${transform}

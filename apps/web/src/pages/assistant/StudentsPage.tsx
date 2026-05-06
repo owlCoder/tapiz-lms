@@ -30,9 +30,11 @@ export default function StudentsPage() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const [sortField, setSortField] = useState<string | undefined>(undefined);
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const debouncedSearch = useDebounce(search, 1500);
 
-  const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT, debouncedSearch);
+  const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT, debouncedSearch, undefined, undefined, sortField, sortDir);
 
   const students = pageResult?.data ?? [];
   const totalPages = pageResult?.totalPages ?? 1;
@@ -49,7 +51,17 @@ export default function StudentsPage() {
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
-    setPage(1); // reset to first page immediately when search changes
+    setPage(1);
+  };
+
+  const handleSort = (field: string) => {
+    if (sortField === field) {
+      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortField(field);
+      setSortDir("asc");
+    }
+    setPage(1);
   };
 
   const handleResetConfirm = async () => {
@@ -223,6 +235,9 @@ export default function StudentsPage() {
                   totalItems={total}
                   onPageChange={handlePageChange}
                   showPagination={showPagination}
+                  sortField={sortField}
+                  sortDir={sortDir}
+                  onSort={handleSort}
                 />
               </div>
             )}

@@ -4,11 +4,10 @@ import { studentService } from "../../services/studentService";
 import type { Student } from "../../models/students/Student";
 import { qk } from "../queryKeys";
 
-export function useStudents(page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number) {
+export function useStudents(page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") {
   return useQuery({
-    queryKey: [...qk.students(), page, limit, search ?? "", smer ?? "", enrollmentYear ?? 0],
-    queryFn: () => studentService.getAll(page, limit, search, smer, enrollmentYear).then((r) => r.data),
-    // Keeps previous page data visible while fetching the next page — prevents table flash
+    queryKey: [...qk.students(), page, limit, search ?? "", smer ?? "", enrollmentYear ?? 0, sortField ?? "", sortDir ?? "asc"],
+    queryFn: () => studentService.getAll(page, limit, search, smer, enrollmentYear, sortField, sortDir).then((r) => r.data),
     placeholderData: keepPreviousData,
   });
 }

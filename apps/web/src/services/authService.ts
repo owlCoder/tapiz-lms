@@ -49,4 +49,10 @@ export const authService = {
 
   confirmPasswordReset: (token: string, newPassword: string): Promise<{ data: { message: string } }> =>
     apiClient.post<{ message: string }>("/auth/confirm-password-reset", { token, newPassword }),
+
+  updateStudentProfile: (data: { firstName?: string; lastName?: string; grupa?: number | null }) =>
+    apiClient.patch<{ message: string }>("/auth/student-profile", data),
+
+  updateAssistantProfile: (data: { firstName?: string; lastName?: string; email?: string }) =>
+    apiClient.patch<{ message: string }>("/auth/assistant-profile", data),
 };

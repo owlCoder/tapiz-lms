@@ -6,10 +6,12 @@ import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../../../hooks/useProfile";
-import { Ban, ChevronRight, LockIcon, Shield } from "../../icons";
+import { AssistantProfile, StudentProfile } from "../../../types/SettingsDialog";
+import { Ban, ChevronRight, Edit, LockIcon, Shield } from "../../icons";
 import { SRow } from "./SettingsSection";
 import { DeactivationForm } from "./DeactivationForm";
 import { SessionsSubSection } from "../SessionsSubSection";
+import { ProfileEditForm } from "./ProfileEditForm";
 
 interface CardProps {
   children: React.ReactNode;
@@ -30,6 +32,7 @@ export function AccountSection() {
   const { profile, loading: profileLoading } = useProfile(isAssistant);
   const [pwView, setPwView] = useState<"menu" | "form">("menu");
   const [deactView, setDeactView] = useState<"menu" | "form">("menu");
+  const [editView, setEditView] = useState(false);
   const [showSessions, setShowSessions] = useState(false);
 
   if (profileLoading) {
@@ -81,6 +84,20 @@ export function AccountSection() {
     return <SessionsSubSection onBack={() => setShowSessions(false)} />;
   }
 
+  if (editView) {
+    return (
+      <ProfileEditForm
+        isAssistant={isAssistant}
+        initialFirstName={profile?.firstName ?? user?.firstName ?? ""}
+        initialLastName={profile?.lastName ?? user?.lastName ?? ""}
+        initialEmail={isAssistant ? (profile?.email ?? "") : undefined}
+        initialGrupa={!isAssistant ? ((profile as StudentProfile | null)?.grupa ?? null) : undefined}
+        onBack={() => setEditView(false)}
+        onSuccess={() => setEditView(false)}
+      />
+    );
+  }
+
   return (
     <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
       {}
@@ -89,7 +106,7 @@ export function AccountSection() {
         displayName={displayName}
         roleLabel={roleLabel}
         displayEmail={displayEmail}
-        lastLoginAt={profile?.lastLoginAt ?? null}
+        lastLoginAt={(profile as AssistantProfile | null)?.lastLoginAt ?? null}
         createdAt={profile?.createdAt ?? null}
         isActive={true}
         isAssistant={isAssistant}
@@ -119,19 +136,27 @@ export function AccountSection() {
         </div>
       </Card>
 
-      {}
       <Card>
         <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
           Lični podaci
         </h3>
-        <SRow
-          icon={<Ban size={18} />}
-          danger
-          label="Deaktiviranje naloga"
-          desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
-          onClick={() => setDeactView("form")}
-          right={<ChevronRight size={14} className="text-gray-400" />}
-        />
+        <div className="space-y-3">
+          <SRow
+            icon={<Edit size={18} />}
+            label="Izmena podataka"
+            desc={isAssistant ? "Promenite ime, prezime ili email adresu." : "Promenite ime, prezime ili broj grupe."}
+            onClick={() => setEditView(true)}
+            right={<ChevronRight size={14} className="text-gray-400" />}
+          />
+          <SRow
+            icon={<Ban size={18} />}
+            danger
+            label="Deaktiviranje naloga"
+            desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
+            onClick={() => setDeactView("form")}
+            right={<ChevronRight size={14} className="text-gray-400" />}
+          />
+        </div>
       </Card>
     </div>
   );

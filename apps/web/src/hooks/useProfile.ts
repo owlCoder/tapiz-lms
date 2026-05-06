@@ -1,6 +1,6 @@
 // Hook wrapping assistant/student profile queries into a single interface.
 import { useAssistantProfile, useStudentProfile } from "./useQueries";
-import { AssistantProfile } from "../types/SettingsDialog";
+import { AssistantProfile, StudentProfile } from "../types/SettingsDialog";
 
 export function useProfile(isAssistant: boolean) {
   const assistantQuery = useAssistantProfile();
@@ -9,7 +9,7 @@ export function useProfile(isAssistant: boolean) {
   const { data, isLoading } = isAssistant ? assistantQuery : studentQuery;
 
   return {
-    profile: (data as AssistantProfile | undefined) ?? null,
+    profile: (data as AssistantProfile | StudentProfile | undefined) ?? null,
     loading:  isLoading,
   };
 }
