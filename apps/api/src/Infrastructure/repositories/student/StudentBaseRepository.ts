@@ -15,7 +15,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   async findAll(): Promise<Result<Student[]>> {
     try {
       const students = await this.repo.find({
-        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt"],
+        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt", "grupa"],
         order: { indexNumber: "ASC", lastName: "ASC", firstName: "ASC" },
       });
       return Ok(students);
@@ -38,6 +38,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         "student.email",
         "student.isActive",
         "student.createdAt",
+        "student.grupa",
       ]);
 
       qb.orderBy("student.lastName", "ASC")
@@ -108,7 +109,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     try {
       const student = await this.repo.findOne({
         where: { id },
-        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email"],
+        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "grupa"],
       });
       if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok(student);

@@ -9,12 +9,13 @@ export function createAuthRouter(authService: IAuthService): Hono {
   const svc = authService;
 
   r.post("/register", async (c) => {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = await c.req.json();
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa } = await c.req.json();
     if (!smer || !indexNumber || !enrollmentYear || !lastName || !firstName || !email || !password)
       return sendError(c, "Sva polja su obavezna", 400);
     const result = await svc.registerStudent({
       smer, indexNumber: parseInt(indexNumber), enrollmentYear: parseInt(enrollmentYear),
       lastName, firstName, email, password,
+      grupa: grupa !== undefined && grupa !== null ? parseInt(grupa) : null,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Registracija uspešna" }, 201);

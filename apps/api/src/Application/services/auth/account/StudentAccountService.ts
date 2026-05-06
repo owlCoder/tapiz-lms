@@ -19,7 +19,7 @@ export class StudentAccountService implements IStudentAccountService {
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password } = dto;
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa } = dto;
     if (!email.endsWith("@uns.ac.rs"))
       return Err("Email mora završavati sa @uns.ac.rs", StatusByCode[ErrorCode.VALIDATION]);
     if (indexNumber < 1 || indexNumber > 300)
@@ -38,9 +38,13 @@ export class StudentAccountService implements IStudentAccountService {
     if (!indexResult.ok) return indexResult;
     if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 
+    if (grupa !== undefined && grupa !== null && (grupa < 1 || grupa > 100))
+      return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
+
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
     const saveResult = await this.studentRepo.save({
       smer: smer || "PR", indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
+      grupa: grupa ?? null,
     });
     if (!saveResult.ok) return saveResult;
     return Ok(undefined);

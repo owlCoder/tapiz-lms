@@ -8,6 +8,8 @@ import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
+import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import { IEmailService } from "../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { SessionType } from "../../../types";
 import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
@@ -18,6 +20,7 @@ import {
   enrollmentSetKey,
 } from "../../../Infrastructure/cache/scanCache";
 import { AppDataSource } from "../../../Infrastructure/config/database";
+import { Attendance } from "../../../Domain/models/Attendance";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Labaratorijske vežbe"];
@@ -29,6 +32,8 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
+    private readonly assistantRepo?: IAssistantRepository,
+    private readonly emailService?: IEmailService,
   ) {}
 
   async generateQR(assistantId: number, subjectId: number, sessionNumber: number, sessionType: SessionType = "Računarske vežbe"): Promise<Result<QRGenerateResult>> {
@@ -183,7 +188,32 @@ export class SessionBaseService implements ISessionBaseService {
     session.qrExpiresAt = new Date(0);
     const updateResult = await this.sessionRepo.update(session);
     if (!updateResult.ok) return updateResult;
+
+    this._sendSummaryEmail(assistantId, session).catch(() => {});
+
     return Ok(undefined);
+  }
+
+  private async _sendSummaryEmail(assistantId: number, session: Session): Promise<void> {
+    if (!this.assistantRepo || !this.emailService) return;
+    try {
+      const subjectId = session.subject.id;
+      const [assistantResult, enrolledResult, presentCount] = await Promise.all([
+        this.assistantRepo.findById(assistantId),
+        this.subjectEnrollmentRepo.findSubjectStudents(subjectId),
+        AppDataSource.getRepository(Attendance).countBy({ session: { id: session.id } }),
+      ]);
+      if (!assistantResult.ok || !enrolledResult.ok) return;
+      const totalEnrolled = enrolledResult.value.length;
+      await this.emailService.sendSessionSummary(assistantResult.value.email, {
+        subjectName: session.subject.name,
+        sessionNumber: session.sessionNumber,
+        sessionType: session.sessionType,
+        presentCount,
+        absentCount: Math.max(0, totalEnrolled - presentCount),
+        totalEnrolled,
+      });
+    } catch { /* fire-and-forget */ }
   }
 
   private async _ensureEnrollmentWarm(subjectId: number): Promise<void> {

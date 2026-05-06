@@ -18,7 +18,7 @@ export class StudentBaseService implements IStudentBaseService {
   async updateStudent(id: number, data: Partial<Student>): Promise<Result<Student>> {
     const found = await this.studentRepo.findByIdFull(id);
     if (!found.ok) return found;
-    const allowed: (keyof Student)[] = ["firstName", "lastName", "email", "smer", "indexNumber", "enrollmentYear", "isActive"];
+    const allowed: (keyof Student)[] = ["firstName", "lastName", "email", "smer", "indexNumber", "enrollmentYear", "isActive", "grupa"];
     const updated = Object.assign(found.value, Object.fromEntries(
       Object.entries(data).filter(([k]) => allowed.includes(k as keyof Student))
     ));

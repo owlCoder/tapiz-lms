@@ -40,6 +40,10 @@ ALTER TABLE forms
   ADD COLUMN IF NOT EXISTS "openAt"  TIMESTAMPTZ,
   ADD COLUMN IF NOT EXISTS "closeAt" TIMESTAMPTZ;
 
+-- 7. Student group number (1-100)
+ALTER TABLE students ADD COLUMN IF NOT EXISTS grupa SMALLINT;
+
 -- Indexes
 CREATE INDEX IF NOT EXISTS idx_subjects_sort_order ON subjects (assistant_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_subjects_academic_year ON subjects (academic_year);
+CREATE INDEX IF NOT EXISTS idx_students_grupa ON students (grupa);

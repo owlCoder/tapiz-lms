@@ -31,6 +31,9 @@ export class Student {
   @Column()
   passwordHash!: string;
 
+  @Column({ type: "smallint", nullable: true, default: null })
+  grupa!: number | null;
+
   @Column({ default: true })
   isActive!: boolean;
 

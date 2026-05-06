@@ -90,9 +90,10 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);
   const attendanceService      = new di.AttendanceServiceFacade(attendanceCoreService, attendanceStatsService);
 
-  // ── Application: session (now receives subjectEnrollmentRepo for warm cache) ─
+  // ── Application: session ─────────────────────────────────────────────────────
   const sessionService = new di.SessionService(
     sessionRepo, subjectBaseRepo, subjectAssistantRepo, subjectEnrollmentRepo,
+    assistantRepo, emailService,
   );
 
   // ── Application: form ───────────────────────────────────────────────────────
