@@ -21,7 +21,9 @@ interface Props {
 
 function toDatetimeLocal(iso: string | null | undefined): string {
   if (!iso) return "";
-  return iso.slice(0, 16);
+  const d = new Date(iso);
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
 }
 
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
