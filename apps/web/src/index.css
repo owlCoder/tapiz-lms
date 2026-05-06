@@ -698,3 +698,19 @@ html.dark select:focus {
 ::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-corner         { background: transparent !important; display: none !important; width: 0 !important; height: 0 !important; }
 *                                  { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   AUTH PANEL — left-side dark navy panel (login / register)
+   ════════════════════════════════════════════════════════════════ */
+.auth-panel-bg {
+  background: radial-gradient(ellipse at 30% 40%, #1a4a7a, #0e3a5a 50%, #05253a 100%);
+}
+html.dark .auth-panel-bg {
+  background: radial-gradient(ellipse at 30% 40%, #0a1a2e, #051525 50%, #020c18 100%) !important;
+}
+.auth-panel-sweep {
+  background: linear-gradient(125deg, transparent 0%, rgba(124,185,244,0.15) 50%, transparent 100%);
+}
+html.dark .auth-panel-sweep {
+  background: linear-gradient(125deg, transparent 0%, rgba(124,185,244,0.1) 50%, transparent 100%) !important;
+}

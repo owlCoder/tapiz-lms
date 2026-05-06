@@ -6,12 +6,14 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { KpiCard } from "../../components/analytics/cards/KpiCard";
 import { useSessions } from "../../hooks/sessions/useSessionQueries";
 import { useAttendanceMatrix } from "../../hooks/attendance/useAttendanceQueries";
-import type { AttendanceMatrixRow } from "../../models/attendance/AttendanceStats";
-import { UserInitialsAvatar } from "../../components/layout/avatar/UserInitialsAvatar";
-import { ChevronDown, Compare, Info } from "../../components/icons";
+import { Compare, Info } from "../../components/icons";
 import { NoStudentsState } from "../../components/shared/NoStudentsState";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { Tooltip } from "../../components/ui/Tooltip";
+import { SessionPicker } from "../../components/comparison/SessionPicker";
+import { ComparisonResultSkeleton } from "../../components/comparison/ComparisonResultSkeleton";
+import { ComparisonStudentRow } from "../../components/comparison/ComparisonStudentRow";
+import { AttendanceMatrixRow } from "../../models/attendance/AttendanceStats";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 
@@ -42,91 +44,6 @@ const TAB_CONFIG = [
   },
 ] as const;
 
-// sessionA/sessionB hold session IDs (not sessionNumbers); matrix is keyed by session ID
-function SessionPicker({ label, sessions, value, onChange, excludeId, colorClass = "text-gray-500", className = "min-w-0" }: {
-  label: string;
-  sessions: Array<{ id: number; sessionNumber: number; sessionType: string }>;
-  value: number | null;
-  onChange: (sessionId: number) => void;
-  excludeId: number | null;
-  colorClass?: string;
-  className?: string;
-}) {
-  const available = [...sessions]
-    .filter((s) => s.id !== excludeId)
-    .sort((a, b) => a.sessionNumber - b.sessionNumber);
-
-  return (
-    <div className={className}>
-      <label className={`block text-xs font-semibold mb-1.5 ${colorClass}`}>{label}</label>
-      <div className="relative">
-        <select
-          className="input-field text-sm w-full appearance-none pr-8"
-          value={value ?? ""}
-          onChange={(e) => {
-            const n = parseInt(e.target.value);
-            if (!isNaN(n)) onChange(n);
-          }}
-        >
-          <option value="">— Odaberite termin —</option>
-          {available.map((s) => (
-            <option key={s.id} value={s.id}>
-              #{s.sessionNumber} — {s.sessionType}
-            </option>
-          ))}
-        </select>
-        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-      </div>
-    </div>
-  );
-}
-
-function ResultSkeleton() {
-  return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="card text-center py-5 animate-pulse space-y-2">
-            <div className="h-8 bg-gray-200 rounded w-12 mx-auto" />
-            <div className="h-3 bg-gray-100 rounded w-20 mx-auto" />
-            <div className="h-2.5 bg-gray-100 rounded w-24 mx-auto" />
-          </div>
-        ))}
-      </div>
-      <div className="card space-y-3">
-        <div className="h-9 bg-gray-100 rounded-xl animate-pulse" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="flex items-center gap-3 p-2.5 animate-pulse">
-            <div className="w-8 h-8 rounded-full bg-gray-200 shrink-0" />
-            <div className="flex-1 space-y-1.5">
-              <div className="h-3 bg-gray-200 rounded w-36" />
-              <div className="h-2.5 bg-gray-100 rounded w-20" />
-            </div>
-            <div className="h-3 bg-gray-100 rounded w-14" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function StudentRow({ row, delay }: { row: AttendanceMatrixRow; delay: number }) {
-  return (
-    <div
-      className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-primary-200 hover:bg-gray-50 transition-all"
-      style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${delay}ms` }}
-    >
-      <UserInitialsAvatar firstName={row.firstName} lastName={row.lastName} size="sm" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-gray-800">{row.firstName} {row.lastName}</p>
-        <span className="text-xs font-mono text-primary-700">
-          {row.smer} {row.indexNumber}/{row.enrollmentYear}
-        </span>
-      </div>
-      <span className="text-xs text-gray-400 shrink-0 tabular-nums">{row.totalCount} pris.</span>
-    </div>
-  );
-}
 
 export default function SessionComparisonPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -279,7 +196,7 @@ export default function SessionComparisonPage() {
           </div>
         )}
 
-        {bothSelected && isLoading && <ResultSkeleton />}
+        {bothSelected && isLoading && <ComparisonResultSkeleton />}
 
         {bothSelected && !isLoading && matrix && (
           <div className="space-y-4">
@@ -331,7 +248,7 @@ export default function SessionComparisonPage() {
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
                   {activeList.map((row, i) => (
-                    <StudentRow key={row.studentId} row={row} delay={i * 20} />
+                    <ComparisonStudentRow key={row.studentId} row={row} delay={i * 20} />
                   ))}
                 </div>
               )}
