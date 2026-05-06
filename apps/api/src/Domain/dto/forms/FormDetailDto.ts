@@ -6,6 +6,8 @@ export interface FormDetailDto {
     description: string | null;
     publicToken: string;
     isActive: boolean;
+    openAt: Date | null;
+    closeAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
     questions: FormQuestionDto[];

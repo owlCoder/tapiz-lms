@@ -25,12 +25,18 @@ export class FormPublicRepository implements IFormPublicRepository {
 
       if (!form) return Ok(null);
 
+      const now = new Date();
+      if (form.openAt && now < form.openAt) return Ok(null);
+      if (form.closeAt && now > form.closeAt) return Ok(null);
+
       const detail: FormDetailDto = {
         id: form.id,
         title: form.title,
         description: form.description,
         publicToken: form.publicToken,
         isActive: form.isActive,
+        openAt: form.openAt,
+        closeAt: form.closeAt,
         createdAt: form.createdAt,
         updatedAt: form.updatedAt,
         questions: form.questions.map(q => ({

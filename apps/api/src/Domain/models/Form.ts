@@ -28,6 +28,12 @@ export class Form {
   @Column({ name: 'isActive', type: 'boolean', default: true })
   isActive!: boolean;
 
+  @Column({ name: 'openAt', type: 'timestamptz', nullable: true })
+  openAt!: Date | null;
+
+  @Column({ name: 'closeAt', type: 'timestamptz', nullable: true })
+  closeAt!: Date | null;
+
   @Column({ name: 'assistant_id', type: 'int' })
   assistantId!: number;
 

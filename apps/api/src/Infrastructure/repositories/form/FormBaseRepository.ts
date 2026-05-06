@@ -34,6 +34,8 @@ export class FormBaseRepository implements IFormBaseRepository {
         description: form.description,
         publicToken: form.publicToken,
         isActive: form.isActive,
+        openAt: form.openAt,
+        closeAt: form.closeAt,
         createdAt: form.createdAt,
         responses: form.responses?.length ?? 0,
       }));
@@ -51,6 +53,8 @@ export class FormBaseRepository implements IFormBaseRepository {
         description: dto.description ?? null,
         publicToken: token(),
         assistantId,
+        openAt: dto.openAt ? new Date(dto.openAt) : null,
+        closeAt: dto.closeAt ? new Date(dto.closeAt) : null,
       });
       await this.formRepo.save(form);
 
@@ -90,6 +94,8 @@ export class FormBaseRepository implements IFormBaseRepository {
         description: form.description,
         publicToken: form.publicToken,
         isActive: form.isActive,
+        openAt: form.openAt,
+        closeAt: form.closeAt,
         createdAt: form.createdAt,
         updatedAt: form.updatedAt,
         questions: form.questions.map(q => ({
@@ -126,10 +132,12 @@ export class FormBaseRepository implements IFormBaseRepository {
         return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       }
 
-      const formUpdateData: { title?: string; description?: string | null; isActive?: boolean } = {};
+      const formUpdateData: { title?: string; description?: string | null; isActive?: boolean; openAt?: Date | null; closeAt?: Date | null } = {};
       if (dto.title !== undefined) formUpdateData.title = dto.title;
       if (dto.description !== undefined) formUpdateData.description = dto.description;
       if (dto.isActive !== undefined) formUpdateData.isActive = dto.isActive;
+      if (dto.openAt !== undefined) formUpdateData.openAt = dto.openAt ? new Date(dto.openAt) : null;
+      if (dto.closeAt !== undefined) formUpdateData.closeAt = dto.closeAt ? new Date(dto.closeAt) : null;
 
       if (Object.keys(formUpdateData).length > 0) {
         await formRepo.update(formId, formUpdateData);

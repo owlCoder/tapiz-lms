@@ -35,6 +35,11 @@ ALTER TABLE students
   ADD COLUMN IF NOT EXISTS "totpSecret" TEXT,
   ADD COLUMN IF NOT EXISTS "totpRecoveryCodes" TEXT;
 
+-- 6. Form scheduling: optional open/close dates
+ALTER TABLE forms
+  ADD COLUMN IF NOT EXISTS "openAt"  TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS "closeAt" TIMESTAMPTZ;
+
 -- Indexes
 CREATE INDEX IF NOT EXISTS idx_subjects_sort_order ON subjects (assistant_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_subjects_academic_year ON subjects (academic_year);
