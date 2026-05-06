@@ -15,6 +15,7 @@ interface VersionDiffModalProps {
   baseVersion: SheetVersionSummary;
   baseSnapshot: SheetFull;
   currentSheet?: SheetFull;
+  newerLabel?: string;
 }
 
 type ViewMode = "list" | "table";
@@ -25,6 +26,7 @@ export function VersionDiffModal({
   baseVersion,
   baseSnapshot,
   currentSheet,
+  newerLabel,
 }: VersionDiffModalProps) {
   const [page, setPage] = useState(1);
   const pageSize = 7;
@@ -58,7 +60,7 @@ export function VersionDiffModal({
   const resolvedOlderSnapshot = baseSnapshot;
   const resolvedNewerSnapshot = currentSheet!;
   const resolvedOlderLabel = baseVersion.label;
-  const resolvedNewerLabel = "Trenutna tabela";
+  const resolvedNewerLabel = newerLabel ?? "Trenutna tabela";
 
   if (!isOpen) return null;
 

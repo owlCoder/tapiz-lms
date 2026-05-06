@@ -25,6 +25,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
   const [attendances, setAttendances] = useState<Attendance[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [grupaFilter, setGrupaFilter] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,19 +52,27 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
     [enrolledStudents, presentIds]
   );
 
+  const availableGroups = useMemo(() => {
+    const groups = new Set<number>();
+    enrolledStudents.forEach(s => { if (s.grupa) groups.add(s.grupa); });
+    return Array.from(groups).sort((a, b) => a - b);
+  }, [enrolledStudents]);
+
   const filteredPresent = useMemo(() => {
-    if (!search) return attendances;
-    return attendances.filter((a) =>
-      matchesQuery(search, a.student.firstName, a.student.lastName, a.student.smer, String(a.student.indexNumber))
-    );
-  }, [attendances, search]);
+    return attendances.filter((a) => {
+      if (grupaFilter !== null && a.student.grupa !== grupaFilter) return false;
+      if (!search) return true;
+      return matchesQuery(search, a.student.firstName, a.student.lastName, a.student.smer, String(a.student.indexNumber));
+    });
+  }, [attendances, search, grupaFilter]);
 
   const filteredAbsent = useMemo(() => {
-    if (!search) return absentStudents;
-    return absentStudents.filter((s) =>
-      matchesQuery(search, s.firstName, s.lastName, s.smer, String(s.indexNumber))
-    );
-  }, [absentStudents, search]);
+    return absentStudents.filter((s) => {
+      if (grupaFilter !== null && s.grupa !== grupaFilter) return false;
+      if (!search) return true;
+      return matchesQuery(search, s.firstName, s.lastName, s.smer, String(s.indexNumber));
+    });
+  }, [absentStudents, search, grupaFilter]);
 
   const filteredAll = useMemo((): AllRow[] => {
     const present = filteredPresent.map((a): AllRow => ({ kind: "prisutan" as const, key: a.id, student: a.student, time: a.recordedAt }));
@@ -80,7 +89,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
     { id: "odsutni", label: `Odsutni (${absentCount})` },
   ];
 
-  const handleTabChange = (t: AttendanceTab) => { setTab(t); setSearch(""); };
+  const handleTabChange = (t: AttendanceTab) => { setTab(t); setSearch(""); setGrupaFilter(null); };
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
@@ -96,7 +105,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
           ) : (
             <div className="flex flex-col flex-1 overflow-hidden">
               {/* Summary chips */}
-              <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0">
+              <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-lg">
                   <CheckCircle size={12} />{presentCount} prisutnih
                 </span>
@@ -104,6 +113,27 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
                   <X size={12} />{absentCount} odsutnih
                 </span>
               </div>
+
+              {/* Group filter */}
+              {availableGroups.length > 0 && (
+                <div className="flex gap-1.5 px-5 pt-2 pb-0 shrink-0 flex-wrap">
+                  <button
+                    onClick={() => setGrupaFilter(null)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${grupaFilter === null ? "bg-primary-100 text-primary-700" : "text-gray-400 hover:bg-gray-100 hover:text-gray-600"}`}
+                  >
+                    Sve grupe
+                  </button>
+                  {availableGroups.map(g => (
+                    <button
+                      key={g}
+                      onClick={() => setGrupaFilter(grupaFilter === g ? null : g)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${grupaFilter === g ? "bg-primary-100 text-primary-700" : "text-gray-400 hover:bg-gray-100 hover:text-gray-600"}`}
+                    >
+                      Grupa {g}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Tabs */}
               <div className="flex gap-1 px-5 pt-3 pb-0 shrink-0">

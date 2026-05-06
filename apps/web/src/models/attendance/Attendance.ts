@@ -8,6 +8,7 @@ export interface Attendance {
     indexNumber: number;
     smer: string;
     enrollmentYear: number;
+    grupa?: number | null;
   };
   session: {
     id: number;

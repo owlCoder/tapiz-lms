@@ -8,4 +8,5 @@ export interface Student {
   email: string;
   isActive: boolean;
   createdAt: string;
+  grupa?: number | null;
 }
