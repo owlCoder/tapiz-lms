@@ -15,9 +15,9 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const { title, description, questions } = await c.req.json();
+    const { title, description, questions, openAt, closeAt } = await c.req.json();
     if (!title) return sendError(c, "Naslov je obavezan", 400);
-    const result = await svc.create(c.get("user").sub, { title, description, questions });
+    const result = await svc.create(c.get("user").sub, { title, description, questions, openAt, closeAt });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
@@ -46,8 +46,8 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { title, description, questions, isActive } = await c.req.json();
-    const result = await svc.update(intParam(c.req.param("id")), c.get("user").sub, { title, description, questions, isActive });
+    const { title, description, questions, isActive, openAt, closeAt } = await c.req.json();
+    const result = await svc.update(intParam(c.req.param("id")), c.get("user").sub, { title, description, questions, isActive, openAt, closeAt });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma ažurirana" });
   });

@@ -67,6 +67,10 @@ export class FormResponseRepository implements IFormResponseRepository {
         return Err('Forma nije dostupna', StatusByCode[ErrorCode.NOT_FOUND]);
       }
 
+      const now = new Date();
+      if (form.openAt && now < form.openAt) return Err('Forma još nije otvorena', StatusByCode[ErrorCode.NOT_FOUND]);
+      if (form.closeAt && now > form.closeAt) return Err('Forma je zatvorena', StatusByCode[ErrorCode.NOT_FOUND]);
+
       const response = this.responseRepo.create({
         formId: form.id,
         answers,
