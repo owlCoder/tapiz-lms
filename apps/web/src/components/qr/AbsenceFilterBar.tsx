@@ -1,5 +1,5 @@
 // Filter strip: zero/low/all pills with icons, search input, CSV export button.
-import { Download, Alert, Users, UserMinus } from "../icons";
+import { Download, Alert, Users, UserMinus, Info } from "../icons";
 import { Button } from "../ui/forms/Button";
 import { SearchInput } from "../shared/SearchInput";
 import { Tooltip } from "../ui/Tooltip";
@@ -28,21 +28,23 @@ export function AbsenceFilterBar({
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
       {/* Filter tabs — same style as SubjectDetailPanel / AttendancesPage */}
-      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl overflow-x-auto">
+      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
         {FILTER_OPTIONS.map((opt) => (
-          <Tooltip key={opt.id} text={opt.tooltip} position="bottom">
-            <button
-              onClick={() => onFilterChange(opt.id)}
-              className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                filter === opt.id
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              {opt.icon}
-              {opt.label}
-            </button>
-          </Tooltip>
+          <button
+            key={opt.id}
+            onClick={() => onFilterChange(opt.id)}
+            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              filter === opt.id
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            {opt.icon}
+            {opt.label}
+            <Tooltip text={opt.tooltip} position="bottom" width="max-w-[220px]">
+              <Info size={11} className="shrink-0 opacity-40" />
+            </Tooltip>
+          </button>
         ))}
       </div>
 
