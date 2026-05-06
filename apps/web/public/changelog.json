@@ -1,8 +1,24 @@
 [
   {
+    "version": "v5.6.12",
+    "date": "6. maj 2026.",
+    "badge": "Najnovije",
+    "changes": [
+      "<strong>Zakazivanje otvaranja/zatvaranja formi</strong> – Sada možete unapred odrediti period tokom kojeg će forma biti dostupna za popunjavanje, idealno za rokove prijava i ograničene vremenske okvire.",
+      "<strong>Tooltips (objašnjenja)</strong> – Dodati su informativni alati koji prikazuju dodatne informacije kada pređete mišem preko elemenata, čime je olakšano snalaženje.",
+      "<strong>Sopstveni upis na predmet (self enrollment)</strong> – Studenti se sada mogu samostalno upisivati na predmete, ukoliko je to asistent omogućio u podešavanjima.",
+      "<strong>Sekcija „Kako radi”</strong> – Na početnoj stranici dodat pregledan vodič koji objašnjava osnovne funkcionalnosti Tapiz sistema.",
+      "<strong>Unapređeno poređenje verzija</strong> – Prikaz razlika (diff) u istoriji izmena sada je vizuelno jasniji i pregledniji.",
+      "<strong>Poboljšanja interfejsa</strong> – Redizajnirane kartice predmeta, podela u navigacionom meniju, SVG ikonice i opšta dorada izgleda (layout) na svim stranicama.",
+      "<strong>Ispravke curenja baze podataka</strong> – Rešeni problemi sa konekcijama koji su povremeno usporavali aplikaciju.",
+      "<strong>Ispravka greške pri izgradnji (build error)</strong> – Stabilnije prevođenje aplikacije.",
+      "<strong>Brojna vizuelna doterivanja</strong> – Doterani su obrasci, dugmad i razmaci za još glađi rad na svim uređajima."
+    ]
+  },
+  {
     "version": "v5.2.9",
     "date": "4. maj 2026.",
-    "badge": "Najnovije",
+    "badge": null,
     "changes": [
       "<strong>Landing page</strong> – Sada je dostupna početna stranica sa pregledom funkcionalnosti koje Tapiz nudi.",
       "<strong>Ispravke grešaka</strong> – Navigacioni meni je sada konzistentan na različitim uređajima.",

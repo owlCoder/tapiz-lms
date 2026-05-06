@@ -274,8 +274,8 @@ export default function PublicFormPage() {
           {submitting ? "Slanje..." : "Pošalji odgovore"}
         </Button>
 
-        <p className="text-center text-xs text-gray-300 pb-6">
-          Tapiz · &copy; Tapiz Labs {new Date().getFullYear()} · Sva prava zadržana.
+        <p className="text-center text-xs text-primary-700 italic pb-6">
+          Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
         </p>
       </div>
     </div>
