@@ -10,6 +10,22 @@ import { formService } from "../../services/formService";
 
 type Answers = Record<string, string | string[]>;
 
+function fmtDateTime(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleString("sr-Latn-RS", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit",
+  });
+}
+
+function getFormStatus(form: Form): "open" | "not-yet-open" | "closed" {
+  if (!form.isActive) return "closed";
+  const now = Date.now();
+  if (form.openAt && new Date(form.openAt).getTime() > now) return "not-yet-open";
+  if (form.closeAt && new Date(form.closeAt).getTime() < now) return "closed";
+  return "open";
+}
+
 export default function PublicFormPage() {
   const { token } = useParams<{ token: string }>();
   const [form, setForm] = useState<Form | null>(null);
@@ -117,6 +133,27 @@ export default function PublicFormPage() {
     </div>
   );
 
+  const formStatus = form ? getFormStatus(form) : "closed";
+
+  if (formStatus === "not-yet-open" || formStatus === "closed") return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="text-center">
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-amber-100">
+          <Icon.Clock size={28} className="text-amber-500" />
+        </div>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Forma je zatvorena</h1>
+        {formStatus === "not-yet-open" && form?.openAt ? (
+          <p className="text-gray-500 text-sm">
+            Forma se otvara{" "}
+            <span className="font-semibold text-gray-700">{fmtDateTime(form.openAt)}</span>
+          </p>
+        ) : (
+          <p className="text-gray-400 text-sm">Ova forma trenutno ne prima odgovore.</p>
+        )}
+      </div>
+    </div>
+  );
+
   if (submitted) return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
@@ -133,6 +170,12 @@ export default function PublicFormPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
+        {form!.closeAt && (
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl text-sm text-amber-700">
+            <Icon.Clock size={14} className="shrink-0" />
+            <span>Forma je otvorena do <strong>{fmtDateTime(form!.closeAt)}</strong></span>
+          </div>
+        )}
         { }
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="h-2" style={{ background: "linear-gradient(90deg, var(--color-primary-700), var(--color-primary-500))" }} />
