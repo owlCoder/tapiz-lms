@@ -12,15 +12,24 @@ interface Props {
     title: string;
     description?: string;
     publicToken?: string;
+    openAt?: string | null;
+    closeAt?: string | null;
     questions: FormQuestion[];
   }) => Promise<void>;
   onCancel: () => void;
+}
+
+function toDatetimeLocal(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return iso.slice(0, 16);
 }
 
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
   const [publicToken] = useState(initialForm?.publicToken ?? "");
+  const [openAt, setOpenAt] = useState(toDatetimeLocal(initialForm?.openAt));
+  const [closeAt, setCloseAt] = useState(toDatetimeLocal(initialForm?.closeAt));
   const [questions, setQuestions] = useState<FormQuestion[]>(
     initialForm?.questions?.map((q) => ({ ...q, options: q.options ?? [] })) ?? [],
   );
@@ -67,6 +76,8 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         title: title.trim(),
         description: description.trim() || undefined,
         publicToken: publicToken.trim() || undefined,
+        openAt: openAt ? new Date(openAt).toISOString() : null,
+        closeAt: closeAt ? new Date(closeAt).toISOString() : null,
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       });
     } catch {
@@ -109,6 +120,28 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
           <label className="label">Opis <span className="text-gray-400 font-normal">(opciono)</span></label>
           <textarea className="input-field resize-none" rows={2} placeholder="Kratko objašnjenje svrhe forme..."
             value={description} onChange={(e) => setDescription(e.target.value)} />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label className="label">Datum otvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
+            <input
+              type="datetime-local"
+              className="input-field text-sm"
+              value={openAt}
+              onChange={(e) => setOpenAt(e.target.value)}
+            />
+            <p className="text-[11px] text-gray-400 mt-1">Forma neće biti dostupna pre ovog trenutka.</p>
+          </div>
+          <div>
+            <label className="label">Datum zatvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
+            <input
+              type="datetime-local"
+              className="input-field text-sm"
+              value={closeAt}
+              onChange={(e) => setCloseAt(e.target.value)}
+            />
+            <p className="text-[11px] text-gray-400 mt-1">Forma neće prihvatati odgovore posle ovog trenutka.</p>
+          </div>
         </div>
       </div>
 

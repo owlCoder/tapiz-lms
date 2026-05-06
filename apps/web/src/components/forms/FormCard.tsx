@@ -4,6 +4,10 @@ import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
 import { Tooltip } from "../ui/Tooltip";
 
+function formatDt(iso: string): string {
+  return new Date(iso).toLocaleString("sr-RS", { dateStyle: "short", timeStyle: "short" });
+}
+
 interface FormCardProps {
   form: Form;
   onEdit: () => void;
@@ -61,6 +65,18 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
               <span className="text-xs text-gray-400">
                 {new Date(form.createdAt).toLocaleDateString("sr-RS")}
               </span>
+              {form.openAt && (
+                <span className="text-xs text-emerald-600 flex items-center gap-1">
+                  <Icon.Calendar size={11} />
+                  od {formatDt(form.openAt)}
+                </span>
+              )}
+              {form.closeAt && (
+                <span className="text-xs text-amber-600 flex items-center gap-1">
+                  <Icon.Calendar size={11} />
+                  do {formatDt(form.closeAt)}
+                </span>
+              )}
             </div>
           </div>
         </div>

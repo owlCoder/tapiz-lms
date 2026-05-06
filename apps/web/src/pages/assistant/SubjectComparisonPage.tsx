@@ -156,6 +156,13 @@ export default function SubjectComparisonPage() {
           subtitle="Poređenje analitike prisustva između dva predmeta"
         />
 
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <p>
+            Uporedite prisustvo, trend i rizične studente između dva predmeta. Korisno za otkrivanje razlika u pohađanju nastave.
+          </p>
+        </div>
+
         <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">

@@ -13,6 +13,8 @@ export const formService = {
     title: string;
     description?: string;
     publicToken?: string;
+    openAt?: string | null;
+    closeAt?: string | null;
     questions: FormQuestion[]
   }) =>
     apiClient.post<{ id: number; publicToken: string }>("/forms", data),
@@ -23,6 +25,8 @@ export const formService = {
     publicToken: string;
     questions: FormQuestion[];
     isActive: boolean;
+    openAt: string | null;
+    closeAt: string | null;
   }>) =>
     apiClient.put<{ message: string }>(`/forms/${id}`, data),
 
