@@ -50,7 +50,8 @@ export default function RegisterPage() {
     const err = validateStep(2, form); if (err) { setError(err); return; }
     setError(""); setLoading(true);
     try {
-      await authService.register({ smer: form.smer, indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password });
+      const grupaNum = form.grupa.trim() ? parseInt(form.grupa) : null;
+      await authService.register({ smer: form.smer, indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum });
       setSuccess(true); setTimeout(() => navigate("/login"), 2800);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;

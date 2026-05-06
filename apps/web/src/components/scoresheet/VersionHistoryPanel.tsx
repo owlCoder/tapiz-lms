@@ -39,9 +39,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
   const [diffResult, setDiffResult] = useState<{
     base: SheetVersionSummary;
     baseSnapshot: SheetFull;
+    target?: SheetVersionSummary;
+    targetSnapshot?: SheetFull;
   } | null>(null);
 
   const [vsCurrentLoading, setVsCurrentLoading] = useState<number | null>(null);
+  const [compareBase, setCompareBase] = useState<SheetVersionSummary | null>(null);
+  const [compareLoading, setCompareLoading] = useState<number | null>(null);
 
   if (versions.length !== prevVersionCount) {
     setPrevVersionCount(versions.length);
@@ -85,6 +89,31 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
     }
   };
 
+  const handleSelectCompareBase = async (v: SheetVersionSummary) => {
+    // If already selected as base → deselect
+    if (compareBase?.id === v.id) {
+      setCompareBase(null);
+      return;
+    }
+    // If a base is already selected → this is the target, open diff
+    if (compareBase) {
+      setCompareLoading(v.id);
+      try {
+        const [baseSnap, targetSnap] = await Promise.all([
+          sheetVersionService.getSnapshot(sheet.id, compareBase.id),
+          sheetVersionService.getSnapshot(sheet.id, v.id),
+        ]);
+        setCompareBase(null);
+        setDiffResult({ base: compareBase, baseSnapshot: baseSnap, target: v, targetSnapshot: targetSnap });
+      } finally {
+        setCompareLoading(null);
+      }
+      return;
+    }
+    // No base yet → set this as base
+    setCompareBase(v);
+  };
+
   const totalPages = Math.ceil(versions.length / PAGE_SIZE);
   const startIndex = (page - 1) * PAGE_SIZE;
   const paginatedVersions = versions.slice(startIndex, startIndex + PAGE_SIZE);
@@ -106,7 +135,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           onClose={() => setDiffResult(null)}
           baseVersion={diffResult.base}
           baseSnapshot={diffResult.baseSnapshot}
-          currentSheet={currentSheet}
+          currentSheet={diffResult.targetSnapshot ?? currentSheet}
+          newerLabel={diffResult.target?.label}
         />
       )}
 
@@ -130,6 +160,21 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             </p>
           </div>
 
+          {/* Compare-base banner */}
+          {compareBase && (
+            <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
+              <p className="text-xs text-violet-700">
+                <span className="font-semibold">Osnova:</span> {compareBase.label} — izaberite drugu verziju za poređenje
+              </p>
+              <button
+                onClick={() => setCompareBase(null)}
+                className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap"
+              >
+                Otkaži
+              </button>
+            </div>
+          )}
+
           {/* Version list */}
           <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
             {loading ? (
@@ -151,6 +196,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
+                  compareBase={compareBase}
+                  onSelectCompareBase={versions.length > 1 ? handleSelectCompareBase : undefined}
+                  compareLoading={compareLoading}
                 />
                 <VersionMobileCards
                   versions={paginatedVersions}
@@ -161,6 +209,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
+                  compareBase={compareBase}
+                  onSelectCompareBase={versions.length > 1 ? handleSelectCompareBase : undefined}
+                  compareLoading={compareLoading}
                 />
                 <VersionPagination
                   page={page}

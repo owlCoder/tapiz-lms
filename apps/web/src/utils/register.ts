@@ -50,6 +50,7 @@ export interface RegisterForm {
   smer: string;
   indexNumber: string;
   enrollmentYear: string;
+  grupa: string;
   lastName: string;
   firstName: string;
   email: string;
@@ -61,6 +62,7 @@ export const defaultForm: RegisterForm = {
   smer:            "PR",
   indexNumber:     "",
   enrollmentYear:  String(CURRENT_YEAR),
+  grupa:           "",
   lastName:        "",
   firstName:       "",
   email:           "",

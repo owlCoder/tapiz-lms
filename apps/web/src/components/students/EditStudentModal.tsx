@@ -21,6 +21,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     indexNumber: student.indexNumber,
     enrollmentYear: student.enrollmentYear,
     isActive: student.isActive,
+    grupa: student.grupa != null ? String(student.grupa) : "",
   });
 
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +41,10 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     if (Number.isNaN(Number(form.enrollmentYear))) return "Godina upisa mora biti broj.";
     const year = Number(form.enrollmentYear);
     if (year < 2000 || year > new Date().getFullYear()) return "Godina upisa nije validna.";
+    if (form.grupa.trim()) {
+      const g = Number(form.grupa);
+      if (!Number.isInteger(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
+    }
     return null;
   };
 
@@ -58,6 +63,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
       indexNumber: Number(form.indexNumber),
       enrollmentYear: Number(form.enrollmentYear),
       isActive: form.isActive,
+      grupa: form.grupa.trim() ? Number(form.grupa) : null,
     });
   };
 
@@ -125,7 +131,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           </div>
 
           {}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-4 gap-3">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">Smer</label>
               <input
@@ -154,6 +160,18 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 onChange={(e) => set("enrollmentYear", e.target.value)}
                 type="number"
                 placeholder="2023"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Grupa</label>
+              <input
+                className="input-field w-full"
+                value={form.grupa}
+                onChange={(e) => set("grupa", e.target.value)}
+                type="number"
+                min="1"
+                max="100"
+                placeholder="—"
               />
             </div>
           </div>

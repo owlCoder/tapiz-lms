@@ -15,6 +15,10 @@ interface Props {
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
   onVsCurrent?: (v: SheetVersionSummary) => void;
   vsCurrentLoading?: number | null;
+  /** Two-version compare mode */
+  compareBase?: SheetVersionSummary | null;
+  onSelectCompareBase?: (v: SheetVersionSummary) => void;
+  compareLoading?: number | null;
 }
 
 export function VersionTable({
@@ -26,6 +30,9 @@ export function VersionTable({
   formatDate,
   onVsCurrent,
   vsCurrentLoading,
+  compareBase,
+  onSelectCompareBase,
+  compareLoading,
 }: Props) {
   return (
     <div className="hidden md:block overflow-x-auto rounded-xl border border-gray-100">
@@ -41,16 +48,22 @@ export function VersionTable({
         <tbody className="divide-y divide-gray-50">
           {versions.map((v, idx) => {
             const isVsCurrentLoading = vsCurrentLoading === v.id;
+            const isCompareLoading = compareLoading === v.id;
+            const isCompareBase = compareBase?.id === v.id;
 
             return (
               <tr
                 key={v.id}
                 className={[
-                  "transition-colors duration-100 hover:bg-primary-50/40",
-                  idx % 2 === 0 ? "bg-white" : "bg-gray-50/60",
+                  "transition-colors duration-100",
+                  isCompareBase ? "bg-violet-50 ring-1 ring-violet-200" : "hover:bg-primary-50/40",
+                  !isCompareBase && (idx % 2 === 0 ? "bg-white" : "bg-gray-50/60"),
                 ].join(" ")}
               >
                 <td className="px-4 py-3 font-medium text-gray-800 wrap-break-word max-w-50">
+                  {isCompareBase && (
+                    <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mr-1.5 uppercase tracking-wide">Osnova</span>
+                  )}
                   {v.label}
                 </td>
                 <td className="px-4 py-3 text-xs text-gray-500">
@@ -61,6 +74,32 @@ export function VersionTable({
                 </td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-1">
+                    {onSelectCompareBase && (
+                      <button
+                        type="button"
+                        onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelectCompareBase(v); }}
+                        disabled={isCompareLoading}
+                        className={[
+                          "p-1.5 rounded-md transition-colors disabled:opacity-40",
+                          compareBase && !isCompareBase
+                            ? "text-violet-600 hover:bg-violet-50 font-semibold"
+                            : isCompareBase
+                              ? "text-violet-600 bg-violet-100"
+                              : "text-violet-400 hover:bg-violet-50",
+                        ].join(" ")}
+                        title={
+                          isCompareBase
+                            ? "Otkaži odabir osnove"
+                            : compareBase
+                              ? "Uporedi sa ovom verzijom"
+                              : "Postavi kao osnovu za poređenje"
+                        }
+                      >
+                        {isCompareLoading
+                          ? <span className="w-3 h-3 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />
+                          : <Compare size={12} />}
+                      </button>
+                    )}
                     {onVsCurrent && (
                       <button
                         type="button"

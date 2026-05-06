@@ -6,4 +6,5 @@ export interface RegisterDto {
   firstName: string;
   email: string;
   password: string;
+  grupa?: number | null;
 }

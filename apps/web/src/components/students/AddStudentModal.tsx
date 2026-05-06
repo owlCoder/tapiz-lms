@@ -9,6 +9,7 @@ interface AddStudentForm {
   smer: string;
   indexNumber: string;
   enrollmentYear: string;
+  grupa: string;
   lastName: string;
   firstName: string;
   email: string;
@@ -25,6 +26,7 @@ interface Props {
     firstName: string;
     email: string;
     password: string;
+    grupa?: number | null;
   }) => void;
   onCancel: () => void;
 }
@@ -33,6 +35,7 @@ const defaultForm: AddStudentForm = {
   smer: "PR",
   indexNumber: "",
   enrollmentYear: String(new Date().getFullYear()),
+  grupa: "",
   lastName: "",
   firstName: "",
   email: "",
@@ -91,6 +94,10 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     const year = parseInt(form.enrollmentYear);
     if (isNaN(year) || year < 2012 || year > new Date().getFullYear())
       return `Godina upisa mora biti između 2012 i ${new Date().getFullYear()}.`;
+    if (form.grupa.trim()) {
+      const g = parseInt(form.grupa);
+      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
+    }
     if (!form.email.endsWith("@uns.ac.rs"))
       return "Email mora završavati sa @uns.ac.rs.";
     if (form.password.length < 6)
@@ -113,6 +120,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
       firstName: form.firstName.trim(),
       email: form.email.trim().toLowerCase(),
       password: form.password,
+      grupa: form.grupa.trim() ? parseInt(form.grupa) : null,
     });
   };
 
@@ -147,10 +155,10 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
       )}
 
       <div className="space-y-3">
-        {/* First row: Smer+Index (split), Godina upisa, Lozinka */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {/* First row: Smer+Index (split), Godina upisa, Grupa+Lozinka */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           {/* Column 1: Smer and Broj indeksa side by side */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 md:col-span-2">
             <div>
               <label className="label">Smer</label>
               <div className="relative">
@@ -182,7 +190,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Column 2: Godina upisa */}
+          {/* Column 3: Godina upisa */}
           <div>
             <label className="label">Godina upisa</label>
             <div className="relative">
@@ -201,6 +209,25 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
+          {/* Column 4: Broj grupe */}
+          <div>
+            <label className="label">Grupa <span className="text-gray-400 font-normal text-[10px]">(opciono)</span></label>
+            <input
+              className="input-field w-full"
+              type="number"
+              min={1}
+              max={100}
+              placeholder="1–100"
+              value={form.grupa}
+              onChange={(e) => setField("grupa", e.target.value)}
+            />
+          </div>
+        </div>
+
+        {/* Second row: Lozinka */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {/* Filler columns */}
+          <div className="hidden md:block md:col-span-2" />
           {/* Column 3: Lozinka */}
           <div>
             <label className="label">Lozinka</label>

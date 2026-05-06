@@ -99,6 +99,7 @@ export const StudentTable = memo(function StudentTable({
                 </div>
                 <div className="font-medium text-gray-900 mt-1">{s.lastName} {s.firstName}</div>
                 <div className="text-xs text-primary-600 break-all mt-0.5">{s.email}</div>
+                {s.grupa != null && <div className="text-xs text-violet-600 mt-0.5">Grupa {s.grupa}</div>}
               </div>
               <div className="shrink-0">
                 <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
@@ -118,6 +119,7 @@ export const StudentTable = memo(function StudentTable({
               <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Indeks</th>
               <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Ime i prezime</th>
               <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden lg:table-cell">Email</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden xl:table-cell">Grupa</th>
               <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">Status</th>
               <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider">Akcije</th>
             </tr>
@@ -140,6 +142,9 @@ export const StudentTable = memo(function StudentTable({
                   <p className="text-xs text-primary-500 lg:hidden mt-0.5 break-all">{s.email}</p>
                 </td>
                 <td className="px-4 py-3 text-gray-400 hidden lg:table-cell text-xs font-mono break-all">{s.email}</td>
+                <td className="px-4 py-3 hidden xl:table-cell text-xs text-gray-500 whitespace-nowrap">
+                  {s.grupa != null ? <span className="px-1.5 py-0.5 bg-violet-50 text-violet-700 rounded text-xs font-medium">G{s.grupa}</span> : <span className="text-gray-300">—</span>}
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap">
                   <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
                 </td>
