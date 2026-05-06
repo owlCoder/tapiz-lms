@@ -1,24 +1,31 @@
-import { Brackets, DataSource, Repository } from "typeorm";
+import { eq, and, asc, or, ilike, sql, count } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 import { PageQuery, PageResult } from "../../../core/pagination";
 
-export class StudentBaseRepository implements IStudentBaseRepository {
-  private readonly repo: Repository<Student>;
+const PUBLIC_COLS = {
+  id: students.id, smer: students.smer, indexNumber: students.indexNumber,
+  enrollmentYear: students.enrollmentYear, lastName: students.lastName,
+  firstName: students.firstName, email: students.email,
+  isActive: students.isActive, createdAt: students.createdAt, grupa: students.grupa,
+};
 
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(Student);
-  }
+function rowToStudent(row: object): Student {
+  return Object.assign(new Student(), row);
+}
+
+export class StudentBaseRepository implements IStudentBaseRepository {
+  constructor(private readonly db: Db) {}
 
   async findAll(): Promise<Result<Student[]>> {
     try {
-      const students = await this.repo.find({
-        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "isActive", "createdAt", "grupa"],
-        order: { indexNumber: "ASC", lastName: "ASC", firstName: "ASC" },
-      });
-      return Ok(students);
+      const rows = await this.db.select(PUBLIC_COLS).from(students)
+        .orderBy(asc(students.indexNumber), asc(students.lastName), asc(students.firstName));
+      return Ok(rows.map(rowToStudent));
     } catch {
       return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -26,80 +33,42 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number): Promise<Result<PageResult<Student>>> {
     try {
-      const qb = this.repo.createQueryBuilder("student");
+      const conditions: ReturnType<typeof eq>[] = [];
+      if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()) as any);
+      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear) as any);
 
-      qb.select([
-        "student.id",
-        "student.smer",
-        "student.indexNumber",
-        "student.enrollmentYear",
-        "student.lastName",
-        "student.firstName",
-        "student.email",
-        "student.isActive",
-        "student.createdAt",
-        "student.grupa",
-      ]);
-
-      qb.orderBy("student.lastName", "ASC")
-        .addOrderBy("student.firstName", "ASC")
-        .addOrderBy("student.indexNumber", "ASC");
-
-      // Standalone dropdown filters (applied independently of search)
-      if (smer?.trim()) {
-        qb.andWhere("student.smer = :smer", { smer: smer.trim().toUpperCase() });
-      }
-      if (enrollmentYear) {
-        qb.andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
-      }
-
+      let searchCondition: any = undefined;
       if (search?.trim()) {
         const trimmed = search.trim().toLowerCase();
-
-        // 1. Full structured: "PR 55/2020" or "55/2020"
         const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
         if (fullMatch) {
           const searchSmer = fullMatch[1]?.toUpperCase();
-          const indexNumber = parseInt(fullMatch[2], 10);
-          const searchEnrollmentYear = parseInt(fullMatch[3], 10);
-          qb.andWhere("student.indexNumber = :indexNumber", { indexNumber })
-            .andWhere("student.enrollmentYear = :searchEnrollmentYear", { searchEnrollmentYear });
-          if (searchSmer) qb.andWhere("student.smer = :searchSmer", { searchSmer });
-        }
-        // 2. Prefix: "PR 1" or "1"
-        else if (/^\w*\s*\d+$/.test(trimmed)) {
+          const indexNum = parseInt(fullMatch[2], 10);
+          const searchYear = parseInt(fullMatch[3], 10);
+          const parts: any[] = [eq(students.indexNumber, indexNum), eq(students.enrollmentYear, searchYear)];
+          if (searchSmer) parts.push(eq(students.smer, searchSmer));
+          searchCondition = and(...parts);
+        } else if (/^\w*\s*\d+$/.test(trimmed)) {
           const parts = trimmed.split(/\s+/);
           const searchSmer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
           const prefix = parts.length === 2 ? parts[1] : parts[0];
-          qb.andWhere("CAST(student.indexNumber AS TEXT) LIKE :prefix", { prefix: `${prefix}%` });
-          if (searchSmer) qb.andWhere("student.smer = :searchSmer", { searchSmer });
-        }
-        // 3. Generic text search (name, surname, email)
-        else {
-          qb.andWhere(
-            new Brackets((qb2) => {
-              qb2.where("LOWER(student.lastName) LIKE :search")
-                .orWhere("LOWER(student.firstName) LIKE :search")
-                .orWhere("LOWER(student.email) LIKE :search");
-            }),
-            { search: `%${trimmed}%` }
-          );
+          const castCond = sql`CAST(${students.indexNumber} AS TEXT) LIKE ${prefix + "%"}`;
+          searchCondition = searchSmer ? and(castCond as any, eq(students.smer, searchSmer)) : castCond;
+        } else {
+          const term = `%${trimmed}%`;
+          searchCondition = or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
         }
       }
 
-      const total = await qb.getCount();
-      const students = await qb
-        .skip((query.page - 1) * query.limit)
-        .take(query.limit)
-        .getMany();
+      const allConds = [...conditions, ...(searchCondition ? [searchCondition] : [])];
+      const where = allConds.length > 0 ? and(...allConds as any) : undefined;
 
-      return Ok({
-        data: students,
-        page: query.page,
-        limit: query.limit,
-        total,
-        totalPages: Math.ceil(total / query.limit),
-      });
+      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
+      const rows = await this.db.select(PUBLIC_COLS).from(students).where(where as any)
+        .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+        .limit(query.limit).offset((query.page - 1) * query.limit);
+
+      return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });
     } catch {
       return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -107,12 +76,13 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async findById(id: number): Promise<Result<Student>> {
     try {
-      const student = await this.repo.findOne({
-        where: { id },
-        select: ["id", "smer", "indexNumber", "enrollmentYear", "lastName", "firstName", "email", "grupa"],
-      });
-      if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(student);
+      const rows = await this.db.select({
+        id: students.id, smer: students.smer, indexNumber: students.indexNumber,
+        enrollmentYear: students.enrollmentYear, lastName: students.lastName,
+        firstName: students.firstName, email: students.email, grupa: students.grupa,
+      }).from(students).where(eq(students.id, id)).limit(1);
+      if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      return Ok(rowToStudent(rows[0] as any));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -120,9 +90,9 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async findByIdFull(id: number): Promise<Result<Student>> {
     try {
-      const student = await this.repo.findOneBy({ id });
-      if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(student);
+      const rows = await this.db.select().from(students).where(eq(students.id, id)).limit(1);
+      if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      return Ok(rowToStudent(rows[0]));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -130,7 +100,8 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async findByEmail(email: string): Promise<Result<Student | null>> {
     try {
-      return Ok(await this.repo.findOneBy({ email }));
+      const rows = await this.db.select().from(students).where(eq(students.email, email)).limit(1);
+      return Ok(rows[0] ? rowToStudent(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -138,16 +109,18 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>> {
     try {
-      return Ok(await this.repo.findOneBy({ smer, indexNumber, enrollmentYear }));
+      const rows = await this.db.select().from(students)
+        .where(and(eq(students.smer, smer), eq(students.indexNumber, indexNumber), eq(students.enrollmentYear, enrollmentYear))).limit(1);
+      return Ok(rows[0] ? rowToStudent(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async save(student: Partial<Student>): Promise<Result<Student>> {
+  async save(data: Partial<Student>): Promise<Result<Student>> {
     try {
-      const entity = this.repo.create(student);
-      return Ok(await this.repo.save(entity));
+      const [row] = await this.db.insert(students).values(data as typeof students.$inferInsert).returning();
+      return Ok(rowToStudent(row));
     } catch {
       return Err("Greška pri čuvanju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -155,7 +128,9 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async update(student: Student): Promise<Result<Student>> {
     try {
-      return Ok(await this.repo.save(student));
+      const [row] = await this.db.update(students).set(student as Partial<typeof students.$inferInsert>)
+        .where(eq(students.id, student.id)).returning();
+      return Ok(rowToStudent(row));
     } catch {
       return Err("Greška pri ažuriranju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -163,7 +138,8 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async count(): Promise<Result<number>> {
     try {
-      return Ok(await this.repo.count());
+      const [{ total }] = await this.db.select({ total: count() }).from(students);
+      return Ok(Number(total));
     } catch {
       return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }

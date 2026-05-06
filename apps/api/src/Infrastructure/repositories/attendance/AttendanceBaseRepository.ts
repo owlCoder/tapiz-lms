@@ -1,29 +1,45 @@
-import { Repository, DataSource } from "typeorm";
-import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
-import { Err, Ok, Result } from "../../../core/Result";
+import { eq, and, asc, desc, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Student } from "../../../Domain/models/Student";
-import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import { Session } from "../../../Domain/models/Session";
+import { Subject } from "../../../Domain/models/Subject";
+import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
+
+function buildAttendance(
+  row: typeof attendances.$inferSelect,
+  student?: typeof students.$inferSelect,
+  session?: typeof sessions.$inferSelect,
+  subject?: typeof subjects.$inferSelect,
+): Attendance {
+  const a = new Attendance();
+  a.id = row.id;
+  a.recordedAt = row.recordedAt;
+  if (student) a.student = Object.assign(new Student(), student);
+  if (session) {
+    const s = Object.assign(new Session(), session);
+    if (subject) s.subject = Object.assign(new Subject(), subject);
+    a.session = s;
+  }
+  return a;
+}
 
 export class AttendanceBaseRepository implements IAttendanceBaseRepository {
-  private readonly repo: Repository<Attendance>;
-
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(Attendance);
-  }
+  constructor(private readonly db: Db) {}
 
   async findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>> {
     try {
-      const attendances = await this.repo
-        .createQueryBuilder("a")
-        .innerJoinAndSelect("a.session", "session")
-        .innerJoin("session.subject", "subject")
-        .where("a.student_id = :studentId", { studentId })
-        .andWhere("subject.id = :subjectId", { subjectId })
-        .orderBy("a.recordedAt", "DESC")
-        .getMany();
-      return Ok(attendances);
+      const rows = await this.db
+        .select({ attendance: attendances, session: sessions })
+        .from(attendances)
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(and(eq(attendances.student_id, studentId), eq(subjects.id, subjectId)))
+        .orderBy(desc(attendances.recordedAt));
+      return Ok(rows.map(r => buildAttendance(r.attendance, undefined, r.session)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -31,15 +47,15 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async findAllBySubject(subjectId: number): Promise<Result<Attendance[]>> {
     try {
-      const attendances = await this.repo
-        .createQueryBuilder("a")
-        .innerJoinAndSelect("a.student", "student")
-        .innerJoinAndSelect("a.session", "session")
-        .innerJoin("session.subject", "subject")
-        .where("subject.id = :subjectId", { subjectId })
-        .orderBy("a.recordedAt", "DESC")
-        .getMany();
-      return Ok(attendances);
+      const rows = await this.db
+        .select({ attendance: attendances, student: students, session: sessions })
+        .from(attendances)
+        .innerJoin(students, eq(attendances.student_id, students.id))
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(eq(subjects.id, subjectId))
+        .orderBy(desc(attendances.recordedAt));
+      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -47,11 +63,10 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async findByStudentAndSession(studentId: number, sessionId: number): Promise<Result<Attendance | null>> {
     try {
-      const attendance = await this.repo
-        .createQueryBuilder("a")
-        .where("a.student_id = :studentId AND a.session_id = :sessionId", { studentId, sessionId })
-        .getOne();
-      return Ok(attendance);
+      const rows = await this.db.select().from(attendances)
+        .where(and(eq(attendances.student_id, studentId), eq(attendances.session_id, sessionId))).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(buildAttendance(rows[0]));
     } catch {
       return Err("Greška pri proveri prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -59,11 +74,15 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async findById(id: number): Promise<Result<Attendance | null>> {
     try {
-      const attendance = await this.repo.findOne({ 
-        where: { id }, 
-        relations: ["student", "session", "session.subject"] 
-      });
-      return Ok(attendance);
+      const rows = await this.db
+        .select({ attendance: attendances, student: students, session: sessions, subject: subjects })
+        .from(attendances)
+        .innerJoin(students, eq(attendances.student_id, students.id))
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(eq(attendances.id, id)).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(buildAttendance(rows[0].attendance, rows[0].student, rows[0].session, rows[0].subject));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -71,7 +90,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async deleteById(id: number): Promise<Result<void>> {
     try {
-      await this.repo.delete({ id });
+      await this.db.delete(attendances).where(eq(attendances.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
@@ -80,13 +99,11 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async countByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<number>> {
     try {
-      const count = await this.repo
-        .createQueryBuilder("a")
-        .innerJoin("a.session", "s")
-        .where("a.student_id = :studentId", { studentId })
-        .andWhere("s.subject_id = :subjectId", { subjectId })
-        .getCount();
-      return Ok(count);
+      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` })
+        .from(attendances)
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .where(and(eq(attendances.student_id, studentId), eq(sessions.subject_id, subjectId)));
+      return Ok(total);
     } catch {
       return Err("Greška pri brojanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -94,9 +111,9 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   async save(student: Student, session: Session): Promise<Result<Attendance>> {
     try {
-      const attendance = this.repo.create({ student, session });
-      const saved = await this.repo.save(attendance);
-      return Ok(saved);
+      const [row] = await this.db.insert(attendances).values({ student_id: student.id, session_id: session.id }).returning();
+      const a = buildAttendance(row, student as typeof students.$inferSelect, session as any);
+      return Ok(a);
     } catch {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }

@@ -1,29 +1,35 @@
-import { DataSource, Repository } from "typeorm";
+import { eq, and, asc, gt, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { sessions, subjects, assistants } from "../../db/schema";
 import { Session } from "../../../Domain/models/Session";
+import { Subject } from "../../../Domain/models/Subject";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 import { SessionType } from "../../../types";
 
-export class SessionBaseRepository implements ISessionBaseRepository {
-  private readonly repo: Repository<Session>;
+function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject): Session {
+  const s = Object.assign(new Session(), row);
+  if (subject) s.subject = subject;
+  return s;
+}
 
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(Session);
-  }
+function rowToSubject(row: typeof subjects.$inferSelect): Subject {
+  return Object.assign(new Subject(), row);
+}
+
+export class SessionBaseRepository implements ISessionBaseRepository {
+  constructor(private readonly db: Db) {}
 
   async findActiveBySubject(subjectId: number): Promise<Result<Session[]>> {
     try {
-      const sessions = await this.repo
-        .createQueryBuilder("s")
-        .leftJoinAndSelect("s.subject", "subject")
-        .where("s.subject_id = :subjectId", { subjectId })
-        .andWhere("s.isActive = true")
-        .andWhere("s.qrExpiresAt > NOW()")
-        .orderBy("s.sessionNumber", "ASC")
-        .addOrderBy("s.sessionType", "ASC")
-        .getMany();
-      return Ok(sessions);
+      const rows = await this.db
+        .select({ session: sessions, subject: subjects })
+        .from(sessions)
+        .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(and(eq(sessions.subject_id, subjectId), eq(sessions.isActive, true), gt(sessions.qrExpiresAt, sql`NOW()`)))
+        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+      return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined)));
     } catch {
       return Err("Greška pri učitavanju aktivnih termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -31,11 +37,13 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async findAllBySubject(subjectId: number): Promise<Result<Session[]>> {
     try {
-      return Ok(await this.repo.find({
-        where: { subject: { id: subjectId } },
-        order: { sessionNumber: "ASC", sessionType: "ASC" },
-        relations: ["subject"],
-      }));
+      const rows = await this.db
+        .select({ session: sessions, subject: subjects })
+        .from(sessions)
+        .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(eq(sessions.subject_id, subjectId))
+        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+      return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined)));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -43,65 +51,57 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async findById(id: number): Promise<Result<Session | null>> {
     try {
-      const session = await this.repo
-        .createQueryBuilder("s")
-        .leftJoinAndSelect("s.subject", "subject")
-        .where("s.id = :id", { id })
-        .getOne();
-      return Ok(session);
+      const rows = await this.db
+        .select({ session: sessions, subject: subjects })
+        .from(sessions)
+        .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(eq(sessions.id, id)).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  /**
-   * The natural key for a session is (sessionNumber, subject, sessionType).
-   * Scoping by all three prevents "Termin 1 Predavanja" from colliding with
-   * "Termin 1 Računarske vežbe".
-   */
-  async findByNumberSubjectAndType(
-    sessionNumber: number,
-    subjectId: number,
-    sessionType: SessionType,
-  ): Promise<Result<Session | null>> {
+  async findByNumberSubjectAndType(sessionNumber: number, subjectId: number, sessionType: SessionType): Promise<Result<Session | null>> {
     try {
-      return Ok(await this.repo.findOne({
-        where: { sessionNumber, sessionType, subject: { id: subjectId } },
-        relations: ["subject"],
-      }));
+      const rows = await this.db
+        .select({ session: sessions, subject: subjects })
+        .from(sessions)
+        .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(and(eq(sessions.sessionNumber, sessionNumber), eq(sessions.subject_id, subjectId), eq(sessions.sessionType, sessionType)))
+        .limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined));
     } catch {
       return Err("Greška pri pretrazi termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  /**
-   * Deactivate only sessions matching all three parts of the natural key.
-   * Other session types with the same number are left untouched.
-   */
-  async deactivateByNumberSubjectAndType(
-    sessionNumber: number,
-    subjectId: number,
-    sessionType: SessionType,
-  ): Promise<Result<void>> {
+  async deactivateByNumberSubjectAndType(sessionNumber: number, subjectId: number, sessionType: SessionType): Promise<Result<void>> {
     try {
-      await this.repo
-        .createQueryBuilder()
-        .update(Session)
-        .set({ isActive: false })
-        .where(
-          "sessionNumber = :sessionNumber AND subject_id = :subjectId AND sessionType = :sessionType",
-          { sessionNumber, subjectId, sessionType },
-        )
-        .execute();
+      await this.db.update(sessions).set({ isActive: false })
+        .where(and(eq(sessions.sessionNumber, sessionNumber), eq(sessions.subject_id, subjectId), eq(sessions.sessionType, sessionType)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri deaktivaciji termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async save(session: Partial<Session>): Promise<Result<Session>> {
+  async save(data: Partial<Session>): Promise<Result<Session>> {
     try {
-      return Ok(await this.repo.save(this.repo.create(session)));
+      const insert: typeof sessions.$inferInsert = {
+        sessionNumber: data.sessionNumber!,
+        qrToken: data.qrToken!,
+        qrExpiresAt: data.qrExpiresAt!,
+        isActive: data.isActive ?? true,
+        sessionType: data.sessionType ?? "Računarske vežbe",
+        subject_id: (data.subject as any)?.id ?? (data as any).subject_id,
+      };
+      const [row] = await this.db.insert(sessions).values(insert).returning();
+      const result = rowToSession(row);
+      if (data.subject) result.subject = data.subject;
+      return Ok(result);
     } catch {
       return Err("Greška pri čuvanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -109,7 +109,12 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async update(session: Session): Promise<Result<Session>> {
     try {
-      return Ok(await this.repo.save(session));
+      await this.db.update(sessions).set({
+        qrToken: session.qrToken, qrExpiresAt: session.qrExpiresAt,
+        isActive: session.isActive, sessionType: session.sessionType,
+        sessionNumber: session.sessionNumber,
+      }).where(eq(sessions.id, session.id));
+      return Ok(session);
     } catch {
       return Err("Greška pri ažuriranju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -117,7 +122,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async countBySubject(subjectId: number): Promise<Result<number>> {
     try {
-      return Ok(await this.repo.count({ where: { subject: { id: subjectId } } }));
+      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(sessions).where(eq(sessions.subject_id, subjectId));
+      return Ok(total);
     } catch {
       return Err("Greška pri brojanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -125,7 +131,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async deleteById(id: number): Promise<Result<void>> {
     try {
-      await this.repo.delete(id);
+      await this.db.delete(sessions).where(eq(sessions.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);

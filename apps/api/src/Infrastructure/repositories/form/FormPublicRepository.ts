@@ -1,57 +1,39 @@
-import { DataSource, Repository } from 'typeorm';
-import { Result, Ok, Err } from '../../../core/Result';
-import { FormQuestion } from '../../../Domain/models/FormQuestion';
-import { StatusByCode, ErrorCode } from '../../../core/ErrorCode';
-import { FormDetailDto } from '../../../Domain/dto/forms/FormDetailDto';
-import { Form } from '../../../Domain/models/Form';
-import { IFormPublicRepository } from '../../../Domain/repositories/form/IFormPublicRepository';
+import { eq, and, asc } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { forms, formQuestions } from "../../db/schema";
+import { Result, Ok, Err } from "../../../core/Result";
+import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
+import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
+import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
 
 export class FormPublicRepository implements IFormPublicRepository {
-  private formRepo: Repository<Form>;
-  private questionRepo: Repository<FormQuestion>;
-
-  constructor(dataSource: DataSource) {
-    this.formRepo = dataSource.getRepository(Form);
-    this.questionRepo = dataSource.getRepository(FormQuestion);
-  }
+  constructor(private readonly db: Db) {}
 
   async findPublicByToken(token: string): Promise<Result<FormDetailDto | null>> {
     try {
-      const form = await this.formRepo.findOne({
-        where: { publicToken: token, isActive: true },
-        relations: ['questions'],
-        order: { questions: { position: 'ASC' } },
-      });
+      const formRows = await this.db.select().from(forms)
+        .where(and(eq(forms.publicToken, token), eq(forms.isActive, true))).limit(1);
+      if (!formRows[0]) return Ok(null);
 
-      if (!form) return Ok(null);
-
+      const form = formRows[0];
       const now = new Date();
       if (form.openAt && now < form.openAt) return Ok(null);
       if (form.closeAt && now > form.closeAt) return Ok(null);
 
-      const detail: FormDetailDto = {
-        id: form.id,
-        title: form.title,
-        description: form.description,
-        publicToken: form.publicToken,
-        isActive: form.isActive,
-        openAt: form.openAt,
-        closeAt: form.closeAt,
-        createdAt: form.createdAt,
-        updatedAt: form.updatedAt,
-        questions: form.questions.map(q => ({
-          id: q.id,
-          label: q.label,
-          type: q.type,
-          required: q.required,
-          options: q.options ?? [],
-          position: q.position,
-        })),
-      };
+      const questions = await this.db.select().from(formQuestions)
+        .where(eq(formQuestions.formId, form.id)).orderBy(asc(formQuestions.position));
 
-      return Ok(detail);
+      return Ok({
+        id: form.id, title: form.title, description: form.description,
+        publicToken: form.publicToken, isActive: form.isActive,
+        openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
+        questions: questions.map(q => ({
+          id: q.id, label: q.label, type: q.type, required: q.required,
+          options: (q.options as any) ?? [], position: q.position,
+        })),
+      });
     } catch {
-      return Err('Greška pri učitavanju forme', StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

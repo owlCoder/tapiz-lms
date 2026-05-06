@@ -1,20 +1,23 @@
-import { DataSource, Repository } from "typeorm";
+import { eq, asc } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 
-export class AssistantRepository implements IAssistantRepository {
-  private readonly repo: Repository<Assistant>;
+function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
+  return Object.assign(new Assistant(), row);
+}
 
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(Assistant);
-  }
+export class AssistantRepository implements IAssistantRepository {
+  constructor(private readonly db: Db) {}
 
   async findByEmail(email: string): Promise<Result<Assistant | null>> {
     try {
-      return Ok(await this.repo.findOneBy({ email }));
+      const rows = await this.db.select().from(assistants).where(eq(assistants.email, email)).limit(1);
+      return Ok(rows[0] ? rowToAssistant(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -22,12 +25,12 @@ export class AssistantRepository implements IAssistantRepository {
 
   async findAll(): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
     try {
-      const assistants = await this.repo.find({
-        where: { isActive: true },
-        order: { lastName: "ASC" },
-        select: ["id", "firstName", "lastName", "email"],
-      });
-      return Ok(assistants);
+      const rows = await this.db
+        .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email })
+        .from(assistants)
+        .where(eq(assistants.isActive, true))
+        .orderBy(asc(assistants.lastName));
+      return Ok(rows);
     } catch {
       return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -35,18 +38,18 @@ export class AssistantRepository implements IAssistantRepository {
 
   async findById(id: number): Promise<Result<Assistant>> {
     try {
-      const assistant = await this.repo.findOneBy({ id });
-      if (!assistant) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(assistant);
+      const rows = await this.db.select().from(assistants).where(eq(assistants.id, id)).limit(1);
+      if (!rows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      return Ok(rowToAssistant(rows[0]));
     } catch {
       return Err("Greška pri učitavanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async save(assistant: Partial<Assistant>): Promise<Result<Assistant>> {
+  async save(data: Partial<Assistant>): Promise<Result<Assistant>> {
     try {
-      const entity = this.repo.create(assistant);
-      return Ok(await this.repo.save(entity));
+      const [row] = await this.db.insert(assistants).values(data as typeof assistants.$inferInsert).returning();
+      return Ok(rowToAssistant(row));
     } catch {
       return Err("Greška pri čuvanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -54,7 +57,12 @@ export class AssistantRepository implements IAssistantRepository {
 
   async update(assistant: Assistant): Promise<Result<Assistant>> {
     try {
-      return Ok(await this.repo.save(assistant));
+      const [row] = await this.db
+        .update(assistants)
+        .set(assistant as Partial<typeof assistants.$inferInsert>)
+        .where(eq(assistants.id, assistant.id))
+        .returning();
+      return Ok(rowToAssistant(row));
     } catch {
       return Err("Greška pri ažuriranju asistenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -62,7 +70,7 @@ export class AssistantRepository implements IAssistantRepository {
 
   async updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>> {
     try {
-      await this.repo.update(id, { lastLoginAt });
+      await this.db.update(assistants).set({ lastLoginAt }).where(eq(assistants.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju poslednje prijave", StatusByCode[ErrorCode.INTERNAL]);
@@ -71,7 +79,7 @@ export class AssistantRepository implements IAssistantRepository {
 
   async updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>> {
     try {
-      await this.repo.update(id, { twoFactorEnabled: enabled });
+      await this.db.update(assistants).set({ twoFactorEnabled: enabled }).where(eq(assistants.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju 2FA", StatusByCode[ErrorCode.INTERNAL]);
@@ -80,7 +88,7 @@ export class AssistantRepository implements IAssistantRepository {
 
   async deactivate(id: number): Promise<Result<void>> {
     try {
-      await this.repo.update(id, { isActive: false });
+      await this.db.update(assistants).set({ isActive: false }).where(eq(assistants.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri deaktivaciji asistenta", StatusByCode[ErrorCode.INTERNAL]);
@@ -89,15 +97,10 @@ export class AssistantRepository implements IAssistantRepository {
 
   async getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
     try {
-      const assistant = await this.repo.findOneBy({ id });
-      if (!assistant) return Ok(null);
-      return Ok({
-        email: assistant.email,
-        firstName: assistant.firstName,
-        lastName: assistant.lastName,
-        lastLoginAt: assistant.lastLoginAt,
-        createdAt: assistant.createdAt,
-      });
+      const rows = await this.db
+        .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, lastLoginAt: assistants.lastLoginAt, createdAt: assistants.createdAt })
+        .from(assistants).where(eq(assistants.id, id)).limit(1);
+      return Ok(rows[0] ?? null);
     } catch {
       return Err("Greška pri učitavanju profila", StatusByCode[ErrorCode.INTERNAL]);
     }

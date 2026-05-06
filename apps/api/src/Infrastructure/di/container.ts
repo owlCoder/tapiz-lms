@@ -1,6 +1,6 @@
-import { DataSource } from "typeorm";
 import * as di from "./imports";
 import type { Hono } from "hono";
+import type { Db } from "../db/index";
 import { startAttendanceFlushWorker } from "../cache/attendanceBuffer";
 
 export interface AppRouters {
@@ -19,32 +19,32 @@ export interface AppRouters {
   maintenance: Hono;
 }
 
-export function buildContainer(dataSource: DataSource): AppRouters {
+export function buildContainer(db: Db): AppRouters {
   // ── Infrastructure: external adapters ───────────────────────────────────────
   const emailService = new di.HttpEmailService();
 
   // ── Infrastructure: repositories ────────────────────────────────────────────
-  const assistantRepo         = new di.AssistantRepository(dataSource);
-  const notificationRepo      = new di.NotificationBaseRepository(dataSource);
-  const sessionRepo           = new di.SessionRepository(dataSource);
-  const studentRepo           = new di.StudentBaseRepository(dataSource);
-  const subjectAssistantRepo  = new di.SubjectAssistantBaseRepository(dataSource);
-  const sheetVersionRepo      = new di.SheetVersionBaseRepository(dataSource);
-  const subjectBaseRepo       = new di.SubjectBaseRepository(dataSource);
-  const subjectEnrollmentRepo = new di.SubjectEnrollmentRepository(dataSource);
-  const attendanceBaseRepo    = new di.AttendanceBaseRepository(dataSource);
-  const attendanceStatsRepo   = new di.AttendanceStatisticsRepository(dataSource);
-  const attendanceQueryRepo   = new di.AttendanceQueryService(dataSource);
-  const enrollmentChecker     = new di.EnrollmentChecker(dataSource);
-  const formBaseRepo          = new di.FormBaseRepository(dataSource);
-  const formResponseRepo      = new di.FormResponseRepository(dataSource);
-  const formPublicRepo        = new di.FormPublicRepository(dataSource);
-  const sheetBaseRepo         = new di.ScoreSheetBaseRepository(dataSource);
-  const columnRepo            = new di.ScoreColumnRepository(dataSource);
-  const rowRepo               = new di.ScoreRowRepository(dataSource);
-  const cellRepo              = new di.ScoreCellRepository(dataSource);
-  const studentSheetQueryRepo = new di.StudentSheetQueryRepository(dataSource);
-  const enrollmentQueryRepo   = new di.EnrollmentQueryRepository(dataSource);
+  const assistantRepo         = new di.AssistantRepository(db);
+  const notificationRepo      = new di.NotificationBaseRepository(db);
+  const sessionRepo           = new di.SessionRepository(db);
+  const studentRepo           = new di.StudentBaseRepository(db);
+  const subjectAssistantRepo  = new di.SubjectAssistantBaseRepository(db);
+  const sheetVersionRepo      = new di.SheetVersionBaseRepository(db);
+  const subjectBaseRepo       = new di.SubjectBaseRepository(db);
+  const subjectEnrollmentRepo = new di.SubjectEnrollmentRepository(db);
+  const attendanceBaseRepo    = new di.AttendanceBaseRepository(db);
+  const attendanceStatsRepo   = new di.AttendanceStatisticsRepository(db);
+  const attendanceQueryRepo   = new di.AttendanceQueryService(db);
+  const enrollmentChecker     = new di.EnrollmentChecker(db);
+  const formBaseRepo          = new di.FormBaseRepository(db);
+  const formResponseRepo      = new di.FormResponseRepository(db);
+  const formPublicRepo        = new di.FormPublicRepository(db);
+  const sheetBaseRepo         = new di.ScoreSheetBaseRepository(db);
+  const columnRepo            = new di.ScoreColumnRepository(db);
+  const rowRepo               = new di.ScoreRowRepository(db);
+  const cellRepo              = new di.ScoreCellRepository(db);
+  const studentSheetQueryRepo = new di.StudentSheetQueryRepository(db);
+  const enrollmentQueryRepo   = new di.EnrollmentQueryRepository(db);
 
   // ── Application: helpers ────────────────────────────────────────────────────
   const accessHelper = new di.AccessHelper(subjectAssistantRepo);
@@ -57,11 +57,8 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const loginService            = new di.LoginService(studentRepo, assistantRepo, twoFactorService, tokenService);
   const seedService             = new di.AssistantSeedService(assistantRepo);
   const authService = new di.AuthServiceFacade(
-    studentAccountService,
-    assistantAccountService,
-    loginService,
-    twoFactorService,
-    seedService,
+    studentAccountService, assistantAccountService,
+    loginService, twoFactorService, seedService,
   );
 
   // ── Application: assistant ──────────────────────────────────────────────────
@@ -77,9 +74,7 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const subjectAssistantService  = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
   const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo);
   const subjectService = new di.SubjectServiceFacade(
-    subjectBaseService,
-    subjectAssistantService,
-    subjectEnrollmentService,
+    subjectBaseService, subjectAssistantService, subjectEnrollmentService,
   );
 
   // ── Application: attendance ─────────────────────────────────────────────────
@@ -124,10 +119,8 @@ export function buildContainer(dataSource: DataSource): AppRouters {
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
   const maintenanceService  = new di.MaintenanceService();
 
-  // ── Start attendance flush worker ────────────────────────────────────────────
-  startAttendanceFlushWorker(dataSource);
+  startAttendanceFlushWorker();
 
-  // ── Presentation: routers ───────────────────────────────────────────────────
   return {
     auth:           di.createAuthRouter(authService),
     attendance:     di.createAttendanceRouter(attendanceService),

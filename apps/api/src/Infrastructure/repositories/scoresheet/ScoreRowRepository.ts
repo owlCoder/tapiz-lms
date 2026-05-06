@@ -1,21 +1,27 @@
-import { DataSource, Repository } from "typeorm";
+import { eq } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { scoreRows, scoreSheets, subjects } from "../../db/schema";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { Subject } from "../../../Domain/models/Subject";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { Result, Ok, Err } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 
 export class ScoreRowRepository implements IScoreRowRepository {
-  private repo: Repository<ScoreRow>;
-
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(ScoreRow);
-  }
+  constructor(private readonly db: Db) {}
 
   async addRow(data: Partial<ScoreRow>): Promise<Result<ScoreRow>> {
     try {
-      const row = this.repo.create(data);
-      const saved = await this.repo.save(row);
-      return Ok(saved);
+      const [row] = await this.db.insert(scoreRows).values({
+        position: data.position ?? 0,
+        studentId: data.studentId ?? null,
+        studentName: data.studentName ?? null,
+        indexNumber: data.indexNumber ?? null,
+        transferredFromYear: data.transferredFromYear ?? null,
+        sheet_id: (data.sheet as any)?.id ?? (data as any).sheet_id,
+      }).returning();
+      return Ok(Object.assign(new ScoreRow(), row));
     } catch {
       return Err("Greška pri dodavanju reda", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -23,7 +29,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
 
   async updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     try {
-      await this.repo.update(rowId, data);
+      await this.db.update(scoreRows).set(data as any).where(eq(scoreRows.id, rowId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju reda", StatusByCode[ErrorCode.INTERNAL]);
@@ -32,7 +38,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
 
   async deleteRow(rowId: number): Promise<Result<void>> {
     try {
-      await this.repo.delete(rowId);
+      await this.db.delete(scoreRows).where(eq(scoreRows.id, rowId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju reda", StatusByCode[ErrorCode.INTERNAL]);
@@ -41,7 +47,17 @@ export class ScoreRowRepository implements IScoreRowRepository {
 
   async findRowById(rowId: number): Promise<Result<ScoreRow | null>> {
     try {
-      const row = await this.repo.findOne({ where: { id: rowId }, relations: ["sheet", "sheet.subject"] });
+      const rows = await this.db.select({ row: scoreRows, sheet: scoreSheets, subject: subjects })
+        .from(scoreRows)
+        .leftJoin(scoreSheets, eq(scoreRows.sheet_id, scoreSheets.id))
+        .leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
+        .where(eq(scoreRows.id, rowId)).limit(1);
+      if (!rows[0]) return Ok(null);
+      const row = Object.assign(new ScoreRow(), rows[0].row);
+      if (rows[0].sheet) {
+        row.sheet = Object.assign(new ScoreSheet(), rows[0].sheet);
+        if (rows[0].subject) row.sheet.subject = Object.assign(new Subject(), rows[0].subject);
+      }
       return Ok(row);
     } catch {
       return Err("Greška pri učitavanju reda", StatusByCode[ErrorCode.INTERNAL]);

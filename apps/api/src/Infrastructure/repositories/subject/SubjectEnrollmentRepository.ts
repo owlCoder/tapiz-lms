@@ -1,29 +1,24 @@
-import { Brackets, DataSource, Repository } from "typeorm";
+import { eq, and, or, asc, ilike, count, sql, not, inArray } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { subjects, students, studentSubjects } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
-import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { Student } from "../../../Domain/models/Student";
+import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 import { PageQuery, PageResult } from "../../../core/pagination";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
-  private readonly subjectRepo: Repository<Subject>;
-  private readonly ssRepo: Repository<StudentSubject>;
-  private readonly studentRepo: Repository<Student>;
-
-  constructor(dataSource: DataSource) {
-    this.subjectRepo = dataSource.getRepository(Subject);
-    this.ssRepo = dataSource.getRepository(StudentSubject);
-    this.studentRepo = dataSource.getRepository(Student);
-  }
+  constructor(private readonly db: Db) {}
 
   async findEnrollment(studentId: number, subjectId: number): Promise<Result<StudentSubject | null>> {
     try {
-      const enrollment = await this.ssRepo.findOne({
-        where: { student: { id: studentId }, subject: { id: subjectId } },
-      });
-      return Ok(enrollment);
+      const rows = await this.db.select().from(studentSubjects)
+        .where(and(eq(studentSubjects.student_id, studentId), eq(studentSubjects.subject_id, subjectId))).limit(1);
+      if (!rows[0]) return Ok(null);
+      const ss = Object.assign(new StudentSubject(), rows[0]);
+      return Ok(ss);
     } catch {
       return Err("Greška pri proveri upisa", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -31,11 +26,11 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async findStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
     try {
-      const rows = await this.ssRepo.find({
-        where: { student: { id: studentId } },
-        relations: ["subject"],
-      });
-      return Ok(rows.map((r) => r.subject));
+      const rows = await this.db.select({ subject: subjects })
+        .from(studentSubjects)
+        .innerJoin(subjects, eq(studentSubjects.subject_id, subjects.id))
+        .where(eq(studentSubjects.student_id, studentId));
+      return Ok(rows.map(r => Object.assign(new Subject(), r.subject)));
     } catch {
       return Err("Greška pri učitavanju predmeta studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -43,23 +38,32 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
     try {
-      const enrollments = await this.ssRepo.find({
-        where: { subject: { id: subjectId } },
-        relations: ["student"],
-        select: {
-          id: true,
-          student: {
-            id: true,
-            smer: true,
-            indexNumber: true,
-            enrollmentYear: true,
-            lastName: true,
-            firstName: true,
-          }
-        },
-        order: { enrolledAt: "ASC" },
-      });
-      return Ok(enrollments);
+      const rows = await this.db.select({
+        id: studentSubjects.id,
+        enrolledAt: studentSubjects.enrolledAt,
+        studentId: students.id,
+        studentSmer: students.smer,
+        studentIndexNumber: students.indexNumber,
+        studentEnrollmentYear: students.enrollmentYear,
+        studentLastName: students.lastName,
+        studentFirstName: students.firstName,
+        studentGrupa: students.grupa,
+      })
+        .from(studentSubjects)
+        .innerJoin(students, eq(studentSubjects.student_id, students.id))
+        .where(eq(studentSubjects.subject_id, subjectId))
+        .orderBy(asc(studentSubjects.enrolledAt));
+      return Ok(rows.map(r => {
+        const ss = new StudentSubject();
+        ss.id = r.id;
+        ss.enrolledAt = r.enrolledAt;
+        const st = new Student();
+        st.id = r.studentId; st.smer = r.studentSmer; st.indexNumber = r.studentIndexNumber;
+        st.enrollmentYear = r.studentEnrollmentYear; st.lastName = r.studentLastName;
+        st.firstName = r.studentFirstName; st.grupa = r.studentGrupa ?? null;
+        ss.student = st;
+        return ss;
+      }));
     } catch {
       return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -68,56 +72,33 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
   async findAvailableStudentsPaged(
     subjectId: number,
     query: PageQuery,
-    { smer, enrollmentYear, search }: { smer?: string; enrollmentYear?: number; search?: string }
+    { smer, enrollmentYear, search }: { smer?: string; enrollmentYear?: number; search?: string },
   ): Promise<Result<PageResult<Student>>> {
     try {
-      const qb = this.studentRepo
-        .createQueryBuilder("student")
-        .select([
-          "student.id",
-          "student.smer",
-          "student.indexNumber",
-          "student.enrollmentYear",
-          "student.lastName",
-          "student.firstName",
-        ])
-        .leftJoin("student.studentSubjects", "ss", "ss.subject.id = :subjectId", { subjectId })
-        .where("ss.id IS NULL")
-        .andWhere("student.isActive = true");
+      const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)
+        .where(eq(studentSubjects.subject_id, subjectId));
 
-      if (smer) {
-        qb.andWhere("student.smer = :smer", { smer });
-      }
-      if (enrollmentYear) {
-        qb.andWhere("student.enrollmentYear = :enrollmentYear", { enrollmentYear });
-      }
+      const conditions: any[] = [eq(students.isActive, true), not(inArray(students.id, enrolled))];
+      if (smer) conditions.push(eq(students.smer, smer));
+      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
-        const searchTerm = `%${search.toLowerCase()}%`;
-        qb.andWhere(
-          new Brackets((qb2) => {
-            qb2.where("LOWER(student.lastName) LIKE :searchTerm")
-              .orWhere("LOWER(student.firstName) LIKE :searchTerm");
-          }),
-          { searchTerm }
-        );
+        const term = `%${search.toLowerCase()}%`;
+        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term)));
       }
+      const where = and(...conditions);
 
-      qb.orderBy("student.lastName", "ASC")
-        .addOrderBy("student.firstName", "ASC")
-        .addOrderBy("student.indexNumber", "ASC");
-
-      const total = await qb.getCount();
-      const students = await qb
-        .skip((query.page - 1) * query.limit)
-        .take(query.limit)
-        .getMany();
+      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
+      const rows = await this.db.select({
+        id: students.id, smer: students.smer, indexNumber: students.indexNumber,
+        enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
+      }).from(students).where(where as any)
+        .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+        .limit(query.limit).offset((query.page - 1) * query.limit);
 
       return Ok({
-        data: students,
-        page: query.page,
-        limit: query.limit,
-        total,
-        totalPages: Math.ceil(total / query.limit),
+        data: rows.map(r => Object.assign(new Student(), r)),
+        total: Number(total), page: query.page, limit: query.limit,
+        totalPages: Math.ceil(Number(total) / query.limit),
       });
     } catch {
       return Err("Greška pri učitavanju dostupnih studenata", 500);
@@ -126,15 +107,12 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async findBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.subjectRepo
-        .createQueryBuilder("subject")
-        .leftJoin("subject.studentSubjects", "ss", "ss.student.id = :studentId", { studentId })
-        .where("ss.id IS NULL")
-        .andWhere("subject.isActive = true")
-        .andWhere("subject.allowSelfEnrollment = true")
-        .orderBy("subject.name", "ASC")
-        .getMany();
-      return Ok(subjects);
+      const enrolled = this.db.select({ id: studentSubjects.subject_id }).from(studentSubjects)
+        .where(eq(studentSubjects.student_id, studentId));
+      const rows = await this.db.select().from(subjects)
+        .where(and(eq(subjects.isActive, true), eq(subjects.allowSelfEnrollment, true), not(inArray(subjects.id, enrolled))))
+        .orderBy(asc(subjects.name));
+      return Ok(rows.map(r => Object.assign(new Subject(), r)));
     } catch {
       return Err("Greška pri učitavanju predmeta za upis", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -142,15 +120,11 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>> {
     try {
-      const student = await this.studentRepo.findOneBy({ id: studentId });
-      if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const subject = await this.subjectRepo.findOneBy({ id: subjectId });
-      if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const entity = this.ssRepo.create({ student, subject });
-      const saved = await this.ssRepo.save(entity);
-      return Ok(saved);
+      const [row] = await this.db.insert(studentSubjects).values({ student_id: studentId, subject_id: subjectId }).returning();
+      const ss = Object.assign(new StudentSubject(), row);
+      return Ok(ss);
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
+      if (typeof e === "object" && e !== null && "code" in e && (e as any).code === "23505") {
         return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
       }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
@@ -159,10 +133,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
     try {
-      await this.ssRepo.delete({
-        student: { id: studentId },
-        subject: { id: subjectId },
-      });
+      await this.db.delete(studentSubjects).where(and(eq(studentSubjects.student_id, studentId), eq(studentSubjects.subject_id, subjectId)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri otpisu studenta", StatusByCode[ErrorCode.INTERNAL]);

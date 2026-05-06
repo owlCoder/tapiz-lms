@@ -1,10 +1,9 @@
-import "reflect-metadata";
 import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { AppDataSource } from "../src/Infrastructure/config/database";
+import { db, pool } from "../src/Infrastructure/db/index";
 import { buildContainer } from "../src/Infrastructure/di/container";
 import { errorHandler } from "../src/Presentation/middleware/errorHandler";
 import { docsHtml } from "../src/core/docs";
@@ -16,65 +15,39 @@ const app = new Hono();
 app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
 
 let routersInitialized = false;
-let initPromise: Promise<void> | null = null;
 
-function ensureDbAndRouters(): Promise<void> {
-  if (routersInitialized && AppDataSource.isInitialized) return Promise.resolve();
-
-  if (!initPromise) {
-    initPromise = (async () => {
-      try {
-        if (!AppDataSource.isInitialized) {
-          console.log("[DB] Initializing connection...");
-          await AppDataSource.initialize();
-          console.log("[DB] Connected");
-        }
-        if (!routersInitialized) {
-          const routers = buildContainer(AppDataSource);
-          app.route("/api/auth",          routers.auth);
-          app.route("/api/sessions",      routers.session);
-          app.route("/api/attendance",    routers.attendance);
-          app.route("/api/students",      routers.student);
-          app.route("/api/subjects",      routers.subject);
-          app.route("/api/notifications", routers.notification);
-          app.route("/api/reports",       routers.report);
-          app.route("/api/assistants",    routers.assistant);
-          app.route("/api/score-sheets",  routers.scoreSheet);
-          app.route("/api/forms",         routers.form);
-          app.route("/api/versions",      routers.versionHistory);
-          app.route("/api/health",        routers.health);
-          app.route("/api/maintenance",   routers.maintenance);
-          app.get("/",         (c) => c.html(docsHtml));
-          app.get("/api/docs", (c) => c.html(docsHtml));
-          app.onError(errorHandler);
-          routersInitialized = true;
-        }
-      } catch (err) {
-        initPromise = null;
-        throw err;
-      }
-    })();
-  }
-  return initPromise;
+function ensureRouters(): void {
+  if (routersInitialized) return;
+  const routers = buildContainer(db);
+  app.route("/api/auth",          routers.auth);
+  app.route("/api/sessions",      routers.session);
+  app.route("/api/attendance",    routers.attendance);
+  app.route("/api/students",      routers.student);
+  app.route("/api/subjects",      routers.subject);
+  app.route("/api/notifications", routers.notification);
+  app.route("/api/reports",       routers.report);
+  app.route("/api/assistants",    routers.assistant);
+  app.route("/api/score-sheets",  routers.scoreSheet);
+  app.route("/api/forms",         routers.form);
+  app.route("/api/versions",      routers.versionHistory);
+  app.route("/api/health",        routers.health);
+  app.route("/api/maintenance",   routers.maintenance);
+  app.get("/",         (c) => c.html(docsHtml));
+  app.get("/api/docs", (c) => c.html(docsHtml));
+  app.onError(errorHandler);
+  routersInitialized = true;
 }
 
+ensureRouters();
+
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  try {
-    await ensureDbAndRouters();
-  } catch (err) {
-    console.error("[DB] Init failed:", err);
-    routersInitialized = false;
-    res.writeHead(503, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ message: "Servis privremeno nedostupan" }));
-    return;
-  }
   return bridge(req, res);
 }
 
 process.on("SIGTERM", async () => {
   console.log("[SIGTERM] Flushing attendance buffer...");
-  await stopAttendanceFlushWorker(AppDataSource).catch(console.error);
-  if (AppDataSource.isInitialized) await AppDataSource.destroy();
+  await stopAttendanceFlushWorker().catch(console.error);
+  await pool.end().catch(console.error);
   console.log("[SIGTERM] Shutdown complete");
 });
 

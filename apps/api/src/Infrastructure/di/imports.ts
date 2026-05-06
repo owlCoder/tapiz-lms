@@ -1,5 +1,4 @@
 // External libraries
-export { DataSource } from "typeorm";
 export type { Hono } from "hono";
 
 // ── Infrastructure: external adapters ───────────────────────────────────────

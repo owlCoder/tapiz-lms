@@ -1,224 +1,167 @@
-import { DataSource, Repository } from 'typeorm';
-import { Result, Ok, Err } from '../../../core/Result';
-import { StatusByCode, ErrorCode } from '../../../core/ErrorCode';
-import { CreateFormDto } from '../../../Domain/dto/forms/CreateFormDto';
-import { FormDetailDto } from '../../../Domain/dto/forms/FormDetailDto';
-import { FormSummaryDto } from '../../../Domain/dto/forms/FormSummaryDto';
-import { UpdateFormDto } from '../../../Domain/dto/forms/UpdateFormDto';
-import { Form } from '../../../Domain/models/Form';
-import { FormQuestion } from '../../../Domain/models/FormQuestion';
-import { FormResponse } from '../../../Domain/models/FormResponse';
-import { IFormBaseRepository } from '../../../Domain/repositories/form/IFormBaseRepository';
-import { token } from '../../../helpers/form/TokenGenHelper';
+import { eq, and, asc, desc, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { forms, formQuestions, formResponses } from "../../db/schema";
+import { Result, Ok, Err } from "../../../core/Result";
+import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
+import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
+import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
+import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
+import { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
+import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
+import { token } from "../../../helpers/form/TokenGenHelper";
 
 export class FormBaseRepository implements IFormBaseRepository {
-  private formRepo: Repository<Form>;
-  private questionRepo: Repository<FormQuestion>;
-
-  constructor(private readonly dataSource: DataSource) {
-    this.formRepo = dataSource.getRepository(Form);
-    this.questionRepo = dataSource.getRepository(FormQuestion);
-  }
+  constructor(private readonly db: Db) {}
 
   async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
     try {
-      const forms = await this.formRepo.find({
-        where: { assistantId },
-        relations: ['responses'],
-        order: { createdAt: 'DESC' },
-      });
-
-      const summaries: FormSummaryDto[] = forms.map(form => ({
-        id: form.id,
-        title: form.title,
-        description: form.description,
-        publicToken: form.publicToken,
-        isActive: form.isActive,
-        openAt: form.openAt,
-        closeAt: form.closeAt,
-        createdAt: form.createdAt,
-        responses: form.responses?.length ?? 0,
+      const formRows = await this.db.select().from(forms)
+        .where(eq(forms.assistantId, assistantId)).orderBy(desc(forms.createdAt));
+      const result: FormSummaryDto[] = await Promise.all(formRows.map(async (form) => {
+        const [{ count: responseCount }] = await this.db.select({ count: sql<number>`count(*)::int` })
+          .from(formResponses).where(eq(formResponses.formId, form.id));
+        return {
+          id: form.id, title: form.title, description: form.description,
+          publicToken: form.publicToken, isActive: form.isActive,
+          openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt,
+          responses: responseCount,
+        };
       }));
-
-      return Ok(summaries);
+      return Ok(result);
     } catch {
-      return Err('Greška pri učitavanju formi', StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri učitavanju formi", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
     try {
-      const form = this.formRepo.create({
+      const [form] = await this.db.insert(forms).values({
         title: dto.title,
         description: dto.description ?? null,
         publicToken: token(),
         assistantId,
         openAt: dto.openAt ? new Date(dto.openAt) : null,
         closeAt: dto.closeAt ? new Date(dto.closeAt) : null,
-      });
-      await this.formRepo.save(form);
+      }).returning();
 
       if (dto.questions && dto.questions.length > 0) {
-        const questions = dto.questions.map((q, idx) =>
-          this.questionRepo.create({
+        await this.db.insert(formQuestions).values(
+          dto.questions.map((q, idx) => ({
             formId: form.id,
             label: q.label,
-            type: q.type ?? 'text',
+            type: q.type ?? "text",
             required: q.required ?? false,
             options: q.options ?? [],
             position: idx,
-          }),
+          })),
         );
-        await this.questionRepo.save(questions);
       }
-
       return Ok({ id: form.id, publicToken: form.publicToken });
     } catch {
-      return Err('Greška pri kreiranju forme', StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri kreiranju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async findById(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
     try {
-      const form = await this.formRepo.findOne({
-        where: { id: formId, assistantId },
-        relations: ['questions'],
-        order: { questions: { position: 'ASC' } },
-      });
-
-      if (!form) return Ok(null);
-
-      const detail: FormDetailDto = {
-        id: form.id,
-        title: form.title,
-        description: form.description,
-        publicToken: form.publicToken,
-        isActive: form.isActive,
-        openAt: form.openAt,
-        closeAt: form.closeAt,
-        createdAt: form.createdAt,
-        updatedAt: form.updatedAt,
-        questions: form.questions.map(q => ({
-          id: q.id,
-          label: q.label,
-          type: q.type,
-          required: q.required,
-          options: q.options ?? [],
-          position: q.position,
+      const formRows = await this.db.select().from(forms)
+        .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
+      if (!formRows[0]) return Ok(null);
+      const form = formRows[0];
+      const questions = await this.db.select().from(formQuestions)
+        .where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
+      return Ok({
+        id: form.id, title: form.title, description: form.description,
+        publicToken: form.publicToken, isActive: form.isActive,
+        openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
+        questions: questions.map(q => ({
+          id: q.id, label: q.label, type: q.type, required: q.required,
+          options: (q.options as any) ?? [], position: q.position,
         })),
-      };
-
-      return Ok(detail);
+      });
     } catch {
-      return Err('Greška pri učitavanju forme', StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
-    const queryRunner = this.dataSource.createQueryRunner();
-    await queryRunner.connect();
-    await queryRunner.startTransaction();
-
     try {
-      const formRepo = queryRunner.manager.getRepository(Form);
-      const questionRepo = queryRunner.manager.getRepository(FormQuestion);
-      const responseRepo = queryRunner.manager.getRepository(FormResponse);
+      await this.db.transaction(async (tx) => {
+        const formRows = await tx.select({ id: forms.id }).from(forms)
+          .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
+        if (!formRows[0]) throw new Error("NOT_FOUND");
 
-      const form = await formRepo.findOne({
-        where: { id: formId, assistantId: assistantId }
-      });
-      if (!form) {
-        await queryRunner.rollbackTransaction();
-        return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-      }
+        const updateData: Partial<typeof forms.$inferInsert> = {};
+        if (dto.title !== undefined) updateData.title = dto.title;
+        if (dto.description !== undefined) updateData.description = dto.description;
+        if (dto.isActive !== undefined) updateData.isActive = dto.isActive;
+        if (dto.openAt !== undefined) updateData.openAt = dto.openAt ? new Date(dto.openAt) : null;
+        if (dto.closeAt !== undefined) updateData.closeAt = dto.closeAt ? new Date(dto.closeAt) : null;
+        if (Object.keys(updateData).length > 0) {
+          updateData.updatedAt = new Date();
+          await tx.update(forms).set(updateData).where(eq(forms.id, formId));
+        }
 
-      const formUpdateData: { title?: string; description?: string | null; isActive?: boolean; openAt?: Date | null; closeAt?: Date | null } = {};
-      if (dto.title !== undefined) formUpdateData.title = dto.title;
-      if (dto.description !== undefined) formUpdateData.description = dto.description;
-      if (dto.isActive !== undefined) formUpdateData.isActive = dto.isActive;
-      if (dto.openAt !== undefined) formUpdateData.openAt = dto.openAt ? new Date(dto.openAt) : null;
-      if (dto.closeAt !== undefined) formUpdateData.closeAt = dto.closeAt ? new Date(dto.closeAt) : null;
+        if (dto.questions !== undefined) {
+          const existingQs = await tx.select().from(formQuestions).where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
+          const newQs = dto.questions;
+          const existingIds = new Set(existingQs.map(q => q.id));
+          const newIds = new Set(newQs.filter(q => q.id).map(q => q.id as number));
+          const removedIds = [...existingIds].filter(id => !newIds.has(id));
 
-      if (Object.keys(formUpdateData).length > 0) {
-        await formRepo.update(formId, formUpdateData);
-      }
-
-      if (dto.questions !== undefined) {
-        const existingQuestions = await questionRepo.find({
-          where: { formId: formId },
-          order: { position: 'ASC' }
-        });
-        const newQuestions = dto.questions;
-
-        const existingIds = new Set(existingQuestions.map(q => q.id));
-        const newIds = new Set(newQuestions.filter(q => q.id).map(q => q.id as number));
-        const removedIds = [...existingIds].filter(id => !newIds.has(id));
-
-        if (removedIds.length > 0) {
-          const responses = await responseRepo.find({ where: { formId: formId } });
-          for (const resp of responses) {
-            const answers = resp.answers;
-            let changed = false;
-            for (const id of removedIds) {
-              if (answers && answers[id.toString()] !== undefined) {
-                delete answers[id.toString()];
-                changed = true;
+          if (removedIds.length > 0) {
+            const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
+            for (const resp of responses) {
+              const answers = { ...(resp.answers as any) };
+              let changed = false;
+              for (const id of removedIds) {
+                if (answers[id.toString()] !== undefined) { delete answers[id.toString()]; changed = true; }
               }
+              if (changed) await tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
             }
-            if (changed) {
-              resp.answers = answers;
-              await responseRepo.save(resp);
+            for (const id of removedIds) await tx.delete(formQuestions).where(eq(formQuestions.id, id));
+          }
+
+          for (const existingQ of existingQs) {
+            const match = newQs.find(nq => nq.id === existingQ.id);
+            if (match) {
+              await tx.update(formQuestions).set({
+                label: match.label,
+                type: match.type ?? existingQ.type,
+                required: match.required ?? existingQ.required,
+                options: match.options ?? existingQ.options,
+                position: match.position ?? existingQ.position,
+              }).where(eq(formQuestions.id, existingQ.id));
+            }
+          }
+
+          for (const newQ of newQs) {
+            if (newQ.id === undefined) {
+              await tx.insert(formQuestions).values({
+                formId,
+                label: newQ.label,
+                type: newQ.type ?? "text",
+                required: newQ.required ?? false,
+                options: newQ.options ?? [],
+                position: newQ.position ?? 0,
+              });
             }
           }
         }
-
-        for (const existingQ of existingQuestions) {
-          const matchingNew = newQuestions.find(nq => nq.id === existingQ.id);
-          if (matchingNew) {
-            const resolvedOptions = matchingNew.options ?? existingQ.options;
-            await questionRepo.update(existingQ.id, {
-              label: matchingNew.label,
-              type: matchingNew.type ?? existingQ.type,
-              required: matchingNew.required ?? existingQ.required,
-              options: resolvedOptions as object & (Record<string, unknown> | unknown[]),
-              position: matchingNew.position ?? existingQ.position,
-            });
-          } else {
-            await questionRepo.remove(existingQ);
-          }
-        }
-
-        for (const newQ of newQuestions) {
-          if (newQ.id === undefined) {
-            const newQuestion = questionRepo.create({
-              formId: formId,
-              label: newQ.label,
-              type: newQ.type ?? "text",
-              required: newQ.required ?? false,
-              options: newQ.options ?? [],
-              position: newQ.position ?? 0,
-            });
-            await questionRepo.save(newQuestion);
-          }
-        }
-      }
-
-      await queryRunner.commitTransaction();
+      });
       return Ok(undefined);
-    } catch {
-      await queryRunner.rollbackTransaction();
+    } catch (e: any) {
+      if (e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
-    } finally {
-      await queryRunner.release();
     }
   }
 
   async delete(formId: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const result = await this.formRepo.delete({ id: formId, assistantId });
-      return Ok(result.affected !== undefined && (result.affected ?? 0) > 0);
+      const result = await this.db.delete(forms).where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).returning({ id: forms.id });
+      return Ok(result.length > 0);
     } catch {
-      return Err('Greška pri brisanju forme', StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri brisanju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

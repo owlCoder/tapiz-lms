@@ -1,19 +1,18 @@
-import "reflect-metadata";
 import "dotenv/config";
 import { serve } from "@hono/node-server";
-import { app, AppDataSource } from "./app";
+import { app } from "./app";
+import { pool } from "./Infrastructure/db/index";
+import { stopAttendanceFlushWorker } from "./Infrastructure/cache/attendanceBuffer";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
 
-AppDataSource.initialize()
-  .then(() => {
-    console.log("[DB] Connected via TypeORM (PostgreSQL)");
-    serve({ fetch: app.fetch, port: PORT }, () => {
-      console.log(`[Server] Running at http://localhost:${PORT}/api`);
-      console.log(`[APIDOC] Running at http://localhost:${PORT}/api/docs`);
-    });
-  })
-  .catch((err) => {
-    console.error("[DB] Connection failed:", err);
-    process.exit(1);
-  });
+// pg Pool establishes connections lazily — just start the server directly
+serve({ fetch: app.fetch, port: PORT }, () => {
+  console.log(`[Server] Running at http://localhost:${PORT}/api`);
+  console.log(`[APIDOC] Running at http://localhost:${PORT}/api/docs`);
+});
+
+process.on("SIGTERM", async () => {
+  await stopAttendanceFlushWorker().catch(console.error);
+  await pool.end().catch(console.error);
+});

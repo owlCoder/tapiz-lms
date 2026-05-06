@@ -19,8 +19,9 @@ import {
   warmEnrollmentCache,
   enrollmentSetKey,
 } from "../../../Infrastructure/cache/scanCache";
-import { AppDataSource } from "../../../Infrastructure/config/database";
-import { Attendance } from "../../../Domain/models/Attendance";
+import { db } from "../../../Infrastructure/db/index";
+import { attendances } from "../../../Infrastructure/db/schema";
+import { eq, count } from "drizzle-orm";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
 const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Labaratorijske vežbe"];
@@ -50,7 +51,7 @@ export class SessionBaseService implements ISessionBaseService {
     if (existingResult.ok && existingResult.value) {
       const oldId = existingResult.value.id;
       await Promise.all([
-        flushForSession(oldId, AppDataSource).catch((e) => console.error("[Buffer] flush before generateQR:", e)),
+        flushForSession(oldId).catch((e) => console.error("[Buffer] flush before generateQR:", e)),
         deleteSessionScanCache(oldId),
         getValkeyClient().del(qrImageKey(oldId)).catch(() => {}),
       ]);
@@ -165,7 +166,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, sessionResult.value.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId, AppDataSource).catch((e) => console.error("[Buffer] flush before delete:", e)),
+      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before delete:", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -180,7 +181,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId, AppDataSource).catch((e) => console.error("[Buffer] flush before deactivate:", e)),
+      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before deactivate:", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -201,7 +202,7 @@ export class SessionBaseService implements ISessionBaseService {
       const [assistantResult, enrolledResult, presentCount] = await Promise.all([
         this.assistantRepo.findById(assistantId),
         this.subjectEnrollmentRepo.findSubjectStudents(subjectId),
-        AppDataSource.getRepository(Attendance).countBy({ session: { id: session.id } }),
+        db.select({ total: count() }).from(attendances).where(eq(attendances.session_id, session.id)).then(r => Number(r[0].total)),
       ]);
       if (!assistantResult.ok || !enrolledResult.ok) return;
       const totalEnrolled = enrolledResult.value.length;

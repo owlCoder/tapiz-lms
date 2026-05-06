@@ -1,21 +1,25 @@
-import { DataSource, Repository } from "typeorm";
+import { eq, asc, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { Subject } from "../../../Domain/models/Subject";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { Result, Ok, Err } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 
 export class ScoreColumnRepository implements IScoreColumnRepository {
-  private repo: Repository<ScoreColumn>;
-
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(ScoreColumn);
-  }
+  constructor(private readonly db: Db) {}
 
   async addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>> {
     try {
-      const col = this.repo.create(data);
-      const saved = await this.repo.save(col);
-      return Ok(saved);
+      const [row] = await this.db.insert(scoreColumns).values({
+        name: data.name!, type: (data.type ?? "number") as any,
+        formula: data.formula ?? null, position: data.position ?? 0,
+        maxPoints: data.maxPoints ?? null, isHidden: data.isHidden ?? false,
+        sheet_id: (data.sheet as any)?.id ?? (data as any).sheet_id,
+      }).returning();
+      return Ok(Object.assign(new ScoreColumn(), row));
     } catch {
       return Err("Greška pri dodavanju kolone", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -23,7 +27,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async updateColumn(colId: number, updates: Partial<ScoreColumn>): Promise<Result<void>> {
     try {
-      await this.repo.update(colId, updates);
+      await this.db.update(scoreColumns).set(updates as any).where(eq(scoreColumns.id, colId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju kolone", StatusByCode[ErrorCode.INTERNAL]);
@@ -32,9 +36,11 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
     try {
-      for (let i = 0; i < orderedIds.length; i++) {
-        await this.repo.update(orderedIds[i], { position: i });
-      }
+      await this.db.transaction(async (tx) => {
+        for (let i = 0; i < orderedIds.length; i++) {
+          await tx.update(scoreColumns).set({ position: i }).where(eq(scoreColumns.id, orderedIds[i]));
+        }
+      });
       return Ok(undefined);
     } catch {
       return Err("Greška pri redosledu kolona", StatusByCode[ErrorCode.INTERNAL]);
@@ -43,7 +49,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async deleteColumn(colId: number): Promise<Result<void>> {
     try {
-      await this.repo.delete(colId);
+      await this.db.delete(scoreColumns).where(eq(scoreColumns.id, colId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju kolone", StatusByCode[ErrorCode.INTERNAL]);
@@ -52,7 +58,17 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async findColumnById(colId: number): Promise<Result<ScoreColumn | null>> {
     try {
-      const col = await this.repo.findOne({ where: { id: colId }, relations: ["sheet", "sheet.subject"] });
+      const rows = await this.db.select({ col: scoreColumns, sheet: scoreSheets, subject: subjects })
+        .from(scoreColumns)
+        .leftJoin(scoreSheets, eq(scoreColumns.sheet_id, scoreSheets.id))
+        .leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
+        .where(eq(scoreColumns.id, colId)).limit(1);
+      if (!rows[0]) return Ok(null);
+      const col = Object.assign(new ScoreColumn(), rows[0].col);
+      if (rows[0].sheet) {
+        col.sheet = Object.assign(new ScoreSheet(), rows[0].sheet);
+        if (rows[0].subject) col.sheet.subject = Object.assign(new Subject(), rows[0].subject);
+      }
       return Ok(col);
     } catch {
       return Err("Greška pri učitavanju kolone", StatusByCode[ErrorCode.INTERNAL]);

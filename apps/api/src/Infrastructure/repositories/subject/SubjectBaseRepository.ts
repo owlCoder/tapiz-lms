@@ -1,20 +1,33 @@
-import { DataSource, Repository } from "typeorm";
+import { eq, and, asc, or, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
+import { Assistant } from "../../../Domain/models/Assistant";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Ok, Err } from "../../../core/Result";
 
-export class SubjectBaseRepository implements ISubjectBaseRepository {
-  private readonly repo: Repository<Subject>;
+function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
+  return Object.assign(new Assistant(), row);
+}
 
-  constructor(dataSource: DataSource) {
-    this.repo = dataSource.getRepository(Subject);
-  }
+function rowToSubject(row: typeof subjects.$inferSelect, assistant?: typeof assistants.$inferSelect): Subject {
+  const s = Object.assign(new Subject(), row) as Subject;
+  s.academicYear = (row as any).academicYear ?? (row as any).academic_year ?? "";
+  s.sortOrder = (row as any).sortOrder ?? (row as any).sort_order ?? 0;
+  if (assistant) s.assistant = rowToAssistant(assistant);
+  return s;
+}
+
+export class SubjectBaseRepository implements ISubjectBaseRepository {
+  constructor(private readonly db: Db) {}
 
   async findAll(): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.repo.find({ order: { name: "ASC" }, relations: ["assistant"] });
-      return Ok(subjects);
+      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+        .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .orderBy(asc(subjects.name));
+      return Ok(rows.map(r => rowToSubject(r.subject, r.assistant ?? undefined)));
     } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -22,11 +35,10 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findAllByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.repo.find({
-        where: { assistant: { id: assistantId }, isActive: true },
-        order: { sortOrder: "ASC", name: "ASC" },
-      });
-      return Ok(subjects);
+      const rows = await this.db.select().from(subjects)
+        .where(and(eq(subjects.assistant_id, assistantId), eq(subjects.isActive, true)))
+        .orderBy(asc(subjects.sortOrder), asc(subjects.name));
+      return Ok(rows.map(r => rowToSubject(r)));
     } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -34,8 +46,11 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findById(id: number): Promise<Result<Subject | null>> {
     try {
-      const subject = await this.repo.findOne({ where: { id }, relations: ["assistant"] });
-      return Ok(subject);
+      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+        .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .where(eq(subjects.id, id)).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToSubject(rows[0].subject, rows[0].assistant ?? undefined));
     } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -43,8 +58,8 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findByCode(code: string): Promise<Result<Subject | null>> {
     try {
-      const subject = await this.repo.findOneBy({ code });
-      return Ok(subject);
+      const rows = await this.db.select().from(subjects).where(eq(subjects.code, code)).limit(1);
+      return Ok(rows[0] ? rowToSubject(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -52,18 +67,29 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findByNameCodeYear(name: string, code: string, academicYear: string): Promise<Result<Subject | null>> {
     try {
-      const subject = await this.repo.findOne({ where: { name, code, academicYear } });
-      return Ok(subject);
+      const rows = await this.db.select().from(subjects)
+        .where(and(eq(subjects.name, name), eq(subjects.code, code), eq(subjects.academicYear, academicYear))).limit(1);
+      return Ok(rows[0] ? rowToSubject(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async save(subject: Partial<Subject>): Promise<Result<Subject>> {
+  async save(data: Partial<Subject>): Promise<Result<Subject>> {
     try {
-      const entity = this.repo.create(subject);
-      const saved = await this.repo.save(entity);
-      return Ok(saved);
+      const insert: typeof subjects.$inferInsert = {
+        name: data.name!, code: data.code!,
+        academicYear: data.academicYear ?? "",
+        sortOrder: data.sortOrder ?? 0,
+        absenceThreshold: data.absenceThreshold ?? 5,
+        isActive: data.isActive ?? true,
+        allowSelfEnrollment: data.allowSelfEnrollment ?? false,
+        assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
+      };
+      const [row] = await this.db.insert(subjects).values(insert).returning();
+      const result = rowToSubject(row);
+      if (data.assistant) result.assistant = data.assistant;
+      return Ok(result);
     } catch {
       return Err("Greška pri čuvanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -71,8 +97,15 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async update(subject: Subject): Promise<Result<Subject>> {
     try {
-      const updated = await this.repo.save(subject);
-      return Ok(updated);
+      const [row] = await this.db.update(subjects).set({
+        name: subject.name, code: subject.code,
+        academicYear: subject.academicYear, sortOrder: subject.sortOrder,
+        absenceThreshold: subject.absenceThreshold, isActive: subject.isActive,
+        allowSelfEnrollment: subject.allowSelfEnrollment,
+      }).where(eq(subjects.id, subject.id)).returning();
+      const result = rowToSubject(row);
+      result.assistant = subject.assistant;
+      return Ok(result);
     } catch {
       return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -80,14 +113,19 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
-      const subjects = await this.repo
-        .createQueryBuilder("subject")
-        .leftJoin("subject.assistant", "assistant")
-        .leftJoin("subject.subjectAssistants", "sa")
-        .where("subject.isActive = :active", { active: false })
-        .andWhere("(assistant.id = :assistantId OR sa.assistant_id = :assistantId)", { assistantId })
-        .getMany();
-      return Ok(subjects);
+      const owned = await this.db.select({ subject: subjects })
+        .from(subjects)
+        .where(and(eq(subjects.isActive, false), eq(subjects.assistant_id, assistantId)));
+      const coOwned = await this.db.select({ subject: subjects })
+        .from(subjects)
+        .innerJoin(subjectAssistants, and(eq(subjectAssistants.subject_id, subjects.id), eq(subjectAssistants.assistant_id, assistantId)))
+        .where(eq(subjects.isActive, false));
+      const seen = new Set<number>();
+      const results: Subject[] = [];
+      for (const { subject } of [...owned, ...coOwned]) {
+        if (!seen.has(subject.id)) { seen.add(subject.id); results.push(rowToSubject(subject)); }
+      }
+      return Ok(results);
     } catch {
       return Err("Greška pri učitavanju neaktivnih predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -95,9 +133,10 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
     try {
-      await this.repo.manager.transaction(async (em) => {
+      await this.db.transaction(async (tx) => {
         for (let i = 0; i < orderedIds.length; i++) {
-          await em.update(Subject, { id: orderedIds[i], assistant: { id: assistantId } }, { sortOrder: i });
+          await tx.update(subjects).set({ sortOrder: i })
+            .where(and(eq(subjects.id, orderedIds[i]), eq(subjects.assistant_id, assistantId)));
         }
       });
       return Ok(undefined);

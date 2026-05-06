@@ -1,8 +1,7 @@
-import "reflect-metadata";
 import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { AppDataSource } from "./Infrastructure/config/database";
+import { db } from "./Infrastructure/db/index";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
 import { docsHtml } from "./core/docs";
@@ -12,7 +11,7 @@ const app = new Hono();
 const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? ['*'];
 app.use("*", cors({ origin: allowedOrigins }));
 
-const routers = buildContainer(AppDataSource);
+const routers = buildContainer(db);
 
 app.route("/api/auth",          routers.auth);
 app.route("/api/sessions",      routers.session);
@@ -33,4 +32,4 @@ app.get("/api/docs",  (c) => c.html(docsHtml));
 
 app.onError(errorHandler);
 
-export { app, AppDataSource };
+export { app };

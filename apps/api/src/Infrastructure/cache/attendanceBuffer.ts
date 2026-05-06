@@ -1,4 +1,5 @@
-import { DataSource } from "typeorm";
+import { sql } from "drizzle-orm";
+import { db, pool } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
 
 export const FLUSH_INTERVAL_MS = parseInt(process.env.ATTENDANCE_FLUSH_INTERVAL_MS ?? "300000");
@@ -38,7 +39,7 @@ export async function hasPendingOrCommitted(sessionId: number, studentId: number
   return pending > 0 || deduped > 0;
 }
 
-export async function flushForSession(sessionId: number, dataSource: DataSource): Promise<{ flushed: number; skipped: number }> {
+export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
   const valkey = getValkeyClient();
   const pattern = `attendance:pending:${sessionId}:*`;
   const keys: string[] = [];
@@ -68,15 +69,15 @@ export async function flushForSession(sessionId: number, dataSource: DataSource)
   let skipped = 0;
 
   try {
-    const result = await dataSource.query<{ id: number }[]>(
-      `INSERT INTO attendances (student_id, session_id, "recordedAt")
-       SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
-       FROM jsonb_to_recordset($1::jsonb) AS v(student_id int, session_id int, recorded_at text)
-       ON CONFLICT (student_id, session_id) DO NOTHING
-       RETURNING id`,
-      [JSON.stringify(entries.map((e) => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))],
+    const result = await db.execute(
+      sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
+          SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
+          FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
+            AS v(student_id int, session_id int, recorded_at text)
+          ON CONFLICT (student_id, session_id) DO NOTHING
+          RETURNING id`,
     );
-    flushed = result.length;
+    flushed = result.rows.length;
     skipped = entries.length - flushed;
 
     if (flushed > 0) {
@@ -99,7 +100,7 @@ export async function flushForSession(sessionId: number, dataSource: DataSource)
   return { flushed, skipped };
 }
 
-export async function flushAll(dataSource: DataSource): Promise<void> {
+export async function flushAll(): Promise<void> {
   const valkey = getValkeyClient();
   let sessionIds: string[];
   try {
@@ -109,9 +110,7 @@ export async function flushAll(dataSource: DataSource): Promise<void> {
   }
   if (sessionIds.length === 0) return;
 
-  const results = await Promise.allSettled(
-    sessionIds.map((id) => flushForSession(parseInt(id), dataSource)),
-  );
+  const results = await Promise.allSettled(sessionIds.map((id) => flushForSession(parseInt(id))));
 
   let totalFlushed = 0;
   let errors = 0;
@@ -127,20 +126,20 @@ export async function flushAll(dataSource: DataSource): Promise<void> {
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushRunning = false;
 
-export function startAttendanceFlushWorker(dataSource: DataSource): void {
+export function startAttendanceFlushWorker(): void {
   if (flushTimer) return;
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushAll(dataSource); } catch (err) { console.error("[AttendanceBuffer] error:", err); }
+    try { await flushAll(); } catch (err) { console.error("[AttendanceBuffer] error:", err); }
     finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
   console.log(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
 }
 
-export async function stopAttendanceFlushWorker(dataSource: DataSource): Promise<void> {
+export async function stopAttendanceFlushWorker(): Promise<void> {
   if (flushTimer) { clearInterval(flushTimer); flushTimer = null; }
-  try { await flushAll(dataSource); console.log("[AttendanceBuffer] final flush done"); }
+  try { await flushAll(); console.log("[AttendanceBuffer] final flush done"); }
   catch (err) { console.error("[AttendanceBuffer] final flush error:", err); }
 }

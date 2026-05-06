@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import os from "os";
-import { AppDataSource } from "../../Infrastructure/config/database";
+import { db, pool } from "../../Infrastructure/db/index";
+import { sql } from "drizzle-orm";
 
 export function createHealthRouter(): Hono {
   const router = new Hono();
@@ -12,23 +13,12 @@ export function createHealthRouter(): Hono {
     let activeConnections = 0;
 
     try {
-      if (AppDataSource.isInitialized) {
-        const start = Date.now();
-        await AppDataSource.query("SELECT 1");
-        dbLatencyMs = Date.now() - start;
-        dbStatus = "connected";
-
-        const driver = AppDataSource.driver as any;
-        if (driver?.pool) {
-          poolSize = driver.pool.totalCount ?? 0;
-          activeConnections =
-            driver.pool.idleCount !== undefined
-              ? driver.pool.totalCount - driver.pool.idleCount
-              : 0;
-        }
-      } else {
-        dbStatus = "not_initialized";
-      }
+      const start = Date.now();
+      await db.execute(sql`SELECT 1`);
+      dbLatencyMs = Date.now() - start;
+      dbStatus = "connected";
+      poolSize = pool.totalCount ?? 0;
+      activeConnections = pool.idleCount !== undefined ? pool.totalCount - pool.idleCount : 0;
     } catch (err) {
       dbStatus = "error";
       console.error("[Health] DB check failed:", err);
@@ -41,11 +31,7 @@ export function createHealthRouter(): Hono {
       service: "tapiz-rest-api",
       version: process.env.NPM_PACKAGE_VERSION ?? "1.0.0",
       environment: process.env.NODE_ENV ?? "development",
-      node: {
-        version: process.version,
-        platform: os.platform(),
-        arch: os.arch(),
-      },
+      node: { version: process.version, platform: os.platform(), arch: os.arch() },
       database: {
         status: dbStatus,
         latency_ms: dbLatencyMs,
@@ -61,9 +47,7 @@ export function createHealthRouter(): Hono {
         cpu_load_avg: os.loadavg(),
         total_memory_mb: Math.round(os.totalmem() / 1024 / 1024),
         free_memory_mb: Math.round(os.freemem() / 1024 / 1024),
-        memory_usage_percent: Math.round(
-          ((os.totalmem() - os.freemem()) / os.totalmem()) * 100
-        ),
+        memory_usage_percent: Math.round(((os.totalmem() - os.freemem()) / os.totalmem()) * 100),
       },
     });
   });
