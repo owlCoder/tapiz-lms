@@ -2,13 +2,15 @@ export type SessionType =
   | "Predavanja"
   | "Računarske vežbe"
   | "Auditorne vežbe"
-  | "Labaratorijske vežbe";
+  | "Labaratorijske vežbe"
+  | "Konsultacije";
 
 export const SESSION_TYPES: SessionType[] = [
   "Predavanja",
   "Računarske vežbe",
   "Auditorne vežbe",
   "Labaratorijske vežbe",
+  "Konsultacije",
 ];
 
 export interface Session {
