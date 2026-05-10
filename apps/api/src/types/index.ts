@@ -25,7 +25,8 @@ export type SessionType =
   | "Predavanja"
   | "Računarske vežbe"
   | "Auditorne vežbe"
-  | "Labaratorijske vežbe";
+  | "Labaratorijske vežbe"
+  | "Konsultacije";
 
   /** Resolved user identity stored in Valkey alongside the 2FA code. */
 export interface TwoFaIdentity {

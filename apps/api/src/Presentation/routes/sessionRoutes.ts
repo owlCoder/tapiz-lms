@@ -10,6 +10,7 @@ const VALID_SESSION_TYPES: SessionType[] = [
   "Računarske vežbe",
   "Auditorne vežbe",
   "Labaratorijske vežbe",
+  "Konsultacije",
 ];
 
 export function createSessionRouter(sessionService: ISessionService): Hono {
