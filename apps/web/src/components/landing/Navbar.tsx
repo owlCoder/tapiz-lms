@@ -40,7 +40,7 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="btn-secondary gap-2 text-sm"
+                className="hidden md:block btn-secondary gap-2 text-sm"
               >
                 Prijava
               </Link>
