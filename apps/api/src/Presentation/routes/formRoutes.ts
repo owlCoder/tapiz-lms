@@ -9,7 +9,7 @@ export function createFormRouter(formService: IFormService): Hono {
   const svc = formService;
 
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.listByAssistant(c.get("user").sub);
+    const result = await svc.listAll();
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -40,14 +40,14 @@ export function createFormRouter(formService: IFormService): Hono {
 
   // Get form by ID (details)
   r.get("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.findById(intParam(c.req.param("id")), c.get("user").sub);
+    const result = await svc.findById(intParam(c.req.param("id")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
     const { title, description, questions, isActive, openAt, closeAt } = await c.req.json();
-    const result = await svc.update(intParam(c.req.param("id")), c.get("user").sub, { title, description, questions, isActive, openAt, closeAt });
+    const result = await svc.update(intParam(c.req.param("id")), { title, description, questions, isActive, openAt, closeAt });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma ažurirana" });
   });
@@ -59,9 +59,16 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.get("/:id/responses", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getResponses(intParam(c.req.param("id")), c.get("user").sub);
+    const result = await svc.getResponses(intParam(c.req.param("id")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
+  });
+
+  r.delete("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.deleteResponse(intParam(c.req.param("responseId")), c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
+    return c.json({ message: "Odgovor obrisan" });
   });
 
   return r;

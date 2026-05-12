@@ -18,20 +18,20 @@ export class FormServiceFacade implements IFormService {
   ) {}
 
   // Base methods
-  async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
-    return this.baseService.listByAssistant(assistantId);
+  async listAll(): Promise<Result<FormSummaryDto[]>> {
+    return this.baseService.listAll();
   }
 
   async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
     return this.baseService.create(assistantId, dto);
   }
 
-  async findById(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
-    return this.baseService.findById(formId, assistantId);
+  async findById(formId: number): Promise<Result<FormDetailDto | null>> {
+    return this.baseService.findById(formId);
   }
 
-  async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
-    return this.baseService.update(formId, assistantId, dto);
+  async update(formId: number, dto: UpdateFormDto): Promise<Result<void>> {
+    return this.baseService.update(formId, dto);
   }
 
   async delete(formId: number, assistantId: number): Promise<Result<boolean>> {
@@ -39,12 +39,16 @@ export class FormServiceFacade implements IFormService {
   }
 
   // Response methods
-  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
-    return this.responseService.getResponses(formId, assistantId);
+  async getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
+    return this.responseService.getResponses(formId);
   }
 
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
     return this.responseService.submitResponse(token, answers, ip);
+  }
+
+  async deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> {
+    return this.responseService.deleteResponse(responseId, assistantId);
   }
 
   // Public methods

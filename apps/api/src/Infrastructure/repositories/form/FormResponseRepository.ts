@@ -10,10 +10,10 @@ import { IFormResponseRepository } from "../../../Domain/repositories/form/IForm
 export class FormResponseRepository implements IFormResponseRepository {
   constructor(private readonly db: Db) {}
 
-  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
+  async getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
     try {
-      const formRows = await this.db.select().from(forms)
-        .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
+      const formRows = await this.db.select({ id: forms.id }).from(forms)
+        .where(eq(forms.id, formId)).limit(1);
       if (!formRows[0]) return Ok(null);
 
       const [questions, responses] = await Promise.all([
@@ -32,6 +32,22 @@ export class FormResponseRepository implements IFormResponseRepository {
       });
     } catch {
       return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ responseId: formResponses.id })
+        .from(formResponses)
+        .innerJoin(forms, eq(formResponses.formId, forms.id))
+        .where(and(eq(formResponses.id, responseId), eq(forms.assistantId, assistantId)))
+        .limit(1);
+      if (!rows[0]) return Ok(false);
+      await this.db.delete(formResponses).where(eq(formResponses.id, responseId));
+      return Ok(true);
+    } catch {
+      return Err("Greška pri brisanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

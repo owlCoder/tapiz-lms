@@ -7,11 +7,15 @@ import { IFormResponseService } from "../../../Domain/services/form/IFormRespons
 export class FormResponseService implements IFormResponseService {
   constructor(private formResponseRepo: IFormResponseRepository) {}
 
-  async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
-    return this.formResponseRepo.getResponses(formId, assistantId);
+  async getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
+    return this.formResponseRepo.getResponses(formId);
   }
 
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
     return this.formResponseRepo.submitResponse(token, answers, ip);
+  }
+
+  async deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> {
+    return this.formResponseRepo.deleteResponse(responseId, assistantId);
   }
 }

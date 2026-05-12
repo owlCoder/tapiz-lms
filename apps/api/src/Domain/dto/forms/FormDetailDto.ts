@@ -2,6 +2,7 @@ import { FormQuestionDto } from "./FormQuestionDto";
 
 export interface FormDetailDto {
     id: number;
+    assistantId: number;
     title: string;
     description: string | null;
     publicToken: string;

@@ -13,15 +13,14 @@ import { token } from "../../../helpers/form/TokenGenHelper";
 export class FormBaseRepository implements IFormBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listByAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
+  async listAll(): Promise<Result<FormSummaryDto[]>> {
     try {
-      const formRows = await this.db.select().from(forms)
-        .where(eq(forms.assistantId, assistantId)).orderBy(desc(forms.createdAt));
+      const formRows = await this.db.select().from(forms).orderBy(desc(forms.createdAt));
       const result: FormSummaryDto[] = await Promise.all(formRows.map(async (form) => {
         const [{ count: responseCount }] = await this.db.select({ count: sql<number>`count(*)::int` })
           .from(formResponses).where(eq(formResponses.formId, form.id));
         return {
-          id: form.id, title: form.title, description: form.description,
+          id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
           publicToken: form.publicToken, isActive: form.isActive,
           openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt,
           responses: responseCount,
@@ -62,16 +61,15 @@ export class FormBaseRepository implements IFormBaseRepository {
     }
   }
 
-  async findById(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
+  async findById(formId: number): Promise<Result<FormDetailDto | null>> {
     try {
-      const formRows = await this.db.select().from(forms)
-        .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
+      const formRows = await this.db.select().from(forms).where(eq(forms.id, formId)).limit(1);
       if (!formRows[0]) return Ok(null);
       const form = formRows[0];
       const questions = await this.db.select().from(formQuestions)
         .where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
       return Ok({
-        id: form.id, title: form.title, description: form.description,
+        id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
         publicToken: form.publicToken, isActive: form.isActive,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
         questions: questions.map(q => ({
@@ -84,11 +82,11 @@ export class FormBaseRepository implements IFormBaseRepository {
     }
   }
 
-  async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
+  async update(formId: number, dto: UpdateFormDto): Promise<Result<void>> {
     try {
       await this.db.transaction(async (tx) => {
         const formRows = await tx.select({ id: forms.id }).from(forms)
-          .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
+          .where(eq(forms.id, formId)).limit(1);
         if (!formRows[0]) throw new Error("NOT_FOUND");
 
         const updateData: Partial<typeof forms.$inferInsert> = {};

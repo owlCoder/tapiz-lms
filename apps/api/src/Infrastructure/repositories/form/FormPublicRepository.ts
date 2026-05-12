@@ -24,7 +24,7 @@ export class FormPublicRepository implements IFormPublicRepository {
         .where(eq(formQuestions.formId, form.id)).orderBy(asc(formQuestions.position));
 
       return Ok({
-        id: form.id, title: form.title, description: form.description,
+        id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
         publicToken: form.publicToken, isActive: form.isActive,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
         questions: questions.map(q => ({
