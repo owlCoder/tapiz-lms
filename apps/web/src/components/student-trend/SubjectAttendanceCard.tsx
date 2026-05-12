@@ -54,7 +54,7 @@ interface SubjectAttendanceCardProps {
   sessions: Session[];
 }
 
-export function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: SubjectAttendanceCardProps) {
+function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: SubjectAttendanceCardProps) {
   const indexNumber = String(student.indexNumber);
   const row = getStudentRow(stats, indexNumber);
   const matrixRow = getStudentMatrix(matrix, indexNumber);

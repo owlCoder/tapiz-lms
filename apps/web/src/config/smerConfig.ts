@@ -1,5 +1,5 @@
 // Study-programme colour map and style helper used in enrollment panels.
-export const SMER_COLORS: Record<string, { bg: string; text: string }> = {
+const SMER_COLORS: Record<string, { bg: string; text: string }> = {
   PR: { bg: "bg-primary-100", text: "text-primary-700"  },
   SI: { bg: "bg-purple-100",  text: "text-purple-700"   },
   IE: { bg: "bg-emerald-100", text: "text-emerald-700"  },

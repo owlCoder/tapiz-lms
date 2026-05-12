@@ -69,7 +69,7 @@ export function DesktopSidebar({
           flexShrink: 0,
           background: "var(--color-ink-200)",
           borderRight: "1px solid var(--color-border)",
-          width: collapsed ? "56px" : "208px",
+          width: collapsed ? "56px" : "224px",
           transition: "width 0.2s ease",
         }}
       >
@@ -119,7 +119,7 @@ export function DesktopSidebar({
         </div>
 
         {/* Navigation */}
-        <nav style={{ padding: "8px 0", flex: 1, overflowY: "auto" }}>
+        <nav style={{ padding: "6px 0", flex: 1, overflowY: "auto" }}>
           {navItems.map((item, idx) => {
             const active = location.pathname === item.to;
             const code = NAV_CODES[item.to] ?? String(idx + 1).padStart(2, "0");
@@ -127,7 +127,7 @@ export function DesktopSidebar({
               <Fragment key={item.to}>
                 {item.sectionHeader && !collapsed && (
                   <div style={{
-                    padding: "10px 14px 4px",
+                    padding: "7px 12px 3px",
                     fontFamily: "var(--font-mono)",
                     fontSize: 9,
                     letterSpacing: "0.2em",
@@ -152,14 +152,14 @@ export function DesktopSidebar({
                   title={collapsed ? item.label : undefined}
                   style={{
                     display: "grid",
-                    gridTemplateColumns: collapsed ? "1fr" : "26px 1fr 8px",
+                    gridTemplateColumns: collapsed ? "1fr" : "22px 18px minmax(0, 1fr) 6px",
                     alignItems: "center",
-                    gap: collapsed ? 0 : 8,
-                    padding: collapsed ? "10px 0" : "9px 14px",
+                    gap: collapsed ? 0 : 7,
+                    padding: collapsed ? "9px 0" : "8px 12px",
                     justifyItems: collapsed ? "center" : "start",
                     background: active ? "var(--color-ink-300)" : "transparent",
                     borderLeft: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                    paddingLeft: active && !collapsed ? "calc(14px - 2px)" : collapsed ? 0 : 14,
+                    paddingLeft: active && !collapsed ? "calc(12px - 2px)" : collapsed ? 0 : 12,
                     color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
                     textDecoration: "none",
                     fontSize: 13,
@@ -194,7 +194,7 @@ export function DesktopSidebar({
                   }}>
                     {item.icon}
                   </span>
-                  {!collapsed && <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>}
+                  {!collapsed && <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>}
                   {!collapsed && active && (
                     <span style={{ width: 5, height: 5, background: "var(--color-signal-400)" }} />
                   )}

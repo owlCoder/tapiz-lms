@@ -57,6 +57,8 @@ export function SystemStatusCard() {
   const sysPct = health?.system.memory_usage_percent ?? 0;
   const cpuLoad = health?.system.cpu_load_avg[0] ?? 0;
   const dbOk = health?.database.status === "connected";
+  const panelClass = "p-3 border space-y-1.5";
+  const panelStyle = { background: "var(--color-ink-300)", borderColor: "var(--color-border-hi)" };
 
   return (
     <div
@@ -82,7 +84,7 @@ export function SystemStatusCard() {
         // ========== SKELETON LOADING STATE ==========
         <>
           {/* Status badge skeleton */}
-          <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-primary-200 bg-primary-50/5!">
+          <div className="flex items-center gap-2.5 px-3 py-2.5 border border-primary-200" style={panelStyle}>
             <Skeleton className="h-3.5 w-3.5 rounded-full" />
             <div className="flex-1">
               <Skeleton className="h-4 w-36 mb-1" />
@@ -93,7 +95,7 @@ export function SystemStatusCard() {
           {/* Grid of 6 info panels (2 columns, 3 rows) */}
           <div className="grid grid-cols-2 gap-2">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-2">
+              <div key={i} className="p-3 border space-y-2" style={panelStyle}>
                 <div className="flex items-center gap-1.5">
                   <Skeleton className="h-3 w-3 rounded-full" />
                   <Skeleton className="h-3 w-20" />
@@ -119,7 +121,10 @@ export function SystemStatusCard() {
       ) : (
         // ========== ACTUAL DATA STATE ==========
         <>
-          <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${ok ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-100"}`}>
+          <div className="flex items-center gap-2.5 px-3 py-2.5 border" style={{
+            background: ok ? "rgba(77, 214, 163, 0.08)" : "rgba(255, 122, 77, 0.08)",
+            borderColor: ok ? "rgba(77, 214, 163, 0.28)" : "rgba(255, 122, 77, 0.28)",
+          }}>
             {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
             <div className="flex-1">
               <p className={`text-xs font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}`}>
@@ -132,7 +137,7 @@ export function SystemStatusCard() {
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <Database size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Baza podataka</span>
@@ -151,7 +156,7 @@ export function SystemStatusCard() {
                 <p className="text-[10px] text-gray-600">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
               )}
             </div>
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <Clock size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Uptime</span>
@@ -160,7 +165,7 @@ export function SystemStatusCard() {
               <p className="text-[10px] text-gray-600">Node {health.node.version}</p>
               <p className="text-[10px] text-gray-600">{health.node.platform}/{health.node.arch}</p>
             </div>
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <HardDrive size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Heap memorija</span>
@@ -171,7 +176,7 @@ export function SystemStatusCard() {
               <p className="text-[10px] text-gray-600 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
               <p className="text-[10px] text-gray-600">RSS: {health.memory.rss_mb} MB</p>
             </div>
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <Cpu size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">CPU / Sistem</span>
@@ -184,7 +189,7 @@ export function SystemStatusCard() {
               </div>
               <p className="text-[10px] text-gray-600">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
             </div>
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <Server size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">API verzija</span>
@@ -197,7 +202,7 @@ export function SystemStatusCard() {
               </div>
               <p className="text-[10px] text-gray-600">{sysPct + 5} ms latencija</p>
             </div>
-            <div className="p-3 rounded-xl bg-primary-50/5! border border-primary-200 space-y-1.5">
+            <div className={panelClass} style={panelStyle}>
               <div className="flex items-center gap-1.5">
                 <Activity size={12} className="text-primary-500" />
                 <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Tapiz Infrastructure</span>

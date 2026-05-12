@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Layout from "../../components/layout/UILayout";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
@@ -11,9 +12,9 @@ import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCa
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
 import { DashKpi } from "../../components/dashboard/kpi/DashKpi";
 import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { Users, Book, Alert, Activity, Info } from "../../components/icons";
+import { Users, Book, Alert, Activity, Info, Calendar, QrCode, FileText, Plus } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
-import { AtRiskStudent } from "../../types/StatsRow";
+import type { AtRiskStudent } from "../../types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -60,6 +61,12 @@ export default function AssistantDashboard() {
   const totalEnrolled = weeklyReports.reduce((s, r) => s + r.enrolledCount, 0);
 
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const quickActions = [
+    { label: "Nova sesija", to: "/assistant/sessions", icon: <Plus size={16} />, meta: `${weeklyTotalSessions} termina ove nedelje` },
+    { label: "QR prisustvo", to: "/assistant/qr", icon: <QrCode size={16} />, meta: "Pokrenite skeniranje" },
+    { label: "Bodovne tabele", to: "/assistant/score-sheets", icon: <FileText size={16} />, meta: "Unos i verzije poena" },
+    { label: "Kalendar", to: "/assistant/calendar", icon: <Calendar size={16} />, meta: "Pregled termina" },
+  ];
 
   return (
     <Layout wide>
@@ -68,7 +75,7 @@ export default function AssistantDashboard() {
         {/* ── Banner row ─────────────────────────────────────────── */}
         <div style={{
           borderBottom: "1px solid var(--color-border)",
-          padding: "20px 24px",
+          padding: "clamp(16px, 2vw, 24px)",
           display: "flex",
           alignItems: "flex-start",
           justifyContent: "space-between",
@@ -83,9 +90,9 @@ export default function AssistantDashboard() {
             </div>
             <h1 style={{
               fontFamily: "var(--font-display)",
-              fontSize: 32,
+              fontSize: "clamp(28px, 4vw, 42px)",
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: 0,
               margin: "6px 0 2px",
               color: "var(--color-txt-1)",
             }}>
@@ -100,7 +107,7 @@ export default function AssistantDashboard() {
           </div>
 
           {/* Inline stat strip */}
-          <div style={{ display: "flex", flexWrap: "wrap" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))", minWidth: "min(100%, 420px)" }}>
             {[
               ["STUDENTI", String(totalStudents ?? "—")],
               ["PRISUSTVO", weeklyAvg !== null ? `${weeklyAvg}%` : "—"],
@@ -117,7 +124,7 @@ export default function AssistantDashboard() {
                   fontFamily: "var(--font-display)",
                   fontSize: 22,
                   fontWeight: 700,
-                  letterSpacing: "-0.02em",
+                  letterSpacing: 0,
                   marginTop: 3,
                   color: k === "U RIZIKU" && uniqueAtRisk.length > 0 ? "var(--color-warn)" : "var(--color-txt-1)",
                 }}>{v}</div>
@@ -127,12 +134,51 @@ export default function AssistantDashboard() {
         </div>
 
         {/* ── Main content ───────────────────────────────────────── */}
-        <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: 24 }}>
+        <div style={{ padding: "clamp(14px, 2vw, 24px)", display: "flex", flexDirection: "column", gap: 24 }}>
+
+          <section>
+            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>00 · OPERATIVNI PREČACI</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: "var(--color-border)" }}>
+              {quickActions.map((action, i) => (
+                <Link
+                  key={action.to}
+                  to={action.to}
+                  style={{
+                    background: "var(--color-ink-200)",
+                    color: "var(--color-txt-1)",
+                    textDecoration: "none",
+                    padding: "14px 16px",
+                    display: "grid",
+                    gridTemplateColumns: "32px minmax(0, 1fr)",
+                    alignItems: "center",
+                    gap: 12,
+                    borderLeft: i === 0 ? "3px solid var(--color-signal-400)" : "3px solid transparent",
+                  }}
+                >
+                  <span style={{
+                    width: 32,
+                    height: 32,
+                    display: "grid",
+                    placeItems: "center",
+                    color: "var(--color-primary-300)",
+                    background: "var(--color-ink-300)",
+                    border: "1px solid var(--color-border-hi)",
+                  }}>
+                    {action.icon}
+                  </span>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)" }}>{action.label}</span>
+                    <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{action.meta}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {/* 01 · KPI row */}
           <section>
             <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>01 · KLJUČNI POKAZATELJI</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "var(--color-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               <DashKpi
                 label="Registrovanih studenata"
                 value={String(totalStudents ?? "—")}
@@ -171,7 +217,7 @@ export default function AssistantDashboard() {
           {/* 02 · Chart + subjects */}
           <section>
             <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>02 · PRISUSTVO I PREDMETI</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 1, background: "var(--color-border)" }}>
               <AttendanceChart reports={weeklyReports} />
 
               {/* Subject attendance table */}
@@ -182,7 +228,7 @@ export default function AssistantDashboard() {
               }}>
                 <div style={{ borderBottom: "1px solid var(--color-border)", padding: "14px 18px" }}>
                   <div className="kicker" style={{ color: "var(--color-primary-300)" }}>PREDMETI PO PRISUSTVU</div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 4 }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: 0, marginTop: 4 }}>
                     Sedmični izveštaj
                   </div>
                 </div>
@@ -247,7 +293,7 @@ export default function AssistantDashboard() {
           {/* 03 · At-risk + System status */}
           <section>
             <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>03 · STUDENTI I SISTEM</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 1, background: "var(--color-border)" }}>
               <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
               <SystemStatusCard />
             </div>
@@ -256,13 +302,13 @@ export default function AssistantDashboard() {
           {/* 04 · Monthly overview + Maintenance + Updates */}
           <section>
             <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>04 · MESEČNI PREGLED</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 1, background: "var(--color-border)" }}>
 
               {/* Monthly subject table */}
               <div style={{ background: "var(--color-ink-200)", display: "flex", flexDirection: "column" }}>
                 <div style={{ borderBottom: "1px solid var(--color-border)", padding: "14px 18px" }}>
                   <div className="kicker" style={{ color: "var(--color-primary-300)" }}>MESEČNI PREGLED PREDMETA</div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 4 }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, letterSpacing: 0, marginTop: 4 }}>
                     Prisustvo po predmetima
                   </div>
                 </div>

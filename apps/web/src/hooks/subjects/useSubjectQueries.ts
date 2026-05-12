@@ -22,14 +22,6 @@ export function useInactiveSubjects() {
   });
 }
 
-export function useAllSubjects() {
-  return useQuery({
-    queryKey: qk.subjects(),
-    queryFn: () => subjectService.getAll().then((r) => r.data),
-    staleTime: 10 * 60 * 1000,
-  });
-}
-
 export function useEnrolledSubjects() {
   return useQuery({
     queryKey: qk.subjectsEnrolled(),

@@ -1,18 +1,6 @@
 // Generic section wrapper used inside settings panels.
 import { ChevronRight, Info } from "../../icons";
 
-export function SLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-[10.5px] font-semibold uppercase tracking-widest px-1 mb-1.5 mt-5 first:mt-0 text-gray-600">
-      {children}
-    </p>
-  );
-}
-
-export function SDivider() {
-  return <div className="my-2 h-px bg-gray-200" />;
-}
-
 export function SRow({
   icon,
   label,

@@ -1,5 +1,5 @@
 // Barrel re-exporting all domain query hooks and the query key factory.
-export { qk, studentScoreQk } from "./queryKeys";
+export { qk } from "./queryKeys";
 
 export {
   useStudents,
@@ -12,7 +12,6 @@ export {
 export {
   useMySubjects,
   useInactiveSubjects,
-  useAllSubjects,
   useEnrolledSubjects,
   useSubjectStudents,
   useSubjectAssistants,
@@ -40,23 +39,13 @@ export {
   useStudentSheetView,
 } from "./sheets/useSheetQueries";
 
-export type {
-  StudentSubjectWithSheets,
-  StudentSheetView,
-} from "./sheets/useSheetQueries";
+export type { StudentSubjectWithSheets } from "./sheets/useSheetQueries";
 
-export {
-  useForms,
-  useForm,
-  useFormResponses,
-  usePublicForm,
-} from "./forms/useFormQueries";
+export { useForms } from "./forms/useFormQueries";
 
 export {
   useNotifications,
   useUnreadCount,
 } from "./notifications/useNotificationQueries";
-
-export { useWeeklyReport, useMonthlyReport } from "./reports/useReportQueries";
 
 export { useAssistantProfile, useStudentProfile, useUpdateStudentProfile, useUpdateAssistantProfile } from "./profile/useProfileQueries";

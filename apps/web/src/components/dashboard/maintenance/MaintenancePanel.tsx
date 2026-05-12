@@ -69,7 +69,7 @@ export function MaintenancePanel({ userId }: { userId: number }) {
             {isActive && <div className="mt-19" />}
             <button
               onClick={stop}
-              className="w-full btn-danger justify-center! gap-2 py-3! rounded-xl!
+              className="w-full btn-danger justify-center gap-2 py-3
               transition-all duration-200"
             >
               <Ban size={16} />
@@ -87,14 +87,14 @@ export function MaintenancePanel({ userId }: { userId: number }) {
             <div className="flex gap-3">
               <button
                 onClick={() => { start(duration, userId); setConfirm(false); }}
-                className="flex-1 btn-primary justify-center! gap-2 py-2.5! rounded-xl!"
+                className="flex-1 btn-primary justify-center gap-2 py-2.5"
               >
                 <Check size={16} />
                 Potvrda
               </button>
               <button
                 onClick={() => setConfirm(false)}
-                className="flex-1 btn-secondary justify-center! gap-2 py-2.5! rounded-xl!"
+                className="flex-1 btn-secondary justify-center gap-2 py-2.5"
               >
                 <X size={16} />
 
@@ -130,7 +130,7 @@ export function MaintenancePanel({ userId }: { userId: number }) {
 
             <button
               onClick={() => setConfirm(true)}
-              className="w-full btn-primary justify-center! gap-2 py-3! rounded-xl!"
+              className="w-full btn-primary justify-center gap-2 py-3"
             >
               <Shield size={16} />
               Pokrenite režim održavanja

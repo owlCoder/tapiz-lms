@@ -55,7 +55,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       }}>
         <div>
           <div className="kicker" style={{ color: "var(--color-primary-300)" }}>03 · PRISUSTVO PO TERMINIMA</div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 4, color: "var(--color-txt-1)" }}>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: 0, marginTop: 4, color: "var(--color-txt-1)" }}>
             Sedmični grafik prisustva
           </div>
         </div>
@@ -111,7 +111,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
         ) : (
           <>
             {/* Bars */}
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 120, flex: 1 }}>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: "clamp(120px, 18vw, 168px)", flex: 1 }}>
               {filtered.map((s, i) => {
                 const isHighest = s.pct === Math.max(...filtered.map(x => x.pct));
                 const barH = Math.max(4, Math.round((s.pct / maxPct) * 104));

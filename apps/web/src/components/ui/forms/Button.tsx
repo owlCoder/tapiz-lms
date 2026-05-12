@@ -37,19 +37,19 @@ const variantClasses: Record<Variant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
   danger: "btn-danger",
-  ghost: "inline-flex items-center justify-center px-3 py-1.5 gap-1 text-sm font-medium text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
+  ghost: "inline-flex items-center justify-center px-3 py-1.5 gap-1 text-sm font-medium text-gray-500 border border-transparent hover:border-primary-300 hover:text-primary-600 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
 
-  success: "bg-primary-50 text-primary-700 border border-primary-300 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
-  warning: "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
-  info: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
+  success: "bg-primary-50 text-primary-700 border border-primary-300 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  warning: "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  info: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
 
-  "muted-primary": "bg-primary-300/70 text-primary-700 border border-primary-400/50 hover:bg-primary-400/50 hover:border-primary-400 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg shadow-sm",
+  "muted-primary": "bg-primary-300/70 text-primary-700 border border-primary-400/50 hover:bg-primary-400/50 hover:border-primary-400 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
 
-  "outline-primary": "bg-emerald-500/30 text-emerald-700/80 hover:bg-emerald-500/35 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled: cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg shadow-sm",
+  "outline-primary": "border border-primary-300 text-primary-600 hover:bg-primary-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
 
-  "outline-secondary": "border border-gray-300 text-gray-600 hover:bg-gray-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
-  "outline-danger": "border border-red-300 text-red-600 hover:bg-red-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
-  "outline-success": "border border-emerald-300 text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 rounded-lg",
+  "outline-secondary": "border border-gray-300 text-gray-600 hover:bg-gray-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  "outline-danger": "border border-red-300 text-red-600 hover:bg-red-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  "outline-success": "border border-emerald-300 text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
 
   link: "text-primary-600 hover:text-primary-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
 };

@@ -1,6 +1,6 @@
 import { SkeletonKpiCard } from "../../ui/skeleton/CardSkeletons";
 
-export function DashKpi({ label, value, sub, icon, delay = 0, loading = false }: {
+export function DashKpi({ label, value, sub, color, icon, delay = 0, loading = false }: {
   label: string;
   value: string | null;
   sub?: string;
@@ -20,6 +20,7 @@ export function DashKpi({ label, value, sub, icon, delay = 0, loading = false }:
         border: "1px solid var(--color-border)",
         borderLeft: "3px solid var(--color-primary-300)",
         padding: "16px 18px",
+        minHeight: 142,
         display: "flex",
         flexDirection: "column",
         gap: 4,
@@ -32,9 +33,9 @@ export function DashKpi({ label, value, sub, icon, delay = 0, loading = false }:
         fontFamily: "var(--font-display)",
         fontSize: 32,
         fontWeight: 700,
-        letterSpacing: "-0.03em",
+        letterSpacing: 0,
         lineHeight: 1,
-        color: "var(--color-txt-1)",
+        color: color === "text-warn" ? "var(--color-warn)" : color === "text-good" ? "var(--color-good)" : "var(--color-txt-1)",
         marginTop: 4,
       }}>{value}</div>
       {sub && (

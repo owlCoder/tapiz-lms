@@ -10,10 +10,10 @@ const REFRESH_THRESHOLD_SECONDS = 30 * 60;
 
 let refreshInFlight: Promise<string | null> | null = null;
 
-export const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register"] as const;
-export const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
+const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register"] as const;
+const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
 
-export const isAuthEndpoint = (url?: string) =>
+const isAuthEndpoint = (url?: string) =>
   AUTH_ENDPOINTS.some((e) => url?.includes(e));
 
 async function tryRefreshToken(): Promise<string | null> {

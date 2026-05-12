@@ -49,5 +49,3 @@ export function StatusBadge(props: StatusBadgeProps) {
     </span>
   );
 }
-
-export default StatusBadge;

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* stylelint-disable */
 @theme {
@@ -38,9 +37,9 @@
   --color-warn: #ff7a4d;
   --color-good: #4dd6a3;
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body:    'Inter Tight', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Aptos Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Aptos', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'Cascadia Mono', 'Consolas', ui-monospace, monospace;
 
   /* Kill all rounding */
   --radius-none: 0;
@@ -113,7 +112,7 @@
 
   html {
     font-family: var(--font-body);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
     background: var(--color-ink-100);
     color: var(--color-txt-1);
@@ -128,7 +127,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
 
   [class*="rounded"] { border-radius: 0 !important; }
@@ -280,10 +279,18 @@
     font-size: 0.875rem;
     color: var(--color-txt-1) !important;
     appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.25rem !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%235ee7ff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat;
-    background-position: right 0.5rem center;
-    background-size: 1.25rem;
+    background-repeat: no-repeat !important;
+    background-position: right 0.65rem center !important;
+    background-size: 1rem 1rem !important;
+    background-origin: padding-box !important;
+  }
+  select::-ms-expand { display: none; }
+  select option {
+    background: var(--color-ink-200);
+    color: var(--color-txt-1);
   }
   select:focus {
     outline: none;
@@ -465,6 +472,32 @@
 }
 .mobile-drawer-sheet {
   background: var(--color-ink-200) !important;
+}
+
+/* Landing page theme bridge */
+.landing-shell {
+  background: var(--color-ink-000) !important;
+  color: var(--color-txt-1);
+}
+.landing-shell section,
+.landing-shell footer {
+  background: var(--color-ink-000) !important;
+}
+.landing-shell [class*="border-white/"] {
+  border-color: var(--color-border) !important;
+}
+.landing-shell [class*="bg-white/"] {
+  background-color: rgba(17, 21, 30, 0.72) !important;
+}
+.landing-shell [class*="shadow"] {
+  box-shadow: none !important;
+}
+.landing-shell [class*="tracking-tight"],
+.landing-shell [class*="tracking-tighter"] {
+  letter-spacing: 0 !important;
+}
+.landing-shell .landing-accent {
+  color: var(--color-primary-300) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════

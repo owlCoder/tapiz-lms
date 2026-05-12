@@ -9,7 +9,7 @@ export function getPrimaryColor(shade: number): string {
 
 // Streak is computed per session-type so that sessions from other types
 // don't break the sequence when a student attends only some types.
-export function computeStreak(attendances: MyAttendance[], sessionTypeFilter?: string | null): number {
+function computeStreak(attendances: MyAttendance[], sessionTypeFilter?: string | null): number {
   if (!attendances.length) return 0;
   const filtered = sessionTypeFilter
     ? attendances.filter(a => a.session.sessionType === sessionTypeFilter)

@@ -7,7 +7,7 @@ import { Testimonials } from "../../components/landing/Testimonials";
 
 export default function LandingPage() {
   return (
-    <div className="bg-[#040c1e] min-h-screen text-white">
+    <div className="landing-shell min-h-screen">
       <style>{`
         html { scroll-behavior: smooth; }
         @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
