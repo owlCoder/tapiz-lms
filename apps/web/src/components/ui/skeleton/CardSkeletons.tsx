@@ -15,13 +15,13 @@ export function SkeletonSubjectCard() {
     <div className="card animate-pulse">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 flex-1">
-          <Skeleton className="h-5 w-14 rounded" />
+          <Skeleton className="h-5 w-14" />
           <Skeleton className="h-4 w-40" />
         </div>
         <div className="flex items-center gap-2">
-          <Skeleton className="h-5 w-16 rounded-full" />
-          <Skeleton className="h-7 w-7 rounded-lg" />
-          <Skeleton className="h-7 w-7 rounded-lg" />
+          <Skeleton className="h-5 w-16" />
+          <Skeleton className="h-7 w-7" />
+          <Skeleton className="h-7 w-7" />
         </div>
       </div>
     </div>
@@ -30,10 +30,21 @@ export function SkeletonSubjectCard() {
 
 export function SkeletonKpiCard({ delay = 0 }: { delay?: number }) {
   return (
-    <div className="card text-center py-5 animate-pulse" style={{ animationDelay: `${delay}ms` }}>
-      <Skeleton className="h-9 w-16 mx-auto mb-1 rounded-lg" />
-      <Skeleton className="h-3 w-20 mx-auto mb-2" />
-      <Skeleton className="h-2.5 w-24 mx-auto" />
+    <div
+      className="card animate-pulse"
+      style={{
+        animationDelay: `${delay}ms`,
+        minHeight: 142,
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        padding: "16px 18px",
+        borderLeft: "3px solid var(--color-border-hi)",
+      }}
+    >
+      <Skeleton className="h-2 w-24 mb-1" />
+      <Skeleton className="h-8 w-16" />
+      <Skeleton className="h-2 w-20 mt-1" />
     </div>
   );
 }
@@ -41,15 +52,19 @@ export function SkeletonKpiCard({ delay = 0 }: { delay?: number }) {
 export function SkeletonBanner() {
   return (
     <div
-      className="rounded-2xl p-5 shadow-sm overflow-hidden animate-pulse"
-      style={{ background: "linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-600) 100%)" }}
+      className="animate-pulse p-5 overflow-hidden"
+      style={{
+        background: "var(--color-ink-300)",
+        border: "1px solid var(--color-border)",
+        borderTop: "2px solid var(--color-border-hi)",
+      }}
     >
-      <Skeleton className="h-3 w-24 mb-2 opacity-40" />
-      <Skeleton className="h-6 w-48 mb-3 opacity-40" />
+      <Skeleton className="h-3 w-24 mb-2" />
+      <Skeleton className="h-6 w-48 mb-3" />
       <div className="flex gap-4">
-        <Skeleton className="h-4 w-28 opacity-40" />
-        <Skeleton className="h-4 w-24 opacity-40" />
-        <Skeleton className="h-4 w-20 opacity-40" />
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-4 w-20" />
       </div>
     </div>
   );

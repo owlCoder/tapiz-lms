@@ -1,4 +1,3 @@
-// Polymorphic button with primary/secondary/danger/ghost variants, loading state, and icon slot.
 import { ReactNode } from "react";
 
 type Variant =
@@ -33,25 +32,41 @@ interface ButtonProps {
   fullWidth?: boolean;
 }
 
+const TOKEN_BASE = "inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150";
+
 const variantClasses: Record<Variant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
   danger: "btn-danger",
-  ghost: "inline-flex items-center justify-center px-3 py-1.5 gap-1 text-sm font-medium text-gray-500 border border-transparent hover:border-primary-300 hover:text-primary-600 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
 
-  success: "bg-primary-50 text-primary-700 border border-primary-300 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
-  warning: "bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
-  info: "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100 hover:border-primary-300 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  ghost: `${TOKEN_BASE} px-3 py-1.5 text-sm font-medium border border-transparent
+    text-[var(--color-txt-3)] hover:border-[var(--color-primary-300)] hover:text-[var(--color-primary-300)]`,
 
-  "muted-primary": "bg-primary-300/70 text-primary-700 border border-primary-400/50 hover:bg-primary-400/50 hover:border-primary-400 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  success: `${TOKEN_BASE} border border-[var(--color-good)] text-[var(--color-good)]
+    bg-transparent hover:bg-[rgba(77,214,163,0.08)]`,
 
-  "outline-primary": "border border-primary-300 text-primary-600 hover:bg-primary-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  warning: `${TOKEN_BASE} border border-[var(--color-warn)] text-[var(--color-warn)]
+    bg-transparent hover:bg-[rgba(255,122,77,0.08)]`,
 
-  "outline-secondary": "border border-gray-300 text-gray-600 hover:bg-gray-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
-  "outline-danger": "border border-red-300 text-red-600 hover:bg-red-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
-  "outline-success": "border border-emerald-300 text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2",
+  info: `${TOKEN_BASE} border border-[var(--color-primary-300)] text-[var(--color-primary-300)]
+    bg-transparent hover:bg-[rgba(94,231,255,0.08)]`,
 
-  link: "text-primary-600 hover:text-primary-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
+  "muted-primary": `${TOKEN_BASE} border border-[var(--color-primary-300)] text-[var(--color-primary-300)]
+    bg-[rgba(94,231,255,0.06)] hover:bg-[rgba(94,231,255,0.12)]`,
+
+  "outline-primary": `${TOKEN_BASE} border border-[var(--color-primary-300)] text-[var(--color-primary-300)]
+    hover:bg-[rgba(94,231,255,0.08)]`,
+
+  "outline-secondary": `${TOKEN_BASE} border border-[var(--color-border-hi)] text-[var(--color-txt-2)]
+    hover:border-[var(--color-txt-2)] hover:text-[var(--color-txt-1)]`,
+
+  "outline-danger": `${TOKEN_BASE} border border-[var(--color-warn)] text-[var(--color-warn)]
+    hover:bg-[rgba(255,122,77,0.08)]`,
+
+  "outline-success": `${TOKEN_BASE} border border-[var(--color-good)] text-[var(--color-good)]
+    hover:bg-[rgba(77,214,163,0.08)]`,
+
+  link: "text-[var(--color-primary-300)] hover:text-[var(--color-primary-400)] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -93,7 +108,9 @@ export function Button({
         className,
       ].filter(Boolean).join(" ")}
     >
-      {loading ? <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0" /> : <span>{icon}</span>}
+      {loading
+        ? <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent animate-spin shrink-0" />
+        : <span>{icon}</span>}
       {children}
       {!loading && iconRight}
     </button>

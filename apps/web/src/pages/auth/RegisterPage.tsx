@@ -239,7 +239,7 @@ export default function RegisterPage() {
       </div>
 
       {/* ── Right form panel ─────────────────────────────────── */}
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", background: "var(--color-ink-100)", borderLeft: "1px solid var(--color-border)" }}>
+      <div className="lg:border-l lg:border-border" style={{ flex: 1, display: "flex", flexDirection: "column", background: "var(--color-ink-100)" }}>
         {/* Progress bar */}
         <div style={{ height: 2, background: "var(--color-ink-400)", flexShrink: 0 }}>
           <div style={{ height: 2, width: `${progressPct}%`, background: "var(--color-primary-300)", transition: "width 0.4s ease" }} />

@@ -1,20 +1,44 @@
 interface LogoMarkProps {
   size?: number;
   className?: string;
-  bgClassName?: string;  // Tailwind classes for the background rect (use fill-*)
-  bgFill?: string;       // fallback for plain colors
+  bgClassName?: string;
+  bgFill?: string;
   bgOpacity?: number;
 }
 
-export const LogoMark = ({
-  size = 28,
-  className
-}: LogoMarkProps) => (
-  <svg width={size} height={size} className={className} viewBox="0 0 32 32" fill="none">
-    <rect width="32" height="32" rx="8" fill="#185FA5" />
-    <rect x="7" y="7" width="8" height="8" rx="2" fill="white" opacity="0.9" />
-    <rect x="17" y="7" width="8" height="8" rx="2" fill="white" opacity="0.5" />
-    <rect x="7" y="17" width="8" height="8" rx="2" fill="white" opacity="0.5" />
-    <rect x="17" y="17" width="8" height="8" rx="2" fill="#85B7EB" />
-  </svg>
-);
+// Brutalist square logo: cyan block + dark T + lime hard-shadow offset
+export const LogoMark = ({ size = 28, className }: LogoMarkProps) => {
+  const s = size;
+  const offset = Math.round(s * 0.12); // lime offset ~12% of size
+  const innerSize = s - offset;
+  return (
+    <svg
+      width={s}
+      height={s}
+      className={className}
+      viewBox={`0 0 ${s} ${s}`}
+      fill="none"
+    >
+      {/* Lime hard-shadow */}
+      <rect x={offset} y={offset} width={innerSize} height={innerSize} fill="#d4ff3a" />
+      {/* Cyan main block */}
+      <rect x={0} y={0} width={innerSize} height={innerSize} fill="#5ee7ff" />
+      {/* T — horizontal bar */}
+      <rect
+        x={Math.round(innerSize * 0.18)}
+        y={Math.round(innerSize * 0.24)}
+        width={Math.round(innerSize * 0.64)}
+        height={Math.round(innerSize * 0.14)}
+        fill="#06080c"
+      />
+      {/* T — vertical bar */}
+      <rect
+        x={Math.round(innerSize * 0.43)}
+        y={Math.round(innerSize * 0.24)}
+        width={Math.round(innerSize * 0.14)}
+        height={Math.round(innerSize * 0.54)}
+        fill="#06080c"
+      />
+    </svg>
+  );
+};

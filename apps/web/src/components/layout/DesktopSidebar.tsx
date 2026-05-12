@@ -220,13 +220,13 @@ export function DesktopSidebar({
                 <div style={{
                   width: 28,
                   height: 28,
-                  background: "var(--color-ink-400)",
+                  background: "var(--color-primary-300)",
                   display: "grid",
                   placeItems: "center",
                   fontFamily: "var(--font-display)",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   fontSize: 11,
-                  color: "var(--color-txt-1)",
+                  color: "#06080c",
                   flexShrink: 0,
                 }}>
                   {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
@@ -265,13 +265,13 @@ export function DesktopSidebar({
               <div style={{
                 width: 28,
                 height: 28,
-                background: "var(--color-ink-400)",
+                background: "var(--color-primary-300)",
                 display: "grid",
                 placeItems: "center",
                 fontFamily: "var(--font-display)",
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: 11,
-                color: "var(--color-txt-1)",
+                color: "#06080c",
               }}>
                 {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
               </div>

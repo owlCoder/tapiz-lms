@@ -29,6 +29,21 @@ function formatUptime(sec: number) {
   return `${m}m ${s}s`;
 }
 
+const PANEL_STYLE = {
+  background: "var(--color-ink-300)",
+  border: "1px solid var(--color-border-hi)",
+  padding: "10px 12px",
+};
+
+function MetricBar({ pct, ok }: { pct: number; ok: boolean }) {
+  const color = !ok || pct > 80 ? "var(--color-warn)" : pct > 60 ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  return (
+    <div style={{ height: 2, background: "var(--color-ink-500)", position: "relative", marginTop: 4 }}>
+      <div style={{ position: "absolute", inset: 0, width: `${pct}%`, background: color, transition: "width 0.5s ease" }} />
+    </div>
+  );
+}
+
 export function SystemStatusCard() {
   const [health, setHealth] = useState<HealthData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -46,10 +61,7 @@ export function SystemStatusCard() {
   useEffect(() => {
     const timer = setTimeout(() => fetchHealth(), 0);
     const id = setInterval(fetchHealth, 120_000);
-    return () => {
-      clearTimeout(timer);
-      clearInterval(id);
-    };
+    return () => { clearTimeout(timer); clearInterval(id); };
   }, []);
 
   const ok = health?.status === "healthy";
@@ -57,164 +69,149 @@ export function SystemStatusCard() {
   const sysPct = health?.system.memory_usage_percent ?? 0;
   const cpuLoad = health?.system.cpu_load_avg[0] ?? 0;
   const dbOk = health?.database.status === "connected";
-  const panelClass = "p-3 border space-y-1.5";
-  const panelStyle = { background: "var(--color-ink-300)", borderColor: "var(--color-border-hi)" };
 
   return (
     <div
-      className="card space-y-4"
-      style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}
+      style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", padding: "18px", display: "flex", flexDirection: "column", gap: 14, animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}
     >
-      {/* Header with icon, title, and subtitle */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-          <Activity size={18} className="text-primary-600" />
+      {/* Header */}
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ width: 32, height: 32, background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)", display: "grid", placeItems: "center", color: "var(--color-primary-300)", flexShrink: 0 }}>
+          <Activity size={16} />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">
-            Status sistema
-          </h3>
-          <p className="text-xs text-primary-600 mt-0.5">
-            Pregled statusa Tapiz mikroservisa i cloud infrastrukture
-          </p>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-txt-1)" }}>Status sistema</div>
+          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi · infrastruktura</div>
         </div>
       </div>
 
       {isLoading ? (
-        // ========== SKELETON LOADING STATE ==========
         <>
-          {/* Status badge skeleton */}
-          <div className="flex items-center gap-2.5 px-3 py-2.5 border border-primary-200" style={panelStyle}>
-            <Skeleton className="h-3.5 w-3.5 rounded-full" />
-            <div className="flex-1">
-              <Skeleton className="h-4 w-36 mb-1" />
-              <Skeleton className="h-3 w-48" />
-            </div>
-          </div>
-
-          {/* Grid of 6 info panels (2 columns, 3 rows) */}
-          <div className="grid grid-cols-2 gap-2">
+          <Skeleton className="h-8 w-full" />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="p-3 border space-y-2" style={panelStyle}>
-                <div className="flex items-center gap-1.5">
-                  <Skeleton className="h-3 w-3 rounded-full" />
-                  <Skeleton className="h-3 w-20" />
-                </div>
-                <Skeleton className="h-4 w-16" />
-                <Skeleton className="h-1.5 w-full rounded-full" />
-                <Skeleton className="h-3 w-24" />
+              <div key={i} style={PANEL_STYLE}>
+                <Skeleton className="h-3 w-20 mb-2" />
+                <Skeleton className="h-4 w-16 mb-1" />
+                <Skeleton className="h-1.5 w-full" />
               </div>
             ))}
           </div>
         </>
       ) : health === null ? (
-        <div className="flex items-center gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
-          <Alert size={18} className="text-red-600 shrink-0" />
-          <div>
-            <p className="text-xs font-semibold text-red-700">Server nije dostupan</p>
-            <p className="text-[10px] text-red-500 mt-0.5">Proverite internet konekciju</p>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "rgba(255,122,77,.08)", border: "1px solid rgba(255,122,77,.25)", borderLeft: "3px solid var(--color-warn)" }}>
+          <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warn)" }}>Server nije dostupan</div>
+            <div className="kicker" style={{ marginTop: 2 }}>Proverite internet konekciju</div>
           </div>
-          <button onClick={fetchHealth} className="ml-auto text-xs text-red-600 hover:underline shrink-0">
-            Pokušajte ponovo
+          <button onClick={fetchHealth} style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer" }}>
+            POKUŠAJ PONOVO
           </button>
         </div>
       ) : (
-        // ========== ACTUAL DATA STATE ==========
         <>
-          <div className="flex items-center gap-2.5 px-3 py-2.5 border" style={{
-            background: ok ? "rgba(77, 214, 163, 0.08)" : "rgba(255, 122, 77, 0.08)",
-            borderColor: ok ? "rgba(77, 214, 163, 0.28)" : "rgba(255, 122, 77, 0.28)",
+          <div style={{
+            display: "flex", alignItems: "center", gap: 10, padding: "10px 12px",
+            background: ok ? "rgba(77,214,163,.08)" : "rgba(255,122,77,.08)",
+            border: `1px solid ${ok ? "rgba(77,214,163,.28)" : "rgba(255,122,77,.28)"}`,
+            borderLeft: `3px solid ${ok ? "var(--color-good)" : "var(--color-warn)"}`,
           }}>
-            {ok ? <CheckCircle size={14} className="text-emerald-600" /> : <Alert size={14} className="text-amber-600" />}
-            <div className="flex-1">
-              <p className={`text-xs font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}`}>
+            {ok
+              ? <CheckCircle size={14} style={{ color: "var(--color-good)", flexShrink: 0 }} />
+              : <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />}
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: ok ? "var(--color-good)" : "var(--color-warn)" }}>
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
-              </p>
-              <p className="text-[10px] text-emerald-600 mt-0.5">
-                {health.service} · {health.environment} · v{health.version} · Podaci ažurirani u {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
-              </p>
+              </div>
+              <div className="kicker" style={{ marginTop: 2 }}>
+                {health.service} · {health.environment} · v{health.version} · {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <Database size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Baza podataka</span>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            {/* DB */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Database size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">Baza podataka</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
-                <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ width: 6, height: 6, background: dbOk ? "var(--color-good)" : "var(--color-warn)", flexShrink: 0 }} />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: dbOk ? "var(--color-good)" : "var(--color-warn)" }}>
                   {dbOk ? "Povezano" : health.database.status}
-                </p>
+                </span>
               </div>
-              <p className="text-[10px] text-gray-600">PostgreSQL v17.9</p>
+              <div className="kicker" style={{ marginTop: 4 }}>PostgreSQL v17.9</div>
               {health.database.latency_ms !== null && (
-                <p className="text-[10px] text-gray-600 font-mono">{health.database.latency_ms} ms latencija</p>
+                <div className="kicker" style={{ marginTop: 2, fontFamily: "var(--font-mono)" }}>{health.database.latency_ms} ms</div>
               )}
               {health.database.pool.total > 0 && (
-                <p className="text-[10px] text-gray-600">Pool: {health.database.pool.active}/{health.database.pool.total} aktivnih</p>
+                <div className="kicker" style={{ marginTop: 2 }}>Pool: {health.database.pool.active}/{health.database.pool.total}</div>
               )}
             </div>
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <Clock size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Uptime</span>
+
+            {/* Uptime */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Clock size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">Uptime</span>
               </div>
-              <p className="text-xs font-semibold text-gray-700 font-mono">{formatUptime(health.uptime)}</p>
-              <p className="text-[10px] text-gray-600">Node {health.node.version}</p>
-              <p className="text-[10px] text-gray-600">{health.node.platform}/{health.node.arch}</p>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, color: "var(--color-txt-1)" }}>{formatUptime(health.uptime)}</div>
+              <div className="kicker" style={{ marginTop: 4 }}>Node {health.node.version}</div>
+              <div className="kicker" style={{ marginTop: 2 }}>{health.node.platform}/{health.node.arch}</div>
             </div>
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <HardDrive size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Heap memorija</span>
+
+            {/* Heap */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <HardDrive size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">Heap memorija</span>
               </div>
-              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
-                <div className={`h-full rounded-full transition-all duration-500 ${memPct > 80 ? "bg-red-500/70" : memPct > 60 ? "bg-amber-400" : "bg-primary-400"}`} style={{ width: `${memPct}%` }} />
-              </div>
-              <p className="text-[10px] text-gray-600 font-mono">{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</p>
-              <p className="text-[10px] text-gray-600">RSS: {health.memory.rss_mb} MB</p>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-2)" }}>{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</div>
+              <MetricBar pct={memPct} ok={ok} />
+              <div className="kicker" style={{ marginTop: 4 }}>RSS: {health.memory.rss_mb} MB</div>
             </div>
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <Cpu size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">CPU / Sistem</span>
+
+            {/* CPU */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Cpu size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">CPU / Sistem</span>
               </div>
-              <p className={`text-xs font-semibold font-mono ${cpuLoad > 2 ? "text-red-600" : cpuLoad > 1 ? "text-amber-600" : "text-primary-600"}`}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, color: cpuLoad > 2 ? "var(--color-warn)" : cpuLoad > 1 ? "var(--color-signal-400)" : "var(--color-primary-300)" }}>
                 {cpuLoad.toFixed(2)} load (1m)
-              </p>
-              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
-                <div className={`h-full rounded-full transition-all duration-500 ${sysPct > 80 ? "bg-red-500/70" : sysPct > 60 ? "bg-amber-400" : "bg-primary-400"}`} style={{ width: `${sysPct}%` }} />
               </div>
-              <p className="text-[10px] text-gray-600">Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</p>
+              <MetricBar pct={Math.min(sysPct, 100)} ok={ok} />
+              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</div>
             </div>
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <Server size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">API verzija</span>
+
+            {/* API */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Server size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">API verzija</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
-                <p className={`text-xs font-semibold ${dbOk ? "text-primary-700" : "text-red-600"}`}>
-                  {dbOk ? "Povezano" : health.database.status}
-                </p>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ width: 6, height: 6, background: dbOk ? "var(--color-good)" : "var(--color-warn)", flexShrink: 0 }} />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: "var(--color-txt-1)" }}>v{health.version}</span>
               </div>
-              <p className="text-[10px] text-gray-600">{sysPct + 5} ms latencija</p>
+              <div className="kicker" style={{ marginTop: 4 }}>{sysPct + 5} ms latencija</div>
             </div>
-            <div className={panelClass} style={panelStyle}>
-              <div className="flex items-center gap-1.5">
-                <Activity size={12} className="text-primary-500" />
-                <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wide">Tapiz Infrastructure</span>
+
+            {/* Infra */}
+            <div style={PANEL_STYLE}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Activity size={11} style={{ color: "var(--color-primary-300)" }} />
+                <span className="kicker">Tapiz Infrastructure</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 mt-0.5 rounded-full shrink-0 ${dbOk ? "bg-primary-600" : "bg-red-500/70"}`} />
-                <p className={`text-xs font-semibold text-gray-700`}>
-                  Povezano
-                </p>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ width: 6, height: 6, background: "var(--color-good)", flexShrink: 0 }} className="tz-pulse" />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: "var(--color-good)" }}>Operativno</span>
               </div>
               {health.database.latency_ms !== null && (
-                <p className="text-[10px] text-primary-500 font-mono">{health.database.latency_ms} ms latencija</p>
+                <div className="kicker" style={{ marginTop: 4, fontFamily: "var(--font-mono)" }}>{health.database.latency_ms} ms latencija</div>
               )}
             </div>
           </div>

@@ -12,7 +12,7 @@ import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCa
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
 import { DashKpi } from "../../components/dashboard/kpi/DashKpi";
 import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { Users, Book, Alert, Activity, Info, Calendar, QrCode, FileText, Plus } from "../../components/icons";
+import { Users, Book, Alert, Activity, Info, Calendar, QrCode, FileText, Plus, Clock, BarChart } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
 import type { AtRiskStudent } from "../../types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
@@ -23,6 +23,13 @@ const DAY_SR = ["Nedelja","Ponedeljak","Utorak","Sreda","Četvrtak","Petak","Sub
 
 function formatDateSr(d: Date) {
   return `${DAY_SR[d.getDay()].toUpperCase()} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+}
+
+function greeting(d: Date) {
+  const h = d.getHours();
+  if (h >= 6 && h < 12) return "Dobro jutro";
+  if (h >= 12 && h < 20) return "Dobar dan";
+  return "Dobro veče";
 }
 
 export default function AssistantDashboard() {
@@ -96,7 +103,7 @@ export default function AssistantDashboard() {
               margin: "6px 0 2px",
               color: "var(--color-txt-1)",
             }}>
-              Dobro jutro,{" "}
+              {greeting(now)},{" "}
               <span style={{ color: "var(--color-primary-300)" }}>
                 {profile?.firstName ?? user?.firstName ?? "asistent"}
               </span>.
@@ -210,6 +217,22 @@ export default function AssistantDashboard() {
                 color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
                 icon={<Alert size={18} />}
                 delay={180}
+              />
+              <DashKpi
+                label="Termina ove nedelje"
+                value={String(weeklyTotalSessions)}
+                sub={activeSubjCount !== null ? `${activeSubjCount} aktivnih predmeta` : undefined}
+                color="text-primary-300"
+                icon={<Clock size={18} />}
+                delay={240}
+              />
+              <DashKpi
+                label="Mesečni prosek prisustva"
+                value={monthlyAvg !== null ? `${monthlyAvg}%` : "—"}
+                sub={monthlyReports.length > 0 ? `${monthlyReports.length} predmeta` : undefined}
+                color={monthlyAvg !== null ? (monthlyAvg >= 80 ? "text-good" : "text-warn") : "text-txt-3"}
+                icon={<BarChart size={18} />}
+                delay={300}
               />
             </div>
           </section>
