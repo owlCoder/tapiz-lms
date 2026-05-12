@@ -80,7 +80,7 @@ export default function AssistantDashboard() {
       <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
 
         {/* ── Banner row ─────────────────────────────────────────── */}
-        <div style={{
+        <div className="border-b-0! border-t-2 border-primary-300" style={{
           borderBottom: "1px solid var(--color-border)",
           padding: "clamp(16px, 2vw, 24px)",
           display: "flex",
@@ -141,10 +141,10 @@ export default function AssistantDashboard() {
         </div>
 
         {/* ── Main content ───────────────────────────────────────── */}
-        <div style={{ padding: "clamp(14px, 2vw, 24px)", display: "flex", flexDirection: "column", gap: 24 }}>
+        <div className="py-8 px-2 lg:px-0" style={{  display: "flex", flexDirection: "column", gap: 24 }}>
 
           <section>
-            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>00 · OPERATIVNI PREČACI</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>00 · OPERATIVNE PREČICE</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               {quickActions.map((action, i) => (
                 <Link

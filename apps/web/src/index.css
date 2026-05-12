@@ -467,11 +467,8 @@
    MOBILE NAV
    ════════════════════════════════════════════════════════════════ */
 .mobile-nav-bar {
-  background: rgba(12,15,22,0.95) !important;
+  background: rgba(12,15,22,0.35) !important;
   border-top-color: var(--color-border) !important;
-}
-.mobile-drawer-sheet {
-  background: var(--color-ink-200) !important;
 }
 
 /* Landing page theme bridge */

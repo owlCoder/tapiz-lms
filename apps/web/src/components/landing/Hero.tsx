@@ -32,39 +32,43 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-28 pb-16 px-6 md:px-8">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "var(--color-ink-000)" }} />
+      <div className="absolute inset-0 pointer-events-none bg-ink-000" />
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none bg-grid opacity-75"
         style={{
           backgroundImage: "linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
-          opacity: 0.75,
         }}
       />
       <div className="absolute inset-x-0 top-0 h-px bg-primary-300/70" />
-      <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "var(--color-border)" }} />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
 
-      <div className="absolute right-[-80px] bottom-[-36px] hidden lg:block w-[58vw] max-w-[780px] opacity-85 pointer-events-none" style={{ transform: "perspective(1200px) rotateY(-8deg) rotateX(2deg)" }}>
+      <div
+        className="absolute -right-20 -bottom-9 hidden lg:block w-[58vw] max-w-195 opacity-85 pointer-events-none"
+        style={{ transform: "perspective(1200px) rotateY(-8deg) rotateX(2deg)" }}
+      >
         <DashboardMockup />
       </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <div className="max-w-2xl flex flex-col items-start text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 bg-[rgba(94,231,255,0.08)] border border-[rgba(94,231,255,0.24)] animate-fade-up">
-            <span className="px-2 py-0.5 text-[9px] font-bold bg-[rgba(212,255,58,0.18)] text-[var(--color-signal-400)]">NOVO</span>
+            <span className="px-2 py-0.5 text-[9px] font-bold bg-[rgba(212,255,58,0.18)] text-signal-400">
+              NOVO
+            </span>
             <span className="text-[11px] text-white/60">Analitika i tabele · napredne statistike</span>
           </div>
 
-          <h1 className="text-[clamp(2.5rem,6vw,5.8rem)] font-black leading-[0.96] text-white mb-5 animate-fade-up" style={{ animationDelay: "0.08s", letterSpacing: 0 }}>
-            TAPIZ<br />
-            <span style={{ color: "var(--color-primary-300)" }}>akademska evidencija</span>
+          <h1 className="text-[clamp(2.5rem,6vw,5.8rem)] font-black leading-[0.96] text-white mb-5 animate-fade-up [animation-delay:80ms] tracking-normal">
+            Digitalna<br />
+            <span className="text-primary-300">akademska evidencija</span>
           </h1>
 
-          <p className="text-base md:text-lg leading-relaxed text-white/58 max-w-xl mb-8 animate-fade-up" style={{ animationDelay: "0.16s" }}>
+          <p className="text-base md:text-lg leading-relaxed text-white/58 max-w-xl mb-8 animate-fade-up [animation-delay:160ms]">
             QR prisustvo, bodovne tabele, izostanci, kalendar i analitika u jednom radnom prostoru za asistente i studente.
           </p>
 
-          <div className="flex flex-wrap gap-2.5 mb-6 animate-fade-up" style={{ animationDelay: "0.24s" }}>
+          <div className="flex flex-wrap gap-2.5 mb-6 animate-fade-up [animation-delay:240ms]">
             {!isLoading && (
               isAuthenticated ? (
                 <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary gap-2 text-sm">
@@ -83,12 +87,12 @@ export function Hero() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-8 animate-fade-up" style={{ animationDelay: "0.32s" }}>
+          <div className="flex flex-wrap gap-3 mb-8 animate-fade-up [animation-delay:320ms]">
             <AppStoreButton store="apple" />
             <AppStoreButton store="google" />
           </div>
 
-          <div className="flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: "0.38s" }}>
+          <div className="flex flex-wrap gap-4 animate-fade-up [animation-delay:380ms]">
             {["QR skeniranje", "Bodovne tabele", "2FA sigurnost", "Analitika"].map((chip) => (
               <span key={chip} className="flex items-center gap-1.5 text-[11px] text-white/40">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -99,7 +103,7 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mt-10 lg:hidden w-full max-w-xl animate-fade-up" style={{ animationDelay: "0.2s" }}>
+          <div className="mt-10 lg:hidden w-full max-w-xl animate-fade-up animate-delay-200">
             <DashboardMockup />
           </div>
         </div>

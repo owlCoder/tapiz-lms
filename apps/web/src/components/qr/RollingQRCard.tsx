@@ -4,6 +4,7 @@ import type { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
 import type { SessionType } from "../../models/sessions/Session";
 import { Ban, Shield, Info, ArrowRight } from "../icons";
 import { Button } from "../ui/forms/Button";
+import { Spinner } from "../ui/feedback/Spinner";
 
 const ROLL_INTERVAL_MS = 30_000;  // rotate token every 30 s
 const PREFETCH_MS = 3_000;  // start preparing new token 3 s before rotation
@@ -215,15 +216,15 @@ export const RollingQRCard = memo(function RollingQRCard({
         {/* QR Code container */}
         <div ref={wrapperRef} className="relative flex justify-center">
           {rotating && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/90 rounded-2xl z-10 backdrop-blur-sm">
-              <span className="w-10 h-10 rounded-full border-3 border-primary-600 border-t-transparent animate-spin" />
+            <div className="absolute inset-0 flex items-center justify-center z-10 backdrop-blur-sm">
+              <Spinner size="w-8 h-8" color="text-primary-500"/>
             </div>
           )}
-          <div className="relative p-2 bg-white rounded-2xl shadow-md">
+          <div className="relative p-2 bg-white shadow-md">
             <img
               src={current.qrDataUrl}
               alt="QR kod"
-              className={`w-56 h-56 sm:w-64 sm:h-64 mx-auto transition-opacity rounded-xl duration-300 ${rotating ? "opacity-30" : "opacity-100"}`}
+              className={`w-56 h-56 sm:w-64 sm:h-64 mx-auto transition-opacity duration-300 ${rotating ? "opacity-30" : "opacity-100"}`}
             />
           </div>
         </div>

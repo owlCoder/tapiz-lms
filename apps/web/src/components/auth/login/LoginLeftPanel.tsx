@@ -1,133 +1,145 @@
-// Grid Brutalism auth left panel — dark grid bg, big display headline, stat block
-import { } from "react";
+import { LogoMark } from "../../icons";
+
+declare const __APP_VERSION__: string;
+const APP_VERSION = __APP_VERSION__;
 
 export default function LoginLeftPanel() {
   return (
     <div
-      className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden auth-panel-bg"
-      style={{
-        borderRight: "1px solid var(--color-border)",
-        background: "var(--color-ink-200)",
-        backgroundImage:
-          "linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)",
-        backgroundSize: "24px 24px",
-      }}
+      className={`
+        hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
+        bg-ink-200 
+        bg-[linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)]
+        bg-size-[24px_24px]
+        border-r border-border
+      `}
     >
       {/* Cyan top stripe */}
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "var(--color-primary-300)" }} />
+      <div className="absolute top-0 left-0 right-0 h-0.75 bg-primary-300" />
 
       {/* Brand */}
-      <div
-        className="relative z-10 flex items-center gap-3"
-        style={{ padding: "32px 40px", animation: "var(--animate-fade-in-down)" }}
-      >
-        <div style={{
-          width: 44,
-          height: 44,
-          background: "var(--color-primary-300)",
-          display: "grid",
-          placeItems: "center",
-          color: "#000",
-          fontFamily: "var(--font-display)",
-          fontWeight: 700,
-          fontSize: 24,
-          boxShadow: "4px 4px 0 0 var(--color-signal-400)",
-          flexShrink: 0,
-        }}>T</div>
+      <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
+        <LogoMark size={50} className="bg-primary-900" />
         <div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em", color: "var(--color-txt-1)" }}>TAPIZ</div>
-          <div className="kicker" style={{ marginTop: 2 }}>academic operations · v2.6</div>
+          <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
+            TAPIZ
+          </div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
+            RELEASE · v{APP_VERSION}
+          </div>
         </div>
       </div>
 
       {/* Center pitch */}
       <div
-        className="relative z-10 flex-1 flex flex-col justify-center"
-        style={{ padding: "0 40px 24px", animation: "var(--animate-scale-in)", animationDelay: "100ms" }}
+        className="
+          relative z-10 flex-1 flex flex-col justify-center
+          py-0 px-10 pb-6 animate-scale-in animate-delay-100
+        "
       >
-        <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 16 }}>// WELCOME BACK</div>
-        <h1 style={{
-          fontFamily: "var(--font-display)",
-          fontSize: 52,
-          fontWeight: 600,
-          letterSpacing: "-0.04em",
-          lineHeight: 1.0,
-          margin: "0 0 16px",
-          color: "var(--color-txt-1)",
-        }}>
-          Prisustvo.<br/>
-          Bodovi.<br/>
-          <span style={{ color: "var(--color-primary-300)" }}>Sve na jednom</span><br/>
+        <div className="text-[11px] font-mono uppercase tracking-wider text-primary-300 mb-4">
+          // WELCOME BACK
+        </div>
+        <h1
+          className="
+            font-display text-[52px] font-semibold tracking-tighter leading-none m-0 mb-4
+            text-txt-1
+          "
+        >
+          Prisustvo.<br />
+          Bodovi.<br />
+          <span className="text-primary-300">Sve na jednom</span>
+          <br />
           mestu.
         </h1>
-        <p style={{ color: "var(--color-txt-2)", fontSize: 14, maxWidth: 380, lineHeight: 1.6, marginBottom: 32 }}>
+        <p className="text-txt-2 text-sm max-w-95 leading-relaxed mb-8">
           QR sken za 2 sekunde, automatsko bodovanje, kalendar svih sesija — od asistenta do dekanata.
         </p>
 
         {/* Stat block */}
-        <div style={{
-          border: "1px solid var(--color-border-hi)",
-          background: "var(--color-ink-300)",
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          maxWidth: 460,
-        }}>
-          {[["ETF · 248 grupa","142 sesija/dan"],["FON · 91 grupa","58 sesija/dan"],["PMF · 67 grupa","34 sesija/dan"]].map(([a,b],i)=>(
-            <div key={i} style={{ padding: "14px 16px", borderLeft: i > 0 ? "1px solid var(--color-border)" : "none" }}>
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 13, color: "var(--color-txt-1)" }}>{a}</div>
-              <div className="kicker" style={{ marginTop: 4 }}>{b}</div>
+        <div
+          className="
+            border border-border-hi bg-ink-300
+            grid grid-cols-3 max-w-115
+          "
+        >
+          {[
+            ["ETF · 248 grupa", "142 sesija/dan"],
+            ["FON · 91 grupa", "58 sesija/dan"],
+            ["PMF · 67 grupa", "34 sesija/dan"],
+          ].map(([a, b], i) => (
+            <div
+              key={i}
+              className={`
+                p-[14px_16px]
+                ${i > 0 ? "border-l border-border" : ""}
+              `}
+            >
+              <div className="font-display font-semibold text-[13px] text-txt-1">
+                {a}
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-1">
+                {b}
+              </div>
             </div>
           ))}
         </div>
 
         {/* Feature chips */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 20 }}>
-          {["QR skeniranje","Bodovne tabele","Statistike","2FA sigurnost","Centralizovani pristup"].map((f,i)=>(
-            <span key={i} style={{
-              padding: "4px 10px",
-              border: "1px solid var(--color-border-hi)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--color-txt-3)",
-              background: "var(--color-ink-300)",
-            }}>{f}</span>
+        <div className="flex flex-wrap gap-1.5 mt-5">
+          {[
+            "QR skeniranje",
+            "Bodovne tabele",
+            "Statistike",
+            "2FA sigurnost",
+            "Centralizovani pristup",
+          ].map((f, i) => (
+            <span
+              key={i}
+              className="
+                py-1 px-2.5 border border-border-hi 
+                font-mono text-[10px] tracking-widest uppercase
+                text-txt-3 bg-ink-300
+              "
+            >
+              {f}
+            </span>
           ))}
         </div>
       </div>
 
       {/* Footer */}
       <div
-        className="relative z-10"
-        style={{
-          padding: "16px 40px",
-          borderTop: "1px solid var(--color-border)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          animation: "var(--animate-fade-in-up)",
-          animationDelay: "300ms",
-        }}
+        className="
+          relative z-10 py-4 px-10 border-t border-border
+          flex justify-between items-center animate-fade-in-up animate-delay-300
+        "
       >
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.15em", color: "var(--color-txt-4)" }}>
+        <span className="font-mono text-[10px] tracking-[0.15em] text-txt-4">
           © 2026 TAPIZ.SITE
         </span>
-        <span style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>
-          <span style={{ width: 6, height: 6, background: "var(--color-good)" }} className="tz-pulse" />
+        <span className="flex items-center gap-2 font-mono text-[10px] text-txt-4">
+          <span className="w-1.5 h-1.5 bg-good rounded-full animate-pulse" />
           STATUS · OPERATIONAL
         </span>
       </div>
 
       {/* Decorative vertical bars */}
-      <div style={{ position: "absolute", right: 28, top: "50%", transform: "translateY(-50%)", display: "flex", gap: 4, pointerEvents: "none" }}>
-        {[0,1,2].map(i=>(
-          <div key={i} style={{
-            width: 3,
-            height: 80 + i * 20,
-            background: "var(--color-primary-300)",
-            opacity: 0.12 + i * 0.12,
-          }}/>
+      <div
+        className="
+          absolute right-7 top-1/2 -translate-y-1/2
+          flex gap-1 pointer-events-none
+        "
+      >
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="w-0.75 bg-primary-300"
+            style={{
+              height: `${80 + i * 20}px`,
+              opacity: 0.12 + i * 0.12,
+            }}
+          />
         ))}
       </div>
     </div>

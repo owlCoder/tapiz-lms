@@ -27,9 +27,9 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between ">
         {/* Brand */}
         <div className="flex items-center gap-2.5">
-          <LogoMark size={28} bgFill="#5ee7ff" bgOpacity={1} />
+          <LogoMark size={32}  />
           <span className="text-white font-bold text-lg tracking-tight">Tapiz</span>
-          <span className="text-[10px] font-semibold px-2 py-0.5 bg-[rgba(94,231,255,0.12)] text-[var(--color-primary-300)] border border-[rgba(94,231,255,0.28)]">
+          <span className="text-[10px] font-semibold px-2 py-0.5 bg-[rgba(94,231,255,0.12)] text-primary-300 border border-[rgba(94,231,255,0.28)]">
             {APP_VERSION}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="text-white/70 hover:text-white text-sm px-3.5 py-1.5 border border-white/10 hover:border-primary-300 transition-all duration-150"
+                className="btn-secondary gap-2 text-sm"
               >
                 Prijava
               </Link>
