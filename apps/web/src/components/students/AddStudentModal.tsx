@@ -155,42 +155,39 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
       )}
 
       <div className="space-y-3">
-        {/* First row: Smer+Index (split), Godina upisa, Grupa+Lozinka */}
+        {/* PRVI RED: Smer, Broj indeksa, Godina upisa, Grupa */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          {/* Column 1: Smer and Broj indeksa side by side */}
-          <div className="grid grid-cols-2 gap-2 md:col-span-2">
-            <div>
-              <label className="label">Smer</label>
-              <div className="relative">
-                <select
-                  className="input-field w-full pr-8 appearance-none"
-                  value={form.smer}
-                  onChange={(e) => setField("smer", e.target.value)}
-                >
-                  {SMERS.map((s) => (
-                    <option key={s}>{s}</option>
-                  ))}
-                </select>
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                  <ChevronDown size={14} />
-                </span>
-              </div>
-            </div>
-            <div>
-              <label className="label">Broj indeksa</label>
-              <input
-                className="input-field w-full"
-                type="number"
-                min={1}
-                max={300}
-                placeholder="npr. 55"
-                value={form.indexNumber}
-                onChange={(e) => setField("indexNumber", e.target.value)}
-              />
+          <div>
+            <label className="label">Smer</label>
+            <div className="relative">
+              <select
+                className="input-field w-full pr-8 appearance-none"
+                value={form.smer}
+                onChange={(e) => setField("smer", e.target.value)}
+              >
+                {SMERS.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                <ChevronDown size={14} />
+              </span>
             </div>
           </div>
 
-          {/* Column 3: Godina upisa */}
+          <div>
+            <label className="label">Broj indeksa</label>
+            <input
+              className="input-field w-full"
+              type="number"
+              min={1}
+              max={300}
+              placeholder="npr. 55"
+              value={form.indexNumber}
+              onChange={(e) => setField("indexNumber", e.target.value)}
+            />
+          </div>
+
           <div>
             <label className="label">Godina upisa</label>
             <div className="relative">
@@ -209,7 +206,6 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             </div>
           </div>
 
-          {/* Column 4: Broj grupe */}
           <div>
             <label className="label">Grupa <span className="text-gray-400 font-normal text-[10px]">(opciono)</span></label>
             <input
@@ -224,36 +220,8 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           </div>
         </div>
 
-        {/* Second row: Lozinka */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {/* Filler columns */}
-          <div className="hidden md:block md:col-span-2" />
-          {/* Column 3: Lozinka */}
-          <div>
-            <label className="label">Lozinka</label>
-            <div className="relative">
-              <input
-                className="input-field w-full pr-10"
-                type={showPw ? "text" : "password"}
-                placeholder="Minimalno 6 karaktera"
-                value={form.password}
-                onChange={(e) => setField("password", e.target.value)}
-                autoComplete="new-password"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPw(!showPw)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                tabIndex={-1}
-              >
-                {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Second row: Prezime, Ime, Email */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {/* DRUGI RED: Prezime, Ime, Email, Lozinka */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div>
             <label className="label">Prezime</label>
             <input
@@ -263,6 +231,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               onChange={(e) => setField("lastName", e.target.value)}
             />
           </div>
+
           <div>
             <label className="label">Ime</label>
             <input
@@ -272,6 +241,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               onChange={(e) => setField("firstName", e.target.value)}
             />
           </div>
+
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="label">Email adresa</label>
@@ -300,6 +270,28 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
                   ? "Email je automatski generisan — možete ga izmeniti"
                   : "Popunite prezime, smer i broj indeksa za automatski email"}
             </p>
+          </div>
+
+          <div>
+            <label className="label">Lozinka</label>
+            <div className="relative">
+              <input
+                className="input-field w-full pr-10"
+                type={showPw ? "text" : "password"}
+                placeholder="Minimalno 6 karaktera"
+                value={form.password}
+                onChange={(e) => setField("password", e.target.value)}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPw(!showPw)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                tabIndex={-1}
+              >
+                {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-// Desktop table and mobile card list for the sessions page.
+// Desktop table for the sessions page.
 import { Session } from "../../../models/sessions/Session";
 import { SessionType } from "../../../constants/SessionTypes";
 import { StatusBadge } from "../../ui/feedback/StatusBadge";
@@ -6,7 +6,7 @@ import { TypeBadge } from "../TypeBadge";
 import { Users } from "../../icons";
 import { Trash } from "../../icons/ActionIcons";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
-import { Tooltip } from "../../ui/Tooltip";
+import { Spinner } from "../../ui/feedback/Spinner";
 
 interface TableProps {
   sessions: Session[];
@@ -15,67 +15,137 @@ interface TableProps {
   onDelete: (id: number) => void;
 }
 
+const TH_STYLE: React.CSSProperties = {
+  textAlign: "left",
+  padding: "10px 16px",
+  fontFamily: "var(--font-mono)",
+  fontSize: 9,
+  fontWeight: 600,
+  letterSpacing: "0.18em",
+  textTransform: "uppercase",
+  color: "var(--color-txt-4)",
+  background: "var(--color-ink-300)",
+  borderBottom: "1px solid var(--color-border)",
+};
+
+const TD_STYLE: React.CSSProperties = {
+  padding: "10px 16px",
+  borderBottom: "1px solid var(--color-border)",
+};
+
 export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }: TableProps) {
   return (
-    <div className="card overflow-hidden p-0 hidden md:block">
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-100">
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Termin</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Tip</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Ističe</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Kreiran</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Prisustvo</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-primary-50">
-            {sessions.map((s) => {
-              const active = isActive(s);
-              return (
-                <tr key={s.id} className="hover:bg-gray-50/70 transition-colors">
-                  <td className="px-4 py-3">
-                    <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
-                      <span className="text-xs font-bold text-primary-700">Termin&nbsp;{s.sessionNumber}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3"><TypeBadge type={s.sessionType as SessionType} /></td>
-                  <td className="px-4 py-3">
-                    <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
-                  </td>
-                  <td className="px-4 py-3 text-sm">
-                    {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-400">{formatDateLong(s.createdAt)}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex justify-end gap-2 flex-nowrap">
-                      <Tooltip text="Prikaži listu studenata i njihovo prisustvo na ovom terminu">
-                        <button onClick={() => onOpen(s)}
-                          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap">
-                          <Users size={13} />
-                          <span className="hidden sm:inline">Pregled prisustva</span>
-                          <span className="sm:hidden">Pregled</span>
-                        </button>
-                      </Tooltip>
-                      <Tooltip text="Obriši termin i sva prisustva vezana za njega — akcija je nepovratna">
-                        <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
-                          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap">
-                          {deletingId === s.id
-                            ? <span className="w-3 h-3 rounded-full border-2 border-red-500 border-t-transparent animate-spin" />
-                            : <Trash size={13} />}
-                          <span>Brisanje</span>
-                        </button>
-                      </Tooltip>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+    <div className="hidden md:block" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+      <table className="w-full text-sm">
+        <thead>
+          <tr>
+            <th style={TH_STYLE}>Termin</th>
+            <th style={TH_STYLE}>Tip</th>
+            <th style={TH_STYLE}>Status</th>
+            <th style={TH_STYLE}>Ističe</th>
+            <th style={TH_STYLE}>Kreiran</th>
+            <th style={{ ...TH_STYLE, textAlign: "right" }}>Prisustvo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sessions.map((s, idx) => {
+            const active = isActive(s);
+            return (
+              <tr
+                key={s.id}
+                style={{ background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)" }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)"}
+              >
+                <td style={TD_STYLE}>
+                  <div style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "2px 10px",
+                    background: "rgba(94,231,255,0.08)",
+                    border: "1px solid rgba(94,231,255,0.2)",
+                  }}>
+                    <span style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "var(--color-primary-300)",
+                    }}>
+                      Termin&nbsp;{s.sessionNumber}
+                    </span>
+                  </div>
+                </td>
+                <td style={TD_STYLE}><TypeBadge type={s.sessionType as SessionType} /></td>
+                <td style={TD_STYLE}>
+                  <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
+                </td>
+                <td style={{ ...TD_STYLE, fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-txt-2)" }}>
+                  {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
+                </td>
+                <td style={{ ...TD_STYLE, fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-txt-3)" }}>
+                  {formatDateLong(s.createdAt)}
+                </td>
+                <td style={{ ...TD_STYLE, textAlign: "right" }}>
+                  <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "nowrap" }}>
+                    <button
+                      onClick={() => onOpen(s)}
+                      title="Prikaži listu studenata i njihovo prisustvo na ovom terminu"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "5px 10px",
+                        fontSize: 11,
+                        fontWeight: 600,
+                        color: "var(--color-primary-300)",
+                        background: "transparent",
+                        border: "1px solid rgba(94,231,255,0.2)",
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                        transition: "background 0.12s ease",
+                      }}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(94,231,255,0.08)"}
+                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+                    >
+                      <Users size={13} />
+                      <span className="hidden sm:inline">Pregled prisustva</span>
+                      <span className="sm:hidden">Pregled</span>
+                    </button>
+                    <button
+                      onClick={() => onDelete(s.id)}
+                      disabled={deletingId === s.id}
+                      title="Obriši termin i sva prisustva vezana za njega — akcija je nepovratna"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "5px 10px",
+                        fontSize: 11,
+                        fontWeight: 600,
+                        color: "var(--color-warn)",
+                        background: "transparent",
+                        border: "1px solid rgba(255,122,77,0.2)",
+                        cursor: deletingId === s.id ? "not-allowed" : "pointer",
+                        opacity: deletingId === s.id ? 0.5 : 1,
+                        whiteSpace: "nowrap",
+                        transition: "background 0.12s ease",
+                      }}
+                      onMouseEnter={e => { if (deletingId !== s.id) (e.currentTarget as HTMLElement).style.background = "rgba(255,122,77,0.08)"; }}
+                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+                    >
+                      {deletingId === s.id
+                        ? <Spinner color="border-red-700" />
+                        : <Trash size={13} />}
+                      <span>Brisanje</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
-

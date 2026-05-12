@@ -87,7 +87,7 @@ export function AssistantPanel({
           {assistants.map((a) => (
             <div
               key={a.id}
-              className="flex items-center justify-between py-2 px-3 bg-primary-100/10 border border-primary-100 rounded-xl"
+              className="flex items-center justify-between py-2 px-3 bg-primary-50/3 border border-primary-100 rounded-xl"
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">

@@ -2,6 +2,7 @@
 import { Attendance } from "../../../models/attendance/Attendance";
 import { Student } from "../../../models/students/Student";
 import { X } from "../../icons";
+import { Spinner } from "../../ui/feedback/Spinner";
 
 interface PresentStudentItemProps {
   student: Student;
@@ -26,7 +27,7 @@ export function PresentStudentItem({ student, attendance, onDelete, isLoading }:
         className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-all disabled:opacity-50"
       >
         {isLoading
-          ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+          ? <Spinner color="border-red-700" />
           : <X size={12} />}
         <span>Odsustvo</span>
       </button>

@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { Spinner } from "../feedback/Spinner";
 
 type Variant =
   | "primary"
@@ -109,7 +110,7 @@ export function Button({
       ].filter(Boolean).join(" ")}
     >
       {loading
-        ? <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent animate-spin shrink-0" />
+        ? <Spinner />
         : <span>{icon}</span>}
       {children}
       {!loading && iconRight}

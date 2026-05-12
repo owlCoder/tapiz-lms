@@ -33,7 +33,7 @@ export function StudentPicker({
       {loading ? (
         <>
           <Skeleton className="h-3 w-32" />
-          <div className="rounded-xl border border-primary-50 overflow-hidden divide-y divide-gray-50">
+          <div className="rounded-xl border border-primary-100 overflow-hidden divide-y divide-gray-50">
             <SkeletonTable rows={5} cols={3} />
           </div>
         </>
@@ -42,7 +42,7 @@ export function StudentPicker({
           <div className="text-xs text-gray-400">
             Prikazano {students.length} od {totalItems} studenata
           </div>
-          <div className="max-h-80 overflow-y-auto rounded-xl border border-primary-50">
+          <div className="max-h-80 overflow-y-auto rounded-xl border border-primary-100">
             {students.map((s) => (
               <button
                 key={s.id}

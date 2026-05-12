@@ -1,6 +1,6 @@
 export function SkeletonCalendarPage() {
   return (
-    <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-6 animate-pulse">
+    <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-6 animate-pulse">
       {/* View toggle / month navigation placeholder */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex gap-2">

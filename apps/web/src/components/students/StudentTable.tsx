@@ -5,6 +5,7 @@ import { Pagination } from "../../components/shared/Pagination";
 import { NoStudentsState } from "../../components/shared/NoStudentsState";
 import { Student } from "../../models/students/Student";
 import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
+import { Spinner } from "../ui/feedback/Spinner";
 
 interface Props {
   students: Student[];
@@ -20,6 +21,23 @@ interface Props {
   sortDir?: "asc" | "desc";
   onSort?: (field: string) => void;
 }
+
+const TH_BASE: React.CSSProperties = {
+  textAlign: "left",
+  padding: "10px 16px",
+  fontFamily: "var(--font-mono)",
+  fontSize: 9,
+  fontWeight: 600,
+  letterSpacing: "0.18em",
+  textTransform: "uppercase",
+  background: "var(--color-ink-300)",
+  borderBottom: "1px solid var(--color-border)",
+  cursor: "pointer",
+  userSelect: "none",
+  whiteSpace: "nowrap",
+};
+
+const TD: React.CSSProperties = { padding: "10px 16px", borderBottom: "1px solid var(--color-border)" };
 
 export const StudentTable = memo(function StudentTable({
   students,
@@ -37,143 +55,181 @@ export const StudentTable = memo(function StudentTable({
 }: Props) {
   const totalPages = Math.ceil(totalItems / pageSize);
 
-  const SortIcon = ({ field }: { field: string }) => {
+  const thSort = (field: string, label: string, extraStyle: React.CSSProperties = {}) => {
     const active = sortField === field;
     const arrow = active && sortDir === "desc" ? "↑" : "↓";
     return (
-      <span className={`ml-1 text-xs ${active ? "text-primary-600" : "text-gray-300"}`}>
-        {active ? arrow : "↕"}
-      </span>
+      <th
+        style={{ ...TH_BASE, color: active ? "var(--color-primary-300)" : "var(--color-txt-4)", ...extraStyle }}
+        onClick={() => onSort?.(field)}
+      >
+        {label}
+        <span style={{ marginLeft: 4, fontSize: 8, opacity: 0.7 }}>{active ? arrow : ""}</span>
+      </th>
     );
   };
 
-  const thSort = (field: string, label: string, extraCls = "") => (
-    <th
-      className={`text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider cursor-pointer select-none hover:bg-gray-100 transition-colors ${extraCls}`}
-      onClick={() => onSort?.(field)}
-    >
-      {label}<SortIcon field={field} />
-    </th>
-  );
-
   const renderActions = (student: Student, isMobile = false) => {
-    if (isMobile) {
-      return (
-        <div className="grid grid-cols-2 gap-2 w-full">
-          <button
-            onClick={() => onEditRequest(student)}
-            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
-          >
-            <Edit size={14} />
-            Izmena&nbsp;podataka
-          </button>
-          <button
-            onClick={() => onResetRequest(student)}
-            disabled={resetting === student.id}
-            className="flex items-center text-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
-          >
-            {resetting === student.id
-              ? <span className="w-3 h-3 rounded-full border-2 border-emerald-700 border-t-transparent animate-spin" />
-              : <Refresh size={13} />}
-            Reset lozinke
-          </button>
-        </div>
-      );
-    }
-    return (
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <button
-          onClick={() => onEditRequest(student)}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
-        >
-          <Edit size={14} />
-          Izmena&nbsp;podataka
-        </button>
-        <button
-          onClick={() => onResetRequest(student)}
-          disabled={resetting === student.id}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
-        >
-          {resetting === student.id
-            ? <span className="w-3 h-3 rounded-full border-2 border-emerald-700 border-t-transparent animate-spin" />
-            : <Refresh size={13} />}
-          Reset lozinke
-        </button>
-      </div>
+    const editBtn = (
+      <button
+        onClick={() => onEditRequest(student)}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 5,
+          padding: "5px 10px",
+          fontSize: 11,
+          fontWeight: 600,
+          color: "var(--color-primary-300)",
+          background: "transparent",
+          border: "1px solid rgba(94,231,255,0.2)",
+          cursor: "pointer",
+          whiteSpace: "nowrap",
+          flex: isMobile ? 1 : undefined,
+          transition: "background 0.12s ease",
+        }}
+        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(94,231,255,0.08)"}
+        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+      >
+        <Edit size={13} />
+        Izmena&nbsp;podataka
+      </button>
     );
+
+    const resetBtn = (
+      <button
+        onClick={() => onResetRequest(student)}
+        disabled={resetting === student.id}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 5,
+          padding: "5px 10px",
+          fontSize: 11,
+          fontWeight: 600,
+          color: "var(--color-good)",
+          background: "transparent",
+          border: "1px solid rgba(77,214,163,0.2)",
+          cursor: resetting === student.id ? "not-allowed" : "pointer",
+          opacity: resetting === student.id ? 0.5 : 1,
+          whiteSpace: "nowrap",
+          flex: isMobile ? 1 : undefined,
+          transition: "background 0.12s ease",
+        }}
+        onMouseEnter={e => { if (resetting !== student.id) (e.currentTarget as HTMLElement).style.background = "rgba(77,214,163,0.08)"; }}
+        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+      >
+        {resetting === student.id
+          ? <Spinner color="border-current" />
+          : <Refresh size={13} />}
+        Reset lozinke
+      </button>
+    );
+
+    if (isMobile) {
+      return <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, width: "100%" }}>{editBtn}{resetBtn}</div>;
+    }
+    return <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 6 }}>{editBtn}{resetBtn}</div>;
   };
 
   return (
-    <div className="card overflow-hidden p-0">
+    <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+
       {/* Mobile card view */}
       <div className="block md:hidden">
         {students.map((s, idx) => (
           <div
             key={s.id}
-            className={`p-4 space-y-2 transition-all duration-150 ${
-              idx % 2 === 0 ? "bg-white" : "bg-gray-50"
-            } hover:bg-gray-50/80 border-b border-gray-300`}
+            style={{
+              padding: 14,
+              borderBottom: "1px solid var(--color-border)",
+              background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
           >
-            <div className="flex items-start justify-between">
+            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
               <div>
-                <div className="font-mono text-sm font-medium text-gray-400">
-                  <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, marginBottom: 4 }}>
+                  <span style={{
+                    padding: "1px 6px",
+                    background: "rgba(94,231,255,0.06)",
+                    border: "1px solid rgba(94,231,255,0.2)",
+                    color: "var(--color-primary-300)",
+                    fontSize: 10,
+                    fontWeight: 700,
+                  }}>
                     {s.smer} {s.indexNumber}/{s.enrollmentYear}
                   </span>
                 </div>
-                <div className="font-medium text-gray-900 mt-1">{s.lastName} {s.firstName}</div>
-                <div className="text-xs text-primary-600 break-all mt-0.5">{s.email}</div>
-                {s.grupa != null && <div className="text-xs text-violet-600 mt-0.5">Grupa {s.grupa}</div>}
+                <div style={{ fontWeight: 600, color: "var(--color-txt-1)", marginBottom: 2 }}>{s.lastName} {s.firstName}</div>
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", wordBreak: "break-all" }}>{s.email}</div>
+                {s.grupa != null && (
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", marginTop: 2 }}>
+                    Grupa {s.grupa}
+                  </div>
+                )}
               </div>
-              <div className="shrink-0">
+              <div style={{ flexShrink: 0 }}>
                 <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
               </div>
             </div>
-            <div className="pt-2">{renderActions(s, true)}</div>
+            <div>{renderActions(s, true)}</div>
           </div>
         ))}
         {students.length === 0 && <NoStudentsState message="Nema registrovanih studenata." />}
       </div>
 
-      {/* Desktop table view */}
+      {/* Desktop table */}
       <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-sm min-w-160">
+        <table className="w-full text-sm" style={{ minWidth: 720 }}>
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-100">
+            <tr>
               {thSort("indexNumber", "Indeks")}
               {thSort("lastName", "Ime i prezime")}
-              <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider hidden lg:table-cell">Email</th>
-              {thSort("grupa", "Grupa", "hidden xl:table-cell")}
-              {thSort("isActive", "Status")}
-              <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider">Akcije</th>
+              <th style={{ ...TH_BASE, cursor: "default" }}>Email</th>
+              {thSort("grupa", "Grupa", { display: "none" })}
+              <th style={{ ...TH_BASE, cursor: "default" }}>Grupa</th>
+              <th style={{ ...TH_BASE, textAlign: "right", cursor: "default" }}>Akcije</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-primary-50">
+          <tbody>
             {students.map((s, idx) => (
               <tr
                 key={s.id}
-                className={`${
-                  idx % 2 === 0 ? "bg-white" : "bg-gray-50/60"
-                } hover:bg-gray-50/80 transition-all duration-150`}
+                style={{ background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)" }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)"}
               >
-                <td className="px-4 py-3 font-mono text-sm font-medium text-gray-700 whitespace-nowrap">
-                  <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
+                <td style={TD}>
+                  <span style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10,
+                    fontWeight: 700,
+                    padding: "1px 6px",
+                    background: "rgba(94,231,255,0.06)",
+                    border: "1px solid rgba(94,231,255,0.2)",
+                    color: "var(--color-primary-300)",
+                    whiteSpace: "nowrap",
+                  }}>
                     {s.smer} {s.indexNumber}/{s.enrollmentYear}
                   </span>
                 </td>
-                <td className="px-4 py-3">
-                  <span className="font-medium text-gray-900">{s.lastName} {s.firstName}</span>
-                  <p className="text-xs text-primary-500 lg:hidden mt-0.5 break-all">{s.email}</p>
+                <td style={TD}>
+                  <span style={{ fontWeight: 600, color: "var(--color-txt-1)" }}>{s.lastName} {s.firstName}</span>
+                  <p className="lg:hidden" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 2, wordBreak: "break-all" }}>{s.email}</p>
                 </td>
-                <td className="px-4 py-3 text-gray-400 hidden lg:table-cell text-xs font-mono break-all">{s.email}</td>
-                <td className="px-4 py-3 hidden xl:table-cell text-xs text-gray-500 whitespace-nowrap">
-                  {s.grupa != null ? <span className="px-1.5 py-0.5 bg-violet-50 text-violet-700 rounded text-xs font-medium">G{s.grupa}</span> : <span className="text-gray-300">—</span>}
+                <td className="hidden lg:table-cell" style={{ ...TD, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", wordBreak: "break-all" }}>{s.email}</td>
+                <td className="hidden xl:table-cell" style={TD}>
+                  {s.grupa != null
+                    ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 700, color: "var(--color-primary-300)", padding: "1px 5px", border: "1px solid rgba(94,231,255,0.2)" }}>G{s.grupa}</span>
+                    : <span style={{ color: "var(--color-txt-4)" }}>—</span>}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap">
-                  <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
-                </td>
-                <td className="px-4 py-3 text-right">
-                  <div className="flex flex-wrap items-center justify-end gap-1">{renderActions(s)}</div>
+                <td style={{ ...TD, textAlign: "right" }}>
+                  {renderActions(s)}
                 </td>
               </tr>
             ))}
@@ -186,16 +242,9 @@ export const StudentTable = memo(function StudentTable({
         </table>
       </div>
 
-      {/* Pagination - only show if enabled and more than one page */}
       {showPagination && totalPages > 1 && (
-        <div className="px-4 py-3 border-t border-gray-100">
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            onChange={onPageChange}
-            totalItems={totalItems}
-            pageSize={pageSize}
-          />
+        <div style={{ padding: "10px 16px", borderTop: "1px solid var(--color-border)" }}>
+          <Pagination page={page} totalPages={totalPages} onChange={onPageChange} totalItems={totalItems} pageSize={pageSize} />
         </div>
       )}
     </div>

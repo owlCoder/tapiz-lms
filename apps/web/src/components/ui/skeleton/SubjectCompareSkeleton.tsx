@@ -4,7 +4,7 @@ export function SkeletonSubjectComparationPage() {
       {/* Row 1: two subject summary card skeletons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 animate-pulse">
+          <div key={i} className="rounded-xl border border-primary-100 bg-white shadow-sm p-4 animate-pulse">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-lg bg-gray-200" />
               <div className="flex-1 space-y-2">
@@ -35,7 +35,7 @@ export function SkeletonSubjectComparationPage() {
       {/* Row 3: Distribution + Trend charts skeletons */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 animate-pulse">
+          <div key={i} className="rounded-xl border border-primary-100 bg-white shadow-sm p-5 animate-pulse">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gray-200" />
               <div className="space-y-1">
@@ -51,7 +51,7 @@ export function SkeletonSubjectComparationPage() {
       {/* Row 4: At-risk students skeletons (two columns) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 animate-pulse">
+          <div key={i} className="rounded-xl border border-primary-100 bg-white shadow-sm p-4 animate-pulse">
             <div className="flex items-center gap-2 mb-3">
               <div className="w-8 h-8 rounded-md bg-gray-200" />
               <div className="space-y-1">

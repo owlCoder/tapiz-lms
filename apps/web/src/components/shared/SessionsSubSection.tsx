@@ -29,27 +29,17 @@ function parseCurrentSession(token: string): SessionInfo | null {
     const ua = navigator.userAgent;
     let deviceType: "desktop" | "mobile" | "tablet" = "desktop";
     let device = "Web pregledač";
-
     if (/iPad|Tablet/i.test(ua)) {
-      deviceType = "tablet";
-      device = "Tablet";
+      deviceType = "tablet"; device = "Tablet";
     } else if (/Mobile|Android|iPhone/i.test(ua)) {
-      deviceType = "mobile";
-      device = "Mobilni uređaj";
+      deviceType = "mobile"; device = "Mobilni uređaj";
     } else {
       if (/Chrome/i.test(ua) && !/Edge/i.test(ua)) device = "Chrome";
       else if (/Firefox/i.test(ua)) device = "Firefox";
       else if (/Safari/i.test(ua)) device = "Safari";
       else if (/Edge/i.test(ua)) device = "Edge";
     }
-
-    return {
-      id: `current-${claims.iat}`,
-      device,
-      deviceType,
-      issuedAt: new Date(claims.iat * 1000),
-      expiresAt: new Date(claims.exp * 1000),
-    };
+    return { id: `current-${claims.iat}`, device, deviceType, issuedAt: new Date(claims.iat * 1000), expiresAt: new Date(claims.exp * 1000) };
   } catch {
     return null;
   }
@@ -77,14 +67,19 @@ function formatExpiresIn(date: Date): string {
 }
 
 function DeviceIcon({ type, size = 16 }: { type: "desktop" | "mobile" | "tablet"; size?: number }) {
-  if (type === "mobile") return <Smartphone size={size} className="text-gray-500" />;
-  if (type === "tablet") return <Tablet size={size} className="text-gray-500" />;
-  return <Monitor size={size} className="text-gray-500" />;
+  if (type === "mobile") return <Smartphone size={size} />;
+  if (type === "tablet") return <Tablet size={size} />;
+  return <Monitor size={size} />;
 }
 
 interface Props {
   onBack: () => void;
 }
+
+const CELL_STYLE: React.CSSProperties = {
+  padding: "10px 14px",
+  borderRight: "1px solid var(--color-border)",
+};
 
 export function SessionsSubSection({ onBack }: Props) {
   const { user, logout } = useAuth();
@@ -121,84 +116,104 @@ export function SessionsSubSection({ onBack }: Props) {
   const isExpiringSoon = timeRemaining === "Istekla" || timeRemaining === "Uskoro ističe";
 
   return (
-    <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Header */}
-      <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>
-        Aktivna sesija
-      </h3>
+      <div className="kicker" style={{ color: "var(--color-primary-300)" }}>
+        // BEZBEDNOST · AKTIVNA SESIJA
+      </div>
 
-      {/* Informativni blok sa ikonicom */}
-      <div className="flex items-center gap-3 mb-5 px-1">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-primary-600 bg-primary-100">
-          <Shield size={20} />
+      {/* Info block */}
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+        <div style={{
+          width: 36,
+          height: 36,
+          display: "grid",
+          placeItems: "center",
+          flexShrink: 0,
+          background: "rgba(94,231,255,0.08)",
+          border: "1px solid rgba(94,231,255,0.2)",
+          color: "var(--color-primary-300)",
+        }}>
+          <Shield size={18} />
         </div>
-        <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
+        <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.6 }}>
           Tapiz koristi JSON Web Token za autentifikaciju. Token se čuva i važi do isteka prikazanog ispod.
         </p>
       </div>
 
-      {/* Podaci o sesiji */}
+      {/* Session box */}
       {!currentSession ? (
-        <div className="text-sm text-center py-6" style={{ color: "var(--s-muted)" }}>
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-3)", textAlign: "center", padding: "24px 0" }}>
           Podaci o sesiji nisu dostupni.
         </div>
       ) : (
-        <div className="rounded-xl border border-primary-50 bg-white overflow-hidden">
-          {/* Red sa uređajem i statusom */}
-          <div className="flex items-start gap-3 p-4 border-b border-gray-100">
-            <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
-              <DeviceIcon type={currentSession.deviceType} size={20} />
+        <div style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+          {/* Device row */}
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "12px 14px", borderBottom: "1px solid var(--color-border)" }}>
+            <div style={{
+              width: 36,
+              height: 36,
+              display: "grid",
+              placeItems: "center",
+              flexShrink: 0,
+              background: "var(--color-ink-400)",
+              border: "1px solid var(--color-border-hi)",
+              color: "var(--color-txt-2)",
+            }}>
+              <DeviceIcon type={currentSession.deviceType} size={18} />
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-medium" style={{ color: "var(--s-text)" }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-txt-1)" }}>
                   {currentSession.device}
-                </p>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-700 border border-primary-200 shrink-0">
-                  Aktivna
+                </span>
+                <span className="kicker" style={{ color: "var(--color-good)", flexShrink: 0 }}>
+                  AKTIVNA
                 </span>
               </div>
-              <p className="text-xs mt-0.5" style={{ color: "var(--s-muted)" }}>
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 2 }}>
                 Prijavljeni ste kao{" "}
-                <span className="font-medium" style={{ color: "var(--s-text)" }}>
+                <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>
                   {user?.firstName} {user?.lastName}
                 </span>
               </p>
             </div>
           </div>
 
-          {/* Vremenske informacije */}
-          <div className="grid grid-cols-3">
-            <div className="px-4 py-3 border-r border-gray-100">
-              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
-                Prijava
-              </p>
-              <div className="flex items-center gap-1">
-                <Clock size={11} className="text-gray-400" />
-                <span className="text-xs font-medium" style={{ color: "var(--s-text)" }}>
-                  {formatRelativeTime(currentSession.issuedAt)} ({currentSession.issuedAt.toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit" })})
+          {/* Time grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}>
+            <div style={CELL_STYLE}>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Prijava</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <Clock size={10} style={{ color: "var(--color-txt-4)" }} />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-2)" }}>
+                  {formatRelativeTime(currentSession.issuedAt)}
                 </span>
               </div>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", marginTop: 2 }}>
+                {currentSession.issuedAt.toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit" })}
+              </div>
             </div>
-            <div className="px-4 py-3 border-r border-gray-100">
-              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
-                Istek tokena
-              </p>
-              <div className={`flex items-center gap-1 ${isExpiringSoon ? "text-amber-600" : ""}`}>
-                <Clock size={11} />
-                <span className="text-xs font-medium">
+            <div style={CELL_STYLE}>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Istek tokena</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <Clock size={10} style={{ color: isExpiringSoon ? "var(--color-warn)" : "var(--color-txt-4)" }} />
+                <span style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  color: isExpiringSoon ? "var(--color-warn)" : "var(--color-txt-2)",
+                  fontWeight: isExpiringSoon ? 600 : 400,
+                }}>
                   {timeRemaining}
                 </span>
               </div>
-              <p className="text-[10px] mt-0.5" style={{ color: "var(--s-muted)" }}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", marginTop: 2 }}>
                 {currentSession.expiresAt.toLocaleDateString("sr-Latn", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
-              </p>
+              </div>
             </div>
-            <div className="px-4 py-3">
-              <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: "var(--s-muted)" }}>
-                Uloga
-              </p>
-              <span className="text-xs font-medium" style={{ color: "var(--s-text)" }}>
+            <div style={{ padding: "10px 14px" }}>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Uloga</div>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-2)" }}>
                 {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
               </span>
             </div>
@@ -206,40 +221,44 @@ export function SessionsSubSection({ onBack }: Props) {
         </div>
       )}
 
-      {/* Odjava */}
-      <div className="pt-2">
-        <div className="flex items-start gap-3 mb-4 px-1">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-red-500 bg-red-50">
-            <LogOut size={20} />
+      {/* Logout section */}
+      <div>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 16 }}>
+          <div style={{
+            width: 36,
+            height: 36,
+            display: "grid",
+            placeItems: "center",
+            flexShrink: 0,
+            background: "rgba(255,122,77,0.08)",
+            border: "1px solid rgba(255,122,77,0.3)",
+            color: "var(--color-warn)",
+          }}>
+            <LogOut size={18} />
           </div>
           <div>
-            <p className="text-sm font-medium" style={{ color: "var(--s-text)" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--color-txt-1)", marginBottom: 2 }}>
               Odjava sa ovog uređaja
-            </p>
-            <p className="text-xs" style={{ color: "var(--s-muted)" }}>
+            </div>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
               Lokalni token biće obrisan i bićete preusmereni na stranicu za prijavu.
-            </p>
+            </div>
           </div>
         </div>
 
-        {/* Dugmad – slično PasswordChangeForm */}
         {logoutState === "done" ? (
-          <div className="flex items-center gap-2 text-sm text-emerald-700 font-medium px-1">
-            <CheckCircle size={16} className="text-emerald-500" />
-            Odjava u toku...
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-good)" }}>
+            <CheckCircle size={14} /> Odjava u toku...
           </div>
         ) : (
-          <div className="flex gap-2 pt-1">
+          <div style={{ display: "flex", gap: 8 }}>
             <Button variant="secondary" fullWidth icon={<X size={16} />} onClick={onBack}>
               Odustani
             </Button>
             {logoutState === "confirming" ? (
-              <>
-                <Button variant="danger" fullWidth onClick={handleLogout}>
-                <LogOut size={16} />
-                  Potvrda odjave
-                </Button>
-              </>
+              <Button variant="danger" fullWidth onClick={handleLogout}>
+                <LogOut size={16} /> Potvrda odjave
+              </Button>
             ) : (
               <Button
                 variant="danger"

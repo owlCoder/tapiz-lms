@@ -144,7 +144,7 @@ export default function AssistantDashboard() {
         <div style={{ padding: "clamp(14px, 2vw, 24px)", display: "flex", flexDirection: "column", gap: 24 }}>
 
           <section>
-            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>00 · OPERATIVNI PREČACI</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>00 · OPERATIVNI PREČACI</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               {quickActions.map((action, i) => (
                 <Link
@@ -184,7 +184,7 @@ export default function AssistantDashboard() {
 
           {/* 01 · KPI row */}
           <section>
-            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>01 · KLJUČNI POKAZATELJI</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>01 · KLJUČNI POKAZATELJI</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               <DashKpi
                 label="Registrovanih studenata"
@@ -239,7 +239,7 @@ export default function AssistantDashboard() {
 
           {/* 02 · Chart + subjects */}
           <section>
-            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>02 · PRISUSTVO I PREDMETI</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>02 · PRISUSTVO I PREDMETI</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 1, background: "var(--color-border)" }}>
               <AttendanceChart reports={weeklyReports} />
 
@@ -315,7 +315,7 @@ export default function AssistantDashboard() {
 
           {/* 03 · At-risk + System status */}
           <section>
-            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>03 · STUDENTI I SISTEM</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>03 · STUDENTI I SISTEM</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 1, background: "var(--color-border)" }}>
               <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
               <SystemStatusCard />
@@ -324,7 +324,7 @@ export default function AssistantDashboard() {
 
           {/* 04 · Monthly overview + Maintenance + Updates */}
           <section>
-            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>04 · MESEČNI PREGLED</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>04 · MESEČNI PREGLED</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 1, background: "var(--color-border)" }}>
 
               {/* Monthly subject table */}

@@ -124,7 +124,7 @@ export default function SessionComparisonPage() {
         </div>
 
         {/* Selector card */}
-        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
+        <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-50 shrink-0">
               <Compare size={16} className="text-primary-600" />
@@ -188,7 +188,7 @@ export default function SessionComparisonPage() {
         </div>
 
         {!bothSelected && (
-          <div className="rounded-xl border border-primary-50 bg-white shadow-sm">
+          <div className="rounded-xl border border-primary-100 bg-white shadow-sm">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
               message="Odaberite predmet i dva termina da biste vidjeli poređenje"

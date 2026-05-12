@@ -1,4 +1,3 @@
-// Generic section wrapper used inside settings panels.
 import { ChevronRight, Info } from "../../icons";
 
 export function SRow({
@@ -18,32 +17,60 @@ export function SRow({
   right?: React.ReactNode;
   disabled?: boolean;
 }) {
-  const baseClasses = `
-    w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left
-    transition-all duration-150
-    ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-gray-50"}
-  `;
-
-  const textColor = danger ? "text-red-600" : "text-gray-500";
-  const iconBg = danger ? "bg-red-50" : "bg-primary-50";
-  const iconColor = danger ? "text-red-600" : "text-primary-600";
-
   return (
     <button
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className={`${baseClasses} ${textColor}`}
+      style={{
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        padding: "10px 8px",
+        textAlign: "left",
+        cursor: disabled ? "not-allowed" : "pointer",
+        opacity: disabled ? 0.4 : 1,
+        background: "transparent",
+        border: "none",
+        borderBottom: "1px solid var(--color-border)",
+        transition: "background 0.12s ease",
+      }}
+      onMouseEnter={e => { if (!disabled) (e.currentTarget as HTMLElement).style.background = "var(--color-ink-400)"; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
     >
-      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${iconBg} ${iconColor}`}>
+      <div style={{
+        width: 34,
+        height: 34,
+        display: "grid",
+        placeItems: "center",
+        flexShrink: 0,
+        background: danger ? "rgba(255,122,77,0.08)" : "var(--color-ink-400)",
+        border: `1px solid ${danger ? "rgba(255,122,77,0.3)" : "var(--color-border-hi)"}`,
+        color: danger ? "var(--color-warn)" : "var(--color-primary-300)",
+      }}>
         {icon}
       </div>
-      <div className="flex-1 min-w-0">
-        <div className={`text-sm font-medium ${danger ? "text-red-600" : "text-gray-800"}`}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{
+          fontSize: 13,
+          fontWeight: 600,
+          color: danger ? "var(--color-warn)" : "var(--color-txt-1)",
+          marginBottom: 2,
+        }}>
           {label}
         </div>
-        <div className="text-xs mt-0.5 leading-snug text-gray-600">{desc}</div>
+        <div style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: 10,
+          lineHeight: 1.5,
+          color: "var(--color-txt-3)",
+        }}>
+          {desc}
+        </div>
       </div>
-      {right ?? <ChevronRight size={13} className="text-gray-400 opacity-50" />}
+      <span style={{ color: "var(--color-txt-4)", flexShrink: 0 }}>
+        {right ?? <ChevronRight size={13} />}
+      </span>
     </button>
   );
 }
@@ -65,14 +92,26 @@ export function SInput({
 }) {
   return (
     <div>
-      <label className="block text-xs font-medium mb-1 text-gray-600">{label}</label>
+      <label style={{
+        display: "block",
+        fontFamily: "var(--font-mono)",
+        fontSize: 9,
+        fontWeight: 600,
+        letterSpacing: "0.15em",
+        textTransform: "uppercase",
+        color: "var(--color-txt-4)",
+        marginBottom: 6,
+      }}>
+        {label}
+      </label>
       <input
         type={type}
         value={value}
         disabled={disabled}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="block w-full px-3 py-2 rounded-lg text-sm bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="input-field"
+        style={{ width: "100%" }}
       />
     </div>
   );
@@ -80,8 +119,19 @@ export function SInput({
 
 export function ErrBanner({ msg }: { msg: string }) {
   return (
-    <div className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs bg-red-50 text-red-600 border border-red-200">
-      <Info size={12} /> {msg}
+    <div style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 8,
+      padding: "10px 12px",
+      fontSize: 11,
+      fontFamily: "var(--font-mono)",
+      background: "rgba(255,122,77,0.08)",
+      border: "1px solid rgba(255,122,77,0.3)",
+      borderLeft: "3px solid var(--color-warn)",
+      color: "var(--color-warn)",
+    }}>
+      <Info size={12} style={{ flexShrink: 0 }} /> {msg}
     </div>
   );
 }

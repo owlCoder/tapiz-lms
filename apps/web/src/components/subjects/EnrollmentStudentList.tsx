@@ -6,6 +6,7 @@ import { Student } from "../../models/students/Student";
 import { StudentSubject } from "../../models/students/StudentSubject";
 import { smerStyle } from "../../config/smerConfig";
 import { SkeletonRows } from "../ui/skeleton/SkeletonLoaderRows";
+import { Spinner } from "../ui/feedback/Spinner";
 
 // ── Available students list ────────────────────────────────────────────────────
 
@@ -59,7 +60,7 @@ export function AvailableStudentList({
             className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
           >
             {batchLoading
-              ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+              ? <Spinner />
               : <UserPlus />}
             <span>Upis prikazanih</span>
           </button>
@@ -101,7 +102,7 @@ export function AvailableStudentList({
                       className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === s.id
-                        ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                        ? <Spinner />
                         : <UserPlus />}
                       <span>Upiši</span>
                     </button>
@@ -170,7 +171,7 @@ export function EnrolledStudentList({
             className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
           >
             {batchUnenrollLoading
-              ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+              ? <Spinner color="border-red-700" />
               : <UserMinus />}
             <span>Ispis&nbsp;prikazanih</span>
           </button>
@@ -214,7 +215,7 @@ export function EnrolledStudentList({
                       className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === ss.student.id
-                        ? <span className="w-3 h-3 rounded-full border-2 border-red-700 border-t-transparent animate-spin" />
+                        ? <Spinner color="border-red-700" />
                         : <UserMinus />}
                       <span>Ispiši</span>
                     </button>

@@ -110,7 +110,7 @@ export function DirectComparison({
   ];
 
   return (
-    <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
+    <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
       <div className="flex items-center gap-3 mb-5">
         <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
           <Compare size={18} className="text-primary-600" />

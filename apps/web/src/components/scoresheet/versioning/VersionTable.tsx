@@ -3,6 +3,7 @@ import React from "react";
 import { RotateCcw, Trash, Compare } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 import type { SheetVersionSummary } from "../../../models/sheet/SheetVersion";
+import { Spinner } from "../../ui/feedback/Spinner";
 
 interface Props {
   versions: SheetVersionSummary[];
@@ -96,7 +97,7 @@ export function VersionTable({
                         }
                       >
                         {isCompareLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />
+                          ? <Spinner color="border-violet-700" />
                           : <Compare size={12} />}
                       </button>
                     )}
@@ -109,7 +110,7 @@ export function VersionTable({
                         title="Uporedi sa trenutnom tabelom"
                       >
                         {isVsCurrentLoading
-                          ? <span className="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
+                          ? <Spinner color="border-amber-700" />
                           : <Compare size={12} />}
                       </button>
                     )}
@@ -121,7 +122,7 @@ export function VersionTable({
                       title="Vrati"
                     >
                       {restoring === v.id
-                        ? <span className="w-3 h-3 rounded-full border-2 border-primary-700 border-t-transparent animate-spin" />
+                        ? <Spinner />
                         : <RotateCcw size={13} />}
                     </Button>
                     {onDelete && (
@@ -133,7 +134,7 @@ export function VersionTable({
                         title="Brisanje"
                       >
                         {deleting === v.id
-                          ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                          ? <Spinner color="border-red-700" />
                           : <Trash size={13} />}
                       </Button>
                     )}

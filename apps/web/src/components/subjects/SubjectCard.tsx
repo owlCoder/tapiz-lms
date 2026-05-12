@@ -29,94 +29,183 @@ export const SubjectCard = memo(function SubjectCard({
   return (
     <div
       onClick={onSelect}
-      onMouseEnter={onMouseEnter}
-      className={`card cursor-pointer transition-all hover:border-primary-300 hover:shadow-md p-3 sm:p-4
-        ${isSelected ? "border-2 border-primary-500" : ""}
-        ${!subject.isActive ? "opacity-70 bg-gray-50" : ""}
-        ${isDragging ? "shadow-xl ring-2 ring-primary-400 opacity-80" : ""}
-      `}
+      onMouseEnter={(e) => {
+        onMouseEnter?.();
+        if (!isSelected && !isDragging) (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary-300)";
+      }}
+      onMouseLeave={(e) => {
+        if (!isSelected && !isDragging) (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
+      }}
+      style={{
+        background: !subject.isActive ? "var(--color-ink-100)" : "var(--color-ink-200)",
+        border: isSelected || isDragging
+          ? "2px solid var(--color-primary-300)"
+          : "1px solid var(--color-border)",
+        padding: "10px 12px",
+        cursor: "pointer",
+        opacity: !subject.isActive ? 0.65 : 1,
+        transition: "border-color 0.12s ease",
+      }}
     >
-      <div className="flex items-center gap-2">
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+
         {/* Drag handle */}
         {dragHandleProps && (
           <div
             {...dragHandleProps}
             onClick={(e) => e.stopPropagation()}
-            className="shrink-0 cursor-grab active:cursor-grabbing text-gray-300 hover:text-gray-500 transition-colors p-0.5 -ml-1 select-none"
             title="Prevuci za promenu redosleda"
+            style={{
+              flexShrink: 0,
+              cursor: "grab",
+              color: "var(--color-txt-4)",
+              padding: "2px",
+              marginLeft: -2,
+              userSelect: "none",
+            }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/>
-              <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
-              <circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="8" y="4" width="2.5" height="2.5"/><rect x="13.5" y="4" width="2.5" height="2.5"/>
+              <rect x="8" y="10.75" width="2.5" height="2.5"/><rect x="13.5" y="10.75" width="2.5" height="2.5"/>
+              <rect x="8" y="17.5" width="2.5" height="2.5"/><rect x="13.5" y="17.5" width="2.5" height="2.5"/>
             </svg>
           </div>
         )}
 
-        {/* Info: 2-row layout — code+name / year+status */}
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs bg-primary-100 text-primary-700 px-2 py-0.5 rounded font-semibold shrink-0">
+        {/* Info */}
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              padding: "1px 6px",
+              border: "1px solid rgba(94,231,255,0.3)",
+              background: "rgba(94,231,255,0.06)",
+              color: "var(--color-primary-300)",
+              flexShrink: 0,
+            }}>
               {subject.code}
             </span>
-            <span className="font-medium text-gray-900 text-sm truncate">
+            <span style={{
+              fontSize: 13,
+              fontWeight: 500,
+              color: "var(--color-txt-1)",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}>
               {subject.name}
             </span>
           </div>
           {(subject.academicYear || !subject.isActive) && (
-            <div className="flex items-center gap-1.5 mt-0.5 pl-0.5">
+            <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
               {subject.academicYear && (
-                <span className="text-xs text-gray-400">{subject.academicYear}</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)" }}>
+                  {subject.academicYear}
+                </span>
               )}
               {!subject.isActive && (
-                <span className="text-xs bg-gray-200 text-gray-500 px-1.5 py-0.5 rounded-full">neaktivan</span>
+                <span style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 9,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  padding: "1px 5px",
+                  border: "1px solid var(--color-border-hi)",
+                  color: "var(--color-txt-3)",
+                }}>
+                  neaktivan
+                </span>
               )}
             </div>
           )}
         </div>
 
-        {/* Actions — always shrink-0, never compete with name */}
-        <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+        {/* Actions */}
+        <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
+
+          {/* Threshold badge */}
           <Tooltip text="Maksimalan dozvoljen broj izostanaka">
-            <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full whitespace-nowrap hidden xs:inline">
+            <span
+              className="hidden xs:inline"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 9,
+                color: "var(--color-txt-3)",
+                border: "1px solid var(--color-border)",
+                padding: "1px 6px",
+                whiteSpace: "nowrap",
+              }}
+            >
               ≤{subject.absenceThreshold} izost.
             </span>
           </Tooltip>
 
+          {/* Self-enrollment toggle */}
           {onToggleSelfEnrollment && (
-            <div className="relative group/selfenroll">
+            <Tooltip
+              text={subject.allowSelfEnrollment
+                ? "Samostalni upis je omogućen — kliknite da onemogućite"
+                : "Kliknite da dozvolite studentima samostalni upis"}
+            >
               <button
                 onClick={() => onToggleSelfEnrollment(!subject.allowSelfEnrollment)}
-                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-medium transition-all border ${
-                  subject.allowSelfEnrollment
-                    ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200"
-                    : "bg-gray-50 text-gray-400 hover:bg-gray-100 hover:text-gray-600 border-gray-200"
-                }`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "4px 8px",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  border: subject.allowSelfEnrollment
+                    ? "1px solid rgba(77,214,163,0.35)"
+                    : "1px solid var(--color-border-hi)",
+                  background: subject.allowSelfEnrollment
+                    ? "rgba(77,214,163,0.08)"
+                    : "transparent",
+                  color: subject.allowSelfEnrollment
+                    ? "var(--color-good)"
+                    : "var(--color-txt-3)",
+                  transition: "all 0.12s ease",
+                }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
                   <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
                 </svg>
                 <span className="hidden md:inline">Upis</span>
-                <span className={`hidden md:block w-1.5 h-1.5 rounded-full shrink-0 ${subject.allowSelfEnrollment ? "bg-emerald-500" : "bg-gray-300"}`} />
+                <span style={{
+                  display: "none",
+                  width: 5,
+                  height: 5,
+                  background: subject.allowSelfEnrollment ? "var(--color-good)" : "var(--color-border-hi)",
+                  flexShrink: 0,
+                }} className="hidden md:block" />
               </button>
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-56 px-2.5 py-1.5 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover/selfenroll:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg text-center leading-snug">
-                {subject.allowSelfEnrollment
-                  ? "Samostalni upis je omogućen — kliknite da onemogućite"
-                  : "Kliknite da dozvolite studentima samostalni upis"}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0"
-                  style={{ borderLeft: "5px solid transparent", borderRight: "5px solid transparent", borderTop: "5px solid #111827" }} />
-              </div>
-            </div>
+            </Tooltip>
           )}
 
           {onEdit && (
             <Tooltip text="Izmeni podatke predmeta" align="right">
               <button
                 onClick={onEdit}
-                className="p-1.5 rounded-lg hover:bg-primary-50 text-gray-400 hover:text-primary-700 transition-colors"
+                style={{
+                  padding: "5px",
+                  color: "var(--color-txt-4)",
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  transition: "color 0.12s ease",
+                }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-primary-300)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
               >
-                <Edit size={16} />
+                <Edit size={15} />
               </button>
             </Tooltip>
           )}
@@ -124,9 +213,19 @@ export const SubjectCard = memo(function SubjectCard({
             <Tooltip text="Arhiviraj predmet" align="right">
               <button
                 onClick={onDeactivate}
-                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
+                style={{
+                  padding: "5px",
+                  color: "var(--color-txt-4)",
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  transition: "color 0.12s ease",
+                }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-warn)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
               >
-                <EyeOff size={16} />
+                <EyeOff size={15} />
               </button>
             </Tooltip>
           )}
@@ -134,7 +233,17 @@ export const SubjectCard = memo(function SubjectCard({
             <Tooltip text="Aktiviraj predmet" align="right">
               <button
                 onClick={onActivate}
-                className="p-1.5 rounded-lg hover:bg-green-50 text-gray-400 hover:text-primary-600 transition-colors"
+                style={{
+                  padding: "5px",
+                  color: "var(--color-txt-4)",
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  transition: "color 0.12s ease",
+                }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-good)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
               >
                 <CheckCircle size={14} />
               </button>

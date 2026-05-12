@@ -106,7 +106,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
   if (!row || !matrixRow) {
     return (
-      <div className="rounded-xl border border-primary-50 bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-primary-100 bg-white p-4 shadow-sm">
         <p className="text-sm font-medium text-gray-600">{subject.name}</p>
         <p className="text-xs text-gray-400 mt-1 flex gap-1"><Info size={18} /> Student nije upisan ili nema podataka</p>
       </div>
@@ -114,7 +114,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   }
 
   return (
-    <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden transition-all">
+    <div className="rounded-xl border border-primary-100 bg-white shadow-sm overflow-hidden transition-all">
       <div className="p-4">
         {/* Header */}
         <div className="flex items-start justify-between mb-3">
@@ -174,7 +174,7 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
 
   if (!stats || !matrix) {
     return (
-      <div className="rounded-xl border border-primary-50 bg-white p-4 shadow-sm animate-pulse">
+      <div className="rounded-xl border border-primary-100 bg-white p-4 shadow-sm animate-pulse">
         <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
         <div className="h-3 bg-gray-100 rounded w-1/2" />
       </div>

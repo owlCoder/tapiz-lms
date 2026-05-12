@@ -3,6 +3,7 @@ import { useState } from "react";
 import * as Icon from "../../components/icons";
 import { Form } from "../../models/forms/Form";
 import { Tooltip } from "../ui/Tooltip";
+import { Spinner } from "../ui/feedback/Spinner";
 
 function formatDt(iso: string): string {
   return new Date(iso).toLocaleString("sr-RS", { dateStyle: "short", timeStyle: "short" });
@@ -123,7 +124,7 @@ export function FormCard({ form, onEdit, onResponses, onToggleActive, onDelete }
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
             >
               {deleting
-                ? <span className="w-3 h-3 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
+                ? <Spinner color="border-red-700" />
                 : <Icon.Trash size={12} />}
               Brisanje
             </button>

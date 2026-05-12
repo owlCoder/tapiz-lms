@@ -86,7 +86,7 @@ export default function SubjectComparisonPage() {
         {/* Row 3: Distribucija prisustva + Trend prisustva (2 columns) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {matrixA && matrixB && (
-            <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
+            <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
                   <BarChart size={16} className="text-primary-600" />
@@ -101,7 +101,7 @@ export default function SubjectComparisonPage() {
           )}
 
           {statsA && statsB && (
-            <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
+            <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
                   <Activity size={16} className="text-primary-600" />
@@ -118,7 +118,7 @@ export default function SubjectComparisonPage() {
 
         {/* Row 4: At-risk studenti (2 columns) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-4">
+          <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
                 <Alert size={16} className="text-primary-600" />
@@ -130,7 +130,7 @@ export default function SubjectComparisonPage() {
             </div>
             <AtRiskList stats={statsA!} threshold={kpiData.threshA} colorTheme="primary" />
           </div>
-          <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-4">
+          <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-50">
                 <Alert size={16} className="text-primary-600" />
@@ -163,7 +163,7 @@ export default function SubjectComparisonPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5">
+        <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
               <Compare size={18} className="text-primary-600" />
@@ -243,7 +243,7 @@ export default function SubjectComparisonPage() {
           </div>
         )}
         {(!subjectA || !subjectB) && (
-          <div className="rounded-xl border border-primary-50 bg-white shadow-sm">
+          <div className="rounded-xl border border-primary-100 bg-white shadow-sm">
             <EmptyState
               icon={<Compare size={40} className="text-primary-300" />}
               message="Odaberite oba predmeta da biste videli poređenje"
