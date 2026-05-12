@@ -34,6 +34,9 @@ export const formService = {
 
   getResponses: (id: number) => apiClient.get<FormResponsesData>(`/forms/${id}/responses`),
 
+  deleteResponse: (formId: number, responseId: number) =>
+    apiClient.delete<{ message: string }>(`/forms/${formId}/responses/${responseId}`),
+
   getPublic: (token: string) =>
     apiClient.get<Form>(`/forms/public/${token}`),
 

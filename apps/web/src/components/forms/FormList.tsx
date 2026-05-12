@@ -11,6 +11,7 @@ import { SkeletonPageHeader } from "../ui/skeleton/PageSkeletons";
 interface FormListProps {
   forms: Form[];
   loading: boolean;
+  currentUserId: number;
   onNewForm: () => void;
   onEditForm: (form: Form) => void;
   onViewResponses: (form: Form) => void;
@@ -21,6 +22,7 @@ interface FormListProps {
 export function FormList({
   forms,
   loading,
+  currentUserId,
   onNewForm,
   onEditForm,
   onViewResponses,
@@ -44,8 +46,8 @@ export function FormList({
     return (
       <div className="space-y-5">
         <SkeletonPageHeader />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[0, 1, 2, 3].map((i) => (
             <SkeletonCard key={i} className="py-6" />
           ))}
         </div>
@@ -69,11 +71,12 @@ export function FormList({
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {forms.map((form) => (
             <FormCard
               key={form.id}
               form={form}
+              isOwner={form.assistantId === currentUserId}
               onEdit={() => onEditForm(form)}
               onResponses={() => onViewResponses(form)}
               onToggleActive={() => onToggleActive(form)}

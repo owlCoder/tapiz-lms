@@ -6,9 +6,10 @@ interface ResponsesTableProps {
   responses: FormResponse[];
   questions: { id: number; label: string; type: string; position: number }[];
   onViewDetails: (index: number) => void;
+  onDeleteResponse?: (responseId: number) => void;
 }
 
-export function ResponsesTable({ responses, questions, onViewDetails }: ResponsesTableProps) {
+export function ResponsesTable({ responses, questions, onViewDetails, onDeleteResponse }: ResponsesTableProps) {
   const previewCols = questions.slice(0, 3);
   const hasMoreCols = questions.length > 3;
 
@@ -73,12 +74,22 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
                   </td>
                 )}
                 <td className="px-4 py-3 text-right">
-                  <button
-                    onClick={() => onViewDetails(i)}
-                    className="flex items-center gap-1.5 ml-auto px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
-                  >
-                    <Icon.Eye size={12} /> Detalji
-                  </button>
+                  <div className="flex items-center justify-end gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+                    <button
+                      onClick={() => onViewDetails(i)}
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
+                    >
+                      <Icon.Eye size={12} /> Detalji
+                    </button>
+                    {onDeleteResponse && (
+                      <button
+                        onClick={() => onDeleteResponse(r.id)}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                      >
+                        <Icon.Trash size={12} />
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -109,12 +120,22 @@ export function ResponsesTable({ responses, questions, onViewDetails }: Response
                   <span className="text-xs font-mono text-gray-400">#{i + 1}</span>
                   <p className="text-xs text-gray-500 mt-0.5">{formatDate(r.submittedAt)}</p>
                 </div>
-                <button
-                  onClick={() => onViewDetails(i)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
-                >
-                  <Icon.Eye size={12} /> Detalji
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => onViewDetails(i)}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
+                  >
+                    <Icon.Eye size={12} /> Detalji
+                  </button>
+                  {onDeleteResponse && (
+                    <button
+                      onClick={() => onDeleteResponse(r.id)}
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                    >
+                      <Icon.Trash size={12} />
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-2 mt-2 pt-2 border-t border-gray-100">
