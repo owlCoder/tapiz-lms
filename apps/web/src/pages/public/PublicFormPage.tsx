@@ -124,8 +124,8 @@ export default function PublicFormPage() {
   if (notFound) return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="text-center">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-red-200">
-          <Icon.Alert size={28} className="text-red-600" />
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <Icon.Alert size={64} className="text-red-800" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 mb-2">Forma nije dostupna</h1>
         <p className="text-gray-400 text-sm">Ova forma ne postoji ili je deaktivirana.</p>
@@ -157,9 +157,8 @@ export default function PublicFormPage() {
   if (submitted) return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
-        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-          style={{ background: "rgba(34,197,94,0.12)" }}>
-          <Icon.Check size={32} className="text-emerald-500" />
+        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <Icon.Check size={64} className="text-emerald-500" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 mb-2">Hvala!</h1>
         <p className="text-gray-400 text-sm">Vaš odgovor je uspešno poslat.</p>
@@ -171,7 +170,7 @@ export default function PublicFormPage() {
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-xl mx-auto space-y-4">
         {form!.closeAt && (
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl text-sm text-amber-700">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-primary-100 border border-primary-700 rounded-xl text-sm text-primary-700">
             <Icon.Clock size={14} className="shrink-0" />
             <span>Forma je otvorena do <strong>{fmtDateTime(form!.closeAt)}</strong></span>
           </div>

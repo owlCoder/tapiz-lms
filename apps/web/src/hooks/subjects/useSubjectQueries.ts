@@ -53,6 +53,14 @@ export function useAvailableStudents(
   });
 }
 
+export function useAllAssistants() {
+  return useQuery({
+    queryKey: qk.allAssistants(),
+    queryFn: () => subjectService.getAllAssistants().then((r) => r.data),
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
 export function useSubjectAssistants(subjectId: number | null) {
   return useQuery({
     queryKey: qk.subjectAssistants(subjectId!),

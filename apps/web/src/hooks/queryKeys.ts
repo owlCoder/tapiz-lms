@@ -27,6 +27,7 @@ export const qk = {
   notifUnread:       ()               => ["notifications", "unread"]          as const,
   reportWeekly:      ()               => ["reports", "weekly"]                as const,
   reportMonthly:     ()               => ["reports", "monthly"]               as const,
+  allAssistants:     ()               => ["assistants", "all"]                as const,
   assistantProfile:  ()               => ["profile", "assistant"]             as const,
   studentProfile:    ()               => ["profile", "student"]               as const,
   availableStudents: (subjectId: number, page: number, limit: number, filters: AvailableStudentFilters) => ["available-students", subjectId, page, limit, filters] as const,

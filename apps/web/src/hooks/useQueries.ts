@@ -15,11 +15,12 @@ export {
   useEnrolledSubjects,
   useSubjectStudents,
   useSubjectAssistants,
+  useAllAssistants,
   useActivateSubject,
   useDeactivateSubject,
   useEnrollStudent,
   useUnenrollStudent,
-  useAddAssistant, 
+  useAddAssistant,
   useRemoveAssistant
 } from "./subjects/useSubjectQueries";
 

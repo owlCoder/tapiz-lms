@@ -110,7 +110,7 @@ export function Button({
       ].filter(Boolean).join(" ")}
     >
       {loading
-        ? <Spinner color={`${variant === "primary" ? "text-black" : "text-[var(--color-txt-2)]"}`} />
+        ? <Spinner color={`${variant === "primary" ? "text-black" : "text-[var(--color-txt-2)"}`} />
         : <span>{icon}</span>}
       {children}
       {!loading && iconRight}

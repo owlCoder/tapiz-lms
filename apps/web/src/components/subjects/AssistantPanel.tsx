@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   useSubjectAssistants,
   useAddAssistant,
   useRemoveAssistant,
+  useAllAssistants,
 } from "../../hooks/useQueries";
 import { Button } from "../ui/forms/Button";
 import { Skeleton } from "../ui/skeleton/Skeleton";
-import { UserMinus, Plus, Users } from "../icons";
+import { UserMinus, Users, X } from "../icons";
 
 interface AssistantPanelProps {
   subjectId: number;
@@ -21,19 +22,70 @@ export function AssistantPanel({
   isOwner,
   onShowToast,
 }: AssistantPanelProps) {
-  const [emailInput, setEmailInput] = useState("");
+  const [inputValue, setInputValue] = useState("");
+  const [selectedEmail, setSelectedEmail] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const { data: assistants = [], isLoading } = useSubjectAssistants(subjectId);
+  const { data: allAssistants = [] } = useAllAssistants();
 
   const addMutation = useAddAssistant(subjectId);
   const removeMutation = useRemoveAssistant(subjectId);
 
+  const enrolledIds = new Set(assistants.map((a) => a.id));
+
+  const filtered = inputValue.trim().length > 0
+    ? allAssistants.filter(
+        (a) =>
+          !enrolledIds.has(a.id) &&
+          (a.email.toLowerCase().includes(inputValue.toLowerCase()) ||
+            `${a.firstName} ${a.lastName}`.toLowerCase().includes(inputValue.toLowerCase()))
+      )
+    : [];
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSelect = (email: string) => {
+    setIsOpen(false);
+    addMutation.mutate(email, {
+      onSuccess: () => {
+        setInputValue("");
+        setSelectedEmail("");
+        onShowToast("Asistent dodat", true);
+      },
+      onError: (err: Error) => {
+        onShowToast(
+          err.message === "NOT_FOUND"
+            ? "Asistent sa tim emailom nije pronađen"
+            : "Greška pri dodavanju",
+          false
+        );
+      },
+    });
+  };
+
+  const handleInputChange = (value: string) => {
+    setInputValue(value);
+    setSelectedEmail("");
+    setIsOpen(true);
+  };
+
   const handleAdd = async () => {
-    const email = emailInput.trim().toLowerCase();
+    const email = selectedEmail || inputValue.trim().toLowerCase();
     if (!email) return;
     addMutation.mutate(email, {
       onSuccess: () => {
-        setEmailInput("");
+        setInputValue("");
+        setSelectedEmail("");
         onShowToast("Asistent dodat", true);
       },
       onError: (err: Error) => {
@@ -53,6 +105,7 @@ export function AssistantPanel({
       onError: () => onShowToast("Greška pri uklanjanju", false),
     });
   };
+
 
   return (
     <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
@@ -89,21 +142,21 @@ export function AssistantPanel({
               key={a.id}
               className="flex items-center justify-between py-2 px-3 bg-primary-50/3 border border-primary-100 rounded-xl"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center shrink-0">
                   <span className="text-xs font-bold text-primary-700">
                     {a.firstName[0]}
                     {a.lastName[0]}
                   </span>
                 </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-900">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-900 truncate">
                     {a.firstName} {a.lastName}
                   </p>
-                  <p className="text-xs text-primary-600">{a.email}</p>
+                  <p className="text-xs text-primary-600 truncate">{a.email}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0 ml-2">
                 {a.isOwner ? (
                   <span className="text-xs bg-primary-100 text-primary-700 font-semibold px-2 py-0.5 rounded-full">
                     Vlasnik
@@ -111,7 +164,6 @@ export function AssistantPanel({
                 ) : isOwner ? (
                   <Button
                     variant="danger"
-                    className="bg-red-700/70 text-white"
                     size="sm"
                     onClick={() => handleRemove(a.id)}
                     loading={removeMutation.isPending && removeMutation.variables === a.id}
@@ -139,25 +191,58 @@ export function AssistantPanel({
             Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati
             ili uklanjati druge asistente.
           </p>
-          <div className="flex gap-2">
+          <div ref={containerRef} className="relative">
             <input
-              type="email"
-              value={emailInput}
-              onChange={(e) => setEmailInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-              placeholder="novi.asistent@uns.ac.rs"
-              className="flex-1 input-field"
+              type="text"
+              value={inputValue}
+              onChange={(e) => handleInputChange(e.target.value)}
+              onFocus={() => inputValue.trim().length > 0 && setIsOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleAdd();
+                if (e.key === "Escape") setIsOpen(false);
+              }}
+              placeholder="Pretraži po imenu ili email-u..."
+              className="w-full input-field pr-8"
+              autoComplete="off"
             />
-            <Button
-              variant="primary"
-              onClick={handleAdd}
-              disabled={!emailInput.trim()}
-              loading={addMutation.isPending}
-              icon={<Plus size={14} />}
-            >
-              Dodaj
-            </Button>
+            {inputValue && (
+              <button
+                type="button"
+                onMouseDown={(e) => { e.preventDefault(); setInputValue(""); setSelectedEmail(""); setIsOpen(false); }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
+              >
+                <X size={14} />
+              </button>
+            )}
+            {isOpen && filtered.length > 0 && (
+              <ul className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-52 overflow-y-auto">
+                {filtered.map((a) => (
+                  <li
+                    key={a.id}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      handleSelect(a.email);
+                    }}
+                    className="flex items-center gap-3 px-3 py-2 hover:bg-primary-50 cursor-pointer"
+                  >
+                    <div className="w-7 h-7 bg-primary-100 rounded-lg flex items-center justify-center shrink-0">
+                      <span className="text-xs font-bold text-primary-700">
+                        {a.firstName[0]}
+                        {a.lastName[0]}
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-gray-900 truncate">
+                        {a.firstName} {a.lastName}
+                      </p>
+                      <p className="text-xs text-primary-600 truncate">{a.email}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
+          <p className="text-xs text-gray-400 mt-1.5">Izaberi iz liste ili pritisni Enter za dodavanje.</p>
         </div>
       )}
     </div>
