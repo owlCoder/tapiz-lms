@@ -5,7 +5,7 @@ import {
   getStudentRow, getStudentMatrix, buildWeeklyBuckets, computeFilteredStats,
 } from "../../utils/studentTrendHelpers";
 import { getPrimary } from "../../utils/theme";
-import { ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../constants/SessionTypes";
+import { ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS, TYPE_DOT_LEGEND } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 import type { Student } from "../../models/students/Student";
@@ -101,13 +101,7 @@ export function SubjectAttendanceCard({ subject, stats, matrix, student, session
   );
 
   const barColor = useMemo(() => {
-    const typeColorMap: Record<SessionType, string> = {
-      Predavanja: "#10b981",
-      "Računarske vežbe": primaryColor,
-      "Auditorne vežbe": "#8b5cf6",
-      "Labaratorijske vežbe": "#f59e0b",
-    };
-    return activeType ? (typeColorMap[activeType] ?? primaryColor) : primaryColor;
+    return activeType ? (TYPE_DOT_LEGEND[activeType] ?? primaryColor) : primaryColor;
   }, [activeType, primaryColor]);
 
   if (!row || !matrixRow) {

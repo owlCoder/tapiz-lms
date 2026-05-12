@@ -1,6 +1,6 @@
 // components/ui/calendar/DayCell.tsx
 import { toDateKey } from "../../utils/date";
-import { TYPE_COLORS, SessionType } from "../../constants/SessionTypes";
+import { TYPE_DOT_LEGEND, SessionType } from "../../constants/SessionTypes";
 
 export interface DayCellSession {
   id: string | number;
@@ -20,17 +20,6 @@ export interface DayCellProps {
   className?: string;
   disabled?: boolean;
 }
-
-// Solid dot colors per session type
-const TYPE_DOT: Record<SessionType, string> = {
-  Predavanja: "bg-emerald-500",
-  "Računarske vežbe": "bg-primary-500",
-  "Auditorne vežbe": "bg-violet-500",
-  "Labaratorijske vežbe": "bg-amber-500",
-};
-
-// Suppress unused import warning — TYPE_COLORS still exported from SessionTypes
-void TYPE_COLORS;
 
 export function DayCell({
   date,
@@ -101,7 +90,7 @@ export function DayCell({
           {visibleDots.map((session) => {
             const dotColor = isToday
               ? "bg-white/75"
-              : TYPE_DOT[session.sessionType] ?? "bg-gray-400";
+              : TYPE_DOT_LEGEND[session.sessionType] ?? "bg-gray-400";
             const dimmed =
               (attendanceMode === "item" || attendanceMode === "dot-per-session") &&
               session.attended === false;
@@ -134,7 +123,7 @@ export function DayCell({
       {attendanceMode === "dot" && hasSessions && (
         <div className="flex items-center gap-0.5 flex-wrap justify-center max-w-full">
           {visibleDots.map((session) => {
-            const dotColor = isToday ? "bg-white/75" : TYPE_DOT[session.sessionType] ?? "bg-gray-400";
+            const dotColor = isToday ? "bg-white/75" : TYPE_DOT_LEGEND[session.sessionType] ?? "bg-gray-400";
             return (
               <span
                 key={session.id}

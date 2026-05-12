@@ -1,18 +1,13 @@
 // components/landing/CTA.tsx
 import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import { ArrowRight, Star } from "./LandingIcons";
-
-const testimonials = [
-  { name: "Ana Savić", role: "Student", text: "Pratim svoje bodove iz vežbi bez cimanja — apsolutno preporučujem." },
-  { name: "Nemanja Petrović", role: "Asistent", text: "Napokon jedna platforma koja radi sve kako treba. QR skeniranje je spas." },
-];
+import { ArrowRight } from "./LandingIcons";
 
 export function CTA() {
   const { user, isAuthenticated, isLoading } = useAuth();
 
   return (
-    <section className="relative w-full py-24 px-6 bg-[#020810] overflow-hidden">
+    <section className="relative w-full pb-18 px-6 bg-[#020810] overflow-hidden">
       {/* Background patterns */}
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: "repeating-linear-gradient(45deg, rgba(55,138,221,0.03) 0px, rgba(55,138,221,0.03) 2px, transparent 2px, transparent 8px), repeating-linear-gradient(135deg, rgba(55,138,221,0.02) 0px, rgba(55,138,221,0.02) 1px, transparent 1px, transparent 6px)" }} />
@@ -52,27 +47,6 @@ export function CTA() {
               </div>
             )
           )}
-        </div>
-
-        {/* Social proof */}
-        <div className="w-full border-t border-[rgba(55,138,221,0.2)] pt-10 flex flex-wrap justify-center gap-8 items-start">
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex gap-1 text-[#F5B042]">
-              {Array.from({ length: 5 }).map((_, i) => <Star key={i} />)}
-            </div>
-            <span className="text-sm text-white/50">
-              <strong className="text-[#85B7EB]">4.9/5</strong> na osnovu 95+ recenzija
-            </span>
-          </div>
-          <div className="flex gap-6 flex-wrap justify-center">
-            {testimonials.map((t, i) => (
-              <div key={i} className="max-w-xs text-left bg-white/[0.07] rounded-xl p-4 border border-white/15 backdrop-blur-sm hover:bg-white/10 hover:border-white/25 transition-all duration-200">
-                <p className="text-sm text-white/70 italic m-0 mb-2 leading-relaxed">"{t.text}"</p>
-                <div className="text-xs text-[#85B7EB] font-semibold">{t.name}</div>
-                <div className="text-xs text-white/40">{t.role}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
