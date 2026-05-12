@@ -33,70 +33,41 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
 
   return (
     <div
-      className="lg:col-span-2"
-      style={{
-        background: "var(--color-ink-200)",
-        border: "1px solid var(--color-border)",
-        display: "flex",
-        flexDirection: "column",
-        animation: "var(--animate-fade-in-up)",
-        animationDelay: "80ms",
-      }}
+      className="lg:col-span-2 bg-ink-200 border border-border flex flex-col animate-fade-in-up"
+      style={{ animationDelay: "80ms" }}
     >
       {/* Header */}
-      <div style={{
-        borderBottom: "1px solid var(--color-border)",
-        padding: "14px 18px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        flexWrap: "wrap",
-      }}>
+      <div className="border-b border-border px-4.5 py-3.5 flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <div className="kicker" style={{ color: "var(--color-primary-300)" }}>03 · PRISUSTVO PO TERMINIMA</div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: 0, marginTop: 4, color: "var(--color-txt-1)" }}>
+          <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
+          <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
             Sedmični grafik prisustva
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className="flex gap-2 flex-wrap">
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-            style={{ padding: "4px 8px", fontSize: 11, fontFamily: "var(--font-mono)" }}
+            className="px-2 py-1 text-[11px] font-(--font-mono)"
           >
             <option value="all">Svi predmeti</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
           </select>
           {availableTypes.length > 1 && (
-            <div style={{ display: "flex", gap: 4 }}>
+            <div className="flex gap-1">
               <button
                 onClick={() => setSelectedType("all")}
-                style={{
-                  padding: "4px 10px",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  letterSpacing: "0.1em",
-                  background: selectedType === "all" ? "var(--color-primary-300)" : "transparent",
-                  color: selectedType === "all" ? "#000" : "var(--color-txt-3)",
-                  border: "1px solid",
-                  borderColor: selectedType === "all" ? "var(--color-primary-300)" : "var(--color-border-hi)",
-                }}
+                className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
+                  ? "bg-primary-300 border-primary-300 text-black"
+                  : "bg-transparent border-border-hi text-txt-3"}`}
               >SVE</button>
               {availableTypes.map((t) => (
                 <button
                   key={t}
                   onClick={() => setSelectedType(t)}
-                  style={{
-                    padding: "4px 10px",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 10,
-                    letterSpacing: "0.1em",
-                    background: selectedType === t ? "var(--color-primary-300)" : "transparent",
-                    color: selectedType === t ? "#000" : "var(--color-txt-3)",
-                    border: "1px solid",
-                    borderColor: selectedType === t ? "var(--color-primary-300)" : "var(--color-border-hi)",
-                  }}
+                  className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === t
+                    ? "bg-primary-300 border-primary-300 text-black"
+                    : "bg-transparent border-border-hi text-txt-3"}`}
                 >{t.toUpperCase()}</button>
               ))}
             </div>
@@ -105,55 +76,46 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       </div>
 
       {/* Chart body */}
-      <div style={{ padding: "18px 18px 14px", flex: 1, display: "flex", flexDirection: "column" }}>
+      <div className="p-4.5 pb-3.5 flex-1 flex flex-col">
         {filtered.length === 0 ? (
           <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
         ) : (
           <>
             {/* Bars */}
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: "clamp(120px, 18vw, 168px)", flex: 1 }}>
+            <div className="flex items-end gap-1 h-[clamp(120px,18vw,168px)] flex-1">
               {filtered.map((s, i) => {
                 const isHighest = s.pct === Math.max(...filtered.map(x => x.pct));
                 const barH = Math.max(4, Math.round((s.pct / maxPct) * 104));
                 return (
-                  <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, gap: 3 }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: isHighest ? "var(--color-signal-400)" : "var(--color-txt-3)" }}>
+                  <div key={i} className="flex flex-col items-center flex-1 gap-0.75">
+                    <span className={`font-(--font-mono) text-[9px] ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
                       {Math.round(s.pct)}%
                     </span>
                     <div
-                      className="tz-bar"
+                      className="tz-bar w-full transition-all"
                       style={{
-                        width: "100%",
                         height: barH,
                         background: isHighest ? "var(--color-signal-400)" : "var(--color-primary-400)",
                         animationDelay: `${i * 60}ms`,
                       }}
                       title={`Termin ${s.sessionNumber}: ${Math.round(s.pct)}% (${s.count} prisutnih)`}
                     />
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)" }}>T{s.sessionNumber}</span>
+                    <span className="font-(--font-mono) text-[9px] text-txt-4">T{s.sessionNumber}</span>
                   </div>
                 );
               })}
             </div>
 
             {/* Stat strip */}
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              borderTop: "1px solid var(--color-border)",
-              marginTop: 12,
-            }}>
+            <div className="grid grid-cols-3 border-t border-border mt-3">
               {[
                 ["TERMINA", String(filtered.length)],
                 ["PROSEK", `${avgPct}%`],
                 ["MAKSIMUM", `${Math.round(Math.max(...filtered.map(s => s.pct)))}%`],
               ].map(([k, v], i) => (
-                <div key={i} style={{
-                  padding: "10px 12px",
-                  borderLeft: i > 0 ? "1px solid var(--color-border)" : "none",
-                }}>
-                  <div className="kicker" style={{ color: "var(--color-txt-4)" }}>{k}</div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 18, fontWeight: 600, color: "var(--color-txt-1)", marginTop: 3 }}>{v}</div>
+                <div key={i} className={`p-2.5 px-3 ${i > 0 ? "border-l border-border" : ""}`}>
+                  <div className="kicker text-txt-4">{k}</div>
+                  <div className="font-(--font-mono) text-lg text-txt-1 mt-0.75">{v}</div>
                 </div>
               ))}
             </div>

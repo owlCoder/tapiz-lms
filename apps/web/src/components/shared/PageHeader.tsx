@@ -12,24 +12,19 @@ interface Props {
 export function PageHeader({ title, subtitle, action, icon, className = "" }: Props) {
   return (
     <div
-      className={`flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 ${className}`}
-      style={{ animation: "var(--animate-fade-in-up)", paddingBottom: 16, borderBottom: "1px solid var(--color-border)", marginBottom: 20 }}
+      className={`flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 border-b border-border mb-5 animate-fade-in-up ${className}`}
     >
       <div>
         {subtitle && (
-          <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 6 }}>
+          <div className="kicker text-primary-300! mb-1.5">
             {subtitle}
           </div>
         )}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {icon && <span style={{ color: "var(--color-primary-300)" }}>{icon}</span>}
-          <h2 style={{
-            fontFamily: "var(--font-display)",
-            fontSize: 22,
-            fontWeight: 600,
-            letterSpacing: "-0.03em",
-            color: "var(--color-txt-1)",
-          }}>{title}</h2>
+        <div className="flex items-center gap-2.5">
+          {icon && <span className="text-primary-300">{icon}</span>}
+          <h2 className="font-(--font-display) text-[22px] tracking-[-0.03em] text-txt-1">
+            {title}
+          </h2>
         </div>
       </div>
       {action && <div>{action}</div>}

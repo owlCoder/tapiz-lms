@@ -15,33 +15,25 @@ export function DashKpi({ label, value, sub, color, icon, delay = 0, loading = f
 
   return (
     <div
-      style={{
-        background: "var(--color-ink-200)",
-        border: "1px solid var(--color-border)",
-        borderLeft: "3px solid var(--color-primary-300)",
-        padding: "16px 18px",
-        minHeight: 142,
-        display: "flex",
-        flexDirection: "column",
-        gap: 4,
-        animation: "var(--animate-count-up)",
-        animationDelay: `${delay}ms`,
-      }}
+      className="bg-ink-200 border border-border border-l-[3px] border-l-primary-300 p-[16px_18px] min-h-35.5 flex flex-col gap-1 animate-count-up"
+      style={{ animationDelay: `${delay}ms` }}
     >
-      <div className="kicker" style={{ color: "var(--color-txt-3)" }}>{label}</div>
-      <div style={{
-        fontFamily: "var(--font-display)",
-        fontSize: 32,
-        fontWeight: 700,
-        letterSpacing: 0,
-        lineHeight: 1,
-        color: color === "text-warn" ? "var(--color-warn)" : color === "text-good" ? "var(--color-good)" : "var(--color-txt-1)",
-        marginTop: 4,
-      }}>{value}</div>
+      <div className="kicker text-txt-3">{label}</div>
+      <div
+        className={`font-(--font-display) text-[32px] tracking-normal leading-none mt-1 ${
+          color === "text-warn" 
+            ? "text-warn" 
+            : color === "text-good" 
+              ? "text-good" 
+              : "text-txt-1"
+        }`}
+      >
+        {value}
+      </div>
       {sub && (
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 4 }}>{sub}</div>
+        <div className="font-(--font-mono) text-[10px] text-txt-3 mt-1">{sub}</div>
       )}
-      <div style={{ marginTop: "auto", paddingTop: 8, color: "var(--color-primary-300)", opacity: 0.5 }}>{icon}</div>
+      <div className="mt-auto pt-2 text-primary-300 opacity-50">{icon}</div>
     </div>
   );
 }
