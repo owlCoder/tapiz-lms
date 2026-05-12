@@ -72,7 +72,7 @@ export function DesktopSidebar({
       >
         {/* Brand block */}
         <div
-          className={`flex h-14 items-center border-b border-border1px-3.5
+          className={`flex h-14 items-center border-b border-border1 px-3.5
             collapsed ? "justify-center" : "justify-between"
           }`}
         >
