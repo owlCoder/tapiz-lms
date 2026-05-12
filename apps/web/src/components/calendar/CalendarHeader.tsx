@@ -1,14 +1,7 @@
 // Month navigation header with session count and type legend.
 import { ChevronLeft, ChevronRight } from "../icons";
-import type { SessionType } from "../../constants/SessionTypes";
+import { TYPE_DOT_LEGEND, type SessionType } from "../../constants/SessionTypes";
 import { MONTH_NAMES } from "../../utils/date";
-
-const TYPE_DOT_LEGEND: Record<SessionType, string> = {
-  Predavanja: "bg-emerald-500",
-  "Računarske vežbe": "bg-primary-500",
-  "Auditorne vežbe": "bg-violet-500",
-  "Labaratorijske vežbe": "bg-amber-500",
-};
 
 interface CalendarHeaderProps {
   year: number;
