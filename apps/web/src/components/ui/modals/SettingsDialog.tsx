@@ -6,7 +6,6 @@ import { NAV_ITEMS, TITLES } from "../../../config/settingsConstants";
 import { X } from "../../icons";
 import { AboutSection } from "../../shared/settings/AboutSection";
 import { AccountSection } from "../../shared/settings/AccountSection";
-import { AppearanceSection } from "../../shared/settings/AppearanceSection";
 import { MobileNav, DesktopNav } from "../../shared/settings/SettingsLeftNavbar";
 import { UpdateCheckPage } from "../../shared/settings/UpdateSection";
 
@@ -15,7 +14,7 @@ interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ onClose }: SettingsDialogProps) {
-  const [section, setSection] = useState<Section>("appearance");
+  const [section, setSection] = useState<Section>("account");
 
   return createPortal(
     <div
@@ -62,7 +61,6 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 sm:min-h-0">
-            {section === "appearance" && <AppearanceSection />}
             {section === "account" && <AccountSection />}
             {section === "about" && <AboutSection />}
             {section === "update" && <UpdateCheckPage />}

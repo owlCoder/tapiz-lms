@@ -1,26 +1,46 @@
 import { SkeletonKpiCard } from "../../ui/skeleton/CardSkeletons";
 
-export function DashKpi({ label, value, sub, color, icon, delay = 0, loading = false }: {
+export function DashKpi({ label, value, sub, icon, delay = 0, loading = false }: {
   label: string;
   value: string | null;
   sub?: string;
-  color: string;
+  color?: string;
   icon: React.ReactNode;
   delay?: number;
   loading?: boolean;
 }) {
-  // Show the existing skeleton component when loading or no value
   if (loading || value === null) {
     return <SkeletonKpiCard delay={delay} />;
   }
 
-  // Normal rendered card
   return (
-    <div className="card card-hover text-center py-5" style={{ animation: "var(--animate-count-up)", animationDelay: `${delay}ms` }}>
-      <div className={`flex justify-center mb-2 ${color} opacity-60`}>{icon}</div>
-      <p className={`text-3xl font-bold ${color}`}>{value}</p>
-      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
-      <p className="text-xs text-gray-700 mt-2 uppercase tracking-wider font-medium">{label}</p>
+    <div
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border)",
+        borderLeft: "3px solid var(--color-primary-300)",
+        padding: "16px 18px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 4,
+        animation: "var(--animate-count-up)",
+        animationDelay: `${delay}ms`,
+      }}
+    >
+      <div className="kicker" style={{ color: "var(--color-txt-3)" }}>{label}</div>
+      <div style={{
+        fontFamily: "var(--font-display)",
+        fontSize: 32,
+        fontWeight: 700,
+        letterSpacing: "-0.03em",
+        lineHeight: 1,
+        color: "var(--color-txt-1)",
+        marginTop: 4,
+      }}>{value}</div>
+      {sub && (
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 4 }}>{sub}</div>
+      )}
+      <div style={{ marginTop: "auto", paddingTop: 8, color: "var(--color-primary-300)", opacity: 0.5 }}>{icon}</div>
     </div>
   );
 }

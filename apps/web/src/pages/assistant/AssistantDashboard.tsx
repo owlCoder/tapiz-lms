@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
 import { useStudents } from "../../hooks/students/useStudentQueries";
@@ -12,13 +11,18 @@ import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCa
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
 import { DashKpi } from "../../components/dashboard/kpi/DashKpi";
 import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { User, Clock, Users, Book, Alert, Activity, Info, CalendarMonth, CalendarWeek } from "../../components/icons";
+import { Users, Book, Alert, Activity, Info } from "../../components/icons";
 import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
 import { AtRiskStudent } from "../../types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
+const DAY_SR = ["Nedelja","Ponedeljak","Utorak","Sreda","Četvrtak","Petak","Subota"];
+
+function formatDateSr(d: Date) {
+  return `${DAY_SR[d.getDay()].toUpperCase()} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+}
 
 export default function AssistantDashboard() {
   const { user } = useAuth();
@@ -35,13 +39,9 @@ export default function AssistantDashboard() {
     return () => clearInterval(id);
   }, []);
 
-  // Show full-page skeleton until all essential data is loaded
   const isLoading = loadingWeekly || loadingMonthly || loadingStudents || loadingSubjects;
-  if (isLoading) {
-    return <DashboardSkeleton />;
-  }
+  if (isLoading) return <DashboardSkeleton />;
 
-  // Data is ready – render actual dashboard
   const totalStudents = studentsPage?.total ?? null;
   const activeSubjCount = activeSubjects?.length ?? null;
   const inactiveSubjCount = inactiveSubjects?.length ?? 0;
@@ -59,146 +59,272 @@ export default function AssistantDashboard() {
   const subjectsSorted = [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct);
   const totalEnrolled = weeklyReports.reduce((s, r) => s + r.enrolledCount, 0);
 
-  const dateStr = now.toLocaleDateString("sr-Latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const timeShort = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
   return (
     <Layout wide>
-      <div className="space-y-5">
-        <PageHeader
-          icon={<User size={18} className="text-primary-600 mt-1" />}
-          title={profile ? `Dobrodošli, ${profile.firstName}` : "Pregled sistema"}
-          subtitle={"Danas je " + dateStr}
-          action={
-            <div className="flex items-center gap-2 shrink-0">
-              <Clock size={20} className="text-primary-600" />
-              <span className="text-2xl sm:text-3xl font-mono font-semibold text-primary-600 whitespace-nowrap">
-                <span className="hidden sm:inline">{timeStr}</span>
-                <span className="sm:hidden">{timeShort}</span>
-              </span>
-            </div>
-          }
-          className="flex-row! justify-between! items-start!"
-        />
+      <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
 
-        {/* KPI row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <DashKpi label="Registrovanih studenata" value={String(totalStudents ?? "—")} sub={totalEnrolled > 0 ? `${totalEnrolled} upisano aktivno` : undefined} color="text-primary-700" icon={<Users size={22} />} delay={0} />
-          <DashKpi label="Aktivnih predmeta" value={String(activeSubjCount ?? "—")} sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"} color="text-sky-600" icon={<Book size={22} />} delay={80} />
-          <DashKpi label="Prosečno prisustvo (sed.)" value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"} sub={weeklyTotalSessions > 0 ? `${weeklyTotalSessions} termina` : undefined} color={weeklyAvg !== null ? (weeklyAvg >= 80 ? "text-emerald-600" : weeklyAvg >= 65 ? "text-amber-600" : "text-red-500") : "text-gray-400"} icon={<Activity size={22} />} delay={160} />
-          <DashKpi label="Studenti u riziku" value={String(uniqueAtRisk.length)} sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined} color={uniqueAtRisk.length === 0 ? "text-emerald-600" : uniqueAtRisk.length <= 3 ? "text-amber-600" : "text-red-500"} icon={<Alert size={22} />} delay={240} />
+        {/* ── Banner row ─────────────────────────────────────────── */}
+        <div style={{
+          borderBottom: "1px solid var(--color-border)",
+          padding: "20px 24px",
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 16,
+          background: "var(--color-ink-200)",
+          marginBottom: 0,
+        }}>
+          <div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)" }}>
+              {formatDateSr(now)} · {timeStr.split(":").slice(0,2).join(":")}
+            </div>
+            <h1 style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 32,
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
+              margin: "6px 0 2px",
+              color: "var(--color-txt-1)",
+            }}>
+              Dobro jutro,{" "}
+              <span style={{ color: "var(--color-primary-300)" }}>
+                {profile?.firstName ?? user?.firstName ?? "asistent"}
+              </span>.
+            </h1>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
+              {activeSubjCount ?? "—"} aktivnih predmeta · {weeklyTotalSessions} termina sedmično
+            </div>
+          </div>
+
+          {/* Inline stat strip */}
+          <div style={{ display: "flex", flexWrap: "wrap" }}>
+            {[
+              ["STUDENTI", String(totalStudents ?? "—")],
+              ["PRISUSTVO", weeklyAvg !== null ? `${weeklyAvg}%` : "—"],
+              ["U RIZIKU", String(uniqueAtRisk.length)],
+              ["VREME", <span key="t" className="hidden sm:inline" style={{ fontFamily: "var(--font-mono)" }}>{timeStr}</span>],
+            ].map(([k, v], i) => (
+              <div key={i} style={{
+                padding: "6px 20px",
+                borderLeft: "1px solid var(--color-border)",
+                minWidth: 90,
+              }}>
+                <div className="kicker" style={{ color: "var(--color-txt-4)" }}>{k}</div>
+                <div style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: "-0.02em",
+                  marginTop: 3,
+                  color: k === "U RIZIKU" && uniqueAtRisk.length > 0 ? "var(--color-warn)" : "var(--color-txt-1)",
+                }}>{v}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Chart + Top subjects */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          <AttendanceChart reports={weeklyReports} />
-          <div className="card lg:col-span-2">
-            {/* Header with icon, title, and subtitle */}
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-                <CalendarWeek size={18} className="text-primary-600" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-gray-900">
-                  Predmeti po prisustvu
-                </h3>
-                <p className="text-xs text-primary-600 mt-0.5">
-                  Sedmični izveštaj, opadajuće od predmeta sa najviše prisustva
-                </p>
-              </div>
+        {/* ── Main content ───────────────────────────────────────── */}
+        <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: 24 }}>
+
+          {/* 01 · KPI row */}
+          <section>
+            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>01 · KLJUČNI POKAZATELJI</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "var(--color-border)" }}>
+              <DashKpi
+                label="Registrovanih studenata"
+                value={String(totalStudents ?? "—")}
+                sub={totalEnrolled > 0 ? `${totalEnrolled} upisano aktivno` : undefined}
+                color="text-primary-300"
+                icon={<Users size={18} />}
+                delay={0}
+              />
+              <DashKpi
+                label="Aktivnih predmeta"
+                value={String(activeSubjCount ?? "—")}
+                sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"}
+                color="text-primary-300"
+                icon={<Book size={18} />}
+                delay={60}
+              />
+              <DashKpi
+                label="Prosečno prisustvo (sed.)"
+                value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"}
+                sub={weeklyTotalSessions > 0 ? `${weeklyTotalSessions} termina` : undefined}
+                color={weeklyAvg !== null ? (weeklyAvg >= 80 ? "text-good" : weeklyAvg >= 65 ? "text-warn" : "text-warn") : "text-txt-3"}
+                icon={<Activity size={18} />}
+                delay={120}
+              />
+              <DashKpi
+                label="Studenti u riziku"
+                value={String(uniqueAtRisk.length)}
+                sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined}
+                color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
+                icon={<Alert size={18} />}
+                delay={180}
+              />
             </div>
-            {subjectsSorted.length === 0 ? (
-              <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka o predmetima za ovaj period" />
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          </section>
+
+          {/* 02 · Chart + subjects */}
+          <section>
+            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>02 · PRISUSTVO I PREDMETI</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+              <AttendanceChart reports={weeklyReports} />
+
+              {/* Subject attendance table */}
+              <div style={{
+                background: "var(--color-ink-200)",
+                display: "flex",
+                flexDirection: "column",
+              }}>
+                <div style={{ borderBottom: "1px solid var(--color-border)", padding: "14px 18px" }}>
+                  <div className="kicker" style={{ color: "var(--color-primary-300)" }}>PREDMETI PO PRISUSTVU</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 4 }}>
+                    Sedmični izveštaj
+                  </div>
+                </div>
                 {subjectsSorted.length === 0 ? (
-                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka o predmetima" />
+                  <div style={{ padding: 18 }}>
+                    <EmptyState icon={<Info size={24} />} message="Nema podataka o predmetima za ovaj period" />
+                  </div>
                 ) : (
-                  subjectsSorted.map((s) => {
-                    const p = Math.round(s.avgAttendancePct);
-                    return (
-                      <div key={s.subjectId} className="p-3 rounded-xl border bg-primary-50/5! border-primary-200 transition-all">
-                        <div className="flex justify-between mb-2">
-                          <div>
-                            <p className="text-xs font-semibold text-gray-800 text-wrap">{s.subjectName}</p>
-                            <p className="text-[10px] text-gray-400 font-mono">{s.academicYear}</p>
+                  <div style={{ flex: 1, overflow: "auto" }}>
+                    {/* Header */}
+                    <div style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 60px 60px",
+                      borderBottom: "1px solid var(--color-border)",
+                    }}>
+                      {["PREDMET","TERMINA","PROSEK"].map((h, i) => (
+                        <div key={i} className="kicker" style={{
+                          padding: "8px 12px",
+                          color: "var(--color-txt-4)",
+                          borderLeft: i > 0 ? "1px solid var(--color-border)" : "none",
+                          textAlign: i > 0 ? "center" : "left",
+                        }}>{h}</div>
+                      ))}
+                    </div>
+                    {subjectsSorted.map((s, idx) => {
+                      const p = Math.round(s.avgAttendancePct);
+                      const pColor = p >= 85 ? "var(--color-signal-400)" : p >= 70 ? "var(--color-primary-300)" : "var(--color-warn)";
+                      return (
+                        <div
+                          key={s.subjectId}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "1fr 60px 60px",
+                            borderBottom: "1px solid var(--color-border)",
+                            background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
+                          }}
+                        >
+                          <div style={{ padding: "10px 12px" }}>
+                            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-txt-1)" }}>{s.subjectName}</div>
+                            <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", marginTop: 2 }}>
+                              {s.enrolledCount} upisanih
+                            </div>
+                            <div style={{ height: 2, background: "var(--color-ink-400)", marginTop: 6, position: "relative" }}>
+                              <div style={{ position: "absolute", inset: 0, width: `${p}%`, background: pColor, transition: "width 0.4s ease" }} />
+                            </div>
                           </div>
-                          <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
+                          <div style={{ borderLeft: "1px solid var(--color-border)", padding: "10px 0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--color-txt-2)" }}>{s.totalSessions}</span>
+                          </div>
+                          <div style={{ borderLeft: "1px solid var(--color-border)", padding: "10px 0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, fontWeight: 600, color: pColor }}>{p}%</span>
+                          </div>
                         </div>
-                        <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
-                          <div
-                            className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500/70"}`}
-                            style={{ width: `${p}%` }}
-                          />
-                        </div>
-                        <div className="flex justify-between text-[10px] text-gray-600">
-                          <span>{s.enrolledCount} studenata</span>
-                          <span>{s.totalSessions} termina</span>
-                        </div>
-                      </div>
-                    );
-                  })
+                      );
+                    })}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        </div>
-
-        {/* At-risk + System status */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
-          <SystemStatusCard />
-        </div>
-
-        {/* Monthly overview + Maintenance + Update check */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          <div className="card lg:col-span-2">
-            {/* Header with icon, title, and subtitle */}
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-                <CalendarMonth size={18} className="text-primary-600" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-gray-900">
-                  Mesečni pregled predmeta
-                </h3>
-                <p className="text-xs text-primary-600 mt-0.5">
-                  Prisustva po predmetima za tekući mesec
-                </p>
-              </div>
             </div>
-            {monthlyReports.length === 0 ? (
-              <EmptyState message="Nema mesečnih podataka." />
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {monthlyReports.map((r) => {
-                  const p = Math.round(r.avgAttendancePct);
-                  return (
-                    <div key={r.subjectId} className="p-3 rounded-xl border bg-primary-50/5! border-primary-200 transition-all">
-                      <div className="flex justify-between mb-2">
-                        <div>
-                          <p className="text-xs font-semibold text-gray-800 text-wrap">{r.subjectName}</p>
-                          <p className="text-[10px] text-gray-400 font-mono">{r.subjectCode}</p>
-                        </div>
-                        <span className={`text-xs font-bold ${p >= 85 ? "text-emerald-600" : p >= 70 ? "text-amber-600" : "text-red-500"}`}>{p}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden mb-2">
-                        <div className={`h-full rounded-full ${p >= 85 ? "bg-emerald-600" : p >= 70 ? "bg-amber-400" : "bg-red-500/70"}`} style={{ width: `${p}%` }} />
-                      </div>
-                      <div className="flex justify-between text-[10px] text-gray-600">
-                        <span>{r.enrolledCount} studenata</span>
-                        <span>{r.totalSessions} termina</span>
-                        {r.studentsAtRisk.length > 0 && <span className="text-red-600 font-medium">{r.studentsAtRisk.length} u riziku</span>}
-                      </div>
+          </section>
+
+          {/* 03 · At-risk + System status */}
+          <section>
+            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>03 · STUDENTI I SISTEM</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+              <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
+              <SystemStatusCard />
+            </div>
+          </section>
+
+          {/* 04 · Monthly overview + Maintenance + Updates */}
+          <section>
+            <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 10 }}>04 · MESEČNI PREGLED</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: "var(--color-border)" }}>
+
+              {/* Monthly subject table */}
+              <div style={{ background: "var(--color-ink-200)", display: "flex", flexDirection: "column" }}>
+                <div style={{ borderBottom: "1px solid var(--color-border)", padding: "14px 18px" }}>
+                  <div className="kicker" style={{ color: "var(--color-primary-300)" }}>MESEČNI PREGLED PREDMETA</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 4 }}>
+                    Prisustvo po predmetima
+                  </div>
+                </div>
+                {monthlyReports.length === 0 ? (
+                  <div style={{ padding: 18 }}>
+                    <EmptyState message="Nema mesečnih podataka." />
+                  </div>
+                ) : (
+                  <div style={{ flex: 1 }}>
+                    {/* Header */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 56px", borderBottom: "1px solid var(--color-border)" }}>
+                      {["PREDMET", "PROSEK"].map((h, i) => (
+                        <div key={i} className="kicker" style={{
+                          padding: "8px 12px",
+                          color: "var(--color-txt-4)",
+                          borderLeft: i > 0 ? "1px solid var(--color-border)" : "none",
+                          textAlign: i > 0 ? "center" : "left",
+                        }}>{h}</div>
+                      ))}
                     </div>
-                  );
-                })}
+                    {monthlyReports.map((r, idx) => {
+                      const p = Math.round(r.avgAttendancePct);
+                      const pColor = p >= 85 ? "var(--color-signal-400)" : p >= 70 ? "var(--color-primary-300)" : "var(--color-warn)";
+                      return (
+                        <div
+                          key={r.subjectId}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "1fr 56px",
+                            borderBottom: "1px solid var(--color-border)",
+                            background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
+                          }}
+                        >
+                          <div style={{ padding: "10px 12px" }}>
+                            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-txt-1)" }}>{r.subjectName}</div>
+                            <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", marginTop: 2 }}>
+                              {r.subjectCode}
+                              {r.studentsAtRisk.length > 0 && (
+                                <span style={{ color: "var(--color-warn)", marginLeft: 8 }}>
+                                  {r.studentsAtRisk.length} u riziku
+                                </span>
+                              )}
+                            </div>
+                            <div style={{ height: 2, background: "var(--color-ink-400)", marginTop: 6, position: "relative" }}>
+                              <div style={{ position: "absolute", inset: 0, width: `${p}%`, background: pColor }} />
+                            </div>
+                          </div>
+                          <div style={{ borderLeft: "1px solid var(--color-border)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, fontWeight: 600, color: pColor }}>{p}%</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          {user && <MaintenancePanel userId={user.sub ?? 0} />}
-          <UpdateCheckPage />
+
+              {user && <MaintenancePanel userId={user.sub ?? 0} />}
+              <UpdateCheckPage />
+            </div>
+          </section>
+
         </div>
       </div>
     </Layout>

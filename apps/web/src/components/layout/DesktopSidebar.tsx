@@ -1,13 +1,10 @@
 // Collapsible desktop sidebar — Grid Brutalism variant
 import { Fragment } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LogoSection } from "./logo/LogoSection";
-import { LogoMark } from "../icons";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
 import { OnboardingWizard } from "../onboarding/OnboardingWizard";
 import { Icons } from "../icons/LayoutIcons";
-import { UserInitialsAvatar } from "./avatar/UserInitialsAvatar";
 import type { NavItem } from "../../types/NavItem";
 import type { AuthUser } from "../../models/auth/AuthUser";
 
@@ -197,7 +194,7 @@ export function DesktopSidebar({
                   }}>
                     {item.icon}
                   </span>
-                  {!collapsed && <span style={{ truncate: "ellipsis" }}>{item.label}</span>}
+                  {!collapsed && <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>}
                   {!collapsed && active && (
                     <span style={{ width: 5, height: 5, background: "var(--color-signal-400)" }} />
                   )}
