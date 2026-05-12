@@ -179,7 +179,7 @@ export default function RegisterPage() {
       </div>
 
       {/* RIGHT PANEL – unchanged (form) */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col" style={{background:"var(--color-ink-100)",borderLeft:"1px solid var(--color-border)"}}>
         <div className="h-0.5 bg-gray-100 w-full">
           <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />
         </div>

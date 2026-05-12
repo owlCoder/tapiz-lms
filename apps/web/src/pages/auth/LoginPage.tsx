@@ -74,9 +74,9 @@ export default function LoginPage() {
   const handleBack = () => { setTwoFactorPending(false); setError(""); };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex" style={{background:"var(--color-ink-100)"}}>
       <LoginLeftPanel />
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12" style={{background:"var(--color-ink-100)",borderLeft:"1px solid var(--color-border)"}}>
         {!twoFactorPending && (
           <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">

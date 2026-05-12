@@ -1,4 +1,4 @@
-// Collapsible desktop sidebar — navigation, user info, and settings.
+// Collapsible desktop sidebar — Grid Brutalism variant
 import { Fragment } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LogoSection } from "./logo/LogoSection";
@@ -26,6 +26,20 @@ interface DesktopSidebarProps {
   onLogout: () => void;
 }
 
+// Map nav labels to 2-digit codes
+const NAV_CODES: Record<string, string> = {
+  "/assistant":            "01",
+  "/assistant/qr":         "02",
+  "/assistant/analytics":  "03",
+  "/assistant/scores":     "04",
+  "/assistant/calendar":   "05",
+  "/assistant/students":   "06",
+  "/dashboard":            "01",
+  "/dashboard/scores":     "02",
+  "/dashboard/calendar":   "03",
+  "/dashboard/profile":    "04",
+};
+
 export function DesktopSidebar({
   user,
   navItems,
@@ -49,75 +63,143 @@ export function DesktopSidebar({
         <OnboardingWizard open={showOnboarding} onClose={onOnboardingClose} />
       )}
       <aside
-        className={`
-          sticky top-0 h-screen flex flex-col shrink-0
-          bg-white border-r border-gray-200
-          transition-all duration-300 ease-in-out
-          ${collapsed ? "w-15" : "w-55"}
-        `}
+        style={{
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          flexShrink: 0,
+          background: "var(--color-ink-200)",
+          borderRight: "1px solid var(--color-border)",
+          width: collapsed ? "56px" : "208px",
+          transition: "width 0.2s ease",
+        }}
       >
-        {/* Logo area */}
-        <div className={`flex items-center h-14 border-b border-gray-100 px-3 ${collapsed ? "justify-center" : "justify-between"}`}>
-          {!collapsed && <LogoSection />}
-          {collapsed && <LogoMark size={24} className="bg-primary-700! rounded-md" />}
+        {/* Brand block */}
+        <div style={{
+          borderBottom: "1px solid var(--color-border)",
+          padding: "14px 14px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: collapsed ? "center" : "space-between",
+          height: 56,
+        }}>
+          {!collapsed && (
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{
+                width: 28,
+                height: 28,
+                background: "var(--color-primary-300)",
+                display: "grid",
+                placeItems: "center",
+                color: "#000",
+                fontFamily: "var(--font-display)",
+                fontWeight: 700,
+                fontSize: 16,
+                boxShadow: "2px 2px 0 0 var(--color-signal-400)",
+              }}>T</div>
+              <div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 700, letterSpacing: "-0.02em" }}>TAPIZ</div>
+                <div className="kicker" style={{ marginTop: 1 }}>v2.6 · academia</div>
+              </div>
+            </div>
+          )}
+          {collapsed && (
+            <div style={{
+              width: 28,
+              height: 28,
+              background: "var(--color-primary-300)",
+              display: "grid",
+              placeItems: "center",
+              color: "#000",
+              fontFamily: "var(--font-display)",
+              fontWeight: 700,
+              fontSize: 16,
+              boxShadow: "2px 2px 0 0 var(--color-signal-400)",
+            }}>T</div>
+          )}
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-          {navItems.map((item) => {
+        <nav style={{ padding: "8px 0", flex: 1, overflowY: "auto" }}>
+          {navItems.map((item, idx) => {
             const active = location.pathname === item.to;
+            const code = NAV_CODES[item.to] ?? String(idx + 1).padStart(2, "0");
             return (
               <Fragment key={item.to}>
-                {item.sectionHeader && (
-                  collapsed ? (
-                    <div className="pt-2 pb-1 flex justify-center">
-                      <div className="w-5 h-px bg-gray-200" />
-                    </div>
-                  ) : (
-                    <div className={`pt-3 pb-1 px-2 flex gap-x-1.5`}>
-                      {item.sectionIcon && (
-                        <span className={`text-xs text-gray-600`}>
-                          {item.sectionIcon}
-                        </span>
-                      )}
-                      <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-600 select-none">
-                        {item.sectionHeader}
-                      </p>
-                    </div>
-                  )
+                {item.sectionHeader && !collapsed && (
+                  <div style={{
+                    padding: "10px 14px 4px",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 9,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    color: "var(--color-txt-4)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                  }}>
+                    <div style={{ flex: 1, height: 1, background: "var(--color-border)" }} />
+                    <span>{item.sectionHeader}</span>
+                    <div style={{ flex: 1, height: 1, background: "var(--color-border)" }} />
+                  </div>
+                )}
+                {item.sectionHeader && collapsed && (
+                  <div style={{ padding: "6px 0", display: "flex", justifyContent: "center" }}>
+                    <div style={{ width: 20, height: 1, background: "var(--color-border)" }} />
+                  </div>
                 )}
                 <Link
                   to={item.to}
                   title={collapsed ? item.label : undefined}
-                  className={[
-                    "flex items-center rounded-lg px-2 py-2 text-sm font-medium",
-                    "transition-all duration-150 group",
-                    collapsed ? "justify-center" : "gap-3",
-                    active ? "text-primary-800" : "text-gray-600 hover:bg-gray-50 hover:text-primary-700",
-                  ].join(" ")}
                   style={{
-                    ...(active && !collapsed ? {
-                      background: "linear-gradient(90deg, var(--color-primary-100) 0%, var(--color-primary-50) 60%, transparent 100%)",
-                      borderLeft: "3px solid var(--color-primary-600)",
-                      paddingLeft: "calc(0.5rem - 3px)",
-                      borderRadius: "4px !important",
-                    } : {}),
-                    ...(active && collapsed ? {
-                      background: "linear-gradient(135deg, var(--color-primary-100), var(--color-primary-50))",
-                    } : {}),
+                    display: "grid",
+                    gridTemplateColumns: collapsed ? "1fr" : "26px 1fr 8px",
+                    alignItems: "center",
+                    gap: collapsed ? 0 : 8,
+                    padding: collapsed ? "10px 0" : "9px 14px",
+                    justifyItems: collapsed ? "center" : "start",
+                    background: active ? "var(--color-ink-300)" : "transparent",
+                    borderLeft: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
+                    paddingLeft: active && !collapsed ? "calc(14px - 2px)" : collapsed ? 0 : 14,
+                    color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
+                    textDecoration: "none",
+                    fontSize: 13,
+                    fontWeight: active ? 600 : 500,
+                    transition: "background 0.12s ease, color 0.12s ease, border-color 0.12s ease",
+                  }}
+                  onMouseEnter={e => {
+                    if (!active) {
+                      (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)";
+                      (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)";
+                    }
+                  }}
+                  onMouseLeave={e => {
+                    if (!active) {
+                      (e.currentTarget as HTMLElement).style.background = "transparent";
+                      (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)";
+                    }
                   }}
                 >
-                  <span className={[
-                    "shrink-0 transition-all duration-150",
-                    active ? "text-primary-700 scale-110 ml-1" : "text-gray-500 group-hover:text-primary-600 group-hover:scale-105",
-                  ].join(" ")}>
+                  {!collapsed && (
+                    <span style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 9,
+                      letterSpacing: "0.15em",
+                      color: active ? "var(--color-primary-300)" : "var(--color-txt-4)",
+                    }}>{code}</span>
+                  )}
+                  <span style={{
+                    color: active ? "var(--color-primary-300)" : "inherit",
+                    display: "flex",
+                    alignItems: "center",
+                  }}>
                     {item.icon}
                   </span>
-                  {!collapsed && (
-                    <span className="truncate leading-none">{item.label}</span>
-                  )}
+                  {!collapsed && <span style={{ truncate: "ellipsis" }}>{item.label}</span>}
                   {!collapsed && active && (
-                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0" />
+                    <span style={{ width: 5, height: 5, background: "var(--color-signal-400)" }} />
                   )}
                 </Link>
               </Fragment>
@@ -126,25 +208,54 @@ export function DesktopSidebar({
         </nav>
 
         {/* Footer */}
-        <div className="border-t border-gray-100 px-2 py-3 space-y-2">
-          {/* Profile section — expanded */}
+        <div style={{ borderTop: "1px solid var(--color-border)", padding: 10 }}>
+          {/* User row */}
           {!collapsed && (
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-gray-800 truncate">{user?.firstName} {user?.lastName}</p>
-                  <span className="inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary-500 text-primary-50">
-                    {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
-                  </span>
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              padding: "8px 4px",
+              marginBottom: 6,
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+                <div style={{
+                  width: 28,
+                  height: 28,
+                  background: "var(--color-ink-400)",
+                  display: "grid",
+                  placeItems: "center",
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 600,
+                  fontSize: 11,
+                  color: "var(--color-txt-1)",
+                  flexShrink: 0,
+                }}>
+                  {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-txt-1)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {user?.firstName} {user?.lastName}
+                  </div>
+                  <div className="kicker" style={{ marginTop: 2, color: "var(--color-primary-300)" }}>
+                    {user?.role === "assistant" ? "ASISTENT" : "STUDENT"}
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 shrink-0">
+              <div style={{ display: "flex", alignItems: "center", gap: 2, flexShrink: 0 }}>
                 {isStudent && <NotificationBell className="px-1.5 py-1" />}
                 <button
                   onClick={onLogout}
                   title="Odjava"
-                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  style={{
+                    padding: "6px",
+                    color: "var(--color-warn)",
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                    display: "flex",
+                  }}
                 >
                   {Icons.logOut}
                 </button>
@@ -152,64 +263,92 @@ export function DesktopSidebar({
             </div>
           )}
 
-          {/* Profile section — collapsed: avatar + notification only */}
           {collapsed && (
-            <div className="flex flex-col items-center gap-3">
-              <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingBottom: 4 }}>
+              <div style={{
+                width: 28,
+                height: 28,
+                background: "var(--color-ink-400)",
+                display: "grid",
+                placeItems: "center",
+                fontFamily: "var(--font-display)",
+                fontWeight: 600,
+                fontSize: 11,
+                color: "var(--color-txt-1)",
+              }}>
+                {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
+              </div>
               {isStudent && <NotificationBell className="px-1.5 py-1" />}
             </div>
           )}
 
-          {/* Settings / eUputstvo / Collapse — icon-only row (+ logout last when collapsed) */}
-          <div className={`flex items-center ${collapsed ? "flex-col gap-3" : "justify-around"}`}>
+          {/* Icon row */}
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: collapsed ? "center" : "space-between",
+            flexDirection: collapsed ? "column" : "row",
+            gap: collapsed ? 6 : 0,
+          }}>
             <button
               onClick={onSettingsOpen}
               title="Podešavanja"
-              className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
+              style={{ padding: 6, color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer", display: "flex" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-3)")}
             >
-              <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
-                {Icons.gear}
-              </span>
+              {Icons.gear}
             </button>
 
             {!isStudent && (
               <button
                 onClick={onGuideOpen}
                 title="eUputstvo"
-                className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
+                style={{ padding: 6, color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer", display: "flex" }}
+                onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+                onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-3)")}
               >
-                <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
-                  {Icons.info}
-                </span>
+                {Icons.info}
               </button>
             )}
 
             <button
               onClick={onToggleCollapse}
               title={collapsed ? "Proširi meni" : "Skupi meni"}
-              className="p-1.5 text-gray-500 hover:bg-gray-50 hover:text-primary-700 rounded-lg transition-colors group"
+              style={{ padding: 6, color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer", display: "flex" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-3)")}
             >
-              <span className="shrink-0 transition-all duration-150 group-hover:text-primary-600 group-hover:scale-105">
-                <svg
-                  className={`w-4 h-4 transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`}
-                  fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-                </svg>
-              </span>
+              <svg
+                style={{ width: 14, height: 14, transform: collapsed ? "rotate(180deg)" : "none", transition: "transform 0.2s ease" }}
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+              </svg>
             </button>
 
-            {/* Logout at the very bottom when collapsed */}
             {collapsed && (
               <button
                 onClick={onLogout}
                 title="Odjava"
-                className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full flex justify-center"
+                style={{ padding: 6, color: "var(--color-warn)", background: "transparent", border: "none", cursor: "pointer", display: "flex" }}
               >
                 {Icons.logOut}
               </button>
             )}
           </div>
+        </div>
+
+        {/* Build watermark */}
+        <div style={{
+          padding: "4px 10px 8px",
+          fontFamily: "var(--font-mono)",
+          fontSize: 8,
+          letterSpacing: "0.2em",
+          color: "var(--color-txt-4)",
+          textAlign: "center",
+        }}>
+          {collapsed ? "TZ" : "TAPIZ · BUILD 26.05.12"}
         </div>
       </aside>
     </>
