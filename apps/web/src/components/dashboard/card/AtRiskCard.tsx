@@ -52,7 +52,7 @@ export function AtRiskCard({
       {/* Header */}
       <div className="flex items-center justify-between gap-3 border-b border-border px-[18px] py-[14px]">
         <div className="flex items-center gap-[10px]">
-          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-warn">
+          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
             <Alert size={16} />
           </div>
 

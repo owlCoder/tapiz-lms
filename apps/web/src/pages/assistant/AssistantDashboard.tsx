@@ -174,7 +174,7 @@ function DrawerSystemStatus() {
   const sysPct = health?.system.memory_usage_percent ?? 0;
 
   const cell = (icon: React.ReactNode, label: string, value: React.ReactNode, sub?: string) => (
-    <div className="bg-ink-300 border border-border-hi p-3">
+    <div className="bg-black/50 border border-border-hi py-1.5 px-3">
       <div className="flex items-center gap-1.5 mb-2">
         <span className="text-primary-300">{icon}</span>
         <span className="font-mono text-[9px] tracking-[.2em] uppercase text-txt-3">{label}</span>
@@ -351,12 +351,12 @@ function AdminDrawer({ open, onClose, userId }: { open: boolean; onClose: () => 
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/60" onClick={onClose} />
-      <aside className="fixed top-0 right-0 z-50 h-full w-full sm:w-130 max-w-full bg-ink-100 border-l border-border flex flex-col">
-        <header className="flex items-start justify-between px-4 sm:px-5 py-4 border-b border-border shrink-0">
+      <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <aside className="fixed top-0 right-0 z-50 h-full w-full lg:w-130 bg-ink-100 border-l border-border flex flex-col">
+        <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">ADMINISTRACIJA</div>
-            <div className="font-display text-[19px] font-semibold text-txt-1">Sistem · Operacije</div>
+            <div className="font-display text-[19px] font-semibold text-txt-1">Status sistema i održavanje</div>
           </div>
           <button
             onClick={onClose}
@@ -366,9 +366,9 @@ function AdminDrawer({ open, onClose, userId }: { open: boolean; onClose: () => 
           </button>
         </header>
 
-        <div className="flex-1 overflow-y-auto flex flex-col gap-px bg-border">
-          <div className="bg-ink-200"><DrawerSystemStatus /></div>
-          <div className="bg-ink-200"><DrawerMaintenance userId={userId} /></div>
+        <div className="flex-1 overflow-y-auto flex flex-col">
+          <DrawerSystemStatus />
+          <div className="border-t border-border"><DrawerMaintenance userId={userId} /></div>
         </div>
       </aside>
     </>
@@ -442,6 +442,7 @@ export default function AssistantDashboard() {
   ];
 
   return (
+    <>
     <Layout wide>
       <div className="flex flex-col gap-0">
 
@@ -699,14 +700,16 @@ export default function AssistantDashboard() {
         </div>
       </div>
 
-      {/* ── Admin drawer ─────────────────────────────────────────────────── */}
-      {user && (
-        <AdminDrawer
-          open={adminOpen}
-          onClose={() => setAdminOpen(false)}
-          userId={user.sub ?? 0}
-        />
-      )}
     </Layout>
+
+    {/* ── Admin drawer ─────────────────────────────────────────────────── */}
+    {user && (
+      <AdminDrawer
+        open={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        userId={user.sub ?? 0}
+      />
+    )}
+    </>
   );
 }
