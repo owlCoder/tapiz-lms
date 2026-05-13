@@ -30,8 +30,7 @@ export function AboutSection() {
         setChangelog(data);
         setLoading(false);
       })
-      .catch((err) => {
-        console.error("Failed to load changelog:", err);
+      .catch(() => {
         setLoading(false);
       });
   }, []);
@@ -64,7 +63,7 @@ export function AboutSection() {
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }} className="flex flex-col min-h-0">
-      <div className="overflow-x-hidden pr-1">
+      <div className="overflow-x-hidden overflow-y-auto pr-1 max-h-[80svh]">
         <div className="max-w-3xl mx-auto pb-6">
           {/* Release block for the current version */}
           <ReleaseBlock
