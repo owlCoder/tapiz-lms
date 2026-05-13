@@ -28,8 +28,8 @@ export function MaintenancePanel({ userId }: { userId: number }) {
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
           <div style={{
             width: 64, height: 64,
-            background: isActive ? "rgba(255,122,77,.10)" : "rgba(94,231,255,.08)",
-            border: `1px solid ${isActive ? "rgba(255,122,77,.3)" : "var(--color-border-hi)"}`,
+            background: isActive ? "color-mix(in srgb, var(--color-warn) 10%, transparent)" : "var(--color-primary-950)",
+            border: `1px solid ${isActive ? "color-mix(in srgb, var(--color-warn) 30%, transparent)" : "var(--color-border-hi)"}`,
             display: "grid", placeItems: "center",
             color: isActive ? "var(--color-warn)" : "var(--color-primary-300)",
             position: "relative",
@@ -67,8 +67,8 @@ export function MaintenancePanel({ userId }: { userId: number }) {
           <>
             <div style={{
               display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 16px",
-              border: "1px solid rgba(255,122,77,.35)",
-              background: "rgba(255,122,77,.08)",
+              border: "1px solid color-mix(in srgb, var(--color-warn) 35%, transparent)",
+              background: "color-mix(in srgb, var(--color-warn) 8%, transparent)",
               marginBottom: 20,
             }}>
               <Clock size={14} style={{ color: "var(--color-warn)" }} />
@@ -111,7 +111,7 @@ export function MaintenancePanel({ userId }: { userId: number }) {
                 <input
                   type="range" min={1} max={60} value={duration}
                   onChange={(e) => setDuration(Number(e.target.value))}
-                  style={{ flex: 1, height: 2, cursor: "pointer", accentColor: "var(--color-primary-300)", background: "var(--color-ink-400)" }}
+                  style={{ flex: 1, height: 2, cursor: "pointer", accentColor: "var(--color-primary-300)", background: "var(--color-border-hi)" }}
                 />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, fontWeight: 700, color: "var(--color-primary-300)", width: 52, textAlign: "right" }}>
                   {duration} min

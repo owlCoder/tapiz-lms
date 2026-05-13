@@ -5,6 +5,7 @@ import { Icons } from "../../icons/LayoutIcons";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../types/UserNavBarInfo";
 import { User } from "../../icons";
+import { useTheme } from "../../../hooks/useTheme";
 
 interface NavSection {
   key?: string;
@@ -53,6 +54,7 @@ export const MobileDrawerMenu = ({
   onLogout: () => void;
 }) => {
   const [showMoreSheet, setShowMoreSheet] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   const primaryItems = navItems.slice(0, 4);
   const extraItems = navItems.slice(4);
@@ -101,21 +103,21 @@ export const MobileDrawerMenu = ({
         >
           <div className="absolute inset-0 backdrop-blur-lg transition-all" />
           <div
-            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 bg-black/30 backdrop-blur-xl rounded-t-2xl shadow-2xl flex flex-col pb-safe animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)] max-h-[85vh]"
+            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 bg-ink-100 backdrop-blur-xl border-t border-border shadow-2xl flex flex-col pb-safe animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)] max-h-[85vh]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-y-auto py-2">
-              <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-200 mb-2">
+              <div className="px-4 py-3 flex items-center gap-3 border-b border-border mb-2">
                 <UserInitialsAvatar
                   firstName={user?.firstName}
                   lastName={user?.lastName}
                   size="lg"
                 />
                 <div>
-                  <p className="text-base font-semibold text-gray-900">
+                  <p className="text-base font-semibold text-txt-1">
                     {user?.firstName} {user?.lastName}
                   </p>
-                  <span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-md bg-primary-100 text-primary-700">
+                  <span className="inline-flex items-center font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-primary-300 text-primary-300">
                     {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
                   </span>
                 </div>
@@ -123,24 +125,51 @@ export const MobileDrawerMenu = ({
 
               <div className="mb-4">
                 <div className="flex items-center gap-1.5 px-4 pt-4 pb-2">
-                  <User className="text-gray-600 text-base" />
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+                  <User className="text-txt-3 text-base" />
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
                     Nalog
                   </p>
                 </div>
-                <div className="grid grid-cols-3 gap-4 px-4">
+                <div className="grid grid-cols-3 gap-3 px-4">
                   <button
                     onClick={() => {
                       setShowMoreSheet(false);
                       onSettingsClick();
                     }}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
                   >
-                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                       {Icons.gear}
                     </span>
-                    <span className="text-sm font-medium text-center">
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">
                       Podešavanja
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center text-txt-3">
+                      {theme === "dark" ? (
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="5"/>
+                          <line x1="12" y1="1" x2="12" y2="3"/>
+                          <line x1="12" y1="21" x2="12" y2="23"/>
+                          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                          <line x1="1" y1="12" x2="3" y2="12"/>
+                          <line x1="21" y1="12" x2="23" y2="12"/>
+                          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                      ) : (
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                      )}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">
+                      {theme === "dark" ? "Svetla" : "Tamna"}
                     </span>
                   </button>
                   {onGuideClick && user?.role === "assistant" && (
@@ -149,12 +178,12 @@ export const MobileDrawerMenu = ({
                         setShowMoreSheet(false);
                         onGuideClick();
                       }}
-                      className="flex flex-col items-center gap-2 p-3 rounded-xl bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95 transition-all"
+                      className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
                     >
-                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">
+                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                         {Icons.info}
                       </span>
-                      <span className="text-sm font-medium text-center">
+                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">
                         eUputstvo
                       </span>
                     </button>
@@ -164,12 +193,12 @@ export const MobileDrawerMenu = ({
                       setShowMoreSheet(false);
                       onLogout();
                     }}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-red-50 hover:bg-red-100 shadow-sm border border-red-100 text-red-800 active:scale-95 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 bg-[rgba(255,122,77,.08)] hover:bg-[rgba(255,122,77,.15)] border border-[rgba(255,122,77,.25)] text-warn active:scale-95 transition-all"
                   >
-                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-red-800">
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-warn">
                       {Icons.logOut}
                     </span>
-                    <span className="text-sm font-medium text-center">
+                    <span className="font-mono text-[11px] font-medium text-center text-warn">
                       Odjava
                     </span>
                   </button>
@@ -177,7 +206,7 @@ export const MobileDrawerMenu = ({
               </div>
 
               {extraSections.length > 0 && (
-                <div className="mt-2 border-t border-primary-100 pt-4">
+                <div className="mt-2 border-t border-border pt-4">
                   {extraSections.map((section, idx) => (
                     <div
                       key={section.key ?? `section-${idx}`}
@@ -186,11 +215,11 @@ export const MobileDrawerMenu = ({
                       {section.header && (
                         <div className="flex items-center gap-2 px-4 pt-4 pb-2">
                           {section.icon && (
-                            <span className="text-gray-500 text-base">
+                            <span className="text-txt-3 text-base">
                               {section.icon}
                             </span>
                           )}
-                          <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
                             {section.header}
                           </p>
                         </div>
@@ -206,20 +235,20 @@ export const MobileDrawerMenu = ({
                                 setShowMoreSheet(false);
                                 onClose();
                               }}
-                              className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
+                              className={`flex flex-col items-center gap-2 p-3 border transition-all active:scale-95 ${
                                 active
-                                  ? "bg-primary-100 text-primary-700 border border-primary-200"
-                                  : "bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95"
+                                  ? "bg-primary-50 border-primary-300 text-primary-300"
+                                  : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
                               }`}
                             >
                               <span
                                 className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${
-                                  active ? "text-primary-600" : "text-gray-500"
+                                  active ? "text-primary-300" : "text-txt-3"
                                 }`}
                               >
                                 {item.icon}
                               </span>
-                              <span className="text-sm font-medium text-center leading-tight">
+                              <span className="font-mono text-[11px] font-medium text-center leading-tight">
                                 {item.label}
                               </span>
                             </Link>

@@ -13,7 +13,7 @@ export function AtRiskCard({
 }: {
   students: AtRiskStudent[];
   monthlyAvg: number | null;
-  subjectOptions: { id: number; name: string }[];
+  subjectOptions: { id: number; name: string; academicYear?: string }[];
 }) {
   const [filterSubject, setFilterSubject] = useState<number | "all">("all");
   const [page, setPage] = useState(0);
@@ -93,7 +93,7 @@ export function AtRiskCard({
 
             {subjectOptions.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name}
+                {s.name}{s.academicYear ? ` ${s.academicYear}` : ""}
               </option>
             ))}
           </select>

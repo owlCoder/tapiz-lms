@@ -22,78 +22,131 @@ export function ProfileCard({
   };
 
   return (
-    <article className="group relative rounded-xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-md">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-3">
+    <article
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border)",
+        padding: 16,
+      }}
+    >
+      <div className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
         Korisnički nalog
-      </h3>
+      </div>
       <div className="flex items-start gap-4">
-        {}
-        <div className="relative shrink-0">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-br from-primary-500 to-primary-600 text-sm font-bold text-white shadow-sm transition group-hover:scale-[1.02]">
-            {initials}
-          </div>
+        {/* Avatar */}
+        <div
+          className="shrink-0 size-12 flex items-center justify-center"
+          style={{
+            background: "var(--color-primary-700)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 14,
+            fontWeight: 700,
+            color: "var(--color-ink-000)",
+          }}
+        >
+          {initials}
         </div>
 
-        {}
+        {/* Info */}
         <div className="min-w-0 flex-1">
-          {}
-          <h3 className="truncate text-sm font-semibold">
+          <div
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 14,
+              fontWeight: 700,
+              color: "var(--color-txt-1)",
+            }}
+          >
             {displayName}
-            
-          </h3>
+          </div>
 
-          {}
           <div className="mt-1">
-            <span className="inline-flex items-center rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-primary-700">
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 9,
+                fontWeight: 600,
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--color-primary-300)",
+                background: "var(--color-icon-bg)",
+                border: "1px solid var(--color-border-hi)",
+                padding: "2px 8px",
+              }}
+            >
               {roleLabel}
             </span>
           </div>
 
-          {}
           <div className="mt-2 flex items-center gap-2">
-            <Mail size={14} className="shrink-0 text-primary-500" />
+            <Mail size={13} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
             <span
-              className="truncate text-xs text-gray-600"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 11,
+                color: "var(--color-txt-2)",
+                minWidth: 0,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
               title={displayEmail}
             >
               {displayEmail}
             </span>
             <button
               onClick={copyEmail}
-              className="relative ml-auto shrink-0 rounded-md p-1 text-primary-500 transition hover:bg-primary-50 hover:text-primary-600 focus:outline-none"
+              className="relative ml-auto shrink-0"
+              style={{
+                padding: 4,
+                color: "var(--color-txt-4)",
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-4)")}
               aria-label="Kopiranje email adresu"
             >
-              {copied ? <Check size={14} className="text-primary-600" /> : <Copy size={14} />}
+              {copied ? <Check size={13} style={{ color: "var(--color-signal-400)" }} /> : <Copy size={13} />}
               {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary-100 px-2 py-1 text-[10px] font-medium shadow-lg">
+                <span
+                  className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 9,
+                    background: "var(--color-ink-400)",
+                    border: "1px solid var(--color-border-hi)",
+                    color: "var(--color-txt-2)",
+                    padding: "3px 8px",
+                  }}
+                >
                   Kopirano!
                 </span>
               )}
             </button>
           </div>
 
-          {}
-          <div className="mt-3 space-y-1.5 border-t border-gray-300 pt-2.5">
+          <div
+            className="mt-3 space-y-1.5 pt-2.5"
+            style={{ borderTop: "1px solid var(--color-border)" }}
+          >
             {isAssistant && lastLoginAt !== undefined && (
-              <div className="flex items-center gap-2 text-xs">
-                <Clock size={12} className="text-amber-500 " />
-                <span>
-                  Poslednji pristup:{" "}
-                  <time className="font-medium text-gray-800">
-                    {formatDateTime(lastLoginAt)}
-                  </time>
-                </span>
+              <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
+                <Clock size={11} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
+                Poslednji pristup:{" "}
+                <time style={{ color: "var(--color-txt-1)" }}>
+                  {formatDateTime(lastLoginAt)}
+                </time>
               </div>
             )}
             {createdAt && (
-              <div className="flex items-center gap-2 text-xs">
-                <Calendar size={12} className="text-indigo-400" />
-                <span>
-                  Nalog kreiran:{" "}
-                  <time className="font-medium text-gray-700">
-                    {formatDateTime(createdAt)}
-                  </time>
-                </span>
+              <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
+                <Calendar size={11} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+                Nalog kreiran:{" "}
+                <time style={{ color: "var(--color-txt-1)" }}>
+                  {formatDateTime(createdAt)}
+                </time>
               </div>
             )}
           </div>

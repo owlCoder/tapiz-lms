@@ -71,17 +71,17 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     <div className="fixed inset-0 z-300 flex items-center justify-center px-4">
       <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
       <div
-        className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-md"
-        style={{ animation: "var(--animate-scale-in)" }}
+        className="relative w-full max-w-md p-6"
+        style={{ background: "var(--color-ink-100)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)", animation: "var(--animate-scale-in)" }}
       >
         {}
         <div className="flex items-center gap-3 mb-5">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-            <Edit size={18} className="text-primary-600" />
+          <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}>
+            <Edit size={18} />
           </div>
           <div>
-            <h3 className="text-base font-semibold text-gray-900">Izmena podataka studenta</h3>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--color-txt-1)" }}>Izmena podataka studenta</h3>
+            <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
               {student.lastName} {student.firstName}
             </p>
           </div>
@@ -89,7 +89,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
 
         {}
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+          <div className="mb-4 p-3" style={{ background: "color-mix(in srgb, var(--color-warn) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)", color: "var(--color-warn)", fontSize: 13 }}>
             {error}
           </div>
         )}
@@ -177,10 +177,10 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           </div>
 
           {}
-          <div className="flex items-center justify-between py-2.5 px-3 bg-gray-50 rounded-xl">
+          <div className="flex items-center justify-between py-2.5 px-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}>
             <div>
-              <p className="text-sm font-medium text-gray-700">Status naloga</p>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-txt-1)" }}>Status naloga</p>
+              <p style={{ fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
                 {form.isActive ? "Student može da se prijavi" : "Pristup je blokiran"}
               </p>
             </div>

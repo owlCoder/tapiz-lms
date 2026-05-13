@@ -1,7 +1,7 @@
 // Bar chart showing how many students fall into each attendance-rate bucket.
 import { Bar } from "react-chartjs-2";
 import { pct } from "../../../utils/math";
-import { getPrimary } from "../../../utils/theme";
+import { getPrimary, getCssVar } from "../../../utils/theme";
 import type { AttendanceMatrix } from "../../../models/attendance/AttendanceStats";
 import { BarChart } from "../../icons";
 
@@ -44,14 +44,14 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
           y: {
             beginAtZero: true,
             max: maxBucket + 1,
-            ticks: { stepSize: 1, color: "rgba(148, 163, 184, 0.90)" },
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" }
+            ticks: { stepSize: 1, color: getCssVar("--color-txt-3") },
+            grid: { color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") }
           },
           x: {
-            grid: { display: false, color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }
+            grid: { display: false, color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") },
+            ticks: { font: { size: 10 }, color: getCssVar("--color-txt-3") }
           },
         },
       }}

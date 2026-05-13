@@ -43,24 +43,29 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="flex items-center gap-2 mb-4">
-        <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>
-          Deaktivacija naloga
-        </h3>
-      </div>
-
-      <div className="flex items-center gap-3 mb-5 px-1">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-red-600 bg-red-100">
-          <Ban size={20} />
+      <div className="flex items-center gap-3 mb-5">
+        <div style={{
+          width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
+          background: "rgba(255,122,77,0.08)", border: "1px solid rgba(255,122,77,0.3)",
+          color: "var(--color-warn)",
+        }}>
+          <Ban size={18} />
         </div>
-        <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
-          Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.
-        </p>
+        <div>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-warn)", marginBottom: 2 }}>
+            Deaktivacija naloga
+          </div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
+            Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.
+          </div>
+        </div>
       </div>
 
       <div className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Trenutna lozinka</label>
+          <label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>
+            Trenutna lozinka
+          </label>
           <input
             ref={inputRef}
             type="password"
@@ -68,7 +73,8 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
             onChange={(e) => setDeactPw(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleDeactivate()}
             placeholder="••••••••"
-            className="input-field focus:ring-red-500 focus:border-red-500"
+            className="input-field"
+            style={{ width: "100%", borderColor: "rgba(255,122,77,0.4)" }}
             disabled={deactLoading}
           />
         </div>

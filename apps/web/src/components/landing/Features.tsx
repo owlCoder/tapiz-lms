@@ -96,10 +96,11 @@ const FEATURES: Feature[] = [
 function FeatureCard({ f, i }: { f: Feature; i: number }) {
   return (
     <div
-      className="group p-6 rounded-2xl border border-white/10 bg-white/3 backdrop-blur-sm cursor-default transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/6"
+      className="group p-6 cursor-default transition-all duration-300 hover:-translate-y-1.5"
       style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border)",
         animationDelay: `${i * 0.07}s`,
-        borderColor: undefined,
         transitionProperty: "transform, background-color, border-color, box-shadow",
       }}
       onMouseEnter={(e) => {
@@ -114,7 +115,7 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
       }}
     >
       <div
-        className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+        className="w-10 h-10 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
         style={{ background: `${f.accent}20`, color: f.accent }}
       >
         {f.icon}
@@ -122,25 +123,27 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
       <span className="text-[10px] font-bold tracking-wider block mb-1.5 opacity-80" style={{ color: f.accent }}>
         {f.label}
       </span>
-      <h3 className="text-lg font-bold text-white mb-2 tracking-tight">{f.title}</h3>
-      <p className="text-sm leading-relaxed text-white/50">{f.body}</p>
+      <h3 className="text-lg font-bold mb-2 tracking-tight" style={{ color: "var(--color-txt-1)" }}>{f.title}</h3>
+      <p className="text-sm leading-relaxed" style={{ color: "var(--color-txt-3)" }}>{f.body}</p>
     </div>
   );
 }
 
 export function Features() {
   return (
-    <section id="features" className="bg-[#040b16] pb-10 px-6 py-20">
+    <section id="features" style={{ background: "var(--color-ink-100)" }} className="pb-10 px-6 py-20">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-14">
-          <span className="inline-block text-xs font-bold tracking-wider text-[#378ADD] mb-3 px-3 py-1 rounded-full bg-[rgba(55,138,221,0.1)] border border-[rgba(55,138,221,0.2)]">
+          <span className="inline-block text-xs font-bold tracking-wider mb-3 px-3 py-1"
+            style={{ color: "#378ADD", background: "rgba(55,138,221,0.1)", border: "1px solid rgba(55,138,221,0.2)" }}>
             FUNKCIONALNOSTI
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight"
+            style={{ color: "var(--color-txt-1)" }}>
             Sve što vam treba,<br />na jednom mestu.
           </h2>
-          <p className="text-base text-white/50 max-w-lg mx-auto">
+          <p className="text-base max-w-lg mx-auto" style={{ color: "var(--color-txt-3)" }}>
             Tapiz pokriva sve — od evidencije prisustva do detaljnog praćenja napretka svakog studenta.
           </p>
         </div>

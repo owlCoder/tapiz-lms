@@ -9,16 +9,15 @@ const STATS = [
 
 export function StatsStrip() {
   return (
-    <div className="bg-white/2.5 border-y border-white/6 py-7 px-6">
+    <div style={{ background: "var(--color-ink-200)", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }} className="py-7 px-6">
       <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
         {STATS.map((s, i) => (
           <div key={i} className="text-center">
-            <div
-              className="text-[clamp(1.6rem,3vw,2.25rem)] font-black text-white tracking-tight leading-none"
-            >
+            <div className="text-[clamp(1.6rem,3vw,2.25rem)] font-black tracking-tight leading-none"
+              style={{ color: "var(--color-txt-1)" }}>
               {s.value}
             </div>
-            <div className="text-xs text-white/40 mt-1.5 font-medium">{s.label}</div>
+            <div className="text-xs mt-1.5 font-medium" style={{ color: "var(--color-txt-3)" }}>{s.label}</div>
           </div>
         ))}
       </div>

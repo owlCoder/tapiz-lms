@@ -11,16 +11,16 @@ const REVIEWS = [
 
 export function Testimonials() {
   return (
-    <section className="bg-[#030810] pb-16 px-6">
+    <section style={{ background: "var(--color-ink-100)" }} className="pb-16 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-14">
-          <span className="inline-block text-[11px] font-bold tracking-wider text-[#F5B042] mb-3 px-3 py-1 rounded-full bg-[rgba(245,176,66,0.1)] border border-[rgba(245,176,66,0.25)]">
+          <span className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
+            style={{ color: "#BA7517", background: "rgba(245,176,66,0.1)", border: "1px solid rgba(245,176,66,0.25)" }}>
             RECENZIJE
           </span>
-          <h2
-            className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black text-white tracking-tight leading-tight"
-          >
+          <h2 className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
+            style={{ color: "var(--color-txt-1)" }}>
             Šta kažu korisnici?
           </h2>
         </div>
@@ -29,17 +29,22 @@ export function Testimonials() {
           {REVIEWS.map((r, i) => (
             <div
               key={i}
-              className="p-7 rounded-2xl bg-white/3 border border-white/8 transition-all duration-200 hover:border-white/15 hover:bg-white/4.5"
+              className="p-7 transition-all duration-200"
+              style={{
+                background: "var(--color-ink-200)",
+                border: "1px solid var(--color-border)",
+              }}
             >
-              <div className="flex gap-1 mb-4 text-[#F5B042]">
+              <div className="flex gap-1 mb-4" style={{ color: "#BA7517" }}>
                 {Array.from({ length: r.stars }).map((_, si) => <Star key={si} />)}
               </div>
-              <p className="text-[15px] text-white/70 leading-relaxed italic mb-5">
+              <p className="text-[15px] leading-relaxed italic mb-5"
+                style={{ color: "var(--color-txt-2)" }}>
                 &ldquo;{r.text}&rdquo;
               </p>
               <div>
-                <div className="text-sm font-bold text-white">{r.name}</div>
-                <div className="text-xs text-white/35 mt-0.5">{r.role}</div>
+                <div className="text-sm font-bold" style={{ color: "var(--color-txt-1)" }}>{r.name}</div>
+                <div className="text-xs mt-0.5" style={{ color: "var(--color-txt-3)" }}>{r.role}</div>
               </div>
             </div>
           ))}

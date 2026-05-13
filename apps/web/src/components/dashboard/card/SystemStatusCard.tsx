@@ -38,7 +38,7 @@ const PANEL_STYLE = {
 function MetricBar({ pct, ok }: { pct: number; ok: boolean }) {
   const color = !ok || pct > 80 ? "var(--color-warn)" : pct > 60 ? "var(--color-signal-400)" : "var(--color-primary-300)";
   return (
-    <div style={{ height: 2, background: "var(--color-ink-500)", position: "relative", marginTop: 4 }}>
+    <div style={{ height: 2, background: "var(--color-border-hi)", position: "relative", marginTop: 4 }}>
       <div style={{ position: "absolute", inset: 0, width: `${pct}%`, background: color, transition: "width 0.5s ease" }} />
     </div>
   );
@@ -99,7 +99,7 @@ export function SystemStatusCard() {
           </div>
         </>
       ) : health === null ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "rgba(255,122,77,.08)", border: "1px solid rgba(255,122,77,.25)", borderLeft: "3px solid var(--color-warn)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "color-mix(in srgb, var(--color-warn) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warn) 25%, transparent)", borderLeft: "3px solid var(--color-warn)" }}>
           <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warn)" }}>Server nije dostupan</div>
@@ -113,8 +113,8 @@ export function SystemStatusCard() {
         <>
           <div style={{
             display: "flex", alignItems: "center", gap: 10, padding: "10px 12px",
-            background: ok ? "rgba(77,214,163,.08)" : "rgba(255,122,77,.08)",
-            border: `1px solid ${ok ? "rgba(77,214,163,.28)" : "rgba(255,122,77,.28)"}`,
+            background: ok ? "color-mix(in srgb, var(--color-good) 8%, transparent)" : "color-mix(in srgb, var(--color-warn) 8%, transparent)",
+            border: `1px solid color-mix(in srgb, ${ok ? "var(--color-good)" : "var(--color-warn)"} 28%, transparent)`,
             borderLeft: `3px solid ${ok ? "var(--color-good)" : "var(--color-warn)"}`,
           }}>
             {ok
