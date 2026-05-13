@@ -602,8 +602,8 @@ export default function AssistantDashboard() {
                     <Table size={16} />
                   </div>
                   <div>
-                    <div className="kicker text-primary-300!">PREDMETI PO PRISUSTVU</div>
-                    <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Sedmični izveštaj</div>
+                    <div className="font-display text-sm font-semibold text-txt-1">Predmeti po prisustvu</div>
+                    <div className="kicker mt-0.5 text-txt-3">Sedmični izveštaj</div>
                   </div>
                 </div>
                 {subjectsSorted.length === 0 ? (
@@ -652,8 +652,8 @@ export default function AssistantDashboard() {
                     <Table size={16} />
                   </div>
                   <div>
-                    <div className="kicker text-primary-300!">MESEČNI PREGLED PREDMETA</div>
-                    <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Prisustvo po predmetima</div>
+                    <div className="font-display text-sm font-semibold text-txt-1">Mesečni pregled predmeta</div>
+                    <div className="kicker mt-0.5 text-txt-3">Prisustvo po predmetima</div>
                   </div>
                 </div>
                 {monthlyReports.length === 0 ? (
