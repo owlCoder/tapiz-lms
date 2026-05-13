@@ -1,6 +1,6 @@
 // Domain utilities for computing attendance streaks, stats, and chart datasets.
 import type { MyAttendance } from "../models/attendance/Attendance";
-import { getPrimary } from "./theme";
+import { getPrimary, getCssVar } from "./theme";
 import type { Subject } from "../models/subjects/Subject";
 
 export function getPrimaryColor(shade: number): string {
@@ -37,13 +37,15 @@ export function buildChartData(
   const attended = attendances.length;
   const missing = totalSessions - attended;
 
+  const absentColor = getCssVar("--color-ink-500");
+
   const doughnut = {
     labels: ["Prisutan", "Izostao"],
     datasets: [
       {
         data: [attended, missing],
-        backgroundColor: [p700, "#f3f4f6"],
-        borderColor: [p700, "#e5e7eb"],
+        backgroundColor: [p700, absentColor],
+        borderColor: [p700, absentColor],
         borderWidth: 1,
       },
     ],
@@ -58,7 +60,7 @@ export function buildChartData(
       {
         label: "Prisustvo",
         data: allNums.map((n) => (attendedSet.has(n) ? 1 : 0)),
-        backgroundColor: allNums.map((n) => (attendedSet.has(n) ? p700 : "#f3f4f6")),
+        backgroundColor: allNums.map((n) => (attendedSet.has(n) ? p700 : absentColor)),
         borderRadius: 4,
         borderSkipped: false as const,
       },

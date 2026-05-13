@@ -42,9 +42,9 @@
   /* btn-primary text color — dark mode: black on bright cyan */
   --btn-primary-color: #000;
 
-  --font-display: 'Inter', 'Aptos Display', system-ui, sans-serif;
-  --font-body:    'Inter', 'Aptos', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
 
   /* Kill all rounding */
   --radius-none: 0;
