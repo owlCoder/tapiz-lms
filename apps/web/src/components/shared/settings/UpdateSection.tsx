@@ -42,7 +42,7 @@ export function UpdateCheckPage() {
       justifyContent: "center",
       textAlign: "center",
     }}>
-      <div style={{ width: "100%", maxWidth: 440 }}>
+      <div style={{ width: "100%" }}>
 
         {/* Icon */}
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>

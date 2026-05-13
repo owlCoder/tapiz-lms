@@ -23,7 +23,7 @@ export function MaintenancePanel({ userId }: { userId: number }) {
 
   return (
     <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", padding: "24px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      <div style={{ width: "100%", maxWidth: 440 }}>
+      <div style={{ width: "100%" }}>
         {/* Icon */}
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
           <div style={{

@@ -33,28 +33,28 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
 
   return (
     <div
-      className="lg:col-span-2 bg-ink-200 border border-border flex flex-col animate-fade-in-up"
+      className="bg-ink-200 border border-border flex flex-col animate-fade-in-up"
       style={{ animationDelay: "80ms" }}
     >
       {/* Header */}
-      <div className="border-b border-border px-4.5 py-3.5 flex items-center justify-between gap-3 flex-wrap">
-        <div>
+      <div className="border-b border-border px-4.5 py-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <div className="shrink-0">
           <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
           <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
             Sedmični grafik prisustva
           </div>
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 flex-wrap overflow-x-auto min-w-0">
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="px-2 py-1 text-[11px] font-(--font-mono)"
+            className="px-2 py-1 text-[11px] font-(--font-mono) shrink-0"
           >
             <option value="all">Svi predmeti</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
           </select>
           {availableTypes.length > 1 && (
-            <div className="flex gap-1">
+            <div className="flex gap-1 shrink-0">
               <button
                 onClick={() => setSelectedType("all")}
                 className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
