@@ -76,7 +76,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
       >
         {}
         <div className="flex items-center gap-3 mb-5">
-          <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-primary-950)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}>
+          <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}>
             <Edit size={18} />
           </div>
           <div>

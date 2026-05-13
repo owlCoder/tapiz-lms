@@ -6,7 +6,7 @@ export function DashboardMockup() {
   const days = ["P", "U", "S", "Č", "P", "S", "N"];
 
   return (
-    <div className="w-full rounded-2xl bg-[rgba(9,22,42,0.95)] border border-[rgba(55,138,221,0.25)] overflow-hidden shadow-2xl shadow-black/60 backdrop-blur-sm ring-1 ring-white/5">
+    <div className="dashboard-mockup-wrapper w-full rounded-2xl bg-[rgba(9,22,42,0.95)] border border-[rgba(55,138,221,0.25)] overflow-hidden shadow-2xl shadow-black/60 backdrop-blur-sm ring-1 ring-white/5">
       {/* Titlebar */}
       <div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-white/10 bg-white/3">
         {["#FF5F57", "#FFBD2E", "#28C840"].map((c, i) => (

@@ -4,11 +4,11 @@ import { LogoMark } from "../icons";
 
 export function Footer() {
   return (
-    <footer className="bg-[#020810] py-8 px-6 border-t border-white/10">
+    <footer style={{ background: "var(--color-ink-200)", borderTop: "1px solid var(--color-border)" }} className="py-8 px-6">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <LogoMark size={24} />
-          <span className="text-sm text-primary-400/90 font-medium">
+          <span className="text-sm font-medium" style={{ color: "var(--color-primary-300)" }}>
             Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
           </span>
         </div>
@@ -23,7 +23,8 @@ export function Footer() {
               <a
                 key={to}
                 href={to}
-                className="text-sm text-white/30 hover:text-white/60 transition-colors duration-150"
+                className="text-sm transition-colors duration-150"
+                style={{ color: "var(--color-txt-3)" }}
               >
                 {label}
               </a>
@@ -31,7 +32,8 @@ export function Footer() {
               <Link
                 key={to}
                 to={to}
-                className="text-sm text-white/30 hover:text-white/60 transition-colors duration-150"
+                className="text-sm transition-colors duration-150"
+                style={{ color: "var(--color-txt-3)" }}
               >
                 {label}
               </Link>

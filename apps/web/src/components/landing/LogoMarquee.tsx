@@ -7,10 +7,9 @@ const ORGS = [
 
 export function LogoMarquee() {
   return (
-    <div className="bg-white/2 border-t border-white/6 py-5 overflow-hidden">
-      <div
-        className="text-[11px] text-white/25 text-center mb-4 tracking-widest font-semibold uppercase"
-      >
+    <div style={{ background: "var(--color-ink-100)", borderTop: "1px solid var(--color-border)" }} className="py-5 overflow-hidden">
+      <div className="text-[11px] text-center mb-4 tracking-widest font-semibold uppercase"
+        style={{ color: "var(--color-txt-4)" }}>
         Korišćeno na vodećim tehničkim fakultetima
       </div>
       <div
@@ -20,7 +19,8 @@ export function LogoMarquee() {
         {[...ORGS, ...ORGS].map((org, i) => (
           <span
             key={i}
-            className="text-[13px] font-bold text-white/20 tracking-wider whitespace-nowrap"
+            className="text-[13px] font-bold tracking-wider whitespace-nowrap"
+            style={{ color: "var(--color-txt-4)" }}
           >
             {org}
           </span>

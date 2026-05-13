@@ -69,7 +69,7 @@ export function ProfileCard({
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 color: "var(--color-primary-300)",
-                background: "var(--color-primary-950)",
+                background: "var(--color-icon-bg)",
                 border: "1px solid var(--color-border-hi)",
                 padding: "2px 8px",
               }}

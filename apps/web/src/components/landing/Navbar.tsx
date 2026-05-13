@@ -21,16 +21,14 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-black/40 backdrop-blur-lg border-b border-white/10"
-          : ""
-        }`}
+      className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      style={scrolled ? { background: "var(--color-ink-200)", borderBottom: "1px solid var(--color-border)", backdropFilter: "blur(8px)" } : {}}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between ">
         {/* Brand */}
         <div className="flex items-center gap-2.5">
           <LogoMark size={32}  />
-          <span className="text-white font-bold text-lg tracking-tight">Tapiz</span>
+          <span className="font-bold text-lg tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz</span>
           <span className="hidden md:block text-[10px] font-semibold px-2 py-0.5 bg-[rgba(94,231,255,0.12)] text-primary-300 border border-[rgba(94,231,255,0.28)]">
             {APP_VERSION}
           </span>
@@ -41,7 +39,8 @@ export function Navbar() {
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             title={theme === "dark" ? "Svetla tema" : "Tamna tema"}
-            className="flex cursor-pointer border-none bg-transparent p-1.5 text-white/60 hover:text-white transition-colors"
+            className="flex cursor-pointer border-none bg-transparent p-1.5 transition-colors"
+            style={{ color: "var(--color-txt-3)" }}
           >
             {theme === "dark" ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -78,7 +77,7 @@ export function Navbar() {
             </>
           )}
           {!isLoading && isAuthenticated && (
-            <span className="text-white text-sm">
+            <span className="text-sm" style={{ color: "var(--color-txt-1)" }}>
               Dobrodošli,{" "}
               <span className="font-medium pr-1">
                 {user?.firstName} {user?.lastName}

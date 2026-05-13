@@ -37,6 +37,11 @@
   --color-warn: #ff7a4d;
   --color-good: #4dd6a3;
 
+  /* Icon background for icon containers — dark mode default */
+  --color-icon-bg: #03161c; /* = primary-950 */
+  /* btn-primary text color — dark mode: black on bright cyan */
+  --btn-primary-color: #000;
+
   --font-display: 'Inter', 'Aptos Display', system-ui, sans-serif;
   --font-body:    'Inter', 'Aptos', system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
@@ -130,6 +135,12 @@ html:not(.dark) {
 
   --color-warn: #dc4f1e;
   --color-good: #059669;
+
+  /* Icon background — light tint of primary for icon containers */
+  --color-icon-bg: color-mix(in srgb, var(--color-primary-300) 12%, var(--color-ink-200));
+
+  /* btn-primary text: black on dark (cyan bg), white on light (darker cyan bg) */
+  --btn-primary-color: #fff;
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -233,7 +244,7 @@ html:not(.dark) {
     border-color:     var(--color-border) !important;
     box-shadow:       none !important;
   }
-  header { background-color: var(--color-ink-200) !important; border-color: var(--color-border) !important; }
+  header:not(.landing-nav) { background-color: var(--color-ink-200) !important; border-color: var(--color-border) !important; }
 
   /* Primary cyan overrides */
   .bg-primary-50  { background-color: color-mix(in srgb, var(--color-primary-300) 10%, transparent) !important; }
@@ -367,7 +378,7 @@ html:not(.dark) {
   justify-content: center;
   padding: 0.625rem 1.25rem;
   background: var(--color-primary-300);
-  color: #fff;
+  color: var(--btn-primary-color);
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 600;
@@ -559,17 +570,41 @@ html:not(.dark) {
 .landing-shell .landing-accent {
   color: var(--color-primary-300) !important;
 }
-/* Landing-specific text that uses hardcoded white — override in light mode */
+/* Dashboard mockup illustration — always dark regardless of theme */
+.dashboard-mockup-wrapper {
+  --color-ink-000: #050608;
+  --color-ink-100: #06080c;
+  --color-border: #1d2330;
+  --color-txt-1: #f1f4f9;
+  --color-txt-3: #6b7686;
+  --color-primary-300: #5ee7ff;
+}
+
+/* Landing — text/bg overrides in light mode for any remaining hardcoded white classes */
 html:not(.dark) .landing-shell .text-white { color: var(--color-txt-1) !important; }
-html:not(.dark) .landing-shell .text-white\/60,
+html:not(.dark) .landing-shell .text-white\/90,
+html:not(.dark) .landing-shell .text-white\/80,
 html:not(.dark) .landing-shell .text-white\/70,
-html:not(.dark) .landing-shell .text-white\/80 { color: var(--color-txt-2) !important; }
+html:not(.dark) .landing-shell .text-white\/65,
+html:not(.dark) .landing-shell .text-white\/60 { color: var(--color-txt-2) !important; }
+html:not(.dark) .landing-shell .text-white\/50,
+html:not(.dark) .landing-shell .text-white\/45,
 html:not(.dark) .landing-shell .text-white\/40,
-html:not(.dark) .landing-shell .text-white\/50 { color: var(--color-txt-3) !important; }
+html:not(.dark) .landing-shell .text-white\/35,
+html:not(.dark) .landing-shell .text-white\/30,
+html:not(.dark) .landing-shell .text-white\/25 { color: var(--color-txt-3) !important; }
+html:not(.dark) .landing-shell .text-white\/20,
+html:not(.dark) .landing-shell .text-white\/15,
+html:not(.dark) .landing-shell .text-white\/10 { color: var(--color-txt-4) !important; }
 html:not(.dark) .landing-shell .bg-black\/40,
-html:not(.dark) .landing-shell .bg-black\/60 { background-color: rgba(235,237,241,0.85) !important; }
+html:not(.dark) .landing-shell .bg-black\/60 { background-color: rgba(235,237,241,0.9) !important; }
 html:not(.dark) .landing-shell .border-white\/10,
+html:not(.dark) .landing-shell .border-white\/15,
 html:not(.dark) .landing-shell .border-white\/20 { border-color: var(--color-border) !important; }
+/* Any remaining inline dark backgrounds via utility classes */
+html:not(.dark) .landing-shell .bg-white\/3,
+html:not(.dark) .landing-shell .bg-white\/4,
+html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-200) !important; }
 
 /* ════════════════════════════════════════════════════════════════
    LOADING SCREEN
