@@ -144,7 +144,7 @@ export default function AssistantDashboard() {
         <div className="py-8 px-2 lg:px-0" style={{  display: "flex", flexDirection: "column", gap: 24 }}>
 
           <section>
-            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>00 · OPERATIVNE PREČICE</div>
+            <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 10, fontSize: 11 }}>00 · BRZE PREČICE</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               {quickActions.map((action, i) => (
                 <Link

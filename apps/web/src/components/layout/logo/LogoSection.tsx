@@ -9,7 +9,7 @@ export const LogoSection = () => {
     <Link to="/login" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
       <LogoMark />
       <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "var(--color-txt-1)", letterSpacing: "-0.02em" }}>
-        TAPIZ
+        Tapiz
       </span>
       <span style={{
         fontFamily: "var(--font-mono)",

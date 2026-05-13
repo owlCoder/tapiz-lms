@@ -12,7 +12,7 @@ export function DashboardMockup() {
         {["#FF5F57", "#FFBD2E", "#28C840"].map((c, i) => (
           <span key={i} className="w-2.5 h-2.5 rounded-full opacity-70" style={{ background: c }} />
         ))}
-        <span className="flex-1 text-center text-[10px] text-white/30 tracking-wide">tapiz.site</span>
+        <span className="flex-1 text-center text-[10px] text-white/30 tracking-wide">Tapiz Labs</span>
       </div>
 
       {/* Top nav strip */}

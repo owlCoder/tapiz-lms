@@ -85,7 +85,7 @@ export function DesktopSidebar({
                   className="text-[17px] font-bold tracking-[-0.02em]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  TAPIZ
+                  Tapiz
                 </div>
 
                 <div className="kicker mt-px">

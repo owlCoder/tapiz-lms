@@ -22,7 +22,7 @@ export default function LoginLeftPanel() {
         <LogoMark size={50} className="bg-primary-900" />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
-            TAPIZ
+            Tapiz
           </div>
           <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
             RELEASE · v{APP_VERSION}
@@ -116,7 +116,7 @@ export default function LoginLeftPanel() {
         "
       >
         <span className="font-mono text-[10px] tracking-[0.15em] text-txt-4">
-          © 2026 TAPIZ.SITE
+          © 2026 TAPIZ LABS
         </span>
         <span className="flex items-center gap-2 font-mono text-[10px] text-txt-4">
           <span className="w-1.5 h-1.5 bg-good rounded-full animate-pulse" />
