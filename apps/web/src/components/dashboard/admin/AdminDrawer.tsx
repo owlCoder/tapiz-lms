@@ -39,7 +39,7 @@ function DrawerSystemStatus() {
   const sysPct = health?.system.memory_usage_percent ?? 0;
 
   const cell = (icon: React.ReactNode, label: string, value: React.ReactNode, sub?: string) => (
-    <div className="bg-black/50 border border-border-hi py-1.5 px-3">
+    <div className="bg-ink-200 border border-border-hi py-1.5 px-3">
       <div className="flex items-center gap-1.5 mb-2">
         <span className="text-primary-300">{icon}</span>
         <span className="font-mono text-[9px] tracking-[.2em] uppercase text-txt-3">{label}</span>
@@ -52,7 +52,7 @@ function DrawerSystemStatus() {
   return (
     <div className="p-5 flex flex-col gap-4">
       {!loading && (
-        <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok ? "border-good bg-[rgba(77,214,163,.07)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.07)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
+        <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok ? "border-good bg-[rgba(77,214,163,.10)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.10)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
           {ok
             ? <CheckCircle size={13} className="text-good shrink-0" />
             : <Alert size={13} className="text-warn shrink-0" />}
