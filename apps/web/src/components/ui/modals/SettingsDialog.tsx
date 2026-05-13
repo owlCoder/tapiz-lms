@@ -22,21 +22,11 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
-        className="flex flex-col sm:flex-row w-full sm:max-w-170 overflow-hidden sm:min-h-130 sm:h-130"
-        style={{
-          animation: "var(--animate-scale-in)",
-          maxHeight: "90vh",
-          border: "1px solid var(--color-border-hi)",
-          borderTop: "2px solid var(--color-primary-300)",
-        }}
+        className="flex flex-col sm:flex-row w-full sm:max-w-170 overflow-hidden sm:min-h-130 sm:h-130 max-h-[80vh] border border-border-hi border-t-2 border-t-primary-300 animate-scale-in"
       >
         {/* Left sidebar */}
         <div
-          className="sm:w-50 shrink-0 flex flex-col"
-          style={{
-            background: "var(--color-ink-200)",
-            borderRight: "1px solid var(--color-border)",
-          }}
+          className="sm:w-50 shrink-0 flex flex-col bg-ink-200 border-r border-border"
         >
           <MobileNav section={section} setSection={setSection} onClose={onClose} nav={NAV_ITEMS} />
           <DesktopNav section={section} setSection={setSection} onClose={onClose} nav={NAV_ITEMS} />
@@ -44,50 +34,22 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
 
         {/* Right content */}
         <div
-          className="flex-1 flex flex-col min-w-0 min-h-0"
-          style={{ background: "var(--color-ink-100)" }}
+          className="flex-1 flex flex-col min-w-0 min-h-0 bg-ink-100"
         >
           <div
-            className="hidden sm:flex items-center justify-between px-6 py-4 shrink-0"
-            style={{ borderBottom: "1px solid var(--color-border)" }}
+            className="hidden sm:flex items-center justify-between px-6 py-4 shrink-0 border-b border-border"
           >
             <div className="flex items-center gap-2.5">
-              <div style={{
-                width: 28,
-                height: 28,
-                display: "grid",
-                placeItems: "center",
-                color: "var(--color-primary-300)",
-                background: "var(--color-ink-300)",
-                border: "1px solid var(--color-border-hi)",
-                flexShrink: 0,
-              }}>
+              <div className="w-7 h-7 grid place-items-center text-primary-300 bg-ink-300 border border-border-hi shrink-0">
                 {TITLES[section].icon}
               </div>
-              <h2 style={{
-                fontFamily: "var(--font-display)",
-                fontSize: 14,
-                fontWeight: 700,
-                color: "var(--color-txt-1)",
-              }}>
+              <h2 className="font-display text-sm font-bold text-txt-1">
                 {TITLES[section].label}
               </h2>
             </div>
             <button
               onClick={onClose}
-              style={{
-                width: 28,
-                height: 28,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--color-txt-3)",
-                background: "transparent",
-                border: "none",
-                cursor: "pointer",
-              }}
-              onMouseEnter={e => (e.currentTarget.style.color = "var(--color-txt-1)")}
-              onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-3)")}
+              className="w-7 h-7 flex items-center justify-center text-txt-3 bg-transparent border-none cursor-pointer hover:text-txt-1 transition-colors"
             >
               <X size={16} />
             </button>
