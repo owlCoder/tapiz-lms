@@ -49,12 +49,12 @@ export async function isEnrolledCached(studentId: number, subjectId: number): Pr
   try {
     const key = enrollmentSetKey(subjectId);
     const valkey = getValkeyClient();
+    const isMember = await valkey.sismember(key, String(studentId));
+    if (isMember === 1) return true;
+    // Distinguish "not cached" (key missing) from "cached but not enrolled"
     const exists = await valkey.exists(key);
     if (!exists) return null;
-    const type = await valkey.type(key);
-    if (type !== "set") return false;
-    const isMember = await valkey.sismember(key, String(studentId));
-    return isMember === 1;
+    return false;
   } catch {
     return null;
   }

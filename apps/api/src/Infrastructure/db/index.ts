@@ -10,8 +10,8 @@ export const pool = new Pool({
   database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
   max: 1,
-  idleTimeoutMillis: 200,
-  connectionTimeoutMillis: 5000,
+  idleTimeoutMillis: 10000,
+  connectionTimeoutMillis: 8000,
   statement_timeout: 8000,
   query_timeout: 8000,
 });

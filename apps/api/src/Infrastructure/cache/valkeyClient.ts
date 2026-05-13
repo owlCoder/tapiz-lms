@@ -7,10 +7,11 @@ export function getValkeyClient(): Redis {
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
       tls: {},
-      lazyConnect: true,
+      lazyConnect: false,
+      enableReadyCheck: false,
       maxRetriesPerRequest: 3,
       connectTimeout: 4000,
-      commandTimeout: 2000,
+      commandTimeout: 3000,
       reconnectOnError: (err) => err.message.includes("READONLY") || err.message.includes("NR_CLOSED"),
     });
 
