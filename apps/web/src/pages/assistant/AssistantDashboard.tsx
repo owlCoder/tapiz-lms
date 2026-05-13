@@ -412,7 +412,7 @@ export default function AssistantDashboard() {
     .flatMap((r) => r.studentsAtRisk.map((s) => ({ ...s, subjectName: r.subjectName, subjectCode: r.subjectCode, threshold: r.absenceThreshold })))
     .filter((s, i, arr) => arr.findIndex((x) => x.studentId === s.studentId) === i);
 
-  const subjectOptions = monthlyReports.map((r) => ({ id: r.subjectId, name: r.subjectName }));
+  const subjectOptions = monthlyReports.map((r) => ({ id: r.subjectId, name: r.subjectName, academicYear: r.academicYear }));
   const subjectsSorted = [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct);
 
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;

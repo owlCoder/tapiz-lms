@@ -37,9 +37,9 @@
   --color-warn: #ff7a4d;
   --color-good: #4dd6a3;
 
-  --font-display: 'Aptos Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
-  --font-body:    'Aptos', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --font-mono:    'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  --font-display: 'Inter', 'Aptos Display', system-ui, sans-serif;
+  --font-body:    'Inter', 'Aptos', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
 
   /* Kill all rounding */
   --radius-none: 0;
