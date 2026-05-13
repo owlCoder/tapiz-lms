@@ -236,12 +236,12 @@ html:not(.dark) {
   header { background-color: var(--color-ink-200) !important; border-color: var(--color-border) !important; }
 
   /* Primary cyan overrides */
-  .bg-primary-50  { background-color: var(--color-primary-950) !important; }
-  .bg-primary-100 { background-color: var(--color-primary-900) !important; }
-  .bg-primary-200 { background-color: var(--color-primary-800) !important; }
+  .bg-primary-50  { background-color: color-mix(in srgb, var(--color-primary-300) 10%, transparent) !important; }
+  .bg-primary-100 { background-color: color-mix(in srgb, var(--color-primary-300) 18%, transparent) !important; }
+  .bg-primary-200 { background-color: color-mix(in srgb, var(--color-primary-300) 28%, transparent) !important; }
   .bg-primary-500 { background-color: var(--color-primary-300) !important; }
   .bg-primary-600 { background-color: var(--color-primary-400) !important; }
-  .bg-primary-700 { background-color: var(--color-primary-300) !important; color: #000 !important; }
+  .bg-primary-700 { background-color: var(--color-primary-300) !important; color: #fff !important; }
   .bg-primary-800 { background-color: var(--color-primary-400) !important; }
   .bg-primary-900 { background-color: var(--color-primary-600) !important; }
 
@@ -367,7 +367,7 @@ html:not(.dark) {
   justify-content: center;
   padding: 0.625rem 1.25rem;
   background: var(--color-primary-300);
-  color: #000;
+  color: #fff;
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 600;
@@ -534,35 +534,20 @@ html:not(.dark) {
   }
 }
 
-/* Landing page theme bridge — always dark, design is dark-only */
+/* Landing page — respects global theme */
 .landing-shell {
-  --color-ink-000: #050608;
-  --color-ink-100: #06080c;
-  --color-ink-200: #0c0f16;
-  --color-ink-300: #11151e;
-  --color-ink-400: #1d222d;
-  --color-ink-500: #262d3b;
-  --color-border:    #1d2330;
-  --color-border-hi: #2a3346;
-  --color-txt-1: #f1f4f9;
-  --color-txt-2: #aab3c2;
-  --color-txt-3: #6b7686;
-  --color-txt-4: #444c5c;
-  --color-primary-300: #5ee7ff;
-  --color-primary-400: #38d4f0;
-  --color-primary-500: #1eb5d4;
-  background: #050608 !important;
-  color: #f1f4f9;
+  background: var(--color-ink-100);
+  color: var(--color-txt-1);
 }
 .landing-shell section,
 .landing-shell footer {
-  background: #050608 !important;
+  background: var(--color-ink-100) !important;
 }
 .landing-shell [class*="border-white/"] {
-  border-color: #1d2330 !important;
+  border-color: var(--color-border) !important;
 }
 .landing-shell [class*="bg-white/"] {
-  background-color: rgba(17, 21, 30, 0.72) !important;
+  background-color: var(--color-ink-300) !important;
 }
 .landing-shell [class*="shadow"] {
   box-shadow: none !important;
@@ -572,8 +557,19 @@ html:not(.dark) {
   letter-spacing: 0 !important;
 }
 .landing-shell .landing-accent {
-  color: #5ee7ff !important;
+  color: var(--color-primary-300) !important;
 }
+/* Landing-specific text that uses hardcoded white — override in light mode */
+html:not(.dark) .landing-shell .text-white { color: var(--color-txt-1) !important; }
+html:not(.dark) .landing-shell .text-white\/60,
+html:not(.dark) .landing-shell .text-white\/70,
+html:not(.dark) .landing-shell .text-white\/80 { color: var(--color-txt-2) !important; }
+html:not(.dark) .landing-shell .text-white\/40,
+html:not(.dark) .landing-shell .text-white\/50 { color: var(--color-txt-3) !important; }
+html:not(.dark) .landing-shell .bg-black\/40,
+html:not(.dark) .landing-shell .bg-black\/60 { background-color: rgba(235,237,241,0.85) !important; }
+html:not(.dark) .landing-shell .border-white\/10,
+html:not(.dark) .landing-shell .border-white\/20 { border-color: var(--color-border) !important; }
 
 /* ════════════════════════════════════════════════════════════════
    LOADING SCREEN
