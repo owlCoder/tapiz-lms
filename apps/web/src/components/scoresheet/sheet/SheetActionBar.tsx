@@ -57,7 +57,7 @@ export function SheetActionBar({
           icon={<History size={14} />}
           className="w-full sm:w-auto"
         >
-          Istorija izmena
+          Spisak izmena
         </Button>
       </Tooltip>
 
