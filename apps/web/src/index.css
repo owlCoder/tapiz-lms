@@ -247,9 +247,9 @@ html:not(.dark) {
   header:not(.landing-nav) { background-color: var(--color-ink-200) !important; border-color: var(--color-border) !important; }
 
   /* Primary cyan overrides */
-  .bg-primary-50  { background-color: color-mix(in srgb, var(--color-primary-300) 10%, transparent) !important; }
-  .bg-primary-100 { background-color: color-mix(in srgb, var(--color-primary-300) 18%, transparent) !important; }
-  .bg-primary-200 { background-color: color-mix(in srgb, var(--color-primary-300) 28%, transparent) !important; }
+  .bg-primary-50  { background-color: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-300)) !important; }
+  .bg-primary-100 { background-color: color-mix(in srgb, var(--color-primary-300) 14%, var(--color-ink-300)) !important; }
+  .bg-primary-200 { background-color: color-mix(in srgb, var(--color-primary-300) 22%, var(--color-ink-300)) !important; }
   .bg-primary-500 { background-color: var(--color-primary-300) !important; }
   .bg-primary-600 { background-color: var(--color-primary-400) !important; }
   .bg-primary-700 { background-color: var(--color-primary-300) !important; color: #fff !important; }
@@ -261,7 +261,7 @@ html:not(.dark) {
   .text-primary-400 { color: var(--color-primary-500) !important; }
   .text-primary-50  { color: #000 !important; }
 
-  .border-primary-100 { border-color: var(--color-border) !important; }
+  .border-primary-100 { border-color: color-mix(in srgb, var(--color-primary-300) 35%, transparent) !important; }
   .border-primary-200 { border-color: var(--color-border-hi) !important; }
   .border-primary-300 { border-color: var(--color-primary-300) !important; }
   .border-primary-500 { border-color: var(--color-primary-300) !important; }
@@ -277,8 +277,7 @@ html:not(.dark) {
 
   .group:hover .group-hover\:text-primary-600 { color: var(--color-primary-300) !important; }
   [class*="bg-primary-50"][class*="text-primary"] {
-    background-color: var(--color-ink-300) !important;
-    color: var(--color-primary-300) !important;
+    color: var(--color-primary-400) !important;
   }
 
   /* Emerald → signal lime */
@@ -341,6 +340,16 @@ html:not(.dark) {
   }
   select:disabled { opacity: 0.4; cursor: not-allowed; }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   DARK MODE — primary surface overrides
+   ════════════════════════════════════════════════════════════════ */
+html.dark .bg-primary-50  { background-color: var(--color-primary-950) !important; }
+html.dark .bg-primary-100 { background-color: color-mix(in srgb, var(--color-primary-300) 5%, var(--color-ink-200)) !important; }
+html.dark .bg-primary-200 { background-color: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-200)) !important; }
+html.dark .border-primary-100 { border-color: color-mix(in srgb, var(--color-primary-300) 12%, transparent) !important; }
+html.dark .text-primary-700,
+html.dark .text-primary-800 { color: var(--color-primary-300) !important; }
 
 /* ════════════════════════════════════════════════════════════════
    KICKER

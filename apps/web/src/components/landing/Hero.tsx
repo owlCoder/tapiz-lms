@@ -45,8 +45,15 @@ export function Hero() {
       <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
 
       <div
-        className="absolute -right-20 -bottom-9 hidden lg:block w-[58vw] max-w-195 opacity-85 pointer-events-none"
-        style={{ transform: "perspective(1200px) rotateY(-8deg) rotateX(2deg)" }}
+        className="absolute -right-20 -bottom-9 hidden lg:block w-[58vw] max-w-195 pointer-events-none"
+        style={{
+          transform: "perspective(1200px) rotateY(-8deg) rotateX(2deg)",
+          maskImage: "linear-gradient(to left, transparent 0%, black 18%), linear-gradient(to top, transparent 0%, black 12%)",
+          maskComposite: "intersect",
+          WebkitMaskImage: "linear-gradient(to left, transparent 0%, black 18%), linear-gradient(to top, transparent 0%, black 12%)",
+          WebkitMaskComposite: "destination-in",
+          opacity: 0.92,
+        }}
       >
         <DashboardMockup />
       </div>
