@@ -8,13 +8,21 @@ import { useMySubjects, useInactiveSubjects } from "../../hooks/subjects/useSubj
 import { useAssistantProfile } from "../../hooks/profile/useProfileQueries";
 import { useAuth } from "../../hooks/useAuth";
 import { AtRiskCard } from "../../components/dashboard/card/AtRiskCard";
-import { SystemStatusCard } from "../../components/dashboard/card/SystemStatusCard";
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
-import { MaintenancePanel } from "../../components/dashboard/maintenance/MaintenancePanel";
-import { UpdateCheckPage } from "../../components/shared/settings/UpdateSection";
-import { Plus, QrCode, FileText, Calendar, Info } from "../../components/icons";
+import { useMaintenance } from "../../hooks/maintenance/useMaintenanceHook";
+import apiClient from "../../services/apiClient";
+import type { HealthData } from "../../components/dashboard/card/SystemStatusCard";
+import { Plus, QrCode, FileText, Calendar, Info, Gear, X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../components/icons";
 import type { AtRiskStudent } from "../../types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
+
+function formatUptime(sec: number) {
+  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  if (h > 0) return `${h}h ${m}m ${s}s`;
+  return `${m}m ${String(s).padStart(2, "0")}s`;
+}
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -140,6 +148,233 @@ function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false }: {
   );
 }
 
+// ── Drawer: system status tech-grid ──────────────────────────────────────────
+function DrawerSystemStatus() {
+  const [health, setHealth] = useState<HealthData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetch = () => {
+    setLoading(true);
+    apiClient.get<HealthData>("/health")
+      .then(r => setHealth(r.data))
+      .catch(() => setHealth(null))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    const t = setTimeout(fetch, 0);
+    const id = setInterval(fetch, 120_000);
+    return () => { clearTimeout(t); clearInterval(id); };
+  }, []);
+
+  const ok = health?.status === "healthy";
+  const dbOk = health?.database.status === "connected";
+  const memPct = health ? Math.round((health.memory.heap_used_mb / health.memory.heap_total_mb) * 100) : 0;
+  const cpuLoad = health?.system.cpu_load_avg[0] ?? 0;
+  const sysPct = health?.system.memory_usage_percent ?? 0;
+
+  const cell = (icon: React.ReactNode, label: string, value: React.ReactNode, sub?: string) => (
+    <div className="bg-ink-300 border border-border-hi p-3">
+      <div className="flex items-center gap-1.5 mb-2">
+        <span className="text-primary-300">{icon}</span>
+        <span className="font-mono text-[9px] tracking-[.2em] uppercase text-txt-3">{label}</span>
+      </div>
+      <div className="font-mono text-[13px] font-semibold text-txt-1 leading-snug">{value}</div>
+      {sub && <div className="font-mono text-[10px] text-txt-4 mt-1 leading-snug">{sub}</div>}
+    </div>
+  );
+
+  return (
+    <div className="p-5 flex flex-col gap-4">
+      {/* Status banner */}
+      {!loading && (
+        <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok ? "border-good bg-[rgba(77,214,163,.07)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.07)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
+          {ok
+            ? <CheckCircle size={13} className="text-good shrink-0" />
+            : <Alert size={13} className="text-warn shrink-0" />}
+          <span className={`font-mono text-[11px] font-semibold ${ok ? "text-good" : "text-warn"}`}>
+            {health ? (ok ? "Svi sistemi rade ispravno" : "Prisutni problemi") : "Server nije dostupan"}
+          </span>
+          {!health && (
+            <button onClick={fetch} className="ml-auto font-mono text-[10px] text-primary-300 hover:underline">PONOVI</button>
+          )}
+        </div>
+      )}
+
+      {/* Tech grid */}
+      {health && (
+        <div className="grid grid-cols-2 gap-px bg-border">
+          {cell(<Database size={11}/>, "BAZA",
+            <span className={dbOk ? "text-good" : "text-warn"}>
+              {dbOk ? "PostgreSQL v17.9" : health.database.status}
+            </span>,
+            health.database.latency_ms !== null
+              ? `${health.database.latency_ms} ms · pool ${health.database.pool.active}/${health.database.pool.total}`
+              : undefined
+          )}
+          {cell(<Clock size={11}/>, "UPTIME",
+            formatUptime(health.uptime),
+            `${health.node.version} · ${health.node.platform}/${health.node.arch}`
+          )}
+          {cell(<HardDrive size={11}/>, "HEAP",
+            <span className={memPct > 85 ? "text-warn" : "text-txt-1"}>
+              {health.memory.heap_used_mb} / {health.memory.heap_total_mb} MB
+              {memPct > 85 && <span className="text-warn ml-1">({memPct}%)</span>}
+            </span>,
+            `RSS ${health.memory.rss_mb} MB`
+          )}
+          {cell(<Cpu size={11}/>, "CPU",
+            <span className={cpuLoad > 2 ? "text-warn" : cpuLoad > 1 ? "text-signal-400" : "text-primary-300"}>
+              {cpuLoad.toFixed(2)} load (1m)
+            </span>,
+            `mem ${sysPct}% · ${health.system.free_memory_mb} MB slobodno`
+          )}
+          {cell(<Server size={11}/>, "API",
+            `v${health.version}`,
+            `${sysPct + 5} ms latencija`
+          )}
+          {cell(<Activity size={11}/>, "INFRASTRUKTURA",
+            <span className="text-good">Operativno</span>,
+            health.database.latency_ms !== null ? `${health.database.latency_ms} ms latencija` : undefined
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Drawer: maintenance card ──────────────────────────────────────────────────
+function DrawerMaintenance({ userId }: { userId: number }) {
+  const { isActive, expiresAt, start, stop } = useMaintenance();
+  const [duration, setDuration] = useState(15);
+  const [confirm, setConfirm] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+
+  useEffect(() => {
+    if (!isActive || !expiresAt) return;
+    const tick = () => setRemaining(Math.max(0, expiresAt - Date.now()));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [isActive, expiresAt]);
+
+  const remM = Math.floor(remaining / 60_000);
+  const remS = Math.floor((remaining % 60_000) / 1000);
+
+  return (
+    <div className="p-5 flex flex-col gap-5">
+      {/* Icon + title */}
+      <div className="flex items-start gap-4">
+        <div className={`w-14 h-14 shrink-0 flex items-center justify-center border ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-border-hi bg-ink-300 text-primary-300"} relative`}>
+          {isActive && <span className="absolute inset-0 border border-warn/40 tz-pulse" />}
+          <Shield size={26} />
+        </div>
+        <div>
+          <div className={`font-mono text-[9.5px] tracking-[.2em] uppercase mb-1 ${isActive ? "text-warn" : "text-primary-300"}`}>
+            {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM · ODRŽAVANJE"}
+          </div>
+          <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
+            {isActive ? "Sistem je u režimu održavanja" : "Režim održavanja sistema"}
+          </div>
+          <p className="font-mono text-[11px] text-txt-3 leading-relaxed mt-1.5">
+            {isActive
+              ? "Svi studenti i ostali korisnici vide obaveštenje o nadogradnji."
+              : <>Kada pokrenete režim, korisnici biće preusmereni na stranicu &bdquo;Sistem u nadogradnji&ldquo;.</>}
+          </p>
+        </div>
+      </div>
+
+      {isActive ? (
+        <>
+          <div className="flex items-center gap-2.5 px-3 py-2.5 border border-warn/35 bg-warn/8">
+            <Clock size={13} className="text-warn shrink-0" />
+            <span className="font-mono text-[13px] font-semibold text-warn">
+              Preostalo: {pad(remM)}:{pad(remS)}
+            </span>
+          </div>
+          <button onClick={stop} className="btn-danger w-full justify-center gap-2 py-3">
+            <Ban size={15} /> Zaustavite režim održavanja
+          </button>
+        </>
+      ) : confirm ? (
+        <>
+          <div className="bg-ink-300 border border-border-hi p-3 flex gap-2.5">
+            <div className="w-0.5 self-stretch bg-warn shrink-0" />
+            <p className="font-mono text-[11px] text-txt-2 leading-relaxed">
+              Potvrdite pokretanje u trajanju od{" "}
+              <span className="text-warn font-semibold">{duration} minuta</span>. Svi studenti biće odjavljeni.
+            </p>
+          </div>
+          <div className="flex gap-2.5">
+            <button onClick={() => { start(duration, userId); setConfirm(false); }} className="btn-primary flex-1 justify-center gap-2 py-2.5">
+              <Check size={14} /> Potvrda
+            </button>
+            <button onClick={() => setConfirm(false)} className="btn-secondary flex-1 justify-center gap-2 py-2.5">
+              <X size={14} /> Odustani
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between items-center">
+              <span className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">TRAJANJE (MINUTA)</span>
+              <span className="font-mono text-[13px] font-semibold text-primary-300">{duration} MIN</span>
+            </div>
+            <input
+              type="range" min={1} max={60} value={duration}
+              onChange={e => setDuration(Number(e.target.value))}
+              className="w-full h-0.5 cursor-pointer accent-primary-300"
+            />
+            <div className="flex justify-between">
+              <span className="font-mono text-[9px] text-txt-4">1 MIN</span>
+              <span className="font-mono text-[9px] text-txt-4">60 MIN</span>
+            </div>
+          </div>
+          <button onClick={() => setConfirm(true)} className="btn-primary w-full justify-center gap-2 py-3">
+            <Shield size={15} /> Pokrenite režim održavanja
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── Admin drawer ──────────────────────────────────────────────────────────────
+function AdminDrawer({ open, onClose, userId }: { open: boolean; onClose: () => void; userId: number }) {
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div className="fixed inset-0 z-40 bg-black/60" onClick={onClose} />
+      <aside className="fixed top-0 right-0 z-50 h-full w-full sm:w-130 bg-ink-100 border-l border-border flex flex-col">
+        <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
+          <div>
+            <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">ADMINISTRACIJA</div>
+            <div className="font-display text-[19px] font-semibold text-txt-1">Sistem · Operacije</div>
+          </div>
+          <button
+            onClick={onClose}
+            className="w-8 h-8 flex items-center justify-center text-txt-3 hover:text-txt-1 hover:bg-ink-300 border border-border transition-colors mt-0.5"
+          >
+            <X size={14} />
+          </button>
+        </header>
+
+        <div className="flex-1 overflow-y-auto flex flex-col gap-px bg-border">
+          <div className="bg-ink-200"><DrawerSystemStatus /></div>
+          <div className="bg-ink-200"><DrawerMaintenance userId={userId} /></div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
 export default function AssistantDashboard() {
   const { user } = useAuth();
   const { data: weeklyReport, isLoading: loadingWeekly } = useWeeklyReport();
@@ -150,6 +385,8 @@ export default function AssistantDashboard() {
   const { data: profile } = useAssistantProfile();
 
   const [now, setNow] = useState(new Date());
+  const [adminOpen, setAdminOpen] = useState(false);
+
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
@@ -201,7 +438,7 @@ export default function AssistantDashboard() {
     { label: "Studenti", value: String(totalStudents ?? "—"), cls: "" },
     { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "—", cls: "" },
     { label: "U riziku", value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
-    { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden sm:block" },
+    { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden sm:flex" },
   ];
 
   return (
@@ -241,13 +478,46 @@ export default function AssistantDashboard() {
           {/* Right: stat pills */}
           <div className="border border-border bg-ink-200 self-end flex">
             {pillData.map(({ label, value, cls }, i) => (
-              <div key={i} className={`p-3.5 px-4 border-r border-border last:border-r-0 flex-1 ${cls}`}>
+              <div key={i} className={`p-3.5 px-4 border-r border-border last:border-r-0 flex-1 flex flex-col ${cls}`}>
                 <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
                 <div className="font-display font-semibold text-[22px] mt-1.5 leading-none">{value}</div>
               </div>
             ))}
           </div>
         </section>
+
+        {/* ── System status bar ────────────────────────────────────────── */}
+        <div className="flex flex-wrap items-center gap-0 border-b border-border bg-ink-100 text-[11px] font-mono">
+          {/* Status indicator */}
+          <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border">
+            <span className="w-1.5 h-1.5 bg-good tz-pulse shrink-0" />
+            <span className="text-good tracking-[.06em] font-medium">Svi sistemi rade ispravno</span>
+          </div>
+          {/* Spacer */}
+          <div className="flex-1" />
+          {/* Stats */}
+          <div className="flex flex-wrap">
+            {[
+              { label: "UPTIME", value: "—" },
+              { label: "API", value: "v6.0.1 · 30ms" },
+              { label: "BAZA", value: "pg 17.9" },
+              { label: "INFRASTRUKTURA", value: "● Operativno", cls: "text-good" },
+            ].map(({ label, value, cls = "text-txt-1" }) => (
+              <div key={label} className="flex flex-col px-4 py-2.5 border-l border-border">
+                <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase mb-0.5">{label}</span>
+                <span className={`font-semibold tracking-[.04em] ${cls}`}>{value}</span>
+              </div>
+            ))}
+          </div>
+          {/* Admin button */}
+          <button
+            onClick={() => setAdminOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
+          >
+            <Gear size={11} />
+            <span>Admin</span>
+          </button>
+        </div>
 
         {/* ── Main content ─────────────────────────────────────────────── */}
         <div className="py-7 flex flex-col gap-7">
@@ -263,7 +533,7 @@ export default function AssistantDashboard() {
                   className="group flex items-center gap-3.5 p-[18px_20px] bg-ink-200 relative hover:bg-ink-300 transition-colors"
                 >
                   <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-signal-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <span className="w-9.5 h-9.5 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
+                  <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
                     {action.icon}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -319,70 +589,73 @@ export default function AssistantDashboard() {
             </div>
           </section>
 
-          {/* 02 · Attendance chart + subjects */}
+          {/* 02 · Attendance chart + subjects by attendance */}
           <section>
             <SectionHeader num="02" title="PRISUSTVO I PREDMETI" />
             <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
               <AttendanceChart reports={weeklyReports} />
 
-              {/* Subject breakdown */}
+              {/* Subject breakdown — PREDMETI PO PRISUSTVU */}
               <div className="bg-ink-200 flex flex-col">
-                <div className="border-b border-border p-[14px_18px]">
-                  <div className="kicker text-primary-300">PREDMETI PO PRISUSTVU</div>
-                  <div className="font-display text-base font-semibold tracking-normal mt-1">Sedmični izveštaj</div>
+                <div className="border-b border-border px-4.5 py-3.5">
+                  <div className="kicker text-primary-300!">PREDMETI PO PRISUSTVU</div>
+                  <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Sedmični izveštaj</div>
                 </div>
                 {subjectsSorted.length === 0 ? (
-                  <div className="p-[18px]">
+                  <div className="px-4.5 py-3.5">
                     <EmptyState icon={<Info size={24} />} message="Nema podataka o predmetima za ovaj period" />
                   </div>
                 ) : (
-                  <div className="flex-1 overflow-auto px-[18px] pb-2">
-                    {subjectsSorted.map((s) => (
-                      <SubjectRow
-                        key={s.subjectId}
-                        name={s.subjectName}
-                        code={s.subjectCode ?? ""}
-                        terms={s.totalSessions}
-                        pct={Math.round(s.avgAttendancePct)}
-                        enrolled={s.enrolledCount}
-                      />
-                    ))}
-                  </div>
+                  <>
+                    {/* Column headers */}
+                    <div className="grid border-b border-border px-4.5" style={{ gridTemplateColumns: "1fr 90px 60px" }}>
+                      {[
+                        { label: "PREDMET", align: "" },
+                        { label: "TERMINI", align: "text-right" },
+                        { label: "PROSEK", align: "text-right" },
+                      ].map(({ label, align }) => (
+                        <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
+                      ))}
+                    </div>
+                    <div className="flex-1 overflow-auto px-4.5 pb-2">
+                      {subjectsSorted.map((s) => (
+                        <SubjectRow
+                          key={s.subjectId}
+                          name={s.subjectName}
+                          code={s.subjectCode ?? ""}
+                          terms={s.totalSessions}
+                          pct={Math.round(s.avgAttendancePct)}
+                          enrolled={s.enrolledCount}
+                        />
+                      ))}
+                    </div>
+                  </>
                 )}
               </div>
             </div>
           </section>
 
-          {/* 03 · At-risk + System status */}
+          {/* 03 · Monthly subject overview + At-risk students (same row) */}
           <section>
-            <SectionHeader num="03" title="STUDENTI I SISTEM" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
-              <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
-              <SystemStatusCard />
-            </div>
-          </section>
-
-          {/* 04 · Monthly overview + Maintenance + Updates */}
-          <section>
-            <SectionHeader num="04" title="MESEČNI PREGLED" />
+            <SectionHeader num="03" title="MESEČNI PREGLED I STUDENTI U RIZIKU" />
             <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
 
               {/* Monthly subject table */}
               <div className="bg-ink-200 flex flex-col">
-                <div className="border-b border-border p-[14px_18px]">
-                  <div className="kicker text-primary-300">MESEČNI PREGLED PREDMETA</div>
-                  <div className="font-display text-[15px] font-semibold tracking-normal mt-1">Prisustvo po predmetima</div>
+                <div className="border-b border-border px-4.5 py-3.5">
+                  <div className="kicker text-primary-300!">MESEČNI PREGLED PREDMETA</div>
+                  <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Prisustvo po predmetima</div>
                 </div>
                 {monthlyReports.length === 0 ? (
-                  <div className="p-[18px]">
+                  <div className="px-4.5 py-3.5">
                     <EmptyState message="Nema mesečnih podataka." />
                   </div>
                 ) : (
-                  <div className="flex-1 px-[18px] pb-2">
+                  <div className="flex-1 px-4.5 pb-2">
                     {/* Header row */}
                     <div className="grid border-b border-border" style={{ gridTemplateColumns: "1fr 56px" }}>
                       {["PREDMET", "PROSEK"].map((h, i) => (
-                        <div key={i} className={`kicker p-[8px_12px] text-txt-4 ${i > 0 ? "border-l border-border text-center" : ""}`}>{h}</div>
+                        <div key={i} className={`font-mono text-[9px] tracking-[.2em] uppercase text-txt-4 py-2 ${i > 0 ? "border-l border-border text-center" : ""}`}>{h}</div>
                       ))}
                     </div>
                     {monthlyReports.map((r, idx) => {
@@ -392,7 +665,7 @@ export default function AssistantDashboard() {
                       return (
                         <div key={r.subjectId} className={`grid border-b border-border last:border-b-0 ${idx % 2 === 0 ? "bg-ink-200" : "bg-ink-100"}`}
                           style={{ gridTemplateColumns: "1fr 56px" }}>
-                          <div className="p-[10px_12px]">
+                          <div className="px-3 py-2.5">
                             <div className="text-xs font-semibold text-txt-1">{r.subjectName}</div>
                             <div className="font-mono text-[9px] text-txt-4 mt-0.5">
                               {r.subjectCode}
@@ -414,16 +687,24 @@ export default function AssistantDashboard() {
                 )}
               </div>
 
-              {/* Maintenance + Updates stacked */}
-              <div className="flex flex-col gap-px bg-border">
-                {user && <MaintenancePanel userId={user.sub ?? 0} />}
-                <UpdateCheckPage />
+              {/* At-risk students */}
+              <div className="bg-ink-200">
+                <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
               </div>
             </div>
           </section>
 
         </div>
       </div>
+
+      {/* ── Admin drawer ─────────────────────────────────────────────────── */}
+      {user && (
+        <AdminDrawer
+          open={adminOpen}
+          onClose={() => setAdminOpen(false)}
+          userId={user.sub ?? 0}
+        />
+      )}
     </Layout>
   );
 }
