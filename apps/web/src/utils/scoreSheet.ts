@@ -63,7 +63,7 @@ export function numVal(v: string | undefined): number {
   return isNaN(n) ? NaN : n;
 }
 
-export function evalFormula(formula: string, colValues: Record<number, number>): number | null {
+function evalFormula(formula: string, colValues: Record<number, number>): number | null {
 
   function getArgs(src: string): string[] {
     const args: string[] = [];

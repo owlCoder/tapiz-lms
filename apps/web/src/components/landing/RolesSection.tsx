@@ -20,7 +20,7 @@ const studentFeatures = [
 
 export function RolesSection() {
   return (
-    <section id="roles" className="bg-[#020810] py-20 px-6">
+    <section id="roles" className="bg-[#020810] pb-16 px-6">
       {/* Section header */}
       <div className="text-center mb-14 max-w-6xl mx-auto">
         <span className="inline-block text-xs font-bold tracking-wider text-[#378ADD] mb-3 px-3 py-1 rounded-full bg-[rgba(55,138,221,0.1)] border border-[rgba(55,138,221,0.2)]">

@@ -48,7 +48,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-[#040b16] py-20 px-4 sm:px-6">
+    <section className="bg-[#040b16] pb-16 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
 
         {/* Header */}

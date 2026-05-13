@@ -118,7 +118,7 @@ export default function StudentTrendPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Left column: student selector */}
             <div className="lg:col-span-1">
-              <div className="rounded-xl border border-primary-50 bg-white shadow-sm sticky top-6 p-4">
+              <div className="rounded-xl border border-primary-100 bg-white shadow-sm sticky top-6 p-4">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
@@ -241,7 +241,7 @@ export default function StudentTrendPage() {
             {/* Right column: subject cards */}
             <div className="lg:col-span-2">
               {!selectedStudent && !loadingStudents && (
-                <div className="rounded-xl border border-primary-50 bg-white shadow-sm text-center py-16 text-gray-400">
+                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-16 text-gray-400">
                   <User size={40} className="mx-auto mb-3 opacity-30" />
                   <p>Odaberite studenta sa liste</p>
                   <p className="text-xs mt-1 text-gray-300">Videćete detaljan pregled prisustva po predmetima</p>
@@ -249,14 +249,14 @@ export default function StudentTrendPage() {
               )}
 
               {selectedStudent && loadingSubjects && (
-                <div className="rounded-xl border border-primary-50 bg-white shadow-sm text-center py-12 text-gray-400">
+                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-12 text-gray-400">
                   <div className="w-6 h-6 border-2 border-primary-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                   Učitavanje predmeta...
                 </div>
               )}
 
               {selectedStudent && !loadingSubjects && subjects.length === 0 && (
-                <div className="rounded-xl border border-primary-50 bg-white shadow-sm text-center py-12 text-gray-400">
+                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-12 text-gray-400">
                   <Book size={32} className="mx-auto mb-2 opacity-30" />
                   Nemate nijedan predmet
                 </div>

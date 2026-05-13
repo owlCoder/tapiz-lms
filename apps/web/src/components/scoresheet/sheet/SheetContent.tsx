@@ -7,13 +7,13 @@ import { Table, BarChart } from "../../icons";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 
-export interface SheetLayoutProps {
+interface SheetLayoutProps {
   activeTab: "grid" | "stats";
   onTabChange: (tab: "grid" | "stats") => void;
   hiddenCount: number;
 }
 
-export interface SheetColumnActions {
+interface SheetColumnActions {
   onRenameCol: (id: number, name: string) => void;
   onDeleteCol: (id: number) => void;
   onToggleHide: (id: number, isHidden: boolean) => void;
@@ -22,14 +22,14 @@ export interface SheetColumnActions {
   onAddCol: () => void;
 }
 
-export interface SheetRowActions {
+interface SheetRowActions {
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (id: number) => void;
   onImportStudents: () => void;
   onAddRow: () => void;
 }
 
-export interface SheetDragHandlers {
+interface SheetDragHandlers {
   dragOverColId: number | null;
   onDragStart: (colId: number) => void;
   onDragOver: (e: React.DragEvent, colId: number) => void;

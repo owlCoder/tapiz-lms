@@ -14,19 +14,24 @@ export function Tooltip({ text, children, position = "top", align = "center", wi
     <span className="group relative inline-flex items-center">
       {children}
       <span
-        className={`pointer-events-none absolute ${alignClass} z-60
-          ${width} w-max rounded-lg bg-gray-900 px-2.5 py-1.5
-          text-center text-xs font-normal leading-snug text-white shadow-lg
+        className={`pointer-events-none absolute ${alignClass} z-60 ${width} w-max px-2.5 py-1.5
+          text-center text-[11px] leading-snug
           opacity-0 group-hover:opacity-100 transition-opacity duration-150
           ${position === "top" ? "bottom-full mb-2" : "top-full mt-2"}`}
+        style={{
+          background: "var(--color-ink-300)",
+          border: "1px solid var(--color-border-hi)",
+          color: "var(--color-txt-2)",
+          fontFamily: "var(--font-mono)",
+          letterSpacing: "0.04em",
+        }}
       >
         {text}
         <span
-          className={`absolute left-1/2 -translate-x-1/2 w-0 h-0
-            border-x-4 border-x-transparent
+          className={`absolute left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent
             ${position === "top"
-              ? "top-full border-t-4 border-t-gray-900"
-              : "bottom-full border-b-4 border-b-gray-900"}`}
+              ? "top-full border-t-4 border-t-border-hi"
+              : "bottom-full border-b-4 border-b-border-hi"}`}
         />
       </span>
     </span>

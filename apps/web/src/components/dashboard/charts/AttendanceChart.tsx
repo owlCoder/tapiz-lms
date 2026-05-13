@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { EmptyState } from "../../../components/shared/EmptyState";
 import type { SubjectReport } from "../../../models/reports/SubjectReport";
-import { Calendar, Info } from "../../icons";
+import { Info } from "../../icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
@@ -24,6 +24,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   }, [allSessions, selectedType]);
 
   const maxPct = Math.max(...filtered.map((s) => s.pct), 1);
+  const avgPct = filtered.length > 0 ? Math.round(filtered.reduce((a, s) => a + s.pct, 0) / filtered.length) : 0;
 
   useEffect(() => {
     const timer = setTimeout(() => setSelectedType("all"), 0);
@@ -31,61 +32,96 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   }, [selectedSubjectId]);
 
   return (
-    <div className="card lg:col-span-2" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
-      {/* Header with icon, title, and subtitle */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-          <Calendar size={18} className="text-primary-600" />
-        </div>
+    <div
+      className="lg:col-span-2 bg-ink-200 border border-border flex flex-col animate-fade-in-up"
+      style={{ animationDelay: "80ms" }}
+    >
+      {/* Header */}
+      <div className="border-b border-border px-4.5 py-3.5 flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h3 className="text-base font-semibold text-gray-900">
-            Predmeti po prisustvu
-          </h3>
-          <p className="text-xs text-primary-600 mt-0.5">
-            Mesečni izveštaj, opadajuće od predmeta sa najviše prisustva
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-2 mt-2 mb-4">
-        <select
-          value={selectedSubjectId}
-          onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-          className="text-xs border border-gray-200 rounded-lg px-2 py-1.5 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary-400"
-        >
-          <option value="all">Svi predmeti</option>
-          {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
-        </select>
-        {availableTypes.length > 1 && (
-          <div className="flex gap-1 flex-wrap">
-            <button onClick={() => setSelectedType("all")} className={`text-[10px] px-2 py-1 rounded-lg font-medium ${selectedType === "all" ? "bg-primary-100 text-primary-700" : "bg-gray-100 text-gray-500"}`}>Sve</button>
-            {availableTypes.map((t) => (
-              <button key={t} onClick={() => setSelectedType(t)} className={`text-[10px] px-2 py-1 rounded-lg font-medium ${selectedType === t ? "bg-primary-100 text-primary-700" : "bg-gray-100 text-gray-500"}`}>{t}</button>
-            ))}
+          <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
+          <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
+            Sedmični grafik prisustva
           </div>
-        )}
+        </div>
+        <div className="flex gap-2 flex-wrap">
+          <select
+            value={selectedSubjectId}
+            onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
+            className="px-2 py-1 text-[11px] font-(--font-mono)"
+          >
+            <option value="all">Svi predmeti</option>
+            {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
+          </select>
+          {availableTypes.length > 1 && (
+            <div className="flex gap-1">
+              <button
+                onClick={() => setSelectedType("all")}
+                className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
+                  ? "bg-primary-300 border-primary-300 text-black"
+                  : "bg-transparent border-border-hi text-txt-3"}`}
+              >SVE</button>
+              {availableTypes.map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setSelectedType(t)}
+                  className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === t
+                    ? "bg-primary-300 border-primary-300 text-black"
+                    : "bg-transparent border-border-hi text-txt-3"}`}
+                >{t.toUpperCase()}</button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      {filtered.length === 0 ? (
-        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
-      ) : (
-        <>
-          <div className="flex items-end gap-1.5 h-40">
-            {filtered.map((s, i) => (
-              <div key={i} className="flex flex-col items-center flex-1 gap-1">
-                <span className="text-[10px] font-semibold text-gray-500">{Math.round(s.pct)}%</span>
-                <div className="relative w-full flex items-end rounded-t-sm overflow-hidden" style={{ height: "90px" }}>
-                  <div className="w-full bg-primary-400 hover:bg-primary-500 transition-colors rounded-t-sm" style={{ height: `${(s.pct / maxPct) * 90}px`, animation: "var(--animate-fade-in-up)", animationDelay: `${100 + i * 50}ms` }} title={`Termin ${s.sessionNumber}: ${Math.round(s.pct)}% (${s.count} prisutnih)`} />
+      {/* Chart body */}
+      <div className="p-4.5 pb-3.5 flex-1 flex flex-col">
+        {filtered.length === 0 ? (
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
+        ) : (
+          <>
+            {/* Bars */}
+            <div className="flex items-end gap-1 h-[clamp(120px,18vw,168px)] flex-1">
+              {filtered.map((s, i) => {
+                const isHighest = s.pct === Math.max(...filtered.map(x => x.pct));
+                const barH = Math.max(4, Math.round((s.pct / maxPct) * 104));
+                return (
+                  <div key={i} className="flex flex-col items-center flex-1 gap-0.75">
+                    <span className={`font-(--font-mono) text-[9px] ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
+                      {Math.round(s.pct)}%
+                    </span>
+                    <div
+                      className="tz-bar w-full transition-all"
+                      style={{
+                        height: barH,
+                        background: isHighest ? "var(--color-signal-400)" : "var(--color-primary-400)",
+                        animationDelay: `${i * 60}ms`,
+                      }}
+                      title={`Termin ${s.sessionNumber}: ${Math.round(s.pct)}% (${s.count} prisutnih)`}
+                    />
+                    <span className="font-(--font-mono) text-[9px] text-txt-4">T{s.sessionNumber}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Stat strip */}
+            <div className="grid grid-cols-3 border-t border-border mt-3">
+              {[
+                ["TERMINA", String(filtered.length)],
+                ["PROSEK", `${avgPct}%`],
+                ["MAKSIMUM", `${Math.round(Math.max(...filtered.map(s => s.pct)))}%`],
+              ].map(([k, v], i) => (
+                <div key={i} className={`p-2.5 px-3 ${i > 0 ? "border-l border-border" : ""}`}>
+                  <div className="kicker text-txt-4">{k}</div>
+                  <div className="font-(--font-mono) text-lg text-txt-1 mt-0.75">{v}</div>
                 </div>
-                <span className="text-[9px] text-gray-400">T{s.sessionNumber}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between text-xs text-gray-500">
-            <span>Prikazano: <strong className="text-gray-700">{filtered.length}</strong> termina</span>
-            <span>Prosek: <strong className="text-gray-700">{filtered.length > 0 ? Math.round(filtered.reduce((a, s) => a + s.pct, 0) / filtered.length) : "—"}%</strong></span>
-          </div>
-        </>
-      )}
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

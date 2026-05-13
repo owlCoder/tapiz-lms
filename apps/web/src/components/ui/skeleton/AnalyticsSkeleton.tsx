@@ -4,7 +4,7 @@ export function SkeletonAnalyticsPage() {
       {/* KPI cards row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="rounded-xl border border-primary-50 bg-white shadow-sm p-4 space-y-2">
+          <div key={i} className="rounded-xl border border-primary-100 bg-white shadow-sm p-4 space-y-2">
             <div className="h-3 bg-gray-200 rounded w-24" />
             <div className="h-7 bg-gray-200 rounded w-16" />
             <div className="h-2 bg-gray-200 rounded w-32" />
@@ -29,7 +29,7 @@ export function SkeletonAnalyticsPage() {
       {/* Content area depending on activeTab – we show a generic skeleton that looks like Overview + Compare + Performers combined */}
       <div className="space-y-5">
         {/* Overview content skeleton */}
-        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-4">
+        <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5 space-y-4">
           <div className="h-4 bg-gray-200 rounded w-40" />
           <div className="grid md:grid-cols-4 gap-3">
             {[0, 1, 2, 3].map((i) => (
@@ -43,7 +43,7 @@ export function SkeletonAnalyticsPage() {
         </div>
 
         {/* Compare skeleton (bar chart) */}
-        <div className="rounded-xl border border-primary-50 bg-white shadow-sm p-5 space-y-3">
+        <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5 space-y-3">
           <div className="h-4 bg-gray-200 rounded w-48" />
           <div className="flex items-end gap-2 h-40">
             {[65, 45, 80, 30, 70, 55, 90, 40, 75, 60].map((h, i) => (
@@ -53,7 +53,7 @@ export function SkeletonAnalyticsPage() {
         </div>
 
         {/* Performers skeleton (top students table) */}
-        <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden">
+        <div className="rounded-xl border border-primary-100 bg-white shadow-sm overflow-hidden">
           <div className="p-4 border-b border-gray-100">
             <div className="h-4 bg-gray-200 rounded w-32" />
           </div>

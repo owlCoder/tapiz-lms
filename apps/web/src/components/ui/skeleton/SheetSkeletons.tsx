@@ -10,7 +10,7 @@ export function SkeletonSheetTabs() {
 
 export function SkeletonSheetContent() {
   return (
-    <div className="rounded-xl border border-primary-50 bg-white shadow-sm overflow-hidden animate-pulse">
+    <div className="rounded-xl border border-primary-100 bg-white shadow-sm overflow-hidden animate-pulse">
       {/* Column headers */}
       <div className="flex border-b border-gray-100 bg-gray-50">
         <div className="w-12 h-10 border-r border-gray-100 bg-gray-100" /> {/* Row index column */}

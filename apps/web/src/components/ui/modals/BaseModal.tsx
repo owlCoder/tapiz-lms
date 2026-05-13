@@ -1,4 +1,3 @@
-// Accessible modal container rendered via a portal with backdrop and close-on-click-outside.
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "../../icons";
@@ -11,7 +10,6 @@ interface BaseModalProps {
   children: ReactNode;
   xShown?: boolean;
   icon?: ReactNode;
-  /** Controls max-width. Default is "md" (28rem). Use "lg" for wider content like version history. */
   size?: "sm" | "md" | "lg" | "xl";
 }
 
@@ -27,36 +25,52 @@ export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xS
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(5,6,8,0.75)", backdropFilter: "blur(2px)" }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className={`bg-white rounded-2xl shadow-2xl w-full ${sizeClass[size]} p-6 space-y-4`} style={{ animation: "var(--animate-scale-in)" }}>
-        {/* Header with icon, title, and optional X button */}
+      <div
+        className={`w-full ${sizeClass[size]} p-6 space-y-4`}
+        style={{
+          background: "var(--color-ink-200)",
+          border: "1px solid var(--color-border-hi)",
+          borderTop: "2px solid var(--color-primary-300)",
+          animation: "var(--animate-scale-in)",
+        }}
+      >
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             {icon && (
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 shrink-0">
-                <span className="text-primary-600">{icon}</span>
+              <div
+                className="flex items-center justify-center w-10 h-10 shrink-0"
+                style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}
+              >
+                {icon}
               </div>
             )}
             <div>
-              <h3 className="text-base font-semibold text-gray-900">{title}</h3>
-              {subtitle && <p className="text-xs text-primary-600 mt-0.5">{subtitle}</p>}
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, color: "var(--color-txt-1)" }}>{title}</h3>
+              {subtitle && (
+                <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", marginTop: 2, letterSpacing: "0.1em" }}>
+                  {subtitle}
+                </p>
+              )}
             </div>
           </div>
           {xShown && (
             <button
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors shrink-0"
+              className="w-7 h-7 flex items-center justify-center"
+              style={{ color: "var(--color-txt-3)", border: "1px solid transparent" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"; (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border-hi)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"; (e.currentTarget as HTMLElement).style.borderColor = "transparent"; }}
               aria-label="Zatvori"
               title="Zatvori"
             >
-              <X size={16} />
+              <X size={14} />
             </button>
           )}
         </div>
-
-        {/* Modal content */}
         {children}
       </div>
     </div>,

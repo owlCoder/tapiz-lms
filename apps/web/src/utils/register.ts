@@ -1,7 +1,7 @@
 export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
 
 /** Transliterates Serbian Cyrillic/Latin special chars to ASCII. */
-export function transliterateSrb(str: string): string {
+function transliterateSrb(str: string): string {
   return str
     .replace(/đ/g, "dj").replace(/Đ/g, "dj")
     .replace(/dž/g, "dz").replace(/Dž/g, "dz").replace(/DŽ/g, "dz")
@@ -37,7 +37,7 @@ export function generateEmail(
   const year = String(enrollmentYear);
   return `${last}.${smerLower}${idx}.${year}@uns.ac.rs`;
 }
-export const CURRENT_YEAR = new Date().getFullYear();
+const CURRENT_YEAR = new Date().getFullYear();
 export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => CURRENT_YEAR - i);
 
 export const STEPS = [

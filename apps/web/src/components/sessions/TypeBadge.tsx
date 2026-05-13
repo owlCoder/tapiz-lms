@@ -5,10 +5,10 @@ interface TypeBadgeProps {
 }
 
 export function TypeBadge({ type }: TypeBadgeProps) {
-  const cls = TYPE_COLORS[type] ?? "bg-gray-100 text-gray-600";
+  const cls = TYPE_COLORS[type] ?? "border border-[var(--color-border-hi)] text-[var(--color-txt-3)]";
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium ${cls}`}
+      className={`inline-flex items-center px-2 py-0.5 font-mono text-[9px] tracking-[0.15em] uppercase font-medium ${cls}`}
     >
       {type}
     </span>

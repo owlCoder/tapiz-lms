@@ -20,16 +20,16 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-black/20 backdrop-blur-lg"
+          ? "bg-black/40 backdrop-blur-lg border-b border-white/10"
           : ""
         }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between ">
         {/* Brand */}
         <div className="flex items-center gap-2.5">
-          <LogoMark size={28} bgFill="#185FA5" bgOpacity={1} />
+          <LogoMark size={32}  />
           <span className="text-white font-bold text-lg tracking-tight">Tapiz</span>
-          <span className="text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-full bg-[rgba(55,138,221,0.15)] text-[#85B7EB] border border-[rgba(55,138,221,0.25)]">
+          <span className="hidden md:block text-[10px] font-semibold px-2 py-0.5 bg-[rgba(94,231,255,0.12)] text-primary-300 border border-[rgba(94,231,255,0.28)]">
             {APP_VERSION}
           </span>
         </div>
@@ -40,13 +40,13 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="text-white/70 hover:text-white text-sm px-3.5 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition-all duration-150"
+                className="hidden md:block btn-secondary gap-2 text-sm"
               >
                 Prijava
               </Link>
               <Link
                 to="/register"
-                className="text-white text-sm font-semibold px-4 py-1.5 rounded-lg bg-linear-to-br from-[#378ADD] to-[#185FA5] shadow-[0_2px_12px_rgba(55,138,221,0.35)] hover:shadow-[0_4px_18px_rgba(55,138,221,0.5)] hover:-translate-y-px transition-all duration-150"
+                className="btn-primary text-sm"
               >
                 Registracija
               </Link>

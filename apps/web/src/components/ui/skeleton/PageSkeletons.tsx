@@ -18,7 +18,7 @@ export function SkeletonChart({ height = "h-48" }: { height?: string }) {
     <div className={`card ${height} flex items-end gap-2 px-6 pb-6 pt-4 relative animate-pulse`}>
       <Skeleton className="h-3 w-20 absolute top-4 left-5" />
       {[60, 80, 45, 90, 70, 55, 85, 40, 75, 65].map((h, i) => (
-        <div key={i} className="skeleton flex-1 rounded-t bg-gray-200" style={{ height: `${h}%` }} />
+        <div key={i} className="skeleton flex-1 rounded-t" style={{ height: `${h}%` }} />
       ))}
     </div>
   );

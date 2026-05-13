@@ -23,7 +23,6 @@ export {
   Check,
   X,
   Grid,
-  GitCompare,
   History,
   RotateCcw,
   Pdf,
@@ -57,9 +56,7 @@ export {
   Search,
   Bell,
   Shield,
-  Link2,
   Copy,
-  GripVertical,
   Repeat,
   FileText,
   Trophy,
@@ -73,9 +70,6 @@ export {
 
 export {
   Gear,
-  Sun,
-  Moon,
-  Brush,
   Clock,
 } from "./SettingsIcons";
 

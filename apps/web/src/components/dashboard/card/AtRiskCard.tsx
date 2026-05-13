@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { AtRiskStudent } from "../../../types/StatsRow";
+import type { AtRiskStudent } from "../../../types/StatsRow";
 import { Alert } from "../../icons";
 import { AllPresentState } from "../../shared/AllPresentState";
 import { Pagination } from "../../shared/Pagination";
@@ -48,7 +48,10 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
           </div>
         </div>
         {students.length > 0 && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-500/70 text-white">
+          <span
+            className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium"
+            style={{ background: "var(--color-primary-300)", color: "#000" }}
+          >
             {students.length} studenata
           </span>
         )}
@@ -81,8 +84,13 @@ export function AtRiskCard({ students, monthlyAvg, subjectOptions }: {
             {paginatedStudents.map((s, i) => (
               <div
                 key={`${s.studentId}-${s.subjectName}`}
-                className="p-3 rounded-xl bg-primary-50/5 border border-primary-200 space-y-1.5"
-                style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${i * 50}ms` }}
+                className="p-3 space-y-1.5"
+                style={{
+                  animation: "var(--animate-fade-in-up)",
+                  animationDelay: `${i * 50}ms`,
+                  background: "var(--color-ink-300)",
+                  border: "1px solid var(--color-border-hi)",
+                }}
               >
                 <p className="text-xs font-semibold text-gray-800 truncate">{s.firstName} {s.lastName}</p>
                 <p className="text-[10px] text-gray-600 truncate font-mono">{s.subjectName}</p>

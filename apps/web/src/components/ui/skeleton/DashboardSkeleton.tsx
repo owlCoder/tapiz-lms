@@ -1,4 +1,3 @@
-// components/skeletons/DashboardSkeleton.tsx
 import Layout from "../../layout/UILayout";
 import { Skeleton } from "./Skeleton";
 import { SkeletonKpiCard } from "./CardSkeletons";
@@ -7,152 +6,135 @@ import { SkeletonChart } from "./PageSkeletons";
 export function DashboardSkeleton() {
   return (
     <Layout wide>
-      <div className="space-y-5 animate-pulse">
-        {/* PageHeader skeleton */}
-        <div className="flex justify-between items-center">
+      <div className="animate-pulse" style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+        {/* Banner row */}
+        <div style={{ borderBottom: "1px solid var(--color-border)", padding: "20px 24px", background: "var(--color-ink-200)", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
           <div>
-            <Skeleton className="h-7 w-48 mb-2" />
-            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-2 w-40 mb-3" />
+            <Skeleton className="h-8 w-56 mb-2" />
+            <Skeleton className="h-2 w-32" />
           </div>
-          <div className="flex items-center gap-1.5">
-            <Skeleton className="h-4 w-4 rounded-full" />
-            <Skeleton className="h-7 w-20 rounded-lg" />
+          <div style={{ display: "flex" }}>
+            {[...Array(4)].map((_, i) => (
+              <div key={i} style={{ padding: "4px 20px", borderLeft: "1px solid var(--color-border)" }}>
+                <Skeleton className="h-2 w-14 mb-2" />
+                <Skeleton className="h-6 w-10" />
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* KPI row: exactly 4 cards with same grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[...Array(4)].map((_, i) => <SkeletonKpiCard key={i} delay={i * 80} />)}
-        </div>
-
-        {/* Chart + Top subjects: 1/4 + 2/4 grid (lg:col-span-2 each) */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          {/* AttendanceChart placeholder – should be a card with lg:col-span-2 */}
-          <div className="card lg:col-span-2">
-            <Skeleton className="h-5 w-40 mb-2" />
-            <div className="flex flex-wrap gap-2 mt-2 mb-4">
-              <Skeleton className="h-7 w-28 rounded-lg" />
-              <div className="flex gap-1">
-                <Skeleton className="h-6 w-12 rounded-lg" />
-                <Skeleton className="h-6 w-12 rounded-lg" />
-              </div>
-            </div>
-            <SkeletonChart height="h-40" />
-          </div>
-
-          {/* Top subjects card – lg:col-span-2 */}
-          <div className="card lg:col-span-2">
-            <Skeleton className="h-5 w-48 mb-1" />
-            <Skeleton className="h-3 w-32 mb-4" />
-            <div className="space-y-3">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <Skeleton className="h-4 w-4 rounded-full" />
-                  <div className="flex-1">
-                    <div className="flex justify-between mb-1">
-                      <Skeleton className="h-3 w-32" />
-                      <Skeleton className="h-3 w-8" />
-                    </div>
-                    <Skeleton className="h-1.5 w-full rounded-full" />
-                  </div>
-                  <div className="flex gap-2">
-                    <Skeleton className="h-3 w-8" />
-                    <Skeleton className="h-3 w-8" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* At-risk + System status: 1/2 + 1/2 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* AtRiskCard skeleton */}
-          <div className="card">
-            <div className="flex justify-between mb-1">
-              <div className="flex items-center gap-2">
-                <Skeleton className="h-5 w-5 rounded-full" />
-                <Skeleton className="h-5 w-32" />
-              </div>
-              <Skeleton className="h-5 w-16 rounded-full" />
-            </div>
-            <Skeleton className="h-3 w-48 mb-3" />
-            <div className="mb-4">
-              <Skeleton className="h-7 w-full sm:w-40 rounded-lg" />
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="p-3 rounded-xl space-y-2">
-                  <Skeleton className="h-4 w-20" />
-                  <Skeleton className="h-3 w-24" />
-                  <div className="flex justify-between">
-                    <Skeleton className="h-3 w-12" />
-                    <Skeleton className="h-4 w-8" />
-                  </div>
-                  <Skeleton className="h-2 w-16" />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* SystemStatusCard skeleton */}
-          <div className="card space-y-4">
-            <div className="flex justify-between">
-              <div className="flex items-center gap-2">
-                <Skeleton className="h-4 w-4 rounded-full" />
-                <Skeleton className="h-5 w-32" />
-              </div>
-            </div>
-            <Skeleton className="h-3 w-56" />
-            <Skeleton className="h-10 w-full rounded-lg" />
-            <div className="grid grid-cols-2 gap-2">
+        <div style={{ padding: "clamp(14px,2vw,24px)", display: "flex", flexDirection: "column", gap: 24 }}>
+          {/* Quick actions */}
+          <section>
+            <Skeleton className="h-2 w-36 mb-3" />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: "var(--color-border)" }}>
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="p-3 space-y-1">
-                  <div className="flex items-center gap-1">
-                    <Skeleton className="h-3 w-3 rounded-full" />
-                    <Skeleton className="h-3 w-20" />
+                <div key={i} style={{ background: "var(--color-ink-200)", padding: "14px 16px", display: "flex", gap: 12, alignItems: "center" }}>
+                  <Skeleton className="h-8 w-8 shrink-0" />
+                  <div style={{ flex: 1 }}>
+                    <Skeleton className="h-3 w-24 mb-1.5" />
+                    <Skeleton className="h-2 w-32" />
                   </div>
-                  <Skeleton className="h-4 w-16" />
-                  <Skeleton className="h-2 w-24" />
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+          </section>
 
-        {/* Monthly overview + Maintenance + Update check: 2/4 + 1/4 + 1/4 */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          {/* Monthly overview card – lg:col-span-2 */}
-          <div className="card lg:col-span-2">
-            <Skeleton className="h-5 w-48 mb-1" />
-            <Skeleton className="h-3 w-64 mb-4" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[...Array(4)].map((_, i) => <SkeletonKpiCard key={i} delay={i * 60} />)}
+          {/* KPI row — 6 cards */}
+          <section>
+            <Skeleton className="h-2 w-40 mb-3" />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 1, background: "var(--color-border)" }}>
+              {[...Array(6)].map((_, i) => <SkeletonKpiCard key={i} delay={i * 60} />)}
             </div>
-          </div>
+          </section>
 
-          {/* MaintenancePanel skeleton – same width as actual component */}
-          <div className="card p-6 flex flex-col items-center text-center">
-            <Skeleton className="h-20 w-20 rounded-full mb-5" />
-            <Skeleton className="h-6 w-48 mb-2" />
-            <Skeleton className="h-16 w-full mb-6" />
-            <div className="w-full space-y-2 mb-6">
-              <Skeleton className="h-3 w-24 mx-auto" />
-              <div className="flex items-center gap-3">
-                <Skeleton className="h-2 flex-1 rounded-full" />
-                <Skeleton className="h-5 w-12" />
+          {/* Chart + subjects */}
+          <section>
+            <Skeleton className="h-2 w-44 mb-3" />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,360px),1fr))", gap: 1, background: "var(--color-border)" }}>
+              <div style={{ background: "var(--color-ink-200)", padding: 18 }}>
+                <Skeleton className="h-4 w-40 mb-4" />
+                <SkeletonChart height="h-40" />
+              </div>
+              <div style={{ background: "var(--color-ink-200)", padding: 18 }}>
+                <Skeleton className="h-4 w-48 mb-1" />
+                <Skeleton className="h-2 w-32 mb-4" />
+                {[...Array(5)].map((_, i) => (
+                  <div key={i} style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 10 }}>
+                    <div style={{ flex: 1 }}>
+                      <Skeleton className="h-3 w-full mb-1" />
+                      <Skeleton className="h-1.5 w-full" />
+                    </div>
+                    <Skeleton className="h-3 w-10" />
+                  </div>
+                ))}
               </div>
             </div>
-            <Skeleton className="h-10 w-full rounded-xl" />
-          </div>
+          </section>
 
-          {/* UpdateCheckPage skeleton – same width as actual component */}
-          <div className="card p-6 flex flex-col items-center text-center">
-            <Skeleton className="h-20 w-20 rounded-full mb-5" />
-            <Skeleton className="h-6 w-40 mb-2" />
-            <Skeleton className="h-16 w-full mb-6" />
-            <Skeleton className="h-10 w-full rounded-xl" />
-          </div>
+          {/* At-risk + System */}
+          <section>
+            <Skeleton className="h-2 w-40 mb-3" />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,360px),1fr))", gap: 1, background: "var(--color-border)" }}>
+              <div style={{ background: "var(--color-ink-200)", padding: 18 }}>
+                <Skeleton className="h-4 w-32 mb-2" />
+                <Skeleton className="h-2 w-48 mb-4" />
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)", padding: 10 }}>
+                      <Skeleton className="h-3 w-20 mb-2" />
+                      <Skeleton className="h-3 w-24" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{ background: "var(--color-ink-200)", padding: 18 }}>
+                <Skeleton className="h-4 w-32 mb-2" />
+                <Skeleton className="h-2 w-48 mb-4" />
+                <Skeleton className="h-8 w-full mb-3" />
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)", padding: 10 }}>
+                      <Skeleton className="h-2 w-20 mb-2" />
+                      <Skeleton className="h-3 w-16 mb-1" />
+                      <Skeleton className="h-1 w-full" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Monthly + Maintenance + Updates */}
+          <section>
+            <Skeleton className="h-2 w-36 mb-3" />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,300px),1fr))", gap: 1, background: "var(--color-border)" }}>
+              <div style={{ background: "var(--color-ink-200)", padding: 18 }}>
+                <Skeleton className="h-4 w-40 mb-1" />
+                <Skeleton className="h-2 w-56 mb-4" />
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 56px", borderBottom: "1px solid var(--color-border)", padding: "8px 0" }}>
+                    <Skeleton className="h-3 w-32" />
+                    <Skeleton className="h-3 w-10 mx-auto" />
+                  </div>
+                ))}
+              </div>
+              <div style={{ background: "var(--color-ink-200)", padding: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+                <Skeleton className="h-16 w-16 mb-2" />
+                <Skeleton className="h-4 w-40" />
+                <Skeleton className="h-2 w-56" />
+                <Skeleton className="h-2 w-full" />
+                <Skeleton className="h-10 w-full mt-2" />
+              </div>
+              <div style={{ background: "var(--color-ink-200)", padding: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+                <Skeleton className="h-16 w-16 mb-2" />
+                <Skeleton className="h-4 w-36" />
+                <Skeleton className="h-2 w-52" />
+                <Skeleton className="h-10 w-full mt-2" />
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </Layout>

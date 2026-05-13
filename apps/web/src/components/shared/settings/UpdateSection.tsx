@@ -1,7 +1,5 @@
-// Settings section that checks for and applies app updates.
 import { useState, useCallback } from "react";
-import { Book, CheckCircle, Info, RefreshCw } from "../../icons";
-import { Card } from "./AccountSection";
+import { Book, CheckCircle, RefreshCw } from "../../icons";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -19,16 +17,11 @@ export function UpdateCheckPage() {
   const startCheck = useCallback(() => {
     setStatus("checking");
     setProgress(0);
-
     const duration = Math.floor(Math.random() * 7000) + 3000;
     const startTime = Date.now();
-
     const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const percent = Math.min((elapsed / duration) * 100, 99);
-      setProgress(percent);
+      setProgress(Math.min(((Date.now() - startTime) / duration) * 100, 99));
     }, 50);
-
     setTimeout(() => {
       clearInterval(interval);
       setProgress(100);
@@ -36,128 +29,155 @@ export function UpdateCheckPage() {
     }, duration);
   }, []);
 
+  const isSuccess = status === "success";
+
   return (
-    <Card className="p-6 flex flex-col items-center justify-center text-center animate-fade-in-up">
-      <div className="w-full max-w-lg">
+    <div style={{
+      background: "var(--color-ink-200)",
+      border: "1px solid var(--color-border)",
+      padding: "24px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      textAlign: "center",
+    }}>
+      <div style={{ width: "100%", maxWidth: 440 }}>
+
         {/* Icon */}
-        <div className="flex justify-center mb-5">
-          <div
-            className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 bg-primary-100 text-primary-700`}
-          >
-            {status === "success" ? (
-              <CheckCircle className="w-10 h-10 animate-scale-in" />
-            ) : (
-              <RefreshCw
-                className={`w-10 h-10 ${status === "checking" ? "animate-spin" : ""}`}
-              />
-            )}
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
+          <div style={{
+            width: 64,
+            height: 64,
+            background: isSuccess ? "rgba(77,214,163,.10)" : "rgba(94,231,255,.08)",
+            border: `1px solid ${isSuccess ? "rgba(77,214,163,.3)" : "var(--color-border-hi)"}`,
+            display: "grid",
+            placeItems: "center",
+            color: isSuccess ? "var(--color-good)" : "var(--color-primary-300)",
+          }}>
+            {isSuccess
+              ? <CheckCircle size={28} />
+              : <RefreshCw size={28} className={status === "checking" ? "animate-spin" : ""} />
+            }
           </div>
         </div>
 
+        {/* Kicker */}
+        <div className="kicker" style={{
+          color: isSuccess ? "var(--color-good)" : "var(--color-primary-300)",
+          marginBottom: 6,
+        }}>
+          {isSuccess ? "// SISTEM · AŽURAN" : "// SISTEM · AŽURIRANJE"}
+        </div>
+
         {/* Title */}
-        <h2 className="text-xl font-bold text-gray-900 mb-2">
-          {status === "success"
-            ? "Aplikacija je ažurna"
-            : "Provera ažuriranja"}
+        <h2 style={{
+          fontFamily: "var(--font-display)",
+          fontSize: 18,
+          fontWeight: 700,
+          color: "var(--color-txt-1)",
+          margin: "0 0 8px",
+          letterSpacing: "-0.02em",
+        }}>
+          {isSuccess ? "Aplikacija je ažurna" : "Provera ažuriranja"}
         </h2>
 
         {/* Description */}
-        <p className="text-sm text-gray-600 mb-6">
-          {status === "idle" && (
-            <>
-              Redovnim ažuriranjem Tapiz sistema obezbeđujete najnovije bezbednosne zakrpe,
-              optimizacije performansi i poboljšanja korisničkog iskustva.
-              <br /><br />
-              Kliknite na dugme da proverite da li je dostupna nova verzija.
-            </>
-          )}
-          {status === "checking" && "Provera servera za najnoviju verziju..."}
-          {status === "success" && "Već koristite poslednju dostupnu verziju Tapiz."}
+        <p style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: 11,
+          color: "var(--color-txt-3)",
+          lineHeight: 1.6,
+          marginBottom: 20,
+          maxWidth: 360,
+        }}>
+          {status === "idle" && "Redovnim ažuriranjem Tapiz sistema obezbeđujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisničkog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
+          {status === "checking" && "Provera servera za najnoviju verziju u toku..."}
+          {status === "success" && "Već koristite poslednju dostupnu verziju Tapiz sistema."}
         </p>
 
         {/* Progress bar */}
         {status === "checking" && (
-          <div className="w-full bg-gray-200 rounded-full h-2.5 mb-6 overflow-hidden shadow-inner">
-            <div
-              className="bg-primary-600 h-2.5 rounded-full transition-all duration-75 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
+          <div style={{
+            width: "100%",
+            height: 2,
+            background: "var(--color-ink-400)",
+            marginBottom: 20,
+            position: "relative",
+            overflow: "hidden",
+          }}>
+            <div style={{
+              position: "absolute",
+              inset: 0,
+              width: `${progress}%`,
+              background: "var(--color-primary-300)",
+              transition: "width 75ms linear",
+            }} />
           </div>
         )}
 
         {/* Success details */}
-        {status === "success" && (
-          <div className="mt-6 space-y-4 animate-fade-in-up">
-            <div className="card p-4 text-left">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
-                  <Info className="w-5 h-5 text-primary-700" />
+        {isSuccess && (
+          <div style={{
+            background: "var(--color-ink-300)",
+            border: "1px solid var(--color-border-hi)",
+            padding: "12px 14px",
+            marginBottom: 20,
+            textAlign: "left",
+          }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+              <div style={{ width: 3, alignSelf: "stretch", background: "var(--color-good)", flexShrink: 0 }} />
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                  <span style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: "var(--color-txt-1)",
+                  }}>
+                    Verzija {APP_VERSION}
+                  </span>
+                  <span className="kicker" style={{ color: "var(--color-good)" }}>{RELEASE_NAME}</span>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900">
-                      Verzija {APP_VERSION}
-                    </span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 font-medium">
-                      {RELEASE_NAME}
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-600 mt-0.5">
-                    Objavljeno: {RELEASE_DATE}
-                  </p>
+                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 8 }}>
+                  OBJAVLJENO: {RELEASE_DATE}
                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Šta je novo
-                </p>
-                <ul className="space-y-2.5">
-                  {LATEST_FEATURES.map((feature, idx) => {
-                    const Icon = feature.icon;
+                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 6 }}>ŠTA JE NOVO</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  {LATEST_FEATURES.map((f, i) => {
+                    const Icon = f.icon;
                     return (
-                      <li key={idx} className="flex items-start gap-3">
-                        <Icon className="w-4 h-4 text-primary-600 mt-0.5 shrink-0" />
-                        <span className="text-sm text-gray-800 leading-relaxed">
-                          {feature.text}
+                      <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                        <Icon size={12} style={{ color: "var(--color-primary-300)", marginTop: 2, flexShrink: 0 }} />
+                        <span style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: 10,
+                          color: "var(--color-txt-2)",
+                          lineHeight: 1.5,
+                        }}>
+                          {f.text}
                         </span>
-                      </li>
+                      </div>
                     );
                   })}
-                </ul>
+                </div>
               </div>
             </div>
           </div>
         )}
 
         {/* Button */}
-        <div className={`${status === "idle" ? "mt-14" : "mt-4"}`}>
-          <button
-            onClick={startCheck}
-            disabled={status === "checking"}
-            className={`
-              w-full btn-primary justify-center! gap-2 py-3! rounded-xl!
-              transition-all duration-200
-              ${status === "checking"
-                ? "opacity-60 cursor-not-allowed bg-gray-400! shadow-none!"
-                : "active:scale-[0.98]"
-              }
-            `}
-          >
-            {status === "checking" ? (
-              <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
-                Provera u toku...
-              </>
-            ) : (
-              <>
-                <RefreshCw className="w-4 h-4" />
-                Provera ažuriranja
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          onClick={startCheck}
+          disabled={status === "checking"}
+          className="btn-primary w-full justify-center gap-2 py-3"
+          style={status === "checking" ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
+        >
+          <RefreshCw size={16} className={status === "checking" ? "animate-spin" : ""} />
+          {status === "checking" ? "Provera u toku..." : "Provera ažuriranja"}
+        </button>
+
       </div>
-    </Card>
+    </div>
   );
 }

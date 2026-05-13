@@ -1,10 +1,12 @@
-// Badge component: attendance-status variant and generic variant+label variant.
 import type { Row } from "../../../types/StatsRow";
 
+const BASE =
+  "inline-flex items-center px-2 py-0.5 border font-mono text-[9px] tracking-[0.15em] uppercase font-medium";
+
 const attendanceStyles: Record<Row["status"], string> = {
-  Ispunio:    "bg-emerald-50 text-emerald-700",
-  Rizik:      "bg-amber-50 text-amber-700",
-  Nedovoljno: "bg-red-50 text-red-600",
+  Ispunio:    "border-[var(--color-good)]  text-[var(--color-good)]",
+  Rizik:      "border-[var(--color-warn)]  text-[var(--color-warn)]",
+  Nedovoljno: "border-[var(--color-warn)]  text-[var(--color-warn)]",
 };
 
 interface AttendanceStatusProps {
@@ -13,14 +15,15 @@ interface AttendanceStatusProps {
   label?: never;
 }
 
-type Variant = "active" | "inactive" | "warning" | "success" | "danger";
+type Variant = "active" | "inactive" | "warning" | "success" | "danger" | "pending";
 
 const variantStyles: Record<Variant, string> = {
-  active:   "bg-primary-50 text-primary-700",
-  success:  "bg-primary-50 text-primary-700",
-  inactive: "bg-gray-100 text-gray-500",
-  warning:  "bg-amber-50 text-amber-700",
-  danger:   "bg-red-50 text-red-600",
+  active:   "border-[var(--color-primary-300)] text-[var(--color-primary-300)]",
+  success:  "border-[var(--color-good)]        text-[var(--color-good)]",
+  inactive: "border-[var(--color-txt-4)]       text-[var(--color-txt-4)]",
+  warning:  "border-[var(--color-warn)]         text-[var(--color-warn)]",
+  danger:   "border-[var(--color-warn)]         text-[var(--color-warn)]",
+  pending:  "border-[var(--color-txt-3)]        text-[var(--color-txt-3)]",
 };
 
 interface VariantLabelProps {
@@ -33,21 +36,17 @@ type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps;
 
 export function StatusBadge(props: StatusBadgeProps) {
   if ("status" in props && props.status !== undefined) {
-    const cls = attendanceStyles[props.status];
     return (
-      <span className={`inline-flex items-center gap-1 px-2 -ml-1 py-0.5 rounded-full text-xs font-medium ${cls}`}>
+      <span className={`${BASE} ${attendanceStyles[props.status]}`}>
         {props.status}
       </span>
     );
   }
 
   const { variant, label } = props as VariantLabelProps;
-  const cls = variantStyles[variant];
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${cls}`}>
+    <span className={`${BASE} ${variantStyles[variant]}`}>
       {label}
     </span>
   );
 }
-
-export default StatusBadge;

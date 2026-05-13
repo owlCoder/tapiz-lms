@@ -1,44 +1,6 @@
-// Auto-dismissing notification banner for success/error feedback.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, X } from "../../icons";
-
-// (style injection remains unchanged)
-const TOAST_STYLE = `
-  .tapiz-toast-ok {
-    background-color: #0e4c8a !important;
-    color: #ffffff !important;
-    border: 1px solid #185fa5;
-  }
-  .tapiz-toast-err {
-    background-color: #d42e2e !important;
-    color: #ffffff !important;
-    border: 1px solid #b91c1c;
-  }
-  html.dark .tapiz-toast-ok {
-    background-color: #0e1f3a !important;
-    color: #e8f0fc !important;
-    border: 1px solid #1a3868 !important;
-  }
-  html.dark .tapiz-toast-err {
-    background-color: #280c0c !important;
-    color: #fecaca !important;
-    border: 1px solid #180810 !important;
-  }
-  .tapiz-toast-bar-ok  { background: rgba(255,255,255,0.3); }
-  .tapiz-toast-bar-err { background: rgba(255,255,255,0.3); }
-  html.dark .tapiz-toast-bar-ok  { background: #7cb9f4; opacity: 0.5; }
-  html.dark .tapiz-toast-bar-err { background: #f88080; opacity: 0.5; }
-`;
-
-let styleInjected = false;
-function injectStyle() {
-  if (styleInjected) return;
-  const el = document.createElement("style");
-  el.textContent = TOAST_STYLE;
-  document.head.appendChild(el);
-  styleInjected = true;
-}
 
 interface ToastProps {
   message: string;
@@ -51,10 +13,6 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
   const [visible, setVisible]   = useState(false);
   const startRef = useRef<number | null>(null);
   const rafRef   = useRef<number | null>(null);
-
-  useEffect(() => {
-    injectStyle();
-  }, []);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true));
@@ -73,36 +31,41 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
   }, [durationMs]);
 
   const transform = visible
-    ? "opacity-100 translate-y-0 scale-100"
-    : "opacity-0 translate-y-2 scale-95 sm:translate-y-0 sm:translate-x-4";
+    ? "opacity-100 translate-y-0"
+    : "opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4";
 
-  const toastCls = ok ? "tapiz-toast-ok" : "tapiz-toast-err";
-  const barCls   = ok ? "tapiz-toast-bar-ok" : "tapiz-toast-bar-err";
+  const borderColor = ok
+    ? "var(--color-good)"
+    : "var(--color-warn)";
 
-  const toastElement = (
-    <div className="fixed z-60 flex justify-center sm:justify-end pointer-events-none
-                    bottom-20 left-4 right-4
-                    sm:bottom-auto sm:top-5 sm:left-auto sm:right-5">
+  const accentColor = ok
+    ? "var(--color-good)"
+    : "var(--color-warn)";
+
+  return createPortal(
+    <div className="fixed z-60 flex justify-center sm:justify-end pointer-events-none bottom-20 left-4 right-4 sm:bottom-auto sm:top-5 sm:left-auto sm:right-5">
       <div
-        className={`${toastCls} ${transform}
-          pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg
-          text-sm font-medium overflow-hidden relative transition-all duration-300
-          max-w-sm w-full sm:w-auto sm:max-w-xs`}
+        className={`${transform} pointer-events-auto flex items-center gap-2.5 px-4 py-3 text-sm font-medium overflow-hidden relative transition-all duration-300 max-w-sm w-full sm:w-auto sm:max-w-xs`}
+        style={{
+          background: "var(--color-ink-300)",
+          border: `1px solid ${borderColor}`,
+          borderLeft: `3px solid ${borderColor}`,
+          color: "var(--color-txt-1)",
+        }}
       >
         <span
-          className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
-          style={{ background: "rgba(255,255,255,0.15)" }}
+          className="shrink-0 w-5 h-5 flex items-center justify-center"
+          style={{ color: accentColor }}
         >
           {ok ? <Check size={12} /> : <X size={12} />}
         </span>
-        <span className="flex-1 leading-snug">{message}</span>
+        <span className="flex-1 leading-snug" style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>{message}</span>
         <div
-          className={`${barCls} absolute bottom-0 left-0 h-0.75 rounded-b-xl transition-none`}
-          style={{ width: `${progress}%` }}
+          className="absolute bottom-0 left-0 h-0.5 transition-none"
+          style={{ width: `${progress}%`, background: accentColor }}
         />
       </div>
-    </div>
+    </div>,
+    document.body
   );
-
-  return createPortal(toastElement, document.body);
 }

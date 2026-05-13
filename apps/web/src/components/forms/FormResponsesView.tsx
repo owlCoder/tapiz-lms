@@ -4,6 +4,7 @@ import { PageHeader } from "../shared/PageHeader";
 import { Form } from "../../models/forms/Form";
 import { FormResponsesData } from "../../models/forms/FormResponsesData";
 import { formService } from "../../services/formService";
+import { useAuth } from "../../hooks/useAuth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../hooks/useFormExport";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "../ui/feedback/Toast";
@@ -21,6 +22,8 @@ interface Props {
 }
 
 export function FormResponsesView({ form, onBack }: Props) {
+  const { user } = useAuth();
+  const isOwner = form.assistantId === user?.sub;
   const [data, setData] = useState<FormResponsesData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -35,6 +38,20 @@ export function FormResponsesView({ form, onBack }: Props) {
       .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, [form.id]);
+
+  const handleDeleteResponse = async (responseId: number) => {
+    try {
+      await formService.deleteResponse(form.id, responseId);
+      setData(prev => prev ? {
+        ...prev,
+        responses: prev.responses.filter(r => r.id !== responseId),
+      } : prev);
+      if (detailIdx !== null) setDetailIdx(null);
+      showToast("Odgovor obrisan", true);
+    } catch {
+      showToast("Greška pri brisanju odgovora", false);
+    }
+  };
 
   const copyLink = () => {
     const url = `${window.location.origin}/forms/${form.publicToken}`;
@@ -116,6 +133,7 @@ export function FormResponsesView({ form, onBack }: Props) {
                   responses={responses}
                   questions={questions}
                   onViewDetails={(idx) => setDetailIdx(idx)}
+                  onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
                 />
                 <ResponsesStats responses={responses} questionsCount={questions.length} />
               </>

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForms, qk } from "../../hooks/useQueries";
+import { useAuth } from "../../hooks/useAuth";
 import Layout from "../../components/layout/UILayout";
 import { FormBuilder } from "../../components/forms/FormBuilder";
 import { FormResponsesView } from "../../components/forms/FormResponsesView";
@@ -18,6 +19,7 @@ type View = "list" | "edit" | "responses";
 
 export default function FormsPage() {
   const qc = useQueryClient();
+  const { user } = useAuth();
   const { data: forms = [], isLoading: loading } = useForms();
   const [view, setView] = useState<View>("list");
   const [selectedForm, setSelectedForm] = useState<Form | null>(null);
@@ -137,6 +139,7 @@ export default function FormsPage() {
           <FormList
             forms={forms}
             loading={loading}
+            currentUserId={user?.sub ?? 0}
             onNewForm={openNewForm}
             onEditForm={async (form) => {
               const res = await formService.get(form.id);

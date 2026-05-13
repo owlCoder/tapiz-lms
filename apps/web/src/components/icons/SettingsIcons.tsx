@@ -7,33 +7,6 @@ export const Gear = ({ size = 16, className, style }: IconProps) => (
   </svg>
 );
 
-export const Sun = ({ size = 15, className, style }: IconProps) => (
-  <svg {...base(null, size, style)} className={className}>
-    <circle cx="12" cy="12" r="5" />
-    <line x1="12" y1="1" x2="12" y2="3" />
-    <line x1="12" y1="21" x2="12" y2="23" />
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-    <line x1="1" y1="12" x2="3" y2="12" />
-    <line x1="21" y1="12" x2="23" y2="12" />
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-  </svg>
-);
-
-export const Moon = ({ size = 15, className, style }: IconProps) => (
-  <svg {...base(null, size, style)} className={className}>
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-  </svg>
-);
-
-export const Brush = ({ size = 15, className, style }: IconProps) => (
-  <svg {...base(null, size, style)} className={className}>
-    <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" />
-    <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.65 2.02 5 2.02 3.14 0 5-1.86 5-5.02 0-1.66-1.35-3.04-3-3.04z" />
-  </svg>
-);
-
 export const Clock = ({ size = 13, className, style }: IconProps) => (
   <svg {...base(null, size, style)} className={className}>
     <circle cx="12" cy="12" r="10" />

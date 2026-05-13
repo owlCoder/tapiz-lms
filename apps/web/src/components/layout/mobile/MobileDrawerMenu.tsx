@@ -1,4 +1,3 @@
-// Mobile bottom navigation bar + "Više" bottom sheet – svetli blur stil
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { NavItem } from "../../../types/NavItem";
@@ -63,7 +62,6 @@ export const MobileDrawerMenu = ({
 
   return (
     <>
-      {/* Donja navigaciona traka – providna bela sa blur-om */}
       <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t shadow-lg sm:hidden pb-safe">
         <div className="flex justify-around items-center px-2 py-2">
           {primaryItems.map((item) => {
@@ -79,7 +77,9 @@ export const MobileDrawerMenu = ({
                     : "text-gray-700 hover:text-primary-500"
                 }`}
               >
-                <span className="flex items-center justify-center [&_svg]:w-7 [&_svg]:h-7">{item.icon}</span>
+                <span className="flex items-center justify-center [&_svg]:w-7 [&_svg]:h-7">
+                  {item.icon}
+                </span>
                 <span className="text-[11px] font-medium">{item.label}</span>
               </Link>
             );
@@ -94,20 +94,23 @@ export const MobileDrawerMenu = ({
         </div>
       </div>
 
-      {/* Bottom sheet "Više" – isti svetli blur fazon kao i navbar */}
       {showMoreSheet && (
-        <div className="sm:hidden fixed inset-0 z-50" onClick={() => setShowMoreSheet(false)}>
-          {/* Poluprovidna tamna podloga – da se fokusira na sheet */}
-          <div className="absolute inset-0 bg-black/30 backdrop-blur-sm transition-all" />
+        <div
+          className="sm:hidden fixed inset-0 z-80 border-t border-primary-100"
+          onClick={() => setShowMoreSheet(false)}
+        >
+          <div className="absolute inset-0 backdrop-blur-lg transition-all" />
           <div
-            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 backdrop-blur-xl rounded-t-2xl shadow-2xl flex flex-col pb-safe"
-            style={{ maxHeight: "85vh", animation: "slide-up 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1)" }}
+            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 bg-black/30 backdrop-blur-xl rounded-t-2xl shadow-2xl flex flex-col pb-safe animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)] max-h-[85vh]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-y-auto py-2">
-              {/* Korisnički podaci – tamni tekst na svetloj podlozi */}
               <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-200 mb-2">
-                <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="lg" />
+                <UserInitialsAvatar
+                  firstName={user?.firstName}
+                  lastName={user?.lastName}
+                  size="lg"
+                />
                 <div>
                   <p className="text-base font-semibold text-gray-900">
                     {user?.firstName} {user?.lastName}
@@ -118,7 +121,6 @@ export const MobileDrawerMenu = ({
                 </div>
               </div>
 
-              {/* Sekcija: Nalog – svetle pločice sa senkom */}
               <div className="mb-4">
                 <div className="flex items-center gap-1.5 px-4 pt-4 pb-2">
                   <User className="text-gray-600 text-base" />
@@ -132,10 +134,14 @@ export const MobileDrawerMenu = ({
                       setShowMoreSheet(false);
                       onSettingsClick();
                     }}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95 transition-all"
                   >
-                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">{Icons.gear}</span>
-                    <span className="text-sm font-medium text-center">Podešavanja</span>
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">
+                      {Icons.gear}
+                    </span>
+                    <span className="text-sm font-medium text-center">
+                      Podešavanja
+                    </span>
                   </button>
                   {onGuideClick && user?.role === "assistant" && (
                     <button
@@ -143,10 +149,14 @@ export const MobileDrawerMenu = ({
                         setShowMoreSheet(false);
                         onGuideClick();
                       }}
-                      className="flex flex-col items-center gap-2 p-3 rounded-xl bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+                      className="flex flex-col items-center gap-2 p-3 rounded-xl bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95 transition-all"
                     >
-                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">{Icons.info}</span>
-                      <span className="text-sm font-medium text-center">eUputstvo</span>
+                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-gray-600">
+                        {Icons.info}
+                      </span>
+                      <span className="text-sm font-medium text-center">
+                        eUputstvo
+                      </span>
                     </button>
                   )}
                   <button
@@ -154,22 +164,32 @@ export const MobileDrawerMenu = ({
                       setShowMoreSheet(false);
                       onLogout();
                     }}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-red-50 shadow-sm border border-red-200 text-red-700 hover:bg-red-100 active:scale-95 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-red-50 hover:bg-red-100 shadow-sm border border-red-100 text-red-800 active:scale-95 transition-all"
                   >
-                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-red-500">{Icons.logOut}</span>
-                    <span className="text-sm font-medium text-center">Odjava</span>
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-red-800">
+                      {Icons.logOut}
+                    </span>
+                    <span className="text-sm font-medium text-center">
+                      Odjava
+                    </span>
                   </button>
                 </div>
               </div>
 
-              {/* Dodatne navigacijske sekcije – ista svetla tema */}
               {extraSections.length > 0 && (
-                <div className="mt-2 border-t border-gray-200/60 pt-2">
+                <div className="mt-2 border-t border-primary-100 pt-4">
                   {extraSections.map((section, idx) => (
-                    <div key={section.key ?? `section-${idx}`} className="mb-5">
+                    <div
+                      key={section.key ?? `section-${idx}`}
+                      className="mb-5"
+                    >
                       {section.header && (
                         <div className="flex items-center gap-2 px-4 pt-4 pb-2">
-                          {section.icon && <span className="text-gray-500 text-base">{section.icon}</span>}
+                          {section.icon && (
+                            <span className="text-gray-500 text-base">
+                              {section.icon}
+                            </span>
+                          )}
                           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                             {section.header}
                           </p>
@@ -189,10 +209,14 @@ export const MobileDrawerMenu = ({
                               className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
                                 active
                                   ? "bg-primary-100 text-primary-700 border border-primary-200"
-                                  : "bg-white shadow-sm border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95"
+                                  : "bg-primary-900/5 hover:bg-primary-900/15 shadow-sm border border-gray-200 text-gray-700 active:scale-95"
                               }`}
                             >
-                              <span className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${active ? "text-primary-600" : "text-gray-500"}`}>
+                              <span
+                                className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${
+                                  active ? "text-primary-600" : "text-gray-500"
+                                }`}
+                              >
                                 {item.icon}
                               </span>
                               <span className="text-sm font-medium text-center leading-tight">
@@ -210,17 +234,6 @@ export const MobileDrawerMenu = ({
           </div>
         </div>
       )}
-
-      <style>{`
-        @keyframes slide-up {
-          from {
-            transform: translateY(100%);
-          }
-          to {
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </>
   );
 };

@@ -24,7 +24,7 @@ function Cell({ v, compact }: { v: boolean | "partial"; compact?: boolean }) {
 
 export function WhyTapiz() {
   return (
-    <section className="bg-[#030810] py-20 px-4 sm:px-6">
+    <section className="bg-[#030810] pb-16 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto">
 
         {/* Header */}

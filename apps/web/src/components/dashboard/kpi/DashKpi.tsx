@@ -4,23 +4,36 @@ export function DashKpi({ label, value, sub, color, icon, delay = 0, loading = f
   label: string;
   value: string | null;
   sub?: string;
-  color: string;
+  color?: string;
   icon: React.ReactNode;
   delay?: number;
   loading?: boolean;
 }) {
-  // Show the existing skeleton component when loading or no value
   if (loading || value === null) {
     return <SkeletonKpiCard delay={delay} />;
   }
 
-  // Normal rendered card
   return (
-    <div className="card card-hover text-center py-5" style={{ animation: "var(--animate-count-up)", animationDelay: `${delay}ms` }}>
-      <div className={`flex justify-center mb-2 ${color} opacity-60`}>{icon}</div>
-      <p className={`text-3xl font-bold ${color}`}>{value}</p>
-      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
-      <p className="text-xs text-gray-700 mt-2 uppercase tracking-wider font-medium">{label}</p>
+    <div
+      className="bg-ink-200 border border-border border-l-[3px] border-l-primary-300 p-[16px_18px] min-h-35.5 flex flex-col gap-1 animate-count-up"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="kicker text-txt-3">{label}</div>
+      <div
+        className={`font-(--font-display) text-[32px] tracking-normal leading-none mt-1 ${
+          color === "text-warn" 
+            ? "text-warn" 
+            : color === "text-good" 
+              ? "text-good" 
+              : "text-txt-1"
+        }`}
+      >
+        {value}
+      </div>
+      {sub && (
+        <div className="font-(--font-mono) text-[10px] text-txt-3 mt-1">{sub}</div>
+      )}
+      <div className="mt-auto pt-2 text-primary-300 opacity-50">{icon}</div>
     </div>
   );
 }

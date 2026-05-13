@@ -2,6 +2,7 @@ import { FormQuestion } from "./FormQuestion";
 
 export interface Form {
   id: number;
+  assistantId: number;
   title: string;
   description: string | null;
   publicToken: string;

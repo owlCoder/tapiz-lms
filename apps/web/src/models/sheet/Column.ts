@@ -1,4 +1,4 @@
-export type ColumnType = "text" | "number" | "formula";
+type ColumnType = "text" | "number" | "formula";
 
 export interface Column {
   id: number;

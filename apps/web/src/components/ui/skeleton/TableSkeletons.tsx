@@ -1,7 +1,7 @@
 // components/skeletons/TableSkeletons.tsx
 import { Skeleton } from "./Skeleton";
 
-export function SkeletonTableRow({ cols = 4 }: { cols?: number }) {
+function SkeletonTableRow({ cols = 4 }: { cols?: number }) {
   const widths = ["w-24", "w-40", "w-32", "w-20", "w-16"];
   return (
     <tr className="border-b border-gray-50">

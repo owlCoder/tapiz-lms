@@ -1,12 +1,16 @@
-// Registration page with a multi-step wizard for new student accounts.
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
-import { CheckCircle, LogoMark, Check, Alert, ArrowLeft, ArrowRight } from "../../components/icons";
+import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
-import { DecorativeIllustration } from "../../components/shared/DecorativeIllustration";
+
+function pad(n: number) { return String(n).padStart(2, "0"); }
+
+declare const __APP_VERSION__: string;
+const APP_VERSION = __APP_VERSION__;
+
 
 export default function RegisterPage() {
   const [step, setStep] = useState(0);
@@ -23,7 +27,6 @@ export default function RegisterPage() {
   const set = (k: string, v: string) => {
     setForm(p => {
       const next = { ...p, [k]: v };
-      // Auto-generate email if user hasn't manually edited it
       if (!emailManuallyEdited && ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(k)) {
         const auto = generateEmail(
           k === "lastName" ? v : next.lastName,
@@ -41,6 +44,7 @@ export default function RegisterPage() {
     setEmailManuallyEdited(true);
     setForm(p => ({ ...p, email: v }));
   };
+
   const progressPct = ((step + (success ? 1 : 0)) / STEPS.length) * 100;
 
   const handleNext = () => { const err = validateStep(step, form); if (err) { setError(err); return; } setError(""); setStep(s => s + 1); };
@@ -60,104 +64,145 @@ export default function RegisterPage() {
   };
 
   if (success) return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 w-full max-w-sm text-center" style={{ animation: "fade-in-up 0.4s ease both" }}>
-        <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600" style={{ background: "var(--color-primary-50)" }}>
-          <CheckCircle size={32} className="text-primary-700" />
+    <div style={{ minHeight: "100vh", background: "var(--color-ink-100)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <div style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border)",
+        borderTop: "3px solid var(--color-signal-400)",
+        padding: "40px 32px",
+        width: "100%",
+        maxWidth: 400,
+        textAlign: "center",
+        animation: "var(--animate-scale-in)",
+      }}>
+        <div style={{
+          width: 56,
+          height: 56,
+          background: "var(--color-signal-400)",
+          display: "grid",
+          placeItems: "center",
+          margin: "0 auto 20px",
+          color: "#000",
+        }}>
+          <CheckCircle size={28} />
         </div>
-        <h2 className="text-xl font-bold text-gray-900 mb-2">Nalog kreiran!</h2>
-        <p className="text-sm text-gray-500 mb-6">Uspešno ste se registrovali. Za trenutak ćete biti preusmereni na prijavu.</p>
-        <div className="w-full bg-gray-100 rounded-full h-1 overflow-hidden">
-          <div className="h-1 rounded-full" style={{ background: "var(--color-primary-700)", width: "100%", animation: "progress-fill 2.8s linear both" }} />
+        <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 8 }}>// NALOG KREIRAN</div>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 8px", color: "var(--color-txt-1)" }}>
+          Dobrodošli!
+        </h2>
+        <p style={{ fontSize: 13, color: "var(--color-txt-2)", marginBottom: 24 }}>
+          Uspešno ste se registrovali. Za trenutak ćete biti preusmereni na prijavu.
+        </p>
+        <div style={{ height: 2, background: "var(--color-ink-400)", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 0, background: "var(--color-primary-300)", animation: "progress-fill 2.8s linear both" }} />
         </div>
       </div>
     </div>
   );
+  
 
   return (
-    <div className="min-h-screen flex">
-      {/* LEFT PANEL – modern, same as LoginPage */}
+    <div className="flex min-h-screen bg-ink-100">
+      {/* ── Left brand panel ─────────────────────────────────── */}
       <div
-        className="hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden auth-panel-bg"
+        className="relative hidden overflow-hidden border-r border-border bg-ink-200 lg:flex lg:w-[46%] lg:flex-col"
+        style={{
+          backgroundImage:
+            "linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
       >
-        {/* Animated gradient sweep */}
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none animate-gradient-sweep auth-panel-sweep"
-          style={{ backgroundSize: "200% 100%" }}
-        />
-
-        {/* Grain texture overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.04] pointer-events-none mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E")`,
-          }}
-        />
-
-        {/* Floating orbs */}
-        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-primary-400/20 blur-3xl animate-float-slow" />
-        <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-primary-300/15 blur-2xl animate-float-reverse" />
-        <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-primary-700/70 blur-2xl animate-pulse" />
-        <div className="absolute bottom-20 right-20 w-48 h-48 rounded-full bg-primary-500/20 blur-3xl animate-float" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-primary-600/10 blur-3xl animate-spin-slow" />
-
-        {/* Top brand – glass card */}
-        <div className="relative z-10 flex items-center gap-3 p-8" style={{ animation: "var(--animate-fade-in-down)" }}>
-          <div className="transition-all duration-300 hover:scale-105">
-            <LogoMark size={38} />
-          </div>
-          <div>
-            <p className="text-white font-bold text-xl tracking-tight drop-shadow-lg">Tapiz</p>
-            <p className="text-white/40 text-xs font-medium">Fakultet tehničkih nauka, UNS</p>
-          </div>
-        </div>
-        {/* Step wizard – glassmorphic list (preserved original content) */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-8 py-6">
-          {/* Illustration */}
-          <div
-            className="relative z-10 flex justify-center py-4"
-            style={{ animation: "var(--animate-scale-in)", animationDelay: "150ms" }}
-          >
-            <div className="relative group">
-              <div className="absolute inset-0 rounded-3xl bg-primary-400/20 blur-2xl scale-105 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary-400/30" />
-              <div className="relative bg-white/5 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-white/20 transition-all duration-300 group-hover:border-white/30">
-                <DecorativeIllustration />
+         {/* Brand */}
+              <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
+                <LogoMark size={50} className="bg-primary-900" />
+                <div>
+                  <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
+                    Tapiz
+                  </div>
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
+                    RELEASE · v{APP_VERSION}
+                  </div>
+                </div>
               </div>
-            </div>
+
+        {/* Center — step wizard */}
+        <div
+          className="flex flex-1 flex-col justify-center px-10 pb-6"
+          style={{
+            animation: "var(--animate-scale-in)",
+            animationDelay: "100ms",
+          }}
+        >
+          <div className="kicker mb-5 text-primary-300">
+          // NEW ACCOUNT · {step + 1} OD {STEPS.length}
           </div>
 
-          <p className="text-white/60 text-xs uppercase tracking-widest mb-6">Koraci registracije</p>
-          <div className="space-y-6">
+          <h1
+            className="mb-3.5 text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-txt-1"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Registracija.
+            <br />
+            <span className="text-primary-300">
+              Brzo i sigurno.
+            </span>
+          </h1>
+
+          <p className="mb-8 max-w-95 text-[13px] leading-[1.6] text-txt-2">
+            Pristup samo za studente sa UNS akademskom adresom.
+            Verifikacija u 3 koraka.
+          </p>
+
+          {/* Steps */}
+          <div className="flex max-w-100 flex-col border border-border-hi">
             {STEPS.map((s, i) => {
               const done = i < step;
               const current = i === step;
+
               return (
-                <div key={i} className="relative flex items-start gap-4 group">
-                  {/* Step icon with glass background */}
-                  <div className="relative z-10">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${done
-                      ? "bg-white text-primary-700 shadow-lg"
-                      : current
-                        ? "bg-white/20 backdrop-blur-sm border-2 border-white text-white shadow-md"
-                        : "bg-white/10 backdrop-blur-sm border border-white/20 text-white/40"
-                      }`}>
-                      {done ? <Check size={14} /> : <span>{i + 1}</span>}
-                    </div>
-                    {/* Connecting line */}
-                    {i < STEPS.length - 1 && (
-                      <div
-                        className={`absolute left-5 top-10 w-px h-12 transition-all duration-500 ${i < step ? "bg-white/50" : "bg-white/15"
-                          }`}
-                      />
-                    )}
+                <div
+                  key={i}
+                  className={`grid grid-cols-[40px_1fr] items-center ${i < STEPS.length - 1
+                      ? "border-b border-border"
+                      : ""
+                    } ${current ? "bg-ink-300" : "bg-transparent"
+                    } ${current
+                      ? "border-l-[3px] border-l-primary-300"
+                      : done
+                        ? "border-l-[3px] border-l-signal-400"
+                        : "border-l-[3px] border-l-transparent"
+                    }`}
+                >
+                  <div
+                    className={`grid h-10 w-10 place-items-center border-r border-border text-[11px] ${done
+                        ? "text-signal-400"
+                        : current
+                          ? "text-primary-300"
+                          : "text-txt-4"
+                      }`}
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {done ? <Check size={14} /> : pad(i + 1)}
                   </div>
-                  <div className="flex-1 pt-1">
-                    <p className={`text-sm font-medium transition-colors ${current || done ? "text-white" : "text-white/40"}`}>
+
+                  <div className="px-3.5 py-2.5">
+                    <div
+                      className={`text-xs ${current
+                          ? "font-semibold text-txt-1"
+                          : done
+                            ? "font-semibold text-txt-2"
+                            : "font-normal text-txt-3"
+                        }`}
+                    >
                       {s.label}
-                    </p>
-                    <p className={`text-xs mt-0.5 transition-colors ${current || done ? "text-white/60" : "text-white/25"}`}>
+                    </div>
+
+                    <div
+                      className="mt-0.5 text-[10px] text-txt-4"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
                       {s.desc}
-                    </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -165,79 +210,225 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Bottom link – glassmorphic card */}
-        <div className="relative z-10 p-8 border-t border-white/10">
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3 flex items-center justify-between">
-            <p className="text-white/70 text-sm">Već imate nalog?</p>
-            <Link to="/login" className="text-white font-medium  transition-all hover:scale-105">Prijavite se →</Link>
-          </div>
+        {/* Footer */}
+        <div
+          className="flex items-center justify-between border-t border-border px-10 py-4"
+          style={{
+            animation: "var(--animate-fade-in-up)",
+            animationDelay: "300ms",
+          }}
+        >
+          <span
+            className="text-[10px] tracking-[0.15em] text-txt-4"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            © 2026 TAPIZ LABS
+          </span>
+
+          <Link
+            to="/login"
+            className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            PRIJAVITE SE →
+          </Link>
         </div>
 
-        {/* Edge light reflections */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
+        {/* Decorative vertical bars */}
+        <div className="pointer-events-none absolute right-7 top-1/2 flex -translate-y-1/2 gap-1">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="w-0.75 bg-primary-300"
+              style={{
+                height: 80 + i * 20,
+                opacity: 0.12 + i * 0.12,
+              }}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* RIGHT PANEL – unchanged (form) */}
-      <div className="flex-1 flex flex-col bg-white">
-        <div className="h-0.5 bg-gray-100 w-full">
-          <div className="h-0.5 transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: "var(--color-primary-700)" }} />
-        </div>
-        <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
+      {/* ── Right form panel ─────────────────────────────────── */}
+      <div className="flex flex-1 flex-col bg-ink-100 lg:border-l lg:border-border">
+        {/* Progress bar */}
+        <div className="h-0.5 shrink-0 bg-ink-400">
           <div
-            className="lg:hidden mb-8 text-center"
+            className="h-0.5 bg-primary-300 transition-[width] duration-300 ease-in-out"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+
+        <div className="flex flex-1 flex-col items-center justify-center px-6 py-8">
+          {/* Mobile: logo + steps */}
+          <div
+            className="mb-7 text-center lg:hidden"
             style={{ animation: "var(--animate-fade-in-down)" }}
           >
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
-              <LogoMark bgClassName="fill-primary-700/80" size={50} />
+            <div
+              className="mx-auto mb-3 grid h-12 w-12 place-items-center"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              <LogoMark bgClassName="fill-primary-700/80" size={52} />
             </div>
-            <p className="text-sm font-semibold text-gray-900">Tapiz</p>
-            <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
+
+            <div
+              className="text-base font-bold text-txt-1"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Tapiz
+            </div>
+
+            <div className="kicker mt-1">
+              Registracija naloga
+            </div>
           </div>
-          <br />
-          <div className="w-full max-w-100">
+
+          <div className="w-full max-w-110">
+            {/* Step header */}
             <div className="mb-7">
-              <div className="flex items-center gap-2 mb-4 lg:hidden">
-                {STEPS.map((_, i) => <div key={i} className={`h-1 flex-1 rounded-full transition-all ${i <= step ? "bg-primary-700" : "bg-gray-200"}`} />)}
+              <div className="mb-3.5 flex gap-1 lg:hidden">
+                {STEPS.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-0.5 flex-1 transition-colors duration-300 ${i <= step
+                        ? "bg-primary-300"
+                        : "bg-ink-400"
+                      }`}
+                  />
+                ))}
               </div>
-              <p className="text-xs font-semibold text-primary-600 uppercase tracking-widest mb-1">Korak {step + 1} od {STEPS.length}</p>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+
+              <div className="kicker mb-1.5 text-primary-300">
+                KORAK {pad(step + 1)} OD {pad(STEPS.length)}
+              </div>
+
+              <h1
+                className="m-0 text-[26px] font-bold tracking-[-0.03em] text-txt-1"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
                 {step === 0 && "Podaci o studiranju"}
                 {step === 1 && "Lični podaci"}
                 {step === 2 && "Zaštita naloga"}
               </h1>
-              <p className="text-sm text-gray-400 mt-1">
-                {step === 0 && "Unesite vaš smer, broj i godinu indeksa"}
-                {step === 1 && "Ime, prezime i UNS email adresa"}
-                {step === 2 && "Izaberite jaku lozinku za vaš nalog"}
+
+              <p
+                className="mt-1.5 text-[11px] text-txt-3"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                {step === 0 &&
+                  "Unesite vaš smer, broj i godinu indeksa"}
+                {step === 1 &&
+                  "Ime, prezime i UNS email adresa"}
+                {step === 2 &&
+                  "Izaberite jaku lozinku za vaš nalog"}
               </p>
             </div>
 
             {error && (
-              <div className="mb-5 flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700" style={{ animation: "fade-in-up 0.2s ease both" }}>
-                <span className="shrink-0 mt-0.5 text-red-400"><Alert size={15} /></span>{error}
+              <div
+                className="mb-5 flex items-start gap-2.5 border border-[rgba(255,122,77,.25)] border-l-[3px] border-l-warn bg-[rgba(255,122,77,.08)] px-3.5 py-3"
+                style={{ animation: "var(--animate-fade-in-up)" }}
+              >
+                <span className="mt-px shrink-0 text-warn">
+                  <Alert size={14} />
+                </span>
+
+                <span
+                  className="text-xs text-warn"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  {error}
+                </span>
               </div>
             )}
 
             {step === 0 && <Step0 form={form} set={set} />}
-            {step === 1 && <Step1 form={form} set={set} setEmail={setEmail} />}
-            {step === 2 && <Step2 form={form} set={set} showPw={showPw} setShowPw={setShowPw} showConfirm={showConfirm} setShowConfirm={setShowConfirm} />}
 
-            <div className={`mt-7 flex gap-3 ${step > 0 ? "justify-between" : "justify-end"}`}>
-              {step > 0 && <Button variant="secondary" onClick={handleBack} size="lg" icon={<ArrowLeft size={15} />}>Nazad</Button>}
+            {step === 1 && (
+              <Step1
+                form={form}
+                set={set}
+                setEmail={setEmail}
+              />
+            )}
+
+            {step === 2 && (
+              <Step2
+                form={form}
+                set={set}
+                showPw={showPw}
+                setShowPw={setShowPw}
+                showConfirm={showConfirm}
+                setShowConfirm={setShowConfirm}
+              />
+            )}
+
+            <div
+              className={`mt-6 flex gap-2.5 ${step > 0
+                  ? "justify-between"
+                  : "justify-end"
+                }`}
+            >
+              {step > 0 && (
+                <Button
+                  variant="secondary"
+                  onClick={handleBack}
+                  size="lg"
+                  icon={<ArrowLeft size={14} />}
+                >
+                  Nazad
+                </Button>
+              )}
+
               {step < 2 ? (
-                <Button variant="primary" onClick={handleNext} size="lg" iconRight={<ArrowRight size={15} />} className="ml-auto">Dalje</Button>
+                <Button
+                  variant="primary"
+                  onClick={handleNext}
+                  size="lg"
+                  iconRight={<ArrowRight size={14} />}
+                  className="ml-auto"
+                >
+                  Dalje
+                </Button>
               ) : (
-                <Button variant="primary" size="lg" onClick={handleSubmit} loading={loading} icon={<Check size={15} />} className="ml-auto">
-                  {loading ? "Kreiranje naloga..." : "Kreiraj nalog"}
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={handleSubmit}
+                  loading={loading}
+                  icon={<Check size={14} />}
+                  className="ml-auto"
+                >
+                  {loading
+                    ? "Kreiranje naloga..."
+                    : "Kreiraj nalog"}
                 </Button>
               )}
             </div>
 
-            <p className="mt-6 text-center text-sm text-gray-400 lg:hidden">
-              Već imate nalog?{" "}<Link to="/login" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">Prijavite se</Link>
+            <p
+              className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              Već imate nalog?{" "}
+              <Link
+                to="/login"
+                className="border-b border-primary-300 pb-px text-primary-300"
+              >
+                Prijavite se
+              </Link>
             </p>
           </div>
+        </div>
+
+        {/* Bottom footer */}
+        <div
+          className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          <span>FORM_ID · REGISTRACIJA</span>
+          <span>ENCRYPTED · TLS 1.3</span>
         </div>
       </div>
     </div>

@@ -22,14 +22,6 @@ export function useInactiveSubjects() {
   });
 }
 
-export function useAllSubjects() {
-  return useQuery({
-    queryKey: qk.subjects(),
-    queryFn: () => subjectService.getAll().then((r) => r.data),
-    staleTime: 10 * 60 * 1000,
-  });
-}
-
 export function useEnrolledSubjects() {
   return useQuery({
     queryKey: qk.subjectsEnrolled(),
@@ -58,6 +50,14 @@ export function useAvailableStudents(
     queryFn: () => subjectService.getAvailableStudents(subjectId!, page, limit, filters),
     enabled: !!subjectId,
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useAllAssistants() {
+  return useQuery({
+    queryKey: qk.allAssistants(),
+    queryFn: () => subjectService.getAllAssistants().then((r) => r.data),
+    staleTime: 30 * 60 * 1000,
   });
 }
 
