@@ -143,7 +143,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Broj indeksa</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">Indeks</label>
               <input
                 className="input-field w-full"
                 value={form.indexNumber}
