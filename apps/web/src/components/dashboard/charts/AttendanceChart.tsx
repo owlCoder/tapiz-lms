@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { EmptyState } from "../../../components/shared/EmptyState";
 import type { SubjectReport } from "../../../models/reports/SubjectReport";
-import { Info } from "../../icons";
+import { Info, BarChart } from "../../icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
@@ -39,10 +39,15 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       {/* Header */}
       <div className="border-b border-border px-4.5 py-3.5 flex flex-col gap-2">
         <div className="flex items-start justify-between gap-3">
-          <div className="shrink-0">
-            <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
-            <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
-              Sedmični grafik prisustva
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <BarChart size={16} />
+            </div>
+            <div>
+              <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
+              <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
+                Sedmični grafik prisustva
+              </div>
             </div>
           </div>
           <select

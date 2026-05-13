@@ -12,7 +12,7 @@ import { AttendanceChart } from "../../components/dashboard/charts/AttendanceCha
 import { useMaintenance } from "../../hooks/maintenance/useMaintenanceHook";
 import apiClient from "../../services/apiClient";
 import type { HealthData } from "../../components/dashboard/card/SystemStatusCard";
-import { Plus, QrCode, FileText, Calendar, Info, Gear, X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../components/icons";
+import { Plus, QrCode, FileText, Calendar, Info, Gear, X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle, Table } from "../../components/icons";
 import type { AtRiskStudent } from "../../types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
 
@@ -352,15 +352,15 @@ function AdminDrawer({ open, onClose, userId }: { open: boolean; onClose: () => 
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/60" onClick={onClose} />
-      <aside className="fixed top-0 right-0 z-50 h-full w-full sm:w-130 bg-ink-100 border-l border-border flex flex-col">
-        <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
+      <aside className="fixed top-0 right-0 z-50 h-full w-full sm:w-130 max-w-full bg-ink-100 border-l border-border flex flex-col">
+        <header className="flex items-start justify-between px-4 sm:px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">ADMINISTRACIJA</div>
             <div className="font-display text-[19px] font-semibold text-txt-1">Sistem · Operacije</div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center text-txt-3 hover:text-txt-1 hover:bg-ink-300 border border-border transition-colors mt-0.5"
+            className="w-8 h-8 flex items-center justify-center text-txt-3 hover:text-txt-1 hover:bg-ink-300 border border-border transition-colors mt-0.5 shrink-0"
           >
             <X size={14} />
           </button>
@@ -597,9 +597,14 @@ export default function AssistantDashboard() {
 
               {/* Subject breakdown — PREDMETI PO PRISUSTVU */}
               <div className="bg-ink-200 flex flex-col">
-                <div className="border-b border-border px-4.5 py-3.5">
-                  <div className="kicker text-primary-300!">PREDMETI PO PRISUSTVU</div>
-                  <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Sedmični izveštaj</div>
+                <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
+                  <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+                    <Table size={16} />
+                  </div>
+                  <div>
+                    <div className="kicker text-primary-300!">PREDMETI PO PRISUSTVU</div>
+                    <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Sedmični izveštaj</div>
+                  </div>
                 </div>
                 {subjectsSorted.length === 0 ? (
                   <div className="px-4.5 py-3.5">
@@ -642,48 +647,45 @@ export default function AssistantDashboard() {
 
               {/* Monthly subject table */}
               <div className="bg-ink-200 flex flex-col">
-                <div className="border-b border-border px-4.5 py-3.5">
-                  <div className="kicker text-primary-300!">MESEČNI PREGLED PREDMETA</div>
-                  <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Prisustvo po predmetima</div>
+                <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
+                  <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+                    <Table size={16} />
+                  </div>
+                  <div>
+                    <div className="kicker text-primary-300!">MESEČNI PREGLED PREDMETA</div>
+                    <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">Prisustvo po predmetima</div>
+                  </div>
                 </div>
                 {monthlyReports.length === 0 ? (
                   <div className="px-4.5 py-3.5">
-                    <EmptyState message="Nema mesečnih podataka." />
+                    <EmptyState icon={<Info size={24} />} message="Nema mesečnih podataka." />
                   </div>
                 ) : (
-                  <div className="flex-1 px-4.5 pb-2">
-                    {/* Header row */}
-                    <div className="grid border-b border-border" style={{ gridTemplateColumns: "1fr 56px" }}>
-                      {["PREDMET", "PROSEK"].map((h, i) => (
-                        <div key={i} className={`font-mono text-[9px] tracking-[.2em] uppercase text-txt-4 py-2 ${i > 0 ? "border-l border-border text-center" : ""}`}>{h}</div>
+                  <>
+                    {/* Column headers */}
+                    <div className="grid border-b border-border px-4.5" style={{ gridTemplateColumns: "1fr 90px 60px" }}>
+                      {[
+                        { label: "PREDMET", align: "" },
+                        { label: "TERMINI", align: "text-right" },
+                        { label: "PROSEK", align: "text-right" },
+                      ].map(({ label, align }) => (
+                        <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
                       ))}
                     </div>
-                    {monthlyReports.map((r, idx) => {
-                      const p = Math.round(r.avgAttendancePct);
-                      const pColorCls = p >= 85 ? "text-signal-400" : p >= 70 ? "text-primary-300" : "text-warn";
-                      const barCls = p >= 85 ? "bg-signal-400" : p >= 70 ? "bg-primary-300" : "bg-warn";
-                      return (
-                        <div key={r.subjectId} className={`grid border-b border-border last:border-b-0 ${idx % 2 === 0 ? "bg-ink-200" : "bg-ink-100"}`}
-                          style={{ gridTemplateColumns: "1fr 56px" }}>
-                          <div className="px-3 py-2.5">
-                            <div className="text-xs font-semibold text-txt-1">{r.subjectName}</div>
-                            <div className="font-mono text-[9px] text-txt-4 mt-0.5">
-                              {r.subjectCode}
-                              {r.studentsAtRisk.length > 0 && (
-                                <span className="text-warn ml-2">{r.studentsAtRisk.length} u riziku</span>
-                              )}
-                            </div>
-                            <div className="h-0.5 bg-ink-400 mt-1.5 relative">
-                              <div className={`absolute inset-0 ${barCls}`} style={{ width: `${p}%` }} />
-                            </div>
-                          </div>
-                          <div className="border-l border-border flex items-center justify-center">
-                            <span className={`font-mono text-[13px] font-semibold ${pColorCls}`}>{p}%</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                    <div className="flex-1 overflow-auto px-4.5 pb-2">
+                      {monthlyReports.map((r) => (
+                        <SubjectRow
+                          key={r.subjectId}
+                          name={r.subjectName}
+                          code={r.subjectCode ?? ""}
+                          terms={r.totalSessions}
+                          pct={Math.round(r.avgAttendancePct)}
+                          enrolled={r.enrolledCount}
+                          isAtRisk={r.studentsAtRisk.length > 0}
+                        />
+                      ))}
+                    </div>
+                  </>
                 )}
               </div>
 
