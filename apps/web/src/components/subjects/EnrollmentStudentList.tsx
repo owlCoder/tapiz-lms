@@ -46,7 +46,7 @@ export function AvailableStudentList({
       <div className="flex items-center justify-between pb-2">
         <h3 className="flex text-sm font-semibold text-gray-800">
           <UserCheck className="mt-0.5 mr-1" size={16} />
-          Dostupni studenti
+          Dostupni
           {!loadingEnrolled && (
             <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
               {filteredCount}
@@ -157,7 +157,7 @@ export function EnrolledStudentList({
       <div className="flex items-center justify-between pb-2">
         <h3 className="flex text-sm font-semibold text-gray-800">
           <UserPlus className="mt-0.5 mr-1" size={16} />
-          Upisani studenti
+          Upisani
           {!loadingEnrolled && (
             <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
               {filteredCount}
