@@ -13,46 +13,46 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
   const safe = totalEnrolled - noShowCount;
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <div className="card p-4 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
-          <Users size={16} className="text-gray-500" />
+    <div className="grid grid-cols-2 md:grid-cols-4 border border-border bg-border gap-px">
+      <div className="bg-ink-200 p-4 flex items-center gap-3">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-txt-3">
+          <Users size={16} />
         </div>
         <div>
-          <p className="text-xs text-gray-400">Upisanih</p>
-          <p className="text-xl font-bold text-gray-900">{totalEnrolled}</p>
+          <div className="kicker text-txt-4">Upisanih</div>
+          <div className="font-(--font-mono) text-xl text-txt-1">{totalEnrolled}</div>
         </div>
       </div>
 
-      <div className="card p-4 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
-          <Alert size={16} className="text-red-500" />
+      <div className="bg-ink-200 p-4 flex items-center gap-3">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-warn">
+          <Alert size={16} />
         </div>
         <div>
-          <p className="text-xs text-gray-400">{filterLabel}</p>
-          <p className="text-xl font-bold text-red-600">{noShowCount}</p>
-          <p className="text-[10px] text-gray-400">{pct}% od upisanih</p>
+          <div className="kicker text-txt-4">{filterLabel}</div>
+          <div className="font-(--font-mono) text-xl text-warn">{noShowCount}</div>
+          <div className="font-(--font-mono) text-[10px] text-txt-4">{pct}% od upisanih</div>
         </div>
       </div>
 
-      <div className="card p-4 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
-          <CheckCircle size={16} className="text-emerald-500" />
+      <div className="bg-ink-200 p-4 flex items-center gap-3">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-signal-400">
+          <CheckCircle size={16} />
         </div>
         <div>
-          <p className="text-xs text-gray-400">Redovni studenti</p>
-          <p className="text-xl font-bold text-emerald-600">{safe}</p>
-          <p className="text-[10px] text-gray-400">{totalEnrolled > 0 ? 100 - pct : 0}% od upisanih</p>
+          <div className="kicker text-txt-4">Redovni studenti</div>
+          <div className="font-(--font-mono) text-xl text-signal-400">{safe}</div>
+          <div className="font-(--font-mono) text-[10px] text-txt-4">{totalEnrolled > 0 ? 100 - pct : 0}% od upisanih</div>
         </div>
       </div>
 
-      <div className="card p-4 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
-          <span className="text-primary-600 font-bold text-sm">#</span>
+      <div className="bg-ink-200 p-4 flex items-center gap-3">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          <span className="font-(--font-mono) text-sm">#</span>
         </div>
         <div>
-          <p className="text-xs text-gray-400">Ukupno termina</p>
-          <p className="text-xl font-bold text-gray-900">{totalSessions}</p>
+          <div className="kicker text-txt-4">Ukupno termina</div>
+          <div className="font-(--font-mono) text-xl text-txt-1">{totalSessions}</div>
         </div>
       </div>
     </div>

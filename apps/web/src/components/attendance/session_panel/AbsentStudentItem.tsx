@@ -22,7 +22,7 @@ export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: Absen
       <button
         onClick={() => onAdd(student.id)}
         disabled={isLoading || disabled}
-        className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+        className="shrink-0 ml-2 inline-flex items-center gap-1 font-(--font-mono) text-xs text-primary-300 border border-primary-300 px-2.5 py-1.5 hover:bg-primary-300/10 transition-colors disabled:opacity-50"
       >
         {isLoading
           ? <Spinner />

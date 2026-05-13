@@ -107,7 +107,7 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
         </Tooltip>
         <Tooltip text={form.isActive ? "Deaktiviraj formu — zatvori primanje novih odgovora" : "Aktiviraj formu — dozvoli slanje odgovora"}>
           <Button
-            variant={form.isActive ? "warning" : "success"}
+            variant={form.isActive ? "outline-secondary" : "success"}
             size="xs"
             icon={form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
             onClick={onToggleActive}

@@ -5,7 +5,7 @@ import {
   getStudentRow, getStudentMatrix, buildWeeklyBuckets, computeFilteredStats,
 } from "../../utils/studentTrendHelpers";
 import { getPrimary } from "../../utils/theme";
-import { ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS, TYPE_DOT_LEGEND } from "../../constants/SessionTypes";
+import { ALL_SESSION_TYPES, TYPE_DOT_LEGEND } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
 import type { Student } from "../../models/students/Student";
@@ -26,18 +26,15 @@ function TypeTabs({ available, active, onChange }: TypeTabsProps) {
   return (
     <div className="flex flex-wrap gap-1 mb-4">
       <button onClick={() => onChange(null)}
-        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${active === null ? "bg-gray-800 text-white shadow-sm" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}>
-        Svi
+        className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${active === null ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
+        SVE
       </button>
       {ALL_SESSION_TYPES.filter((t) => available.includes(t)).map((t) => {
         const isActive = active === t;
-        const cls = isActive
-          ? (TYPE_ACTIVE_COLORS[t] ?? "bg-gray-200 text-gray-800 ring-1 ring-gray-400")
-          : (TYPE_COLORS[t] ?? "bg-gray-100 text-gray-600") + " opacity-60 hover:opacity-100";
         return (
           <button key={t} onClick={() => onChange(isActive ? null : t)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${cls}`}>
-            {t}
+            className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${isActive ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
+            {t.toUpperCase()}
           </button>
         );
       })}
@@ -106,49 +103,55 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
   if (!row || !matrixRow) {
     return (
-      <div className="rounded-xl border border-primary-100 bg-white p-4 shadow-sm">
-        <p className="text-sm font-medium text-gray-600">{subject.name}</p>
-        <p className="text-xs text-gray-400 mt-1 flex gap-1"><Info size={18} /> Student nije upisan ili nema podataka</p>
+      <div className="border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          <Book size={16} />
+        </div>
+        <div>
+          <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
+          <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
+          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> Student nije upisan ili nema podataka</div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-primary-100 bg-white shadow-sm overflow-hidden transition-all">
-      <div className="p-4">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-              <Book size={18} className="text-primary-600" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-gray-900">{subject.name}</h3>
-              <p className="text-xs text-primary-600 mt-0.5">[{subject.code}] · Prag izostanaka: {subject.absenceThreshold}</p>
-            </div>
+    <div className="border border-border bg-ink-200 flex flex-col animate-fade-in-up">
+      {/* Header */}
+      <div className="border-b border-border px-4.5 py-3.5 flex items-start justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+            <Book size={16} />
           </div>
-          <div className="text-right">
-            <p className={`text-xl font-bold ${atRisk ? "text-red-600" : "text-emerald-600"}`}>{pctVal}%</p>
-            <p className="text-xs text-gray-600">{present}/{total} termina</p>
-            {activeType && <p className="text-[10px] text-gray-400 mt-0.5">{activeType}</p>}
+          <div className="min-w-0">
+            <div className="font-display text-sm font-semibold text-txt-1 truncate">{subject.name}</div>
+            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} · Prag: {subject.absenceThreshold}</div>
           </div>
         </div>
+        <div className="text-right shrink-0">
+          <div className={`font-(--font-mono) text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
+          <div className="font-(--font-mono) text-[10px] text-txt-4">{present}/{total} termina</div>
+          {activeType && <div className="kicker text-txt-4 mt-0.5">{activeType}</div>}
+        </div>
+      </div>
 
+      <div className="p-4 flex flex-col gap-3">
         {/* Progress bar */}
-        <div className="h-2 bg-gray-100 rounded-full overflow-hidden mb-3">
-          <div className={`h-full rounded-full transition-all duration-500 ${atRisk ? "bg-red-400" : "bg-emerald-400"}`}
+        <div className="h-1 bg-ink-400 overflow-hidden">
+          <div className={`h-full transition-all duration-500 ${atRisk ? "bg-warn" : "bg-signal-400"}`}
             style={{ width: `${pctVal}%` }} />
         </div>
 
         {/* Risk badge */}
-        <div className="flex items-center gap-2 mb-4">
+        <div>
           {atRisk ? (
-            <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
-              <Alert size={11} /> U riziku: {overallAbsences} izostanaka (dozvoljeno {subject.absenceThreshold})
+            <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
+              <Alert size={10} /> U riziku: {overallAbsences} izostanaka (dozvoljeno {subject.absenceThreshold})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <CheckCircle size={11} /> U normi: {overallAbsences} izostanaka
+            <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
+              <CheckCircle size={10} /> U normi: {overallAbsences} izostanaka
             </span>
           )}
         </div>

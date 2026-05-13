@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { EmptyState } from "../../../components/shared/EmptyState";
 import type { SubjectReport } from "../../../models/reports/SubjectReport";
-import { Info } from "../../icons";
+import { Info, BarChart } from "../../icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
@@ -33,46 +33,49 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
 
   return (
     <div
-      className="lg:col-span-2 bg-ink-200 border border-border flex flex-col animate-fade-in-up"
+      className="bg-ink-200 border border-border flex flex-col animate-fade-in-up"
       style={{ animationDelay: "80ms" }}
     >
       {/* Header */}
-      <div className="border-b border-border px-4.5 py-3.5 flex items-center justify-between gap-3 flex-wrap">
-        <div>
-          <div className="kicker text-primary-300!">PRISUSTVO PO TERMINIMA</div>
-          <div className="font-(--font-display) text-base tracking-normal mt-1 text-txt-1">
-            Sedmični grafik prisustva
+      <div className="border-b border-border px-4.5 py-3.5 flex flex-col gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <BarChart size={16} />
+            </div>
+            <div className="min-w-0">
+              <div className="font-display text-sm font-semibold text-txt-1">Prisustvo po terminima</div>
+              <div className="kicker mt-0.5 text-txt-3">Sedmični grafik prisustva</div>
+            </div>
           </div>
-        </div>
-        <div className="flex gap-2 flex-wrap">
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="px-2 py-1 text-[11px] font-(--font-mono)"
+            className="px-2 py-1 text-[11px] font-(--font-mono) shrink-0 max-w-40 truncate"
           >
             <option value="all">Svi predmeti</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
           </select>
-          {availableTypes.length > 1 && (
-            <div className="flex gap-1">
+        </div>
+        {availableTypes.length > 1 && (
+          <div className="flex gap-1 flex-wrap">
+            <button
+              onClick={() => setSelectedType("all")}
+              className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
+                ? "bg-primary-300 border-primary-300 text-black"
+                : "bg-transparent border-border-hi text-txt-3"}`}
+            >SVE</button>
+            {availableTypes.map((t) => (
               <button
-                onClick={() => setSelectedType("all")}
-                className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
+                key={t}
+                onClick={() => setSelectedType(t)}
+                className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === t
                   ? "bg-primary-300 border-primary-300 text-black"
                   : "bg-transparent border-border-hi text-txt-3"}`}
-              >SVE</button>
-              {availableTypes.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setSelectedType(t)}
-                  className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === t
-                    ? "bg-primary-300 border-primary-300 text-black"
-                    : "bg-transparent border-border-hi text-txt-3"}`}
-                >{t.toUpperCase()}</button>
-              ))}
-            </div>
-          )}
-        </div>
+              >{t.toUpperCase()}</button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Chart body */}
