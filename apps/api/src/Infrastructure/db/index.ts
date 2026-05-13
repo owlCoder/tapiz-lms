@@ -9,7 +9,11 @@ export const pool = new Pool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
-  max: 1,
+  // Vercel Hobby spins up at most ~12 concurrent function instances.
+  // 3 connections per instance × 12 = 36 theoretical max, but real concurrency
+  // is much lower. Aiven free allows 20 — this stays safely within that limit
+  // while allowing parallel queries within a single request.
+  max: 3,
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 8000,
   statement_timeout: 8000,
