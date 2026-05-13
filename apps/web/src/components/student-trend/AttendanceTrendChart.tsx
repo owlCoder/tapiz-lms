@@ -1,6 +1,7 @@
 // Bar chart showing attendance grouped into buckets of 4 sessions.
 import { Bar } from "react-chartjs-2";
 import { Info } from "../icons";
+import { getCssVar } from "../../utils/theme";
 
 interface Bucket {
   label: string;
@@ -25,7 +26,7 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
         </p>
         <div className="relative group">
           <Info size={12} className="text-gray-400 cursor-help" />
-          <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 bg-gray-800 text-white text-[10px] rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+          <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10" style={{ background: "var(--color-ink-400)", color: "var(--color-txt-1)", border: "1px solid var(--color-border-hi)" }}>
             {activeType
               ? `Prikazuje prisustvo za "${activeType}" u grupama od 4 uzastopne sesije`
               : "Prikazuje ukupno prisustvo u grupama od 4 uzastopne sesije (bez obzira na tip)"}
@@ -46,14 +47,14 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
             y: {
               beginAtZero: true,
               max: Math.max(...buckets.map((b) => b.total)) + 1,
-              ticks: { stepSize: 1, color: "rgba(148,163,184,0.9)" },
-              grid: { color: "rgba(148,163,184,0.2)" },
-              border: { color: "rgba(148,163,184,0.9)" },
+              ticks: { stepSize: 1, color: getCssVar("--color-txt-3") },
+              grid: { color: getCssVar("--color-border") },
+              border: { color: getCssVar("--color-border-hi") },
             },
             x: {
-              ticks: { color: "rgba(148,163,184,0.9)", font: { size: 9 } },
+              ticks: { color: getCssVar("--color-txt-3"), font: { size: 9 } },
               grid: { display: false },
-              border: { color: "rgba(148,163,184,0.9)" },
+              border: { color: getCssVar("--color-border-hi") },
             },
           },
         }}

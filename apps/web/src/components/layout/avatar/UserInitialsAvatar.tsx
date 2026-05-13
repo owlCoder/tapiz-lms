@@ -21,7 +21,7 @@ export const UserInitialsAvatar = ({
   }
   const useLime = Math.abs(hash) % 3 === 0;
   const accent = useLime ? "var(--color-signal-400)" : "var(--color-primary-300)";
-  const accentText = useLime ? "#06080c" : "#06080c";
+  const accentText = useLime ? "var(--color-ink-000)" : "var(--color-ink-000)";
 
   return (
     <div

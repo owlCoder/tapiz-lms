@@ -1,6 +1,6 @@
 // Line chart showing cumulative attendance totals across sessions.
 import { useRef, useEffect } from "react";
-import { getPrimary } from "../../../utils/theme";
+import { getPrimary, getCssVar } from "../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 import { Info } from "../../icons";
@@ -48,20 +48,20 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
         maintainAspectRatio: false,
         plugins: {
           tooltip: { callbacks: { label: (ctx) => `Ukupno prisustava: ${ctx.raw}` } },
-          legend: { position: "top", labels: { color: "rgba(148, 163, 184, 0.90)", font: { size: 12 } } },
+          legend: { position: "top", labels: { color: getCssVar("--color-txt-3"), font: { size: 12 } } },
         },
         scales: {
           y: {
-            title: { display: true, text: "Broj evidentiranih prisustava", color: "rgba(148, 163, 184, 0.90)" },
+            title: { display: true, text: "Broj evidentiranih prisustava", color: getCssVar("--color-txt-3") },
             beginAtZero: true,
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") },
+            ticks: { color: getCssVar("--color-txt-3") },
           },
           x: {
-            ticks: { maxRotation: 45, autoSkip: true, color: "rgba(148, 163, 184, 0.90)" },
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { maxRotation: 45, autoSkip: true, color: getCssVar("--color-txt-3") },
+            grid: { color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") },
           },
         },
       },

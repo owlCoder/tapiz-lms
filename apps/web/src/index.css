@@ -102,6 +102,37 @@
 }
 
 /* ════════════════════════════════════════════════════════════════
+   LIGHT MODE OVERRIDES
+   ════════════════════════════════════════════════════════════════ */
+html:not(.dark) {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f5f6f8;
+  --color-ink-200: #ebedf1;
+  --color-ink-300: #dde0e8;
+  --color-ink-400: #cdd1db;
+  --color-ink-500: #b8bec9;
+  --color-border:    #d8dce6;
+  --color-border-hi: #c4c9d6;
+  --color-txt-1: #0d1117;
+  --color-txt-2: #3a4255;
+  --color-txt-3: #6b7280;
+  --color-txt-4: #9ca3af;
+
+  /* Shift primary accent slightly darker for light bg readability */
+  --color-primary-300: #0ea5c9;
+  --color-primary-400: #0891b2;
+  --color-primary-500: #0e7490;
+
+  /* Signal lime stays vivid but darkened for contrast */
+  --color-signal-300: #65a30d;
+  --color-signal-400: #4d7c0f;
+  --color-signal-500: #3f6212;
+
+  --color-warn: #dc4f1e;
+  --color-good: #059669;
+}
+
+/* ════════════════════════════════════════════════════════════════
    BASE
    ════════════════════════════════════════════════════════════════ */
 @layer base {
@@ -470,18 +501,65 @@
   background: rgba(12,15,22,0.35) !important;
   border-top-color: var(--color-border) !important;
 }
+html:not(.dark) .mobile-nav-bar {
+  background: rgba(235,237,241,0.85) !important;
+}
 
-/* Landing page theme bridge */
+/* ════════════════════════════════════════════════════════════════
+   LIGHT MODE PATCHES
+   ════════════════════════════════════════════════════════════════ */
+html:not(.dark) {
+  /* Select chevron in darker cyan for light backgrounds */
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%230ea5c9' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
+  }
+
+  /* Skeleton shimmer on light */
+  .skeleton, [class*="skeleton"] {
+    background: linear-gradient(90deg, var(--color-ink-300) 25%, var(--color-ink-400) 50%, var(--color-ink-300) 75%) !important;
+  }
+
+  /* Red tints */
+  .bg-red-50    { background-color: rgba(220,79,30,.07) !important; }
+  .border-red-100 { border-color: rgba(220,79,30,.2) !important; }
+  .hover\:bg-red-50:hover { background-color: rgba(220,79,30,.10) !important; }
+
+  /* btn-primary shadow in light uses same signal lime, keep */
+  .btn-secondary:active { background: var(--color-ink-300) !important; }
+
+  /* Role badge */
+  .bg-primary-500.text-primary-50 {
+    border-color: var(--color-primary-400) !important;
+    color: var(--color-primary-400) !important;
+  }
+}
+
+/* Landing page theme bridge — always dark, design is dark-only */
 .landing-shell {
-  background: var(--color-ink-000) !important;
-  color: var(--color-txt-1);
+  --color-ink-000: #050608;
+  --color-ink-100: #06080c;
+  --color-ink-200: #0c0f16;
+  --color-ink-300: #11151e;
+  --color-ink-400: #1d222d;
+  --color-ink-500: #262d3b;
+  --color-border:    #1d2330;
+  --color-border-hi: #2a3346;
+  --color-txt-1: #f1f4f9;
+  --color-txt-2: #aab3c2;
+  --color-txt-3: #6b7686;
+  --color-txt-4: #444c5c;
+  --color-primary-300: #5ee7ff;
+  --color-primary-400: #38d4f0;
+  --color-primary-500: #1eb5d4;
+  background: #050608 !important;
+  color: #f1f4f9;
 }
 .landing-shell section,
 .landing-shell footer {
-  background: var(--color-ink-000) !important;
+  background: #050608 !important;
 }
 .landing-shell [class*="border-white/"] {
-  border-color: var(--color-border) !important;
+  border-color: #1d2330 !important;
 }
 .landing-shell [class*="bg-white/"] {
   background-color: rgba(17, 21, 30, 0.72) !important;
@@ -494,7 +572,7 @@
   letter-spacing: 0 !important;
 }
 .landing-shell .landing-accent {
-  color: var(--color-primary-300) !important;
+  color: #5ee7ff !important;
 }
 
 /* ════════════════════════════════════════════════════════════════

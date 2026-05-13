@@ -55,7 +55,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
       <div className="flex items-center gap-3 mb-5">
         <div style={{
           width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
-          background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.2)",
+          background: "var(--color-primary-950)", border: "1px solid var(--color-border-hi)",
           color: "var(--color-primary-300)",
         }}>
           <User size={18} />

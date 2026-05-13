@@ -1,7 +1,7 @@
 // Horizontal bar chart comparing each student's absences against the threshold.
 import { Bar } from "react-chartjs-2";
 import { pct } from "../../../utils/math";
-import { getPrimary } from "../../../utils/theme";
+import { getPrimary, getCssVar } from "../../../utils/theme";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 
 
@@ -42,12 +42,12 @@ export function ComparisonBar({ stats, absenceThreshold }: { stats: AttendanceSt
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: { display: false, labels: { color: "rgba(148, 163, 184, 0.90)" } },
+              legend: { display: false, labels: { color: getCssVar("--color-txt-3") } },
               tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.x}% (${students[ctx.dataIndex].count}/${stats.totalSessions} termina)` } },
             },
             scales: {
-              x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" }, grid: { color: "rgba(148, 163, 184, 0.25)" } },
-              y: { grid: { display: false, color: "rgba(148, 163, 184, 0.25)" }, ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" } },
+              x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%`, font: { size: 10 }, color: getCssVar("--color-txt-3") }, grid: { color: getCssVar("--color-border") } },
+              y: { grid: { display: false, color: getCssVar("--color-border") }, ticks: { font: { size: 10 }, color: getCssVar("--color-txt-3") } },
             },
           }}
         />

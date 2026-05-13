@@ -41,7 +41,7 @@ export function ProfileCard({
             fontFamily: "var(--font-mono)",
             fontSize: 14,
             fontWeight: 700,
-            color: "#fff",
+            color: "var(--color-ink-000)",
           }}
         >
           {initials}
@@ -69,8 +69,8 @@ export function ProfileCard({
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 color: "var(--color-primary-300)",
-                background: "rgba(94,231,255,0.08)",
-                border: "1px solid rgba(94,231,255,0.2)",
+                background: "var(--color-primary-950)",
+                border: "1px solid var(--color-border-hi)",
                 padding: "2px 8px",
               }}
             >

@@ -1,7 +1,7 @@
 // Line chart tracking per-session attendance counts over time.
 import { Line } from "react-chartjs-2";
 import { resolveTotalStudents } from "../../../utils/math";
-import { getPrimary } from "../../../utils/theme";
+import { getPrimary, getCssVar } from "../../../utils/theme";
 import type { AttendanceStats } from "../../../models/attendance/AttendanceStats";
 import { Info } from "../../icons"; // Make sure the import path matches your project
 
@@ -66,7 +66,7 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
         plugins: {
           legend: {
             position: "bottom",
-            labels: { font: { size: 11 }, boxWidth: 12, color: "rgba(148, 163, 184, 0.90)" },
+            labels: { font: { size: 11 }, boxWidth: 12, color: getCssVar("--color-txt-3") },
           },
           tooltip: {
             callbacks: {
@@ -80,14 +80,14 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
             beginAtZero: true,
             // cap at enrolled+1 only when we have a valid enrolled count
             max: enrolled > 0 ? enrolled + 1 : undefined,
-            ticks: { stepSize: 1, color: "rgba(148, 163, 184, 0.90)" },
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" },
+            ticks: { stepSize: 1, color: getCssVar("--color-txt-3") },
+            grid: { color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") },
           },
           x: {
-            grid: { color: "rgba(148, 163, 184, 0.25)" },
-            border: { color: "rgba(148, 163, 184, 0.90)" },
-            ticks: { font: { size: 10 }, color: "rgba(148, 163, 184, 0.90)" },
+            grid: { color: getCssVar("--color-border") },
+            border: { color: getCssVar("--color-txt-3") },
+            ticks: { font: { size: 10 }, color: getCssVar("--color-txt-3") },
           },
         },
       }}

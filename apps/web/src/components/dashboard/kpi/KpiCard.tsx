@@ -10,19 +10,19 @@ interface KpiCardProps {
 }
 
 export function KpiCard({ label, value, sub, spark, color, trend }: KpiCardProps) {
-  const trendCls =
+  const trendStyle =
     trend?.dir === "up"
-      ? "text-good border border-[rgba(77,214,163,.4)] bg-[rgba(77,214,163,.08)]"
+      ? { color: "var(--color-good)", border: "1px solid color-mix(in srgb, var(--color-good) 40%, transparent)", background: "color-mix(in srgb, var(--color-good) 8%, transparent)" }
       : trend?.dir === "down"
-      ? "text-warn border border-[rgba(255,122,77,.4)] bg-[rgba(255,122,77,.08)]"
-      : "text-txt-3";
+      ? { color: "var(--color-warn)", border: "1px solid color-mix(in srgb, var(--color-warn) 40%, transparent)", background: "color-mix(in srgb, var(--color-warn) 8%, transparent)" }
+      : {};
 
   return (
     <div className="bg-ink-200 border border-border p-5 flex flex-col gap-0 animate-fade-in-up">
       <div className="flex justify-between items-start gap-2">
         <div className="font-mono text-[10px] tracking-[.18em] uppercase text-txt-3 font-medium">{label}</div>
         {trend && (
-          <span className={`font-mono text-[10px] inline-flex items-center gap-1 px-2 py-0.5 ${trendCls}`}>
+          <span className={`font-mono text-[10px] inline-flex items-center gap-1 px-2 py-0.5 ${!trend?.dir || trend.dir === "flat" ? "text-txt-3" : ""}`} style={trendStyle}>
             {trend.val}
           </span>
         )}
