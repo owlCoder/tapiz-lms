@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { db, pool } from "../db/index";
+import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
 
 export const FLUSH_INTERVAL_MS = parseInt(process.env.ATTENDANCE_FLUSH_INTERVAL_MS ?? "300000");
@@ -17,17 +17,42 @@ export interface PendingAttendance {
   recordedAt: string;
 }
 
+// Atomically check for duplicate and buffer the scan in a single round-trip.
+// Returns "ok", "duplicate", or throws on Valkey error.
+// Lua executes atomically on the Redis server — no TOCTOU race between
+// hasPendingOrCommitted() and bufferScan() across concurrent requests.
+const BUFFER_SCAN_SCRIPT = `
+local pk = KEYS[1]
+local dk = KEYS[2]
+local sk = KEYS[3]
+local payload = ARGV[1]
+local ttl = tonumber(ARGV[2])
+local dedup_ttl = tonumber(ARGV[3])
+local session_id = ARGV[4]
+
+if redis.call('EXISTS', dk) == 1 then return "duplicate" end
+if redis.call('EXISTS', pk) == 1 then return "duplicate" end
+
+redis.call('SET', pk, payload, 'EX', ttl)
+redis.call('SADD', sk, session_id)
+return "ok"
+`;
+
 export async function bufferScan(entry: PendingAttendance): Promise<"ok" | "duplicate"> {
   const valkey = getValkeyClient();
   const pk = pendingKey(entry.sessionId, entry.studentId);
   const dk = dedupKey(entry.sessionId, entry.studentId);
-  const [pkSet, dkExists] = await Promise.all([
-    valkey.set(pk, JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX"),
-    valkey.exists(dk),
-  ]);
-  if (!pkSet || dkExists) return "duplicate";
-  await valkey.sadd(sessionsSetKey(), String(entry.sessionId));
-  return "ok";
+  const sk = sessionsSetKey();
+  const result = await valkey.eval(
+    BUFFER_SCAN_SCRIPT,
+    3,
+    pk, dk, sk,
+    JSON.stringify(entry),
+    String(SESSION_BUFFER_TTL_S),
+    String(DEDUP_TTL_S),
+    String(entry.sessionId),
+  ) as string;
+  return result === "ok" ? "ok" : "duplicate";
 }
 
 export async function hasPendingOrCommitted(sessionId: number, studentId: number): Promise<boolean> {

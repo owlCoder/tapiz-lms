@@ -88,8 +88,9 @@ export class SessionBaseService implements ISessionBaseService {
       getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
     ]);
 
-    // Warm enrollment cache if not already warm
-    this._ensureEnrollmentWarm(subjectId).catch((e) => console.error("[ScanCache] warm error:", e));
+    // Warm enrollment cache synchronously — must complete before QR is returned
+    // so that all 200+ students hit Valkey instead of the DB on their first scan.
+    await this._ensureEnrollmentWarm(subjectId).catch((e) => console.error("[ScanCache] warm error:", e));
 
     return Ok({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: expiresAt.toISOString(), expiresInSeconds: secondsLeft });
   }

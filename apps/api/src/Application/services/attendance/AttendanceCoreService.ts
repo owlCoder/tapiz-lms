@@ -11,7 +11,7 @@ import { Result, Err, Ok } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { bufferScan, hasPendingOrCommitted } from "../../../Infrastructure/cache/attendanceBuffer";
+import { bufferScan, hasPendingOrCommitted, flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
 import { getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
@@ -91,6 +91,9 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     }
 
     if (bufferResult === "duplicate") return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+
+    // Fire-and-forget flush so Vercel serverless instances don't rely on setInterval
+    flushForSession(dto.sessionId).catch(() => {});
 
     return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: new Date(recordedAt) });
   }
