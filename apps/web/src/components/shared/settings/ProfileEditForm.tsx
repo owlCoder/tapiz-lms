@@ -52,19 +52,24 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="flex items-center gap-2 mb-4">
-        <h3 className="text-sm font-semibold" style={{ color: "var(--s-text)" }}>Izmena podataka naloga</h3>
-      </div>
-
-      <div className="flex items-center gap-3 mb-5 px-1">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-primary-600 bg-primary-100">
-          <User />
+      <div className="flex items-center gap-3 mb-5">
+        <div style={{
+          width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
+          background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.2)",
+          color: "var(--color-primary-300)",
+        }}>
+          <User size={18} />
         </div>
-        <p className="text-xs leading-relaxed" style={{ color: "var(--s-muted)" }}>
-          {isAssistant
-            ? "Ažurirajte ime, prezime ili email adresu Vašeg naloga."
-            : "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga."}
-        </p>
+        <div>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>
+            Izmena podataka naloga
+          </div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
+            {isAssistant
+              ? "Ažurirajte ime, prezime ili email adresu Vašeg naloga."
+              : "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga."}
+          </div>
+        </div>
       </div>
 
       <div className="space-y-3">

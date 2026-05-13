@@ -22,8 +22,8 @@ export const Card: React.FC<CardProps> = ({ children, className = "" }) => (
   <div
     className={className}
     style={{
-      background: "var(--color-ink-300)",
-      border: "1px solid var(--color-border-hi)",
+      background: "var(--color-ink-200)",
+      border: "1px solid var(--color-border)",
       padding: 16,
     }}
   >
@@ -54,13 +54,14 @@ export function AccountSection() {
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="flex items-center justify-between py-3 border-b border-gray-100"
+            className="flex items-center justify-between py-3"
+            style={{ borderBottom: "1px solid var(--color-border)" }}
           >
             <div className="space-y-1.5">
               <Skeleton className="h-3.5 w-24" />
               <Skeleton className="h-4 w-40" />
             </div>
-            <Skeleton className="h-8 w-20 rounded-lg" />
+            <Skeleton className="h-8 w-20" />
           </div>
         ))}
       </div>
