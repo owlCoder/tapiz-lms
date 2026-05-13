@@ -4,7 +4,7 @@ import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useStudents, useMySubjects, useSubjectStudents } from "../../hooks/useQueries";
 import { useDebounce } from "../../hooks/debouncer/useDebounce";
-import { User, Book, Search, ChevronDown, X, Info } from "../../components/icons";
+import { User, Book, Search, X, Info } from "../../components/icons";
 import { StudentPicker } from "../../components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../components/ui/skeleton/StudentsTrendSkeleton";
@@ -85,7 +85,7 @@ export default function StudentTrendPage() {
     setSelectedStudentId(null);
   };
 
-  const subjectOptions = useMemo(() => subjects.map((s) => ({ id: s.id, name: s.name })), [subjects]);
+  const subjectOptions = useMemo(() => subjects.map((s) => ({ id: s.id, name: s.name, academicYear: s.academicYear })), [subjects]);
 
   const isSubjectFilterLoading = selectedSubjectForStudentFilter ? loadingEnrolled : false;
   const studentPickerLoading = loadingStudents || isSubjectFilterLoading;
@@ -118,69 +118,61 @@ export default function StudentTrendPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Left column: student selector */}
             <div className="lg:col-span-1">
-              <div className="rounded-xl border border-primary-100 bg-white shadow-sm sticky top-6 p-4">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-                      <User size={18} className="text-primary-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-semibold text-gray-900">Studenti</h3>
-                      <p className="text-xs text-primary-600 mt-0.5">Odaberite studenta za prikaz aktivnosti</p>
-                    </div>
+              <div className="border border-border bg-ink-200 sticky top-6">
+                {/* Panel header */}
+                <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
+                  <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+                    <User size={16} />
+                  </div>
+                  <div>
+                    <div className="font-display text-sm font-semibold text-txt-1">Studenti</div>
+                    <div className="kicker mt-0.5 text-txt-3">Odaberite studenta za prikaz aktivnosti</div>
                   </div>
                 </div>
-                <p className="text-xs text-gray-400 mb-4">
-                  Filtrirajte po smeru, godini upisa, predmetu ili pretražite
-                </p>
 
-                <div className="space-y-3 mb-4">
-                  <div className="relative">
-                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type="text"
-                      placeholder="Npr: PR 5  ili  PR 5/2025"
-                      className="input-field text-sm w-full pl-9 pr-3"
-                      value={search}
-                      onChange={(e) => handleSearchChange(e.target.value)}
-                    />
-                    {search && (
-                      <button
-                        onClick={resetFilters}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-                        title="Obriši pretragu"
-                      >
-                        <X size={14} />
-                      </button>
-                    )}
-                  </div>
+                <div className="p-4 space-y-3">
+                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretražite</div>
 
-                  <div className="flex gap-2">
-                    <div className="flex-1 relative">
+                  <div className="space-y-2">
+                    <div className="relative">
+                      <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-txt-4" />
+                      <input
+                        type="text"
+                        placeholder="Npr: PR 5  ili  PR 5/2025"
+                        className="w-full pl-8 pr-8 py-1.5 bg-ink-300 border border-border text-xs text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400"
+                        value={search}
+                        onChange={(e) => handleSearchChange(e.target.value)}
+                      />
+                      {search && (
+                        <button
+                          onClick={resetFilters}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2"
+                          title="Obriši pretragu"
+                        >
+                          <X size={13} />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex gap-2">
                       <select
                         value={selectedSmer}
                         onChange={(e) => handleFilterChange(() => setSelectedSmer(e.target.value))}
-                        className="input-field text-sm w-full appearance-none pr-8"
+                        className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                       >
                         <option value="">Svi smerovi</option>
                         {smerOptions.map((s) => (<option key={s} value={s}>{s}</option>))}
                       </select>
-                      <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-                    </div>
-                    <div className="flex-1 relative">
                       <select
                         value={selectedYear}
                         onChange={(e) => handleFilterChange(() => setSelectedYear(e.target.value))}
-                        className="input-field text-sm w-full appearance-none pr-8"
+                        className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                       >
                         <option value="">Sve godine</option>
                         {yearOptions.map((y) => (<option key={y} value={y}>{y}</option>))}
                       </select>
-                      <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                     </div>
-                  </div>
 
-                  <div className="relative">
                     <select
                       value={selectedSubjectForStudentFilter ?? ""}
                       onChange={(e) =>
@@ -188,82 +180,81 @@ export default function StudentTrendPage() {
                           setSelectedSubjectForStudentFilter(e.target.value ? Number(e.target.value) : null)
                         )
                       }
-                      className="input-field w-full appearance-none pr-8"
+                      className="w-full px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                     >
                       <option value="">Svi predmeti</option>
-                      {subjectOptions.map((sub) => (<option key={sub.id} value={sub.id}>{sub.name}</option>))}
+                      {subjectOptions.map((sub) => (<option key={sub.id} value={sub.id}>{sub.name} {sub.academicYear}</option>))}
                     </select>
-                    <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                   </div>
+
+                  {isSubjectFilterLoading && (
+                    <div className="kicker text-txt-4">Učitavanje podataka o predmetu...</div>
+                  )}
+
+                  <StudentPicker
+                    students={visibleStudents}
+                    currentPage={page}
+                    totalPages={displayPages}
+                    totalItems={displayTotal}
+                    pageSize={PAGE_SIZE}
+                    onPageChange={(newPage) => setPage(newPage)}
+                    selectedStudentId={selectedStudentId}
+                    onSelectStudent={setSelectedStudentId}
+                    loading={studentPickerLoading}
+                  />
+
+                  {selectedStudent && (
+                    <div className="border border-border bg-ink-300 p-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="size-9 bg-primary-700 flex items-center justify-center text-white text-sm font-(--font-mono) shrink-0">
+                          {selectedStudent.firstName?.[0]}{selectedStudent.lastName?.[0]}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-display text-sm font-semibold text-txt-1 truncate">
+                            {selectedStudent.firstName} {selectedStudent.lastName}
+                          </div>
+                          <div className="font-(--font-mono) text-[10px] text-primary-300 mt-0.5">
+                            {selectedStudent.smer} {selectedStudent.indexNumber}/{selectedStudent.enrollmentYear}
+                          </div>
+                          <div className="text-txt-4 truncate text-xs">{selectedStudent.email}</div>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center gap-1 kicker text-txt-4">
+                        <Book size={11} />
+                        <span>{subjects.length} predmeta u sistemu</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
-
-                {isSubjectFilterLoading && (
-                  <div className="text-xs text-gray-400 mb-2">Učitavanje podataka o predmetu...</div>
-                )}
-
-                <StudentPicker
-                  students={visibleStudents}
-                  currentPage={page}
-                  totalPages={displayPages}
-                  totalItems={displayTotal}
-                  pageSize={PAGE_SIZE}
-                  onPageChange={(newPage) => setPage(newPage)}
-                  selectedStudentId={selectedStudentId}
-                  onSelectStudent={setSelectedStudentId}
-                  loading={studentPickerLoading}
-                />
-
-                {selectedStudent && (
-                  <div className="mt-4 p-3 rounded-xl bg-primary-50 border border-primary-100">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-primary-700! flex items-center justify-center text-white text-sm font-bold shrink-0">
-                        {selectedStudent.firstName?.[0]}{selectedStudent.lastName?.[0]}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-semibold text-gray-900 text-sm truncate">
-                          {selectedStudent.firstName} {selectedStudent.lastName}
-                        </p>
-                        <p className="text-xs text-primary-700 font-mono">
-                          {selectedStudent.smer} {selectedStudent.indexNumber}/{selectedStudent.enrollmentYear}
-                        </p>
-                        <p className="text-xs text-gray-400 truncate">{selectedStudent.email}</p>
-                      </div>
-                    </div>
-                    <div className="mt-2 flex items-center gap-1 text-xs text-gray-500">
-                      <Book size={11} />
-                      <span>{subjects.length} predmeta u sistemu</span>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
 
             {/* Right column: subject cards */}
             <div className="lg:col-span-2">
               {!selectedStudent && !loadingStudents && (
-                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-16 text-gray-400">
-                  <User size={40} className="mx-auto mb-3 opacity-30" />
-                  <p>Odaberite studenta sa liste</p>
-                  <p className="text-xs mt-1 text-gray-300">Videćete detaljan pregled prisustva po predmetima</p>
+                <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
+                  <User size={36} className="mb-3 opacity-30" />
+                  <p className="text-sm text-txt-3">Odaberite studenta sa liste</p>
+                  <p className="kicker mt-1 text-txt-4">Videćete detaljan pregled prisustva po predmetima</p>
                 </div>
               )}
 
               {selectedStudent && loadingSubjects && (
-                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-12 text-gray-400">
-                  <div className="w-6 h-6 border-2 border-primary-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                  Učitavanje predmeta...
+                <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
+                  <div className="w-5 h-5 border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
+                  <span className="kicker text-txt-4">Učitavanje predmeta...</span>
                 </div>
               )}
 
               {selectedStudent && !loadingSubjects && subjects.length === 0 && (
-                <div className="rounded-xl border border-primary-100 bg-white shadow-sm text-center py-12 text-gray-400">
-                  <Book size={32} className="mx-auto mb-2 opacity-30" />
-                  Nemate nijedan predmet
+                <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
+                  <Book size={28} className="mb-2 opacity-30" />
+                  <span className="text-sm text-txt-3">Nemate nijedan predmet</span>
                 </div>
               )}
 
               {selectedStudent && !loadingSubjects && subjects.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                   {subjects.map((subject) => (
                     <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
                   ))}

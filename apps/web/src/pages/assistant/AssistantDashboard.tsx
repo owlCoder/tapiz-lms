@@ -459,7 +459,7 @@ export default function AssistantDashboard() {
               {greeting(now.getHours())},{" "}
               <span className="text-primary-300 relative inline-block px-0.5 isolate">
                 {profile?.firstName ?? user?.firstName ?? "asistent"}
-                <span className="absolute left-0 right-0 bottom-[-4px] h-1.5 bg-signal-400 -z-10" />
+                <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
               </span>
               <span className="text-signal-400">.</span>
             </h1>
@@ -533,7 +533,7 @@ export default function AssistantDashboard() {
                   to={action.to}
                   className="group flex items-center gap-3.5 p-[18px_20px] bg-ink-200 relative hover:bg-ink-300 transition-colors"
                 >
-                  <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-signal-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="absolute left-0 top-0 bottom-0 w-0.75 bg-signal-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
                     {action.icon}
                   </span>

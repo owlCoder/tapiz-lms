@@ -14,8 +14,8 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
   if (sessionTypes.length === 0) return null;
 
   return (
-    <div className="mb-5">
-      <p className="text-xs font-medium text-gray-700 mb-2">Prisustvo po terminima</p>
+    <div className="mb-4">
+      <div className="kicker text-txt-3 mb-2">Prisustvo po terminima</div>
       <div className="space-y-3">
         {sessionTypes.map((type) => {
           const dots = sessionsByType[type];
@@ -24,19 +24,19 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
           return (
             <div key={type}>
               <div className="flex items-center justify-between mb-1">
-                <p className="text-[10px] text-primary-600">{type}</p>
-                <p className="text-[10px] text-gray-400 font-mono">
+                <span className="kicker text-primary-300">{type}</span>
+                <span className="font-(--font-mono) text-[10px] text-txt-4">
                   {typePresent}/{dots.length} · {typePct}%
-                </p>
+                </span>
               </div>
               <div className="flex flex-wrap gap-1">
                 {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
                   <div key={sessionId}
                     title={`${type} termin ${sessionNumber}: ${wasPresent ? "Prisutan" : "Odsutan"}`}
-                    className={`w-6 h-6 rounded-md text-[10px] font-bold flex items-center justify-center transition-all cursor-default ${
+                    className={`w-6 h-6 font-(--font-mono) text-[10px] flex items-center justify-center cursor-default border ${
                       wasPresent
-                        ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
-                        : "bg-red-100 text-red-600 border border-red-200"
+                        ? "bg-signal-400/10 text-signal-400 border-signal-400/30"
+                        : "bg-warn/10 text-warn border-warn/30"
                     }`}>
                     {sessionNumber}
                   </div>

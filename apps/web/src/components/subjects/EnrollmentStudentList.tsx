@@ -168,10 +168,10 @@ export function EnrolledStudentList({
           <button
             onClick={onBatchUnenroll}
             disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
-            className="flex items-center gap-1 text-xs font-medium text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
           >
             {batchUnenrollLoading
-              ? <Spinner color="border-red-700" />
+              ? <Spinner color="border-warn" />
               : <UserMinus />}
             <span>Ispis&nbsp;prikazanih</span>
           </button>
@@ -212,10 +212,10 @@ export function EnrolledStudentList({
                     <button
                       onClick={() => onUnenroll(ss.student.id)}
                       disabled={enrollLoading === ss.student.id}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                      className="shrink-0 ml-2 inline-flex items-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === ss.student.id
-                        ? <Spinner color="border-red-700" />
+                        ? <Spinner color="border-warn" />
                         : <UserMinus />}
                       <span>Ispiši</span>
                     </button>

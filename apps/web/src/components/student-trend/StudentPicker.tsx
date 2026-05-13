@@ -29,58 +29,51 @@ export function StudentPicker({
   loading,
 }: StudentPickerProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {loading ? (
         <>
           <Skeleton className="h-3 w-32" />
-          <div className="rounded-xl border border-primary-100 overflow-hidden divide-y divide-gray-50">
+          <div className="border border-border overflow-hidden divide-y divide-border">
             <SkeletonTable rows={5} cols={3} />
           </div>
         </>
       ) : (
         <>
-          <div className="text-xs text-gray-400">
+          <div className="kicker text-txt-4">
             Prikazano {students.length} od {totalItems} studenata
           </div>
-          <div className="max-h-80 overflow-y-auto rounded-xl border border-primary-100">
+          <div className="max-h-80 overflow-y-auto border border-border divide-y divide-border">
             {students.map((s) => (
               <button
                 key={s.id}
                 onClick={() => onSelectStudent(s.id)}
-                className={`w-full text-left px-4 py-3 transition-all ${selectedStudentId === s.id
-                  ? "bg-primary-50 border-l-4 border-l-primary-600"
-                  : "hover:bg-gray-50 border-l-4 border-l-transparent"
+                className={`w-full text-left px-3 py-2.5 transition-all border-l-2 ${selectedStudentId === s.id
+                  ? "bg-ink-300 border-l-primary-400"
+                  : "bg-ink-200 border-l-transparent hover:bg-ink-300"
                   }`}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-x-3">
-                    {/* Avatar on the left */}
-                    <UserInitialsAvatar
-                      firstName={s.firstName}
-                      lastName={s.lastName}
-                      size="sm"
-                    />
-
-                    {/* Vertical stack of text next to the avatar */}
-                    <div className="flex flex-col">
-                      <p className="font-medium text-gray-900 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-xs font-semibold text-txt-1 truncate">
                         {s.lastName} {s.firstName}
-                      </p>
-                      <span className="text-xs text-gray-500 font-mono">
+                      </span>
+                      <span className="font-(--font-mono) text-[10px] text-txt-4">
                         {s.smer} {s.indexNumber}/{s.enrollmentYear}
                       </span>
                     </div>
                   </div>
                   {selectedStudentId === s.id && (
-                    <CheckCircle size={16} className="text-primary-600 shrink-0" />
+                    <CheckCircle size={14} className="text-primary-300 shrink-0" />
                   )}
                 </div>
               </button>
             ))}
             {students.length === 0 && (
-              <div className="text-center py-8 text-gray-400">
-                <User size={32} className="mx-auto mb-2 opacity-30" />
-                <p className="text-sm">Nema studenata koji zadovoljavaju filtere</p>
+              <div className="flex flex-col items-center justify-center py-8 text-txt-4">
+                <User size={28} className="mb-2 opacity-30" />
+                <p className="text-xs text-txt-3">Nema studenata koji zadovoljavaju filtere</p>
               </div>
             )}
           </div>

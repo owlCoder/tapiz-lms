@@ -1,6 +1,7 @@
 // Button that marks all students in the current view as present at once.
 import { Plus } from "../../icons";
 import { Button } from "../../ui/forms/Button";
+import { Spinner } from "../../ui/feedback/Spinner";
 import { Tooltip } from "../../ui/Tooltip";
 
 interface BulkAddButtonProps {
@@ -19,9 +20,7 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
         disabled={isLoading}
         className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
       >
-        {isLoading
-          ? <span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" />
-          : <Plus size={16} />}
+        {isLoading ? <Spinner color="border-black" /> : <Plus size={16} />}
         <span>Upis ({count})</span>
       </Button>
     </Tooltip>
