@@ -160,6 +160,13 @@ export class SessionBaseService implements ISessionBaseService {
     return this.sessionRepo.findAllBySubject(subjectId);
   }
 
+  async getSessionsForStudent(studentId: number, subjectId: number): Promise<Result<Session[]>> {
+    const enrolledResult = await this.subjectEnrollmentRepo.findEnrollment(studentId, subjectId);
+    if (!enrolledResult.ok) return enrolledResult;
+    if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.sessionRepo.findAllBySubject(subjectId);
+  }
+
   async deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
