@@ -6,11 +6,8 @@ import { IStudentBaseRepository } from "../../../Domain/repositories/student/ISt
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
-import { Student } from "../../../Domain/models/Student";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { bufferScan, hasPendingOrCommitted, flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
 import { getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 
@@ -20,8 +17,6 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     private enrollmentChecker: IEnrollmentChecker,
     private sessionRepo: ISessionBaseRepository,
     private studentRepo: IStudentBaseRepository,
-    private subjectRepo: ISubjectBaseRepository,
-    private notificationRepo: INotificationBaseRepository,
   ) {}
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
@@ -86,7 +81,6 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
       if (!saveResult.ok) return saveResult;
-      if (subjectId) await this.checkAndNotify(studentId, subjectId, studentResult.value);
       return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: saveResult.value.recordedAt });
     }
 
@@ -135,32 +129,4 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return this.attendanceBaseRepo.deleteById(attendanceId);
   }
 
-  private async checkAndNotify(studentId: number, subjectId: number, student: Student): Promise<void> {
-    try {
-      const subjectResult = await this.subjectRepo.findById(subjectId);
-      if (!subjectResult.ok || !subjectResult.value) return;
-      const subject = subjectResult.value;
-      const totalSessionsResult = await this.sessionRepo.countBySubject(subjectId);
-      if (!totalSessionsResult.ok || totalSessionsResult.value === 0) return;
-      const attendedResult = await this.attendanceBaseRepo.countByStudentAndSubject(studentId, subjectId);
-      if (!attendedResult.ok) return;
-      const maxAbsences = subject.absenceThreshold;
-      const currentAbsences = totalSessionsResult.value - attendedResult.value;
-      const remaining = maxAbsences - currentAbsences;
-      let type: "ABSENCE_WARNING" | "THRESHOLD_EXCEEDED" | null = null;
-      let message = "";
-      if (remaining < 0) {
-        type = "THRESHOLD_EXCEEDED";
-        message = `Prekoračili ste dozvoljeni broj izostanaka na predmetu "${subject.name}". Izostanci: ${currentAbsences} od ${maxAbsences} dozvoljenih.`;
-      } else if (remaining <= 2) {
-        type = "ABSENCE_WARNING";
-        const word = ({ 0: "izostanaka", 1: "izostanak", 2: "izostanka" } as Record<number, string>)[remaining] ?? "izostanka";
-        message = `Pažnja! Na predmetu "${subject.name}" vam je ostalo još ${remaining} dozvoljeni ${word}. Izostanci: ${currentAbsences}/${maxAbsences}.`;
-      }
-      if (!type) return;
-      const existsResult = await this.notificationRepo.existsUnread(studentId, subjectId, type);
-      if (!existsResult.ok || existsResult.value) return;
-      await this.notificationRepo.create(student, subject, type, message);
-    } catch { /* fire-and-forget */ }
-  }
 }

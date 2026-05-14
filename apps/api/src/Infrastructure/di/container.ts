@@ -79,8 +79,7 @@ export function buildContainer(db: Db): AppRouters {
 
   // ── Application: attendance ─────────────────────────────────────────────────
   const attendanceCoreService  = new di.AttendanceBaseService(
-    attendanceBaseRepo, enrollmentChecker, sessionRepo,
-    studentRepo, subjectBaseRepo, notificationRepo,
+    attendanceBaseRepo, enrollmentChecker, sessionRepo, studentRepo,
   );
   const attendanceStatsService = new di.AttendanceStatisticsService(attendanceStatsRepo);
   const attendanceService      = new di.AttendanceServiceFacade(attendanceCoreService, attendanceStatsService);
