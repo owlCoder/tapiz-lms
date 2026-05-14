@@ -24,7 +24,7 @@ export {
   useRemoveAssistant
 } from "./subjects/useSubjectQueries";
 
-export { useSessions, useActiveSessions } from "./sessions/useSessionQueries";
+export { useSessions, useStudentSessions, useActiveSessions } from "./sessions/useSessionQueries";
 
 export {
   useAttendances,

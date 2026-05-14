@@ -13,6 +13,15 @@ export function useSessions(subjectId: number | null) {
   });
 }
 
+export function useStudentSessions(subjectId: number | null) {
+  return useQuery({
+    queryKey: ["sessions", "student", subjectId],
+    queryFn: () => sessionService.getForStudent(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 30 * 1000,
+  });
+}
+
 export function useDeleteSession(subjectId: number | null) {
   const qc = useQueryClient();
   return useMutation({

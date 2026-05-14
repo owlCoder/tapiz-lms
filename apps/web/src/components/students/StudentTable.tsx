@@ -192,7 +192,6 @@ export const StudentTable = memo(function StudentTable({
               {thSort("lastName", "Ime i prezime")}
               <th style={{ ...TH_BASE, cursor: "default" }}>Email</th>
               {thSort("grupa", "Grupa")}
-              <th style={{ ...TH_BASE, cursor: "default" }}>Grupa</th>
               <th style={{ ...TH_BASE, textAlign: "right", cursor: "default" }}>Akcije</th>
             </tr>
           </thead>

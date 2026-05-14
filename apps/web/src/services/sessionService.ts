@@ -12,6 +12,8 @@ export const sessionService = {
     apiClient.post<{ message: string }>("/sessions/invalidate", { sessionId }),
   getAll: (subjectId: number) =>
     apiClient.get<Session[]>(`/sessions?subjectId=${subjectId}`),
+  getForStudent: (subjectId: number) =>
+    apiClient.get<Session[]>(`/sessions/student?subjectId=${subjectId}`),
   getActive: (subjectId: number) =>
     apiClient.get<QRGenerateResponse[]>(`/sessions/active?subjectId=${subjectId}`),
   delete: (sessionId: number) =>
