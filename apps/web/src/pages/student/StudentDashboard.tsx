@@ -1,6 +1,6 @@
 // pages/student/StudentDashboard.tsx
 import { useState, useMemo } from "react";
-import { Bar, Doughnut } from "react-chartjs-2";
+import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
@@ -17,7 +17,6 @@ import { Alert, Check, User } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
-import { StudentAttendanceHeatmap } from "../../components/attendance/AttendanceHeatmap";
 import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
@@ -37,23 +36,19 @@ interface PerTypeData {
   meetsRequirement: boolean;
   streak: number;
   doughnutData: ReturnType<typeof buildChartData>["doughnut"];
-  barData: ReturnType<typeof buildChartData>["bar"];
 }
 
-// ─── Per-type section ─────────────────────────────────────────────────────────
-interface SessionTypeSectionProps {
+// ─── Tab panel content for a single session type ──────────────────────────────
+interface SessionTypePanelProps {
   data: PerTypeData;
   absenceThreshold: number;
-  sectionIndex: number;
 }
 
-function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTypeSectionProps) {
+function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
   const {
-    type, attendances, totalSessions, attended, pct, missing,
-    remainingAbsences, meetsRequirement, streak, doughnutData, barData,
+    attendances, totalSessions, attended, pct, missing,
+    remainingAbsences, meetsRequirement, streak, doughnutData,
   } = data;
-
-  const baseDelay = sectionIndex * 120;
 
   const dotEntries = useMemo(() =>
     [...attendances]
@@ -80,28 +75,14 @@ function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTyp
   );
 
   return (
-    <div className="space-y-4">
-      {/* Section header band */}
-      <div
-        className="border border-border bg-ink-200 px-4 py-2.5 flex items-center justify-between gap-3"
-        style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${baseDelay}ms` }}
-      >
-        <div className="flex items-center gap-3">
-          <TypeBadge type={type} />
-          <span className="font-mono text-[10px] tracking-widest uppercase text-txt-4">
-            {attended}/{totalSessions} termina
-          </span>
-        </div>
-        <ThresholdBadge />
-      </div>
-
+    <div className="space-y-4 pt-4">
       {/* KPI row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {statCards.map((k, i) => (
           <div
             key={k.label}
             className="border border-border bg-ink-200 text-center py-5 hover:border-border-hi hover:bg-ink-300 transition-colors"
-            style={{ animation: "var(--animate-count-up)", animationDelay: `${baseDelay + i * 60 + 60}ms` }}
+            style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
             <p className="font-mono text-[10px] mt-1.5 uppercase tracking-widest text-txt-3">{k.label}</p>
@@ -110,12 +91,12 @@ function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTyp
         ))}
       </div>
 
-      {/* 2-col row: RadialProgress card + Heatmap */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* 2-col row: Prisustvo card + Doughnut */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Prisustvo card */}
         <div
           className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${baseDelay + 180}ms` }}
+          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
         >
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prisustvo</span>
@@ -151,60 +132,10 @@ function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTyp
           </div>
         </div>
 
-        {/* Heatmap card */}
-        <div
-          className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${baseDelay + 220}ms` }}
-        >
-          <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Aktivnost po danu</span>
-          </div>
-          <div className="p-4">
-            <StudentAttendanceHeatmap
-              attendances={attendances}
-              totalSessions={totalSessions}
-              sessionTypeFilter={type}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* 3-col row: Bar chart + Doughnut + Dot grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Bar chart */}
-        <div
-          className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-slide-in-left)", animationDelay: `${baseDelay + 260}ms` }}
-        >
-          <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prisustvo po terminu</span>
-          </div>
-          <div className="p-4 w-full overflow-x-auto">
-            <div style={{ minWidth: `${Math.max(totalSessions * 36, 200)}px`, minHeight: "160px" }}>
-              <Bar
-                data={barData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: true,
-                  plugins: { legend: { display: false } },
-                  scales: {
-                    y: { display: false, min: 0, max: 1 },
-                    x: {
-                      grid: { display: false },
-                      ticks: { font: { size: 11 }, color: getCssVar("--color-txt-4") },
-                      border: { color: getCssVar("--color-border-hi") },
-                    },
-                  },
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
         {/* Doughnut chart */}
         <div
           className="border border-border bg-ink-200 flex flex-col"
-          style={{ animation: "var(--animate-fade-in)", animationDelay: `${baseDelay + 260}ms` }}
+          style={{ animation: "var(--animate-fade-in)", animationDelay: "100ms" }}
         >
           <div className="border-b border-border px-4 py-2.5">
             <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prisutan / Izostao</span>
@@ -228,43 +159,43 @@ function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTyp
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Dot grid */}
-        <div
-          className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-slide-in-right)", animationDelay: `${baseDelay + 260}ms` }}
-        >
-          <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Evidentirani termini</span>
-            {attended > 0 && (
-              <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
-                {attended}
-              </span>
-            )}
-          </div>
-          <div className="p-4">
-            {dotEntries.length === 0 ? (
-              <p className="text-sm text-center py-4 text-txt-4">
-                Nemate evidentiranih prisustva za ovaj tip nastave.
-              </p>
-            ) : (
-              <div className="flex flex-wrap gap-1">
-                {dotEntries.map(e => (
-                  <div
-                    key={e.id}
-                    title={
-                      new Date(e.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })
-                      + " "
-                      + new Date(e.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })
-                    }
-                    className="w-7 h-7 font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
-                  >
-                    {e.sessionNumber}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+      {/* Dot grid */}
+      <div
+        className="border border-border bg-ink-200"
+        style={{ animation: "var(--animate-fade-in-up)", animationDelay: "140ms" }}
+      >
+        <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
+          <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Evidentirani termini</span>
+          {attended > 0 && (
+            <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
+              {attended}
+            </span>
+          )}
+        </div>
+        <div className="p-4">
+          {dotEntries.length === 0 ? (
+            <p className="text-sm text-center py-4 text-txt-4">
+              Nemate evidentiranih prisustva za ovaj tip nastave.
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-1">
+              {dotEntries.map(e => (
+                <div
+                  key={e.id}
+                  title={
+                    new Date(e.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })
+                    + " "
+                    + new Date(e.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })
+                  }
+                  className="w-7 h-7 font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
+                >
+                  {e.sessionNumber}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -275,6 +206,7 @@ function SessionTypeSection({ data, absenceThreshold, sectionIndex }: SessionTyp
 export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [activeTab, setActiveTab] = useState<SessionType | null>(null);
   const [now] = useState(new Date());
 
   const { data: profile } = useStudentMe();
@@ -295,7 +227,6 @@ export default function StudentDashboard() {
   }, [allSessions]);
 
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
-
   const p700 = useMemo(() => getPrimaryColor(700), []);
 
   const perTypeDataList = useMemo<PerTypeData[]>(() =>
@@ -306,14 +237,27 @@ export default function StudentDashboard() {
         const totalSessions = totalSessionsByType[type] ?? 0;
         const { attended, pct, missing, remainingAbsences, meetsRequirement, streak } =
           computeStats(attendances, totalSessions, selectedSubject, type);
-        const { doughnut: doughnutData, bar: barData } =
-          buildChartData(attendances, totalSessions, p700);
+        const { doughnut: doughnutData } = buildChartData(attendances, totalSessions, p700);
         return { type, attendances, totalSessions, attended, pct, missing,
-                 remainingAbsences, meetsRequirement, streak, doughnutData, barData };
+                 remainingAbsences, meetsRequirement, streak, doughnutData };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700],
   );
+
+  // Reset active tab when subject changes, or auto-select first available
+  const resolvedTab = useMemo(() => {
+    if (perTypeDataList.length === 0) return null;
+    if (activeTab && availableSessionTypes.has(activeTab)) return activeTab;
+    return perTypeDataList[0].type;
+  }, [perTypeDataList, activeTab, availableSessionTypes]);
+
+  const activeData = perTypeDataList.find(d => d.type === resolvedTab) ?? null;
+
+  const handleSubjectChange = (id: number) => {
+    setSubjectId(id);
+    setActiveTab(null);
+  };
 
   const dateStr = now.toLocaleDateString("sr-Latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
@@ -337,7 +281,7 @@ export default function StudentDashboard() {
           <div className="px-4 py-3">
             <SubjectSelector
               value={subjectId}
-              onChange={setSubjectId}
+              onChange={handleSubjectChange}
               onSubjectChange={setSelectedSubject}
               role="student"
               className="w-full"
@@ -347,63 +291,91 @@ export default function StudentDashboard() {
 
         {/* Loading skeleton */}
         {loading && (
-          <div className="space-y-8" style={{ animation: "var(--animate-fade-in-up)" }}>
-            {[0, 1].map(s => (
-              <div key={s} className="space-y-4">
-                {/* Header band skeleton */}
-                <div className="border border-border bg-ink-200 px-4 py-2.5 flex items-center justify-between">
-                  <Skeleton className="h-4 w-36" />
-                  <Skeleton className="h-4 w-24" />
-                </div>
-                {/* KPI row skeleton */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 60} />)}
-                </div>
-                {/* Chart row skeleton */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="border border-border bg-ink-200 flex flex-col sm:flex-row gap-6 items-center py-8 px-6">
-                    <Skeleton className="h-28 w-28 rounded-full shrink-0" />
-                    <div className="flex-1 space-y-2 w-full">
-                      <Skeleton className="h-3 w-3/4" />
-                      <Skeleton className="h-2 w-full" />
-                      <Skeleton className="h-2 w-1/2" />
-                    </div>
-                  </div>
-                  <div className="border border-border bg-ink-200 p-5">
-                    <Skeleton className="h-4 w-32 mb-4" />
-                    <div className="flex flex-wrap gap-1.5">
-                      {Array.from({ length: 8 }).map((_, i) => (
-                        <div key={i} className="skeleton w-7 h-7 rounded-md" />
-                      ))}
-                    </div>
-                  </div>
+          <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+            {/* Tab bar skeleton */}
+            <div className="border border-border bg-ink-200 px-4 py-2.5 flex gap-2">
+              <Skeleton className="h-7 w-28" />
+              <Skeleton className="h-7 w-28" />
+              <Skeleton className="h-7 w-28" />
+            </div>
+            {/* KPI row skeleton */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 60} />)}
+            </div>
+            {/* 2-col skeleton */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="border border-border bg-ink-200 flex flex-col sm:flex-row gap-6 items-center py-8 px-6">
+                <Skeleton className="h-28 w-28 rounded-full shrink-0" />
+                <div className="flex-1 space-y-2 w-full">
+                  <Skeleton className="h-3 w-3/4" />
+                  <Skeleton className="h-2 w-full" />
+                  <Skeleton className="h-2 w-1/2" />
                 </div>
               </div>
-            ))}
+              <div className="border border-border bg-ink-200 p-5 flex items-center justify-center">
+                <Skeleton className="h-36 w-36 rounded-full" />
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Per-type sections */}
+        {/* Tabs + panel */}
         {!loading && subjectId && (
           <>
-            {perTypeDataList.length === 0 && (
+            {perTypeDataList.length === 0 ? (
               <div className="border border-border bg-ink-200 px-4 py-8 text-center">
                 <p className="font-mono text-[11px] text-txt-4 uppercase tracking-widest">
                   Nema termina za ovaj predmet.
                 </p>
               </div>
-            )}
+            ) : (
+              <div
+                className="border border-border bg-ink-200"
+                style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}
+              >
+                {/* Tab bar — 2-col grid on mobile, single row on sm+ */}
+                <div className="border-b border-border grid grid-cols-2 sm:flex">
+                  {perTypeDataList.map((d, i) => {
+                    const isActive = d.type === resolvedTab;
+                    const hasWarning = !d.meetsRequirement;
+                    const isOddLast = perTypeDataList.length % 2 !== 0 && i === perTypeDataList.length - 1;
+                    return (
+                      <button
+                        key={d.type}
+                        onClick={() => setActiveTab(d.type)}
+                        className={`
+                          flex items-center gap-2 px-3 py-3 font-mono text-[11px] tracking-wide
+                          border-b-2 transition-colors sm:shrink-0 sm:whitespace-nowrap
+                          ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
+                          ${isActive
+                            ? "border-primary-400 text-txt-1 bg-ink-300"
+                            : "border-transparent text-txt-3 hover:text-txt-2 hover:bg-ink-300"
+                          }
+                        `}
+                      >
+                        <TypeBadge type={d.type} />
+                        <span className="text-txt-4 font-mono text-[10px] ml-auto shrink-0">{d.attended}/{d.totalSessions}</span>
+                        {hasWarning
+                          ? <Alert size={11} className="text-warn shrink-0" />
+                          : <Check size={11} className="text-good shrink-0" />
+                        }
+                      </button>
+                    );
+                  })}
+                </div>
 
-            {perTypeDataList.map((typeData, i) => (
-              <div key={typeData.type}>
-                {i > 0 && <hr className="border-border my-2" />}
-                <SessionTypeSection
-                  data={typeData}
-                  absenceThreshold={absenceThreshold}
-                  sectionIndex={i}
-                />
+                {/* Active tab panel */}
+                <div className="px-4 pb-4">
+                  {activeData && (
+                    <SessionTypePanel
+                      key={activeData.type}
+                      data={activeData}
+                      absenceThreshold={absenceThreshold}
+                    />
+                  )}
+                </div>
               </div>
-            ))}
+            )}
           </>
         )}
       </div>
