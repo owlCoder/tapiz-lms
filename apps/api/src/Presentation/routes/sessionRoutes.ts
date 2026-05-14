@@ -48,6 +48,20 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/student", authenticate, authorize("student"), async (c) => {
+    const subjectId = intQuery(c.req.query("subjectId"));
+    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const result = await svc.getSessionsForStudent(c.get("user").sub, subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value.map(s => ({
+      id: s.id,
+      sessionNumber: s.sessionNumber,
+      sessionType: s.sessionType,
+      isActive: s.isActive,
+      createdAt: s.createdAt,
+    })));
+  });
+
   r.get("/", authenticate, authorize("assistant"), async (c) => {
     const subjectId = intQuery(c.req.query("subjectId"));
     if (!subjectId) return sendError(c, "subjectId je obavezan", 400);

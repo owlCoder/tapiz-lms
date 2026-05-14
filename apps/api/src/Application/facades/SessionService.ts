@@ -20,6 +20,10 @@ export class SessionServiceFacade implements ISessionService {
     return this.baseService.getAllBySubject(assistantId, subjectId);
   }
 
+  getSessionsForStudent(studentId: number, subjectId: number): Promise<Result<Session[]>> {
+    return this.baseService.getSessionsForStudent(studentId, subjectId);
+  }
+
   getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
     return this.baseService.getActiveBySubject(assistantId, subjectId);
   }
