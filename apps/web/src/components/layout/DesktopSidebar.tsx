@@ -28,19 +28,15 @@ interface DesktopSidebarProps {
   onLogout: () => void;
 }
 
-// Map nav labels to 2-digit codes
-const NAV_CODES: Record<string, string> = {
-  "/assistant": "01",
-  "/assistant/qr": "02",
-  "/assistant/analytics": "03",
-  "/assistant/scores": "04",
-  "/assistant/calendar": "05",
-  "/assistant/students": "06",
-  "/dashboard": "01",
-  "/dashboard/scores": "02",
-  "/dashboard/calendar": "03",
-  "/dashboard/profile": "04",
-};
+function buildNavCodes(navItems: NavItem[]): Record<string, string> {
+  const codes: Record<string, string> = {};
+  let counter = 1;
+  for (const item of navItems) {
+    codes[item.to] = String(counter).padStart(2, "0");
+    counter++;
+  }
+  return codes;
+}
 
 export function DesktopSidebar({
   user,
@@ -58,6 +54,7 @@ export function DesktopSidebar({
 }: DesktopSidebarProps) {
   const location = useLocation();
   const { theme, setTheme } = useTheme();
+  const navCodes = buildNavCodes(navItems);
 
   return (
     <>
@@ -102,10 +99,9 @@ export function DesktopSidebar({
 
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto py-1.5">
-          {navItems.map((item, idx) => {
+          {navItems.map((item) => {
             const active = location.pathname === item.to;
-            const code =
-              NAV_CODES[item.to] ?? String(idx + 1).padStart(2, "0");
+            const code = navCodes[item.to];
 
             return (
               <Fragment key={item.to}>
