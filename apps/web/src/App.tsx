@@ -34,7 +34,6 @@ const SessionComparisonPage  = lazy(() => import("./pages/assistant/SessionCompa
 const StudentTrendPage      = lazy(() => import("./pages/assistant/StudentTrendPage"));
 const PostsPage             = lazy(() => import("./pages/assistant/PostsPage"));
 
-const StudentPostsPage = lazy(() => import("./pages/student/StudentPostsPage"));
 const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
 const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
 
@@ -88,7 +87,6 @@ export default function App() {
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
           <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
           <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
-          <Route path="/dashboard/posts"   element={<ProtectedRoute requiredRole="student"><StudentPostsPage /></ProtectedRoute>} />
 
           <Route path="/assistant"                    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
           <Route path="/assistant/students"           element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />

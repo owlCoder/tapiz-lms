@@ -7,8 +7,6 @@ export const STUDENT_NAV: NavItem[] = [
 
   { label: "Kalendar", to: "/dashboard/calendar", icon: Icons.calendarAlt, sectionHeader: "Nastava", sectionKey: "nastava", sectionIcon: SectionIcons.nastavaS },
   { label: "Moji poeni", to: "/dashboard/grades", icon: Icons.grades },
-  { label: "Objave", to: "/dashboard/posts", icon: Icons.clipboard },
-
   { label: "Skeniraj QR", to: "/dashboard/scan", icon: Icons.scan, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencijaS },
 ];
 
