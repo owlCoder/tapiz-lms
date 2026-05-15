@@ -2,7 +2,7 @@ import { Result, Ok, Err } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Post } from "../../../Domain/models/Post";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
-import type { PostSummaryDto } from "../../../Domain/dto/posts/PostSummaryDto";
+import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
@@ -10,8 +10,8 @@ import type { IPostRepository } from "../../../Domain/repositories/post/IPostRep
 export class PostBaseService {
   constructor(private readonly postRepo: IPostRepository) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean): Promise<Result<PostSummaryDto[]>> {
-    return this.postRepo.findBySubject(subjectId, publishedOnly);
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
+    return this.postRepo.findBySubject(subjectId, publishedOnly, page, limit);
   }
 
   async getById(id: number): Promise<Result<PostDetailDto>> {

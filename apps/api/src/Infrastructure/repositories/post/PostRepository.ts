@@ -1,8 +1,8 @@
-import { eq, and, desc, sql } from "drizzle-orm";
+import { eq, and, desc, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { posts, postAttachments } from "../../db/schema";
 import { Post } from "../../../Domain/models/Post";
-import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
+import type { IPostRepository, PostPage } from "../../../Domain/repositories/post/IPostRepository";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
 import type { PostSummaryDto } from "../../../Domain/dto/posts/PostSummaryDto";
 import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachmentDto";
@@ -18,11 +18,16 @@ function rowToPost(row: typeof posts.$inferSelect): Post {
 export class PostRepository implements IPostRepository {
   constructor(private readonly db: Db) {}
 
-  async findBySubject(subjectId: number, publishedOnly: boolean): Promise<Result<PostSummaryDto[]>> {
+  async findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
     try {
       const condition = publishedOnly
         ? and(eq(posts.subject_id, subjectId), eq(posts.isPublished, true))
         : eq(posts.subject_id, subjectId);
+
+      const [{ total }] = await this.db
+        .select({ total: count() })
+        .from(posts)
+        .where(condition);
 
       const rows = await this.db
         .select({
@@ -37,9 +42,11 @@ export class PostRepository implements IPostRepository {
         })
         .from(posts)
         .where(condition)
-        .orderBy(desc(posts.createdAt));
+        .orderBy(desc(posts.createdAt))
+        .limit(limit)
+        .offset((page - 1) * limit);
 
-      return Ok(rows);
+      return Ok({ data: rows, total, totalPages: Math.ceil(total / limit), page });
     } catch {
       return Err("Greška pri učitavanju objava", StatusByCode[ErrorCode.INTERNAL]);
     }

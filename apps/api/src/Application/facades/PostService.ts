@@ -2,7 +2,7 @@ import type { Result } from "../../core/Result";
 import type { Post } from "../../Domain/models/Post";
 import type { PostAttachment } from "../../Domain/models/PostAttachment";
 import type { PostDetailDto } from "../../Domain/dto/posts/PostDetailDto";
-import type { PostSummaryDto } from "../../Domain/dto/posts/PostSummaryDto";
+import type { PostPage } from "../../Domain/repositories/post/IPostRepository";
 import type { CreatePostDto } from "../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../Domain/dto/posts/UpdatePostDto";
 import type { IPostService } from "../../Domain/services/facades/IPostService";
@@ -15,8 +15,8 @@ export class PostServiceFacade implements IPostService {
     private readonly attachment: PostAttachmentService,
   ) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean): Promise<Result<PostSummaryDto[]>> {
-    return this.base.getBySubject(subjectId, publishedOnly);
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
+    return this.base.getBySubject(subjectId, publishedOnly, page, limit);
   }
 
   getById(id: number): Promise<Result<PostDetailDto>> {

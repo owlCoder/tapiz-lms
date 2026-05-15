@@ -7,7 +7,7 @@ import { intParam } from "../middleware/params";
 export function createPostRouter(postService: IPostService): Hono {
   const r = new Hono();
 
-  // ── GET /subject/:subjectId — list posts for a subject ──────────────────────
+  // ── GET /subject/:subjectId — list posts for a subject (paginated) ──────────
   // Assistants see all posts; students see only published ones
   r.get("/subject/:subjectId", authenticate, async (c) => {
     const subjectId    = intParam(c.req.param("subjectId"));
@@ -16,7 +16,10 @@ export function createPostRouter(postService: IPostService): Hono {
 
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 
-    const result = await postService.getBySubject(subjectId, publishedOnly);
+    const page  = Math.max(1, parseInt(c.req.query("page")  ?? "1",  10) || 1);
+    const limit = Math.min(50, Math.max(1, parseInt(c.req.query("limit") ?? "10", 10) || 10));
+
+    const result = await postService.getBySubject(subjectId, publishedOnly, page, limit);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
