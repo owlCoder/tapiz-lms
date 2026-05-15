@@ -19,7 +19,7 @@ type Variant =
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
 interface ButtonProps {
-  children: ReactNode;
+  children?: ReactNode;
   onClick?: (e: React.MouseEvent) => void;
   disabled?: boolean;
   loading?: boolean;

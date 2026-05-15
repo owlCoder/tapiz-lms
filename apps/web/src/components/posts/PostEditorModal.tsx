@@ -36,21 +36,31 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
   const [title, setTitle]             = useState(post?.title ?? "");
   const [content, setContent]         = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
+
+  // Existing attachments (edit mode)
   const [attachments, setAttachments] = useState<PostAttachmentDto[]>(post?.attachments ?? []);
-  const [uploadingFile, setUploadingFile] = useState(false);
   const [deletingId, setDeletingId]   = useState<number | null>(null);
-  const [error, setError]             = useState<string | null>(null);
+
+  // Pending files queued before save (create mode) or uploaded immediately (edit mode)
+  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
+  const [uploadingFile, setUploadingFile] = useState(false);
+
+  const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      if (!title.trim())   throw new Error("Naslov je obavezan");
+      if (!title.trim()) throw new Error("Naslov je obavezan");
       if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
 
       if (isEdit) {
         await postService.update(post.id, { title, content, isPublished });
       } else {
-        await postService.create(subjectId, { title, content, isPublished });
+        const res = await postService.create(subjectId, { title, content, isPublished });
+        const newPostId = res.data.id;
+        for (const file of pendingFiles) {
+          await postService.uploadAttachment(newPostId, file);
+        }
       }
     },
     onSuccess: () => {
@@ -61,25 +71,31 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
     onError: (e: Error) => setError(e.message),
   });
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !isEdit) return;
+    if (!file) return;
+    if (fileInputRef.current) fileInputRef.current.value = "";
+
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       setError("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT");
-      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
-    setUploadingFile(true);
-    setError(null);
-    try {
-      const res = await postService.uploadAttachment(post.id, file);
-      setAttachments(prev => [...prev, res.data]);
-      qc.invalidateQueries({ queryKey: qk.post(post.id) });
-    } catch {
-      setError("Greška pri upload-u fajla");
-    } finally {
-      setUploadingFile(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+
+    if (isEdit) {
+      setUploadingFile(true);
+      setError(null);
+      try {
+        const res = await postService.uploadAttachment(post.id, file);
+        setAttachments(prev => [...prev, res.data]);
+        qc.invalidateQueries({ queryKey: qk.post(post.id) });
+      } catch {
+        setError("Greška pri upload-u fajla");
+      } finally {
+        setUploadingFile(false);
+      }
+    } else {
+      setError(null);
+      setPendingFiles(prev => [...prev, file]);
     }
   };
 
@@ -105,6 +121,12 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
       setError("Greška pri preuzimanju fajla");
     }
   };
+
+  const removePendingFile = (index: number) => {
+    setPendingFiles(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const hasAttachments = isEdit ? attachments.length > 0 : pendingFiles.length > 0;
 
   return (
     <BaseModal
@@ -147,31 +169,32 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
           <PostEditor content={content} onChange={setContent} />
         </div>
 
-        {/* Attachments (only for existing posts) */}
-        {isEdit && (
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-                Priloženi fajlovi
-              </label>
-              <Button
-                variant="muted-primary"
-                size="xs"
-                icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
-                loading={uploadingFile}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                {uploadingFile ? "Slanje..." : "Dodaj fajl"}
-              </Button>
-            </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept={ALLOWED_ACCEPT}
-              className="hidden"
-              onChange={handleFileUpload}
-            />
-            {attachments.length > 0 ? (
+        {/* Attachments */}
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+              Priloženi fajlovi
+            </label>
+            <Button
+              variant="muted-primary"
+              size="xs"
+              icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
+              loading={uploadingFile}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {uploadingFile ? "Slanje..." : "Dodaj fajl"}
+            </Button>
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={ALLOWED_ACCEPT}
+            className="hidden"
+            onChange={handleFileSelect}
+          />
+
+          {isEdit ? (
+            hasAttachments ? (
               <PostAttachmentList
                 attachments={attachments}
                 onDownload={handleDownload}
@@ -180,15 +203,39 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
               />
             ) : (
               <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
-            )}
-          </div>
-        )}
-
-        {!isEdit && (
-          <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
-            Fajlove možete dodati nakon kreiranja objave.
-          </p>
-        )}
+            )
+          ) : (
+            pendingFiles.length > 0 ? (
+              <div className="flex flex-col gap-1">
+                {pendingFiles.map((file, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center justify-between px-2.5 py-1.5 text-xs"
+                    style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Icon.FileText size={12} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+                      <span className="truncate" style={{ color: "var(--color-txt-2)" }}>{file.name}</span>
+                      <span style={{ color: "var(--color-txt-4)", whiteSpace: "nowrap" }}>
+                        {(file.size / 1024).toFixed(0)} KB
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removePendingFile(i)}
+                      style={{ color: "var(--color-txt-4)" }}
+                      className="ml-2 shrink-0 hover:text-(--color-danger)"
+                    >
+                      <Icon.X size={12} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+            )
+          )}
+        </div>
 
         {/* Publish toggle */}
         <label className="flex items-center gap-2.5 cursor-pointer select-none">
@@ -222,12 +269,13 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onClose}>
             Odustani
           </Button>
           <Button
             variant="primary"
             size="sm"
+            icon={<Icon.Check size={13} />}
             loading={saveMutation.isPending}
             onClick={() => { setError(null); saveMutation.mutate(); }}
           >

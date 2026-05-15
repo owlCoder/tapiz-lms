@@ -35,7 +35,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
 
   return (
     <div
-      className="flex flex-col gap-0"
+      className="flex flex-col"
       style={{
         background: "var(--color-ink-200)",
         border: "1px solid var(--color-border-hi)",
@@ -43,7 +43,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
       }}
     >
       {/* Top accent */}
-      <div style={{ height: 2, background: "rgba(94,231,255,0.25)" }} />
+      <div style={{ height: 2, background: post.isPublished ? "rgba(77,214,163,0.35)" : "rgba(94,231,255,0.18)" }} />
 
       <div className="flex flex-col gap-3 p-4">
         {/* Title row */}
@@ -56,7 +56,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="font-semibold text-sm" style={{ color: "var(--color-txt-1)" }}>
+              <p className="font-semibold text-sm truncate" style={{ color: "var(--color-txt-1)" }}>
                 {post.title}
               </p>
               <span
@@ -84,7 +84,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         {/* Content preview */}
         {post.contentPreview && (
           <p
-            className="text-xs leading-relaxed"
+            className="text-xs leading-relaxed line-clamp-3"
             style={{ color: "var(--color-txt-3)", paddingLeft: "2.25rem" }}
           >
             {post.contentPreview}
@@ -100,41 +100,33 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
             />
           </div>
         )}
+      </div>
 
-        {/* Read more / actions */}
-        <div
-          className="flex items-center justify-between pt-2"
-          style={{ borderTop: "1px solid var(--color-border)", paddingLeft: "2.25rem" }}
-        >
-          <button
-            type="button"
-            className="text-xs flex items-center gap-1 transition-colors"
-            style={{ color: "var(--color-primary-300)" }}
-            onClick={onView}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--color-txt-1)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
-          >
-            Čitaj više
-            <Icon.ChevronRight size={11} />
-          </button>
+      {/* Footer */}
+      <div
+        className="flex items-center justify-between px-4 py-2"
+        style={{ borderTop: "1px solid var(--color-border)" }}
+      >
+        <Button variant="ghost" size="xs" iconRight={<Icon.ChevronRight size={11} />} onClick={onView}>
+          Čitaj više
+        </Button>
 
-          {isAssistant && (
-            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
-              <Button variant="secondary" size="xs" icon={<Icon.Edit size={11} />} onClick={onEdit}>
-                Izmeni
-              </Button>
-              <Button
-                variant={post.isPublished ? "outline-secondary" : "success"}
-                size="xs"
-                icon={post.isPublished ? <Icon.EyeOff size={11} /> : <Icon.Eye size={11} />}
-                onClick={onTogglePublish}
-              >
-                {post.isPublished ? "Nacrt" : "Objavi"}
-              </Button>
-              <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete} />
-            </div>
-          )}
-        </div>
+        {isAssistant && (
+          <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+            <Button variant="secondary" size="xs" icon={<Icon.Edit size={11} />} onClick={onEdit}>
+              Izmeni
+            </Button>
+            <Button
+              variant={post.isPublished ? "outline-secondary" : "success"}
+              size="xs"
+              icon={post.isPublished ? <Icon.EyeOff size={11} /> : <Icon.Eye size={11} />}
+              onClick={onTogglePublish}
+            >
+              {post.isPublished ? "Nacrt" : "Objavi"}
+            </Button>
+            <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete} />
+          </div>
+        )}
       </div>
     </div>
   );

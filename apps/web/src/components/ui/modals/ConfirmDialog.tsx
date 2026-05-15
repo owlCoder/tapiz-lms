@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../forms/Button";
-import { X } from "../../icons";
+import { X, Check, Trash } from "../../icons";
 
 interface ConfirmDialogProps {
   title: string;
@@ -73,6 +73,7 @@ export function ConfirmDialog({
             <Button
               variant={danger ? "danger" : "primary"}
               size="sm"
+              icon={danger ? <Trash size={13} /> : <Check size={13} />}
               onClick={onConfirm}
               loading={loading}
             >
