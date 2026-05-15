@@ -3,18 +3,11 @@ import { Button } from "../ui/forms/Button";
 import { Edit, Plus } from "../icons/ActionIcons";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../utils/academicYear";
 import { smerStyle } from "../../config/smerConfig";
+import { SMERS } from "../../utils/register";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
-const SMER_OPTIONS = [
-  { value: "", label: "Svi smerovi" },
-  { value: "PR",  label: "PR — Programiranje" },
-  { value: "SI",  label: "SI — Softversko inženjerstvo" },
-  { value: "IE",  label: "IE — Informacione tehnologije" },
-  { value: "RT",  label: "RT — Računarske tehnike" },
-  { value: "EE",  label: "EE — Elektronika" },
-  { value: "RN",  label: "RN — Računarske mreže" },
-];
+const SMER_OPTIONS = SMERS.map((s) => ({ value: s, label: s }));
 
 interface Props {
   mode: "create" | "edit";
@@ -34,7 +27,7 @@ interface Props {
 }
 
 export function SubjectForm({
-  mode, name, code, academicYear, absenceThreshold, smer = "", loading,
+  mode, name, code, academicYear, absenceThreshold, smer = "PR", loading,
   onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onSmerChange,
   onSubmit, onCancel,
 }: Props) {
@@ -53,66 +46,62 @@ export function SubjectForm({
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-3">
+      <div className="space-y-3">
+        {/* Naziv — pun red */}
         <div>
           <label className="label">Naziv predmeta</label>
-          <input className="input-field" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
+          <input className="input-field w-full" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
-        <div>
-          <label className="label">Šifra predmeta</label>
-          <input className="input-field" placeholder="npr. ODP" value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
-        </div>
-        <div>
-          <label className="label">Akademska godina</label>
-          <select className="input-field" value={academicYear || currentYear} onChange={(e) => onAcademicYearChange(e.target.value)}>
-            {YEAR_OPTIONS.map((y) => (
-              <option key={y} value={y}>{y}{y === currentYear ? " (trenutna)" : ""}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="label">Maks. broj izostanaka<span className="ml-1 text-gray-400 font-normal">— dozvoljeni</span></label>
-          <input className="input-field" type="number" min={0} max={999} step={1} placeholder="npr. 5"
-            value={absenceThreshold} onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))} />
-        </div>
-        {mode === "create" && (
-          <div className="sm:col-span-2">
-            <label className="label">
-              Smer
-              <span className="ml-1 text-gray-400 font-normal">— ostavite prazno za sve smerove</span>
-            </label>
-            <div className="flex items-center gap-2">
-              <select
-                className="input-field flex-1"
-                value={smer}
-                onChange={(e) => onSmerChange?.(e.target.value)}
-              >
-                {SMER_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-              {smerBadge && (
-                <span className={`shrink-0 px-2 py-1 rounded-lg text-xs font-semibold ${smerBadge.bg} ${smerBadge.text}`}>
-                  {smer}
-                </span>
-              )}
-            </div>
+
+        {/* Ostali atributi — 4 kolone na većim ekranima */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label className="label">Šifra predmeta</label>
+            <input className="input-field w-full" placeholder="npr. ODP" value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
           </div>
-        )}
-        {mode === "edit" && (
-          <div className="sm:col-span-2 flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200">
-            <span className="text-xs text-gray-500">Smer:</span>
-            {smer ? (
-              <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
+          <div>
+            <label className="label">Akademska godina</label>
+            <select className="input-field w-full" value={academicYear || currentYear} onChange={(e) => onAcademicYearChange(e.target.value)}>
+              {YEAR_OPTIONS.map((y) => (
+                <option key={y} value={y}>{y}{y === currentYear ? " (trenutna)" : ""}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="label">Maks. broj izostanaka</label>
+            <input className="input-field w-full" type="number" min={0} max={999} step={1} placeholder="npr. 5"
+              value={absenceThreshold} onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))} />
+          </div>
+          <div>
+            <label className="label">Smer</label>
+            {mode === "create" ? (
+              <div className="flex items-center gap-2">
+                <select
+                  className="input-field w-full"
+                  value={smer}
+                  onChange={(e) => onSmerChange?.(e.target.value)}
+                >
+                  {SMER_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
+                </select>
+                {smerBadge && (
+                  <span className={`shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge.bg} ${smerBadge.text}`}>
+                    {smer}
+                  </span>
+                )}
+              </div>
             ) : (
-              <span className="text-xs text-gray-400 italic">svi smerovi</span>
+              <div className="flex items-center gap-2 px-3 h-9.5 rounded-lg bg-gray-50 border border-gray-200">
+                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
+                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguće menjati</span>
+              </div>
             )}
-            <span className="ml-auto text-xs text-gray-400">nije moguće menjati</span>
           </div>
-        )}
+        </div>
       </div>
 
-      <div className="flex gap-2 mt-3">
+      <div className="flex gap-2 mt-4">
         <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
           {mode === "edit" ? "Čuvanje izmena" : "Potvrdi"}
         </Button>

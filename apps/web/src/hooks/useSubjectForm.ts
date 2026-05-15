@@ -30,19 +30,19 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formCode, setFormCode]               = useState("");
   const [formAcademicYear, setFormAcademicYear] = useState(DEFAULT_YEAR);
   const [formThreshold, setFormThreshold]     = useState(30);
-  const [formSmer, setFormSmer]               = useState("");
+  const [formSmer, setFormSmer]               = useState("PR");
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
 
   const cancelForm = () => {
     setShowCreateForm(false); setEditingSubject(null);
-    setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("");
+    setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
   };
 
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
-    setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer(""); setShowCreateForm(true);
+    setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR"); setShowCreateForm(true);
   };
 
   const startEdit = (s: Subject) => {
@@ -55,7 +55,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     if (!formName.trim() || !formCode.trim() || !formAcademicYear) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer || null);
+      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer);
       cancelForm(); onDone(res.data);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;

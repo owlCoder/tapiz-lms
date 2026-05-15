@@ -36,8 +36,8 @@ export const subjectService = {
       .get<PageResult<Student>>(`/subjects/${subjectId}/available-students`, { params: { page, limit, ...filters } })
       .then((r) => r.data),
 
-  create: (name: string, code: string, academicYear: string, absenceThreshold: number, smer?: string | null) =>
-    apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold, smer: smer || null }),
+  create: (name: string, code: string, academicYear: string, absenceThreshold: number, smer?: string) =>
+    apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold, smer }),
 
   update: (
     id: number,
