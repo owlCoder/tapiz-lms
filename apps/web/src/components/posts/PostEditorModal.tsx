@@ -10,6 +10,19 @@ import { postService } from "../../services/postService";
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
 import type { PostAttachmentDto } from "../../models/posts/PostAttachmentDto";
 
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/zip",
+  "application/x-zip-compressed",
+  "text/plain",
+]);
+
+const ALLOWED_ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.zip,.txt";
+
 interface PostEditorModalProps {
   subjectId: number;
   post?: PostDetailDto | null;
@@ -51,6 +64,11 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !isEdit) return;
+    if (!ALLOWED_MIME_TYPES.has(file.type)) {
+      setError("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
     setUploadingFile(true);
     setError(null);
     try {
@@ -82,8 +100,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
-      const url = res.request?.responseURL ?? res.config?.url;
-      if (url) window.open(url, "_blank", "noopener");
+      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
       setError("Greška pri preuzimanju fajla");
     }
@@ -150,6 +167,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
             <input
               ref={fileInputRef}
               type="file"
+              accept={ALLOWED_ACCEPT}
               className="hidden"
               onChange={handleFileUpload}
             />

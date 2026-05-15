@@ -31,8 +31,5 @@ export const postService = {
     apiClient.delete<{ message: string }>(`/posts/${postId}/attachments/${attachmentId}`),
 
   getDownloadUrl: (attachmentId: number) =>
-    apiClient.get<never>(`/posts/attachments/${attachmentId}/download`, {
-      maxRedirects: 0,
-      validateStatus: (s) => s === 302 || (s >= 200 && s < 300),
-    }),
+    apiClient.get<{ url: string }>(`/posts/attachments/${attachmentId}/download`),
 };

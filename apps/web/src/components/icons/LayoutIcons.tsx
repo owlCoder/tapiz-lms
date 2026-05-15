@@ -38,4 +38,5 @@ export const Icons = {
   info:        <Icon.Info size={16} />,
   eyeOff:      <Icon.EyeOff size={18} />,
   userMinus:   <Icon.UserMinus size={18} />,
+  fileText:    <Icon.FileText size={18} />,
 };

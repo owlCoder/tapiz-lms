@@ -21,12 +21,10 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
-      // The backend redirects to the short-lived OneDrive URL;
-      // axios follows it and lands on the binary — we instead open it in a new tab.
-      const url = res.request?.responseURL ?? res.config?.url;
-      if (url) window.open(url, "_blank", "noopener");
-    } catch {
-      // Silently ignore — download URL errors are non-critical
+      console.log("[download] response:", res.status, res.data);
+      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
+    } catch (err) {
+      console.error("[download] error:", err);
     }
   };
 
