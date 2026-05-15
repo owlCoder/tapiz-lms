@@ -7,6 +7,7 @@ export const STUDENT_NAV: NavItem[] = [
 
   { label: "Kalendar", to: "/dashboard/calendar", icon: Icons.calendarAlt, sectionHeader: "Nastava", sectionKey: "nastava", sectionIcon: SectionIcons.nastavaS },
   { label: "Moji poeni", to: "/dashboard/grades", icon: Icons.grades },
+  { label: "Materijali", to: "/dashboard/materials", icon: Icons.book },
   { label: "Skeniraj QR", to: "/dashboard/scan", icon: Icons.scan, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencijaS },
 ];
 
@@ -20,6 +21,7 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Termini", to: "/assistant/sessions", icon: Icons.calendar },
   { label: "Tabele", to: "/assistant/score-sheets", icon: Icons.table },
   { label: "Objave", to: "/assistant/posts", icon: Icons.clipboard },
+  { label: "Materijali", to: "/assistant/materials", icon: Icons.book },
 
   { label: "Prisustva", to: "/assistant/attendances", icon: Icons.checkSquare, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencija },
   { label: "Izostanci", to: "/assistant/absences", icon: Icons.userMinus },

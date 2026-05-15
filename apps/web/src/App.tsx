@@ -33,6 +33,8 @@ const SubjectComparisonPage  = lazy(() => import("./pages/assistant/SubjectCompa
 const SessionComparisonPage  = lazy(() => import("./pages/assistant/SessionComparisonPage"));
 const StudentTrendPage      = lazy(() => import("./pages/assistant/StudentTrendPage"));
 const PostsPage             = lazy(() => import("./pages/assistant/PostsPage"));
+const MaterialsPage         = lazy(() => import("./pages/assistant/MaterialsPage"));
+const StudentMaterialsPage  = lazy(() => import("./pages/student/StudentMaterialsPage"));
 
 const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
 const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
@@ -84,9 +86,10 @@ export default function App() {
           <Route path="/forms/:token" element={<PublicFormPage />} />
 
           <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
-          <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
-          <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
-          <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
+          <Route path="/dashboard/scan"      element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
+          <Route path="/dashboard/grades"    element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
+          <Route path="/dashboard/calendar"  element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
+          <Route path="/dashboard/materials" element={<ProtectedRoute requiredRole="student"><StudentMaterialsPage /></ProtectedRoute>} />
 
           <Route path="/assistant"                    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
           <Route path="/assistant/students"           element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
@@ -104,6 +107,7 @@ export default function App() {
           <Route path="/assistant/absences"          element={<ProtectedRoute requiredRole="assistant"><AbsencesReportPage /></ProtectedRoute>} />
           <Route path="/assistant/reports"           element={<ProtectedRoute requiredRole="assistant"><ReportsPage /></ProtectedRoute>} />
           <Route path="/assistant/posts"             element={<ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute>} />
+          <Route path="/assistant/materials"         element={<ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
