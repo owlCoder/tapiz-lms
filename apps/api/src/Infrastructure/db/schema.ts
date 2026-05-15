@@ -251,6 +251,35 @@ export const postAttachments = pgTable("post_attachments", {
   index("idx_post_attachments_post").on(t.post_id),
 ]);
 
+// ── Materials ───────────────────────────────────────────────────────────────────
+export const materials = pgTable("materials", {
+  id:          serial("id").primaryKey(),
+  title:       varchar("title", { length: 300 }).notNull(),
+  description: text("description").notNull().default(""),
+  folder:      varchar("folder", { length: 200 }).notNull().default(""),
+  subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_materials_subject").on(t.subject_id),
+  index("idx_materials_subject_folder").on(t.subject_id, t.folder),
+  index("idx_materials_assistant").on(t.assistant_id),
+]);
+
+// ── MaterialAttachments ─────────────────────────────────────────────────────────
+export const materialAttachments = pgTable("material_attachments", {
+  id:           serial("id").primaryKey(),
+  material_id:  integer("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
+  fileId:       varchar("fileId", { length: 512 }).notNull(),
+  fileName:     varchar("fileName", { length: 300 }).notNull(),
+  mimeType:     varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
+  size:         integer("size").notNull().default(0),
+  uploadedAt:   timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_material_attachments_material").on(t.material_id),
+]);
+
 // ── Inferred types ──────────────────────────────────────────────────────────────
 export type AssistantRow = typeof assistants.$inferSelect;
 export type StudentRow = typeof students.$inferSelect;

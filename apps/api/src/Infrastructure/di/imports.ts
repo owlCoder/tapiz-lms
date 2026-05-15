@@ -88,6 +88,15 @@ export { PostBaseService }                    from "../../Application/services/p
 export { PostAttachmentService }              from "../../Application/services/post/PostAttachmentService";
 export { PostServiceFacade }                  from "../../Application/facades/PostService";
 
+// ── Infrastructure: material repositories ───────────────────────────────────
+export { MaterialRepository }                 from "../repositories/material/MaterialRepository";
+export { MaterialAttachmentRepository }       from "../repositories/material/MaterialAttachmentRepository";
+
+// ── Application: material ────────────────────────────────────────────────────
+export { MaterialBaseService }                from "../../Application/services/material/MaterialBaseService";
+export { MaterialAttachmentService }          from "../../Application/services/material/MaterialAttachmentService";
+export { MaterialServiceFacade }              from "../../Application/facades/MaterialService";
+
 // ── Application: maintenance ─────────────────────────────────────────────────
 export { MaintenanceService }           from "../../Application/services/maintenance/MaintenanceService";
 
@@ -111,3 +120,4 @@ export { createSheetVersionRouter }     from "../../Presentation/routes/scoreshe
 export { createHealthRouter }           from "../../Presentation/routes/healthRoutes";
 export { createMaintenanceRouter }      from "../../Presentation/routes/maintenanceRoutes";
 export { createPostRouter }             from "../../Presentation/routes/postRoutes";
+export { createMaterialRouter }         from "../../Presentation/routes/materialRoutes";
