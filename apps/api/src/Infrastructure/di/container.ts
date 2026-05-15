@@ -72,7 +72,7 @@ export function buildContainer(db: Db): AppRouters {
   // ── Application: subject ────────────────────────────────────────────────────
   const subjectBaseService       = new di.SubjectBaseService(subjectBaseRepo, assistantRepo, subjectAssistantRepo);
   const subjectAssistantService  = new di.SubjectAssistantService(subjectAssistantRepo, subjectBaseRepo);
-  const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo);
+  const subjectEnrollmentService = new di.SubjectEnrollmentService(subjectBaseRepo, subjectEnrollmentRepo, subjectAssistantRepo, studentRepo);
   const subjectService = new di.SubjectServiceFacade(
     subjectBaseService, subjectAssistantService, subjectEnrollmentService,
   );

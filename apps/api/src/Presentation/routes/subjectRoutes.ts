@@ -62,9 +62,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const { name, code, academicYear, absenceThreshold } = await c.req.json();
+    const { name, code, academicYear, absenceThreshold, smer } = await c.req.json();
     if (!name || !code) return sendError(c, "Naziv i šifra su obavezni", 400);
-    const result = await svc.create(c.get("user").sub, { name, code, academicYear, absenceThreshold });
+    const result = await svc.create(c.get("user").sub, { name, code, academicYear, absenceThreshold, smer });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });

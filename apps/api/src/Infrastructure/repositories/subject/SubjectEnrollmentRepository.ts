@@ -1,4 +1,4 @@
-import { eq, and, or, asc, ilike, count, sql, not, inArray } from "drizzle-orm";
+import { eq, and, or, asc, ilike, count, isNull, not, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -105,12 +105,17 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
     }
   }
 
-  async findBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
+  async findBrowsableSubjects(studentId: number, studentSmer: string): Promise<Result<Subject[]>> {
     try {
       const enrolled = this.db.select({ id: studentSubjects.subject_id }).from(studentSubjects)
         .where(eq(studentSubjects.student_id, studentId));
       const rows = await this.db.select().from(subjects)
-        .where(and(eq(subjects.isActive, true), eq(subjects.allowSelfEnrollment, true), not(inArray(subjects.id, enrolled))))
+        .where(and(
+          eq(subjects.isActive, true),
+          eq(subjects.allowSelfEnrollment, true),
+          not(inArray(subjects.id, enrolled)),
+          or(isNull(subjects.smer), eq(subjects.smer, studentSmer)),
+        ))
         .orderBy(asc(subjects.name));
       return Ok(rows.map(r => Object.assign(new Subject(), r)));
     } catch {
