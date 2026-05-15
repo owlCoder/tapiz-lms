@@ -7,6 +7,17 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 
 const MAX_FILE_SIZE = 250 * 1024 * 1024; // 250 MB
 
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/zip",
+  "application/x-zip-compressed",
+  "text/plain",
+]);
+
 export class PostAttachmentService {
   constructor(
     private readonly postRepo: IPostRepository,
@@ -23,6 +34,10 @@ export class PostAttachmentService {
   ): Promise<Result<PostAttachment>> {
     if (buffer.byteLength > MAX_FILE_SIZE) {
       return Err("Fajl ne sme biti veći od 250 MB", StatusByCode[ErrorCode.VALIDATION]);
+    }
+
+    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+      return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
     }
 
     const ownerResult = await this.postRepo.isOwner(postId, assistantId);

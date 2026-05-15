@@ -21,6 +21,16 @@ export function createPostRouter(postService: IPostService): Hono {
     return c.json(result.value);
   });
 
+  // ── GET /attachments/:attachmentId/download — get download URL ──────────────
+  r.get("/attachments/:attachmentId/download", authenticate, async (c) => {
+    const attachmentId = intParam(c.req.param("attachmentId"));
+    if (isNaN(attachmentId)) return sendError(c, "Neispravan ID", 400);
+
+    const result = await postService.getAttachmentDownloadUrl(attachmentId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ url: result.value });
+  });
+
   // ── GET /:id — get single post detail ───────────────────────────────────────
   r.get("/:id", authenticate, async (c) => {
     const id = intParam(c.req.param("id"));
@@ -125,16 +135,6 @@ export function createPostRouter(postService: IPostService): Hono {
     const result = await postService.deleteAttachment(c.get("user").sub, postId, attachmentId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Fajl obrisan" });
-  });
-
-  // ── GET /attachments/:attachmentId/download — get short-lived download URL ───
-  r.get("/attachments/:attachmentId/download", authenticate, async (c) => {
-    const attachmentId = intParam(c.req.param("attachmentId"));
-    if (isNaN(attachmentId)) return sendError(c, "Neispravan ID", 400);
-
-    const result = await postService.getAttachmentDownloadUrl(attachmentId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.redirect(result.value, 302);
   });
 
   return r;
