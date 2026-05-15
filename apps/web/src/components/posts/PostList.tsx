@@ -56,7 +56,8 @@ function StudentPostCard({ postId }: { postId: number }) {
   }
   if (!post) return null;
 
-  const plainText = extractPlainText(post.content);
+  const parsedContent = (() => { try { return JSON.parse(post.content); } catch { return post.content; } })();
+  const plainText = extractPlainText(parsedContent);
   const isLong = plainText.length > PREVIEW_LIMIT;
   const showFull = !isLong || expanded;
 
