@@ -9,6 +9,7 @@ export interface AppRouters {
   assistant: Hono;
   form: Hono;
   notification: Hono;
+  post: Hono;
   report: Hono;
   scoreSheet: Hono;
   session: Hono;
@@ -113,6 +114,16 @@ export function buildContainer(db: Db): AppRouters {
     studentQueryService, enrollmentService, transferService,
   );
 
+  // ── Infrastructure: storage ─────────────────────────────────────────────────
+  const fileStorageService = new di.HttpFileStorageService();
+
+  // ── Application: post ───────────────────────────────────────────────────────
+  const postRepo           = new di.PostRepository(db);
+  const postAttachmentRepo = new di.PostAttachmentRepository(db);
+  const postBaseService    = new di.PostBaseService(postRepo);
+  const postAttachSvc      = new di.PostAttachmentService(postRepo, postAttachmentRepo, fileStorageService);
+  const postService        = new di.PostServiceFacade(postBaseService, postAttachSvc);
+
   // ── Application: other ──────────────────────────────────────────────────────
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
@@ -126,6 +137,7 @@ export function buildContainer(db: Db): AppRouters {
     assistant:      di.createAssistantRouter(assistantService),
     form:           di.createFormRouter(formService),
     notification:   di.createNotificationRouter(notificationService),
+    post:           di.createPostRouter(postService),
     report:         di.createReportRouter(reportService),
     scoreSheet:     di.createScoreSheetRouter(scoreSheetService),
     session:        di.createSessionRouter(sessionService),

@@ -1,0 +1,19 @@
+import type { Result } from "../../../core/Result";
+import type { Post } from "../../models/Post";
+import type { PostAttachment } from "../../models/PostAttachment";
+import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
+import type { PostSummaryDto } from "../../dto/posts/PostSummaryDto";
+import type { PostAttachmentDto } from "../../dto/posts/PostAttachmentDto";
+import type { CreatePostDto } from "../../dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../dto/posts/UpdatePostDto";
+
+export interface IPostService {
+  getBySubject(subjectId: number, publishedOnly: boolean): Promise<Result<PostSummaryDto[]>>;
+  getById(id: number): Promise<Result<PostDetailDto>>;
+  create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>>;
+  update(assistantId: number, id: number, dto: UpdatePostDto): Promise<Result<Post>>;
+  delete(assistantId: number, id: number): Promise<Result<void>>;
+  uploadAttachment(assistantId: number, postId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<PostAttachment>>;
+  deleteAttachment(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>>;
+  getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>>;
+}

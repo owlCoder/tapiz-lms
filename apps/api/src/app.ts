@@ -23,6 +23,7 @@ app.route("/api/reports",       routers.report);
 app.route("/api/assistants",    routers.assistant);
 app.route("/api/score-sheets",  routers.scoreSheet);
 app.route("/api/forms",         routers.form);
+app.route("/api/posts",         routers.post);
 app.route("/api/versions",      routers.versionHistory);
 app.route("/api/health",        routers.health);
 app.route("/api/maintenance",   routers.maintenance);

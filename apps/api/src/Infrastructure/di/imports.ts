@@ -4,6 +4,9 @@ export type { Hono } from "hono";
 // ── Infrastructure: external adapters ───────────────────────────────────────
 export { HttpEmailService } from "../email/HttpEmailService";
 
+// ── Infrastructure: storage ──────────────────────────────────────────────────
+export { HttpFileStorageService }              from "../storage/HttpFileStorageService";
+
 // ── Infrastructure: repositories ────────────────────────────────────────────
 export { AttendanceQueryService }          from "../../Infrastructure/repositories/report/AttendanceQueryService";
 export { AssistantRepository }             from "../../Infrastructure/repositories/assistant/AssistantRepository";
@@ -76,6 +79,15 @@ export { EnrollmentService }            from "../../Application/services/scoresh
 export { TransferService }              from "../../Application/services/scoresheet/transfer/TransferService";
 export { ScoreSheetServiceFacade }      from "../../Application/facades/ScoreSheetService";
 
+// ── Infrastructure: post repositories ───────────────────────────────────────
+export { PostRepository }                     from "../repositories/post/PostRepository";
+export { PostAttachmentRepository }           from "../repositories/post/PostAttachmentRepository";
+
+// ── Application: post ────────────────────────────────────────────────────────
+export { PostBaseService }                    from "../../Application/services/post/PostBaseService";
+export { PostAttachmentService }              from "../../Application/services/post/PostAttachmentService";
+export { PostServiceFacade }                  from "../../Application/facades/PostService";
+
 // ── Application: maintenance ─────────────────────────────────────────────────
 export { MaintenanceService }           from "../../Application/services/maintenance/MaintenanceService";
 
@@ -98,3 +110,4 @@ export { createSubjectRouter }          from "../../Presentation/routes/subjectR
 export { createSheetVersionRouter }     from "../../Presentation/routes/scoresheetVersionRoutes";
 export { createHealthRouter }           from "../../Presentation/routes/healthRoutes";
 export { createMaintenanceRouter }      from "../../Presentation/routes/maintenanceRoutes";
+export { createPostRouter }             from "../../Presentation/routes/postRoutes";

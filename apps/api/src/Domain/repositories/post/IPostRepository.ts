@@ -1,0 +1,15 @@
+import type { Result } from "../../../core/Result";
+import type { Post } from "../../models/Post";
+import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
+import type { PostSummaryDto } from "../../dto/posts/PostSummaryDto";
+import type { CreatePostDto } from "../../dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../dto/posts/UpdatePostDto";
+
+export interface IPostRepository {
+  findBySubject(subjectId: number, publishedOnly: boolean): Promise<Result<PostSummaryDto[]>>;
+  findById(id: number): Promise<Result<PostDetailDto | null>>;
+  create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>>;
+  update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>>;
+  delete(id: number, assistantId: number): Promise<Result<boolean>>;
+  isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
+}

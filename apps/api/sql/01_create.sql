@@ -195,3 +195,24 @@ CREATE TABLE form_responses (
   "submittedAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   ip            VARCHAR(45)
 );
+
+CREATE TABLE IF NOT EXISTS posts (
+  id          SERIAL PRIMARY KEY,
+  title       VARCHAR(300)  NOT NULL,
+  content     TEXT          NOT NULL,
+  "isPublished" BOOLEAN     NOT NULL DEFAULT FALSE,
+  subject_id  INTEGER       NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  assistant_id INTEGER      NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  "createdAt" TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  "updatedAt" TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS post_attachments (
+  id          SERIAL PRIMARY KEY,
+  post_id     INTEGER       NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  "fileId"    VARCHAR(512)  NOT NULL,
+  "fileName"  VARCHAR(300)  NOT NULL,
+  "mimeType"  VARCHAR(127)  NOT NULL DEFAULT 'application/octet-stream',
+  size        INTEGER       NOT NULL DEFAULT 0,
+  "uploadedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
