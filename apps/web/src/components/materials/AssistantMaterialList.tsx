@@ -25,14 +25,22 @@ function timeAgo(iso: string): string {
 interface MaterialRowProps {
   material: MaterialSummaryDto;
   isEditing: boolean;
+  isFirst: boolean;
+  isLast: boolean;
   subjectId: number;
   invalidateKey: unknown[];
+  folderSuggestions: string[];
   onStartEdit: () => void;
   onCancelEdit: () => void;
   onDelete: () => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
 }
 
-function MaterialRow({ material, isEditing, subjectId, invalidateKey, onStartEdit, onCancelEdit, onDelete }: MaterialRowProps) {
+function MaterialRow({
+  material, isEditing, isFirst, isLast, subjectId, invalidateKey,
+  folderSuggestions, onStartEdit, onCancelEdit, onDelete, onMoveUp, onMoveDown,
+}: MaterialRowProps) {
   const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit]   = useState(false);
 
@@ -62,13 +70,35 @@ function MaterialRow({ material, isEditing, subjectId, invalidateKey, onStartEdi
   return (
     <div style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-200)" }}>
       <div className="flex flex-col sm:flex-row sm:items-start gap-3 px-4 py-3">
+        {/* Reorder arrows */}
+        <div className="flex flex-col gap-0.5 shrink-0 self-start pt-0.5">
+          <button
+            type="button"
+            disabled={isFirst}
+            onClick={onMoveUp}
+            className="p-0.5 rounded disabled:opacity-25 hover:opacity-70 transition-opacity"
+            title="Pomeri gore"
+          >
+            <Icon.ChevronUp size={13} style={{ color: "var(--color-txt-4)" }} />
+          </button>
+          <button
+            type="button"
+            disabled={isLast}
+            onClick={onMoveDown}
+            className="p-0.5 rounded disabled:opacity-25 hover:opacity-70 transition-opacity"
+            title="Pomeri dole"
+          >
+            <Icon.ChevronDown size={13} style={{ color: "var(--color-txt-4)" }} />
+          </button>
+        </div>
+
         {/* Icon + body */}
         <div className="flex items-start gap-3 flex-1 min-w-0">
           <div
             className="p-2 shrink-0 mt-0.5"
             style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
           >
-            <Icon.Book size={14} style={{ color: "var(--color-primary-300)" }} />
+            <Icon.Layers size={14} style={{ color: "var(--color-primary-300)" }} />
           </div>
 
           <div className="flex-1 min-w-0 flex flex-col gap-1.5">
@@ -127,6 +157,7 @@ function MaterialRow({ material, isEditing, subjectId, invalidateKey, onStartEdi
           onDone={handleDone}
           onCancel={handleDone}
           invalidateKey={invalidateKey}
+          folderSuggestions={folderSuggestions}
           inline
         />
       )}
@@ -139,15 +170,27 @@ interface FolderGroupProps {
   materials: MaterialSummaryDto[];
   subjectId: number;
   invalidateKey: unknown[];
+  folderSuggestions: string[];
   editingId: number | null;
   onStartEdit: (id: number) => void;
   onCancelEdit: () => void;
   onDelete: (id: number) => void;
+  onReorder: (folder: string, orderedIds: number[]) => void;
 }
 
-function FolderGroup({ folder, materials, subjectId, invalidateKey, editingId, onStartEdit, onCancelEdit, onDelete }: FolderGroupProps) {
+function FolderGroup({
+  folder, materials, subjectId, invalidateKey, folderSuggestions,
+  editingId, onStartEdit, onCancelEdit, onDelete, onReorder,
+}: FolderGroupProps) {
   const [collapsed, setCollapsed] = useState(false);
   const label = folder || "Ostalo";
+
+  const move = (index: number, direction: -1 | 1) => {
+    const next = [...materials];
+    const swapIdx = index + direction;
+    [next[index], next[swapIdx]] = [next[swapIdx], next[index]];
+    onReorder(folder, next.map(m => m.id));
+  };
 
   return (
     <div className="flex flex-col gap-1">
@@ -158,7 +201,7 @@ function FolderGroup({ folder, materials, subjectId, invalidateKey, editingId, o
         className="flex items-center gap-2 px-2 py-1.5 w-full text-left"
         style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
       >
-        <Icon.Book size={13} style={{ color: "var(--color-primary-300)" }} />
+        <Icon.Layers size={13} style={{ color: "var(--color-primary-300)" }} />
         <span className="text-xs font-semibold flex-1" style={{ color: "var(--color-txt-2)" }}>
           {label}
         </span>
@@ -173,16 +216,21 @@ function FolderGroup({ folder, materials, subjectId, invalidateKey, editingId, o
 
       {!collapsed && (
         <div className="flex flex-col gap-1 pl-3">
-          {materials.map(m => (
+          {materials.map((m, i) => (
             <MaterialRow
               key={m.id}
               material={m}
               subjectId={subjectId}
               invalidateKey={invalidateKey}
+              folderSuggestions={folderSuggestions}
               isEditing={editingId === m.id}
+              isFirst={i === 0}
+              isLast={i === materials.length - 1}
               onStartEdit={() => onStartEdit(m.id)}
               onCancelEdit={onCancelEdit}
               onDelete={() => onDelete(m.id)}
+              onMoveUp={() => move(i, -1)}
+              onMoveDown={() => move(i, 1)}
             />
           ))}
         </div>
@@ -212,6 +260,9 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
 
   const total = allMaterials.length;
 
+  // Collect unique non-empty folder names for autocomplete
+  const folderSuggestions = [...new Set(allMaterials.map(m => m.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sr"));
+
   // Group by folder
   const grouped = new Map<string, MaterialSummaryDto[]>();
   for (const m of allMaterials) {
@@ -234,6 +285,17 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
       setDeleteId(null);
     },
   });
+
+  const reorderMutation = useMutation({
+    mutationFn: (orderedIds: number[]) => materialService.reorder(orderedIds),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: invalidateKey });
+    },
+  });
+
+  const handleReorder = (_folder: string, orderedIds: number[]) => {
+    reorderMutation.mutate(orderedIds);
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -262,6 +324,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
           onDone={() => { setShowNew(false); qc.invalidateQueries({ queryKey: invalidateKey }); }}
           onCancel={() => setShowNew(false)}
           invalidateKey={invalidateKey}
+          folderSuggestions={folderSuggestions}
         />
       )}
 
@@ -275,7 +338,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
       {/* Empty state */}
       {!isLoading && allMaterials.length === 0 && !showNew && (
         <div className="py-8 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-          <Icon.Book size={26} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
+          <Icon.Layers size={26} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
             Nema materijala. Kreirajte prvi materijal.
           </p>
@@ -295,10 +358,12 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
               materials={grouped.get(folder)!}
               subjectId={subjectId}
               invalidateKey={invalidateKey}
+              folderSuggestions={folderSuggestions}
               editingId={editingId}
               onStartEdit={(id) => { setEditingId(id); setShowNew(false); }}
               onCancelEdit={() => setEditingId(null)}
               onDelete={(id) => setDeleteId(id)}
+              onReorder={handleReorder}
             />
           ))}
         </div>

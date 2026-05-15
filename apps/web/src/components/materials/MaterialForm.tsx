@@ -27,9 +27,10 @@ interface MaterialFormProps {
   onCancel: () => void;
   invalidateKey: unknown[];
   inline?: boolean;
+  folderSuggestions?: string[];
 }
 
-export function MaterialForm({ subjectId, material, onDone, onCancel, invalidateKey, inline = false }: MaterialFormProps) {
+export function MaterialForm({ subjectId, material, onDone, onCancel, invalidateKey, inline = false, folderSuggestions = [] }: MaterialFormProps) {
   const qc     = useQueryClient();
   const isEdit = material != null;
 
@@ -125,7 +126,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
             className="flex items-center justify-center w-9 h-9 shrink-0"
             style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
           >
-            <Icon.Book size={16} style={{ color: "var(--color-primary-300)" }} />
+            <Icon.Layers size={16} style={{ color: "var(--color-primary-300)" }} />
           </div>
           <div>
             <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
@@ -189,6 +190,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
         </label>
         <input
           type="text"
+          list="folder-suggestions"
           value={folder}
           onChange={e => setFolder(e.target.value)}
           placeholder="npr. Predavanja, Vežbe, Ispiti (opciono)"
@@ -202,6 +204,11 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           onFocus={e => (e.currentTarget.style.borderColor = "var(--color-primary-300)")}
           onBlur={e => (e.currentTarget.style.borderColor = "var(--color-border-hi)")}
         />
+        {folderSuggestions.length > 0 && (
+          <datalist id="folder-suggestions">
+            {folderSuggestions.map(f => <option key={f} value={f} />)}
+          </datalist>
+        )}
       </div>
 
       {/* Attachments */}

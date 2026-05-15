@@ -33,7 +33,7 @@ function MaterialCard({ material }: { material: MaterialSummaryDto }) {
           className="p-2 shrink-0 mt-0.5"
           style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
         >
-          <Icon.Book size={14} style={{ color: "var(--color-primary-300)" }} />
+          <Icon.Layers size={14} style={{ color: "var(--color-primary-300)" }} />
         </div>
 
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
@@ -85,7 +85,7 @@ function FolderSection({ folder, materials }: FolderSectionProps) {
         className="flex items-center gap-2 px-2 py-1.5 w-full text-left"
         style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
       >
-        <Icon.Book size={13} style={{ color: "var(--color-primary-300)" }} />
+        <Icon.Layers size={13} style={{ color: "var(--color-primary-300)" }} />
         <span className="text-xs font-semibold flex-1" style={{ color: "var(--color-txt-2)" }}>
           {label}
         </span>
@@ -143,7 +143,7 @@ export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
   if (allMaterials.length === 0) {
     return (
       <div className="py-8 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-        <Icon.Book size={26} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
+        <Icon.Layers size={26} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
         <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
           Nema materijala za ovaj predmet.
         </p>

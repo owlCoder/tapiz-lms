@@ -20,7 +20,7 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Termini", to: "/assistant/sessions", icon: Icons.calendar },
   { label: "Tabele", to: "/assistant/score-sheets", icon: Icons.table },
   { label: "Objave", to: "/assistant/posts", icon: Icons.clipboard },
-  { label: "Materijali", to: "/assistant/materials", icon: Icons.book },
+  { label: "Materijali", to: "/assistant/materials", icon: Icons.layers },
 
   { label: "Prisustva", to: "/assistant/attendances", icon: Icons.checkSquare, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencija },
   { label: "Izostanci", to: "/assistant/absences", icon: Icons.userMinus },

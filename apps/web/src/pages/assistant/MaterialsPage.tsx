@@ -32,7 +32,7 @@ export default function MaterialsPage() {
           <PageHeader
             title="Materijali"
             subtitle={`${subjects.length} ${subjects.length === 1 ? "predmet" : "predmeta"}`}
-            icon={<Icon.Book size={20} />}
+            icon={<Icon.Layers size={20} />}
           />
         )}
 
@@ -43,7 +43,7 @@ export default function MaterialsPage() {
           </div>
         ) : subjects.length === 0 ? (
           <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-            <Icon.Book size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
+            <Icon.Layers size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
             <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nemate aktivnih predmeta.</p>
           </div>
         ) : (

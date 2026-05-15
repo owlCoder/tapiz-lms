@@ -5,6 +5,7 @@ export interface MaterialDetailDto {
   title: string;
   description: string;
   folder: string;
+  sortOrder: number;
   subject_id: number;
   assistant_id: number;
   attachments: MaterialAttachmentDto[];

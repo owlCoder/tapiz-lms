@@ -42,4 +42,7 @@ export const materialService = {
 
   getDownloadUrl: (attachmentId: number) =>
     apiClient.get<{ url: string }>(`/materials/attachments/${attachmentId}/download`),
+
+  reorder: (orderedIds: number[]) =>
+    apiClient.post<{ message: string }>(`/materials/reorder`, { orderedIds }),
 };

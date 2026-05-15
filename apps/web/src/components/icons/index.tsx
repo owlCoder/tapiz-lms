@@ -10,6 +10,7 @@ export {
   Table,
   Report,
   QrCode,
+  Layers,
 } from "./NavigationIcons";
 
 export {

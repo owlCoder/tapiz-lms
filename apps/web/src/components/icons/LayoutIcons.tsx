@@ -14,6 +14,7 @@ export const Icons = {
   clipboard:   <Icon.Clipboard size={18} />,
   users:       <Icon.Users size={18} />,
   book:        <Icon.Book size={18} />,
+  layers:      <Icon.Layers size={18} />,
   calendar:    <Icon.Calendar size={18} />,
   calendarAlt: <Icon.CalendarWeek size={18} />,
   checkSquare: <Icon.CheckSquare size={18} />,

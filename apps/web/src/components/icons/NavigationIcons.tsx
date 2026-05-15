@@ -85,3 +85,11 @@ export const QrCode = ({ size = 18, className, style }: IconProps) => (
     <path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 17h3" />
   </svg>
 );
+
+export const Layers = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 12 12 17 22 12" />
+    <polyline points="2 17 12 22 22 17" />
+  </svg>
+);
