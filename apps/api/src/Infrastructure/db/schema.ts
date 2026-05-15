@@ -50,7 +50,7 @@ export const subjects = pgTable("subjects", {
   absenceThreshold: integer("absenceThreshold").notNull().default(5),
   isActive: boolean("isActive").notNull().default(true),
   allowSelfEnrollment: boolean("allowSelfEnrollment").notNull().default(false),
-  smer: varchar("smer", { length: 10 }),
+  smer: varchar("smer", { length: 10 }).notNull(),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [

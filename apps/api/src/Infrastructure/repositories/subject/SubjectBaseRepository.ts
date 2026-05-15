@@ -84,7 +84,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         absenceThreshold: data.absenceThreshold ?? 5,
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
-        smer: data.smer ?? null,
+        smer: data.smer ?? "PR",
         assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();

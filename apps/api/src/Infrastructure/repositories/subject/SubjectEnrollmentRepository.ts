@@ -1,4 +1,4 @@
-import { eq, and, or, asc, ilike, count, isNull, not, inArray } from "drizzle-orm";
+import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -114,7 +114,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
           eq(subjects.isActive, true),
           eq(subjects.allowSelfEnrollment, true),
           not(inArray(subjects.id, enrolled)),
-          or(isNull(subjects.smer), eq(subjects.smer, studentSmer)),
+          eq(subjects.smer, studentSmer),
         ))
         .orderBy(asc(subjects.name));
       return Ok(rows.map(r => Object.assign(new Subject(), r)));
