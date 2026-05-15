@@ -1,0 +1,92 @@
+import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { PostAttachment } from "../../../Domain/models/PostAttachment";
+import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
+import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/zip",
+  "application/x-zip-compressed",
+  "text/plain",
+]);
+
+export class PostAttachmentService {
+  constructor(
+    private readonly postRepo: IPostRepository,
+    private readonly attachmentRepo: IPostAttachmentRepository,
+    private readonly storage: IFileStorageProvider,
+  ) {}
+
+  async upload(
+    assistantId: number,
+    postId: number,
+    fileName: string,
+    mimeType: string,
+    buffer: Buffer,
+  ): Promise<Result<PostAttachment>> {
+    if (buffer.byteLength > MAX_FILE_SIZE) {
+      return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
+    }
+
+    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+      return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
+    }
+
+    const ownerResult = await this.postRepo.isOwner(postId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    let uploaded;
+    try {
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+    }
+
+    return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
+  }
+
+  async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {
+    const ownerResult = await this.postRepo.isOwner(postId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    const attachResult = await this.attachmentRepo.findById(attachmentId);
+    if (!attachResult.ok) return attachResult;
+    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (attachResult.value.post_id !== postId) return Err("Fajl ne pripada ovoj objavi", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    try {
+      await this.storage.delete(attachResult.value.fileId);
+    } catch {
+      // best-effort: storage delete failed, still clean up the DB record
+    }
+
+    const deleteResult = await this.attachmentRepo.delete(attachmentId, postId);
+    if (!deleteResult.ok) return deleteResult;
+    return Ok(undefined);
+  }
+
+  async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
+    const attachResult = await this.attachmentRepo.findById(attachmentId);
+    if (!attachResult.ok) return attachResult;
+    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    try {
+      const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
+      return Ok(url);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+}

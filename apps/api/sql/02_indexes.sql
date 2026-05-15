@@ -128,3 +128,14 @@ CREATE INDEX idx_form_questions_form
 -- FormResponseService queries responses by form_id
 CREATE INDEX idx_form_responses_form
   ON form_responses (form_id);
+
+CREATE INDEX IF NOT EXISTS idx_posts_subject         ON posts (subject_id);
+CREATE INDEX IF NOT EXISTS idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_assistant       ON posts (assistant_id);
+
+CREATE INDEX IF NOT EXISTS idx_post_attachments_post ON post_attachments (post_id);
+
+CREATE INDEX IF NOT EXISTS idx_materials_subject        ON materials(subject_id);
+CREATE INDEX IF NOT EXISTS idx_materials_subject_folder ON materials(subject_id, folder);
+CREATE INDEX IF NOT EXISTS idx_materials_assistant      ON materials(assistant_id);
+CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachments(material_id);

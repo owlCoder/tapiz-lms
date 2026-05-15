@@ -8,7 +8,9 @@ export interface AppRouters {
   attendance: Hono;
   assistant: Hono;
   form: Hono;
+  material: Hono;
   notification: Hono;
+  post: Hono;
   report: Hono;
   scoreSheet: Hono;
   session: Hono;
@@ -113,6 +115,23 @@ export function buildContainer(db: Db): AppRouters {
     studentQueryService, enrollmentService, transferService,
   );
 
+  // ── Infrastructure: storage ─────────────────────────────────────────────────
+  const fileStorageService = new di.HttpFileStorageService();
+
+  // ── Application: post ───────────────────────────────────────────────────────
+  const postRepo           = new di.PostRepository(db);
+  const postAttachmentRepo = new di.PostAttachmentRepository(db);
+  const postBaseService    = new di.PostBaseService(postRepo);
+  const postAttachSvc      = new di.PostAttachmentService(postRepo, postAttachmentRepo, fileStorageService);
+  const postService        = new di.PostServiceFacade(postBaseService, postAttachSvc);
+
+  // ── Application: material ────────────────────────────────────────────────────
+  const materialRepo           = new di.MaterialRepository(db);
+  const materialAttachmentRepo = new di.MaterialAttachmentRepository(db);
+  const materialBaseService    = new di.MaterialBaseService(materialRepo);
+  const materialAttachSvc      = new di.MaterialAttachmentService(materialRepo, materialAttachmentRepo, fileStorageService);
+  const materialService        = new di.MaterialServiceFacade(materialBaseService, materialAttachSvc);
+
   // ── Application: other ──────────────────────────────────────────────────────
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
@@ -125,7 +144,9 @@ export function buildContainer(db: Db): AppRouters {
     attendance:     di.createAttendanceRouter(attendanceService),
     assistant:      di.createAssistantRouter(assistantService),
     form:           di.createFormRouter(formService),
+    material:       di.createMaterialRouter(materialService),
     notification:   di.createNotificationRouter(notificationService),
+    post:           di.createPostRouter(postService),
     report:         di.createReportRouter(reportService),
     scoreSheet:     di.createScoreSheetRouter(scoreSheetService),
     session:        di.createSessionRouter(sessionService),

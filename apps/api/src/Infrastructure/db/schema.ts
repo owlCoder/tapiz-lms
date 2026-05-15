@@ -222,6 +222,65 @@ export const sheetVersions = pgTable("sheet_versions", {
   index("idx_sheet_versions_sheet").on(t.sheet_id, t.createdAt),
 ]);
 
+// ── Posts ───────────────────────────────────────────────────────────────────────
+export const posts = pgTable("posts", {
+  id:          serial("id").primaryKey(),
+  title:       varchar("title", { length: 300 }).notNull(),
+  content:     text("content").notNull(),
+  isPublished: boolean("isPublished").notNull().default(false),
+  subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_posts_subject").on(t.subject_id),
+  index("idx_posts_subject_created").on(t.subject_id, t.createdAt),
+  index("idx_posts_assistant").on(t.assistant_id),
+]);
+
+// ── PostAttachments ─────────────────────────────────────────────────────────────
+export const postAttachments = pgTable("post_attachments", {
+  id:         serial("id").primaryKey(),
+  post_id:    integer("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  fileId:     varchar("fileId", { length: 512 }).notNull(),
+  fileName:   varchar("fileName", { length: 300 }).notNull(),
+  mimeType:   varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
+  size:       integer("size").notNull().default(0),
+  uploadedAt: timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_post_attachments_post").on(t.post_id),
+]);
+
+// ── Materials ───────────────────────────────────────────────────────────────────
+export const materials = pgTable("materials", {
+  id:          serial("id").primaryKey(),
+  title:       varchar("title", { length: 300 }).notNull(),
+  description: text("description").notNull().default(""),
+  folder:      varchar("folder", { length: 200 }).notNull().default(""),
+  sortOrder:   integer("sortOrder").notNull().default(0),
+  subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_materials_subject").on(t.subject_id),
+  index("idx_materials_subject_folder").on(t.subject_id, t.folder),
+  index("idx_materials_assistant").on(t.assistant_id),
+]);
+
+// ── MaterialAttachments ─────────────────────────────────────────────────────────
+export const materialAttachments = pgTable("material_attachments", {
+  id:           serial("id").primaryKey(),
+  material_id:  integer("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
+  fileId:       varchar("fileId", { length: 512 }).notNull(),
+  fileName:     varchar("fileName", { length: 300 }).notNull(),
+  mimeType:     varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
+  size:         integer("size").notNull().default(0),
+  uploadedAt:   timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_material_attachments_material").on(t.material_id),
+]);
+
 // ── Inferred types ──────────────────────────────────────────────────────────────
 export type AssistantRow = typeof assistants.$inferSelect;
 export type StudentRow = typeof students.$inferSelect;
@@ -238,4 +297,6 @@ export type FormRow = typeof forms.$inferSelect;
 export type FormQuestionRow = typeof formQuestions.$inferSelect;
 export type FormResponseRow = typeof formResponses.$inferSelect;
 export type NotificationRow = typeof notifications.$inferSelect;
-export type SheetVersionRow = typeof sheetVersions.$inferSelect;
+export type SheetVersionRow     = typeof sheetVersions.$inferSelect;
+export type PostRow             = typeof posts.$inferSelect;
+export type PostAttachmentRow   = typeof postAttachments.$inferSelect;

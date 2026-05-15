@@ -1,0 +1,205 @@
+import { eq, and, desc, sql, count } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { posts, postAttachments } from "../../db/schema";
+import { Post } from "../../../Domain/models/Post";
+import type { IPostRepository, PostPage } from "../../../Domain/repositories/post/IPostRepository";
+import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
+import type { PostSummaryDto } from "../../../Domain/dto/posts/PostSummaryDto";
+import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachmentDto";
+import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../core/Result";
+
+function rowToPost(row: typeof posts.$inferSelect): Post {
+  return Object.assign(new Post(), row);
+}
+
+function extractTextPreview(content: string, maxLen = 150): string {
+  try {
+    const doc = JSON.parse(content) as { content?: { content?: { text?: string }[] }[] };
+    const parts: string[] = [];
+    for (const node of doc.content ?? []) {
+      for (const child of node.content ?? []) {
+        if (child.text) parts.push(child.text);
+      }
+      if (parts.join(" ").length >= maxLen) break;
+    }
+    const full = parts.join(" ").trim();
+    return full.length > maxLen ? full.slice(0, maxLen).trimEnd() + "…" : full;
+  } catch {
+    return "";
+  }
+}
+
+export class PostRepository implements IPostRepository {
+  constructor(private readonly db: Db) {}
+
+  async findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
+    try {
+      const condition = publishedOnly
+        ? and(eq(posts.subject_id, subjectId), eq(posts.isPublished, true))
+        : eq(posts.subject_id, subjectId);
+
+      const [{ total }] = await this.db
+        .select({ total: count() })
+        .from(posts)
+        .where(condition);
+
+      const rows = await this.db
+        .select({
+          id:              posts.id,
+          title:           posts.title,
+          content:         posts.content,
+          isPublished:     posts.isPublished,
+          subject_id:      posts.subject_id,
+          assistant_id:    posts.assistant_id,
+          attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
+          createdAt:       posts.createdAt,
+          updatedAt:       posts.updatedAt,
+        })
+        .from(posts)
+        .where(condition)
+        .orderBy(desc(posts.createdAt))
+        .limit(limit)
+        .offset((page - 1) * limit);
+
+      const postIds = rows.map(r => r.id);
+      const allAttachments = postIds.length > 0
+        ? await this.db
+            .select()
+            .from(postAttachments)
+            .where(sql`${postAttachments.post_id} = ANY(ARRAY[${sql.join(postIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
+        : [];
+
+      const attachmentsByPost = new Map<number, typeof allAttachments>();
+      for (const a of allAttachments) {
+        const list = attachmentsByPost.get(a.post_id) ?? [];
+        list.push(a);
+        attachmentsByPost.set(a.post_id, list);
+      }
+
+      const data = rows.map(({ content, ...r }) => ({
+        ...r,
+        contentPreview: extractTextPreview(content),
+        attachments: (attachmentsByPost.get(r.id) ?? []).map(a => ({
+          id:         a.id,
+          post_id:    a.post_id,
+          fileId:     a.fileId,
+          fileName:   a.fileName,
+          mimeType:   a.mimeType,
+          size:       a.size,
+          uploadedAt: a.uploadedAt,
+        })),
+      }));
+
+      return Ok({ data, total, totalPages: Math.ceil(total / limit), page });
+    } catch {
+      return Err("Greška pri učitavanju objava", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findById(id: number): Promise<Result<PostDetailDto | null>> {
+    try {
+      const postRows = await this.db
+        .select()
+        .from(posts)
+        .where(eq(posts.id, id))
+        .limit(1);
+
+      if (!postRows[0]) return Ok(null);
+      const post = postRows[0];
+
+      const attachmentRows = await this.db
+        .select()
+        .from(postAttachments)
+        .where(eq(postAttachments.post_id, id));
+
+      const attachments: PostAttachmentDto[] = attachmentRows.map((a) => ({
+        id:         a.id,
+        post_id:    a.post_id,
+        fileId:     a.fileId,
+        fileName:   a.fileName,
+        mimeType:   a.mimeType,
+        size:       a.size,
+        uploadedAt: a.uploadedAt,
+      }));
+
+      return Ok({
+        id:          post.id,
+        title:       post.title,
+        content:     post.content,
+        isPublished: post.isPublished,
+        subject_id:  post.subject_id,
+        assistant_id: post.assistant_id,
+        attachments,
+        createdAt:   post.createdAt,
+        updatedAt:   post.updatedAt,
+      });
+    } catch {
+      return Err("Greška pri učitavanju objave", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
+    try {
+      const [row] = await this.db
+        .insert(posts)
+        .values({
+          title:       dto.title,
+          content:     dto.content,
+          isPublished: dto.isPublished ?? false,
+          subject_id:  subjectId,
+          assistant_id: assistantId,
+        })
+        .returning();
+      return Ok(rowToPost(row));
+    } catch {
+      return Err("Greška pri čuvanju objave", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>> {
+    try {
+      const values: Partial<typeof posts.$inferInsert> = { updatedAt: new Date() };
+      if (dto.title     !== undefined) values.title       = dto.title;
+      if (dto.content   !== undefined) values.content     = dto.content;
+      if (dto.isPublished !== undefined) values.isPublished = dto.isPublished;
+
+      const [row] = await this.db
+        .update(posts)
+        .set(values)
+        .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
+        .returning();
+
+      if (!row) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return Ok(rowToPost(row));
+    } catch {
+      return Err("Greška pri ažuriranju objave", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async delete(id: number, assistantId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db
+        .delete(posts)
+        .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)));
+      return Ok((result.rowCount ?? 0) > 0);
+    } catch {
+      return Err("Greška pri brisanju objave", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ id: posts.id })
+        .from(posts)
+        .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
+        .limit(1);
+      return Ok(rows.length > 0);
+    } catch {
+      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+}
