@@ -25,7 +25,7 @@ export const qk = {
   form:              (id: number)     => ["forms", id]                        as const,
   formResponses:     (id: number)     => ["forms", id, "responses"]           as const,
   formPublic:        (token: string)  => ["forms", "public", token]           as const,
-  postsBySubject:    (id: number)      => ["posts", "subject", id]             as const,
+  postsBySubject:    (id: number, page = 1, limit = 10) => ["posts", "subject", id, page, limit] as const,
   post:              (id: number)      => ["posts", id]                        as const,
   notifications:     ()               => ["notifications"]                    as const,
   notifUnread:       ()               => ["notifications", "unread"]          as const,

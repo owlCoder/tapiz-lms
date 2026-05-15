@@ -3,11 +3,15 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostCard } from "./PostCard";
 import { PostDetailModal } from "./PostDetailModal";
 import { PostEditorModal } from "./PostEditorModal";
+import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
+import { Pagination } from "../shared/Pagination";
 import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
+
+const PAGE_SIZE = 10;
 
 interface PostListProps {
   subjectId: number;
@@ -17,19 +21,37 @@ interface PostListProps {
 export function PostList({ subjectId, isAssistant }: PostListProps) {
   const qc = useQueryClient();
 
-  const [viewId, setViewId]           = useState<number | null>(null);
-  const [editPost, setEditPost]       = useState<PostDetailDto | null | "new">(null);
-  const [deleteId, setDeleteId]       = useState<number | null>(null);
+  const [page, setPage]                = useState(1);
+  const [viewId, setViewId]            = useState<number | null>(null);
+  const [editPost, setEditPost]        = useState<PostDetailDto | null | "new">(null);
+  const [deleteId, setDeleteId]        = useState<number | null>(null);
 
-  const { data: posts = [], isLoading } = useQuery({
-    queryKey: qk.postsBySubject(subjectId),
-    queryFn: () => postService.listBySubject(subjectId).then(r => r.data),
+  const { data, isLoading } = useQuery({
+    queryKey: qk.postsBySubject(subjectId, page, PAGE_SIZE),
+    queryFn: () => postService.listBySubject(subjectId, page, PAGE_SIZE).then(r => r.data),
+    placeholderData: prev => prev,
   });
+
+  const posts      = data?.data      ?? [];
+  const total      = data?.total     ?? 0;
+  const totalPages = data?.totalPages ?? 1;
+
+  // Prefetch next page
+  const handlePageChange = (next: number) => {
+    setPage(next);
+    if (next < totalPages) {
+      qc.prefetchQuery({
+        queryKey: qk.postsBySubject(subjectId, next + 1, PAGE_SIZE),
+        queryFn: () => postService.listBySubject(subjectId, next + 1, PAGE_SIZE).then(r => r.data),
+        staleTime: 30_000,
+      });
+    }
+  };
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => postService.delete(id),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.postsBySubject(subjectId) });
+      qc.invalidateQueries({ queryKey: ["posts", "subject", subjectId] });
       setDeleteId(null);
     },
   });
@@ -37,7 +59,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
   const togglePublishMutation = useMutation({
     mutationFn: ({ id, isPublished }: { id: number; isPublished: boolean }) =>
       postService.update(id, { isPublished }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.postsBySubject(subjectId) }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["posts", "subject", subjectId] }),
   });
 
   const handleEdit = async (id: number) => {
@@ -45,7 +67,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
     setEditPost(res.data);
   };
 
-  if (isLoading) {
+  if (isLoading && !data) {
     return (
       <div className="py-8 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
         Učitavanje objava...
@@ -62,7 +84,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
             Objave predmeta
           </h3>
           <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-            {posts.length} {posts.length === 1 ? "objava" : posts.length < 5 ? "objave" : "objava"}
+            {total} {total === 1 ? "objava" : total < 5 ? "objave" : "objava"}
           </p>
         </div>
         {isAssistant && (
@@ -78,11 +100,8 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       </div>
 
       {/* Empty state */}
-      {posts.length === 0 && (
-        <div
-          className="py-10 text-center"
-          style={{ border: "1px dashed var(--color-border-hi)" }}
-        >
+      {posts.length === 0 && !isLoading && (
+        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.FileText size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
             {isAssistant ? "Nema objava. Kreirajte prvu objavu." : "Nema objava za ovaj predmet."}
@@ -91,7 +110,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       )}
 
       {/* Posts grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3" style={{ opacity: isLoading ? 0.6 : 1, transition: "opacity 0.15s" }}>
         {posts.map(post => (
           <PostCard
             key={post.id}
@@ -107,41 +126,29 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
         ))}
       </div>
 
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={total}
+          pageSize={PAGE_SIZE}
+          onChange={handlePageChange}
+        />
+      )}
+
       {/* Delete confirm */}
       {deleteId != null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(5,6,8,0.75)", backdropFilter: "blur(2px)" }}
-        >
-          <div
-            className="w-full max-w-sm p-6 space-y-4"
-            style={{
-              background: "var(--color-ink-200)",
-              border: "1px solid var(--color-border-hi)",
-              borderTop: "2px solid var(--color-danger, #f87171)",
-            }}
-          >
-            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-              Brisanje objave
-            </p>
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-              Da li ste sigurni? Ova akcija je nepovratna i briše i priložene fajlove.
-            </p>
-            <div className="flex items-center justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setDeleteId(null)}>
-                Odustani
-              </Button>
-              <Button
-                variant="danger"
-                size="sm"
-                loading={deleteMutation.isPending}
-                onClick={() => deleteMutation.mutate(deleteId)}
-              >
-                Obriši
-              </Button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          title="Brisanje objave"
+          description="Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove."
+          confirmLabel="Obriši"
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(deleteId)}
+          onCancel={() => setDeleteId(null)}
+          icon={<Icon.Trash size={16} />}
+          danger
+        />
       )}
 
       {/* Modals */}

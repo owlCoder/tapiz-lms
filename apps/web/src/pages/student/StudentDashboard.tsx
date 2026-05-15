@@ -20,6 +20,7 @@ import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
+import { PostList } from "../../components/posts/PostList";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
@@ -315,6 +316,21 @@ export default function StudentDashboard() {
               <div className="border border-border bg-ink-200 p-5 flex items-center justify-center">
                 <Skeleton className="h-36 w-36 rounded-full" />
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Objave */}
+        {subjectId && (
+          <div
+            className="border border-border bg-ink-200"
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}
+          >
+            <div className="border-b border-border px-4 py-2.5">
+              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Objave</span>
+            </div>
+            <div className="p-4">
+              <PostList subjectId={subjectId} isAssistant={false} />
             </div>
           </div>
         )}

@@ -169,3 +169,9 @@ export const Intersect = ({ size = 18, className, style }: IconProps) => (
     <circle cx="15" cy="12" r="6" />
   </svg>
 );
+
+export const Megaphone = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.75}>
+    <path d="M3 11l19-9-9 19-2-8-8-2z" />
+  </svg>
+);

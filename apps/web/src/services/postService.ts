@@ -1,11 +1,18 @@
 import apiClient from "./apiClient";
 import type { PostSummaryDto } from "../models/posts/PostSummaryDto";
+
+export interface PostPage {
+  data: PostSummaryDto[];
+  total: number;
+  totalPages: number;
+  page: number;
+}
 import type { PostDetailDto } from "../models/posts/PostDetailDto";
 import type { PostAttachmentDto } from "../models/posts/PostAttachmentDto";
 
 export const postService = {
-  listBySubject: (subjectId: number) =>
-    apiClient.get<PostSummaryDto[]>(`/posts/subject/${subjectId}`),
+  listBySubject: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PostPage>(`/posts/subject/${subjectId}`, { params: { page, limit } }),
 
   get: (id: number) =>
     apiClient.get<PostDetailDto>(`/posts/${id}`),

@@ -1,8 +1,7 @@
-// Confirmation dialog with title, description, and confirm/cancel actions.
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../forms/Button";
-import { Check, X } from "../../icons";
+import { X } from "../../icons";
 
 interface ConfirmDialogProps {
   title: string;
@@ -28,29 +27,58 @@ export function ConfirmDialog({
   danger = false,
 }: ConfirmDialogProps) {
   return createPortal(
-    <div className="fixed inset-0 z-300 flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onCancel} />
-      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-full max-w-sm" style={{ animation: "var(--animate-scale-in)" }}>
-        {icon && (
-          <div className={`flex items-center justify-center w-12 h-12 rounded-xl mb-4 mx-auto ${danger ? "text-red-600 bg-red-50" : "bg-primary-50 text-primary-600"}`}>
-            {icon}
+    <div className="fixed inset-0 z-300 flex items-center justify-center px-4"
+      style={{ background: "rgba(5,6,8,0.75)", backdropFilter: "blur(2px)" }}
+    >
+      <div
+        className="relative w-full max-w-sm"
+        style={{
+          background: "var(--color-ink-200)",
+          border: "1px solid var(--color-border-hi)",
+          borderTop: danger ? "2px solid var(--color-danger, #f87171)" : "2px solid var(--color-primary-300)",
+          animation: "var(--animate-scale-in)",
+        }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="p-6 flex flex-col gap-4">
+          {/* Icon + title row */}
+          <div className="flex items-center gap-3">
+            {icon && (
+              <div
+                className="flex items-center justify-center w-9 h-9 shrink-0"
+                style={{
+                  background: danger ? "rgba(248,113,113,0.1)" : "rgba(94,231,255,0.08)",
+                  border: danger ? "1px solid rgba(248,113,113,0.25)" : "1px solid rgba(94,231,255,0.15)",
+                  color: danger ? "var(--color-danger, #f87171)" : "var(--color-primary-300)",
+                }}
+              >
+                {icon}
+              </div>
+            )}
+            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+              {title}
+            </p>
           </div>
-        )}
-        <h3 className="text-base font-semibold text-gray-900 text-center mb-1">{title}</h3>
-        <div className="text-sm text-gray-500 text-center mb-5">{description}</div>
-        <div className="flex gap-2">
-          <Button variant="secondary" fullWidth onClick={onCancel} disabled={loading} icon={<X size={14} />}>
-            {cancelLabel}
-          </Button>
-          <Button
-            variant={danger ? "danger" : "primary"}
-            fullWidth
-            onClick={onConfirm}
-            loading={loading}
-            icon={<Check size={14} />}
-          >
-            {confirmLabel}
-          </Button>
+
+          {/* Description */}
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
+            {description}
+          </p>
+
+          {/* Actions */}
+          <div className="flex items-center justify-end gap-2">
+            <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={loading}>
+              {cancelLabel}
+            </Button>
+            <Button
+              variant={danger ? "danger" : "primary"}
+              size="sm"
+              onClick={onConfirm}
+              loading={loading}
+            >
+              {confirmLabel}
+            </Button>
+          </div>
         </div>
       </div>
     </div>,

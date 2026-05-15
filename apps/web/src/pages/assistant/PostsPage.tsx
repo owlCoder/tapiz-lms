@@ -18,10 +18,11 @@ export default function PostsPage() {
   });
 
   const activeSubjects = subjects.filter(s => s.isActive !== false);
+  const selectedSubject = activeSubjects.find(s => s.id === selectedSubjectId) ?? null;
 
   return (
-    <Layout>
-      <div className="flex flex-col gap-6 px-4 py-6 max-w-5xl mx-auto w-full">
+    <Layout wide>
+      <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
@@ -44,14 +45,18 @@ export default function PostsPage() {
                   key={s.id}
                   type="button"
                   onClick={() => setSelectedSubjectId(s.id)}
-                  className="px-3 py-1.5 text-xs font-medium transition-colors"
+                  className="flex flex-col items-start px-3 py-2 text-left transition-colors"
                   style={{
                     background: selectedSubjectId === s.id ? "rgba(94,231,255,0.1)" : "var(--color-ink-300)",
                     border: selectedSubjectId === s.id ? "1px solid var(--color-primary-300)" : "1px solid var(--color-border-hi)",
-                    color: selectedSubjectId === s.id ? "var(--color-primary-300)" : "var(--color-txt-2)",
                   }}
                 >
-                  {s.name}
+                  <span className="text-xs font-medium" style={{ color: selectedSubjectId === s.id ? "var(--color-primary-300)" : "var(--color-txt-2)" }}>
+                    {s.name}
+                  </span>
+                  <span className="text-[10px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                    {s.academicYear}
+                  </span>
                 </button>
               ))}
             </div>
@@ -67,8 +72,20 @@ export default function PostsPage() {
           </div>
         )}
 
-        {selectedSubjectId != null && (
-          <PostList subjectId={selectedSubjectId} isAssistant />
+        {selectedSubjectId != null && selectedSubject && (
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+                {selectedSubject.name}
+              </span>
+              <span className="text-xs px-2 py-0.5 font-mono" style={{ color: "var(--color-txt-4)", background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+                {selectedSubject.academicYear}
+              </span>
+            </div>
+            <div className="mt-2">
+              <PostList subjectId={selectedSubjectId} isAssistant />
+            </div>
+          </div>
         )}
 
         {selectedSubjectId == null && activeSubjects.length > 0 && !isLoading && (

@@ -21,7 +21,7 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Predmeti", to: "/assistant/subjects", icon: Icons.book, sectionHeader: "Nastava", sectionKey: "nastava", sectionIcon: SectionIcons.nastava },
   { label: "Termini", to: "/assistant/sessions", icon: Icons.calendar },
   { label: "Tabele", to: "/assistant/score-sheets", icon: Icons.table },
-  { label: "Objave", to: "/assistant/posts", icon: Icons.fileText },
+  { label: "Objave", to: "/assistant/posts", icon: Icons.megaphone },
 
   { label: "Prisustva", to: "/assistant/attendances", icon: Icons.checkSquare, sectionHeader: "Evidencija", sectionKey: "evidencija", sectionIcon: SectionIcons.evidencija },
   { label: "Izostanci", to: "/assistant/absences", icon: Icons.userMinus },

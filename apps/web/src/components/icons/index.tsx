@@ -66,6 +66,7 @@ export {
   ActivityMenu,
   Compare,
   Intersect,
+  Megaphone,
 } from "./FeedbackIcons";
 
 export {
