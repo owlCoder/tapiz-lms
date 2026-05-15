@@ -5,7 +5,7 @@ import type { IPostRepository } from "../../../Domain/repositories/post/IPostRep
 import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 
-const MAX_FILE_SIZE = 250 * 1024 * 1024; // 250 MB
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 
 const ALLOWED_MIME_TYPES = new Set([
   "application/pdf",
@@ -33,7 +33,7 @@ export class PostAttachmentService {
     buffer: Buffer,
   ): Promise<Result<PostAttachment>> {
     if (buffer.byteLength > MAX_FILE_SIZE) {
-      return Err("Fajl ne sme biti veći od 250 MB", StatusByCode[ErrorCode.VALIDATION]);
+      return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
     }
 
     if (!ALLOWED_MIME_TYPES.has(mimeType)) {
