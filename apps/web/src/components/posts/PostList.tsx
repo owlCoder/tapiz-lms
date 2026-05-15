@@ -20,8 +20,21 @@ interface PostListProps {
   isAssistant: boolean;
 }
 
+const PREVIEW_LIMIT = 250;
+
+function extractPlainText(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (!content || typeof content !== "object") return "";
+  const node = content as { text?: string; content?: unknown[] };
+  if (node.text) return node.text;
+  if (Array.isArray(node.content)) return node.content.map(extractPlainText).join("");
+  return "";
+}
+
 // ── Student full post card ────────────────────────────────────────────────────
 function StudentPostCard({ postId }: { postId: number }) {
+  const [expanded, setExpanded] = useState(false);
+
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId),
     queryFn: () => postService.get(postId).then(r => r.data),
@@ -42,6 +55,10 @@ function StudentPostCard({ postId }: { postId: number }) {
     );
   }
   if (!post) return null;
+
+  const plainText = extractPlainText(post.content);
+  const isLong = plainText.length > PREVIEW_LIMIT;
+  const showFull = !isLong || expanded;
 
   return (
     <div
@@ -75,9 +92,25 @@ function StudentPostCard({ postId }: { postId: number }) {
           </div>
         </div>
 
-        {/* Full content */}
+        {/* Content */}
         <div style={{ paddingLeft: "2.25rem" }}>
-          <PostEditor content={post.content} onChange={() => {}} readOnly />
+          {showFull ? (
+            <PostEditor content={post.content} onChange={() => {}} readOnly />
+          ) : (
+            <p className="text-sm" style={{ color: "var(--color-txt-2)", lineHeight: 1.6 }}>
+              {plainText.slice(0, PREVIEW_LIMIT)}
+              <span style={{ color: "var(--color-txt-4)" }}>…</span>
+            </p>
+          )}
+          {isLong && (
+            <button
+              onClick={() => setExpanded(prev => !prev)}
+              className="mt-1 text-xs font-medium"
+              style={{ color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+            >
+              {expanded ? "Prikaži manje" : "Pročitajte više"}
+            </button>
+          )}
         </div>
 
         {/* Attachments */}
