@@ -13,6 +13,15 @@ interface DetailModalProps {
   onNext: (() => void) | null;
 }
 
+const isUrl = (value: string) => {
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 export function DetailModal({ response, questions, index, onClose, onPrev, onNext }: DetailModalProps) {
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -52,13 +61,35 @@ export function DetailModal({ response, questions, index, onClose, onPrev, onNex
                 {display.length === 0 ? (
                   <p className="text-sm text-gray-300 italic">Bez odgovora</p>
                 ) : display.length === 1 ? (
-                  <p className="text-sm text-gray-800 bg-gray-50 rounded-xl px-3 py-2.5 whitespace-pre-wrap">{display[0]}</p>
+                  isUrl(String(display[0])) ? (
+                    <a
+                      href={String(display[0])}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-800 hover:underline bg-gray-50 rounded-xl px-3 py-2.5 break-all"
+                    >
+                      <span>{display[0]}</span>
+                      <Icon.ExternalLink size={12} className="shrink-0" />
+                    </a>
+                  ) : (
+                    <p className="text-sm text-gray-800 bg-gray-50 rounded-xl px-3 py-2.5 whitespace-pre-wrap">{display[0]}</p>
+                  )
                 ) : (
                   <ul className="space-y-1">
                     {display.map((item, i) => (
                       <li key={i} className="flex items-center gap-2 text-sm text-gray-800">
                         <span className="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0" />
-                        {item}
+                        {isUrl(String(item)) ? (
+                          <a
+                            href={String(item)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 text-primary-600 hover:text-primary-800 hover:underline break-all"
+                          >
+                            <span>{item}</span>
+                            <Icon.ExternalLink size={11} className="shrink-0" />
+                          </a>
+                        ) : item}
                       </li>
                     ))}
                   </ul>

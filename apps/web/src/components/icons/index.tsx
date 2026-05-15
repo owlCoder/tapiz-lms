@@ -26,7 +26,8 @@ export {
   History,
   RotateCcw,
   Pdf,
-  Printer
+  Printer,
+  ExternalLink
 } from "./ActionIcons";
 
 export {

@@ -29,6 +29,54 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
     return String(answer);
   };
 
+  const isUrl = (value: string) => {
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  };
+
+  const renderAnswerCell = (display: string | null) => {
+    if (!display) return <span className="text-gray-300">—</span>;
+    if (isUrl(display)) {
+      return (
+        <a
+          href={display}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1 text-primary-600 hover:text-primary-800 hover:underline truncate max-w-40"
+          title={display}
+          onClick={e => e.stopPropagation()}
+        >
+          <span className="truncate">{display}</span>
+          <Icon.ExternalLink size={11} className="shrink-0" />
+        </a>
+      );
+    }
+    return <span className="block truncate max-w-40" title={display}>{display}</span>;
+  };
+
+  const renderAnswerMobile = (display: string | null) => {
+    if (!display) return <span className="text-gray-300">—</span>;
+    if (isUrl(display)) {
+      return (
+        <a
+          href={display}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1 text-primary-600 hover:text-primary-800 hover:underline break-all"
+          onClick={e => e.stopPropagation()}
+        >
+          <span>{display}</span>
+          <Icon.ExternalLink size={11} className="shrink-0" />
+        </a>
+      );
+    }
+    return <span className="text-sm text-gray-800 wrap-break-word">{display}</span>;
+  };
+
   return (
     <>
       {}
@@ -62,9 +110,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                   const display = getAnswerDisplay(r.answers[q.id]);
                   return (
                     <td key={q.id} className="px-4 py-3 text-gray-700 max-w-48">
-                      <span className="block truncate max-w-40" title={display || ""}>
-                        {display || <span className="text-gray-300">—</span>}
-                      </span>
+                      {renderAnswerCell(display)}
                     </td>
                   );
                 })}
@@ -144,9 +190,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                     <span className="text-[11px] font-medium text-gray-400 uppercase tracking-wide">
                       {ans.label}
                     </span>
-                    <span className="text-sm text-gray-800 wrap-break-word">
-                      {ans.value || <span className="text-gray-300">—</span>}
-                    </span>
+                    {renderAnswerMobile(ans.value)}
                   </div>
                 ))}
                 {remainingCount > 0 && (
