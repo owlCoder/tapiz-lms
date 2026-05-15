@@ -1,7 +1,8 @@
 // React Query hooks for attendance records and statistics.
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { attendanceService } from "../../services/attendanceService";
 import { qk } from "../queryKeys";
+import type { SortKey, SortDir } from "../../types/StatsRow";
 
 export function useAttendances(subjectId: number | null) {
   return useQuery({
@@ -36,5 +37,23 @@ export function useMyAttendance(subjectId: number | null) {
     queryFn: () => attendanceService.getMy(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
     staleTime: 5 * 60 * 1000,
+  });
+}
+
+export function useStudentStatsPaged(
+  subjectId: number | null,
+  page: number,
+  limit: number,
+  search: string | undefined,
+  sortKey: SortKey,
+  sortDir: SortDir,
+  absenceThreshold: number,
+) {
+  return useQuery({
+    queryKey: qk.attendanceStudentStats(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold),
+    queryFn: () => attendanceService.getStudentStatsPaged(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 }

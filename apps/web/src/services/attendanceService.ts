@@ -2,6 +2,9 @@
 import apiClient from "./apiClient";
 import type { Attendance, MyAttendance } from "../models/attendance/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
+import type { PageResult } from "../types/pagination";
+import type { Row } from "../types/StatsRow";
+import type { SortKey, SortDir } from "../types/StatsRow";
 
 export const attendanceService = {
   scan: (sessionId: number, token: string) =>
@@ -27,4 +30,25 @@ export const attendanceService = {
     ),
   manualDelete: (attendanceId: number, subjectId: number) =>
     apiClient.delete(`/attendance/${attendanceId}?subjectId=${subjectId}`),
+
+  getStudentStatsPaged: (
+    subjectId: number,
+    page: number,
+    limit: number,
+    search: string | undefined,
+    sortKey: SortKey,
+    sortDir: SortDir,
+    absenceThreshold: number,
+  ) => {
+    const params = new URLSearchParams({
+      subjectId: String(subjectId),
+      page: String(page),
+      limit: String(limit),
+      sortKey,
+      sortDir,
+      absenceThreshold: String(absenceThreshold),
+    });
+    if (search) params.set("search", search);
+    return apiClient.get<PageResult<Row>>(`/attendance/student-stats?${params}`);
+  },
 };

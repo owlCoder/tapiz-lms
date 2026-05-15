@@ -22,7 +22,7 @@ import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
-  { key: "detalji" as AnalyticsTab, label: "Detalji", icon: Table },
+  { key: "detalji" as AnalyticsTab, label: "Tabela", icon: Table },
 ];
 
 export default function AnalyticsPage() {
@@ -201,7 +201,12 @@ export default function AnalyticsPage() {
 
             {activeTab === "detalji" && (
               <div style={{ animation: "var(--animate-fade-in-up)" }}>
-                <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
+                <StudentStatsTable
+                  subjectId={subjectId}
+                  absenceThreshold={absenceThreshold}
+                  totalSessions={stats.totalSessions}
+                  filteredStats={sessionTypeFilter ? stats : undefined}
+                />
               </div>
             )}
           </>
