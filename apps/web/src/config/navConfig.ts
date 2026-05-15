@@ -27,7 +27,8 @@ export const ASSISTANT_NAV: NavItem[] = [
   { label: "Poređenje", to: "/assistant/sessions/compare", icon: Icons.intersect },
   { label: "QR Kod", to: "/assistant/qr", icon: Icons.qrCode },
 
-  { label: "Izveštaj", to: "/assistant/analytics", icon: Icons.barChart, sectionHeader: "Analitika", sectionKey: "analitika", sectionIcon: SectionIcons.analitika },
+  { label: "Analitika", to: "/assistant/analytics", icon: Icons.barChart, sectionHeader: "Analitika", sectionKey: "analitika", sectionIcon: SectionIcons.analitika },
+  { label: "Izveštaji", to: "/assistant/reports", icon: Icons.report },
   { label: "Komparacija", to: "/assistant/analytics/compare", icon: Icons.compare },
 
   { label: "Forme", to: "/assistant/forms", icon: Icons.formIcon, sectionHeader: "Forme", sectionKey: "forme", sectionIcon: SectionIcons.forme },
