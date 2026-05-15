@@ -257,6 +257,7 @@ export const materials = pgTable("materials", {
   title:       varchar("title", { length: 300 }).notNull(),
   description: text("description").notNull().default(""),
   folder:      varchar("folder", { length: 200 }).notNull().default(""),
+  sortOrder:   integer("sortOrder").notNull().default(0),
   subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),

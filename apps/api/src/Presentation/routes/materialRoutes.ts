@@ -91,6 +91,24 @@ export function createMaterialRouter(materialService: IMaterialService): Hono {
     return c.json(result.value);
   });
 
+  // ── POST /reorder — promeni redosled materijala unutar foldera (asistent) ──
+  r.post("/reorder", authenticate, authorize("assistant"), async (c) => {
+    let body: { orderedIds?: unknown };
+    try {
+      body = await c.req.json();
+    } catch {
+      return sendError(c, "Neispravan JSON", 400);
+    }
+
+    if (!Array.isArray(body.orderedIds) || body.orderedIds.some(id => typeof id !== "number")) {
+      return sendError(c, "orderedIds mora biti niz brojeva", 400);
+    }
+
+    const result = await materialService.reorderInFolder(c.get("user").sub, body.orderedIds as number[]);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Redosled ažuriran" });
+  });
+
   // ── DELETE /:id — obriši materijal (asistent) ─────────────────────────────
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
     const id = intParam(c.req.param("id"));

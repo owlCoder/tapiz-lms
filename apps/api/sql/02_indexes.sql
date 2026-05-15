@@ -135,7 +135,7 @@ CREATE INDEX IF NOT EXISTS idx_posts_assistant       ON posts (assistant_id);
 
 CREATE INDEX IF NOT EXISTS idx_post_attachments_post ON post_attachments (post_id);
 
-CREATE INDEX IF NOT EXISTS idx_materials_subject        ON materials (subject_id);
-CREATE INDEX IF NOT EXISTS idx_materials_subject_folder ON materials (subject_id, folder);
-CREATE INDEX IF NOT EXISTS idx_materials_assistant      ON materials (assistant_id);
-CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachments (material_id);
+CREATE INDEX IF NOT EXISTS idx_materials_subject        ON materials(subject_id);
+CREATE INDEX IF NOT EXISTS idx_materials_subject_folder ON materials(subject_id, folder);
+CREATE INDEX IF NOT EXISTS idx_materials_assistant      ON materials(assistant_id);
+CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachments(material_id);

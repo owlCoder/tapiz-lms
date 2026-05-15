@@ -48,6 +48,10 @@ export class MaterialBaseService {
     return this.materialRepo.update(id, assistantId, patch);
   }
 
+  reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    return this.materialRepo.reorderInFolder(assistantId, orderedIds);
+  }
+
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const result = await this.materialRepo.delete(id, assistantId);
     if (!result.ok) return result;

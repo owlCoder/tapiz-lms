@@ -18,6 +18,7 @@ export interface IMaterialRepository {
   findById(id: number): Promise<Result<MaterialDetailDto | null>>;
   create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>>;
   update(id: number, assistantId: number, dto: UpdateMaterialDto): Promise<Result<Material>>;
+  reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>>;
   delete(id: number, assistantId: number): Promise<Result<boolean>>;
   isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
 }

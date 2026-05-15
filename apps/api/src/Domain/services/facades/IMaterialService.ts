@@ -13,6 +13,7 @@ export interface IMaterialService {
   getById(id: number): Promise<Result<MaterialDetailDto>>;
   create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>>;
   update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>>;
+  reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>>;
   delete(assistantId: number, id: number): Promise<Result<void>>;
   uploadAttachment(assistantId: number, materialId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<MaterialAttachment>>;
   deleteAttachment(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>>;

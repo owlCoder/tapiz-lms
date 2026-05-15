@@ -1,4 +1,4 @@
-import { eq, and, desc, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materials, materialAttachments } from "../../db/schema";
 import { Material } from "../../../Domain/models/Material";
@@ -45,6 +45,7 @@ export class MaterialRepository implements IMaterialRepository {
           title:           materials.title,
           description:     materials.description,
           folder:          materials.folder,
+          sortOrder:       materials.sortOrder,
           subject_id:      materials.subject_id,
           assistant_id:    materials.assistant_id,
           attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
@@ -53,7 +54,7 @@ export class MaterialRepository implements IMaterialRepository {
         })
         .from(materials)
         .where(condition)
-        .orderBy(materials.folder, desc(materials.createdAt))
+        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
         .limit(limit)
         .offset((page - 1) * limit);
 
@@ -91,6 +92,7 @@ export class MaterialRepository implements IMaterialRepository {
           title:           materials.title,
           description:     materials.description,
           folder:          materials.folder,
+          sortOrder:       materials.sortOrder,
           subject_id:      materials.subject_id,
           assistant_id:    materials.assistant_id,
           attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
@@ -99,7 +101,7 @@ export class MaterialRepository implements IMaterialRepository {
         })
         .from(materials)
         .where(eq(materials.subject_id, subjectId))
-        .orderBy(materials.folder, desc(materials.createdAt));
+        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt));
 
       const materialIds = rows.map(r => r.id);
       const allAttachments = materialIds.length > 0
@@ -148,6 +150,7 @@ export class MaterialRepository implements IMaterialRepository {
         title:        m.title,
         description:  m.description,
         folder:       m.folder,
+        sortOrder:    m.sortOrder,
         subject_id:   m.subject_id,
         assistant_id: m.assistant_id,
         attachments:  attachmentRows.map(mapAttachment),
@@ -183,6 +186,7 @@ export class MaterialRepository implements IMaterialRepository {
       if (dto.title       !== undefined) values.title       = dto.title;
       if (dto.description !== undefined) values.description = dto.description;
       if (dto.folder      !== undefined) values.folder      = dto.folder;
+      if (dto.sortOrder   !== undefined) values.sortOrder   = dto.sortOrder;
 
       const [row] = await this.db
         .update(materials)
@@ -194,6 +198,22 @@ export class MaterialRepository implements IMaterialRepository {
       return Ok(rowToMaterial(row));
     } catch {
       return Err("Greška pri ažuriranju materijala", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    try {
+      await this.db.transaction(async (tx) => {
+        for (let i = 0; i < orderedIds.length; i++) {
+          await tx
+            .update(materials)
+            .set({ sortOrder: i, updatedAt: new Date() })
+            .where(and(eq(materials.id, orderedIds[i]), eq(materials.assistant_id, assistantId)));
+        }
+      });
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri promeni redosleda", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

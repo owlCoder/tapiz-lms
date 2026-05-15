@@ -36,6 +36,10 @@ export class MaterialServiceFacade implements IMaterialService {
     return this.base.update(assistantId, id, dto);
   }
 
+  reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    return this.base.reorderInFolder(assistantId, orderedIds);
+  }
+
   delete(assistantId: number, id: number): Promise<Result<void>> {
     return this.base.delete(assistantId, id);
   }
