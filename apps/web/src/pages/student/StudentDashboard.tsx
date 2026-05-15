@@ -21,6 +21,7 @@ import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
 import { PostList } from "../../components/posts/PostList";
+import { StudentMaterialView } from "../../components/materials/StudentMaterialView";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
@@ -331,6 +332,21 @@ export default function StudentDashboard() {
             </div>
             <div className="p-4">
               <PostList subjectId={subjectId} isAssistant={false} />
+            </div>
+          </div>
+        )}
+
+        {/* Materijali */}
+        {subjectId && (
+          <div
+            className="border border-border bg-ink-200"
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
+          >
+            <div className="border-b border-border px-4 py-2.5">
+              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Materijali</span>
+            </div>
+            <div className="p-4">
+              <StudentMaterialView subjectId={subjectId} />
             </div>
           </div>
         )}
