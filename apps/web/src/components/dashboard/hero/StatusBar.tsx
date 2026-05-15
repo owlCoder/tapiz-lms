@@ -1,24 +1,42 @@
 import { Gear } from "../../icons";
+import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
+
+function formatUptime(sec: number) {
+  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m`;
+}
 
 interface StatusBarProps {
   onAdminOpen: () => void;
 }
 
 export function StatusBar({ onAdminOpen }: StatusBarProps) {
+  const { data: health, isError } = useHealthQuery();
+
+  const ok = !isError && health?.status === "healthy";
+  const dbOk = health?.database.status === "connected";
+
+  const pills = [
+    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "—" },
+    { label: "API", value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
+    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
+    { label: "INFRASTRUKTURA", value: "● Operativno", cls: ok ? "text-good" : "text-warn" },
+  ];
+
   return (
     <div className="flex flex-wrap items-center gap-0 border-b border-border bg-ink-100 text-[11px] font-mono">
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border">
-        <span className="w-1.5 h-1.5 bg-good tz-pulse shrink-0" />
-        <span className="text-good tracking-[.06em] font-medium">Svi sistemi rade ispravno</span>
+        <span className={`w-1.5 h-1.5 shrink-0 ${ok ? "bg-good tz-pulse" : "bg-warn"}`} />
+        <span className={`tracking-[.06em] font-medium ${ok ? "text-good" : "text-warn"}`}>
+          {isError || !health ? "Server nije dostupan" : ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
+        </span>
       </div>
       <div className="flex-1" />
       <div className="flex flex-wrap">
-        {[
-          { label: "UPTIME", value: "—" },
-          { label: "API", value: "v6.0.1 · 30ms" },
-          { label: "BAZA", value: "pg 17.9" },
-          { label: "INFRASTRUKTURA", value: "● Operativno", cls: "text-good" },
-        ].map(({ label, value, cls = "text-txt-1" }) => (
+        {pills.map(({ label, value, cls = "text-txt-1" }) => (
           <div key={label} className="flex flex-col px-4 py-2.5 border-l border-border">
             <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase mb-0.5">{label}</span>
             <span className={`font-semibold tracking-[.04em] ${cls}`}>{value}</span>

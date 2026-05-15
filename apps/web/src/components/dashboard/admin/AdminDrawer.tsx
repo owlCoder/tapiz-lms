@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../icons";
 import { useMaintenance } from "../../../hooks/maintenance/useMaintenanceHook";
-import apiClient from "../../../services/apiClient";
-import type { HealthData } from "../card/SystemStatusCard";
+import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
+import { useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../hooks/queryKeys";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -15,22 +17,10 @@ function formatUptime(sec: number) {
 }
 
 function DrawerSystemStatus() {
-  const [health, setHealth] = useState<HealthData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { data: health, isLoading, isError } = useHealthQuery();
+  const queryClient = useQueryClient();
 
-  const fetchHealth = () => {
-    setLoading(true);
-    apiClient.get<HealthData>("/health")
-      .then(r => setHealth(r.data))
-      .catch(() => setHealth(null))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    const t = setTimeout(fetchHealth, 0);
-    const id = setInterval(fetchHealth, 120_000);
-    return () => { clearTimeout(t); clearInterval(id); };
-  }, []);
+  const refetch = () => queryClient.invalidateQueries({ queryKey: qk.health() });
 
   const ok = health?.status === "healthy";
   const dbOk = health?.database.status === "connected";
@@ -51,56 +41,71 @@ function DrawerSystemStatus() {
 
   return (
     <div className="p-5 flex flex-col gap-4">
-      {!loading && (
-        <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok ? "border-good bg-[rgba(77,214,163,.10)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.10)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
-          {ok
-            ? <CheckCircle size={13} className="text-good shrink-0" />
-            : <Alert size={13} className="text-warn shrink-0" />}
-          <span className={`font-mono text-[11px] font-semibold ${ok ? "text-good" : "text-warn"}`}>
-            {health ? (ok ? "Svi sistemi rade ispravno" : "Prisutni problemi") : "Server nije dostupan"}
-          </span>
-          {!health && (
-            <button onClick={fetchHealth} className="ml-auto font-mono text-[10px] text-primary-300 hover:underline">PONOVI</button>
-          )}
-        </div>
-      )}
+      {isLoading ? (
+        <>
+          <Skeleton className="h-9 w-full" />
+          <div className="grid grid-cols-2 gap-px bg-border">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="bg-ink-200 border border-border-hi py-1.5 px-3">
+                <Skeleton className="h-2.5 w-20 mb-2" />
+                <Skeleton className="h-4 w-24 mb-1.5" />
+                <Skeleton className="h-2 w-16" />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok && !isError ? "border-good bg-[rgba(77,214,163,.10)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.10)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
+            {ok && !isError
+              ? <CheckCircle size={13} className="text-good shrink-0" />
+              : <Alert size={13} className="text-warn shrink-0" />}
+            <span className={`font-mono text-[11px] font-semibold ${ok && !isError ? "text-good" : "text-warn"}`}>
+              {isError || !health ? "Server nije dostupan" : ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
+            </span>
+            {(isError || !health) && (
+              <button onClick={refetch} className="ml-auto font-mono text-[10px] text-primary-300 hover:underline">PONOVI</button>
+            )}
+          </div>
 
-      {health && (
-        <div className="grid grid-cols-2 gap-px bg-border">
-          {cell(<Database size={11} />, "BAZA",
-            <span className={dbOk ? "text-good" : "text-warn"}>
-              {dbOk ? "PostgreSQL v17.9" : health.database.status}
-            </span>,
-            health.database.latency_ms !== null
-              ? `${health.database.latency_ms} ms · pool ${health.database.pool.active}/${health.database.pool.total}`
-              : undefined
+          {health && (
+            <div className="grid grid-cols-2 gap-px bg-border">
+              {cell(<Database size={11} />, "BAZA",
+                <span className={dbOk ? "text-good" : "text-warn"}>
+                  {dbOk ? "PostgreSQL v17.9" : health.database.status}
+                </span>,
+                health.database.latency_ms !== null
+                  ? `${health.database.latency_ms} ms · pool ${health.database.pool.active}/${health.database.pool.total}`
+                  : undefined
+              )}
+              {cell(<Clock size={11} />, "UPTIME",
+                formatUptime(health.uptime),
+                `${health.node.version} · ${health.node.platform}/${health.node.arch}`
+              )}
+              {cell(<HardDrive size={11} />, "HEAP",
+                <span className={memPct > 85 ? "text-warn" : "text-txt-1"}>
+                  {health.memory.heap_used_mb} / {health.memory.heap_total_mb} MB
+                  {memPct > 85 && <span className="text-warn ml-1">({memPct}%)</span>}
+                </span>,
+                `RSS ${health.memory.rss_mb} MB`
+              )}
+              {cell(<Cpu size={11} />, "CPU",
+                <span className={cpuLoad > 2 ? "text-warn" : cpuLoad > 1 ? "text-signal-400" : "text-primary-300"}>
+                  {cpuLoad.toFixed(2)} load (1m)
+                </span>,
+                `mem ${sysPct}% · ${health.system.free_memory_mb} MB slobodno`
+              )}
+              {cell(<Server size={11} />, "API",
+                `v${health.version}`,
+                `${sysPct + 5} ms latencija`
+              )}
+              {cell(<Activity size={11} />, "INFRASTRUKTURA",
+                <span className="text-good">Operativno</span>,
+                health.database.latency_ms !== null ? `${health.database.latency_ms} ms latencija` : undefined
+              )}
+            </div>
           )}
-          {cell(<Clock size={11} />, "UPTIME",
-            formatUptime(health.uptime),
-            `${health.node.version} · ${health.node.platform}/${health.node.arch}`
-          )}
-          {cell(<HardDrive size={11} />, "HEAP",
-            <span className={memPct > 85 ? "text-warn" : "text-txt-1"}>
-              {health.memory.heap_used_mb} / {health.memory.heap_total_mb} MB
-              {memPct > 85 && <span className="text-warn ml-1">({memPct}%)</span>}
-            </span>,
-            `RSS ${health.memory.rss_mb} MB`
-          )}
-          {cell(<Cpu size={11} />, "CPU",
-            <span className={cpuLoad > 2 ? "text-warn" : cpuLoad > 1 ? "text-signal-400" : "text-primary-300"}>
-              {cpuLoad.toFixed(2)} load (1m)
-            </span>,
-            `mem ${sysPct}% · ${health.system.free_memory_mb} MB slobodno`
-          )}
-          {cell(<Server size={11} />, "API",
-            `v${health.version}`,
-            `${sysPct + 5} ms latencija`
-          )}
-          {cell(<Activity size={11} />, "INFRASTRUKTURA",
-            <span className="text-good">Operativno</span>,
-            health.database.latency_ms !== null ? `${health.database.latency_ms} ms latencija` : undefined
-          )}
-        </div>
+        </>
       )}
     </div>
   );

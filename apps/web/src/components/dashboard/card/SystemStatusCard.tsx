@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
-import apiClient from "../../../services/apiClient";
+import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
 export interface HealthData {
   status: "healthy" | "unhealthy";
   timestamp: string;
@@ -18,6 +17,8 @@ export interface HealthData {
   system: { cpu_load_avg: number[]; total_memory_mb: number; free_memory_mb: number; memory_usage_percent: number };
 }
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../hooks/queryKeys";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400);
@@ -45,24 +46,10 @@ function MetricBar({ pct, ok }: { pct: number; ok: boolean }) {
 }
 
 export function SystemStatusCard() {
-  const [health, setHealth] = useState<HealthData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [, setLastRefresh] = useState<Date | null>(null);
+  const { data: health, isLoading, isError } = useHealthQuery();
+  const queryClient = useQueryClient();
 
-  const fetchHealth = () => {
-    setIsLoading(true);
-    apiClient
-      .get<HealthData>("/health")
-      .then((r) => { setHealth(r.data); setLastRefresh(new Date()); })
-      .catch(() => setHealth(null))
-      .finally(() => setIsLoading(false));
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchHealth(), 0);
-    const id = setInterval(fetchHealth, 120_000);
-    return () => { clearTimeout(timer); clearInterval(id); };
-  }, []);
+  const fetchHealth = () => queryClient.invalidateQueries({ queryKey: qk.health() });
 
   const ok = health?.status === "healthy";
   const memPct = health ? Math.round((health.memory.heap_used_mb / health.memory.heap_total_mb) * 100) : 0;
@@ -98,7 +85,7 @@ export function SystemStatusCard() {
             ))}
           </div>
         </>
-      ) : health === null ? (
+      ) : isError || !health ? (
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "color-mix(in srgb, var(--color-warn) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warn) 25%, transparent)", borderLeft: "3px solid var(--color-warn)" }}>
           <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
