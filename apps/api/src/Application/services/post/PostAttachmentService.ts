@@ -55,6 +55,12 @@ export class PostAttachmentService {
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
+  async deleteAllForPost(postId: number): Promise<void> {
+    const result = await this.attachmentRepo.findByPost(postId);
+    if (!result.ok) return;
+    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId)));
+  }
+
   async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {
     const ownerResult = await this.postRepo.isOwner(postId, assistantId);
     if (!ownerResult.ok) return ownerResult;

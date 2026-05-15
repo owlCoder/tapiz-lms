@@ -40,7 +40,8 @@ export class MaterialServiceFacade implements IMaterialService {
     return this.base.reorderInFolder(assistantId, orderedIds);
   }
 
-  delete(assistantId: number, id: number): Promise<Result<void>> {
+  async delete(assistantId: number, id: number): Promise<Result<void>> {
+    await this.attachment.deleteAllForMaterial(id);
     return this.base.delete(assistantId, id);
   }
 

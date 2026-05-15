@@ -31,7 +31,8 @@ export class PostServiceFacade implements IPostService {
     return this.base.update(assistantId, id, dto);
   }
 
-  delete(assistantId: number, id: number): Promise<Result<void>> {
+  async delete(assistantId: number, id: number): Promise<Result<void>> {
+    await this.attachment.deleteAllForPost(id);
     return this.base.delete(assistantId, id);
   }
 

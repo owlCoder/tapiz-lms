@@ -55,6 +55,12 @@ export class MaterialAttachmentService {
     return this.attachmentRepo.create(materialId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
+  async deleteAllForMaterial(materialId: number): Promise<void> {
+    const result = await this.attachmentRepo.findByMaterial(materialId);
+    if (!result.ok) return;
+    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId)));
+  }
+
   async delete(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> {
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
