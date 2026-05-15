@@ -8,7 +8,7 @@ import { usePdfActions } from "../../hooks/usePdfActions";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
-import { BarChart, Download, Eye, Trophy, Printer, Info } from "../../components/icons";
+import { BarChart, Download, Eye, Table, Printer, Info } from "../../components/icons";
 import { AnalyticsKpiRow } from "../../components/analytics/AnalyticsKpiRow";
 import { AnalyticsOverviewTab } from "../../components/analytics/AnalyticsOverviewTab";
 import { PerformerTable } from "../../components/analytics/tables/PerformerTable";
@@ -22,7 +22,7 @@ import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
-  { key: "performers" as AnalyticsTab, label: "Najbolji", icon: Trophy },
+  { key: "detalji" as AnalyticsTab, label: "Detalji", icon: Table },
 ];
 
 export default function AnalyticsPage() {
@@ -189,20 +189,21 @@ export default function AnalyticsPage() {
             </div>
 
             {activeTab === "overview" && (
-              <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
+              <>
+                <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
+                {stats.perStudent.length > 0 && (
+                  <div style={{ animation: "var(--animate-fade-in-up)" }}>
+                    <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
+                  </div>
+                )}
+              </>
             )}
 
-            {activeTab === "performers" && (
+            {activeTab === "detalji" && (
               <div style={{ animation: "var(--animate-fade-in-up)" }}>
-                {stats.perStudent.length > 0
-                  ? <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
-                  : <div className="card text-center py-8 text-gray-400">Nema podataka o studentima.</div>}
+                <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
               </div>
             )}
-
-            <div style={{ animation: "var(--animate-fade-in-up)" }}>
-              <StudentStatsTable stats={stats} absenceThreshold={absenceThreshold} />
-            </div>
           </>
         )}
 

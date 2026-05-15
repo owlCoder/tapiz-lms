@@ -93,7 +93,7 @@ export function StudentStatsTable({ stats, absenceThreshold }: Props) {
         </div>
 
         {totalPages > 1 && (
-          <div className="px-4">
+          <div className="px-4 pb-4">
             <Pagination
               page={safePage}
               totalPages={totalPages}
