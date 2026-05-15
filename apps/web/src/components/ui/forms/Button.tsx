@@ -40,7 +40,7 @@ const variantClasses: Record<Variant, string> = {
   secondary: "btn-secondary",
   danger: "btn-danger",
 
-  ghost: `${TOKEN_BASE} px-3 py-1.5 text-sm font-medium border border-transparent
+  ghost: `${TOKEN_BASE} font-medium border border-transparent
     text-[var(--color-txt-3)] hover:border-[var(--color-primary-300)] hover:text-[var(--color-primary-300)]`,
 
   success: `${TOKEN_BASE} border border-[var(--color-good)] text-[var(--color-good)]
@@ -94,7 +94,7 @@ export function Button({
 }: ButtonProps) {
   const isDisabled = disabled || loading;
   const isLink = variant === "link";
-  const shouldApplySize = !isLink && variant !== "ghost";
+  const shouldApplySize = !isLink;
 
   return (
     <button

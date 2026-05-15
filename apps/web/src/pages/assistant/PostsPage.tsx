@@ -29,7 +29,7 @@ export default function PostsPage() {
           <PageHeader
             title="Objave"
             subtitle={`${activeSubjects.length} ${activeSubjects.length === 1 ? "predmet" : "predmeta"}`}
-            icon={<Icon.FileText size={20} />}
+            icon={<Icon.Clipboard size={20} />}
           />
         )}
 

@@ -193,7 +193,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
       {/* Editor area */}
       <EditorContent
         editor={editor}
-        className="tiptap-editor px-3 py-3 min-h-48 max-h-[32rem] overflow-y-auto text-sm"
+        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm"
         style={{ color: "var(--color-txt-1)" }}
       />
     </div>

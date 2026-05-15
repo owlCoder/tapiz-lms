@@ -27,7 +27,7 @@ interface PostFormProps {
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: unknown[];
-  inline?: boolean; // renders without outer border/background — for embedding inside a list row
+  inline?: boolean;
 }
 
 export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inline = false }: PostFormProps) {
@@ -38,6 +38,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
   const [content, setContent]         = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
   const [attachments, setAttachments] = useState<PostAttachmentDto[]>(post?.attachments ?? []);
+  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const [uploadingFile, setUploadingFile] = useState(false);
   const [deletingId, setDeletingId]   = useState<number | null>(null);
   const [error, setError]             = useState<string | null>(null);
@@ -50,7 +51,11 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       if (isEdit) {
         await postService.update(post.id, { title, content, isPublished });
       } else {
-        await postService.create(subjectId, { title, content, isPublished });
+        const res = await postService.create(subjectId, { title, content, isPublished });
+        const newPostId = res.data.id;
+        for (const file of pendingFiles) {
+          await postService.uploadAttachment(newPostId, file);
+        }
       }
     },
     onSuccess: () => {
@@ -60,25 +65,31 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
     onError: (e: Error) => setError(e.message),
   });
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !isEdit) return;
+    if (!file) return;
+    if (fileInputRef.current) fileInputRef.current.value = "";
+
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       setError("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT");
-      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
-    setUploadingFile(true);
-    setError(null);
-    try {
-      const res = await postService.uploadAttachment(post.id, file);
-      setAttachments(prev => [...prev, res.data]);
-      qc.invalidateQueries({ queryKey: invalidateKey });
-    } catch {
-      setError("Greška pri upload-u fajla");
-    } finally {
-      setUploadingFile(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+
+    if (isEdit) {
+      setUploadingFile(true);
+      setError(null);
+      try {
+        const res = await postService.uploadAttachment(post.id, file);
+        setAttachments(prev => [...prev, res.data]);
+        qc.invalidateQueries({ queryKey: invalidateKey });
+      } catch {
+        setError("Greška pri upload-u fajla");
+      } finally {
+        setUploadingFile(false);
+      }
+    } else {
+      setError(null);
+      setPendingFiles(prev => [...prev, file]);
     }
   };
 
@@ -110,7 +121,6 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
 
   return (
     <div className="flex flex-col gap-4 p-4" style={wrapStyle}>
-      {/* Header — only shown in standalone mode */}
       {!inline && (
         <div className="flex items-center gap-3">
           <div
@@ -160,25 +170,26 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
         <PostEditor content={content} onChange={setContent} />
       </div>
 
-      {/* Attachments — only for existing posts */}
-      {isEdit && (
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-              Priloženi fajlovi
-            </label>
-            <Button
-              variant="muted-primary"
-              size="xs"
-              icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
-              loading={uploadingFile}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              {uploadingFile ? "Slanje..." : "Dodaj fajl"}
-            </Button>
-          </div>
-          <input ref={fileInputRef} type="file" accept={ALLOWED_ACCEPT} className="hidden" onChange={handleFileUpload} />
-          {attachments.length > 0 ? (
+      {/* Attachments */}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+            Priloženi fajlovi
+          </label>
+          <Button
+            variant="muted-primary"
+            size="xs"
+            icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
+            loading={uploadingFile}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {uploadingFile ? "Slanje..." : "Dodaj fajl"}
+          </Button>
+        </div>
+        <input ref={fileInputRef} type="file" accept={ALLOWED_ACCEPT} className="hidden" onChange={handleFileSelect} />
+
+        {isEdit ? (
+          attachments.length > 0 ? (
             <PostAttachmentList
               attachments={attachments}
               onDownload={handleDownload}
@@ -187,22 +198,46 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
             />
           ) : (
             <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
-          )}
-        </div>
-      )}
-
-      {!isEdit && (
-        <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
-          Fajlove možete dodati nakon kreiranja objave.
-        </p>
-      )}
+          )
+        ) : (
+          pendingFiles.length > 0 ? (
+            <div className="flex flex-col gap-1">
+              {pendingFiles.map((file, i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between px-2.5 py-1.5 text-xs"
+                  style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Icon.FileText size={12} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+                    <span className="truncate" style={{ color: "var(--color-txt-2)" }}>{file.name}</span>
+                    <span style={{ color: "var(--color-txt-4)", whiteSpace: "nowrap" }}>
+                      {(file.size / 1024).toFixed(0)} KB
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPendingFiles(prev => prev.filter((_, j) => j !== i))}
+                    className="ml-2 shrink-0 hover:text-(--color-danger)"
+                    style={{ color: "var(--color-txt-4)" }}
+                  >
+                    <Icon.X size={12} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+          )
+        )}
+      </div>
 
       {/* Publish toggle */}
-      <label className="flex items-center gap-2.5 cursor-pointer select-none">
+      <label className="flex items-center gap-2.5 cursor-pointer select-none pb-1">
         <div
           className="w-9 h-5 relative transition-colors"
           style={{
-            background: isPublished ? "var(--color-primary-300)" : "var(--color-border-hi)",
+            background: isPublished ? "var(--color-good)" : "var(--color-border-hi)",
             border: "1px solid var(--color-border-hi)",
           }}
           onClick={() => setIsPublished(p => !p)}
@@ -225,16 +260,23 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       )}
 
       {/* Actions */}
-      <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+      <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid var(--color-border)" }}>
         <Button
           variant="primary"
           size="sm"
+          icon={<Icon.Check size={13} />}
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
           {isEdit ? "Sačuvaj izmene" : "Kreiraj objavu"}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onCancel} disabled={saveMutation.isPending}>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={<Icon.X size={13} />}
+          onClick={onCancel}
+          disabled={saveMutation.isPending}
+        >
           Odustani
         </Button>
       </div>

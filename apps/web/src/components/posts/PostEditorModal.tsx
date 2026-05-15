@@ -242,7 +242,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
           <div
             className="w-9 h-5 relative transition-colors"
             style={{
-              background: isPublished ? "var(--color-primary-300)" : "var(--color-border-hi)",
+              background: isPublished ? "var(--color-good)" : "var(--color-border-hi)",
               border: "1px solid var(--color-border-hi)",
             }}
             onClick={() => setIsPublished(p => !p)}

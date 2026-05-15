@@ -69,25 +69,27 @@ function AssistantPostRow({
   };
 
   return (
-    <div className="flex flex-col" style={{ borderBottom: "1px solid var(--color-border)" }}>
-      {/* Row */}
+    <div
+      style={{
+        border: "1px solid var(--color-border-hi)",
+        background: "var(--color-ink-200)",
+      }}
+    >
       <div
-        className="flex items-start gap-3 px-4 py-3 transition-colors"
-        style={{ background: isEditing ? "rgba(94,231,255,0.04)" : "transparent" }}
+        className="flex flex-col sm:flex-row sm:items-start gap-3 px-4 py-3"
       >
-        {/* Icon */}
-        <div
-          className="p-2 shrink-0 mt-0.5"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
-        >
-          <Icon.FileText size={14} style={{ color: "var(--color-primary-300)" }} />
-        </div>
+        {/* Icon + body */}
+        <div className="flex items-start gap-3 flex-1 min-w-0">
+          <div
+            className="p-2 shrink-0 mt-0.5"
+            style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
+          >
+            <Icon.FileText size={14} style={{ color: "var(--color-primary-300)" }} />
+          </div>
 
-        {/* Title + meta + attachments */}
-        <div className="flex-1 min-w-0 flex flex-col gap-2">
-          <div>
+          <div className="flex-1 min-w-0 flex flex-col gap-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-sm font-medium" style={{ color: "var(--color-txt-1)" }}>
+              <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
                 {post.title}
               </span>
               <span
@@ -100,23 +102,36 @@ function AssistantPostRow({
                 {post.isPublished ? "Objavljeno" : "Nacrt"}
               </span>
             </div>
+
             {post.contentPreview && (
-              <p className="text-xs mt-1 line-clamp-1" style={{ color: "var(--color-txt-4)" }}>
-                {post.contentPreview.length > 100 ? post.contentPreview.slice(0, 100) + "…" : post.contentPreview}
+              <p className="text-xs line-clamp-2" style={{ color: "var(--color-txt-3)" }}>
+                {post.contentPreview}
               </p>
             )}
-            <div className="flex items-center gap-3 mt-0.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
-              <span>{timeAgo(post.createdAt)}</span>
-            </div>
-          </div>
 
-          {post.attachments.length > 0 && (
-            <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
-          )}
+            <div className="flex items-center gap-3 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
+              <span>{timeAgo(post.createdAt)}</span>
+              {post.attachmentCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <Icon.FileText size={10} />
+                  {post.attachmentCount} {post.attachmentCount === 1 ? "fajl" : "fajlova"}
+                </span>
+              )}
+            </div>
+
+            {post.attachments.length > 0 && (
+              <div className="mt-0.5">
+                <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-1 shrink-0 mt-0.5" onClick={e => e.stopPropagation()}>
+        <div
+          className="flex items-center gap-2 shrink-0 self-start pl-9 sm:pl-0"
+          onClick={e => e.stopPropagation()}
+        >
           <Button
             variant="secondary"
             size="xs"
@@ -134,11 +149,10 @@ function AssistantPostRow({
           >
             {post.isPublished ? "Nacrt" : "Objavi"}
           </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete} />
+          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obriši</Button>
         </div>
       </div>
 
-      {/* Inline edit form */}
       {isEditing && editPost && (
         <PostForm
           subjectId={subjectId}
@@ -256,12 +270,8 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       {/* Post rows */}
       {posts.length > 0 && (
         <div
-          style={{
-            border: "1px solid var(--color-border-hi)",
-            background: "var(--color-ink-200)",
-            opacity: isLoading ? 0.6 : 1,
-            transition: "opacity 0.15s",
-          }}
+          className="flex flex-col gap-2"
+          style={{ opacity: isLoading ? 0.6 : 1, transition: "opacity 0.15s" }}
         >
           {posts.map(post => (
             <AssistantPostRow

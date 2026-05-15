@@ -1,4 +1,5 @@
 import * as Icon from "../icons";
+import { Button } from "../ui/forms/Button";
 import type { PostAttachmentDto } from "../../models/posts/PostAttachmentDto";
 
 function formatSize(bytes: number): string {
@@ -18,45 +19,41 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
   if (attachments.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 px-3 py-2"
+          className="flex items-center gap-2 px-2.5 py-1.5"
           style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
         >
-          <Icon.FileText size={14} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+          <Icon.FileText size={13} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
           <span className="text-xs flex-1 truncate" style={{ color: "var(--color-txt-2)" }}>
             {att.fileName}
           </span>
           <span className="text-[10px] shrink-0" style={{ color: "var(--color-txt-4)" }}>
             {formatSize(att.size)}
           </span>
-          <button
-            type="button"
-            title="Preuzmi fajl"
-            onClick={() => onDownload(att.id)}
-            className="w-6 h-6 flex items-center justify-center shrink-0 transition-colors"
-            style={{ color: "var(--color-txt-3)" }}
-            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-primary-300)"}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"}
-          >
-            <Icon.Download size={12} />
-          </button>
-          {onDelete && (
-            <button
-              type="button"
-              title="Obriši fajl"
-              onClick={() => onDelete(att.id)}
-              disabled={deletingId === att.id}
-              className="w-6 h-6 flex items-center justify-center shrink-0 transition-colors"
-              style={{ color: "var(--color-txt-4)", opacity: deletingId === att.id ? 0.5 : 1 }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-danger, #f87171)"}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
-            >
-              <Icon.Trash size={12} />
-            </button>
-          )}
+          <div className="flex items-center gap-1 shrink-0">
+            <Button
+              variant="ghost"
+              size="xs"
+              icon={<Icon.Download size={11} />}
+              title="Preuzmi"
+              onClick={() => onDownload(att.id)}
+            />
+            {onDelete && (
+              <Button
+                variant="ghost"
+                size="xs"
+                icon={<Icon.Trash size={11} />}
+                title="Obriši"
+                loading={deletingId === att.id}
+                onClick={() => onDelete(att.id)}
+              >
+                Obriši
+              </Button>
+            )}
+          </div>
         </div>
       ))}
     </div>
