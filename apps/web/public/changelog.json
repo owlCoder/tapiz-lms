@@ -1,5 +1,17 @@
 [
   {
+    "version": "v26.5.15",
+    "date": "15. maj 2026.",
+    "badge": "Najnovije",
+    "changes": [
+      "<strong>Objave – dodavanje fajlova pri kreiranju</strong> – Fajlove sada možete priložiti odmah prilikom kreiranja objave, bez potrebe da je naknadno izmenjujete.",
+      "<strong>Redizajn kartica objava</strong> – Kartice objava su vizuelno usklađene sa ostatkom interfejsa: responzivni grid fajlova, bolje poravnanje dugmadi i konzistentni akcenti boja.",
+      "<strong>Ikonica za Objave</strong> – Nova ikonica (clipboard) koja je konzistentna u meniju, zaglavlju stranice i svim ostalim mestima gde se pojavljuje.",
+      "<strong>Redosled stavki u meniju</strong> – Brojevi stavki u navigacionom meniju sada uvek idu sekvencijalno (01, 02, 03…) bez preskakanja.",
+      "<strong>Ispravke dugmadi</strong> – Dugmad u dijalozima i formama sada imaju konzistentne ikonice; ghost varijanta dugmeta ispravno nasljeđuje veličinu."
+    ]
+  },
+  {
     "version": "v5.6.12",
     "date": "6. maj 2026.",
     "badge": "Najnovije",
