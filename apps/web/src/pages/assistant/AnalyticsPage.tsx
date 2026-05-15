@@ -8,7 +8,7 @@ import { usePdfActions } from "../../hooks/usePdfActions";
 import { Button } from "../../components/ui/forms/Button";
 import { Subject } from "../../models/subjects/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
-import { BarChart, Download, Eye, Table, Printer, Info } from "../../components/icons";
+import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../components/icons";
 import { AnalyticsKpiRow } from "../../components/analytics/AnalyticsKpiRow";
 import { AnalyticsOverviewTab } from "../../components/analytics/AnalyticsOverviewTab";
 import { PerformerTable } from "../../components/analytics/tables/PerformerTable";
@@ -22,6 +22,7 @@ import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
+  { key: "rang" as AnalyticsTab, label: "Rang lista", icon: Trophy },
   { key: "detalji" as AnalyticsTab, label: "Tabela", icon: Table },
 ];
 
@@ -189,14 +190,13 @@ export default function AnalyticsPage() {
             </div>
 
             {activeTab === "overview" && (
-              <>
-                <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
-                {stats.perStudent.length > 0 && (
-                  <div style={{ animation: "var(--animate-fade-in-up)" }}>
-                    <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
-                  </div>
-                )}
-              </>
+              <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
+            )}
+
+            {activeTab === "rang" && stats.perStudent.length > 0 && (
+              <div style={{ animation: "var(--animate-fade-in-up)" }}>
+                <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
+              </div>
             )}
 
             {activeTab === "detalji" && (

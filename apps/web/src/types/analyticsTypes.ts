@@ -1,1 +1,1 @@
-export type AnalyticsTab = "overview" | "detalji";
+export type AnalyticsTab = "overview" | "rang" | "detalji";
