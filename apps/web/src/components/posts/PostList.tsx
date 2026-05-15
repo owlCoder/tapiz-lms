@@ -192,7 +192,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       {/* Assistant header */}
       {isAssistant && (
         <div className="flex items-center justify-end">
-          <Button variant="primary" size="sm" icon={<Icon.Plus size={13} />} onClick={() => setEditPost("new")}>
+          <Button variant="primary" icon={<Icon.Plus size={15} />} onClick={() => setEditPost("new")}>
             Nova objava
           </Button>
         </div>

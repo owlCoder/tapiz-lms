@@ -230,8 +230,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
         {!showNew && (
           <Button
             variant="primary"
-            size="sm"
-            icon={<Icon.Plus size={13} />}
+            icon={<Icon.Plus size={15} />}
             onClick={() => { setShowNew(true); setEditingId(null); }}
           >
             Nova objava
