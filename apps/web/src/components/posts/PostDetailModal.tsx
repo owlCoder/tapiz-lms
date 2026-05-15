@@ -21,11 +21,8 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
-      console.log("[download] response:", res.status, res.data);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch (err) {
-      console.error("[download] error:", err);
-    }
+    } catch {}
   };
 
   return (

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { PostEditor } from "./PostEditor";
+import { PostAttachmentList } from "./PostAttachmentList";
 import { PostCard } from "./PostCard";
 import { PostDetailModal } from "./PostDetailModal";
 import { PostEditorModal } from "./PostEditorModal";
@@ -18,13 +20,88 @@ interface PostListProps {
   isAssistant: boolean;
 }
 
+// ── Student full post card ────────────────────────────────────────────────────
+function StudentPostCard({ postId }: { postId: number }) {
+  const { data: post, isLoading } = useQuery({
+    queryKey: qk.post(postId),
+    queryFn: () => postService.get(postId).then(r => r.data),
+  });
+
+  const handleDownload = async (attachmentId: number) => {
+    try {
+      const res = await postService.getDownloadUrl(attachmentId);
+      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
+    } catch {}
+  };
+
+  if (isLoading) {
+    return (
+      <div className="py-4 px-4 text-xs" style={{ color: "var(--color-txt-4)", border: "1px solid var(--color-border)", background: "var(--color-ink-200)" }}>
+        Učitavanje...
+      </div>
+    );
+  }
+  if (!post) return null;
+
+  return (
+    <div
+      className="flex flex-col"
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border-hi)",
+        animation: "var(--animate-fade-in-up)",
+      }}
+    >
+      <div style={{ height: 2, background: "rgba(94,231,255,0.25)" }} />
+      <div className="flex flex-col gap-3 p-4">
+        {/* Title + meta */}
+        <div className="flex items-start gap-3">
+          <div
+            className="p-2 shrink-0 mt-0.5"
+            style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
+          >
+            <Icon.FileText size={14} style={{ color: "var(--color-primary-300)" }} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-sm" style={{ color: "var(--color-txt-1)" }}>
+              {post.title}
+            </p>
+            <p className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+              {new Date(post.createdAt).toLocaleDateString("sr-RS", { dateStyle: "long" })}
+              {post.updatedAt !== post.createdAt && (
+                <span> · izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Full content */}
+        <div style={{ paddingLeft: "2.25rem" }}>
+          <PostEditor content={post.content} onChange={() => {}} readOnly />
+        </div>
+
+        {/* Attachments */}
+        {post.attachments.length > 0 && (
+          <div className="flex flex-col gap-1.5" style={{ paddingLeft: "2.25rem" }}>
+            <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
+              Priloženi fajlovi ({post.attachments.length})
+            </p>
+            <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Main component ────────────────────────────────────────────────────────────
 export function PostList({ subjectId, isAssistant }: PostListProps) {
   const qc = useQueryClient();
 
-  const [page, setPage]                = useState(1);
-  const [viewId, setViewId]            = useState<number | null>(null);
-  const [editPost, setEditPost]        = useState<PostDetailDto | null | "new">(null);
-  const [deleteId, setDeleteId]        = useState<number | null>(null);
+  const [page, setPage]         = useState(1);
+  const [viewId, setViewId]     = useState<number | null>(null);
+  const [editPost, setEditPost] = useState<PostDetailDto | null | "new">(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
 
   const { data, isLoading } = useQuery({
     queryKey: qk.postsBySubject(subjectId, page, PAGE_SIZE),
@@ -36,7 +113,6 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
   const total      = data?.total     ?? 0;
   const totalPages = data?.totalPages ?? 1;
 
-  // Prefetch next page
   const handlePageChange = (next: number) => {
     setPage(next);
     if (next < totalPages) {
@@ -75,66 +151,55 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
     );
   }
 
+  const emptyMsg = isAssistant ? "Nema objava. Kreirajte prvu objavu." : "Nema objava za ovaj predmet.";
+
   return (
-    <div className="flex flex-col gap-4">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-            Objave predmeta
-          </h3>
-          <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-            {total} {total === 1 ? "objava" : total < 5 ? "objave" : "objava"}
-          </p>
-        </div>
-        {isAssistant && (
-          <Button
-            variant="primary"
-            size="sm"
-            icon={<Icon.Plus size={13} />}
-            onClick={() => setEditPost("new")}
-          >
+    <div className="flex flex-col gap-3" style={{ opacity: isLoading ? 0.6 : 1, transition: "opacity 0.15s" }}>
+
+      {/* Assistant header */}
+      {isAssistant && (
+        <div className="flex items-center justify-end">
+          <Button variant="primary" size="sm" icon={<Icon.Plus size={13} />} onClick={() => setEditPost("new")}>
             Nova objava
           </Button>
-        )}
-      </div>
-
-      {/* Empty state */}
-      {posts.length === 0 && !isLoading && (
-        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-          <Icon.FileText size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-            {isAssistant ? "Nema objava. Kreirajte prvu objavu." : "Nema objava za ovaj predmet."}
-          </p>
         </div>
       )}
 
-      {/* Posts grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3" style={{ opacity: isLoading ? 0.6 : 1, transition: "opacity 0.15s" }}>
-        {posts.map(post => (
-          <PostCard
-            key={post.id}
-            post={post}
-            isAssistant={isAssistant}
-            onView={() => setViewId(post.id)}
-            onEdit={() => handleEdit(post.id)}
-            onDelete={() => setDeleteId(post.id)}
-            onTogglePublish={() =>
-              togglePublishMutation.mutate({ id: post.id, isPublished: !post.isPublished })
-            }
-          />
-        ))}
-      </div>
+      {/* Empty */}
+      {posts.length === 0 && !isLoading && (
+        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
+          <Icon.FileText size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{emptyMsg}</p>
+        </div>
+      )}
+
+      {/* Student — full post cards */}
+      {!isAssistant && posts.map(post => (
+        <StudentPostCard key={post.id} postId={post.id} />
+      ))}
+
+      {/* Assistant — summary cards with actions */}
+      {isAssistant && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {posts.map(post => (
+            <PostCard
+              key={post.id}
+              post={post}
+              isAssistant
+              onView={() => setViewId(post.id)}
+              onEdit={() => handleEdit(post.id)}
+              onDelete={() => setDeleteId(post.id)}
+              onTogglePublish={() =>
+                togglePublishMutation.mutate({ id: post.id, isPublished: !post.isPublished })
+              }
+            />
+          ))}
+        </div>
+      )}
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <Pagination
-          page={page}
-          totalPages={totalPages}
-          totalItems={total}
-          pageSize={PAGE_SIZE}
-          onChange={handlePageChange}
-        />
+        <Pagination page={page} totalPages={totalPages} totalItems={total} pageSize={PAGE_SIZE} onChange={handlePageChange} />
       )}
 
       {/* Delete confirm */}
@@ -151,7 +216,6 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
         />
       )}
 
-      {/* Modals */}
       <PostDetailModal postId={viewId} onClose={() => setViewId(null)} />
 
       {editPost != null && (

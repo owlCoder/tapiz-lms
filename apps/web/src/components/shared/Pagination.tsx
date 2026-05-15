@@ -1,3 +1,4 @@
+// Numbered pagination control with prev/next buttons.
 import * as Icon from "../icons";
 
 interface Props {
@@ -26,47 +27,47 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
   const to = pageSize && totalItems ? Math.min(page * pageSize, totalItems) : null;
 
   return (
-    <div
-      className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 mt-2"
-      style={{ borderTop: "1px solid var(--color-border)" }}
-    >
-      {/* Item range */}
-      <span className="text-xs order-2 sm:order-1" style={{ color: "var(--color-txt-4)" }}>
-        {totalItems != null && from != null && to != null ? (
-          <>Prikazano <span style={{ color: "var(--color-txt-2)" }}>{from}–{to}</span> od <span style={{ color: "var(--color-txt-2)" }}>{totalItems}</span></>
-        ) : (
-          <>Strana <span style={{ color: "var(--color-txt-2)" }}>{page}</span> od <span style={{ color: "var(--color-txt-2)" }}>{totalPages}</span></>
-        )}
-      </span>
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 pt-4 border-t border-gray-100">
+      {/* Item range indicator */}
+      {totalItems != null && from != null && to != null ? (
+        <span className="text-xs text-gray-500 order-2 sm:order-1">
+          Prikazano <span className="font-medium text-gray-700">{from}–{to}</span> od{" "}
+          <span className="font-medium text-gray-700">{totalItems}</span>
+        </span>
+      ) : (
+        <span className="text-xs text-gray-500 order-2 sm:order-1">
+          Strana <span className="font-medium text-gray-700">{page}</span> od{" "}
+          <span className="font-medium text-gray-700">{totalPages}</span>
+        </span>
+      )}
 
-      {/* Buttons */}
+      {/* Pagination buttons */}
       <div className="flex items-center gap-1 order-1 sm:order-2">
         <button
           onClick={() => onChange(Math.max(1, page - 1))}
           disabled={page === 1}
-          title="Prethodna"
-          className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-          style={{ color: "var(--color-txt-3)", background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
-          onMouseEnter={e => { if (page !== 1) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"; }}
-          onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"}
+          title="Prethodna strana"
+          className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
         >
-          <Icon.ChevronLeft size={13} />
+          <Icon.ChevronLeft size={14} />
           <span className="hidden sm:inline">Prethodna</span>
         </button>
 
         <div className="flex items-center gap-1">
           {pageNumbers.map((p, i) =>
             p === "…" ? (
-              <span key={`e-${i}`} className="w-7 text-center text-xs" style={{ color: "var(--color-txt-4)" }}>…</span>
+              <span key={`ellipsis-${i}`} className="w-9 text-center text-xs text-gray-400">
+                …
+              </span>
             ) : (
               <button
                 key={p}
                 onClick={() => onChange(p as number)}
-                className="w-7 h-7 text-xs font-medium transition-colors"
-                style={page === p
-                  ? { background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "1px solid var(--color-primary-300)" }
-                  : { background: "var(--color-ink-300)", color: "var(--color-txt-3)", border: "1px solid var(--color-border-hi)" }
-                }
+                className={`w-7 h-7 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  page === p
+                    ? "bg-primary-600/80 text-white shadow-sm"
+                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                }`}
               >
                 {p}
               </button>
@@ -77,14 +78,11 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
         <button
           onClick={() => onChange(Math.min(totalPages, page + 1))}
           disabled={page >= totalPages}
-          title="Sledeća"
-          className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-          style={{ color: "var(--color-txt-3)", background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
-          onMouseEnter={e => { if (page < totalPages) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"; }}
-          onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"}
+          title="Sledeća strana"
+          className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
         >
           <span className="hidden sm:inline">Sledeća</span>
-          <Icon.ChevronRight size={13} />
+          <Icon.ChevronRight size={14} />
         </button>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { PostList } from "../../components/posts/PostList";
+import { AssistantPostList } from "../../components/posts/AssistantPostList";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
 import * as Icon from "../../components/icons";
 import { qk } from "../../hooks/queryKeys";
@@ -73,7 +73,7 @@ export default function PostsPage() {
         )}
 
         {selectedSubjectId != null && selectedSubject && (
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
                 {selectedSubject.name}
@@ -82,9 +82,7 @@ export default function PostsPage() {
                 {selectedSubject.academicYear}
               </span>
             </div>
-            <div className="mt-2">
-              <PostList subjectId={selectedSubjectId} isAssistant />
-            </div>
+            <AssistantPostList subjectId={selectedSubjectId} />
           </div>
         )}
 

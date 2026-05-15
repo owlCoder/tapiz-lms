@@ -1,6 +1,7 @@
 import * as Icon from "../icons";
-import { Tooltip } from "../ui/Tooltip";
 import { Button } from "../ui/forms/Button";
+import { PostAttachmentList } from "./PostAttachmentList";
+import { postService } from "../../services/postService";
 import type { PostSummaryDto } from "../../models/posts/PostSummaryDto";
 
 function timeAgo(iso: string): string {
@@ -25,76 +26,116 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onTogglePublish }: PostCardProps) {
+  const handleDownload = async (attachmentId: number) => {
+    try {
+      const res = await postService.getDownloadUrl(attachmentId);
+      if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
+    } catch {}
+  };
+
   return (
     <div
-      className="card flex flex-col gap-3 cursor-pointer"
-      style={{ animation: "var(--animate-fade-in-up)" }}
-      onClick={onView}
+      className="flex flex-col gap-0"
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border-hi)",
+        animation: "var(--animate-fade-in-up)",
+      }}
     >
-      {/* Header */}
-      <div className="flex items-start gap-3">
-        <div
-          className="p-2.5 shrink-0"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
-        >
-          <Icon.FileText size={18} style={{ color: "var(--color-primary-300)" }} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <p className="font-semibold text-sm truncate" style={{ color: "var(--color-txt-1)" }}>
-              {post.title}
-            </p>
-            <span
-              className="text-[10px] font-semibold px-2 py-0.5 shrink-0"
-              style={post.isPublished
-                ? { background: "rgba(77,214,163,0.1)", color: "var(--color-good)", border: "1px solid rgba(77,214,163,0.25)" }
-                : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
-              }
-            >
-              {post.isPublished ? "Objavljeno" : "Nacrt"}
-            </span>
+      {/* Top accent */}
+      <div style={{ height: 2, background: "rgba(94,231,255,0.25)" }} />
+
+      <div className="flex flex-col gap-3 p-4">
+        {/* Title row */}
+        <div className="flex items-start gap-3">
+          <div
+            className="p-2 shrink-0 mt-0.5"
+            style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.12)" }}
+          >
+            <Icon.FileText size={14} style={{ color: "var(--color-primary-300)" }} />
           </div>
-          <div className="flex items-center gap-3 mt-0.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
-            <span>{timeAgo(post.createdAt)}</span>
-            {post.attachmentCount > 0 && (
-              <span className="flex items-center gap-1">
-                <Icon.FileText size={10} />
-                {post.attachmentCount} {post.attachmentCount === 1 ? "fajl" : "fajlova"}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <p className="font-semibold text-sm" style={{ color: "var(--color-txt-1)" }}>
+                {post.title}
+              </p>
+              <span
+                className="text-[10px] font-semibold px-1.5 py-0.5 shrink-0"
+                style={post.isPublished
+                  ? { background: "rgba(77,214,163,0.1)", color: "var(--color-good)", border: "1px solid rgba(77,214,163,0.25)" }
+                  : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
+                }
+              >
+                {post.isPublished ? "Objavljeno" : "Nacrt"}
               </span>
-            )}
+            </div>
+            <div className="flex items-center gap-3 mt-0.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
+              <span>{timeAgo(post.createdAt)}</span>
+              {post.attachmentCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <Icon.FileText size={10} />
+                  {post.attachmentCount} {post.attachmentCount === 1 ? "fajl" : "fajlova"}
+                </span>
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Content preview */}
+        {post.contentPreview && (
+          <p
+            className="text-xs leading-relaxed"
+            style={{ color: "var(--color-txt-3)", paddingLeft: "2.25rem" }}
+          >
+            {post.contentPreview}
+          </p>
+        )}
+
+        {/* Attachments */}
+        {post.attachments.length > 0 && (
+          <div style={{ paddingLeft: "2.25rem" }}>
+            <PostAttachmentList
+              attachments={post.attachments}
+              onDownload={handleDownload}
+            />
+          </div>
+        )}
+
+        {/* Read more / actions */}
+        <div
+          className="flex items-center justify-between pt-2"
+          style={{ borderTop: "1px solid var(--color-border)", paddingLeft: "2.25rem" }}
+        >
+          <button
+            type="button"
+            className="text-xs flex items-center gap-1 transition-colors"
+            style={{ color: "var(--color-primary-300)" }}
+            onClick={onView}
+            onMouseEnter={e => (e.currentTarget.style.color = "var(--color-txt-1)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+          >
+            Čitaj više
+            <Icon.ChevronRight size={11} />
+          </button>
+
+          {isAssistant && (
+            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+              <Button variant="secondary" size="xs" icon={<Icon.Edit size={11} />} onClick={onEdit}>
+                Izmeni
+              </Button>
+              <Button
+                variant={post.isPublished ? "outline-secondary" : "success"}
+                size="xs"
+                icon={post.isPublished ? <Icon.EyeOff size={11} /> : <Icon.Eye size={11} />}
+                onClick={onTogglePublish}
+              >
+                {post.isPublished ? "Nacrt" : "Objavi"}
+              </Button>
+              <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete} />
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Actions — only for assistants */}
-      {isAssistant && (
-        <div
-          className="flex items-center gap-1.5 flex-wrap pt-3"
-          style={{ borderTop: "1px solid var(--color-border)" }}
-          onClick={e => e.stopPropagation()}
-        >
-          <Tooltip text="Izmeni objavu">
-            <Button variant="secondary" size="xs" icon={<Icon.Edit size={12} />} onClick={onEdit}>
-              Izmena
-            </Button>
-          </Tooltip>
-          <Tooltip text={post.isPublished ? "Prebaci u nacrt" : "Objavi studentima"}>
-            <Button
-              variant={post.isPublished ? "outline-secondary" : "success"}
-              size="xs"
-              icon={post.isPublished ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
-              onClick={onTogglePublish}
-            >
-              {post.isPublished ? "Nacrt" : "Objavi"}
-            </Button>
-          </Tooltip>
-          <Tooltip text="Obriši objavu">
-            <Button variant="danger" size="xs" icon={<Icon.Trash size={12} />} onClick={onDelete}>
-              Brisanje
-            </Button>
-          </Tooltip>
-        </div>
-      )}
     </div>
   );
 }
