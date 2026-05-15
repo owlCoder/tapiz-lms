@@ -14,17 +14,17 @@ export function Badge({ label, count, color }: { label: string; count: number; c
 
 export function ValuePill({ value, variant }: { value: string | null; variant: "old" | "new" }) {
   if (value === null) {
-    return <span className="text-[10px] text-gray-400 italic">prazno</span>;
+    return <span className="text-[10px] italic" style={{ color: "var(--color-txt-4)" }}>prazno</span>;
   }
   if (variant === "old") {
     return (
-      <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-50 text-red-600 line-through break-all max-w-full">
+      <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through break-all max-w-full" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
         {value}
       </span>
     );
   }
   return (
-    <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 font-semibold break-all max-w-full">
+    <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold break-all max-w-full" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
       {value}
     </span>
   );

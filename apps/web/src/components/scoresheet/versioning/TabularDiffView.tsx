@@ -21,55 +21,59 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
         <div className="space-y-3">
             {/* Toolbar */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[11px]" style={{ color: "var(--color-txt-4)" }}>
                     Tabelarni prikaz razlika • {rows.length} redova, {columns.length} kolona
                 </p>
                 <label className="flex items-center gap-1.5 cursor-pointer select-none" onClick={() => setShowOnlyChanged(v => !v)}>
                     <div
-                        className={[
-                            "w-8 h-4 rounded-full transition-colors duration-200 relative shrink-0",
-                            showOnlyChanged ? "bg-primary-500" : "bg-gray-200",
-                        ].join(" ")}
+                        className="w-8 h-4 transition-colors duration-200 relative shrink-0"
+                        style={{ background: showOnlyChanged ? "var(--color-primary-500)" : "var(--color-ink-500)" }}
                     >
-                        <span className={[
-                            "absolute top-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform duration-200",
-                            showOnlyChanged ? "translate-x-4" : "translate-x-0.5",
-                        ].join(" ")} />
+                        <span
+                            className="absolute top-0.5 w-3 h-3 bg-white shadow transition-transform duration-200"
+                            style={{ transform: showOnlyChanged ? "translateX(16px)" : "translateX(2px)" }}
+                        />
                     </div>
-                    <span className="text-[10px] text-gray-600 whitespace-nowrap">
+                    <span className="text-[10px] whitespace-nowrap" style={{ color: "var(--color-txt-3)" }}>
                         Samo promene ({changedCount})
                     </span>
                 </label>
             </div>
 
             {/* Scrollable table */}
-            <div className="diff-table overflow-auto rounded-xl border border-gray-200 max-h-[50vh]">
+            <div className="diff-table overflow-auto max-h-[50vh]" style={{ border: "1px solid var(--color-border-hi)" }}>
                 <table className="w-full text-[11px] border-collapse min-w-max">
                     <thead className="sticky top-0 z-50">
-                        <tr className="bg-gray-50">
-                            <th className="text-left px-3 py-2 text-[10px] font-semibold text-gray-400 uppercase border-b border-gray-200 whitespace-nowrap bg-gray-50 min-w-30">
+                        <tr style={{ background: "var(--color-ink-400)" }}>
+                            <th className="text-left px-3 py-2 text-[10px] font-semibold uppercase whitespace-nowrap min-w-30"
+                                style={{ color: "var(--color-txt-4)", borderBottom: "1px solid var(--color-border-hi)", background: "var(--color-ink-400)" }}>
                                 Student
                             </th>
                             {columns.map(col => (
                                 <th
                                     key={col.id}
-                                    className={[
-                                        "px-3 py-2 text-[10px] font-semibold uppercase border-b border-gray-200 whitespace-nowrap text-center min-w-22.5 bg-gray-50",
-                                        col.status === "added" ? "text-emerald-600 bg-emerald-50/60" :
-                                            col.status === "removed" ? "text-red-500 bg-red-50/60" :
-                                                col.status === "renamed" ? "text-violet-600 bg-violet-50/60" :
-                                                    "text-gray-400",
-                                    ].join(" ")}
+                                    className="px-3 py-2 text-[10px] font-semibold uppercase whitespace-nowrap text-center min-w-22.5"
+                                    style={{
+                                        borderBottom: "1px solid var(--color-border-hi)",
+                                        background: col.status === "added" ? "rgba(77,214,163,0.12)"
+                                            : col.status === "removed" ? "rgba(255,122,77,0.12)"
+                                            : col.status === "renamed" ? "rgba(167,139,250,0.12)"
+                                            : "var(--color-ink-400)",
+                                        color: col.status === "added" ? "var(--color-good)"
+                                            : col.status === "removed" ? "var(--color-warn)"
+                                            : col.status === "renamed" ? "#a78bfa"
+                                            : "var(--color-txt-4)",
+                                    }}
                                 >
                                     {col.status === "renamed" ? (
                                         <span title={`Preimenovano iz: ${col.oldName}`}>
-                                            <span className="line-through text-red-400 mr-1">{col.oldName}</span>
+                                            <span className="line-through mr-1" style={{ color: "var(--color-warn)" }}>{col.oldName}</span>
                                             {col.name}
                                         </span>
                                     ) : (
                                         <span className="flex items-center justify-center gap-1">
-                                            {col.status === "added" && <span className="text-emerald-500">+</span>}
-                                            {col.status === "removed" && <span className="text-red-400">−</span>}
+                                            {col.status === "added" && <span style={{ color: "var(--color-good)" }}>+</span>}
+                                            {col.status === "removed" && <span style={{ color: "var(--color-warn)" }}>−</span>}
                                             {col.name}
                                         </span>
                                     )}
@@ -77,33 +81,33 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody>
                         {filteredRows.length === 0 ? (
                             <tr>
-                                <td colSpan={columns.length + 1} className="text-center py-8 text-gray-400 text-xs">
+                                <td colSpan={columns.length + 1} className="text-center py-8 text-xs" style={{ color: "var(--color-txt-4)" }}>
                                     Nema promena za prikazivanje
                                 </td>
                             </tr>
-                        ) : filteredRows.map((row,) => {
-                            const rowBg =
-                                row.status === "added" ? "bg-emerald-50" :
-                                    row.status === "removed" ? "bg-red-50" :
-                                        row.status === "changed" ? "bg-amber-50" :
-                                            "bg-white";
+                        ) : filteredRows.map((row) => {
+                            const rowStyle =
+                                row.status === "added" ? { background: "rgba(77,214,163,0.07)" } :
+                                row.status === "removed" ? { background: "rgba(255,122,77,0.07)" } :
+                                row.status === "changed" ? { background: "rgba(56,212,240,0.05)" } :
+                                { background: "var(--color-ink-200)" };
 
                             return (
-                                <tr key={row.key} className={rowBg}>
-                                    <td className={["px-3 py-2 sticky left-0 z-10 border-r border-gray-100", rowBg].join(" ")}>
+                                <tr key={row.key} style={rowStyle}>
+                                    <td className="px-3 py-2 sticky left-0 z-10" style={{ ...rowStyle, borderRight: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}>
                                         <div className="flex items-center gap-1.5">
                                             {row.status === "added" && (
-                                                <span className="w-3.5 h-3.5 rounded-full bg-emerald-200 text-emerald-700 text-[8px] font-bold flex items-center justify-center shrink-0">+</span>
+                                                <span className="w-3.5 h-3.5 text-[8px] font-bold flex items-center justify-center shrink-0" style={{ background: "rgba(77,214,163,0.2)", color: "var(--color-good)" }}>+</span>
                                             )}
                                             {row.status === "removed" && (
-                                                <span className="w-3.5 h-3.5 rounded-full bg-red-200 text-red-700 text-[8px] font-bold flex items-center justify-center shrink-0">−</span>
+                                                <span className="w-3.5 h-3.5 text-[8px] font-bold flex items-center justify-center shrink-0" style={{ background: "rgba(255,122,77,0.2)", color: "var(--color-warn)" }}>−</span>
                                             )}
                                             <div>
-                                                <p className="font-medium text-gray-800 whitespace-nowrap">{row.studentName}</p>
-                                                {row.indexNumber && <p className="text-[9px] text-gray-400">{row.indexNumber}</p>}
+                                                <p className="font-medium whitespace-nowrap" style={{ color: "var(--color-txt-1)" }}>{row.studentName}</p>
+                                                {row.indexNumber && <p className="text-[9px]" style={{ color: "var(--color-txt-4)" }}>{row.indexNumber}</p>}
                                             </div>
                                         </div>
                                     </td>
@@ -111,43 +115,44 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                         const cell = row.cells[col.id];
                                         const isAdded = row.status === "added";
                                         const isRemoved = row.status === "removed";
+                                        const tdStyle = { borderBottom: "1px solid var(--color-border)" };
 
                                         if (!cell) {
-                                            return <td key={col.id} className="px-3 py-2 text-center text-gray-300">—</td>;
+                                            return <td key={col.id} className="px-3 py-2 text-center" style={{ ...tdStyle, color: "var(--color-txt-4)" }}>—</td>;
                                         }
 
                                         if (isAdded) {
                                             return (
-                                                <td key={col.id} className="px-3 py-2 text-center">
+                                                <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     {cell.new != null ? (
-                                                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700">
+                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
                                                             {cell.new}
                                                         </span>
-                                                    ) : <span className="text-gray-300 text-[10px]">—</span>}
+                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
                                                 </td>
                                             );
                                         }
 
                                         if (isRemoved) {
                                             return (
-                                                <td key={col.id} className="px-3 py-2 text-center">
+                                                <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     {cell.old != null ? (
-                                                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-50 text-red-500 line-through">
+                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
                                                             {cell.old}
                                                         </span>
-                                                    ) : <span className="text-gray-300 text-[10px]">—</span>}
+                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
                                                 </td>
                                             );
                                         }
 
                                         if (cell.changed) {
                                             return (
-                                                <td key={col.id} className="px-3 py-2 text-center">
+                                                <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     <div className="flex flex-col items-center gap-0.5">
-                                                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-50 text-red-500 line-through whitespace-nowrap">
+                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through whitespace-nowrap" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
                                                             {cell.old ?? "—"}
                                                         </span>
-                                                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 font-semibold whitespace-nowrap">
+                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold whitespace-nowrap" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
                                                             {cell.new ?? "—"}
                                                         </span>
                                                     </div>
@@ -156,8 +161,8 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                         }
 
                                         return (
-                                            <td key={col.id} className={['px-3 py-2 text-center text-gray-500 font-mono text-[10px]', rowBg].join(" ")}>
-                                                {cell.new ?? <span className="text-gray-300">—</span>}
+                                            <td key={col.id} className="px-3 py-2 text-center font-mono text-[10px]" style={{ ...tdStyle, ...rowStyle, color: "var(--color-txt-3)" }}>
+                                                {cell.new ?? <span style={{ color: "var(--color-txt-4)" }}>—</span>}
                                             </td>
                                         );
                                     })}
@@ -169,12 +174,12 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
             </div>
 
             {/* Legend */}
-            <div className="flex flex-wrap gap-3 text-[10px] text-gray-500 pt-1">
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-200" /> Dodato</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-red-100 border border-red-200" /> Uklonjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-blue-200" /> Izmenjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-white border border-gray-200" /> Nepromenjeno</span>
-                <span className="ml-auto text-gray-400">{olderLabel} → {newerLabel}</span>
+            <div className="flex flex-wrap gap-3 text-[10px] pt-1" style={{ color: "var(--color-txt-4)" }}>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(77,214,163,0.2)", border: "1px solid rgba(77,214,163,0.4)" }} /> Dodato</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(255,122,77,0.2)", border: "1px solid rgba(255,122,77,0.4)" }} /> Uklonjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(56,212,240,0.12)", border: "1px solid rgba(56,212,240,0.25)" }} /> Izmenjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }} /> Nepromenjeno</span>
+                <span className="ml-auto">{olderLabel} → {newerLabel}</span>
             </div>
         </div>
     );

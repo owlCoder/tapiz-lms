@@ -7,6 +7,7 @@ import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { materialService } from "../../services/materialService";
+import { SkeletonMaterialList } from "../ui/skeleton/PageSkeletons";
 import type { MaterialDetailDto } from "../../models/materials/MaterialDetailDto";
 import type { MaterialSummaryDto } from "../../models/materials/MaterialSummaryDto";
 
@@ -328,11 +329,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
       )}
 
       {/* Loading */}
-      {isLoading && allMaterials.length === 0 && (
-        <div className="py-6 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-          Učitavanje...
-        </div>
-      )}
+      {isLoading && allMaterials.length === 0 && <SkeletonMaterialList count={4} />}
 
       {/* Empty state */}
       {!isLoading && allMaterials.length === 0 && !showNew && (

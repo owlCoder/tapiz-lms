@@ -11,6 +11,7 @@ import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
+import { SkeletonPostList } from "../ui/skeleton/PageSkeletons";
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
 
 const PAGE_SIZE = 10;
@@ -48,11 +49,7 @@ function StudentPostCard({ postId }: { postId: number }) {
   };
 
   if (isLoading) {
-    return (
-      <div className="py-4 px-4 text-xs" style={{ color: "var(--color-txt-4)", border: "1px solid var(--color-border)", background: "var(--color-ink-200)" }}>
-        Učitavanje...
-      </div>
-    );
+    return <SkeletonPostList count={1} />;
   }
   if (!post) return null;
 
@@ -178,11 +175,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
   };
 
   if (isLoading && !data) {
-    return (
-      <div className="py-8 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-        Učitavanje objava...
-      </div>
-    );
+    return <SkeletonPostList count={3} />;
   }
 
   const emptyMsg = isAssistant ? "Nema objava. Kreirajte prvu objavu." : "Nema objava za ovaj predmet.";

@@ -4,6 +4,7 @@ import { MaterialAttachmentList } from "./MaterialAttachmentList";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { materialService } from "../../services/materialService";
+import { SkeletonMaterialList } from "../ui/skeleton/PageSkeletons";
 import type { MaterialSummaryDto } from "../../models/materials/MaterialSummaryDto";
 
 function timeAgo(iso: string): string {
@@ -133,11 +134,7 @@ export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
   });
 
   if (isLoading && allMaterials.length === 0) {
-    return (
-      <div className="py-6 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-        Učitavanje...
-      </div>
-    );
+    return <SkeletonMaterialList count={4} />;
   }
 
   if (allMaterials.length === 0) {

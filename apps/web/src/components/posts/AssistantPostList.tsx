@@ -8,6 +8,7 @@ import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
+import { SkeletonPostList } from "../ui/skeleton/PageSkeletons";
 
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
 import type { PostSummaryDto } from "../../models/posts/PostSummaryDto";
@@ -250,11 +251,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       )}
 
       {/* Loading */}
-      {isLoading && !data && (
-        <div className="py-6 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-          Učitavanje...
-        </div>
-      )}
+      {isLoading && !data && <SkeletonPostList count={PAGE_SIZE} />}
 
       {/* Empty state */}
       {!isLoading && posts.length === 0 && !showNew && (
