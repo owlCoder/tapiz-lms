@@ -32,8 +32,10 @@ const CalendarPage    = lazy(() => import("./pages/assistant/CalendarPage"));
 const SubjectComparisonPage  = lazy(() => import("./pages/assistant/SubjectComparisonPage"));
 const SessionComparisonPage  = lazy(() => import("./pages/assistant/SessionComparisonPage"));
 const StudentTrendPage      = lazy(() => import("./pages/assistant/StudentTrendPage"));
+const PostsPage             = lazy(() => import("./pages/assistant/PostsPage"));
 
-const PublicFormPage = lazy(() => import("./pages/public/PublicFormPage"));
+const StudentPostsPage = lazy(() => import("./pages/student/StudentPostsPage"));
+const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
 const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
 
 function PageSkeleton() {
@@ -86,6 +88,7 @@ export default function App() {
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
           <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
           <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
+          <Route path="/dashboard/posts"   element={<ProtectedRoute requiredRole="student"><StudentPostsPage /></ProtectedRoute>} />
 
           <Route path="/assistant"                    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
           <Route path="/assistant/students"           element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
@@ -102,6 +105,7 @@ export default function App() {
           <Route path="/assistant/forms"             element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />
           <Route path="/assistant/absences"          element={<ProtectedRoute requiredRole="assistant"><AbsencesReportPage /></ProtectedRoute>} />
           <Route path="/assistant/reports"           element={<ProtectedRoute requiredRole="assistant"><ReportsPage /></ProtectedRoute>} />
+          <Route path="/assistant/posts"             element={<ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

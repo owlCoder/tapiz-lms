@@ -641,3 +641,101 @@ html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-
 ::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-corner        { background:transparent !important; display:none !important; }
 *                                 { scrollbar-width:none !important; -ms-overflow-style:none !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   TIPTAP EDITOR
+   ════════════════════════════════════════════════════════════════ */
+.tiptap-editor .ProseMirror,
+.tiptap-readonly .ProseMirror {
+  outline: none;
+  color: var(--color-txt-1);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-txt-4);
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* Headings */
+.tiptap-editor .ProseMirror h1,
+.tiptap-readonly .ProseMirror h1 { font-size: 1.4rem; font-weight: 700; margin: 1rem 0 0.5rem; color: var(--color-txt-1); font-family: var(--font-display); }
+.tiptap-editor .ProseMirror h2,
+.tiptap-readonly .ProseMirror h2 { font-size: 1.15rem; font-weight: 600; margin: 0.9rem 0 0.4rem; color: var(--color-txt-1); font-family: var(--font-display); }
+.tiptap-editor .ProseMirror h3,
+.tiptap-readonly .ProseMirror h3 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0 0.35rem; color: var(--color-txt-2); font-family: var(--font-display); }
+
+/* Paragraph */
+.tiptap-editor .ProseMirror p,
+.tiptap-readonly .ProseMirror p { margin: 0 0 0.5rem; }
+
+/* Lists */
+.tiptap-editor .ProseMirror ul,
+.tiptap-readonly .ProseMirror ul { list-style: disc; padding-left: 1.4rem; margin: 0.4rem 0; }
+.tiptap-editor .ProseMirror ol,
+.tiptap-readonly .ProseMirror ol { list-style: decimal; padding-left: 1.4rem; margin: 0.4rem 0; }
+.tiptap-editor .ProseMirror li,
+.tiptap-readonly .ProseMirror li { margin: 0.15rem 0; }
+
+/* Blockquote */
+.tiptap-editor .ProseMirror blockquote,
+.tiptap-readonly .ProseMirror blockquote {
+  border-left: 3px solid var(--color-primary-300);
+  margin: 0.6rem 0;
+  padding: 0.4rem 0 0.4rem 1rem;
+  color: var(--color-txt-3);
+  background: rgba(94,231,255,0.04);
+}
+
+/* Inline code */
+.tiptap-editor .ProseMirror code,
+.tiptap-readonly .ProseMirror code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: rgba(94,231,255,0.08);
+  border: 1px solid rgba(94,231,255,0.15);
+  color: var(--color-primary-300);
+  padding: 0.1em 0.4em;
+}
+
+/* Code block */
+.tiptap-code-block,
+.tiptap-editor .ProseMirror pre,
+.tiptap-readonly .ProseMirror pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--color-ink-300);
+  border: 1px solid var(--color-border-hi);
+  border-left: 3px solid var(--color-primary-300);
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  overflow-x: auto;
+  color: var(--color-txt-2);
+}
+.tiptap-editor .ProseMirror pre code,
+.tiptap-readonly .ProseMirror pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Links */
+.tiptap-link,
+.tiptap-editor .ProseMirror a,
+.tiptap-readonly .ProseMirror a {
+  color: var(--color-primary-300);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Strong / em */
+.tiptap-editor .ProseMirror strong,
+.tiptap-readonly .ProseMirror strong { color: var(--color-txt-1); font-weight: 700; }
+.tiptap-editor .ProseMirror em,
+.tiptap-readonly .ProseMirror em { color: var(--color-txt-2); }
