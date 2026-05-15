@@ -7,5 +7,6 @@ export interface Subject {
   absenceThreshold: number;
   isActive: boolean;
   allowSelfEnrollment: boolean;
+  smer: string | null;
   createdAt: string;
 }

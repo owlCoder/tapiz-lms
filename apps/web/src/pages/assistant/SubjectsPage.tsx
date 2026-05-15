@@ -243,9 +243,11 @@ export default function SubjectsPage() {
                   mode={form.editingSubject ? "edit" : "create"}
                   name={form.formName} code={form.formCode}
                   academicYear={form.formAcademicYear} absenceThreshold={form.formThreshold}
+                  smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
                   loading={form.formLoading}
                   onNameChange={form.setFormName} onCodeChange={form.setFormCode}
                   onAcademicYearChange={form.setFormAcademicYear} onThresholdChange={form.setFormThreshold}
+                  onSmerChange={form.setFormSmer}
                   onSubmit={form.editingSubject
                     ? () => form.handleUpdate(selectedSubject?.id, (updated, wasSelected) => {
                       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
