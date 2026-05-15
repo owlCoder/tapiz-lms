@@ -15,6 +15,23 @@ function rowToPost(row: typeof posts.$inferSelect): Post {
   return Object.assign(new Post(), row);
 }
 
+function extractTextPreview(content: string, maxLen = 150): string {
+  try {
+    const doc = JSON.parse(content) as { content?: { content?: { text?: string }[] }[] };
+    const parts: string[] = [];
+    for (const node of doc.content ?? []) {
+      for (const child of node.content ?? []) {
+        if (child.text) parts.push(child.text);
+      }
+      if (parts.join(" ").length >= maxLen) break;
+    }
+    const full = parts.join(" ").trim();
+    return full.length > maxLen ? full.slice(0, maxLen).trimEnd() + "…" : full;
+  } catch {
+    return "";
+  }
+}
+
 export class PostRepository implements IPostRepository {
   constructor(private readonly db: Db) {}
 
@@ -33,6 +50,7 @@ export class PostRepository implements IPostRepository {
         .select({
           id:              posts.id,
           title:           posts.title,
+          content:         posts.content,
           isPublished:     posts.isPublished,
           subject_id:      posts.subject_id,
           assistant_id:    posts.assistant_id,
@@ -46,7 +64,36 @@ export class PostRepository implements IPostRepository {
         .limit(limit)
         .offset((page - 1) * limit);
 
-      return Ok({ data: rows, total, totalPages: Math.ceil(total / limit), page });
+      const postIds = rows.map(r => r.id);
+      const allAttachments = postIds.length > 0
+        ? await this.db
+            .select()
+            .from(postAttachments)
+            .where(sql`${postAttachments.post_id} = ANY(ARRAY[${sql.join(postIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
+        : [];
+
+      const attachmentsByPost = new Map<number, typeof allAttachments>();
+      for (const a of allAttachments) {
+        const list = attachmentsByPost.get(a.post_id) ?? [];
+        list.push(a);
+        attachmentsByPost.set(a.post_id, list);
+      }
+
+      const data = rows.map(({ content, ...r }) => ({
+        ...r,
+        contentPreview: extractTextPreview(content),
+        attachments: (attachmentsByPost.get(r.id) ?? []).map(a => ({
+          id:         a.id,
+          post_id:    a.post_id,
+          fileId:     a.fileId,
+          fileName:   a.fileName,
+          mimeType:   a.mimeType,
+          size:       a.size,
+          uploadedAt: a.uploadedAt,
+        })),
+      }));
+
+      return Ok({ data, total, totalPages: Math.ceil(total / limit), page });
     } catch {
       return Err("Greška pri učitavanju objava", StatusByCode[ErrorCode.INTERNAL]);
     }
