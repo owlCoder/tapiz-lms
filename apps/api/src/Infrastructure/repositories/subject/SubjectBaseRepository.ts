@@ -84,6 +84,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         absenceThreshold: data.absenceThreshold ?? 5,
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
+        smer: data.smer ?? "PR",
         assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
@@ -102,6 +103,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         academicYear: subject.academicYear, sortOrder: subject.sortOrder,
         absenceThreshold: subject.absenceThreshold, isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
+        // smer intentionally excluded — immutable after creation
       }).where(eq(subjects.id, subject.id)).returning();
       const result = rowToSubject(row);
       result.assistant = subject.assistant;

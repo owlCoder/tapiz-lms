@@ -1,11 +1,13 @@
 import { Result } from "../../core/Result";
 import { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/attendance/AttendanceStats";
+import { StudentStatsRow } from "../../Domain/dto/attendance/StudentStatsRow";
 import { ScanQRDto } from "../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../Domain/models/Attendance";
 import { IAttendanceBaseService } from "../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceStatisticsService } from "../../Domain/services/attendance/IAttendanceStatisticsService";
 import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
+import { PageQuery, PageResult } from "../../core/pagination";
 
 export class AttendanceServiceFacade implements IAttendanceService {
   constructor(
@@ -39,5 +41,9 @@ export class AttendanceServiceFacade implements IAttendanceService {
 
   manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>> {
     return this.coreService.manualDelete(attendanceId, subjectId);
+  }
+
+  getStudentStatsPaged(subjectId: number, query: PageQuery, search: string | undefined, sortKey: string, sortDir: "asc" | "desc", absenceThreshold: number): Promise<Result<PageResult<StudentStatsRow>>> {
+    return this.statsService.getStudentStatsPaged(subjectId, query, search, sortKey, sortDir, absenceThreshold);
   }
 }

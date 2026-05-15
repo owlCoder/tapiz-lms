@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam, requireBody, requireIntQuery } from "../middleware/params";
+import { intParam, requireBody, requireIntQuery, parsePageQuery } from "../middleware/params";
 import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
@@ -46,6 +46,22 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
     if (subjectId === null) return c.res;
 
     const result = await attendanceService.getStatsBySubject(subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // GET /student-stats?subjectId=N&page=1&limit=20&search=&sortKey=index&sortDir=asc&absenceThreshold=5
+  r.get("/student-stats", authenticate, authorize("assistant"), async (c) => {
+    const subjectId = requireIntQuery(c, "subjectId");
+    if (subjectId === null) return c.res;
+
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const search = c.req.query("search")?.trim() || undefined;
+    const sortKey = c.req.query("sortKey") || "index";
+    const sortDir = c.req.query("sortDir") === "desc" ? "desc" : "asc";
+    const absenceThreshold = parseInt(c.req.query("absenceThreshold") ?? "5", 10) || 5;
+
+    const result = await attendanceService.getStudentStatsPaged(subjectId, query, search, sortKey, sortDir, absenceThreshold);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

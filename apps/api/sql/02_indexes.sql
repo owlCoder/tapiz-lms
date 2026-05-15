@@ -1,17 +1,25 @@
 -- ============================================================
--- 02_indexes.sql  —  All indexes (post-audit, no redundancy)
+-- 02_indexes.sql  —  All indexes
 -- Run after 01_create.sql
 -- Each index is justified by a real query in the codebase.
 -- ============================================================
 
 -- ── assistants ───────────────────────────────────────────────
--- (email UNIQUE constraint in CREATE TABLE already creates an index — nothing extra needed)
+-- (email UNIQUE constraint already creates an index — nothing extra needed)
 
 -- ── subjects ─────────────────────────────────────────────────
--- Partial: findSubjectsByAssistant filters active subjects by owner
+-- findSubjectsByAssistant filters active subjects by owner
 CREATE INDEX idx_subjects_assistant_active
   ON subjects (assistant_id, "isActive")
   WHERE "isActive" = TRUE;
+
+-- Subject list ordered by sort_order within an assistant
+CREATE INDEX idx_subjects_sort_order
+  ON subjects (assistant_id, sort_order);
+
+-- Browsable/filter queries that filter by academicYear
+CREATE INDEX idx_subjects_academic_year
+  ON subjects ("academicYear");
 
 -- ── subject_assistants ───────────────────────────────────────
 -- hasAccess / assign / unassign always query on (subject_id, assistant_id)
@@ -22,6 +30,11 @@ CREATE INDEX idx_subject_assistants_lookup
 -- findByIndexNumber — registration dedup check
 CREATE INDEX idx_students_index_number
   ON students ("indexNumber");
+
+-- Queries that filter or group by grupa
+CREATE INDEX idx_students_grupa
+  ON students (grupa);
+
 -- (email UNIQUE + smer/indexNumber/enrollmentYear UNIQUE already covered by constraints)
 
 -- ── sessions ─────────────────────────────────────────────────
@@ -92,7 +105,6 @@ CREATE INDEX idx_score_cells_row
 
 -- upsert conflict detection — unique (row, column) pair
 -- Note: the UNIQUE constraint in CREATE TABLE already creates this index.
--- If it wasn't created as a named index, add it explicitly:
 CREATE UNIQUE INDEX idx_score_cells_row_col
   ON score_cells (row_id, column_id);
 
@@ -116,7 +128,3 @@ CREATE INDEX idx_form_questions_form
 -- FormResponseService queries responses by form_id
 CREATE INDEX idx_form_responses_form
   ON form_responses (form_id);
-
-CREATE INDEX idx_sessions_qr_token ON sessions ("qrToken");
-CREATE INDEX idx_sessions_subject_number ON sessions (subject_id, "sessionNumber");
-CREATE INDEX idx_sessions_active_expires ON sessions (subject_id, "isActive", "qrExpiresAt") WHERE "isActive" = TRUE;

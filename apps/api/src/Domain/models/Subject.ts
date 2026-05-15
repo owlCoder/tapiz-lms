@@ -12,6 +12,7 @@ export class Subject {
   absenceThreshold!: number;
   isActive!: boolean;
   allowSelfEnrollment!: boolean;
+  smer!: string;
   createdAt!: Date;
   assistant!: Assistant;
   sessions?: Session[];

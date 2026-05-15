@@ -5,26 +5,34 @@
 
 -- ── assistants ───────────────────────────────────────────────
 CREATE TABLE assistants (
-  id                  SERIAL        PRIMARY KEY,
-  email               VARCHAR(150)  NOT NULL UNIQUE,
-  "passwordHash"      TEXT          NOT NULL,
-  "firstName"         VARCHAR(100)  NOT NULL,
-  "lastName"          VARCHAR(100)  NOT NULL DEFAULT '',
-  "isActive"          BOOLEAN       NOT NULL DEFAULT TRUE,
-  "twoFactorEnabled"  BOOLEAN       NOT NULL DEFAULT FALSE,
-  "lastLoginAt"       TIMESTAMPTZ            DEFAULT NULL,
-  "createdAt"         TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  id                    SERIAL        PRIMARY KEY,
+  email                 VARCHAR(150)  NOT NULL UNIQUE,
+  "passwordHash"        TEXT          NOT NULL,
+  "firstName"           VARCHAR(100)  NOT NULL,
+  "lastName"            VARCHAR(100)  NOT NULL DEFAULT '',
+  "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
+  "twoFactorEnabled"    BOOLEAN       NOT NULL DEFAULT FALSE,
+  "twoFactorMethod"     VARCHAR(10)   NOT NULL DEFAULT 'email',
+  "totpSecret"          TEXT,
+  "totpRecoveryCodes"   TEXT,
+  "lastLoginAt"         TIMESTAMPTZ            DEFAULT NULL,
+  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 -- ── subjects ─────────────────────────────────────────────────
 CREATE TABLE subjects (
-  id                  SERIAL        PRIMARY KEY,
-  name                VARCHAR(200)  NOT NULL,
-  code                VARCHAR(20)   NOT NULL UNIQUE,
-  "absenceThreshold"  INTEGER       NOT NULL DEFAULT 30,
-  "isActive"          BOOLEAN       NOT NULL DEFAULT TRUE,
-  "createdAt"         TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  assistant_id        INTEGER       NOT NULL REFERENCES assistants(id)
+  id                    SERIAL        PRIMARY KEY,
+  name                  VARCHAR(200)  NOT NULL,
+  code                  VARCHAR(20)   NOT NULL,
+  "academicYear"        VARCHAR(9)    NOT NULL DEFAULT '',
+  "absenceThreshold"    INTEGER       NOT NULL DEFAULT 30,
+  "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
+  "allowSelfEnrollment" BOOLEAN       NOT NULL DEFAULT FALSE,
+  sort_order            INTEGER       NOT NULL DEFAULT 0,
+  smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
+  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  assistant_id          INTEGER       NOT NULL REFERENCES assistants(id),
+  UNIQUE (name, code, "academicYear")
 );
 
 -- ── subject_assistants ───────────────────────────────────────
@@ -38,17 +46,21 @@ CREATE TABLE subject_assistants (
 
 -- ── students ─────────────────────────────────────────────────
 CREATE TABLE students (
-  id                  SERIAL        PRIMARY KEY,
-  smer                VARCHAR(10)   NOT NULL DEFAULT 'PR',
-  "indexNumber"       INTEGER       NOT NULL,
-  "enrollmentYear"    INTEGER       NOT NULL,
-  "lastName"          VARCHAR(100)  NOT NULL,
-  "firstName"         VARCHAR(100)  NOT NULL,
-  email               VARCHAR(150)  NOT NULL UNIQUE,
-  "passwordHash"      TEXT          NOT NULL,
-  "isActive"          BOOLEAN       NOT NULL DEFAULT TRUE,
-  "twoFactorEnabled"  BOOLEAN       NOT NULL DEFAULT FALSE,
-  "createdAt"         TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  id                    SERIAL        PRIMARY KEY,
+  smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
+  "indexNumber"         INTEGER       NOT NULL,
+  "enrollmentYear"      INTEGER       NOT NULL,
+  "lastName"            VARCHAR(100)  NOT NULL,
+  "firstName"           VARCHAR(100)  NOT NULL,
+  email                 VARCHAR(150)  NOT NULL UNIQUE,
+  "passwordHash"        TEXT          NOT NULL,
+  "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
+  "twoFactorEnabled"    BOOLEAN       NOT NULL DEFAULT FALSE,
+  "twoFactorMethod"     VARCHAR(10)   NOT NULL DEFAULT 'email',
+  "totpSecret"          TEXT,
+  "totpRecoveryCodes"   TEXT,
+  grupa                 SMALLINT,
+  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   UNIQUE (smer, "indexNumber", "enrollmentYear")
 );
 
@@ -156,6 +168,8 @@ CREATE TABLE forms (
   description   TEXT,
   "publicToken" VARCHAR(64)   NOT NULL UNIQUE,
   "isActive"    BOOLEAN       NOT NULL DEFAULT TRUE,
+  "openAt"      TIMESTAMPTZ,
+  "closeAt"     TIMESTAMPTZ,
   assistant_id  INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
   "createdAt"   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"   TIMESTAMPTZ   NOT NULL DEFAULT NOW()

@@ -6,6 +6,7 @@ import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { PageQuery, PageResult } from "../../../core/pagination";
 import { Student } from "../../../Domain/models/Student";
 import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
@@ -15,6 +16,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly studentRepo: IStudentBaseRepository,
   ) {}
 
   async getStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
@@ -54,7 +56,9 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   }
 
   async getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
-    return this.subjectEnrollmentRepo.findBrowsableSubjects(studentId);
+    const studentResult = await this.studentRepo.findById(studentId);
+    if (!studentResult.ok) return studentResult;
+    return this.subjectEnrollmentRepo.findBrowsableSubjects(studentId, studentResult.value.smer);
   }
 
   async selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {

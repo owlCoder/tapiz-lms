@@ -69,12 +69,15 @@ export class SubjectBaseService implements ISubjectBaseService {
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     const nextOrder = allResult.ok ? allResult.value.length : 0;
 
+    const smer = dto.smer?.trim().toUpperCase() || "PR";
+
     const saveResult = await this.subjectRepo.save({
       name,
       code,
       academicYear,
       absenceThreshold: dto.absenceThreshold ?? 30,
       sortOrder: nextOrder,
+      smer,
       assistant: assistantResult.value,
     });
     if (!saveResult.ok) return saveResult;
