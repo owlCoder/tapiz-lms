@@ -22,7 +22,9 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      //
+    }
   };
 
   return (
