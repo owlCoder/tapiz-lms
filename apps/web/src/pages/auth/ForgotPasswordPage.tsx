@@ -43,8 +43,8 @@ export default function ForgotPasswordPage() {
         >
           {success ? (
             <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-100 mb-4">
-                <CheckCircle size={28} className="text-green-600" />
+              <div className="inline-flex items-center justify-center rounded-full mb-4">
+                <CheckCircle size={48} className="text-green-700" />
               </div>
               <h2 className="text-xl font-bold text-gray-900">Proverite email</h2>
               <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
