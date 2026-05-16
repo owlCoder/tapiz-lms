@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import type Redis from "ioredis";
 import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
 
@@ -57,15 +58,28 @@ export async function bufferScan(entry: PendingAttendance): Promise<"ok" | "dupl
 
 export async function hasPendingOrCommitted(sessionId: number, studentId: number): Promise<boolean> {
   const valkey = getValkeyClient();
-  const [pending, deduped] = await Promise.all([
-    valkey.exists(pendingKey(sessionId, studentId)),
-    valkey.exists(dedupKey(sessionId, studentId)),
-  ]);
-  return pending > 0 || deduped > 0;
+  const results = await valkey.mget(pendingKey(sessionId, studentId), dedupKey(sessionId, studentId));
+  return results[0] !== null || results[1] !== null;
 }
+
+const flushLockKey = (sessionId: number) => `attendance:flush:lock:${sessionId}`;
+const FLUSH_LOCK_TTL_S = 30;
 
 export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
   const valkey = getValkeyClient();
+
+  // Only one flush runs at a time per session — prevents 200 concurrent scan/flush storms.
+  const lockAcquired = await valkey.set(flushLockKey(sessionId), "1", "EX", FLUSH_LOCK_TTL_S, "NX");
+  if (!lockAcquired) return { flushed: 0, skipped: 0 };
+
+  try {
+    return await _doFlushForSession(sessionId, valkey);
+  } finally {
+    await valkey.del(flushLockKey(sessionId)).catch(() => {});
+  }
+}
+
+async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ flushed: number; skipped: number }> {
   const pattern = `attendance:pending:${sessionId}:*`;
   const keys: string[] = [];
   let cursor = "0";
