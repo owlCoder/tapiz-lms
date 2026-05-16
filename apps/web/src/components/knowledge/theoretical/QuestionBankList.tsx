@@ -4,8 +4,10 @@ import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
+import type { QuestionBankSummaryDto } from "../../../models/knowledge/QuestionBank";
 
 interface Props {
   subjectId: number;
@@ -14,8 +16,10 @@ interface Props {
 export function QuestionBankList({ subjectId }: Props) {
   const qc = useQueryClient();
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
+  const [openWithForm, setOpenWithForm] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<QuestionBankSummaryDto | null>(null);
 
   const { data: banks = [], isLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
@@ -36,6 +40,7 @@ export function QuestionBankList({ subjectId }: Props) {
     onSuccess: (_, bankId) => {
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       if (selectedBankId === bankId) setSelectedBankId(null);
+      setConfirmDelete(null);
     },
   });
 
@@ -69,7 +74,7 @@ export function QuestionBankList({ subjectId }: Props) {
           <Icon.ChevronLeft size={14} />
           Sve banke
         </button>
-        {bank && <QuestionBankDetail bankId={selectedBankId} bankName={bank.name} subjectId={subjectId} />}
+        {bank && <QuestionBankDetail bankId={selectedBankId} bankName={bank.name} subjectId={subjectId} autoOpenForm={openWithForm} />}
       </div>
     );
   }
@@ -144,42 +149,60 @@ export function QuestionBankList({ subjectId }: Props) {
           {banks.map(bank => (
             <div
               key={bank.id}
-              className="flex items-center justify-between px-4 py-3"
+              className="flex items-center gap-3 px-4 py-3"
               style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
             >
-              <button
-                className="flex-1 text-left"
-                onClick={() => setSelectedBankId(bank.id)}
+              {/* Decorative icon */}
+              <div
+                className="flex items-center justify-center w-9 h-9 shrink-0"
+                style={{ background: "rgba(94,231,255,0.06)", border: "1px solid rgba(94,231,255,0.12)" }}
               >
-                <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{bank.name}</p>
+                <Icon.Book size={15} style={{ color: "var(--color-primary-300)" }} />
+              </div>
+
+              <button
+                className="flex-1 text-left min-w-0"
+                onClick={() => { setOpenWithForm(false); setSelectedBankId(bank.id); }}
+              >
+                <p className="text-sm font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>{bank.name}</p>
                 <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
                   {bank.questionCount} {bank.questionCount === 1 ? "pitanje" : "pitanja"}
                 </p>
               </button>
-              <div className="flex items-center gap-2">
+
+              <div className="flex items-center gap-2 shrink-0">
                 <Button
                   size="xs"
                   variant="ghost"
-                  icon={<Icon.ChevronRight size={13} />}
-                  onClick={() => setSelectedBankId(bank.id)}
-                  title="Otvori"
-                />
+                  icon={<Icon.Plus size={12} />}
+                  onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
+                >
+                  Dodaj pitanje
+                </Button>
                 <Button
                   size="xs"
                   variant="outline-danger"
-                  icon={<Icon.Trash size={13} />}
-                  loading={deleteMutation.isPending}
-                  onClick={() => {
-                    if (confirm(`Obrisati banku "${bank.name}" i sva pitanja?`)) {
-                      deleteMutation.mutate(bank.id);
-                    }
-                  }}
+                  icon={<Icon.Trash size={12} />}
+                  onClick={() => setConfirmDelete(bank)}
                   title="Obriši"
                 />
               </div>
             </div>
           ))}
         </div>
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title="Obrisati banku pitanja?"
+          description={`"${confirmDelete.name}" i sva pitanja u njoj biće trajno obrisani.`}
+          confirmLabel="Obriši"
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
+        />
       )}
     </div>
   );

@@ -21,6 +21,7 @@ export interface QuizDetailDto extends QuizSummaryDto {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   scoreColumnId: number | null;
+  questionIds: number[];
   updatedAt: string;
 }
 

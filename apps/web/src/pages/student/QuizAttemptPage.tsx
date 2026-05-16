@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { quizService } from "../../services/knowledgeService";
 import { Button } from "../../components/ui/forms/Button";
 import { Spinner } from "../../components/ui/feedback/Spinner";
+import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import * as Icon from "../../components/icons";
-import type { QuizAttemptStartDto, AttemptQuestionDto, AttemptResultDto } from "../../models/knowledge/Quiz";
+import type { QuizAttemptStartDto, AttemptResultDto } from "../../models/knowledge/Quiz";
 
 function useCountdown(expiresAt: string | null, onExpire: () => void) {
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -37,7 +38,6 @@ function formatCountdown(secs: number | null) {
 export default function QuizAttemptPage() {
   const { quizId } = useParams<{ quizId: string }>();
   const navigate = useNavigate();
-  const qc = useQueryClient();
 
   const [phase, setPhase] = useState<"loading" | "attempt" | "result">("loading");
   const [attempt, setAttempt] = useState<QuizAttemptStartDto | null>(null);
@@ -45,6 +45,7 @@ export default function QuizAttemptPage() {
   const [result, setResult] = useState<AttemptResultDto | null>(null);
   const [currentQ, setCurrentQ] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
   const submittingRef = useRef(false);
 
   const startMutation = useMutation({
@@ -53,7 +54,7 @@ export default function QuizAttemptPage() {
       setAttempt(res.data);
       setPhase("attempt");
     },
-    onError: (e: any) => setError(e.response?.data?.error ?? "Greška pri pokretanju kviza"),
+    onError: (e: any) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
   });
 
   const submitMutation = useMutation({
@@ -63,7 +64,7 @@ export default function QuizAttemptPage() {
       setResult(res.data);
       setPhase("result");
     },
-    onError: (e: any) => setError(e.response?.data?.error ?? "Greška pri predaji"),
+    onError: (e: any) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
   });
 
   useEffect(() => {
@@ -73,6 +74,7 @@ export default function QuizAttemptPage() {
   const handleSubmit = useCallback(() => {
     if (submittingRef.current || !attempt) return;
     submittingRef.current = true;
+    setShowSubmitConfirm(false);
 
     const answersArr = attempt.questions.map(q => ({
       questionId: q.id,
@@ -120,36 +122,50 @@ export default function QuizAttemptPage() {
           style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-warn)" }}>
           <Icon.Alert size={28} style={{ color: "var(--color-warn)", margin: "0 auto" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-2)" }}>{error}</p>
-          <Button variant="secondary" onClick={() => navigate(-1)}>Nazad</Button>
+          <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Nazad</Button>
         </div>
       </div>
     );
   }
 
   if (phase === "result" && result) {
+    const passed = result.percentage >= 50;
     return (
       <div className="fixed inset-0 overflow-y-auto" style={{ background: "var(--color-ink-100)" }}>
         <div className="max-w-2xl mx-auto px-4 py-10 space-y-6">
-          <div className="text-center space-y-2">
+
+          {/* Score hero */}
+          <div
+            className="p-6 text-center space-y-3"
+            style={{
+              background: "var(--color-ink-200)",
+              border: "1px solid var(--color-border-hi)",
+              borderTop: `2px solid ${passed ? "var(--color-good)" : "var(--color-warn)"}`,
+            }}
+          >
             <div
-              className="inline-flex items-center justify-center w-20 h-20 text-3xl font-bold"
+              className="inline-flex items-center justify-center w-20 h-20 text-3xl font-bold mx-auto"
               style={{
-                border: "2px solid var(--color-primary-300)",
-                color: "var(--color-primary-300)",
+                border: `2px solid ${passed ? "var(--color-good)" : "var(--color-warn)"}`,
+                color: passed ? "var(--color-good)" : "var(--color-warn)",
                 fontFamily: "var(--font-display)",
               }}
             >
               {result.percentage}%
             </div>
-            <h2 className="text-xl font-bold" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)" }}>
-              Rezultat
-            </h2>
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-              {result.score} / {result.maxScore} bodova
-            </p>
+            <div>
+              <h2 className="text-xl font-bold" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)" }}>
+                {attempt?.title ?? "Rezultat kviza"}
+              </h2>
+              <p className="text-sm mt-1" style={{ color: "var(--color-txt-3)" }}>
+                Osvajili ste <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>{result.score}</span> od{" "}
+                <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>{result.maxScore}</span> bodova
+              </p>
+            </div>
           </div>
 
-          {result.answers && (
+          {/* Answer review */}
+          {result.answers && result.answers.length > 0 && (
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
                 Pregled odgovora
@@ -161,18 +177,40 @@ export default function QuizAttemptPage() {
                   style={{
                     background: "var(--color-ink-200)",
                     border: `1px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
+                    borderLeft: `3px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
                   }}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>
-                      {i + 1}. {a.questionText}
-                    </p>
-                    <span className="text-xs font-mono shrink-0" style={{ color: a.isCorrect ? "var(--color-good)" : "var(--color-warn)" }}>
+                    <div className="flex items-start gap-2 flex-1 min-w-0">
+                      <span
+                        className="shrink-0 mt-0.5 flex items-center justify-center w-4 h-4"
+                        style={{
+                          background: a.isCorrect ? "var(--color-good)" : "var(--color-warn)",
+                          borderRadius: "50%",
+                        }}
+                      >
+                        {a.isCorrect
+                          ? <Icon.Check size={9} style={{ color: "black" }} />
+                          : <Icon.X size={9} style={{ color: "black" }} />
+                        }
+                      </span>
+                      <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>
+                        {i + 1}. {a.questionText}
+                      </p>
+                    </div>
+                    <span
+                      className="text-xs font-mono shrink-0 px-2 py-0.5"
+                      style={{
+                        color: a.isCorrect ? "var(--color-good)" : "var(--color-warn)",
+                        border: `1px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
+                        background: a.isCorrect ? "rgba(77,214,163,0.08)" : "rgba(255,122,77,0.08)",
+                      }}
+                    >
                       {a.isCorrect ? `+${a.earnedPoints}` : `0 / ${a.points}`} bod.
                     </span>
                   </div>
                   {a.explanation && (
-                    <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>
+                    <p className="text-xs pl-6 italic" style={{ color: "var(--color-txt-3)" }}>
                       {a.explanation}
                     </p>
                   )}
@@ -182,7 +220,7 @@ export default function QuizAttemptPage() {
           )}
 
           <div className="flex justify-center">
-            <Button onClick={() => navigate(-1)}>Zatvori</Button>
+            <Button icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Zatvori</Button>
           </div>
         </div>
       </div>
@@ -229,10 +267,9 @@ export default function QuizAttemptPage() {
           <Button
             variant="primary"
             size="sm"
+            icon={<Icon.Check size={13} />}
             loading={submitMutation.isPending}
-            onClick={() => {
-              if (confirm("Predati kviz? Ova akcija se ne može poništiti.")) handleSubmit();
-            }}
+            onClick={() => setShowSubmitConfirm(true)}
           >
             Predaj
           </Button>
@@ -344,6 +381,18 @@ export default function QuizAttemptPage() {
           Sledeće
         </Button>
       </div>
+
+      {showSubmitConfirm && (
+        <ConfirmDialog
+          title="Predati kviz?"
+          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne može poništiti.`}
+          confirmLabel="Predaj"
+          icon={<Icon.Check size={16} />}
+          loading={submitMutation.isPending}
+          onConfirm={handleSubmit}
+          onCancel={() => setShowSubmitConfirm(false)}
+        />
+      )}
     </div>
   );
 }

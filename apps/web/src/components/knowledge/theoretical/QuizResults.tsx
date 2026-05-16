@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { quizService } from "../../../services/knowledgeService";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import * as Icon from "../../icons";
 import { Bar } from "react-chartjs-2";
+import type { StudentAttemptRowDto } from "../../../models/knowledge/Quiz";
 
 interface Props {
   quizId: number;
@@ -12,6 +15,11 @@ interface Props {
 function pct(score: number | null, max: number | null) {
   if (score === null || !max) return "—";
   return `${Math.round((score / max) * 100)}%`;
+}
+
+function formatDate(d: string | null) {
+  if (!d) return "—";
+  return new Date(d).toLocaleString("sr-RS");
 }
 
 function SkeletonQuizResults() {
@@ -37,7 +45,36 @@ function SkeletonQuizResults() {
   );
 }
 
+interface StudentGroup {
+  studentId: number;
+  studentName: string;
+  indexNumber: string;
+  attempts: StudentAttemptRowDto[];
+  best: StudentAttemptRowDto;
+}
+
+function groupByStudent(submissions: StudentAttemptRowDto[]): StudentGroup[] {
+  const map = new Map<number, StudentGroup>();
+  for (const s of submissions) {
+    if (!map.has(s.studentId)) {
+      map.set(s.studentId, {
+        studentId: s.studentId,
+        studentName: s.studentName,
+        indexNumber: s.indexNumber,
+        attempts: [],
+        best: s,
+      });
+    }
+    const g = map.get(s.studentId)!;
+    g.attempts.push(s);
+    if ((s.score ?? 0) > (g.best.score ?? 0)) g.best = s;
+  }
+  return Array.from(map.values()).sort((a, b) => (b.best.score ?? 0) - (a.best.score ?? 0));
+}
+
 export function QuizResults({ quizId, quizTitle }: Props) {
+  const [expandedStudentId, setExpandedStudentId] = useState<number | null>(null);
+
   const { data, isLoading } = useQuery({
     queryKey: qk.quizResults(quizId),
     queryFn: () => quizService.getResults(quizId).then(r => r.data),
@@ -57,6 +94,8 @@ export function QuizResults({ quizId, quizTitle }: Props) {
     }],
   };
 
+  const groups = groupByStudent(data.submissions);
+
   return (
     <div className="space-y-6">
       <div>
@@ -66,7 +105,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
 
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: "Predaja", value: data.totalSubmissions },
+          { label: "Studenata", value: groups.length },
           { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "—" },
           { label: "Maks. bodova", value: data.maxPossible },
         ].map(s => (
@@ -98,40 +137,90 @@ export function QuizResults({ quizId, quizTitle }: Props) {
       )}
 
       <div>
-        <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>Predaje studenata</p>
-        {data.submissions.length === 0 ? (
+        <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>
+          Predaje studenata ({data.totalSubmissions})
+        </p>
+        {groups.length === 0 ? (
           <p className="text-sm text-center py-6" style={{ color: "var(--color-txt-4)" }}>Nema predaja.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs" style={{ borderCollapse: "collapse" }}>
-              <thead>
-                <tr style={{ borderBottom: "1px solid var(--color-border-hi)" }}>
-                  {["Student", "Broj indeksa", "Poeni", "Procenat", "Predata"].map(h => (
-                    <th key={h} className="text-left px-3 py-2 font-semibold" style={{ color: "var(--color-txt-3)" }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.submissions.map((s, i) => (
-                  <tr
-                    key={s.attemptId}
-                    style={{ borderBottom: "1px solid var(--color-border-hi)", background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}
+          <div className="space-y-1">
+            {groups.map(g => {
+              const isExpanded = expandedStudentId === g.studentId;
+              const hasMultiple = g.attempts.length > 1;
+              return (
+                <div
+                  key={g.studentId}
+                  style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+                >
+                  {/* Student row */}
+                  <div
+                    className="flex items-center gap-3 px-3 py-2.5"
+                    style={{ cursor: hasMultiple ? "pointer" : "default" }}
+                    onClick={() => hasMultiple && setExpandedStudentId(isExpanded ? null : g.studentId)}
                   >
-                    <td className="px-3 py-2" style={{ color: "var(--color-txt-1)" }}>{s.studentName}</td>
-                    <td className="px-3 py-2 font-mono" style={{ color: "var(--color-txt-3)" }}>{s.indexNumber}</td>
-                    <td className="px-3 py-2" style={{ color: "var(--color-txt-1)" }}>
-                      {s.submittedAt ? `${s.score ?? 0} / ${s.maxScore ?? 0}` : <span style={{ color: "var(--color-txt-4)" }}>U toku</span>}
-                    </td>
-                    <td className="px-3 py-2" style={{ color: "var(--color-good)" }}>
-                      {pct(s.score, s.maxScore)}
-                    </td>
-                    <td className="px-3 py-2" style={{ color: "var(--color-txt-4)" }}>
-                      {s.submittedAt ? new Date(s.submittedAt).toLocaleString("sr-RS") : "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    {hasMultiple && (
+                      <Icon.ChevronRight
+                        size={13}
+                        style={{
+                          color: "var(--color-txt-4)",
+                          transform: isExpanded ? "rotate(90deg)" : "none",
+                          transition: "transform 0.15s",
+                          flexShrink: 0,
+                        }}
+                      />
+                    )}
+                    <div className={`flex-1 min-w-0 grid gap-x-4 text-xs ${hasMultiple ? "" : "pl-[21px]"}`}
+                      style={{ gridTemplateColumns: "1fr 100px 80px 80px 130px" }}>
+                      <span className="font-medium truncate" style={{ color: "var(--color-txt-1)" }}>{g.studentName}</span>
+                      <span className="font-mono" style={{ color: "var(--color-txt-3)" }}>{g.indexNumber}</span>
+                      <span style={{ color: "var(--color-txt-1)" }}>
+                        {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "—"}
+                      </span>
+                      <span style={{ color: "var(--color-good)" }}>
+                        {pct(g.best.score, g.best.maxScore)}
+                      </span>
+                      <span style={{ color: "var(--color-txt-4)" }}>
+                        {hasMultiple
+                          ? <span style={{ color: "var(--color-primary-300)" }}>{g.attempts.length} pokušaja</span>
+                          : formatDate(g.best.submittedAt)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Expanded attempts */}
+                  {isExpanded && hasMultiple && (
+                    <div style={{ borderTop: "1px solid var(--color-border-hi)" }}>
+                      {g.attempts.map((a, i) => (
+                        <div
+                          key={a.attemptId}
+                          className="flex items-center gap-3 px-3 py-2"
+                          style={{
+                            background: "var(--color-ink-400)",
+                            borderTop: i > 0 ? "1px solid var(--color-border-hi)" : undefined,
+                          }}
+                        >
+                          <span className="w-[21px] shrink-0" />
+                          <div className="flex-1 min-w-0 grid gap-x-4 text-xs"
+                            style={{ gridTemplateColumns: "1fr 100px 80px 80px 130px" }}>
+                            <span style={{ color: "var(--color-txt-4)" }}>Pokušaj {i + 1}</span>
+                            <span />
+                            <span style={{ color: "var(--color-txt-1)" }}>
+                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "—"}
+                            </span>
+                            <span style={{ color: "var(--color-good)" }}>
+                              {pct(a.score, a.maxScore)}
+                            </span>
+                            <span style={{ color: "var(--color-txt-4)" }}>
+                              {formatDate(a.submittedAt)}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

@@ -4,9 +4,10 @@ import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
-import type { PracticalActivityDetailDto } from "../../../models/knowledge/PracticalActivity";
+import type { PracticalActivityDetailDto, PracticalActivitySummaryDto } from "../../../models/knowledge/PracticalActivity";
 
 const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaći", "projekat", "ostalo"];
 
@@ -97,6 +98,7 @@ export function PracticalActivityList({ subjectId }: Props) {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
   const [form, setForm] = useState<ActivityFormState>(emptyForm());
+  const [confirmDelete, setConfirmDelete] = useState<PracticalActivitySummaryDto | null>(null);
 
   const { data: activities = [], isLoading } = useQuery({
     queryKey: qk.practicalActivities(subjectId),
@@ -146,6 +148,7 @@ export function PracticalActivityList({ subjectId }: Props) {
     onSuccess: (_, id) => {
       qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
       if (selectedId === id) setSelectedId(null);
+      setConfirmDelete(null);
     },
   });
 
@@ -315,6 +318,19 @@ export function PracticalActivityList({ subjectId }: Props) {
         </div>
       )}
 
+      {confirmDelete && (
+        <ConfirmDialog
+          title="Obrisati aktivnost?"
+          description={`"${confirmDelete.title}" će biti trajno obrisana.`}
+          confirmLabel="Obriši"
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
+        />
+      )}
+
       {activities.length === 0 && !formMode ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.FileUpload size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
@@ -363,10 +379,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                     size="xs"
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
-                    loading={deleteMutation.isPending}
-                    onClick={() => {
-                      if (confirm(`Obrisati aktivnost "${a.title}"?`)) deleteMutation.mutate(a.id);
-                    }}
+                    onClick={() => setConfirmDelete(a)}
                     title="Obriši"
                   />
                 </div>

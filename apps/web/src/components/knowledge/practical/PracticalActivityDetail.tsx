@@ -4,6 +4,7 @@ import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import type { SubmissionDto } from "../../../models/knowledge/PracticalActivity";
 
@@ -26,6 +27,7 @@ function formatDate(d: string | null) {
 export function PracticalActivityDetail({ activityId, subjectId }: Props) {
   const qc = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
 
   const { data: activity, isLoading } = useQuery({
     queryKey: qk.practicalActivity(activityId),
@@ -50,6 +52,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.practicalActivity(activityId) });
       qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      setConfirmDeleteAttId(null);
     },
   });
 
@@ -132,10 +135,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
                     loading={downloadAttachmentMutation.isPending}
                     onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
                   <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                    loading={deleteAttachmentMutation.isPending}
-                    onClick={() => {
-                      if (confirm("Obrisati fajl?")) deleteAttachmentMutation.mutate(att.id);
-                    }} title="Obriši" />
+                    onClick={() => setConfirmDeleteAttId(att.id)} title="Obriši" />
                 </div>
               </div>
             ))}
@@ -183,6 +183,19 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
           </div>
         )}
       </div>
+
+      {confirmDeleteAttId !== null && (
+        <ConfirmDialog
+          title="Obrisati fajl zadatka?"
+          description="Fajl će biti trajno obrisan."
+          confirmLabel="Obriši"
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteAttachmentMutation.isPending}
+          onConfirm={() => deleteAttachmentMutation.mutate(confirmDeleteAttId)}
+          onCancel={() => setConfirmDeleteAttId(null)}
+        />
+      )}
     </div>
   );
 }

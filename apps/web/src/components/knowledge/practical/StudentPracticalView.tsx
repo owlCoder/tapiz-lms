@@ -4,6 +4,7 @@ import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import type { PracticalActivitySummaryDto } from "../../../models/knowledge/PracticalActivity";
 
@@ -112,6 +113,7 @@ export function StudentPracticalView({ subjectId }: Props) {
 function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number; uploadOpen: boolean }) {
   const qc = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [confirmDeleteFileId, setConfirmDeleteFileId] = useState<number | null>(null);
 
   const { data: activity, isLoading: actLoading } = useQuery({
     queryKey: qk.practicalActivity(activityId),
@@ -130,7 +132,10 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
 
   const deleteMutation = useMutation({
     mutationFn: (fileId: number) => practicalService.deleteFile(activityId, fileId),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.mySubmission(activityId) }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.mySubmission(activityId) });
+      setConfirmDeleteFileId(null);
+    },
   });
 
   const downloadAttachmentMutation = useMutation({
@@ -227,10 +232,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
                     onClick={() => downloadFileMutation.mutate(f.id)} title="Preuzmi" />
                   {uploadOpen && (
                     <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                      loading={deleteMutation.isPending}
-                      onClick={() => {
-                        if (confirm("Obrisati fajl?")) deleteMutation.mutate(f.id);
-                      }} title="Obriši" />
+                      onClick={() => setConfirmDeleteFileId(f.id)} title="Obriši" />
                   )}
                 </div>
               </div>
@@ -249,6 +251,19 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
           </div>
         )}
       </div>
+
+      {confirmDeleteFileId !== null && (
+        <ConfirmDialog
+          title="Obrisati fajl?"
+          description="Fajl će biti trajno obrisan."
+          confirmLabel="Obriši"
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(confirmDeleteFileId)}
+          onCancel={() => setConfirmDeleteFileId(null)}
+        />
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { qk } from "../../../hooks/queryKeys";
 import { quizService, bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import type { QuizSummaryDto, QuizDetailDto } from "../../../models/knowledge/Quiz";
 import type { QuestionBankSummaryDto } from "../../../models/knowledge/QuestionBank";
@@ -96,7 +97,7 @@ function emptyForm(): QuizFormState {
   };
 }
 
-function formFromDetail(d: QuizDetailDto, questionIds: number[], titlePrefix = ""): QuizFormState {
+function formFromDetail(d: QuizDetailDto, titlePrefix = ""): QuizFormState {
   return {
     title: titlePrefix + d.title,
     opensAt: isoLocal(d.opensAt),
@@ -106,7 +107,7 @@ function formFromDetail(d: QuizDetailDto, questionIds: number[], titlePrefix = "
     shuffleQuestions: d.shuffleQuestions,
     shuffleOptions: d.shuffleOptions,
     showResultsAfter: d.showResultsAfter,
-    selectedQuestionIds: questionIds,
+    selectedQuestionIds: d.questionIds ?? [],
     randomCount: "",
   };
 }
@@ -115,10 +116,11 @@ export function QuizList({ subjectId }: Props) {
   const qc = useQueryClient();
   const [formMode, setFormMode] = useState<FormMode | null>(null);
   const [editingQuiz, setEditingQuiz] = useState<QuizDetailDto | null>(null);
-  const [editingQuestionIds, setEditingQuestionIds] = useState<number[]>([]);
   const [form, setForm] = useState<QuizFormState>(emptyForm());
   const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
+  const [loadingDupId, setLoadingDupId] = useState<number | null>(null);
   const [viewResultsId, setViewResultsId] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<QuizSummaryDto | null>(null);
 
   const { data: quizzes = [], isLoading } = useQuery({
     queryKey: qk.quizzes(subjectId),
@@ -132,7 +134,10 @@ export function QuizList({ subjectId }: Props) {
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => quizService.delete(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.quizzes(subjectId) }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.quizzes(subjectId) });
+      setConfirmDelete(null);
+    },
   });
 
   const openCreate = () => {
@@ -145,14 +150,8 @@ export function QuizList({ subjectId }: Props) {
     setLoadingEditId(quiz.id);
     try {
       const detail = await quizService.get(quiz.id).then(r => r.data);
-      const questionIds = detail.questionCount > 0
-        ? await bankService.list(subjectId)
-            .then(r => r.data)
-            .then(() => [])
-        : [];
       setEditingQuiz(detail);
-      setEditingQuestionIds(questionIds);
-      setForm(formFromDetail(detail, questionIds));
+      setForm(formFromDetail(detail));
       setFormMode("edit");
     } finally {
       setLoadingEditId(null);
@@ -160,21 +159,20 @@ export function QuizList({ subjectId }: Props) {
   };
 
   const openDuplicate = async (quiz: QuizSummaryDto) => {
-    setLoadingEditId(quiz.id);
+    setLoadingDupId(quiz.id);
     try {
       const detail = await quizService.get(quiz.id).then(r => r.data);
       setEditingQuiz(null);
-      setForm(formFromDetail(detail, [], "Kopija — "));
+      setForm(formFromDetail(detail, "Kopija — "));
       setFormMode("duplicate");
     } finally {
-      setLoadingEditId(null);
+      setLoadingDupId(null);
     }
   };
 
   const cancelForm = () => {
     setFormMode(null);
     setEditingQuiz(null);
-    setEditingQuestionIds([]);
   };
 
   if (isLoading) return <SkeletonQuizList />;
@@ -272,7 +270,7 @@ export function QuizList({ subjectId }: Props) {
                   <Button
                     size="xs"
                     variant="ghost"
-                    icon={loadingEditId === quiz.id ? undefined : <Icon.Edit size={12} />}
+                    icon={<Icon.Edit size={12} />}
                     loading={loadingEditId === quiz.id}
                     onClick={() => openEdit(quiz)}
                     title="Izmeni"
@@ -280,8 +278,8 @@ export function QuizList({ subjectId }: Props) {
                   <Button
                     size="xs"
                     variant="ghost"
-                    icon={loadingEditId === quiz.id ? undefined : <Icon.Copy size={12} />}
-                    loading={loadingEditId === quiz.id}
+                    icon={<Icon.Copy size={12} />}
+                    loading={loadingDupId === quiz.id}
                     onClick={() => openDuplicate(quiz)}
                     title="Duplikat"
                   />
@@ -289,10 +287,7 @@ export function QuizList({ subjectId }: Props) {
                     size="xs"
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
-                    loading={deleteMutation.isPending}
-                    onClick={() => {
-                      if (confirm(`Obrisati kviz "${quiz.title}"?`)) deleteMutation.mutate(quiz.id);
-                    }}
+                    onClick={() => setConfirmDelete(quiz)}
                     title="Obriši"
                   />
                 </div>
@@ -300,6 +295,19 @@ export function QuizList({ subjectId }: Props) {
             </div>
           ))}
         </div>
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title={`Obrisati kviz?`}
+          description={`"${confirmDelete.title}" će biti trajno obrisan.`}
+          confirmLabel="Obriši"
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
+        />
       )}
     </div>
   );
@@ -469,7 +477,12 @@ function QuizInlineForm({
 
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={labelStyle}>
-          Pitanja iz banke {mode === "edit" && <span style={{ color: "var(--color-txt-4)", fontWeight: "normal" }}>(opciono — ostavite prazno da zadržite trenutna)</span>}
+          Pitanja iz banke{" "}
+          {mode === "edit" && (
+            <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>
+              ({form.selectedQuestionIds.length} izabrano — izmenite po potrebi)
+            </span>
+          )}
         </label>
 
         {banks.length > 1 && (
@@ -511,12 +524,12 @@ function QuizInlineForm({
                 className="w-16 px-2 py-1 text-xs outline-none"
                 style={inputStyle}
               />
-              <Button size="xs" variant="ghost" onClick={selectRandom}>Random izvlačenje</Button>
-              <Button size="xs" variant="ghost"
+              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlačenje</Button>
+              <Button size="xs" variant="ghost" icon={<Icon.Check size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: allQuestionsInBank.map(q => q.id) }))}>
                 Izaberi sve
               </Button>
-              <Button size="xs" variant="ghost"
+              <Button size="xs" variant="ghost" icon={<Icon.X size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
                 Poništi
               </Button>
