@@ -412,9 +412,11 @@ export class QuizRepository implements IQuizRepository {
           maxScore:    quizAttempts.maxScore,
           submittedAt: quizAttempts.submittedAt,
           startedAt:   quizAttempts.startedAt,
-          firstName:   students.firstName,
-          lastName:    students.lastName,
-          indexNumber: students.indexNumber,
+          firstName:      students.firstName,
+          lastName:       students.lastName,
+          indexNumber:    students.indexNumber,
+          smer:           students.smer,
+          enrollmentYear: students.enrollmentYear,
         })
         .from(quizAttempts)
         .innerJoin(students, eq(students.id, quizAttempts.student_id))
@@ -422,14 +424,16 @@ export class QuizRepository implements IQuizRepository {
         .orderBy(desc(quizAttempts.startedAt));
 
       return Ok(rows.map(r => ({
-        attemptId:   r.attemptId,
-        studentId:   r.studentId,
-        studentName: `${r.firstName} ${r.lastName}`,
-        indexNumber: String(r.indexNumber),
-        score:       r.score,
-        maxScore:    r.maxScore,
-        submittedAt: r.submittedAt,
-        startedAt:   r.startedAt,
+        attemptId:      r.attemptId,
+        studentId:      r.studentId,
+        studentName:    `${r.firstName} ${r.lastName}`,
+        indexNumber:    String(r.indexNumber),
+        smer:           r.smer,
+        enrollmentYear: r.enrollmentYear,
+        score:          r.score,
+        maxScore:       r.maxScore,
+        submittedAt:    r.submittedAt,
+        startedAt:      r.startedAt,
       })));
     } catch {
       return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
