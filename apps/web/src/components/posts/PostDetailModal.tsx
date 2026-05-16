@@ -2,9 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { BaseModal } from "../ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
+import { Toast } from "../ui/feedback/Toast";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
+import { useToast } from "../../hooks/useToast";
 
 interface PostDetailModalProps {
   postId: number | null;
@@ -17,13 +19,14 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     queryFn: () => postService.get(postId!).then(r => r.data),
     enabled: postId != null,
   });
+  const { toast, showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      //
+      showToast("Greška pri preuzimanju fajla", false);
     }
   };
 
@@ -80,5 +83,6 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
         </div>
       )}
     </BaseModal>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 import { quizService } from "../../services/knowledgeService";
 import { Button } from "../../components/ui/forms/Button";
 import { Spinner } from "../../components/ui/feedback/Spinner";
@@ -54,7 +55,7 @@ export default function QuizAttemptPage() {
       setAttempt(res.data);
       setPhase("attempt");
     },
-    onError: (e: any) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
   });
 
   const submitMutation = useMutation({
@@ -64,7 +65,7 @@ export default function QuizAttemptPage() {
       setResult(res.data);
       setPhase("result");
     },
-    onError: (e: any) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
   });
 
   useEffect(() => {

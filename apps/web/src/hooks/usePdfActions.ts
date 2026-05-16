@@ -19,6 +19,8 @@ export function usePdfActions() {
     setExporting(true);
     try {
       await exportStats(statsRaw, matrixRaw, selectedSubject);
+    } catch {
+      showToast("Greška pri generisanju PDF-a", false);
     } finally {
       setExporting(false);
     }

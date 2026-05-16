@@ -66,15 +66,11 @@ export function useStudentStatsData(
           );
           break;
         case "index": {
-
           const aNum = Number(a.indexNumber) || 0;
           const bNum = Number(b.indexNumber) || 0;
           v = aNum - bNum;
           if (v === 0) {
-            v = aNum - bNum;
-            if (v === 0) {
-              v = a.smer.localeCompare(b.smer, "sr", { sensitivity: "base" });
-            }
+            v = a.smer.localeCompare(b.smer, "sr", { sensitivity: "base" });
           }
           break;
         }

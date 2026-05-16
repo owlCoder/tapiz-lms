@@ -117,6 +117,7 @@ export default function AttendancesPage() {
     if (!selectedSubject) return;
     setExporting(true);
     try { await exportAttendances(filtered, selectedSubject); }
+    catch { showToast("Greška pri generisanju PDF-a", false); }
     finally { setExporting(false); }
   };
 

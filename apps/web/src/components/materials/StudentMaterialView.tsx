@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
+import { Toast } from "../ui/feedback/Toast";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { materialService } from "../../services/materialService";
+import { useToast } from "../../hooks/useToast";
 import { SkeletonMaterialList } from "../ui/skeleton/PageSkeletons";
 import type { MaterialSummaryDto } from "../../models/materials/MaterialSummaryDto";
 
@@ -20,14 +22,19 @@ function timeAgo(iso: string): string {
 }
 
 function MaterialCard({ material }: { material: MaterialSummaryDto }) {
+  const { toast, showToast } = useToast();
+
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      showToast("Greška pri preuzimanju fajla", false);
+    }
   };
 
   return (
+    <>
     <div style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-200)" }}>
       <div className="flex items-start gap-3 px-4 py-3">
         <div
@@ -66,6 +73,8 @@ function MaterialCard({ material }: { material: MaterialSummaryDto }) {
         </div>
       </div>
     </div>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }
 

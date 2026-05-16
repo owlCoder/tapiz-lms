@@ -7,10 +7,12 @@ import { PostDetailModal } from "./PostDetailModal";
 import { PostEditorModal } from "./PostEditorModal";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
 import { Pagination } from "../shared/Pagination";
+import { Toast } from "../ui/feedback/Toast";
 import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
+import { useToast } from "../../hooks/useToast";
 import { SkeletonPostList } from "../ui/skeleton/PageSkeletons";
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
 
@@ -35,6 +37,7 @@ function extractPlainText(content: unknown): string {
 // ── Student full post card ────────────────────────────────────────────────────
 function StudentPostCard({ postId }: { postId: number }) {
   const [expanded, setExpanded] = useState(false);
+  const { toast, showToast } = useToast();
 
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId),
@@ -45,7 +48,9 @@ function StudentPostCard({ postId }: { postId: number }) {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      showToast("Greška pri preuzimanju fajla", false);
+    }
   };
 
   if (isLoading) {
@@ -59,6 +64,7 @@ function StudentPostCard({ postId }: { postId: number }) {
   const showFull = !isLong || expanded;
 
   return (
+    <>
     <div
       className="flex flex-col"
       style={{
@@ -122,6 +128,8 @@ function StudentPostCard({ postId }: { postId: number }) {
         )}
       </div>
     </div>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }
 

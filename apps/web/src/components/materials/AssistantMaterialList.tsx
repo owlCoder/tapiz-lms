@@ -3,10 +3,12 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialForm } from "./MaterialForm";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
+import { Toast } from "../ui/feedback/Toast";
 import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { materialService } from "../../services/materialService";
+import { useToast } from "../../hooks/useToast";
 import { SkeletonMaterialList } from "../ui/skeleton/PageSkeletons";
 import type { MaterialDetailDto } from "../../models/materials/MaterialDetailDto";
 import type { MaterialSummaryDto } from "../../models/materials/MaterialSummaryDto";
@@ -44,12 +46,15 @@ function MaterialRow({
 }: MaterialRowProps) {
   const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit]   = useState(false);
+  const { toast, showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      showToast("Greška pri preuzimanju fajla", false);
+    }
   };
 
   const handleStartEdit = async () => {
@@ -69,6 +74,7 @@ function MaterialRow({
   };
 
   return (
+    <>
     <div style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-200)" }}>
       <div className="flex flex-col sm:flex-row sm:items-start gap-3 px-4 py-3">
         {/* Reorder arrows */}
@@ -163,6 +169,8 @@ function MaterialRow({
         />
       )}
     </div>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }
 

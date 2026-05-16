@@ -9,7 +9,7 @@ import { useAssistantProfile } from "../../hooks/profile/useProfileQueries";
 import { useAuth } from "../../hooks/useAuth";
 import { AtRiskCard } from "../../components/dashboard/card/AtRiskCard";
 import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
-import { KpiCard } from "../../components/dashboard/kpi/KpiCard";
+import { DashboardKpiCard } from "../../components/dashboard/kpi/KpiCard";
 import { SubjectRow } from "../../components/dashboard/SubjectRow";
 import { SectionHeader } from "../../components/dashboard/SectionHeader";
 import { DashboardHero } from "../../components/dashboard/hero/DashboardHero";
@@ -135,7 +135,7 @@ export default function AssistantDashboard() {
             <section>
               <SectionHeader num="01" title="KLJUČNI POKAZATELJI" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
-                <KpiCard
+                <DashboardKpiCard
                   label="Registrovani studenti"
                   value={String(totalStudents ?? "—")}
                   sub={weeklyReports.reduce((s, r) => s + r.enrolledCount, 0) > 0 ? `${weeklyReports.reduce((s, r) => s + r.enrolledCount, 0)} upisanih` : undefined}
@@ -143,7 +143,7 @@ export default function AssistantDashboard() {
                   color="text-txt-1"
                   trend={{ dir: "flat", val: "—" }}
                 />
-                <KpiCard
+                <DashboardKpiCard
                   label="Aktivnih predmeta"
                   value={String(activeSubjCount ?? "—")}
                   sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"}
@@ -151,7 +151,7 @@ export default function AssistantDashboard() {
                   color="text-txt-1"
                   trend={{ dir: "flat", val: "—" }}
                 />
-                <KpiCard
+                <DashboardKpiCard
                   label="Prosečno prisustvo"
                   value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"}
                   sub="sedmični prosek"
@@ -159,7 +159,7 @@ export default function AssistantDashboard() {
                   color={weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1"}
                   trend={weeklyAvg !== null ? { dir: weeklyAvg >= 65 ? "up" : "down", val: `${weeklyAvg}%` } : undefined}
                 />
-                <KpiCard
+                <DashboardKpiCard
                   label="Studenti u riziku"
                   value={String(uniqueAtRisk.length)}
                   sub={monthlyAvg !== null ? `${monthlyAvg}% mesečni prosek` : undefined}

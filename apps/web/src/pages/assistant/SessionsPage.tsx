@@ -94,17 +94,21 @@ export default function SessionsPage() {
 
   const { exportSessions } = usePdfExport();
 
-  const handleExportPdf = () => {
+  const handleExportPdf = async () => {
     if (!subjectId || sessions.length === 0) return;
-    exportSessions(
-      sessions.map((s) => ({
-        id: s.id,
-        sessionNumber: s.sessionNumber,
-        sessionType: s.sessionType,
-        date: s.createdAt,
-      })),
-      subjectName,
-    );
+    try {
+      await exportSessions(
+        sessions.map((s) => ({
+          id: s.id,
+          sessionNumber: s.sessionNumber,
+          sessionType: s.sessionType,
+          date: s.createdAt,
+        })),
+        subjectName,
+      );
+    } catch {
+      showToast("Greška pri generisanju PDF-a", false);
+    }
   };
 
   return (

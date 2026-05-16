@@ -1,7 +1,9 @@
 import * as Icon from "../icons";
 import { Button } from "../ui/forms/Button";
 import { PostAttachmentList } from "./PostAttachmentList";
+import { Toast } from "../ui/feedback/Toast";
 import { postService } from "../../services/postService";
+import { useToast } from "../../hooks/useToast";
 import type { PostSummaryDto } from "../../models/posts/PostSummaryDto";
 
 function timeAgo(iso: string): string {
@@ -26,14 +28,19 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onTogglePublish }: PostCardProps) {
+  const { toast, showToast } = useToast();
+
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      showToast("Greška pri preuzimanju fajla", false);
+    }
   };
 
   return (
+    <>
     <div
       className="flex flex-col"
       style={{
@@ -129,5 +136,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         )}
       </div>
     </div>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }

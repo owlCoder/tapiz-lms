@@ -4,10 +4,12 @@ import { PostForm } from "./PostForm";
 import { PostAttachmentList } from "./PostAttachmentList";
 import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
 import { Pagination } from "../shared/Pagination";
+import { Toast } from "../ui/feedback/Toast";
 import { Button } from "../ui/forms/Button";
 import * as Icon from "../icons";
 import { qk } from "../../hooks/queryKeys";
 import { postService } from "../../services/postService";
+import { useToast } from "../../hooks/useToast";
 import { SkeletonPostList } from "../ui/skeleton/PageSkeletons";
 
 import type { PostDetailDto } from "../../models/posts/PostDetailDto";
@@ -45,12 +47,15 @@ function AssistantPostRow({
 }: AssistantPostRowProps) {
   const [editPost, setEditPost]   = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
+  const { toast, showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {}
+    } catch {
+      showToast("Greška pri preuzimanju fajla", false);
+    }
   };
 
   const handleStartEdit = async () => {
@@ -70,6 +75,7 @@ function AssistantPostRow({
   };
 
   return (
+    <>
     <div
       style={{
         border: "1px solid var(--color-border-hi)",
@@ -165,6 +171,8 @@ function AssistantPostRow({
         />
       )}
     </div>
+    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }
 

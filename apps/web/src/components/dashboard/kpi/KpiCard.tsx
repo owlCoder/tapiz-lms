@@ -1,6 +1,6 @@
 import { Sparkline } from "../Sparkline";
 
-interface KpiCardProps {
+interface DashboardKpiCardProps {
   label: string;
   value: string;
   sub?: string;
@@ -9,7 +9,7 @@ interface KpiCardProps {
   trend?: { dir: "up" | "down" | "flat"; val: string };
 }
 
-export function KpiCard({ label, value, sub, spark, color, trend }: KpiCardProps) {
+export function DashboardKpiCard({ label, value, sub, spark, color, trend }: DashboardKpiCardProps) {
   const trendStyle =
     trend?.dir === "up"
       ? { color: "var(--color-good)", border: "1px solid color-mix(in srgb, var(--color-good) 40%, transparent)", background: "color-mix(in srgb, var(--color-good) 8%, transparent)" }

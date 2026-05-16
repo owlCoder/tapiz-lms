@@ -38,12 +38,8 @@ export function usePdfExport() {
     matrix: AttendanceMatrix | null,
     subject: Subject,
   ) => {
-    try {
-      const filename = `statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
-      await callPdfApi("stats", { stats, matrix, subject }, filename);
-    } catch {
-      //
-    }
+    const filename = `statistike_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    await callPdfApi("stats", { stats, matrix, subject }, filename);
   }, []);
 
   const getStatsPdfBlob = useCallback(async (
@@ -58,29 +54,21 @@ export function usePdfExport() {
     attendances: Attendance[],
     subject: Subject,
   ) => {
-    try {
-      const filename = `prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
-      await callPdfApi("attendances", { attendances, subject }, filename);
-    } catch {
-      //
-    }
+    const filename = `prisustva_${subject.code}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    await callPdfApi("attendances", { attendances, subject }, filename);
   }, []);
 
   const exportSessions = useCallback(async (
     sessions: SessionExportRow[],
     subjectName: string,
   ) => {
-    try {
-      const slug = subjectName.toLowerCase().replace(/\s+/g, "_");
-      const filename = `termini_${slug}_${new Date().toISOString().slice(0, 10)}.pdf`;
-      await callPdfApi(
-        "sessions",
-        { subjectName, exportedAt: new Date().toISOString(), sessions },
-        filename,
-      );
-    } catch {
-      //
-    }
+    const slug = subjectName.toLowerCase().replace(/\s+/g, "_");
+    const filename = `termini_${slug}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    await callPdfApi(
+      "sessions",
+      { subjectName, exportedAt: new Date().toISOString(), sessions },
+      filename,
+    );
   }, []);
 
   return { exportStats, getStatsPdfBlob, exportAttendances, exportSessions };
