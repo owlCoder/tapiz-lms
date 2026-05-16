@@ -16,7 +16,7 @@ export default function AbsencesReportPage() {
       <div className="space-y-6">
         <PageHeader
           title="Izostanci"
-          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili odrûanog termina"
+          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili odr≈æanog termina"
           icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
           action={
             <SubjectSelector
@@ -32,9 +32,9 @@ export default function AbsencesReportPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Izveötaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
-            (ili su ispod zadatog praga) ó bez obzira da li je prisustvo evidentirano putem QR koda ili rucnog unosa.
-            Koristite filtere za preciznije pretraûivanje.
+            Izve≈°taj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
+            (ili su ispod zadatog praga) ‚Äî bez obzira da li je prisustvo evidentirano putem QR koda ili rucnog unosa.
+            Koristite filtere za preciznije pretra≈æivanje.
           </p>
         </div>
 

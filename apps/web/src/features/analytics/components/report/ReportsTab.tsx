@@ -82,11 +82,11 @@ export function ReportsTab() {
     return (
       <div className="card text-center py-16 text-gray-400">
         <FileText size={44} className="mx-auto mb-3 opacity-30" />
-        <p className="font-medium">Kliknite "Generisanje izveštaja" da vidite analizu</p>
-        <p className="text-sm mt-1">Nedeljni — poslednjih 7 dana · Mesecni — poslednjih 30 dana</p>
+        <p className="font-medium">Kliknite "Generisanje izveÅ¡taja" da vidite analizu</p>
+        <p className="text-sm mt-1">Nedeljni â€” poslednjih 7 dana Â· Mesecni â€” poslednjih 30 dana</p>
         <div className="mt-6">
           <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
-            Generisanje izveštaja
+            Generisanje izveÅ¡taja
           </Button>
         </div>
       </div>
@@ -131,11 +131,11 @@ export function ReportsTab() {
           ))}
         </div>
         <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? "Ucitavanje..." : "Osvežavanje izveštaja"}
+          {loading ? "Ucitavanje..." : "OsveÅ¾avanje izveÅ¡taja"}
         </Button>
       </div>
 
-      {/* Session type filter – only shown when there are multiple types */}
+      {/* Session type filter â€“ only shown when there are multiple types */}
       {availableSessionTypes.size > 1 && (
         <div className="flex flex-wrap gap-2 items-center">
           <span className="text-xs text-gray-400 font-medium shrink-0">Tip termina:</span>
@@ -183,7 +183,7 @@ export function ReportsTab() {
         <div className="card text-center py-12 text-gray-400">
           <p>
             {sessionTypeFilter
-              ? `Nema podataka za tip termina „${sessionTypeFilter}".`
+              ? `Nema podataka za tip termina â€ž${sessionTypeFilter}".`
               : "Nemate predmeta za ovaj period."}
           </p>
         </div>
@@ -192,7 +192,7 @@ export function ReportsTab() {
           <div className="flex items-center justify-between">
             {sessionTypeFilter && (
               <span className="text-xs text-gray-400">
-                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za „{sessionTypeFilter}"
+                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za â€ž{sessionTypeFilter}"
               </span>
             )}
             <button
@@ -201,7 +201,7 @@ export function ReportsTab() {
               }
               className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors ml-auto"
             >
-              {expandedIds.size === filteredReports.length ? "Skupi sve" : "Proširi sve"}
+              {expandedIds.size === filteredReports.length ? "Skupi sve" : "ProÅ¡iri sve"}
             </button>
           </div>
           {filteredReports.map((r) => (

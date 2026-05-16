@@ -8,12 +8,12 @@ interface ChangelogEntry {
   changes: string[];
 }
 
-function getPageNumbers(page: number, totalPages: number): (number | "…")[] {
+function getPageNumbers(page: number, totalPages: number): (number | "â€¦")[] {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-  const pages: (number | "…")[] = [1];
-  if (page > 3) pages.push("…");
+  const pages: (number | "â€¦")[] = [1];
+  if (page > 3) pages.push("â€¦");
   for (let i = Math.max(2, page - 1); i <= Math.min(totalPages - 1, page + 1); i++) pages.push(i);
-  if (page < totalPages - 2) pages.push("…");
+  if (page < totalPages - 2) pages.push("â€¦");
   pages.push(totalPages);
   return pages;
 }
@@ -95,9 +95,9 @@ export function AboutSection() {
             {/* Page numbers */}
             <div className="flex items-center gap-1">
               {pageNumbers.map((p, i) =>
-                p === "…" ? (
+                p === "â€¦" ? (
                   <span key={`ellipsis-${i}`} className="w-9 text-center text-xs text-gray-400">
-                    …
+                    â€¦
                   </span>
                 ) : (
                   <button
@@ -155,7 +155,7 @@ function ReleaseBlock({ children, version, date, badge }: ReleaseBlockProps) {
       </div>
       <ul className="list-none m-0 p-0 flex flex-col gap-2">
         {React.Children.map(children, (child) => (
-          <li className="text-[13px] text-gray-700 pl-5 relative leading-relaxed before:content-['•'] before:absolute before:left-1 before:text-primary-600 before:text-xs">
+          <li className="text-[13px] text-gray-700 pl-5 relative leading-relaxed before:content-['â€¢'] before:absolute before:left-1 before:text-primary-600 before:text-xs">
             {child}
           </li>
         ))}

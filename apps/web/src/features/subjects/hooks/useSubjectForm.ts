@@ -59,7 +59,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       cancelForm(); onDone(res.data);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      onError(err.response?.data?.message ?? "Greöka");
+      onError(err.response?.data?.message ?? "Gre≈°ka");
     } finally { setFormLoading(false); }
   };
 
@@ -77,7 +77,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      onError(err.response?.data?.message ?? "Greöka");
+      onError(err.response?.data?.message ?? "Gre≈°ka");
     } finally { setFormLoading(false); }
   };
 

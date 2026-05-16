@@ -29,7 +29,7 @@ function MaterialCard({ material }: { material: MaterialSummaryDto }) {
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greöka pri preuzimanju fajla", false);
+      showToast("Gre≈°ka pri preuzimanju fajla", false);
     }
   };
 

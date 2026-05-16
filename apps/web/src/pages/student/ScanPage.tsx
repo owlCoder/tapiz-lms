@@ -75,7 +75,7 @@ export default function ScanPage() {
           } catch (e: unknown) {
             setScanState("error");
             const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
-            setMessage(axiosErr.response?.data?.message ?? "Greöka pri skeniranju");
+            setMessage(axiosErr.response?.data?.message ?? "Gre≈°ka pri skeniranju");
           }
           return;
         }
@@ -165,7 +165,7 @@ export default function ScanPage() {
         >
           {scanState !== "scanning" ? (
             <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>
-              {scanState === "error" ? "Pokuöajte ponovo" : "Pokretanje kamere"}
+              {scanState === "error" ? "Poku≈°ajte ponovo" : "Pokretanje kamere"}
             </Button>
           ) : (
             <Button

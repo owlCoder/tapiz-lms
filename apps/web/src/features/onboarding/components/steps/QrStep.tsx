@@ -9,10 +9,10 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
       <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-5">
         <div className="flex items-center gap-2 mb-3">
           <CheckCircle size={16} className="text-emerald-600" />
-          <p className="text-sm font-semibold text-emerald-800">Podeöavanje zavröeno</p>
+          <p className="text-sm font-semibold text-emerald-800">Pode≈°avanje zavr≈°eno</p>
         </div>
         <p className="text-xs text-emerald-700 leading-relaxed">
-          Uspeöno ste kreirali predmet, upoznali se s upisom studenata i kreirali prvi termin.
+          Uspe≈°no ste kreirali predmet, upoznali se s upisom studenata i kreirali prvi termin.
           QR kod je automatski generisan i dostupan na stranici QR Kod.
         </p>
       </div>

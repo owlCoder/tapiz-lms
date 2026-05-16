@@ -96,7 +96,7 @@ export function DesktopNav({ section, setSection, nav }: DesktopNavProps) {
           letterSpacing: "0.2em",
           textTransform: "uppercase",
         }}>
-          Podeöavanja
+          Pode≈°avanja
         </span>
       </div>
       <nav className="flex-1 pt-2" style={{ display: "flex", flexDirection: "column", gap: 2 }}>

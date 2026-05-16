@@ -61,7 +61,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         </div>
       </div>
       <div className="text-sm">
-        <p className="text-gray-500 pl-1 select-none">Ne moûete skenirati QR kod? Unesite kod rucno u auth aplikaciju:</p>
+        <p className="text-gray-500 pl-1 select-none">Ne mo≈æete skenirati QR kod? Unesite kod rucno u auth aplikaciju:</p>
         <div className="mt-3 p-3 bg-gray-50 rounded-xl flex items-center gap-2">
           <code className="flex-1 font-mono text-xs text-gray-700 break-all">{secret}</code>
           <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-gray-200 transition-colors" title="Kopiraj">

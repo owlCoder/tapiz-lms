@@ -23,7 +23,7 @@ const ALL_ICONS: CaptchaIcon[] = [
   { id: "calendar",   label: "Kalendar", icon: <Calendar size={28}  className="w-7 h-7" /> },
   { id: "chart",      label: "Grafikon", icon: <BarChart size={28}  className="w-7 h-7" /> },
   { id: "clipboard",  label: "Tabla",    icon: <Clipboard size={28} className="w-7 h-7" /> },
-  { id: "mail",       label: "Poöta",    icon: <Mail size={28}      className="w-7 h-7" /> },
+  { id: "mail",       label: "Po≈°ta",    icon: <Mail size={28}      className="w-7 h-7" /> },
 ];
 
 function shuffle<T>(arr: T[]): T[] {
@@ -74,7 +74,7 @@ export function TapizCaptcha({ onVerified }: Props) {
       {verified ? (
         <div className="flex items-center gap-2 py-2 text-green-600">
           <CheckCircle size={20} />
-          <span className="text-sm font-medium">Verifikacija uspeöna</span>
+          <span className="text-sm font-medium">Verifikacija uspe≈°na</span>
         </div>
       ) : (
         <>

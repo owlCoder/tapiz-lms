@@ -1,4 +1,4 @@
-// VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
+// VersionHistoryContent â€” read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
@@ -148,7 +148,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             <p className="text-xs text-gray-600">Tabela</p>
             <p className="text-sm font-medium text-gray-800">
               {sheet.name}{" "}
-              <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
+              <span className="text-gray-400 font-normal">Â· {sheet.academicYear}</span>
             </p>
           </div>
 
@@ -164,13 +164,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           {compareBase && (
             <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
               <p className="text-xs text-violet-700">
-                <span className="font-semibold">Osnova:</span> {compareBase.label} — izaberite drugu verziju za poredenje
+                <span className="font-semibold">Osnova:</span> {compareBase.label} â€” izaberite drugu verziju za poredenje
               </p>
               <button
                 onClick={() => setCompareBase(null)}
                 className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap"
               >
-                Otkaži
+                OtkaÅ¾i
               </button>
             </div>
           )}
@@ -237,8 +237,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           title="Vracanje verzije"
           description={
             <>
-              Da li želite da vratite tabelu na verziju{" "}
-              <span className="font-medium text-gray-800">„{confirmRestore.label}"</span>?
+              Da li Å¾elite da vratite tabelu na verziju{" "}
+              <span className="font-medium text-gray-800">â€ž{confirmRestore.label}"</span>?
               <br />
               Trenutno stanje ce biti izgubljeno ako nije sacuvano.
             </>

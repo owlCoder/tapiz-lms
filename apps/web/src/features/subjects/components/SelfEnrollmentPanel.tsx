@@ -163,7 +163,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnen
         onClick={enrolled ? onUnenroll : onEnroll}
         className="py-1.5 px-3"
       >
-        {enrolled ? "Ispiöi se" : "Upiöi se"}
+        {enrolled ? "Ispi≈°i se" : "Upi≈°i se"}
       </Button>
     </div>
   );

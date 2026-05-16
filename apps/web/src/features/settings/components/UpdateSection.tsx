@@ -67,7 +67,7 @@ export function UpdateCheckPage() {
           color: isSuccess ? "var(--color-good)" : "var(--color-primary-300)",
           marginBottom: 6,
         }}>
-          {isSuccess ? "// SISTEM · AŽURAN" : "// SISTEM · AŽURIRANJE"}
+          {isSuccess ? "// SISTEM Â· AÅ½URAN" : "// SISTEM Â· AÅ½URIRANJE"}
         </div>
 
         {/* Title */}
@@ -79,7 +79,7 @@ export function UpdateCheckPage() {
           margin: "0 0 8px",
           letterSpacing: "-0.02em",
         }}>
-          {isSuccess ? "Aplikacija je ažurna" : "Provera ažuriranja"}
+          {isSuccess ? "Aplikacija je aÅ¾urna" : "Provera aÅ¾uriranja"}
         </h2>
 
         {/* Description */}
@@ -91,7 +91,7 @@ export function UpdateCheckPage() {
           marginBottom: 20,
           maxWidth: 360,
         }}>
-          {status === "idle" && "Redovnim ažuriranjem Tapiz sistema obezbedujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisnickog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
+          {status === "idle" && "Redovnim aÅ¾uriranjem Tapiz sistema obezbedujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljÅ¡anja korisnickog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
           {status === "checking" && "Provera servera za najnoviju verziju u toku..."}
           {status === "success" && "Vec koristite poslednju dostupnu verziju Tapiz sistema."}
         </p>
@@ -142,7 +142,7 @@ export function UpdateCheckPage() {
                 <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 8 }}>
                   OBJAVLJENO: {RELEASE_DATE}
                 </div>
-                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 6 }}>ŠTA JE NOVO</div>
+                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 6 }}>Å TA JE NOVO</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {LATEST_FEATURES.map((f, i) => {
                     const Icon = f.icon;
@@ -174,7 +174,7 @@ export function UpdateCheckPage() {
           style={status === "checking" ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
         >
           <RefreshCw size={16} className={status === "checking" ? "animate-spin" : ""} />
-          {status === "checking" ? "Provera u toku..." : "Provera ažuriranja"}
+          {status === "checking" ? "Provera u toku..." : "Provera aÅ¾uriranja"}
         </button>
 
       </div>

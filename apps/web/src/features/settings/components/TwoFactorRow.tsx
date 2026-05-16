@@ -38,7 +38,7 @@ export function TwoFactorRow() {
       setEnabled((prev) => (prev !== null ? !prev : prev));
       setMethod("email");
     } catch {
-      setError("Greška pri promeni podešavanja");
+      setError("GreÅ¡ka pri promeni podeÅ¡avanja");
     } finally { setLoading(false); }
   };
 
@@ -54,7 +54,7 @@ export function TwoFactorRow() {
       setTotpError("");
       setView("totp-setup");
     } catch {
-      setError("Greška pri pokretanju podešavanja autentifikatora");
+      setError("GreÅ¡ka pri pokretanju podeÅ¡avanja autentifikatora");
     } finally { setLoading(false); }
   };
 
@@ -68,7 +68,7 @@ export function TwoFactorRow() {
       setEnabled(true);
       setMethod("totp");
     } catch {
-      setTotpError("Pogrešan kod! Proverite da li je vreme na uredaju ispravno");
+      setTotpError("PogreÅ¡an kod! Proverite da li je vreme na uredaju ispravno");
     } finally { setTotpLoading(false); }
   };
 
@@ -85,7 +85,7 @@ export function TwoFactorRow() {
       setEnabled(false);
       setMethod("email");
     } catch {
-      setError("Greška pri iskljucivanju 2FA");
+      setError("GreÅ¡ka pri iskljucivanju 2FA");
     } finally { setLoading(false); }
   };
 
@@ -118,8 +118,8 @@ export function TwoFactorRow() {
       {enabled
         ? method === "totp"
           ? "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje."
-          : "Kodovi se šalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju."
-        : "Ukljucite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
+          : "Kodovi se Å¡alju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju."
+        : "Ukljucite 2FA za dodatnu zaÅ¡titu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
       {enabled && method === "email" && (
         <>
           {" "}
@@ -145,7 +145,7 @@ export function TwoFactorRow() {
               size="xs"
             >
               <Gear size={14} className="shrink-0" />
-              Podešavanje
+              PodeÅ¡avanje
             </Button>
           </span>
         </div>

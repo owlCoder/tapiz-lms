@@ -37,7 +37,7 @@ export function AtRiskCard({
     (page + 1) * AT_RISK_PAGE_SIZE,
   );
 
-  // Reset page when filter changes ñ deferred to avoid lint error
+  // Reset page when filter changes ‚Äì deferred to avoid lint error
   useEffect(() => {
     const timer = setTimeout(() => setPage(0), 0);
 
@@ -138,7 +138,7 @@ export function AtRiskCard({
                   </div>
 
                   <div className="font-mono text-[9px] text-primary-300">
-                    joö{" "}
+                    jo≈°{" "}
                     {s.remainingAllowed < 0
                       ? 0
                       : s.remainingAllowed}{" "}

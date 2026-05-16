@@ -49,7 +49,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       if (detailIdx !== null) setDetailIdx(null);
       showToast("Odgovor obrisan", true);
     } catch {
-      showToast("Greöka pri brisanju odgovora", false);
+      showToast("Gre≈°ka pri brisanju odgovora", false);
     }
   };
 
@@ -66,7 +66,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       await exportFormResponsesExcel(form.title, data);
       showToast("Excel fajl sa odgovorima kreiran", true);
     } catch {
-      showToast("Greöka pri izvozu u Excel", false);
+      showToast("Gre≈°ka pri izvozu u Excel", false);
     } finally {
       setExportingExcel(false);
     }
@@ -79,7 +79,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       await exportFormResponsesPdf(form.title, data);
       showToast("PDF sa podacima kreiran", true);
     } catch {
-      showToast("Greöka pri izvozu u PDF", false);
+      showToast("Gre≈°ka pri izvozu u PDF", false);
     } finally {
       setExportingPdf(false);
     }
@@ -106,7 +106,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       <div className="space-y-5">
         <PageHeader
           title={form.title}
-          subtitle={`Odgovori ∑ ${data?.responses.length ?? "..."} unosa`}
+          subtitle={`Odgovori ¬∑ ${data?.responses.length ?? "..."} unosa`}
           action={
             <FormResponsesHeaderActions
               onCopyLink={copyLink}

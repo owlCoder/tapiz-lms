@@ -13,7 +13,7 @@ interface Props {
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "â€”";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -88,7 +88,7 @@ export function StudentPracticalView({ subjectId }: Props) {
                   )}
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs" style={{ color: "var(--color-txt-4)" }}>
-                  <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
+                  <span>Upload: {formatDate(a.uploadsOpenAt)} â€” {formatDate(a.uploadsCloseAt)}</span>
                   <span>{a.attachmentCount} fajlova zadatka</span>
                 </div>
               </div>
@@ -196,7 +196,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Vaša predaja</p>
+          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>VaÅ¡a predaja</p>
           {uploadOpen && (
             <>
               <input ref={fileInputRef} type="file" className="hidden" onChange={e => {
@@ -232,7 +232,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
                     onClick={() => downloadFileMutation.mutate(f.id)} title="Preuzmi" />
                   {uploadOpen && (
                     <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                      onClick={() => setConfirmDeleteFileId(f.id)} title="Obriši" />
+                      onClick={() => setConfirmDeleteFileId(f.id)} title="ObriÅ¡i" />
                   )}
                 </div>
               </div>
@@ -256,7 +256,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
         <ConfirmDialog
           title="Obrisati fajl?"
           description="Fajl ce biti trajno obrisan."
-          confirmLabel="Obriši"
+          confirmLabel="ObriÅ¡i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}

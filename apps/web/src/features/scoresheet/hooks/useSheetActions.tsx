@@ -50,7 +50,7 @@ export function useSheetActions(
     } catch {
       // Fallback: update local cache so the user sees the result immediately.
       qc.setQueryData(qk.sheet(activeSheetId), snapshot);
-      showToast("Tabela je vracena (lokalno). Osvježite stranicu radi sinhronizacije.", true);
+      showToast("Tabela je vracena (lokalno). OsvjeÅ¾ite stranicu radi sinhronizacije.", true);
     }
   }, [qc, activeSheetId, showToast]);
 
@@ -105,7 +105,7 @@ export function useSheetActions(
       return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
     });
     setEditingCol(null);
-    showToast("Kolona ažurirana.", true);
+    showToast("Kolona aÅ¾urirana.", true);
   }, [qc, activeSheetId, showToast]);
 
   const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
@@ -132,7 +132,7 @@ export function useSheetActions(
       const res = await scoreSheetService.importStudents(activeSheetId);
       showToast(res.data.added === 0 ? "Svi studenti su vec u tabeli." : `Uvezeno ${res.data.added} studenata.`, res.data.added > 0);
       qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
-    } catch { showToast("Greška pri uvozu studenata.", false); }
+    } catch { showToast("GreÅ¡ka pri uvozu studenata.", false); }
   }, [qc, activeSheetId, showToast]);
 
   const handleAddRow = useCallback(async () => {
@@ -144,7 +144,7 @@ export function useSheetActions(
 
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
-      title: "Obriši tabelu", description: "Bice obrisana cela tabela. Ova akcija je trajna.",
+      title: "ObriÅ¡i tabelu", description: "Bice obrisana cela tabela. Ova akcija je trajna.",
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.delete(sheetId);

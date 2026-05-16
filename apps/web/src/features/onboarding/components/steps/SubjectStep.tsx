@@ -17,7 +17,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
   const [error, setError]         = useState("");
 
   const handleCreate = async () => {
-    if (!name.trim() || !code.trim()) { setError("Unesite naziv i öifru predmeta."); return; }
+    if (!name.trim() || !code.trim()) { setError("Unesite naziv i ≈°ifru predmeta."); return; }
     setLoading(true);
     setError("");
     try {
@@ -25,7 +25,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
       onNext(res.data.id, res.data.name);
     } catch (e: unknown) {
       const ax = e as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Greöka pri kreiranju predmeta.");
+      setError(ax.response?.data?.message ?? "Gre≈°ka pri kreiranju predmeta.");
     } finally { setLoading(false); }
   };
 
@@ -36,7 +36,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
           <CheckCircle size={16} className="text-emerald-600 mt-0.5 shrink-0" />
           <div>
             <p className="text-sm font-semibold text-emerald-800">Predmet vec postoji</p>
-            <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> ó moûete nastaviti sa njim ili kreirati novi.</p>
+            <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> ‚Äî mo≈æete nastaviti sa njim ili kreirati novi.</p>
           </div>
         </div>
       )}
@@ -47,7 +47,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">äifra</label>
+            <label className="block text-xs font-medium text-gray-700 mb-1">≈†ifra</label>
             <input className="input-field w-full text-sm" placeholder="npr. BP401" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={20} />
           </div>
           <div>

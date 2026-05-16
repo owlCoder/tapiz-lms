@@ -155,7 +155,7 @@ export function SessionAttendancePanel({
 
       {selectedSession && (
         <>
-          {/* Mobile — tabbed */}
+          {/* Mobile â€” tabbed */}
           <div className="block md:hidden">
             <TabButtons
               activeTab={activeTab}
@@ -198,7 +198,7 @@ export function SessionAttendancePanel({
             </div>
           </div>
 
-          {/* Desktop — two columns */}
+          {/* Desktop â€” two columns */}
           <div className="hidden md:grid md:grid-cols-2 gap-6">
             <AttendanceColumn
               mode="present"

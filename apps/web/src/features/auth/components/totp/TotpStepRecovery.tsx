@@ -20,7 +20,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-bold text-gray-900 mb-1">Sacuvajte kodove za vracanje pristupa</h2>
-        <p className="text-sm text-gray-500">Ovi kodovi su prikazani <strong>samo jednom</strong>. Svaki se moûe koristiti jednom ako ne moûete pristupiti aplikaciji.</p>
+        <p className="text-sm text-gray-500">Ovi kodovi su prikazani <strong>samo jednom</strong>. Svaki se mo≈æe koristiti jednom ako ne mo≈æete pristupiti aplikaciji.</p>
       </div>
       <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">

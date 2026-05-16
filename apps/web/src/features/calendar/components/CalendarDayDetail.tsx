@@ -1,4 +1,4 @@
-// Right panel — shows session cards for the selected calendar day.
+// Right panel â€” shows session cards for the selected calendar day.
 import { Calendar } from "../../../shared/components/icons";
 import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../../constants/SessionTypes";

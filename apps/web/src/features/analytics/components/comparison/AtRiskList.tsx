@@ -60,7 +60,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
                 <span className="text-sm font-bold text-red-600">{attendancePct}%</span>
               </div>
               <p className={`text-[9px] ${textColorClass}`}>
-                još {remainingAllowed < 0 ? 0 : remainingAllowed} dozvoljeno
+                joÅ¡ {remainingAllowed < 0 ? 0 : remainingAllowed} dozvoljeno
               </p>
             </div>
           );

@@ -68,7 +68,7 @@ export default function StudentsPage() {
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greöka pri resetovanju", false);
+        showToast(axiosErr.response?.data?.message ?? "Gre≈°ka pri resetovanju", false);
         setConfirmStudent(null);
       },
     });
@@ -80,12 +80,12 @@ export default function StudentsPage() {
       { id: editStudent.id, data },
       {
         onSuccess: () => {
-          showToast("Podaci studenta su uspeöno aûurirani", true);
+          showToast("Podaci studenta su uspe≈°no a≈æurirani", true);
           setEditStudent(null);
         },
         onError: (err: unknown) => {
           const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-          showToast(axiosErr.response?.data?.message ?? "Greöka pri aûuriranju", false);
+          showToast(axiosErr.response?.data?.message ?? "Gre≈°ka pri a≈æuriranju", false);
         },
       },
     );
@@ -102,12 +102,12 @@ export default function StudentsPage() {
   }) => {
     createStudent.mutate(data, {
       onSuccess: () => {
-        showToast("Student je uspeöno dodat", true);
+        showToast("Student je uspe≈°no dodat", true);
         setAddStudentOpen(false);
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greöka pri dodavanju studenta", false);
+        showToast(axiosErr.response?.data?.message ?? "Gre≈°ka pri dodavanju studenta", false);
       },
     });
   };
@@ -187,13 +187,13 @@ export default function StudentsPage() {
                       icon={<Refresh size={15} />}
                       className="flex-1 sm:flex-initial"
                     >
-                      Osveûavanje&nbsp;liste
+                      Osve≈æavanje&nbsp;liste
                     </Button>
                   </div>
                   <SearchInput
                     value={search}
                     onChange={handleSearchChange}
-                    placeholder="Pretraûite studente..."
+                    placeholder="Pretra≈æite studente..."
                     className="w-full sm:w-80"
                   />
                 </div>
@@ -203,7 +203,7 @@ export default function StudentsPage() {
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
               <p>
-                Pregled svih registrovanih studenata sa mogucnoöcu pretrage, izmene podataka, dodavanja novih studenata
+                Pregled svih registrovanih studenata sa mogucno≈°cu pretrage, izmene podataka, dodavanja novih studenata
                 i resetovanja lozinke.
               </p>
             </div>

@@ -22,10 +22,10 @@ export const RollingQRCard = memo(function RollingQRCard({
   onRotated,
   onInvalidated,
 }: Props) {
-  // Freeze the initial value — we never want prop changes (e.g. from React Query
+  // Freeze the initial value â€” we never want prop changes (e.g. from React Query
   // refetch) to reset the countdown. All updates flow through `rotate()` instead.
   const initialRef = useRef(initial);
-  // subjectId and sessionType kept in Props for callers — rotation now uses sessionId directly
+  // subjectId and sessionType kept in Props for callers â€” rotation now uses sessionId directly
   const [current, setCurrent] = useState(initialRef.current);
   const [rotating, setRotating] = useState(false);
   const [invalidating, setInvalidating] = useState(false);
@@ -53,7 +53,7 @@ export const RollingQRCard = memo(function RollingQRCard({
   const isExpiredRef = useRef(initialExpired);
   isExpiredRef.current = isExpired;
 
-  // Session expiry is fixed at creation time — frozen in refs, never updated.
+  // Session expiry is fixed at creation time â€” frozen in refs, never updated.
   // Neither token rotation nor React Query refetch may change these values.
   const expiryTimeRef = useRef<number>(new Date(initialRef.current.expiresAt).getTime());
   const totalSecondsRef = useRef<number>(initialRef.current.expiresInSeconds);
@@ -65,17 +65,17 @@ export const RollingQRCard = memo(function RollingQRCard({
     setRotating(true);
     setError(null);
     try {
-      // Use the dedicated rotate endpoint — it changes only the QR token,
+      // Use the dedicated rotate endpoint â€” it changes only the QR token,
       // never the session expiresAt, so the countdown is unaffected.
       const res = await sessionService.rotate(current.sessionId);
-      // After the async call, re-check expiry — session may have expired while waiting
+      // After the async call, re-check expiry â€” session may have expired while waiting
       if (isExpiredRef.current) return;
-      // Only update the QR image — session expiry stays frozen at creation time
+      // Only update the QR image â€” session expiry stays frozen at creation time
       setCurrent((prev) => ({ ...prev, qrDataUrl: res.data.qrDataUrl }));
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
-      setError("Greška pri rotaciji QR koda – pokušajte rucno.");
+      setError("GreÅ¡ka pri rotaciji QR koda â€“ pokuÅ¡ajte rucno.");
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } finally {
       setRotating(false);
@@ -91,7 +91,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       await sessionService.invalidate(current.sessionId);
       onInvalidated?.(current.sessionId);
     } catch {
-      setError("Greška pri poništavanju QR koda.");
+      setError("GreÅ¡ka pri poniÅ¡tavanju QR koda.");
       setInvalidating(false);
     }
   }, [current.sessionId, invalidating, onInvalidated]);
@@ -126,7 +126,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       }
 
       if (expired) {
-        // Mark expired first — this stops rotate() from running even if rolling
+        // Mark expired first â€” this stops rotate() from running even if rolling
         // interval fires at the same tick
         isExpiredRef.current = true;
         setIsExpired(true);
@@ -186,7 +186,7 @@ export const RollingQRCard = memo(function RollingQRCard({
 
   // NOTE: We intentionally do NOT reset nextRotationTimeRef when initial prop changes.
   // React Query's refetchInterval will push new initial props but the countdown
-  // must keep running uninterrupted — only rotate() advances it.
+  // must keep running uninterrupted â€” only rotate() advances it.
 
   // -----------------------------------------------------------------------------
   return (
@@ -269,7 +269,7 @@ export const RollingQRCard = memo(function RollingQRCard({
             loading={invalidating}
             icon={<Ban size={16} />}
           >
-            <span className="hidden md:block">Poništavanje QR koda</span>
+            <span className="hidden md:block">PoniÅ¡tavanje QR koda</span>
             <span className="md:hidden">Invalidacija&nbsp;koda</span>
           </Button>
           <Button
@@ -278,7 +278,7 @@ export const RollingQRCard = memo(function RollingQRCard({
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
                disabled:opacity-40 disabled:cursor-not-allowed"
-            title="Rucno osvježi QR kod"
+            title="Rucno osvjeÅ¾i QR kod"
             loading={rotating}
             icon={<ArrowRight size={16} />}
           >

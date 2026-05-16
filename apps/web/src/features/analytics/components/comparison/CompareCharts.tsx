@@ -128,7 +128,7 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
     return buckets;
   };
 
-  const labels = ["0–20%", "20–40%", "40–60%", "60–80%", "80–100%"];
+  const labels = ["0â€“20%", "20â€“40%", "40â€“60%", "60â€“80%", "80â€“100%"];
 
   return (
     <Bar

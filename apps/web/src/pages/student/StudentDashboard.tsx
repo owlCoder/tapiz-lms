@@ -76,7 +76,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
-      <Alert size={10} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
+      <Alert size={10} />{remainingAbsences > 0 ? `JoÅ¡ ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
     </span>
   );
 
@@ -272,7 +272,7 @@ export default function StudentDashboard() {
       <div className="space-y-5">
         <PageHeader
           icon={<User size={18} className="text-primary-400 mt-1" />}
-          title={profile ? `Dobrodošli, ${profile.firstName}` : "Moj pregled"}
+          title={profile ? `DobrodoÅ¡li, ${profile.firstName}` : "Moj pregled"}
           subtitle={"Danas je " + dateStr}
           className="flex-row! justify-between! items-start!"
         />
@@ -404,7 +404,7 @@ export default function StudentDashboard() {
                 className="border border-border bg-ink-200"
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: "130ms" }}
               >
-                {/* Tab bar — 2-col grid on mobile, single row on sm+ */}
+                {/* Tab bar â€” 2-col grid on mobile, single row on sm+ */}
                 <div className="border-b border-border grid grid-cols-2 sm:flex">
                   {perTypeDataList.map((d, i) => {
                     const isActive = d.type === resolvedTab;

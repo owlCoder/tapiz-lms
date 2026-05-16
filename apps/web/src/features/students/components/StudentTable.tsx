@@ -225,7 +225,7 @@ export const StudentTable = memo(function StudentTable({
                 <td className="hidden xl:table-cell" style={TD}>
                   {s.grupa != null
                     ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 700, color: "var(--color-primary-300)", padding: "1px 5px", border: "1px solid rgba(94,231,255,0.2)" }}>G{s.grupa}</span>
-                    : <span style={{ color: "var(--color-txt-4)" }}>—</span>}
+                    : <span style={{ color: "var(--color-txt-4)" }}>â€”</span>}
                 </td>
                 <td style={{ ...TD, textAlign: "right" }}>
                   {renderActions(s)}

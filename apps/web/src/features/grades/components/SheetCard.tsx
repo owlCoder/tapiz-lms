@@ -53,7 +53,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       {}
       {!row && (
         <p className="text-sm text-gray-400 text-center py-4">
-          Asistent još nije uneo vaše poene u ovu tabelu.
+          Asistent joÅ¡ nije uneo vaÅ¡e poene u ovu tabelu.
         </p>
       )}
 
@@ -84,7 +84,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                     </>
                   )}
                   {!isNumeric && raw !== "" && raw}
-                  {!isNumeric && raw === "" && "—"}
+                  {!isNumeric && raw === "" && "â€”"}
                 </p>
                 {isNumeric && col.maxPoints && raw !== "" && (
                   <ScoreBar value={num} max={col.maxPoints} />
@@ -103,7 +103,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             .map((col) => {
               const raw = row.computedCells[col.id] ?? "";
               const num = parseFloat(raw);
-              let displayValue = raw === "" ? "—" : raw;
+              let displayValue = raw === "" ? "â€”" : raw;
               if (!isNaN(num) && raw !== "") {
                 displayValue = Number.isInteger(num) ? num.toString() : num.toFixed(2);
               }

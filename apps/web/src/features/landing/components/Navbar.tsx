@@ -78,7 +78,7 @@ export function Navbar() {
           )}
           {!isLoading && isAuthenticated && (
             <span className="text-sm" style={{ color: "var(--color-txt-1)" }}>
-              Dobrodoöli,{" "}
+              Dobrodo≈°li,{" "}
               <span className="font-medium pr-1">
                 {user?.firstName} {user?.lastName}
               </span>

@@ -77,7 +77,7 @@ export default function ScoreSheetsPage() {
         onCloseTransfer={() => actions.setShowTransfer(false)}
         onTransferDone={() => {
           if (activeSheetId) {
-            actions.showToast("Prenos zavröen", true);
+            actions.showToast("Prenos zavr≈°en", true);
             // Refetch fresh data after transfer
             void actions.handleRefetchSheet();
           }

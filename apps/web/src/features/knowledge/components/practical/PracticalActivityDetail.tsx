@@ -20,7 +20,7 @@ function formatBytes(bytes: number) {
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "â€”";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -93,7 +93,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         </div>
         <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
           <span>Vidljiv: {formatDate(activity.visibleFrom)}</span>
-          <span>Upload: {formatDate(activity.uploadsOpenAt)} — {formatDate(activity.uploadsCloseAt)}</span>
+          <span>Upload: {formatDate(activity.uploadsOpenAt)} â€” {formatDate(activity.uploadsCloseAt)}</span>
           <span>Maks. {activity.maxFileSizeMb} MB</span>
         </div>
         {activity.description && (
@@ -119,7 +119,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         </div>
         {activity.attachments.length === 0 ? (
           <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            Nema priloženih fajlova.
+            Nema priloÅ¾enih fajlova.
           </p>
         ) : (
           <div className="space-y-1">
@@ -135,7 +135,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
                     loading={downloadAttachmentMutation.isPending}
                     onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
                   <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                    onClick={() => setConfirmDeleteAttId(att.id)} title="Obriši" />
+                    onClick={() => setConfirmDeleteAttId(att.id)} title="ObriÅ¡i" />
                 </div>
               </div>
             ))}
@@ -187,7 +187,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         <ConfirmDialog
           title="Obrisati fajl zadatka?"
           description="Fajl ce biti trajno obrisan."
-          confirmLabel="Obriši"
+          confirmLabel="ObriÅ¡i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteAttachmentMutation.isPending}

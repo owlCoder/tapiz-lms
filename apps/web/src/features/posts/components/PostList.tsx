@@ -49,7 +49,7 @@ function StudentPostCard({ postId }: { postId: number }) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greöka pri preuzimanju fajla", false);
+      showToast("Gre≈°ka pri preuzimanju fajla", false);
     }
   };
 
@@ -90,7 +90,7 @@ function StudentPostCard({ postId }: { postId: number }) {
             <p className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
               {new Date(post.createdAt).toLocaleDateString("sr-RS", { dateStyle: "long" })}
               {post.updatedAt !== post.createdAt && (
-                <span> ∑ izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
+                <span> ¬∑ izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
               )}
             </p>
           </div>
@@ -103,7 +103,7 @@ function StudentPostCard({ postId }: { postId: number }) {
           ) : (
             <p className="text-sm" style={{ color: "var(--color-txt-2)", lineHeight: 1.6 }}>
               {plainText.slice(0, PREVIEW_LIMIT)}
-              <span style={{ color: "var(--color-txt-4)" }}>Ö</span>
+              <span style={{ color: "var(--color-txt-4)" }}>‚Ä¶</span>
             </p>
           )}
           {isLong && (
@@ -112,7 +112,7 @@ function StudentPostCard({ postId }: { postId: number }) {
               className="mt-1 text-xs font-medium"
               style={{ color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
             >
-              {expanded ? "Prikaûi manje" : "Procitajte viöe"}
+              {expanded ? "Prika≈æi manje" : "Procitajte vi≈°e"}
             </button>
           )}
         </div>
@@ -121,7 +121,7 @@ function StudentPostCard({ postId }: { postId: number }) {
         {post.attachments.length > 0 && (
           <div className="flex flex-col gap-1.5" style={{ paddingLeft: "2.25rem" }}>
             <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-              Priloûeni fajlovi ({post.attachments.length})
+              Prilo≈æeni fajlovi ({post.attachments.length})
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
           </div>
@@ -208,12 +208,12 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
         </div>
       )}
 
-      {/* Student ó full post cards */}
+      {/* Student ‚Äî full post cards */}
       {!isAssistant && posts.map(post => (
         <StudentPostCard key={post.id} postId={post.id} />
       ))}
 
-      {/* Assistant ó summary cards with actions */}
+      {/* Assistant ‚Äî summary cards with actions */}
       {isAssistant && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {posts.map(post => (
@@ -241,8 +241,8 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       {deleteId != null && (
         <ConfirmDialog
           title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briöe sve priloûene fajlove."
-          confirmLabel="Obriöi"
+          description="Da li ste sigurni? Ova akcija je nepovratna i bri≈°e sve prilo≈æene fajlove."
+          confirmLabel="Obri≈°i"
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

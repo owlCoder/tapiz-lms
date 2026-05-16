@@ -127,7 +127,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           </div>
           <div className="min-w-0">
             <div className="font-display text-sm font-semibold text-txt-1 truncate">{subject.name}</div>
-            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} · Prag: {subject.absenceThreshold}</div>
+            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} Â· Prag: {subject.absenceThreshold}</div>
           </div>
         </div>
         <div className="text-right shrink-0">

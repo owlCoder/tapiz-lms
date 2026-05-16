@@ -55,7 +55,7 @@ export default function QuizAttemptPage() {
       setAttempt(res.data);
       setPhase("attempt");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "GreÅ¡ka pri pokretanju kviza"),
   });
 
   const submitMutation = useMutation({
@@ -65,7 +65,7 @@ export default function QuizAttemptPage() {
       setResult(res.data);
       setPhase("result");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "GreÅ¡ka pri predaji"),
   });
 
   useEffect(() => {
@@ -307,7 +307,7 @@ export default function QuizAttemptPage() {
         <div className="max-w-2xl mx-auto space-y-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-4)" }}>
-              Pitanje {currentQ + 1} od {totalQ} · {q.points} {q.points === 1 ? "bod" : "boda"}
+              Pitanje {currentQ + 1} od {totalQ} Â· {q.points} {q.points === 1 ? "bod" : "boda"}
             </p>
             <p className="text-base" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)", lineHeight: 1.6 }}>
               {q.text}
@@ -386,7 +386,7 @@ export default function QuizAttemptPage() {
       {showSubmitConfirm && (
         <ConfirmDialog
           title="Predati kviz?"
-          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne može poništiti.`}
+          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne moÅ¾e poniÅ¡titi.`}
           confirmLabel="Predaj"
           icon={<Icon.Check size={16} />}
           loading={submitMutation.isPending}

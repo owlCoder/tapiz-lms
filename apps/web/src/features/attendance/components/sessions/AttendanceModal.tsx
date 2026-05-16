@@ -150,7 +150,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
               {/* Search */}
               {presentCount + absentCount > 0 && (
                 <div className="px-5 pt-3 pb-0 shrink-0">
-                  <SearchInput value={search} onChange={setSearch} placeholder="Pretražite po imenu, smeru, indeksu..." />
+                  <SearchInput value={search} onChange={setSearch} placeholder="PretraÅ¾ite po imenu, smeru, indeksu..." />
                 </div>
               )}
 

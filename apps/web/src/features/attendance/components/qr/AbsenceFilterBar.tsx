@@ -8,7 +8,7 @@ import type { AbsenceFilter } from "../../../../shared/models/Absence";
 const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [
   { id: "zero", label: "Nula prisustva", icon: <UserMinus size={13} />, tooltip: "Studenti koji nisu evidentirani ni na jednom terminu" },
   { id: "low",  label: "Ispod 25%",      icon: <Alert size={13} />,     tooltip: "Studenti cija je stopa prisustva ispod 25% od ukupnog broja termina" },
-  { id: "all",  label: "Svi studenti",   icon: <Users size={13} />,     tooltip: "Prikaži sve upisane studente bez filtriranja" },
+  { id: "all",  label: "Svi studenti",   icon: <Users size={13} />,     tooltip: "PrikaÅ¾i sve upisane studente bez filtriranja" },
 ];
 
 interface Props {
@@ -27,7 +27,7 @@ export function AbsenceFilterBar({
 }: Props) {
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-      {/* Filter tabs — same style as SubjectDetailPanel / AttendancesPage */}
+      {/* Filter tabs â€” same style as SubjectDetailPanel / AttendancesPage */}
       <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
         {FILTER_OPTIONS.map((opt) => (
           <Tooltip key={opt.id} text={opt.tooltip} position="bottom" width="max-w-[220px]">

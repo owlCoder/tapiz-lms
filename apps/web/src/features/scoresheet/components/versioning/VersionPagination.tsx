@@ -19,7 +19,7 @@ export function VersionPagination({ page, totalPages, totalCount, pageSize, onPr
   return (
     <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
       <span className="text-[11px] text-primary-600 font-medium">
-        {from}–{to} od {totalCount}
+        {from}â€“{to} od {totalCount}
       </span>
       <div className="flex gap-1.5">
         <button

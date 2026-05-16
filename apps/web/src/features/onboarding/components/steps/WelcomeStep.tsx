@@ -13,7 +13,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
       <div className="rounded-xl bg-primary-50 border border-primary-100 p-5">
         <p className="text-sm text-primary-800 leading-relaxed">
           Tapiz je platforma za evidenciju i analitiku prisustva studenata.
-          Ovaj vodic provodi vas kroz osnovna podeöavanja za prvi predmet.
+          Ovaj vodic provodi vas kroz osnovna pode≈°avanja za prvi predmet.
         </p>
       </div>
 

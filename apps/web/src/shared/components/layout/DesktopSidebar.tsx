@@ -106,7 +106,7 @@ export function DesktopSidebar({
                 >
                   Tapiz
                 </div>
-                <div className="kicker mt-px">v{APP_VERSION} · public</div>
+                <div className="kicker mt-px">v{APP_VERSION} Â· public</div>
               </div>
             </div>
           )}
@@ -188,7 +188,7 @@ export function DesktopSidebar({
                   )}
                 </button>
 
-                {/* Group items — grid trick for smooth height animation */}
+                {/* Group items â€” grid trick for smooth height animation */}
                 {!collapsed && (
                   <div
                     className="grid transition-[grid-template-rows,opacity] duration-300 ease-in-out"
@@ -297,7 +297,7 @@ export function DesktopSidebar({
           >
             <button
               onClick={onSettingsOpen}
-              title="Podešavanja"
+              title="PodeÅ¡avanja"
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
               {Icons.gear}
@@ -339,7 +339,7 @@ export function DesktopSidebar({
 
             <button
               onClick={onToggleCollapse}
-              title={collapsed ? "Proširi meni" : "Skupi meni"}
+              title={collapsed ? "ProÅ¡iri meni" : "Skupi meni"}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
               <svg
@@ -376,7 +376,7 @@ export function DesktopSidebar({
           className="shrink-0 px-2.5 pb-2 pt-1 text-center text-[8px] tracking-[0.2em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          {collapsed ? "TZ" : "TAPIZ · BUILD " + APP_VERSION}
+          {collapsed ? "TZ" : "TAPIZ Â· BUILD " + APP_VERSION}
         </div>
       </aside>
     </>

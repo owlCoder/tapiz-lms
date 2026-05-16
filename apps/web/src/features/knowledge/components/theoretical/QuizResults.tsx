@@ -40,7 +40,7 @@ function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose
 
       {data && !data.answers && (
         <p className="text-xs text-center py-4" style={{ color: "var(--color-txt-4)" }}>
-          Odgovori nisu sacuvani za ovaj pokušaj.
+          Odgovori nisu sacuvani za ovaj pokuÅ¡aj.
         </p>
       )}
 
@@ -99,12 +99,12 @@ interface Props {
 }
 
 function pct(score: number | null, max: number | null) {
-  if (score === null || !max) return "—";
+  if (score === null || !max) return "â€”";
   return `${Math.round((score / max) * 100)}%`;
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "â€”";
   return new Date(d).toLocaleString("sr-RS");
 }
 
@@ -193,7 +193,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
       <div className="grid grid-cols-3 gap-3">
         {[
           { label: "Studenata", value: groups.length },
-          { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "—" },
+          { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "â€”" },
           { label: "Maks. bodova", value: data.maxPossible },
         ].map(s => (
           <div key={s.label} className="px-4 py-3 text-center" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
@@ -304,15 +304,15 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                       {g.indexLabel}
                     </span>
                     <span className="font-mono" style={{ color: "var(--color-txt-1)" }}>
-                      {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "—"}
+                      {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "â€”"}
                     </span>
                     <span className="font-semibold" style={{ color: "var(--color-good)" }}>
                       {pct(g.best.score, g.best.maxScore)}
                     </span>
                     <span style={{ color: hasMultiple ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
-                      {hasMultiple ? `${g.attempts.length} pokušaja` : formatDate(g.best.submittedAt)}
+                      {hasMultiple ? `${g.attempts.length} pokuÅ¡aja` : formatDate(g.best.submittedAt)}
                     </span>
-                    {/* Pregled dugme za jedini/best pokušaj */}
+                    {/* Pregled dugme za jedini/best pokuÅ¡aj */}
                     {!hasMultiple && g.best.submittedAt && (
                       <button
                         onClick={e => { e.stopPropagation(); setViewAttemptId(viewAttemptId === g.best.attemptId ? null : g.best.attemptId); }}
@@ -348,10 +348,10 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                             }}
                           >
                             <span style={{ borderLeft: "2px solid rgba(94,231,255,0.35)", height: "100%", display: "block" }} />
-                            <span style={{ color: "var(--color-txt-3)", paddingLeft: 8 }}>Pokušaj {ai + 1}</span>
+                            <span style={{ color: "var(--color-txt-3)", paddingLeft: 8 }}>PokuÅ¡aj {ai + 1}</span>
                             <span />
                             <span className="font-mono" style={{ color: "var(--color-txt-2)" }}>
-                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "—"}
+                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "â€”"}
                             </span>
                             <span className="font-semibold" style={{ color: "var(--color-good)" }}>
                               {pct(a.score, a.maxScore)}

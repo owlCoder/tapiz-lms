@@ -56,12 +56,12 @@ export function SheetVirtualRows({
                   />
                 )}
                 <span className="text-xs font-medium text-gray-800 truncate">
-                  {row.studentName || <span className="text-gray-300 italic">—</span>}
+                  {row.studentName || <span className="text-gray-300 italic">â€”</span>}
                 </span>
               </div>
             </td>
             <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">
-              {row.indexNumber || <span className="text-gray-300">—</span>}
+              {row.indexNumber || <span className="text-gray-300">â€”</span>}
             </td>
             {visibleCols.map(col => (
               <Cell

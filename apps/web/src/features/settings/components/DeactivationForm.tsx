@@ -35,7 +35,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       window.location.href = "/login";
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setDeactErr(ax.response?.data?.message ?? "Greška pri deaktivaciji");
+      setDeactErr(ax.response?.data?.message ?? "GreÅ¡ka pri deaktivaciji");
     } finally {
       setDeactLoading(false);
     }
@@ -56,7 +56,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
             Deaktivacija naloga
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-            Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.
+            Ova akcija je trajna i ne moÅ¾e se poniÅ¡titi. Unesite trenutnu lozinku da potvrdite deaktivaciju.
           </div>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
             value={deactPw}
             onChange={(e) => setDeactPw(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleDeactivate()}
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             className="input-field"
             style={{ width: "100%", borderColor: "rgba(255,122,77,0.4)" }}
             disabled={deactLoading}

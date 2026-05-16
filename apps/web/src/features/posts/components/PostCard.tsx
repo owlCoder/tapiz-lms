@@ -35,7 +35,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greöka pri preuzimanju fajla", false);
+      showToast("Gre≈°ka pri preuzimanju fajla", false);
     }
   };
 
@@ -115,7 +115,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         style={{ borderTop: "1px solid var(--color-border)" }}
       >
         <Button variant="ghost" size="xs" iconRight={<Icon.ChevronRight size={11} />} onClick={onView}>
-          Citaj viöe
+          Citaj vi≈°e
         </Button>
 
         {isAssistant && (

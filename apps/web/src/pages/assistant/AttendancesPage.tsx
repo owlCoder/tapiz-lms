@@ -74,7 +74,7 @@ export default function AttendancesPage() {
       showToast("Prisustvo dodato", true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Greöka pri dodavanju", false);
+      showToast(ax.response?.data?.message ?? "Gre≈°ka pri dodavanju", false);
     }
   };
 
@@ -89,7 +89,7 @@ export default function AttendancesPage() {
       showToast(res.data.message, true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Greöka pri grupnom dodavanju", false);
+      showToast(ax.response?.data?.message ?? "Gre≈°ka pri grupnom dodavanju", false);
     }
   };
 
@@ -102,7 +102,7 @@ export default function AttendancesPage() {
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast("Prisustvo obrisano", true);
-    } catch { showToast("Greöka pri brisanju", false); }
+    } catch { showToast("Gre≈°ka pri brisanju", false); }
   };
 
   const handleDelete = async () => {
@@ -120,7 +120,7 @@ export default function AttendancesPage() {
     if (!selectedSubject) return;
     setExporting(true);
     try { await exportAttendances(filtered, selectedSubject); }
-    catch { showToast("Greöka pri generisanju PDF-a", false); }
+    catch { showToast("Gre≈°ka pri generisanju PDF-a", false); }
     finally { setExporting(false); }
   };
 
@@ -198,7 +198,7 @@ export default function AttendancesPage() {
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
             Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili rucno.
-            Moûete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
+            Mo≈æete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
           </p>
         </div>
 
@@ -221,7 +221,7 @@ export default function AttendancesPage() {
 
         {subjectId && !isLoading && (
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-            {/* Filters ñ takes remaining space */}
+            {/* Filters ‚Äì takes remaining space */}
             <div className="flex-1 min-w-0">
               <AttendanceFilters
                 search={search}
@@ -239,7 +239,7 @@ export default function AttendancesPage() {
               />
             </div>
 
-            {/* Export button ñ aligned to the right on desktop */}
+            {/* Export button ‚Äì aligned to the right on desktop */}
             {!isLoading && filtered.length > 0 && selectedSubject && (
               <div className="md:mt-0 mt-2">
                 <Button

@@ -78,7 +78,7 @@ export function VersionMobileCards({
                           ? "bg-violet-50 hover:bg-violet-100 text-violet-500"
                           : "bg-violet-50 hover:bg-violet-100 text-violet-400",
                     ].join(" ")}
-                    title={isCompareBase ? "Otkaži odabir osnove" : compareBase ? "Uporedi sa ovom verzijom" : "Postavi kao osnovu za poredenje"}
+                    title={isCompareBase ? "OtkaÅ¾i odabir osnove" : compareBase ? "Uporedi sa ovom verzijom" : "Postavi kao osnovu za poredenje"}
                   >
                     {isCompareLoading
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />
@@ -112,7 +112,7 @@ export function VersionMobileCards({
                     onClick={() => onDelete(v)}
                     disabled={deleting === v.id}
                     className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors disabled:opacity-50"
-                    title="Obriši"
+                    title="ObriÅ¡i"
                   >
                     {deleting === v.id
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin block" />

@@ -33,13 +33,13 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
         </summary>
         <div className="mt-1.5 bg-gray-50 rounded-lg p-2.5 text-[10px] text-gray-500 space-y-1">
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> — sabiranje
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> â€” sabiranje
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> — isto, zbir
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> â€” isto, zbir
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — ocene
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> â€” ocene
           </p>
         </div>
       </details>

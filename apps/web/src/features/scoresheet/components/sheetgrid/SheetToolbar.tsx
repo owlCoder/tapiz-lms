@@ -32,7 +32,7 @@ export function SheetToolbar({
           type="text"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
-          placeholder="Pretraûite tabelu..."
+          placeholder="Pretra≈æite tabelu..."
           className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
         />
         {searchQuery && (
@@ -73,7 +73,7 @@ export function SheetToolbar({
             onClick={onUnhideAll}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all"
           >
-            <Eye size={12} />Prikaûi sve ({hiddenCount})
+            <Eye size={12} />Prika≈æi sve ({hiddenCount})
           </button>
         )}
         <Button

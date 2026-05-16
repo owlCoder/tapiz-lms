@@ -100,7 +100,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         </FieldWrapper>
         <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
           <Info size={11} />
-          {form.email ? "Email je automatski generisan — možete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
+          {form.email ? "Email je automatski generisan â€” moÅ¾ete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
         </p>
       </div>
     </div>

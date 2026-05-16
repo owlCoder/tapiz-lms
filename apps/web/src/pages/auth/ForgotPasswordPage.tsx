@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
       await authService.requestPasswordReset(email.trim().toLowerCase());
       setSuccess(true);
     } catch {
-      setError("Greöka pri slanju zahteva. Proverite email i pokuöajte ponovo.");
+      setError("Gre≈°ka pri slanju zahteva. Proverite email i poku≈°ajte ponovo.");
     } finally {
       setLoading(false);
     }
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
                   Zaboravili ste lozinku?
                 </h1>
                 <p className="text-gray-400 mt-1 text-sm">
-                  Unesite vaö email i poslacemo vam link za resetovanje.
+                  Unesite va≈° email i poslacemo vam link za resetovanje.
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
                     iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                     disabled={!captchaPassed}
                   >
-                    {loading ? "Slanje..." : "Poöalji link za resetovanje"}
+                    {loading ? "Slanje..." : "Po≈°alji link za resetovanje"}
                   </Button>
                 </div>
               </div>

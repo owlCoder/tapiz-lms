@@ -67,7 +67,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
             <Shield size={22} className="text-amber-600" />
           </div>
           <h1 className="text-xl font-bold text-gray-900">Recovery kod</h1>
-          <p className="text-gray-400 mt-1 text-sm">Unesite jedan od vaöih recovery kodova koji ste sacuvali pri podeöavanju 2FA.</p>
+          <p className="text-gray-400 mt-1 text-sm">Unesite jedan od va≈°ih recovery kodova koji ste sacuvali pri pode≈°avanju 2FA.</p>
         </div>
         {error && (
           <div className="mb-4 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700">
@@ -101,12 +101,12 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dvofaktorska verifikacija</h1>
         <p className="text-gray-400 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
-            <>Otvorite vaöu <span className="font-semibold text-gray-600">autentifikator aplikaciju</span> i unesite 6-cifreni kod za{" "}
+            <>Otvorite va≈°u <span className="font-semibold text-gray-600">autentifikator aplikaciju</span> i unesite 6-cifreni kod za{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
           ) : (
             <>Kod smo poslali na{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
-              . Vaûi <span className="text-gray-500 font-medium">15 minuta</span>.</>
+              . Va≈æi <span className="text-gray-500 font-medium">15 minuta</span>.</>
           )}
         </p>
       </div>
@@ -165,7 +165,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           </p>
         ) : (
           <p>Nije stigao kod?{" "}
-            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">Poöaljite ponovo</button>{" "}
+            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">Po≈°aljite ponovo</button>{" "}
             ili kontaktirajte administratora.
           </p>
         )}

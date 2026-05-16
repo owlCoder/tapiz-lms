@@ -78,8 +78,8 @@ export default function AssistantDashboard() {
   };
 
   const pillData = [
-    { label: "Studenti", value: String(totalStudents ?? "—"), cls: "" },
-    { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "—", cls: "" },
+    { label: "Studenti", value: String(totalStudents ?? "â€”"), cls: "" },
+    { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "â€”", cls: "" },
     { label: "U riziku", value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
     { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden sm:flex" },
   ];
@@ -103,7 +103,7 @@ export default function AssistantDashboard() {
 
           <div className="py-7 flex flex-col gap-7">
 
-            {/* 00 · Quick actions */}
+            {/* 00 Â· Quick actions */}
             <section>
               <SectionHeader num="00" title="BRZE PRECICE" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
@@ -131,29 +131,29 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 01 · KPI cards */}
+            {/* 01 Â· KPI cards */}
             <section>
               <SectionHeader num="01" title="KLJUCNI POKAZATELJI" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 <DashboardKpiCard
                   label="Registrovani studenti"
-                  value={String(totalStudents ?? "—")}
+                  value={String(totalStudents ?? "â€”")}
                   sub={weeklyReports.reduce((s, r) => s + r.enrolledCount, 0) > 0 ? `${weeklyReports.reduce((s, r) => s + r.enrolledCount, 0)} upisanih` : undefined}
                   spark={kpiSparks.students.length > 1 ? kpiSparks.students : [0, totalStudents ?? 0]}
                   color="text-txt-1"
-                  trend={{ dir: "flat", val: "—" }}
+                  trend={{ dir: "flat", val: "â€”" }}
                 />
                 <DashboardKpiCard
                   label="Aktivnih predmeta"
-                  value={String(activeSubjCount ?? "—")}
+                  value={String(activeSubjCount ?? "â€”")}
                   sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"}
                   spark={kpiSparks.subjects.length > 1 ? kpiSparks.subjects : [0, activeSubjCount ?? 0]}
                   color="text-txt-1"
-                  trend={{ dir: "flat", val: "—" }}
+                  trend={{ dir: "flat", val: "â€”" }}
                 />
                 <DashboardKpiCard
                   label="Prosecno prisustvo"
-                  value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"}
+                  value={weeklyAvg !== null ? `${weeklyAvg}%` : "â€”"}
                   sub="sedmicni prosek"
                   spark={kpiSparks.attend.length > 1 ? kpiSparks.attend : [0, weeklyAvg ?? 0]}
                   color={weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1"}
@@ -165,12 +165,12 @@ export default function AssistantDashboard() {
                   sub={monthlyAvg !== null ? `${monthlyAvg}% mesecni prosek` : undefined}
                   spark={kpiSparks.risk.length > 1 ? kpiSparks.risk : [0, uniqueAtRisk.length]}
                   color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
-                  trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: "—" }}
+                  trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: "â€”" }}
                 />
               </div>
             </section>
 
-            {/* 02 · Attendance chart + subjects by attendance */}
+            {/* 02 Â· Attendance chart + subjects by attendance */}
             <section>
               <SectionHeader num="02" title="PRISUSTVO I PREDMETI" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
@@ -183,7 +183,7 @@ export default function AssistantDashboard() {
                     </div>
                     <div>
                       <div className="font-display text-sm font-semibold text-txt-1">Predmeti po prisustvu</div>
-                      <div className="kicker mt-0.5 text-txt-3">Sedmicni izveštaj</div>
+                      <div className="kicker mt-0.5 text-txt-3">Sedmicni izveÅ¡taj</div>
                     </div>
                   </div>
                   {subjectsSorted.length === 0 ? (
@@ -219,7 +219,7 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 03 · Monthly subject overview + At-risk students */}
+            {/* 03 Â· Monthly subject overview + At-risk students */}
             <section>
               <SectionHeader num="03" title="MESECNI PREGLED I STUDENTI U RIZIKU" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">

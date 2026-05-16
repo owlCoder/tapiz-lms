@@ -39,7 +39,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
   };
 
   const renderAnswerCell = (display: string | null) => {
-    if (!display) return <span className="text-gray-300">—</span>;
+    if (!display) return <span className="text-gray-300">â€”</span>;
     if (isUrl(display)) {
       return (
         <a
@@ -59,7 +59,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
   };
 
   const renderAnswerMobile = (display: string | null) => {
-    if (!display) return <span className="text-gray-300">—</span>;
+    if (!display) return <span className="text-gray-300">â€”</span>;
     if (isUrl(display)) {
       return (
         <a
@@ -116,7 +116,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                 })}
                 {hasMoreCols && (
                   <td className="px-4 py-3">
-                    <span className="text-xs text-gray-300">···</span>
+                    <span className="text-xs text-gray-300">Â·Â·Â·</span>
                   </td>
                 )}
                 <td className="px-4 py-3 text-right">
@@ -195,7 +195,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                 ))}
                 {remainingCount > 0 && (
                   <div className="text-xs text-gray-400 pt-1">
-                    + {remainingCount} još polja
+                    + {remainingCount} joÅ¡ polja
                   </div>
                 )}
               </div>

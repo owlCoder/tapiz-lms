@@ -30,7 +30,7 @@ export default function StudentCalendarPage() {
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title="Kalendar prisustva"
-          subtitle="Pregled termina i vaöeg prisustva po mesecu"
+          subtitle="Pregled termina i va≈°eg prisustva po mesecu"
           action={
             <SubjectSelector
               value={subjectId}

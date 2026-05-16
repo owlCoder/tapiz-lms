@@ -1,4 +1,4 @@
-// Assistant analytics page — attendance charts and student details table.
+// Assistant analytics page â€” attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
 import { resolveTotalStudents } from "../../utils/math";
 import Layout from "../../shared/components/layout/UILayout";
@@ -148,7 +148,7 @@ export default function AnalyticsPage() {
                     {exporting ? "Generisanje..." : "Izvoz u PDF"}
                   </Button>
                   <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
-                    {printing ? "Priprema..." : "Štampanje"}
+                    {printing ? "Priprema..." : "Å tampanje"}
                   </Button>
                 </div>
               )}
@@ -159,7 +159,7 @@ export default function AnalyticsPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Pregled prisustva za izabrani predmet — grafici po terminima, rang lista studenata po redovnosti i tabela
+            Pregled prisustva za izabrani predmet â€” grafici po terminima, rang lista studenata po redovnosti i tabela
             izostanaka. Koristite filtere za prikaz odredenih tipova nastave ili izvoz podataka u PDF.
           </p>
         </div>

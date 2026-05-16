@@ -30,7 +30,7 @@ const STATUS_LABELS = {
 };
 
 function formatDate(d: string | null) {
-  if (!d) return "ó";
+  if (!d) return "‚Äî";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -172,7 +172,7 @@ export function QuizList({ subjectId }: Props) {
     try {
       const detail = await quizService.get(quiz.id).then(r => r.data);
       setEditingQuiz(null);
-      setForm(formFromDetail(detail, "Kopija ó "));
+      setForm(formFromDetail(detail, "Kopija ‚Äî "));
       setFormMode("duplicate");
     } finally {
       setLoadingDupId(null);
@@ -257,7 +257,7 @@ export function QuizList({ subjectId }: Props) {
                   </div>
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
                     <span>{quiz.questionCount} pitanja</span>
-                    <span>maks. {quiz.maxAttempts} pokuöaja</span>
+                    <span>maks. {quiz.maxAttempts} poku≈°aja</span>
                     {quiz.durationMinutes && <span>{quiz.durationMinutes} min</span>}
                     <span>Od: {formatDate(quiz.opensAt)}</span>
                     <span>Do: {formatDate(quiz.closesAt)}</span>
@@ -292,7 +292,7 @@ export function QuizList({ subjectId }: Props) {
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(quiz)}
-                    title="Obriöi"
+                    title="Obri≈°i"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export function QuizList({ subjectId }: Props) {
         <ConfirmDialog
           title={`Obrisati kviz?`}
           description={`"${confirmDelete.title}" ce biti trajno obrisan.`}
-          confirmLabel="Obriöi"
+          confirmLabel="Obri≈°i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -446,7 +446,7 @@ function QuizInlineForm({
           onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none"
           style={inputStyle}
-          placeholder="Kolokvijum 1 ó teorijski deo"
+          placeholder="Kolokvijum 1 ‚Äî teorijski deo"
         />
       </div>
 
@@ -476,14 +476,14 @@ function QuizInlineForm({
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. pokuöaja</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. poku≈°aja</label>
           <input type="number" min={1} value={form.maxAttempts}
             onChange={e => setForm(f => ({ ...f, maxAttempts: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
-            Kazna za pogreöan <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
+            Kazna za pogre≈°an <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
           </label>
           <input
             type="number"
@@ -501,12 +501,12 @@ function QuizInlineForm({
 
       <div className="flex gap-4">
         <Checkbox
-          label="Meöa pitanja"
+          label="Me≈°a pitanja"
           checked={form.shuffleQuestions}
           onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))}
         />
         <Checkbox
-          label="Meöa opcije"
+          label="Me≈°a opcije"
           checked={form.shuffleOptions}
           onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))}
         />
@@ -538,7 +538,7 @@ function QuizInlineForm({
           Pitanja iz banke{" "}
           {mode === "edit" && (
             <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>
-              ({form.selectedQuestionIds.length} izabrano ó izmenite po potrebi)
+              ({form.selectedQuestionIds.length} izabrano ‚Äî izmenite po potrebi)
             </span>
           )}
         </label>
@@ -589,7 +589,7 @@ function QuizInlineForm({
               </Button>
               <Button size="xs" variant="ghost" icon={<Icon.X size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
-                Poniöti
+                Poni≈°ti
               </Button>
             </div>
             <div className="space-y-1 max-h-48 overflow-y-auto">
@@ -606,7 +606,7 @@ function QuizInlineForm({
                   >
                     <Checkbox checked={selected} onChange={() => toggleQuestion(q.id)} />
                     <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>
-                      {q.text.length > 80 ? q.text.slice(0, 80) + "Ö" : q.text}
+                      {q.text.length > 80 ? q.text.slice(0, 80) + "‚Ä¶" : q.text}
                       <span className="ml-1" style={{ color: "var(--color-txt-4)" }}>({q.points} bod.)</span>
                     </span>
                   </label>
@@ -639,8 +639,8 @@ function QuizInlineForm({
             />
             {/* Existing number columns */}
             {allColumns.map(c => {
-              const name = c.name.length > 12 ? c.name.slice(0, 12) + "Ö" : c.name;
-              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "Ö" : c.sheetName;
+              const name = c.name.length > 12 ? c.name.slice(0, 12) + "‚Ä¶" : c.name;
+              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "‚Ä¶" : c.sheetName;
               const maxPts = c.maxPoints != null ? ` (${c.maxPoints})` : "";
               return (
                 <RadioButton
@@ -649,7 +649,7 @@ function QuizInlineForm({
                   checked={form.scoreColumnId === c.id}
                   onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
                   size="sm"
-                  label={`${name} ó ${sheet}${maxPts}`}
+                  label={`${name} ‚Äî ${sheet}${maxPts}`}
                 />
               );
             })}

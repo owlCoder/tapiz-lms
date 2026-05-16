@@ -35,10 +35,10 @@ export function SessionPicker({
             if (!isNaN(n)) onChange(n);
           }}
         >
-          <option value="">— Odaberite termin —</option>
+          <option value="">â€” Odaberite termin â€”</option>
           {available.map((s) => (
             <option key={s.id} value={s.id}>
-              #{s.sessionNumber} — {s.sessionType}
+              #{s.sessionNumber} â€” {s.sessionType}
             </option>
           ))}
         </select>

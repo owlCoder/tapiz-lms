@@ -51,7 +51,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
-      if (!content.trim() || content === "{}") throw new Error("Sadrûaj je obavezan");
+      if (!content.trim() || content === "{}") throw new Error("Sadr≈æaj je obavezan");
 
       if (isEdit) {
         await postService.update(post.id, { title, content, isPublished });
@@ -89,7 +89,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         setAttachments(prev => [...prev, res.data]);
         qc.invalidateQueries({ queryKey: qk.post(post.id) });
       } catch {
-        setError("Greöka pri upload-u fajla");
+        setError("Gre≈°ka pri upload-u fajla");
       } finally {
         setUploadingFile(false);
       }
@@ -107,7 +107,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
       setAttachments(prev => prev.filter(a => a.id !== attachmentId));
       qc.invalidateQueries({ queryKey: qk.post(post.id) });
     } catch {
-      setError("Greöka pri brisanju fajla");
+      setError("Gre≈°ka pri brisanju fajla");
     } finally {
       setDeletingId(null);
     }
@@ -118,7 +118,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      setError("Greöka pri preuzimanju fajla");
+      setError("Gre≈°ka pri preuzimanju fajla");
     }
   };
 
@@ -164,7 +164,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         {/* Content editor */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Sadrûaj *
+            Sadr≈æaj *
           </label>
           <PostEditor content={content} onChange={setContent} />
         </div>
@@ -173,7 +173,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-              Priloûeni fajlovi
+              Prilo≈æeni fajlovi
             </label>
             <Button
               variant="muted-primary"
@@ -202,7 +202,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
                 deletingId={deletingId}
               />
             ) : (
-              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
+              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
             )
           ) : (
             pendingFiles.length > 0 ? (
@@ -232,7 +232,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
                 ))}
               </div>
             ) : (
-              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
+              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
             )
           )}
         </div>

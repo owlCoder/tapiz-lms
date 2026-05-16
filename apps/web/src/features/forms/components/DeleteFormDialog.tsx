@@ -17,7 +17,7 @@ export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteF
       title="Brisanje forme"
       description={
         <>
-          Da li ste sigurni da ûelite da obriöete formu?
+          Da li ste sigurni da ≈æelite da obri≈°ete formu?
           <br />
           Ova akcija je nepovratna.
         </>

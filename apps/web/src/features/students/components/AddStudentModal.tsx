@@ -99,7 +99,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
       if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti izmedu 1 i 100.";
     }
     if (!form.email.endsWith("@uns.ac.rs"))
-      return "Email mora zavröavati sa @uns.ac.rs.";
+      return "Email mora zavr≈°avati sa @uns.ac.rs.";
     if (form.password.length < 6)
       return "Lozinka mora imati najmanje 6 karaktera.";
     return null;
@@ -213,7 +213,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               type="number"
               min={1}
               max={100}
-              placeholder="1ñ100"
+              placeholder="1‚Äì100"
               value={form.grupa}
               onChange={(e) => setField("grupa", e.target.value)}
             />
@@ -267,7 +267,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               {emailManuallyEdited
                 ? "Email je rucno izmenjen"
                 : form.email
-                  ? "Email je automatski generisan ó moûete ga izmeniti"
+                  ? "Email je automatski generisan ‚Äî mo≈æete ga izmeniti"
                   : "Popunite prezime, smer i broj indeksa za automatski email"}
             </p>
           </div>

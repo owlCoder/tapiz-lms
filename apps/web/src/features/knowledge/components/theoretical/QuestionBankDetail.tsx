@@ -19,7 +19,7 @@ type QuestionType = "single" | "multiple" | "truefalse";
 
 const TYPE_LABELS: Record<QuestionType, string> = {
   single: "Jedan tacan odgovor",
-  multiple: "Više tacnih odgovora",
+  multiple: "ViÅ¡e tacnih odgovora",
   truefalse: "Tacno/Netacno",
 };
 
@@ -177,7 +177,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-mono mb-1" style={{ color: "var(--color-txt-4)" }}>
-                    #{i + 1} · {TYPE_LABELS[q.type]} · {q.points} {q.points === 1 ? "bod" : "boda"}
+                    #{i + 1} Â· {TYPE_LABELS[q.type]} Â· {q.points} {q.points === 1 ? "bod" : "boda"}
                   </p>
                   <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
                 </div>
@@ -188,7 +188,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDeleteQ(q)}
-                    title="Obriši"
+                    title="ObriÅ¡i"
                   />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               </div>
               {q.explanation && (
                 <p className="text-xs italic pl-2" style={{ color: "var(--color-txt-4)" }}>
-                  Objašnjenje: {q.explanation}
+                  ObjaÅ¡njenje: {q.explanation}
                 </p>
               )}
             </div>
@@ -222,8 +222,8 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       {confirmDeleteQ && (
         <ConfirmDialog
           title="Obrisati pitanje?"
-          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" ce biti trajno obrisano.`}
-          confirmLabel="Obriši"
+          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "â€¦" : ""}" ce biti trajno obrisano.`}
+          confirmLabel="ObriÅ¡i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -405,7 +405,7 @@ function QuestionInlineForm({
 
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>
-          Objašnjenje (opciono)
+          ObjaÅ¡njenje (opciono)
         </label>
         <textarea
           rows={2}
@@ -413,7 +413,7 @@ function QuestionInlineForm({
           onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none resize-none"
           style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-          placeholder="Opciono objašnjenje..."
+          placeholder="Opciono objaÅ¡njenje..."
         />
       </div>
 

@@ -46,7 +46,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
       onSuccess();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Greöka pri aûuriranju podataka");
+      setError(ax.response?.data?.message ?? "Gre≈°ka pri a≈æuriranju podataka");
     }
   };
 
@@ -66,8 +66,8 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
             {isAssistant
-              ? "Aûurirajte ime, prezime ili email adresu Vaöeg naloga."
-              : "Aûurirajte ime, prezime ili broj grupe Vaöeg studentskog naloga."}
+              ? "A≈æurirajte ime, prezime ili email adresu Va≈°eg naloga."
+              : "A≈æurirajte ime, prezime ili broj grupe Va≈°eg studentskog naloga."}
           </div>
         </div>
       </div>

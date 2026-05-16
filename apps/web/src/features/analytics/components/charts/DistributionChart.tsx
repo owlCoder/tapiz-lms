@@ -26,7 +26,7 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
     buckets[Math.min(9, Math.floor(percent / 10))]++;
   });
 
-  const labels = buckets.map((_, i) => `${i * 10}–${i * 10 + 10}%`);
+  const labels = buckets.map((_, i) => `${i * 10}â€“${i * 10 + 10}%`);
   const maxBucket = Math.max(...buckets, 1);
   const p700 = getPrimary(700);
 

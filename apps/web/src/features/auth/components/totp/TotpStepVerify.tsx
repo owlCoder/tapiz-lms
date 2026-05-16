@@ -45,7 +45,7 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-bold text-gray-900 mb-1">Potvrdite kod</h2>
-        <p className="text-sm text-gray-500">Unesite 6-cifreni kod iz vaöe autentifikator aplikacije.</p>
+        <p className="text-sm text-gray-500">Unesite 6-cifreni kod iz va≈°e autentifikator aplikacije.</p>
       </div>
       {error && (
         <div className="flex items-start bg-red-50 border border-red-200 gap-2 px-4 py-3 rounded-xl text-sm text-red-700">

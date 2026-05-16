@@ -69,7 +69,7 @@ export function AvailableStudentList({
 
       {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
-          Poništavanje filtera
+          PoniÅ¡tavanje filtera
         </button>
       )}
 
@@ -104,7 +104,7 @@ export function AvailableStudentList({
                       {enrollLoading === s.id
                         ? <Spinner />
                         : <UserPlus />}
-                      <span>Upiši</span>
+                      <span>UpiÅ¡i</span>
                     </button>
                   </div>
                   <hr className="border-t border-primary-200/30" />
@@ -180,7 +180,7 @@ export function EnrolledStudentList({
 
       {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
-          Poništivanje filtera
+          PoniÅ¡tivanje filtera
         </button>
       )}
 
@@ -217,7 +217,7 @@ export function EnrolledStudentList({
                       {enrollLoading === ss.student.id
                         ? <Spinner color="border-warn" />
                         : <UserMinus />}
-                      <span>Ispiši</span>
+                      <span>IspiÅ¡i</span>
                     </button>
                   </div>
                   <hr className="border-t border-primary-200/30" />

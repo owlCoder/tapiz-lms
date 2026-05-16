@@ -32,7 +32,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       onBack();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setPwError(ax.response?.data?.message ?? "Greöka pri promeni lozinke");
+      setPwError(ax.response?.data?.message ?? "Gre≈°ka pri promeni lozinke");
     } finally { setPwLoading(false); }
   };
 
@@ -57,9 +57,9 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       </div>
 
       <div className="space-y-3">
-        <SInput label="Trenutna lozinka" type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="ïïïïïïïï" disabled={pwLoading} />
+        <SInput label="Trenutna lozinka" type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢" disabled={pwLoading} />
         <SInput label="Nova lozinka" type="password" value={pwNew} onChange={setPwNew} placeholder="Minimum 6 karaktera" disabled={pwLoading} />
-        <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="ïïïïïïïï" disabled={pwLoading} />
+        <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢" disabled={pwLoading} />
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>

@@ -10,7 +10,7 @@ import { NoStudentsState } from "../../../../shared/components/shared/NoStudents
 Chart.register(...registerables);
 
 
-/** Normalise totalStudents — backend may send number OR [{count:string}] */
+/** Normalise totalStudents â€” backend may send number OR [{count:string}] */
 
 interface Props {
   stats: AttendanceStats;

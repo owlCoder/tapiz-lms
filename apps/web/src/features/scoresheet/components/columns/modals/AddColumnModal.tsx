@@ -99,7 +99,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
             Dodaj
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaûi
+            Otka≈æi
           </Button>
         </div>
       </div>

@@ -17,6 +17,9 @@ export type AtRiskStudent = {
   studentId: number;
   firstName: string;
   lastName: string;
+  indexNumber: string;
+  enrollmentYear: number | string;
+  smer: string;
   subjectName: string;
   subjectCode: string;
   attended: number;

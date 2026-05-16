@@ -171,7 +171,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 type="number"
                 min="1"
                 max="100"
-                placeholder="ó"
+                placeholder="‚Äî"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             <div>
               <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-txt-1)" }}>Status naloga</p>
               <p style={{ fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
-                {form.isActive ? "Student moûe da se prijavi" : "Pristup je blokiran"}
+                {form.isActive ? "Student mo≈æe da se prijavi" : "Pristup je blokiran"}
               </p>
             </div>
             <button

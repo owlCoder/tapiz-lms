@@ -118,7 +118,7 @@ export default function SessionComparisonPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Presek prisustva izmedu dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom.
+            Presek prisustva izmedu dva odabrana termina â€” koji studenti su bili na oba, samo na jednom ili ni na jednom.
             Korisno za otkrivanje neravnomernog pohadanja nastave.
           </p>
         </div>
@@ -177,11 +177,11 @@ export default function SessionComparisonPage() {
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-gray-100">
               <span className="text-xs px-2.5 py-1 rounded-lg bg-primary-50 text-primary-700 font-medium border border-primary-100">
-                A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
+                A: #{sessionAMeta.sessionNumber} â€” {sessionAMeta.sessionType}
               </span>
               <span className="text-xs text-gray-300 font-bold">vs</span>
               <span className="text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-medium border border-amber-100">
-                B: #{sessionBMeta.sessionNumber} — {sessionBMeta.sessionType}
+                B: #{sessionBMeta.sessionNumber} â€” {sessionBMeta.sessionType}
               </span>
             </div>
           )}
@@ -239,7 +239,7 @@ export default function SessionComparisonPage() {
                 <SearchInput
                   value={search}
                   onChange={(v) => setSearch(v)}
-                  placeholder="Pretraži studente..."
+                  placeholder="PretraÅ¾i studente..."
                 />
               </div>
 

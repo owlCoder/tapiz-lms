@@ -10,14 +10,14 @@ export default function ReportsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<FileText size={18} className="text-primary-600 mt-1" />}
-          title="Periodicni izveötaji"
+          title="Periodicni izve≈°taji"
           subtitle="Nedeljni i mesecni pregled prisustva i rizicnih studenata po svim predmetima"
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Generiöite nedeljni ili mesecni izveötaj za sve predmete ó automatski su istaknuti predmeti sa studentima
+            Generi≈°ite nedeljni ili mesecni izve≈°taj za sve predmete ‚Äî automatski su istaknuti predmeti sa studentima
             koji su na ivici dozvoljenog broja izostanaka ili su ga prekoracili.
           </p>
         </div>

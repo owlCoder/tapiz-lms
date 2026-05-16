@@ -47,16 +47,16 @@ export function SubjectForm({
       </div>
 
       <div className="space-y-3">
-        {/* Naziv — pun red */}
+        {/* Naziv â€” pun red */}
         <div>
           <label className="label">Naziv predmeta</label>
           <input className="input-field w-full" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
 
-        {/* Ostali atributi — 4 kolone na vecim ekranima */}
+        {/* Ostali atributi â€” 4 kolone na vecim ekranima */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label className="label">Šifra predmeta</label>
+            <label className="label">Å ifra predmeta</label>
             <input className="input-field w-full" placeholder="npr. ODP" value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
           </div>
           <div>

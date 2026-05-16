@@ -68,7 +68,7 @@ export function SystemStatusCard() {
         </div>
         <div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-txt-1)" }}>Status sistema</div>
-          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi · infrastruktura</div>
+          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi Â· infrastruktura</div>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export function SystemStatusCard() {
             <div className="kicker" style={{ marginTop: 2 }}>Proverite internet konekciju</div>
           </div>
           <button onClick={fetchHealth} style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer" }}>
-            POKUŠAJ PONOVO
+            POKUÅ AJ PONOVO
           </button>
         </div>
       ) : (
@@ -112,7 +112,7 @@ export function SystemStatusCard() {
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
               </div>
               <div className="kicker" style={{ marginTop: 2 }}>
-                {health.service} · {health.environment} · v{health.version} · {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
+                {health.service} Â· {health.environment} Â· v{health.version} Â· {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function SystemStatusCard() {
                 {cpuLoad.toFixed(2)} load (1m)
               </div>
               <MetricBar pct={Math.min(sysPct, 100)} ok={ok} />
-              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</div>
+              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% Â· {health.system.free_memory_mb} MB slobodno</div>
             </div>
 
             {/* API */}

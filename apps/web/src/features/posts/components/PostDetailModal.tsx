@@ -26,7 +26,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greöka pri preuzimanju fajla", false);
+      showToast("Gre≈°ka pri preuzimanju fajla", false);
     }
   };
 
@@ -66,14 +66,14 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
             </span>
           </div>
 
-          {/* Content ó TipTap read-only */}
+          {/* Content ‚Äî TipTap read-only */}
           <PostEditor content={post.content} onChange={() => {}} readOnly />
 
           {/* Attachments */}
           {post.attachments.length > 0 && (
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-                Priloûeni fajlovi ({post.attachments.length})
+                Prilo≈æeni fajlovi ({post.attachments.length})
               </p>
               <PostAttachmentList
                 attachments={post.attachments}

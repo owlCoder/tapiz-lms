@@ -16,11 +16,11 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
     setLoading(true);
     setError("");
     try {
-      const res = await sessionService.generate(subjectId, 1, "Racunarske veûbe");
+      const res = await sessionService.generate(subjectId, 1, "Racunarske ve≈æbe");
       onNext(res.data.sessionId);
     } catch (e: unknown) {
       const ax = e as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Greöka pri kreiranju termina.");
+      setError(ax.response?.data?.message ?? "Gre≈°ka pri kreiranju termina.");
     } finally {
       setLoading(false);
     }
@@ -31,7 +31,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
       <div className="rounded-xl bg-amber-100 border border-amber-100 p-4">
         <p className="text-xs text-amber-800 leading-relaxed">
           Kreiracemo <strong>Termin #1</strong> za predmet <strong>{subjectName}</strong> sa tipom
-          &ldquo;Racunarske veûbe&rdquo;. Viöe termina moûete dodati naknadno u meniju{" "}
+          &ldquo;Racunarske ve≈æbe&rdquo;. Vi≈°e termina mo≈æete dodati naknadno u meniju{" "}
           <strong>Termini</strong>.
         </p>
       </div>
@@ -40,7 +40,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
         {[
           { label: "Predmet", value: subjectName },
           { label: "Broj termina", value: "1" },
-          { label: "Tip termina", value: "Racunarske veûbe" },
+          { label: "Tip termina", value: "Racunarske ve≈æbe" },
         ].map(({ label, value }) => (
           <div key={label} className="flex justify-between items-center px-4 py-3 border-b-0">
             <span className="text-xs text-gray-600">{label}</span>

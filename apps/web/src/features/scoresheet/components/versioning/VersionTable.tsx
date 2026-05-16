@@ -10,7 +10,7 @@ interface Props {
   restoring: number | null;
   deleting: number | null;
   onRestore: (v: SheetVersionSummary) => void;
-  /** Optional — when not provided the delete button is hidden */
+  /** Optional â€” when not provided the delete button is hidden */
   onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
@@ -68,7 +68,7 @@ export function VersionTable({
                   {v.label}
                 </td>
                 <td className="px-4 py-3 text-xs text-gray-500">
-                  {v.createdByName ?? <span className="text-gray-300">—</span>}
+                  {v.createdByName ?? <span className="text-gray-300">â€”</span>}
                 </td>
                 <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">
                   {formatDate(v.createdAt)}
@@ -90,7 +90,7 @@ export function VersionTable({
                         ].join(" ")}
                         title={
                           isCompareBase
-                            ? "Otkaži odabir osnove"
+                            ? "OtkaÅ¾i odabir osnove"
                             : compareBase
                               ? "Uporedi sa ovom verzijom"
                               : "Postavi kao osnovu za poredenje"

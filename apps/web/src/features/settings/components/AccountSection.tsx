@@ -71,7 +71,7 @@ export function AccountSection() {
   const displayName = profile
     ? `${profile.firstName} ${profile.lastName}`
     : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
-  const displayEmail = profile?.email ?? "—";
+  const displayEmail = profile?.email ?? "â€”";
   const initials =
     `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${
       (profile?.lastName ?? user?.lastName ?? "")[0] ?? ""
@@ -127,7 +127,7 @@ export function AccountSection() {
           <SRow
             icon={<LockIcon size={18} />}
             label="Promena lozinke"
-            desc="Ažurirajte lozinku za prijavu. Preporucuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
+            desc="AÅ¾urirajte lozinku za prijavu. Preporucuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
             onClick={() => setPwView("form")}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
@@ -158,7 +158,7 @@ export function AccountSection() {
             icon={<Ban size={18} />}
             danger
             label="Deaktiviranje naloga"
-            desc="Trajno onemogucava pristup. Podaci ostaju sacuvani, ali se više necete moci prijaviti."
+            desc="Trajno onemogucava pristup. Podaci ostaju sacuvani, ali se viÅ¡e necete moci prijaviti."
             onClick={() => setDeactView("form")}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />

@@ -120,7 +120,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName}</p>
-            <p className="text-xs text-gray-400">{report.enrolledCount} studenata · {sessionCountLabel}</p>
+            <p className="text-xs text-gray-400">{report.enrolledCount} studenata Â· {sessionCountLabel}</p>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -172,7 +172,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
             <div className="flex items-center gap-2 px-3 py-2 bg-primary-50 border border-primary-100 rounded-xl">
               <span className="text-xs text-primary-600 font-medium">
                 Prikazano za: <span className="font-semibold">{activeSessionType}</span>
-                {" "}· {filteredSessionCount} {filteredSessionCount === 1 ? "termin" : "termina"}
+                {" "}Â· {filteredSessionCount} {filteredSessionCount === 1 ? "termin" : "termina"}
               </span>
             </div>
           )}
@@ -196,7 +196,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
               {filteredSessions.length > 0 ? (
                 <div>
                   <SectionTitle>Trend odziva po terminu</SectionTitle>
-                  <p className="text-xs text-primary-600 mb-4">Preko = 50% odziva - zelena oznaka, ispod 50% žuta oznaka</p>
+                  <p className="text-xs text-primary-600 mb-4">Preko = 50% odziva - zelena oznaka, ispod 50% Å¾uta oznaka</p>
                   <TrendMini report={report} />
                 </div>
               )
@@ -208,7 +208,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
 
               {lowestFiltered.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najniÅ¾im odzivom</p>
                   <div className="flex flex-wrap gap-2">
                     {lowestFiltered.map((s) => (
                       <div key={s.sessionNumber + (s.sessionType ?? "")} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
@@ -231,7 +231,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 <div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                     Studenti na ivici praga ili prekoracili
-                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">— skopovano na „{activeSessionType}"</span>}
+                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">â€” skopovano na â€ž{activeSessionType}"</span>}
                   </p>
                   <div className="rounded-xl border border-gray-100 overflow-hidden">
                     <table className="w-full text-sm">
@@ -263,7 +263,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                                   </span>
                                 ) : (
                                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">
-                                    <Alert size={10} />Još {remaining} dozvoljeno
+                                    <Alert size={10} />JoÅ¡ {remaining} dozvoljeno
                                   </span>
                                 )}
                               </td>
@@ -278,8 +278,8 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
                   <Check size={16} />
                   {activeSessionType
-                    ? `Niko nije na ivici praga za „${activeSessionType}".`
-                    : "Svi studenti su na pozitivnom putu — niko nije na ivici praga."}
+                    ? `Niko nije na ivici praga za â€ž${activeSessionType}".`
+                    : "Svi studenti su na pozitivnom putu â€” niko nije na ivici praga."}
                 </div>
               )}
             </>

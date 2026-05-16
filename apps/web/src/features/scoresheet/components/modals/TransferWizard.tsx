@@ -84,7 +84,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <Check size={28} className="text-green-600" />
           </div>
-          <p className="text-lg font-semibold text-gray-900">Prenos završen</p>
+          <p className="text-lg font-semibold text-gray-900">Prenos zavrÅ¡en</p>
           <p className="text-sm text-gray-500 mt-1">
             Preneto <span className="font-bold text-emerald-600">{result.transferred}</span> vrednosti celija
           </p>
@@ -104,10 +104,10 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                 value={sourceId}
                 onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
               >
-                <option value="">— Odaberi —</option>
+                <option value="">â€” Odaberi â€”</option>
                 {allOptions.map(o => (
                   <option key={o.sheet.id} value={o.sheet.id}>
-                    [{o.subjectCode}] {o.subjectName} — {o.sheet.name} ({o.sheet.academicYear})
+                    [{o.subjectCode}] {o.subjectName} â€” {o.sheet.name} ({o.sheet.academicYear})
                   </option>
                 ))}
               </select>
@@ -140,7 +140,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                       value={mapping[sc.id] ?? ""}
                       onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
                     >
-                      <option value="">— Ne prenosi —</option>
+                      <option value="">â€” Ne prenosi â€”</option>
                       {tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>

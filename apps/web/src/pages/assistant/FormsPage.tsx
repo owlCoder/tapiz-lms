@@ -88,7 +88,7 @@ export default function FormsPage() {
           <PageHeader
             icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
             title="Forme"
-            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
+            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} Â· Kreirajte ankete i prikupljajte odgovore`}
             action={getHeaderAction()}
           />
         )}
@@ -98,7 +98,7 @@ export default function FormsPage() {
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
               Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi
-              studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.
+              studenti mogli da je popune â€” neaktivne forme ne prihvataju nove odgovore.
             </p>
           </div>
         )}
@@ -112,7 +112,7 @@ export default function FormsPage() {
                 await formService.update(selectedForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
                 qc.invalidateQueries({ queryKey: qk.forms() });
                 backToList();
-                showToast("Forma ažurirana!", true);
+                showToast("Forma aÅ¾urirana!", true);
               }}
               onCancel={backToList}
             />
@@ -135,7 +135,7 @@ export default function FormsPage() {
           </div>
         )}
 
-        {/* List of forms – only visible when not in edit mode */}
+        {/* List of forms â€“ only visible when not in edit mode */}
         {view === "list" && (
           <FormList
             forms={forms}
@@ -160,7 +160,7 @@ export default function FormsPage() {
                 );
                 showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
               } catch {
-                showToast("Greška", false);
+                showToast("GreÅ¡ka", false);
               }
             }}
             onDeleteForm={async (id) => {
@@ -169,7 +169,7 @@ export default function FormsPage() {
                 qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
                 showToast("Forma obrisana", true);
               } catch {
-                showToast("Greška pri brisanju", false);
+                showToast("GreÅ¡ka pri brisanju", false);
               }
             }}
           />

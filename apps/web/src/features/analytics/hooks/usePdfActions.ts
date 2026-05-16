@@ -20,7 +20,7 @@ export function usePdfActions() {
     try {
       await exportStats(statsRaw, matrixRaw, selectedSubject);
     } catch {
-      showToast("Greöka pri generisanju PDF-a", false);
+      showToast("Gre≈°ka pri generisanju PDF-a", false);
     } finally {
       setExporting(false);
     }
@@ -61,7 +61,7 @@ export function usePdfActions() {
         }, 15000);
       };
     } catch {
-      showToast("Greöka pri generisanju PDF-a za ötampanje", false);
+      showToast("Gre≈°ka pri generisanju PDF-a za ≈°tampanje", false);
       setPrinting(false);
       if (url) URL.revokeObjectURL(url);
       if (iframe && document.body.contains(iframe)) document.body.removeChild(iframe);

@@ -25,7 +25,7 @@ export function CTA() {
             <span className="text-primary-300">evidenciju?</span>
           </h2>
           <p className="font-mono text-xs text-txt-3 max-w-110 mx-auto mb-8 leading-[1.7]">
-            Pridruûite se vec stotinama korisnika koji su pojednostavili evidenciju prisustva i bodova.
+            Pridru≈æite se vec stotinama korisnika koji su pojednostavili evidenciju prisustva i bodova.
           </p>
           {!isLoading && (
             isAuthenticated ? (

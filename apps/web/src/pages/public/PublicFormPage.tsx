@@ -86,7 +86,7 @@ export default function PublicFormPage() {
       await formService.submitPublic(token, answers);
       setSubmitted(true);
     } catch {
-      setSubmitError("Greška pri slanju odgovora. Pokušajte ponovo.");
+      setSubmitError("GreÅ¡ka pri slanju odgovora. PokuÅ¡ajte ponovo.");
     } finally {
       setSubmitting(false);
     }
@@ -161,7 +161,7 @@ export default function PublicFormPage() {
           <Icon.Check size={64} className="text-emerald-500" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 mb-2">Hvala!</h1>
-        <p className="text-gray-400 text-sm">Vaš odgovor je uspešno poslat.</p>
+        <p className="text-gray-400 text-sm">VaÅ¡ odgovor je uspeÅ¡no poslat.</p>
       </div>
     </div>
   );
@@ -185,7 +185,7 @@ export default function PublicFormPage() {
                 <Icon.LogoMark size={32} className="text-white" />
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz · Forme</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz Â· Forme</p>
               </div>
             </div>
             <h1 className="text-xl font-bold text-gray-900">{form!.title}</h1>
@@ -208,7 +208,7 @@ export default function PublicFormPage() {
             {q.type === "text" && (
               <input
                 className="input-field w-full"
-                placeholder="Vaš odgovor..."
+                placeholder="VaÅ¡ odgovor..."
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -218,7 +218,7 @@ export default function PublicFormPage() {
               <textarea
                 className="input-field w-full resize-none"
                 rows={3}
-                placeholder="Vaš odgovor..."
+                placeholder="VaÅ¡ odgovor..."
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -240,7 +240,7 @@ export default function PublicFormPage() {
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               >
-                <option value="">— Izaberite opciju —</option>
+                <option value="">â€” Izaberite opciju â€”</option>
                 {q.options.map((opt, i) => (
                   <option key={i} value={opt}>{opt}</option>
                 ))}
@@ -270,11 +270,11 @@ export default function PublicFormPage() {
           onClick={handleSubmit}
           icon={<Icon.Check size={15} />}
         >
-          {submitting ? "Slanje..." : "Pošalji odgovore"}
+          {submitting ? "Slanje..." : "PoÅ¡alji odgovore"}
         </Button>
 
         <p className="text-center text-xs text-primary-700 italic pb-6">
-          Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
+          Tapiz Â· Tapiz Labs &copy; {new Date().getFullYear()} Â· Sva prava zadrÅ¾ana.
         </p>
       </div>
     </div>

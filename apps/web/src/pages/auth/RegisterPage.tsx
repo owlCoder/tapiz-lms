@@ -59,7 +59,7 @@ export default function RegisterPage() {
       setSuccess(true); setTimeout(() => navigate("/login"), 2800);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Greška pri registraciji"); setLoading(false);
+      setError(ax.response?.data?.message ?? "GreÅ¡ka pri registraciji"); setLoading(false);
     }
   };
 
@@ -88,10 +88,10 @@ export default function RegisterPage() {
         </div>
         <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 8 }}>// NALOG KREIRAN</div>
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 8px", color: "var(--color-txt-1)" }}>
-          Dobrodošli!
+          DobrodoÅ¡li!
         </h2>
         <p style={{ fontSize: 13, color: "var(--color-txt-2)", marginBottom: 24 }}>
-          Uspešno ste se registrovali. Za trenutak cete biti preusmereni na prijavu.
+          UspeÅ¡no ste se registrovali. Za trenutak cete biti preusmereni na prijavu.
         </p>
         <div style={{ height: 2, background: "var(--color-ink-400)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "var(--color-primary-300)", animation: "progress-fill 2.8s linear both" }} />
@@ -120,12 +120,12 @@ export default function RegisterPage() {
                     Tapiz
                   </div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
-                    RELEASE · v{APP_VERSION}
+                    RELEASE Â· v{APP_VERSION}
                   </div>
                 </div>
               </div>
 
-        {/* Center — step wizard */}
+        {/* Center â€” step wizard */}
         <div
           className="flex flex-1 flex-col justify-center px-10 pb-6"
           style={{
@@ -134,7 +134,7 @@ export default function RegisterPage() {
           }}
         >
           <div className="kicker mb-5 text-primary-300">
-          // NEW ACCOUNT · {step + 1} OD {STEPS.length}
+          // NEW ACCOUNT Â· {step + 1} OD {STEPS.length}
           </div>
 
           <h1
@@ -222,7 +222,7 @@ export default function RegisterPage() {
             className="text-[10px] tracking-[0.15em] text-txt-4"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            © 2026 TAPIZ LABS
+            Â© 2026 TAPIZ LABS
           </span>
 
           <Link
@@ -309,7 +309,7 @@ export default function RegisterPage() {
               >
                 {step === 0 && "Podaci o studiranju"}
                 {step === 1 && "Licni podaci"}
-                {step === 2 && "Zaštita naloga"}
+                {step === 2 && "ZaÅ¡tita naloga"}
               </h1>
 
               <p
@@ -317,11 +317,11 @@ export default function RegisterPage() {
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 {step === 0 &&
-                  "Unesite vaš smer, broj i godinu indeksa"}
+                  "Unesite vaÅ¡ smer, broj i godinu indeksa"}
                 {step === 1 &&
                   "Ime, prezime i UNS email adresa"}
                 {step === 2 &&
-                  "Izaberite jaku lozinku za vaš nalog"}
+                  "Izaberite jaku lozinku za vaÅ¡ nalog"}
               </p>
             </div>
 
@@ -427,8 +427,8 @@ export default function RegisterPage() {
           className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          <span>FORM_ID · REGISTRACIJA</span>
-          <span>ENCRYPTED · TLS 1.3</span>
+          <span>FORM_ID Â· REGISTRACIJA</span>
+          <span>ENCRYPTED Â· TLS 1.3</span>
         </div>
       </div>
     </div>

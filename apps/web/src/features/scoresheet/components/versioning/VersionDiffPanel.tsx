@@ -143,7 +143,7 @@ export function VersionDiffModal({
                 <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
                   <div className="w-10 h-10 flex items-center justify-center text-xl" style={{ background: "rgba(77,214,163,0.15)", border: "1px solid rgba(77,214,163,0.3)", color: "var(--color-good)" }}>?</div>
                   <p className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>Nema razlika</p>
-                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Obe verzije imaju identican sadrûaj</p>
+                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Obe verzije imaju identican sadr≈æaj</p>
                 </div>
               ) : (
                 <>

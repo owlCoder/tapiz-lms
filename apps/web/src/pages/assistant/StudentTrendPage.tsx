@@ -1,4 +1,4 @@
-// Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
+// Istorijski trend po studentu â€” prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -111,7 +111,7 @@ export default function StudentTrendPage() {
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
-              Detaljan pregled prisustva i napretka po studentu — sedmicna aktivnost, poeni po predmetima i istorija
+              Detaljan pregled prisustva i napretka po studentu â€” sedmicna aktivnost, poeni po predmetima i istorija
               pohadanja tokom semestra. Odaberite studenta na levoj strani.
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function StudentTrendPage() {
                 </div>
 
                 <div className="p-4 space-y-3">
-                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretražite</div>
+                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretraÅ¾ite</div>
 
                   <div className="space-y-2">
                     <div className="relative">
@@ -148,7 +148,7 @@ export default function StudentTrendPage() {
                         <button
                           onClick={resetFilters}
                           className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2"
-                          title="Obriši pretragu"
+                          title="ObriÅ¡i pretragu"
                         >
                           <X size={13} />
                         </button>

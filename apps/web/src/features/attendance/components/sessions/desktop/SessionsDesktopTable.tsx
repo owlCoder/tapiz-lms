@@ -90,7 +90,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                   <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "nowrap" }}>
                     <button
                       onClick={() => onOpen(s)}
-                      title="Prikaûi listu studenata i njihovo prisustvo na ovom terminu"
+                      title="Prika≈æi listu studenata i njihovo prisustvo na ovom terminu"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -115,7 +115,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                     <button
                       onClick={() => onDelete(s.id)}
                       disabled={deletingId === s.id}
-                      title="Obriöi termin i sva prisustva vezana za njega ó akcija je nepovratna"
+                      title="Obri≈°i termin i sva prisustva vezana za njega ‚Äî akcija je nepovratna"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",

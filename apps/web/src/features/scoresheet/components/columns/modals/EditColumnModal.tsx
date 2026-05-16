@@ -104,7 +104,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             Potvrdi
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaûi
+            Otka≈æi
           </Button>
         </div>
       </div>

@@ -18,7 +18,7 @@ export default function QRPage() {
   const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
-  const [sessionType, setSessionType]     = useState<SessionType>("Racunarske veûbe");
+  const [sessionType, setSessionType]     = useState<SessionType>("Raƒçunarske ve≈æbe");
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
 
@@ -44,7 +44,7 @@ export default function QRPage() {
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      setError(err.response?.data?.message ?? "Greöka pri kreiranju QR koda");
+      setError(err.response?.data?.message ?? "Gre≈°ka pri kreiranju QR koda");
     } finally { setLoading(false); }
   };
 
@@ -76,14 +76,14 @@ export default function QRPage() {
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title="Kreiranje QR koda"
-          subtitle={`QR kod vaûi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta ∑ Token se periodicno menja`}
+          subtitle={`QR kod va≈æi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta ¬∑ Token se periodicno menja`}
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Generiöite QR kod za odredeni termin ó studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
-            automatski menja radi bezbednosti i vaûi ograniceno vreme.
+            Generi≈°ite QR kod za odredeni termin ‚Äî studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
+            automatski menja radi bezbednosti i va≈æi ograniceno vreme.
           </p>
         </div>
 

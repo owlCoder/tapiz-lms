@@ -1,4 +1,4 @@
-// Komparacija izmedu dva predmeta — prisustvo, at-risk studenti, trendovi.
+// Komparacija izmedu dva predmeta â€” prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";

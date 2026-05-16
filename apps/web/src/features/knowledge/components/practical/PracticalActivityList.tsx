@@ -12,7 +12,7 @@ import type { PracticalActivityDetailDto, PracticalActivitySummaryDto } from "..
 const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaci", "projekat", "ostalo"];
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "â€”";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -317,7 +317,7 @@ export function PracticalActivityList({ subjectId }: Props) {
         <ConfirmDialog
           title="Obrisati aktivnost?"
           description={`"${confirmDelete.title}" ce biti trajno obrisana.`}
-          confirmLabel="Obriši"
+          confirmLabel="ObriÅ¡i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -351,7 +351,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
                     <span>{a.submissionCount} predaja</span>
                     <span>{a.attachmentCount} fajlova zadatka</span>
-                    <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
+                    <span>Upload: {formatDate(a.uploadsOpenAt)} â€” {formatDate(a.uploadsCloseAt)}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -375,7 +375,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(a)}
-                    title="Obriši"
+                    title="ObriÅ¡i"
                   />
                 </div>
               </div>

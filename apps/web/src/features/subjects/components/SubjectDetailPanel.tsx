@@ -89,7 +89,7 @@ export function SubjectDetailPanel({
       return (
         <div className="hidden md:block space-y-3 sm:space-y-4">
           <GhostTabs />
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za viÅ¡e detalja" />
         </div>
       );
     }
@@ -112,7 +112,7 @@ export function SubjectDetailPanel({
     return (
       <div className="hidden md:block space-y-3 sm:space-y-4">
         <GhostTabs />
-        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
+        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za viÅ¡e detalja" />
       </div>
     );
   }

@@ -61,7 +61,7 @@ export function AssistantPanel({
         onShowToast(
           err.message === "NOT_FOUND"
             ? "Asistent sa tim emailom nije pronaden"
-            : "Greška pri dodavanju",
+            : "GreÅ¡ka pri dodavanju",
           false
         );
       },
@@ -87,7 +87,7 @@ export function AssistantPanel({
         onShowToast(
           err.message === "NOT_FOUND"
             ? "Asistent sa tim emailom nije pronaden"
-            : "Greška pri dodavanju",
+            : "GreÅ¡ka pri dodavanju",
           false
         );
       },
@@ -97,7 +97,7 @@ export function AssistantPanel({
   const handleRemove = (assistantId: number) => {
     removeMutation.mutate(assistantId, {
       onSuccess: () => onShowToast("Asistent uklonjen", true),
-      onError: () => onShowToast("Greška pri uklanjanju", false),
+      onError: () => onShowToast("GreÅ¡ka pri uklanjanju", false),
     });
   };
 
@@ -196,7 +196,7 @@ export function AssistantPanel({
                 if (e.key === "Enter") handleAdd();
                 if (e.key === "Escape") setIsOpen(false);
               }}
-              placeholder="Pretraži po imenu ili email-u..."
+              placeholder="PretraÅ¾i po imenu ili email-u..."
               className="w-full input-field pr-8"
               autoComplete="off"
             />

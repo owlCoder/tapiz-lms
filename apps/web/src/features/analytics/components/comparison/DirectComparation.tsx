@@ -37,16 +37,16 @@ export function DirectComparison({
   totalAbsencesA,
   totalAbsencesB,
 }: DirectComparisonProps) {
-  const shortNameA = nameA.length > 15 ? nameA.slice(0, 15) + "…" : nameA;
-  const shortNameB = nameB.length > 15 ? nameB.slice(0, 15) + "…" : nameB;
+  const shortNameA = nameA.length > 15 ? nameA.slice(0, 15) + "â€¦" : nameA;
+  const shortNameB = nameB.length > 15 ? nameB.slice(0, 15) + "â€¦" : nameB;
 
   const getComparisonLabels = (valA: number, valB: number, higherIsBetter: boolean) => {
     if (valA === valB) return { labelA: "", labelB: "" };
     const aIsBetter = higherIsBetter ? valA > valB : valA < valB;
     if (aIsBetter) {
-      return { labelA: higherIsBetter ? "Više" : "Manje", labelB: higherIsBetter ? "Manje" : "Više" };
+      return { labelA: higherIsBetter ? "ViÅ¡e" : "Manje", labelB: higherIsBetter ? "Manje" : "ViÅ¡e" };
     } else {
-      return { labelA: higherIsBetter ? "Manje" : "Više", labelB: higherIsBetter ? "Više" : "Manje" };
+      return { labelA: higherIsBetter ? "Manje" : "ViÅ¡e", labelB: higherIsBetter ? "ViÅ¡e" : "Manje" };
     }
   };
 
@@ -71,7 +71,7 @@ export function DirectComparison({
     },
     {
       key: "sessions",
-      label: "Održanih termina",
+      label: "OdrÅ¾anih termina",
       unit: "",
       valueA: sessionsA,
       valueB: sessionsB,
@@ -156,7 +156,7 @@ export function DirectComparison({
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelA && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === "Više" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === "ViÅ¡e" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelA}
                       </span>
                     )}
@@ -178,7 +178,7 @@ export function DirectComparison({
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelB && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === "Više" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === "ViÅ¡e" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelB}
                       </span>
                     )}

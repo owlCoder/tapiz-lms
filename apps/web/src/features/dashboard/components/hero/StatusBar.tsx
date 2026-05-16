@@ -20,9 +20,9 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
   const dbOk = health?.database.status === "connected";
 
   const pills = [
-    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "—" },
-    { label: "API", value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
-    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
+    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "â€”" },
+    { label: "API", value: health ? `v${health.version} Â· ${health.database.latency_ms ?? "â€”"}ms` : "â€”" },
+    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "â€”") : "â€”" },
     { label: "INFRASTRUKTURA", value: "? Operativno", cls: ok ? "text-good" : "text-warn" },
   ];
 

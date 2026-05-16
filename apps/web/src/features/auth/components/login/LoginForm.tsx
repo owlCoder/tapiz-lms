@@ -28,8 +28,8 @@ export default function LoginForm({
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodoöli nazad</h1>
-        <p className="text-gray-400 mt-1 text-sm">Unesite vaöe podatke za prijavu</p>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodo≈°li nazad</h1>
+        <p className="text-gray-400 mt-1 text-sm">Unesite va≈°e podatke za prijavu</p>
       </div>
 
       {import.meta.env.VITE_DEV_ENV === "true" && (
@@ -39,12 +39,12 @@ export default function LoginForm({
         >
           <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
           <div>
-            <p className="font-semibold">Testno okruûenje</p>
+            <p className="font-semibold">Testno okru≈æenje</p>
             <p className="text-primary-700 text-xs mt-0.5">
-              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne uticu na produkciono okruûenje.
+              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne uticu na produkciono okru≈æenje.
             </p>
             <p className="text-primary-700 text-xs mt-2">
-              Ako ste ovde greökom, predite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
+              Ako ste ovde gre≈°kom, predite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
             </p>
 
             <br />
@@ -97,7 +97,7 @@ export default function LoginForm({
             <input
               type={showPw ? "text" : "password"}
               className="input-field pl-10 pr-10"
-              placeholder="ïïïïïïïï"
+              placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢"
               value={password}
               onChange={(e) => { setPassword(e.target.value); onErrorClear(); }}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}

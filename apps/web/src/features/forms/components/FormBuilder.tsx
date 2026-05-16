@@ -120,7 +120,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <label className="label">Opis <span className="text-gray-400 font-normal">(opciono)</span></label>
-          <textarea className="input-field resize-none" rows={2} placeholder="Kratko objašnjenje svrhe forme..."
+          <textarea className="input-field resize-none" rows={2} placeholder="Kratko objaÅ¡njenje svrhe forme..."
             value={description} onChange={(e) => setDescription(e.target.value)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">

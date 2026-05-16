@@ -24,7 +24,7 @@ function formatIndex(s: AbsenceStudent) {
 }
 
 function AttendanceBar({ attended, total }: { attended: number; total: number }) {
-  if (total === 0) return <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>—</span>;
+  if (total === 0) return <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>â€”</span>;
   const pct = Math.round((attended / total) * 100);
   const barColor = pct === 0 ? "var(--color-warn)" : pct < 25 ? "rgba(255,180,80,0.9)" : "var(--color-good)";
   return (

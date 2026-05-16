@@ -54,7 +54,7 @@ function AssistantPostRow({
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greöka pri preuzimanju fajla", false);
+      showToast("Gre≈°ka pri preuzimanju fajla", false);
     }
   };
 
@@ -156,7 +156,7 @@ function AssistantPostRow({
           >
             {post.isPublished ? "Nacrt" : "Objavi"}
           </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obriöi</Button>
+          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obri≈°i</Button>
         </div>
       </div>
 
@@ -310,8 +310,8 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       {deleteId != null && (
         <ConfirmDialog
           title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briöe sve priloûene fajlove."
-          confirmLabel="Obriöi"
+          description="Da li ste sigurni? Ova akcija je nepovratna i bri≈°e sve prilo≈æene fajlove."
+          confirmLabel="Obri≈°i"
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
       await authService.confirmPasswordReset(token, newPassword);
       setSuccess(true);
     } catch {
-      setError("Link je istekao ili je neispravan. Zatraûite novi link za resetovanje.");
+      setError("Link je istekao ili je neispravan. Zatra≈æite novi link za resetovanje.");
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
               </div>
               <h2 className="text-xl font-bold text-gray-900">Lozinka promenjena!</h2>
               <p className="text-gray-400 text-sm mt-2">
-                Vaöa lozinka je uspeöno resetovana. Sada se moûete prijaviti sa novom lozinkom.
+                Va≈°a lozinka je uspe≈°no resetovana. Sada se mo≈æete prijaviti sa novom lozinkom.
               </p>
               <Link
                 to="/login"
@@ -76,7 +76,7 @@ export default function ResetPasswordPage() {
                 to="/forgot-password"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
               >
-                Zatraûite novi link <ArrowRight size={14} />
+                Zatra≈æite novi link <ArrowRight size={14} />
               </Link>
             </div>
           ) : (
@@ -86,7 +86,7 @@ export default function ResetPasswordPage() {
                   <ArrowLeft size={14} /> Nazad na prijavu
                 </Link>
                 <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Nova lozinka</h1>
-                <p className="text-gray-400 mt-1 text-sm">Unesite i potvrdite vaöu novu lozinku.</p>
+                <p className="text-gray-400 mt-1 text-sm">Unesite i potvrdite va≈°u novu lozinku.</p>
               </div>
 
               <div className="space-y-4">
@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
                     <input
                       type={showNew ? "text" : "password"}
                       className="input-field pl-10 pr-10"
-                      placeholder="ïïïïïïïï"
+                      placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢"
                       value={newPassword}
                       onChange={(e) => { setNewPassword(e.target.value); setError(""); }}
                       autoComplete="new-password"
@@ -137,7 +137,7 @@ export default function ResetPasswordPage() {
                     <input
                       type={showConfirm ? "text" : "password"}
                       className="input-field pl-10 pr-10"
-                      placeholder="ïïïïïïïï"
+                      placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢"
                       value={confirmPassword}
                       onChange={(e) => { setConfirmPassword(e.target.value); setError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}

@@ -78,8 +78,8 @@ export default function SessionsPage() {
   const handleDeleteConfirm = () => {
     if (!confirmDeleteId) return;
     deleteMutation.mutate(confirmDeleteId, {
-      onSuccess: () => showToast("Termin je uspeöno obrisan", true),
-      onError: () => showToast("Greöka pri brisanju termina", false),
+      onSuccess: () => showToast("Termin je uspe≈°no obrisan", true),
+      onError: () => showToast("Gre≈°ka pri brisanju termina", false),
       onSettled: () => setConfirmDeleteId(null),
     });
   };
@@ -108,7 +108,7 @@ export default function SessionsPage() {
         subjectName,
       );
     } catch {
-      showToast("Greöka pri generisanju PDF-a", false);
+      showToast("Gre≈°ka pri generisanju PDF-a", false);
     }
   };
 
@@ -122,7 +122,7 @@ export default function SessionsPage() {
           description={
             <>Ova akcija ce trajno obrisati termin i{" "}
               <span className="font-semibold text-gray-700">sva evidentirana prisustva</span>{" "}
-              za njega. Radnja se ne moûe poniötiti.</>
+              za njega. Radnja se ne mo≈æe poni≈°titi.</>
           }
           confirmLabel="Brisanje"
           danger
@@ -167,7 +167,7 @@ export default function SessionsPage() {
                   icon={<Refresh size={15} />}
                   className="flex-1 sm:flex-initial"
                 >
-                  Osveûavanje&nbsp;liste
+                  Osve≈æavanje&nbsp;liste
                 </Button>
               </div>
               <SubjectSelector
@@ -184,7 +184,7 @@ export default function SessionsPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Lista svih termina za izabrani predmet sa mogucnoöcu pregleda evidentiranih studenata po terminu, rucnog
+            Lista svih termina za izabrani predmet sa mogucno≈°cu pregleda evidentiranih studenata po terminu, rucnog
             unosa prisustva, brisanja termina i PDF izvoza.
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function SessionsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <TypeFilterBar active={effectiveFilter} available={availableTypes} onChange={handleTypeFilter} />
               <div className="sm:ml-auto sm:w-56 w-full shrink-0">
-                <SearchInput value={pageSearch} onChange={handleSearch} placeholder="Pretraûite termin..." />
+                <SearchInput value={pageSearch} onChange={handleSearch} placeholder="Pretra≈æite termin..." />
               </div>
             </div>
 

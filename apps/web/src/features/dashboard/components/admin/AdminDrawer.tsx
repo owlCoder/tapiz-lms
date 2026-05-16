@@ -75,12 +75,12 @@ function DrawerSystemStatus() {
                   {dbOk ? "PostgreSQL v17.9" : health.database.status}
                 </span>,
                 health.database.latency_ms !== null
-                  ? `${health.database.latency_ms} ms ∑ pool ${health.database.pool.active}/${health.database.pool.total}`
+                  ? `${health.database.latency_ms} ms ¬∑ pool ${health.database.pool.active}/${health.database.pool.total}`
                   : undefined
               )}
               {cell(<Clock size={11} />, "UPTIME",
                 formatUptime(health.uptime),
-                `${health.node.version} ∑ ${health.node.platform}/${health.node.arch}`
+                `${health.node.version} ¬∑ ${health.node.platform}/${health.node.arch}`
               )}
               {cell(<HardDrive size={11} />, "HEAP",
                 <span className={memPct > 85 ? "text-warn" : "text-txt-1"}>
@@ -93,7 +93,7 @@ function DrawerSystemStatus() {
                 <span className={cpuLoad > 2 ? "text-warn" : cpuLoad > 1 ? "text-signal-400" : "text-primary-300"}>
                   {cpuLoad.toFixed(2)} load (1m)
                 </span>,
-                `mem ${sysPct}% ∑ ${health.system.free_memory_mb} MB slobodno`
+                `mem ${sysPct}% ¬∑ ${health.system.free_memory_mb} MB slobodno`
               )}
               {cell(<Server size={11} />, "API",
                 `v${health.version}`,
@@ -137,15 +137,15 @@ function DrawerMaintenance({ userId }: { userId: number }) {
         </div>
         <div>
           <div className={`font-mono text-[9.5px] tracking-[.2em] uppercase mb-1 ${isActive ? "text-warn" : "text-primary-300"}`}>
-            {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM ∑ ODRéAVANJE"}
+            {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM ¬∑ ODR≈ΩAVANJE"}
           </div>
           <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
-            {isActive ? "Sistem je u reûimu odrûavanja" : "Reûim odrûavanja sistema"}
+            {isActive ? "Sistem je u re≈æimu odr≈æavanja" : "Re≈æim odr≈æavanja sistema"}
           </div>
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed mt-1.5">
             {isActive
-              ? "Svi studenti i ostali korisnici vide obaveötenje o nadogradnji."
-              : <>Kada pokrenete reûim, korisnici bice preusmereni na stranicu &bdquo;Sistem u nadogradnji&ldquo;.</>}
+              ? "Svi studenti i ostali korisnici vide obave≈°tenje o nadogradnji."
+              : <>Kada pokrenete re≈æim, korisnici bice preusmereni na stranicu &bdquo;Sistem u nadogradnji&ldquo;.</>}
           </p>
         </div>
       </div>
@@ -159,7 +159,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             </span>
           </div>
           <button onClick={stop} className="btn-danger w-full justify-center gap-2 py-3">
-            <Ban size={15} /> Zaustavite reûim odrûavanja
+            <Ban size={15} /> Zaustavite re≈æim odr≈æavanja
           </button>
         </>
       ) : confirm ? (
@@ -198,7 +198,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             </div>
           </div>
           <button onClick={() => setConfirm(true)} className="btn-primary w-full justify-center gap-2 py-3">
-            <Shield size={15} /> Pokrenite reûim odrûavanja
+            <Shield size={15} /> Pokrenite re≈æim odr≈æavanja
           </button>
         </>
       )}
@@ -227,7 +227,7 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
         <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">ADMINISTRACIJA</div>
-            <div className="font-display text-[19px] font-semibold text-txt-1">Status sistema i odrûavanje</div>
+            <div className="font-display text-[19px] font-semibold text-txt-1">Status sistema i odr≈æavanje</div>
           </div>
           <button
             onClick={onClose}

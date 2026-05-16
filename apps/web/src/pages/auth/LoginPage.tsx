@@ -44,14 +44,14 @@ export default function LoginPage() {
       const axiosErr = err as AxiosError;
       if (axiosErr.response) {
         const status = axiosErr.response.status;
-        if (status === 401) triggerShake("Pogrešno korisnicko ime ili lozinka.");
+        if (status === 401) triggerShake("PogreÅ¡no korisnicko ime ili lozinka.");
         else if (status === 403) triggerShake("Nalog je deaktiviran. Kontaktirajte administratora.");
-        else if (status === 429) triggerShake("Previše pokušaja. Pokušajte kasnije.");
-        else triggerShake("Greška pri prijavi. Pokušajte ponovo.");
+        else if (status === 429) triggerShake("PreviÅ¡e pokuÅ¡aja. PokuÅ¡ajte kasnije.");
+        else triggerShake("GreÅ¡ka pri prijavi. PokuÅ¡ajte ponovo.");
       } else if (axiosErr.request) {
         triggerShake("Server ne odgovara. Proverite internet konekciju.");
       } else {
-        triggerShake("Došlo je do greške. Pokušajte ponovo.");
+        triggerShake("DoÅ¡lo je do greÅ¡ke. PokuÅ¡ajte ponovo.");
       }
       setLoading(false);
     }
@@ -66,7 +66,7 @@ export default function LoginPage() {
       login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(res.data.role === "assistant" ? "/assistant" : "/dashboard", { replace: true });
     } catch {
-      triggerShake("Pogrešan ili istekao kod");
+      triggerShake("PogreÅ¡an ili istekao kod");
       setLoading(false);
     }
   };
