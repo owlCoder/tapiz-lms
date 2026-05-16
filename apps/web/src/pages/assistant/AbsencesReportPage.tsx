@@ -3,7 +3,7 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { AbsencePanel } from "../../components/qr/AbsencePanel";
+import { AbsencePanel } from "../../features/attendance/components/qr/AbsencePanel";
 import { UserMinus, Info } from "../../components/icons";
 import type { Subject } from "../../shared/models/Subject";
 

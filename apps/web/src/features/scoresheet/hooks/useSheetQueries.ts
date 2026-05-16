@@ -1,0 +1,56 @@
+﻿// React Query hooks for score sheets and student score views.
+import { useQuery } from "@tanstack/react-query";
+import { scoreSheetService } from "../services/scoreSheetService";
+import apiClient from "../../services/apiClient";
+import { qk, studentScoreQk } from "../../../hooks/queryKeys";
+
+export function useSheets(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.sheets(subjectId!),
+    queryFn: () => scoreSheetService.list(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+  });
+}
+
+export function useSheet(sheetId: number | null) {
+  return useQuery({
+    queryKey: qk.sheet(sheetId!),
+    queryFn: () => scoreSheetService.get(sheetId!).then((r) => r.data),
+    enabled: sheetId !== null,
+    staleTime: 30 * 1000,
+  });
+}
+
+export interface StudentSubjectWithSheets {
+  subject: { id: number; name: string; code: string; absenceThreshold: number };
+  sheets: { id: number; name: string; academicYear: string }[];
+}
+
+export interface StudentSheetView {
+  sheetId: number;
+  sheetName: string;
+  academicYear: string;
+  subjectName: string;
+  subjectCode: string;
+  columns: { id: number; name: string; type: string; maxPoints: number | null; position: number }[];
+  row: { studentName: string | null; indexNumber: string | null; computedCells: Record<number, string> } | null;
+}
+
+export function useStudentScoreSubjects() {
+  return useQuery({
+    queryKey: studentScoreQk.subjects(),
+    queryFn: () =>
+      apiClient.get<StudentSubjectWithSheets[]>("/score-sheets/student/subjects").then((r) => r.data),
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useStudentSheetView(sheetId: number | null) {
+  return useQuery({
+    queryKey: studentScoreQk.sheet(sheetId!),
+    queryFn: () =>
+      apiClient.get<StudentSheetView>(`/score-sheets/student/sheet/${sheetId}`).then((r) => r.data),
+    enabled: sheetId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}

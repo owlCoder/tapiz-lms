@@ -1,7 +1,7 @@
-// Student page for scanning a QR code to mark attendance via camera.
+﻿// Student page for scanning a QR code to mark attendance via camera.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { attendanceService } from "../../services/attendanceService";
+import { attendanceService } from "../../features/attendance/services/attendanceService";
 import Layout from "../../components/layout/UILayout";
 import { Button } from "../../components/ui/forms/Button";
 import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../components/icons";

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { sessionService } from "../../../services/sessionService";
+﻿import { useState } from "react";
+import { sessionService } from "../../../features/attendance/services/sessionService";
 import { ChevronRight, Alert } from "../../icons";
 
 interface SessionStepProps {

@@ -1,5 +1,5 @@
 ﻿import { useMemo, useState } from "react";
-import type { MyAttendance } from "../../../models/attendance/Attendance";
+import type { MyAttendance } from "../../../shared/models/Attendance";
 import { SessionType } from "../../../constants/SessionTypes";
 import {
   toDateKey,

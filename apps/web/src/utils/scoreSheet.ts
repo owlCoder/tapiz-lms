@@ -1,6 +1,6 @@
-// Sort and formula evaluation helpers for score sheet row processing.
-import { Column } from "../models/sheet/Column";
-import { SheetFull } from "../models/sheet/SheetFull";
+﻿// Sort and formula evaluation helpers for score sheet row processing.
+import { Column } from "../shared/models/Column";
+import { SheetFull } from "../shared/models/SheetFull";
 
 export type SortConfig = {
   colId: number | "studentName" | "indexNumber";

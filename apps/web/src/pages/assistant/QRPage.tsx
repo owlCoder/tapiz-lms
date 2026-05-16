@@ -1,4 +1,4 @@
-// Assistant page that generates and displays a session check-in QR code.
+﻿// Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions, qk } from "../../hooks/useQueries";
@@ -6,12 +6,12 @@ import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Button } from "../../components/ui/forms/Button";
-import { sessionService } from "../../services/sessionService";
+import { sessionService } from "../../features/attendance/services/sessionService";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import { QRGenerateResponse } from "../../models/qr/QRGenerateResponse";
+import { QRGenerateResponse } from "../../shared/models/QRGenerateResponse";
 import { Alert, QrCode, Info } from "../../components/icons";
-import { RollingQRCard } from "../../components/qr/RollingQRCard";
-import { SESSION_TYPES, type SessionType } from "../../models/sessions/Session";
+import { RollingQRCard } from "../../features/attendance/components/qr/RollingQRCard";
+import { SESSION_TYPES, type SessionType } from "../../shared/models/Session";
 
 export default function QRPage() {
   const qc = useQueryClient();

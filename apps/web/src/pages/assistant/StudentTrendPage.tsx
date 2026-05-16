@@ -1,12 +1,12 @@
-// Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
+﻿// Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useStudents, useMySubjects, useSubjectStudents } from "../../hooks/useQueries";
 import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import { User, Book, Search, X, Info } from "../../components/icons";
-import { StudentPicker } from "../../components/student-trend/StudentPicker";
-import { SubjectDataFetcher } from "../../components/student-trend/SubjectAttendanceCard";
+import { StudentPicker } from "../../features/analytics/components/student-trend/StudentPicker";
+import { SubjectDataFetcher } from "../../features/analytics/components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../components/ui/skeleton/StudentsTrendSkeleton";
 
 const PAGE_SIZE = 5;

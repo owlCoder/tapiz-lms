@@ -1,22 +1,22 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/layout/UILayout";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { useWeeklyReport, useMonthlyReport } from "../../hooks/reports/useReportQueries";
+import { useWeeklyReport, useMonthlyReport } from "../../features/analytics/hooks/useReportQueries";
 import { useStudents } from "../../hooks/students/useStudentQueries";
 import { useMySubjects, useInactiveSubjects } from "../../hooks/subjects/useSubjectQueries";
 import { useAssistantProfile } from "../../hooks/profile/useProfileQueries";
 import { useAuth } from "../../hooks/useAuth";
-import { AtRiskCard } from "../../components/dashboard/card/AtRiskCard";
-import { AttendanceChart } from "../../components/dashboard/charts/AttendanceChart";
-import { DashboardKpiCard } from "../../components/dashboard/kpi/KpiCard";
-import { SubjectRow } from "../../components/dashboard/SubjectRow";
-import { SectionHeader } from "../../components/dashboard/SectionHeader";
-import { DashboardHero } from "../../components/dashboard/hero/DashboardHero";
-import { StatusBar } from "../../components/dashboard/hero/StatusBar";
-import { AdminDrawer } from "../../components/dashboard/admin/AdminDrawer";
+import { AtRiskCard } from "../../features/dashboard/components/card/AtRiskCard";
+import { AttendanceChart } from "../../features/dashboard/components/charts/AttendanceChart";
+import { DashboardKpiCard } from "../../features/dashboard/components/kpi/KpiCard";
+import { SubjectRow } from "../../features/dashboard/components/SubjectRow";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { DashboardHero } from "../../features/dashboard/components/hero/DashboardHero";
+import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
+import { AdminDrawer } from "../../features/dashboard/components/admin/AdminDrawer";
 import { Plus, QrCode, FileText, Calendar, Info, Table } from "../../components/icons";
-import type { AtRiskStudent } from "../../types/StatsRow";
+import type { AtRiskStudent } from "../../shared/types/StatsRow";
 import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }

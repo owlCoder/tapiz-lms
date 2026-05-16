@@ -1,23 +1,23 @@
-// Assistant page for building and editing score sheets with columns, formulas, and versioning.
+﻿// Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { Table, Plus, History, Info } from "../../components/icons";
 import Layout from "../../components/layout/UILayout";
-import { SheetActionBar } from "../../components/scoresheet/sheet/SheetActionBar";
-import { SheetContent } from "../../components/scoresheet/sheet/SheetContent";
-import { SheetList } from "../../components/scoresheet/sheet/SheetList";
-import { SheetModalsRenderer } from "../../components/scoresheet/sheet/SheetModalsRenderer";
+import { SheetActionBar } from "../../features/scoresheet/components/sheet/SheetActionBar";
+import { SheetContent } from "../../features/scoresheet/components/sheet/SheetContent";
+import { SheetList } from "../../features/scoresheet/components/sheet/SheetList";
+import { SheetModalsRenderer } from "../../features/scoresheet/components/sheet/SheetModalsRenderer";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { applyFormulas } from "../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../hooks/useQueries";
 import { useCellSaveQueue, useColumnDragDrop } from "../../hooks/useSpreadsheets";
 import { useSheetActions } from "../../hooks/useSheetActions";
-import { SheetFull } from "../../models/sheet/SheetFull";
+import { SheetFull } from "../../shared/models/SheetFull";
 import { Button } from "../../components/ui/forms/Button";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { BaseModal } from "../../components/ui/modals/BaseModal";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../components/ui/skeleton/SheetSkeletons";
-import { VersionHistoryContent } from "../../components/scoresheet/VersionHistoryPanel";
+import { VersionHistoryContent } from "../../features/scoresheet/components/VersionHistoryPanel";
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

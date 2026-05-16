@@ -6,12 +6,12 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { useAttendanceStats, useAttendanceMatrix, useMySubjects } from "../../hooks/useQueries";
 import { Compare, BarChart, Alert, Info, Activity } from "../../components/icons";
 import { calcAvgAttendance, calcAtRiskCount } from "../../utils/comparisonHelpers";
-import { SubjectPicker } from "../../components/comparison/SubjectPicker";
-import { SubjectSummaryCard } from "../../components/comparison/SubjectSummaryCard";
-import { TrendCompareChart, DistCompareChart } from "../../components/comparison/CompareCharts";
-import { AtRiskList } from "../../components/comparison/AtRiskList";
+import { SubjectPicker } from "../../features/analytics/components/comparison/SubjectPicker";
+import { SubjectSummaryCard } from "../../features/analytics/components/comparison/SubjectSummaryCard";
+import { TrendCompareChart, DistCompareChart } from "../../features/analytics/components/comparison/CompareCharts";
+import { AtRiskList } from "../../features/analytics/components/comparison/AtRiskList";
 import type { Subject } from "../../shared/models/Subject";
-import { DirectComparison } from "../../components/comparison/DirectComparation";
+import { DirectComparison } from "../../features/analytics/components/comparison/DirectComparation";
 import { SkeletonSubjectComparationPage } from "../../components/ui/skeleton/SubjectCompareSkeleton";
 
 export default function SubjectComparisonPage() {

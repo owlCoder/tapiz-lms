@@ -1,0 +1,59 @@
+﻿// React Query hooks for attendance records and statistics.
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { attendanceService } from "../services/attendanceService";
+import { qk } from "../../../hooks/queryKeys";
+import type { SortKey, SortDir } from "../../shared/types/StatsRow";
+
+export function useAttendances(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendances(subjectId!),
+    queryFn: () => attendanceService.getAll(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useAttendanceStats(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendanceStats(subjectId!),
+    queryFn: () => attendanceService.getStats(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useAttendanceMatrix(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendanceMatrix(subjectId!),
+    queryFn: () => attendanceService.getMatrix(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useMyAttendance(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendanceMy(subjectId!),
+    queryFn: () => attendanceService.getMy(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
+export function useStudentStatsPaged(
+  subjectId: number | null,
+  page: number,
+  limit: number,
+  search: string | undefined,
+  sortKey: SortKey,
+  sortDir: SortDir,
+  absenceThreshold: number,
+) {
+  return useQuery({
+    queryKey: qk.attendanceStudentStats(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold),
+    queryFn: () => attendanceService.getStudentStatsPaged(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
+  });
+}

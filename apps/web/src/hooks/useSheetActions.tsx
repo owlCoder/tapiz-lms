@@ -1,11 +1,11 @@
-// Hook encapsulating all data-mutation actions for the score-sheets page.
+﻿// Hook encapsulating all data-mutation actions for the score-sheets page.
 import { useCallback, useState, ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Trash } from "../components/icons"; 
-import { Column } from "../models/sheet/Column";
-import { SheetFull } from "../models/sheet/SheetFull";
-import { SheetSummary } from "../models/sheet/SheetSummary";
-import { scoreSheetService } from "../services/scoreSheetService";
+import { Column } from "../shared/models/Column";
+import { SheetFull } from "../shared/models/SheetFull";
+import { SheetSummary } from "../shared/models/SheetSummary";
+import { scoreSheetService } from "../features/scoresheet/services/scoreSheetService";
 import { applyFormulas, exportScoreSheetPdf } from "../utils/scoreSheet";
 import { qk } from "./queryKeys";
 import { useToast } from "./useToast";

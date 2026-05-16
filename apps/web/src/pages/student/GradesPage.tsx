@@ -1,4 +1,4 @@
-// Student page listing score sheets grouped by subject with per-column scores.
+﻿// Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -6,7 +6,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { Table, Info } from "../../components/icons";
 import { useStudentScoreSubjects } from "../../hooks/useQueries";
-import { SubjectSection } from "../../components/grades/SubjectSection";
+import { SubjectSection } from "../../features/grades/components/SubjectSection";
 
 export default function GradesPage() {
   const { data: subjectGroups = [], isLoading } = useStudentScoreSubjects();

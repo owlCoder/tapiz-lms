@@ -1,6 +1,6 @@
 ﻿// Right panel — shows session cards for the selected calendar day.
 import { Calendar } from "../../../components/icons";
-import { TypeBadge } from "../../../components/sessions/TypeBadge";
+import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { MinimalSession } from "./SessionCalendar";
 

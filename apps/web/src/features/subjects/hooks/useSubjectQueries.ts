@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tansta
 import { SubjectAssistant, subjectService } from "../services/subjectService";
 import { qk } from "../queryKeys";
 import type { Subject } from "../../../shared/models/Subject";
-import { AvailableStudentFilters } from "../../types/studentFilters";
+import { AvailableStudentFilters } from "../../../shared/types/studentFilters";
 
 export function useMySubjects() {
   return useQuery({

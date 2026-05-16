@@ -1,4 +1,4 @@
-// LocalStorage-backed version snapshot storage for score sheets.
+﻿// LocalStorage-backed version snapshot storage for score sheets.
 // Versions are created automatically; manual save/delete is not exposed.
 const LS_KEY = (sheetId: number) => `sheet_versions_${sheetId}`;
 const MAX_VERSIONS = 30;
@@ -9,7 +9,7 @@ interface LocalVersion {
   label: string;
   createdAt: string;
   createdByName: string;
-  snapshot: import("../models/sheet/SheetFull").SheetFull;
+  snapshot: import("../shared/models/SheetFull").SheetFull;
 }
 
 export const localVersionStorage = {
@@ -19,7 +19,7 @@ export const localVersionStorage = {
     } catch { return []; }
   },
 
-  save: (sheetId: number, label: string, snapshot: import("../models/sheet/SheetFull").SheetFull): import("../models/sheet/SheetVersion").SheetVersionSummary => {
+  save: (sheetId: number, label: string, snapshot: import("../shared/models/SheetFull").SheetFull): import("../shared/models/SheetVersion").SheetVersionSummary => {
     const existing = localVersionStorage.getAll(sheetId);
     const newVersion: LocalVersion = {
       id: Date.now(),
@@ -33,7 +33,7 @@ export const localVersionStorage = {
     const updated = [newVersion, ...existing].slice(0, MAX_VERSIONS);
     localStorage.setItem(LS_KEY(sheetId), JSON.stringify(updated));
 
-    const summary: import("../models/sheet/SheetVersion").SheetVersionSummary = {
+    const summary: import("../shared/models/SheetVersion").SheetVersionSummary = {
       id: newVersion.id,
       sheetId: newVersion.sheetId,
       label: newVersion.label,
@@ -43,7 +43,7 @@ export const localVersionStorage = {
     return summary;
   },
 
-  list: (sheetId: number): import("../models/sheet/SheetVersion").SheetVersionSummary[] => {
+  list: (sheetId: number): import("../shared/models/SheetVersion").SheetVersionSummary[] => {
     return localVersionStorage.getAll(sheetId).map((v) => ({
       id: v.id,
       sheetId: v.sheetId,
@@ -53,7 +53,7 @@ export const localVersionStorage = {
     }));
   },
 
-  getSnapshot: (sheetId: number, versionId: number): import("../models/sheet/SheetFull").SheetFull => {
+  getSnapshot: (sheetId: number, versionId: number): import("../shared/models/SheetFull").SheetFull => {
     const v = localVersionStorage.getAll(sheetId).find(x => x.id === versionId);
     if (!v) throw new Error("Verzija nije pronađena");
     return v.snapshot;

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { usePdfExport } from "./usePdfExport";
 import { useToast } from "./useToast";
-import type { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
+import type { AttendanceStats, AttendanceMatrix } from "../shared/models/AttendanceStats";
 import type { Subject } from "../shared/models/Subject";
 
 export function usePdfActions() {

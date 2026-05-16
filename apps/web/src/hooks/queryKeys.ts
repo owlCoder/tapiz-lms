@@ -1,4 +1,4 @@
-import { AvailableStudentFilters } from "../types/studentFilters";
+﻿import { AvailableStudentFilters } from "../shared/types/studentFilters";
 
 // Centralised React Query key factory for all data domains.
 export const qk = {

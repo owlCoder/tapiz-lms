@@ -1,6 +1,6 @@
-import { SheetFull } from "../models/sheet/SheetFull";
+﻿import { SheetFull } from "../shared/models/SheetFull";
 import { UnifiedChange } from "../types/DiffChangeTypes";
-import { TableDiffRow } from "../types/tableDiffRole";
+import { TableDiffRow } from "../shared/types/tableDiffRole";
 
 export function computeTableDiff(older: SheetFull, newer: SheetFull): {
   columns: Array<{ id: number; name: string; status: "unchanged" | "added" | "removed" | "renamed"; oldName?: string }>;

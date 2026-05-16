@@ -7,7 +7,7 @@ import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar } from "../../components/icons";
 import { MinimalSession, SessionCalendar } from "../../features/calendar/components/SessionCalendar";
 import { useMyAttendance } from "../../hooks/useQueries";
-import type { MyAttendance } from "../../models/attendance/Attendance";
+import type { MyAttendance } from "../../shared/models/Attendance";
 import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 export default function StudentCalendarPage() {

@@ -5,7 +5,7 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { SessionCalendar } from "../../features/calendar/components/SessionCalendar";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar, Info } from "../../components/icons";
-import { sessionService } from "../../services/sessionService";
+import { sessionService } from "../../features/attendance/services/sessionService";
 import { subjectService } from "../../features/subjects/services/subjectService";
 import { SkeletonCalendarPage } from "../../components/ui/skeleton/CalendarSkeleton";
 

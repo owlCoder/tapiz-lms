@@ -1,9 +1,9 @@
-// Hooks for cell-save queuing and column drag-and-drop in score sheets.
+﻿// Hooks for cell-save queuing and column drag-and-drop in score sheets.
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, useRef, useCallback } from "react";
 import { applyFormulas } from "../utils/scoreSheet";
-import { SheetFull } from "../models/sheet/SheetFull";
-import { scoreSheetService } from "../services/scoreSheetService";
+import { SheetFull } from "../shared/models/SheetFull";
+import { scoreSheetService } from "../features/scoresheet/services/scoreSheetService";
 import { qk } from "./useQueries";
 import { useAutoVersion } from "./useAutoVersion";
 

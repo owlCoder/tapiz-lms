@@ -1,9 +1,9 @@
 ﻿// Hook that builds PDF blobs from attendance stats and triggers downloads.
 import { useCallback } from "react";
-import type { Attendance } from "../models/attendance/Attendance";
-import { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
+import type { Attendance } from "../shared/models/Attendance";
+import { AttendanceStats, AttendanceMatrix } from "../shared/models/AttendanceStats";
 import { Subject } from "../shared/models/Subject";
-import { SessionExportRow } from "../models/sessions/SessionExportRow";
+import { SessionExportRow } from "../shared/models/SessionExportRow";
 
 const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "";
 

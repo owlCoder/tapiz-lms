@@ -1,7 +1,7 @@
-// Assistant page for periodic attendance reports across all subjects.
+﻿// Assistant page for periodic attendance reports across all subjects.
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { ReportsTab } from "../../components/report/ReportsTab";
+import { ReportsTab } from "../../features/analytics/components/report/ReportsTab";
 import { FileText, Info } from "../../components/icons";
 
 export default function ReportsPage() {

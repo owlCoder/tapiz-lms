@@ -1,5 +1,5 @@
-// Shared date / time utilities.
-import { Session } from "../models/sessions/Session";
+﻿// Shared date / time utilities.
+import { Session } from "../shared/models/Session";
 
 // ── Formatting ────────────────────────────────────────────────────────────────
 

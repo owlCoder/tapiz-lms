@@ -1,4 +1,4 @@
-import type { Row } from "../../../types/StatsRow";
+﻿import type { Row } from "../../../shared/types/StatsRow";
 
 const BASE =
   "inline-flex items-center px-2 py-0.5 border font-mono text-[9px] tracking-[0.15em] uppercase font-medium";

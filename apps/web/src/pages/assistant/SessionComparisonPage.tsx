@@ -1,19 +1,19 @@
-import { useState, useMemo } from "react";
+﻿import { useState, useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { KpiCard } from "../../components/analytics/cards/KpiCard";
-import { useSessions } from "../../hooks/sessions/useSessionQueries";
+import { KpiCard } from "../../features/analytics/components/cards/KpiCard";
+import { useSessions } from "../../features/attendance/hooks/useSessionQueries";
 import { useAttendanceMatrix } from "../../hooks/attendance/useAttendanceQueries";
 import { Compare, Info } from "../../components/icons";
 import { NoStudentsState } from "../../components/shared/NoStudentsState";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { Tooltip } from "../../components/ui/Tooltip";
-import { SessionPicker } from "../../components/comparison/SessionPicker";
-import { ComparisonResultSkeleton } from "../../components/comparison/ComparisonResultSkeleton";
-import { ComparisonStudentRow } from "../../components/comparison/ComparisonStudentRow";
-import { AttendanceMatrixRow } from "../../models/attendance/AttendanceStats";
+import { SessionPicker } from "../../features/analytics/components/comparison/SessionPicker";
+import { ComparisonResultSkeleton } from "../../features/analytics/components/comparison/ComparisonResultSkeleton";
+import { ComparisonStudentRow } from "../../features/analytics/components/comparison/ComparisonStudentRow";
+import { AttendanceMatrixRow } from "../../shared/models/AttendanceStats";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 

@@ -1,5 +1,5 @@
-// API calls for weekly and monthly attendance report data.
-import { ReportResponse } from "../models/reports/ReportResponse";
+﻿// API calls for weekly and monthly attendance report data.
+import { ReportResponse } from "../shared/models/ReportResponse";
 import apiClient from "./apiClient";
 
 export const reportService = {

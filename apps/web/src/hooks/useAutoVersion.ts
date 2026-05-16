@@ -1,8 +1,8 @@
-// Auto-creates a version snapshot of the sheet after changes,
+﻿// Auto-creates a version snapshot of the sheet after changes,
 // grouping all edits within a 5-minute window into one version.
 import { useRef, useCallback } from "react";
-import { SheetFull } from "../models/sheet/SheetFull";
-import { sheetVersionService } from "../services/scoresheetVersionService";
+import { SheetFull } from "../shared/models/SheetFull";
+import { sheetVersionService } from "../features/scoresheet/services/scoresheetVersionService";
 
 const DEBOUNCE_MS = 5 * 60 * 1000; // 5 minutes
 

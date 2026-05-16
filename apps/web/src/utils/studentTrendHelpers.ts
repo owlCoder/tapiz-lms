@@ -1,6 +1,6 @@
-// Helpers for student trend page.
-import type { AttendanceMatrix } from "../models/attendance/AttendanceStats";
-import type { Session } from "../models/sessions/Session";
+﻿// Helpers for student trend page.
+import type { AttendanceMatrix } from "../shared/models/AttendanceStats";
+import type { Session } from "../shared/models/Session";
 
 type MatrixRow = AttendanceMatrix["rows"][number];
 

@@ -2,7 +2,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../hooks/queryKeys";
 import { quizService, bankService } from "../../services/knowledgeService";
-import { scoreSheetService } from "../../../../services/scoreSheetService";
+import { scoreSheetService } from "../../../../features/scoresheet/services/scoreSheetService";
 import { Button } from "../../../../components/ui/forms/Button";
 import { Checkbox } from "../../../../components/ui/forms/Checkbox";
 import { RadioButton } from "../../../../components/ui/forms/RadioButton";

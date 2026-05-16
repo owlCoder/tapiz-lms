@@ -1,5 +1,5 @@
 ﻿// Domain utilities for computing attendance streaks, stats, and chart datasets.
-import type { MyAttendance } from "../models/attendance/Attendance";
+import type { MyAttendance } from "../shared/models/Attendance";
 import { getPrimary, getCssVar } from "./theme";
 import type { Subject } from "../shared/models/Subject";
 

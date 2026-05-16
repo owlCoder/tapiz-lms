@@ -8,13 +8,13 @@ import {
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { RadialProgress } from "../../components/attendance/RadialProgress";
+import { RadialProgress } from "../../features/attendance/components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../shared/models/Subject";
 import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
 import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../components/icons";
-import { TypeBadge } from "../../components/sessions/TypeBadge";
+import { TypeBadge } from "../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
@@ -24,7 +24,7 @@ import { PostList } from "../../features/posts/components/PostList";
 import { StudentMaterialView } from "../../features/materials/components/StudentMaterialView";
 import { StudentQuizView } from "../../features/knowledge/components/theoretical/StudentQuizView";
 import { StudentPracticalView } from "../../features/knowledge/components/practical/StudentPracticalView";
-import type { MyAttendance } from "../../models/attendance/Attendance";
+import type { MyAttendance } from "../../shared/models/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
