@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { BaseModal } from "../../ui/modals/BaseModal";
 import { Spinner } from "../../ui/feedback/Spinner";
 import * as Icon from "../../icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
@@ -65,12 +64,61 @@ export function QuestionBankList({ subjectId }: Props) {
         <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
           Banke pitanja ({banks.length})
         </h3>
-        <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
-          Nova banka
-        </Button>
+        {!showCreate && (
+          <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
+            Nova banka
+          </Button>
+        )}
       </div>
 
-      {banks.length === 0 ? (
+      {showCreate && (
+        <div
+          className="p-4 space-y-3"
+          style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
+        >
+          <div className="flex items-center gap-3 mb-1">
+            <div
+              className="flex items-center justify-center w-8 h-8 shrink-0"
+              style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+            >
+              <Icon.Book size={14} style={{ color: "var(--color-primary-300)" }} />
+            </div>
+            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Nova banka pitanja</p>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Naziv</label>
+            <input
+              autoFocus
+              value={newName}
+              onChange={e => setNewName(e.target.value)}
+              className="w-full px-3 py-2 text-sm outline-none"
+              style={{
+                background: "var(--color-ink-400)",
+                border: "1px solid var(--color-border-hi)",
+                color: "var(--color-txt-1)",
+              }}
+              placeholder="npr. Banka pitanja za kol. 1"
+              onKeyDown={e => e.key === "Enter" && newName.trim() && createMutation.mutate()}
+            />
+          </div>
+          <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+            <Button
+              icon={<Icon.Check size={13} />}
+              size="sm"
+              disabled={!newName.trim()}
+              loading={createMutation.isPending}
+              onClick={() => createMutation.mutate()}
+            >
+              Kreiraj banku
+            </Button>
+            <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={() => { setShowCreate(false); setNewName(""); }}>
+              Odustani
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {banks.length === 0 && !showCreate ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.Book size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema banki pitanja.</p>
@@ -117,37 +165,6 @@ export function QuestionBankList({ subjectId }: Props) {
           ))}
         </div>
       )}
-
-      <BaseModal isOpen={showCreate} onClose={() => setShowCreate(false)} title="Nova banka pitanja" xShown>
-        <div className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Naziv</label>
-            <input
-              autoFocus
-              value={newName}
-              onChange={e => setNewName(e.target.value)}
-              className="w-full px-3 py-2 text-sm outline-none"
-              style={{
-                background: "var(--color-ink-400)",
-                border: "1px solid var(--color-border-hi)",
-                color: "var(--color-txt-1)",
-              }}
-              placeholder="npr. Banka pitanja za kol. 1"
-              onKeyDown={e => e.key === "Enter" && newName.trim() && createMutation.mutate()}
-            />
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setShowCreate(false)}>Otkaži</Button>
-            <Button
-              disabled={!newName.trim()}
-              loading={createMutation.isPending}
-              onClick={() => createMutation.mutate()}
-            >
-              Kreiraj
-            </Button>
-          </div>
-        </div>
-      </BaseModal>
     </div>
   );
 }

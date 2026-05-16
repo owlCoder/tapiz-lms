@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { BaseModal } from "../../ui/modals/BaseModal";
 import { Spinner } from "../../ui/feedback/Spinner";
 import * as Icon from "../../icons";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
@@ -19,20 +18,22 @@ interface Props {
   subjectId: number;
 }
 
+const emptyForm = () => ({
+  title: "",
+  activityType: "kolokvijum",
+  description: "",
+  visibleFrom: "",
+  uploadsOpenAt: "",
+  uploadsCloseAt: "",
+  maxFileSizeMb: "10",
+  allowedMimeTypes: [] as string[],
+});
+
 export function PracticalActivityList({ subjectId }: Props) {
   const qc = useQueryClient();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showCreate, setShowCreate] = useState(false);
-  const [form, setForm] = useState({
-    title: "",
-    activityType: "kolokvijum",
-    description: "",
-    visibleFrom: "",
-    uploadsOpenAt: "",
-    uploadsCloseAt: "",
-    maxFileSizeMb: "10",
-    allowedMimeTypes: [] as string[],
-  });
+  const [form, setForm] = useState(emptyForm());
 
   const { data: activities = [], isLoading } = useQuery({
     queryKey: qk.practicalActivities(subjectId),
@@ -53,7 +54,7 @@ export function PracticalActivityList({ subjectId }: Props) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
       setShowCreate(false);
-      setForm({ title: "", activityType: "kolokvijum", description: "", visibleFrom: "", uploadsOpenAt: "", uploadsCloseAt: "", maxFileSizeMb: "10", allowedMimeTypes: [] });
+      setForm(emptyForm());
     },
   });
 
@@ -84,18 +85,133 @@ export function PracticalActivityList({ subjectId }: Props) {
     );
   }
 
+  const inputStyle = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
+  const labelStyle = { color: "var(--color-txt-3)" };
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
           Aktivnosti ({activities.length})
         </h3>
-        <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
-          Nova aktivnost
-        </Button>
+        {!showCreate && (
+          <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
+            Nova aktivnost
+          </Button>
+        )}
       </div>
 
-      {activities.length === 0 ? (
+      {showCreate && (
+        <div
+          className="p-4 space-y-4"
+          style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className="flex items-center justify-center w-8 h-8 shrink-0"
+              style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+            >
+              <Icon.FileUpload size={14} style={{ color: "var(--color-primary-300)" }} />
+            </div>
+            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Nova aktivnost</p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Naziv</label>
+            <input
+              autoFocus
+              value={form.title}
+              onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
+              className="w-full px-3 py-2 text-sm outline-none"
+              style={inputStyle}
+              placeholder="Kolokvijum 1"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Tip aktivnosti</label>
+            <div className="flex flex-wrap gap-2">
+              {ACTIVITY_TYPES.map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setForm(f => ({ ...f, activityType: t }))}
+                  className="px-2.5 py-1 text-xs"
+                  style={{
+                    background: form.activityType === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                    border: `1px solid ${form.activityType === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                    color: form.activityType === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
+                  }}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Opis (markdown)</label>
+            <textarea
+              rows={3}
+              value={form.description}
+              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              className="w-full px-3 py-2 text-sm outline-none resize-none font-mono"
+              style={inputStyle}
+              placeholder="Opis zadatka u markdown formatu..."
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Vidljiv od</label>
+              <input type="datetime-local" value={form.visibleFrom}
+                onChange={e => setForm(f => ({ ...f, visibleFrom: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Upload otvoren od</label>
+              <input type="datetime-local" value={form.uploadsOpenAt}
+                onChange={e => setForm(f => ({ ...f, uploadsOpenAt: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Upload zatvoren do</label>
+              <input type="datetime-local" value={form.uploadsCloseAt}
+                onChange={e => setForm(f => ({ ...f, uploadsCloseAt: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. veličina fajla (MB)</label>
+              <input type="number" min={1} max={100} value={form.maxFileSizeMb}
+                onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+            <Button
+              size="sm"
+              icon={<Icon.Check size={13} />}
+              disabled={!form.title.trim()}
+              loading={createMutation.isPending}
+              onClick={() => createMutation.mutate()}
+            >
+              Kreiraj aktivnost
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<Icon.X size={13} />}
+              onClick={() => { setShowCreate(false); setForm(emptyForm()); }}
+              disabled={createMutation.isPending}
+            >
+              Odustani
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {activities.length === 0 && !showCreate ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.FileUpload size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema aktivnosti za ovaj predmet.</p>
@@ -147,93 +263,6 @@ export function PracticalActivityList({ subjectId }: Props) {
           ))}
         </div>
       )}
-
-      <BaseModal isOpen={showCreate} onClose={() => setShowCreate(false)} title="Nova aktivnost" xShown size="lg">
-        <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
-          <div>
-            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Naziv</label>
-            <input
-              value={form.title}
-              onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-              className="w-full px-3 py-2 text-sm outline-none"
-              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-              placeholder="Kolokvijum 1"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tip aktivnosti</label>
-            <div className="flex flex-wrap gap-2">
-              {ACTIVITY_TYPES.map(t => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setForm(f => ({ ...f, activityType: t }))}
-                  className="px-2.5 py-1 text-xs"
-                  style={{
-                    background: form.activityType === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                    border: `1px solid ${form.activityType === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                    color: form.activityType === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                  }}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Opis (markdown)</label>
-            <textarea
-              rows={4}
-              value={form.description}
-              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-              className="w-full px-3 py-2 text-sm outline-none resize-none font-mono"
-              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-              placeholder="Opis zadatka u markdown formatu..."
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Vidljiv od</label>
-              <input type="datetime-local" value={form.visibleFrom} onChange={e => setForm(f => ({ ...f, visibleFrom: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Upload otvoren od</label>
-              <input type="datetime-local" value={form.uploadsOpenAt} onChange={e => setForm(f => ({ ...f, uploadsOpenAt: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Upload zatvoren do</label>
-              <input type="datetime-local" value={form.uploadsCloseAt} onChange={e => setForm(f => ({ ...f, uploadsCloseAt: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Maks. veličina fajla (MB)</label>
-              <input type="number" min={1} max={100} value={form.maxFileSizeMb}
-                onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex justify-end gap-2 pt-2 border-t" style={{ borderColor: "var(--color-border-hi)" }}>
-          <Button variant="secondary" onClick={() => setShowCreate(false)}>Otkaži</Button>
-          <Button
-            disabled={!form.title.trim()}
-            loading={createMutation.isPending}
-            onClick={() => createMutation.mutate()}
-          >
-            Kreiraj
-          </Button>
-        </div>
-      </BaseModal>
     </div>
   );
 }

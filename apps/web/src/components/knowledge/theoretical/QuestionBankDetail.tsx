@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { BaseModal } from "../../ui/modals/BaseModal";
 import { Spinner } from "../../ui/feedback/Spinner";
 import * as Icon from "../../icons";
 import type { QuestionDetailDto } from "../../../models/knowledge/QuestionBank";
@@ -84,6 +83,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
 
   const openEdit = (q: QuestionDetailDto) => {
     setEditingQuestion(q);
+    setShowForm(false);
     setForm({
       text: q.text,
       type: q.type,
@@ -95,13 +95,20 @@ export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
 
   const openNew = () => {
     setForm(emptyForm());
+    setEditingQuestion(null);
     setShowForm(true);
+  };
+
+  const cancelForm = () => {
+    setShowForm(false);
+    setEditingQuestion(null);
   };
 
   if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
   if (!bank) return null;
 
   const questions = bank.questions ?? [];
+  const isFormOpen = showForm || editingQuestion !== null;
 
   return (
     <div className="space-y-4">
@@ -112,12 +119,25 @@ export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
             {questions.length} {questions.length === 1 ? "pitanje" : "pitanja"}
           </p>
         </div>
-        <Button icon={<Icon.Plus size={15} />} onClick={openNew}>
-          Dodaj pitanje
-        </Button>
+        {!isFormOpen && (
+          <Button icon={<Icon.Plus size={15} />} onClick={openNew}>
+            Dodaj pitanje
+          </Button>
+        )}
       </div>
 
-      {questions.length === 0 ? (
+      {isFormOpen && (
+        <QuestionInlineForm
+          title={editingQuestion ? "Uredi pitanje" : "Novo pitanje"}
+          form={form}
+          setForm={setForm}
+          onSubmit={() => editingQuestion ? updateMutation.mutate() : addMutation.mutate()}
+          onCancel={cancelForm}
+          isPending={addMutation.isPending || updateMutation.isPending}
+        />
+      )}
+
+      {questions.length === 0 && !isFormOpen ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema pitanja u ovoj banci.</p>
         </div>
@@ -176,28 +196,6 @@ export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
           ))}
         </div>
       )}
-
-      {/* New question modal */}
-      <QuestionFormModal
-        isOpen={showForm}
-        onClose={() => setShowForm(false)}
-        title="Novo pitanje"
-        form={form}
-        setForm={setForm}
-        onSubmit={() => addMutation.mutate()}
-        isPending={addMutation.isPending}
-      />
-
-      {/* Edit question modal */}
-      <QuestionFormModal
-        isOpen={editingQuestion !== null}
-        onClose={() => setEditingQuestion(null)}
-        title="Uredi pitanje"
-        form={form}
-        setForm={setForm}
-        onSubmit={() => updateMutation.mutate()}
-        isPending={updateMutation.isPending}
-      />
     </div>
   );
 }
@@ -210,15 +208,14 @@ interface FormState {
   options: { text: string; is_correct: boolean }[];
 }
 
-function QuestionFormModal({
-  isOpen, onClose, title, form, setForm, onSubmit, isPending,
+function QuestionInlineForm({
+  title, form, setForm, onSubmit, onCancel, isPending,
 }: {
-  isOpen: boolean;
-  onClose: () => void;
   title: string;
   form: FormState;
   setForm: React.Dispatch<React.SetStateAction<FormState>>;
   onSubmit: () => void;
+  onCancel: () => void;
   isPending: boolean;
 }) {
   const canSubmit =
@@ -237,129 +234,144 @@ function QuestionFormModal({
   };
 
   return (
-    <BaseModal isOpen={isOpen} onClose={onClose} title={title} xShown size="lg">
-      <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
-        <div>
-          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tip pitanja</label>
-          <div className="flex gap-2 flex-wrap">
-            {(["single", "multiple", "truefalse"] as QuestionType[]).map(t => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setForm(f => ({ ...f, type: t }))}
-                className="px-3 py-1.5 text-xs"
-                style={{
-                  background: form.type === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                  border: `1px solid ${form.type === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                  color: form.type === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                }}
-              >
-                {TYPE_LABELS[t]}
-              </button>
-            ))}
-          </div>
+    <div
+      className="p-4 space-y-4"
+      style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
+    >
+      <div className="flex items-center gap-3">
+        <div
+          className="flex items-center justify-center w-8 h-8 shrink-0"
+          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+        >
+          <Icon.CheckSquare size={14} style={{ color: "var(--color-primary-300)" }} />
         </div>
+        <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{title}</p>
+      </div>
 
-        <div>
-          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tekst pitanja</label>
-          <textarea
-            rows={3}
-            value={form.text}
-            onChange={e => setForm(f => ({ ...f, text: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none resize-none"
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Tip pitanja</label>
+        <div className="flex gap-2 flex-wrap">
+          {(["single", "multiple", "truefalse"] as QuestionType[]).map(t => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setForm(f => ({ ...f, type: t }))}
+              className="px-3 py-1.5 text-xs"
+              style={{
+                background: form.type === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                border: `1px solid ${form.type === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                color: form.type === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
+              }}
+            >
+              {TYPE_LABELS[t]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Tekst pitanja</label>
+        <textarea
+          rows={3}
+          value={form.text}
+          onChange={e => setForm(f => ({ ...f, text: e.target.value }))}
+          className="w-full px-3 py-2 text-sm outline-none resize-none"
+          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+          placeholder="Unesite tekst pitanja..."
+        />
+      </div>
+
+      <div className="flex gap-4 items-center">
+        <div className="w-32">
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Bodovi</label>
+          <input
+            type="number"
+            min={0.5}
+            step={0.5}
+            value={form.points}
+            onChange={e => setForm(f => ({ ...f, points: parseFloat(e.target.value) || 1 }))}
+            className="w-full px-3 py-2 text-sm outline-none"
             style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-            placeholder="Unesite tekst pitanja..."
-          />
-        </div>
-
-        <div className="flex gap-4 items-center">
-          <div className="flex-1">
-            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Bodovi</label>
-            <input
-              type="number"
-              min={0.5}
-              step={0.5}
-              value={form.points}
-              onChange={e => setForm(f => ({ ...f, points: parseFloat(e.target.value) || 1 }))}
-              className="w-full px-3 py-2 text-sm outline-none"
-              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-            />
-          </div>
-        </div>
-
-        {form.type !== "truefalse" && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Opcije odgovora</label>
-              <Button
-                size="xs"
-                variant="ghost"
-                icon={<Icon.Plus size={11} />}
-                onClick={() => setForm(f => ({ ...f, options: [...f.options, { text: "", is_correct: false }] }))}
-              >
-                Dodaj opciju
-              </Button>
-            </div>
-            {form.options.map((opt, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setOption(i, "is_correct", !opt.is_correct)}
-                  className="w-4 h-4 shrink-0 flex items-center justify-center"
-                  style={{
-                    background: opt.is_correct ? "var(--color-good)" : "transparent",
-                    border: `1px solid ${opt.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
-                    borderRadius: form.type === "multiple" ? 2 : "50%",
-                  }}
-                >
-                  {opt.is_correct && <Icon.Check size={10} style={{ color: "black" }} />}
-                </button>
-                <input
-                  value={opt.text}
-                  onChange={e => setOption(i, "text", e.target.value)}
-                  className="flex-1 px-2 py-1.5 text-sm outline-none"
-                  style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-                  placeholder={`Opcija ${i + 1}`}
-                />
-                {form.options.length > 2 && (
-                  <button
-                    type="button"
-                    onClick={() => setForm(f => ({ ...f, options: f.options.filter((_, j) => j !== i) }))}
-                    style={{ color: "var(--color-warn)" }}
-                  >
-                    <Icon.X size={13} />
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div>
-          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>
-            Objašnjenje (opciono — prikazuje se studentu posle zatvaranja testa)
-          </label>
-          <textarea
-            rows={2}
-            value={form.explanation}
-            onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none resize-none"
-            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-            placeholder="Opciono objašnjenje..."
           />
         </div>
       </div>
 
-      <div className="flex justify-end gap-2 pt-2 border-t" style={{ borderColor: "var(--color-border-hi)" }}>
-        <Button variant="secondary" onClick={onClose}>Otkaži</Button>
+      {form.type !== "truefalse" && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>Opcije odgovora</label>
+            <Button
+              size="xs"
+              variant="ghost"
+              icon={<Icon.Plus size={11} />}
+              onClick={() => setForm(f => ({ ...f, options: [...f.options, { text: "", is_correct: false }] }))}
+            >
+              Dodaj opciju
+            </Button>
+          </div>
+          {form.options.map((opt, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOption(i, "is_correct", !opt.is_correct)}
+                className="w-4 h-4 shrink-0 flex items-center justify-center"
+                style={{
+                  background: opt.is_correct ? "var(--color-good)" : "transparent",
+                  border: `1px solid ${opt.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
+                  borderRadius: form.type === "multiple" ? 2 : "50%",
+                }}
+              >
+                {opt.is_correct && <Icon.Check size={10} style={{ color: "black" }} />}
+              </button>
+              <input
+                value={opt.text}
+                onChange={e => setOption(i, "text", e.target.value)}
+                className="flex-1 px-2 py-1.5 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+                placeholder={`Opcija ${i + 1}`}
+              />
+              {form.options.length > 2 && (
+                <button
+                  type="button"
+                  onClick={() => setForm(f => ({ ...f, options: f.options.filter((_, j) => j !== i) }))}
+                  style={{ color: "var(--color-warn)" }}
+                >
+                  <Icon.X size={13} />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>
+          Objašnjenje (opciono)
+        </label>
+        <textarea
+          rows={2}
+          value={form.explanation}
+          onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
+          className="w-full px-3 py-2 text-sm outline-none resize-none"
+          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+          placeholder="Opciono objašnjenje..."
+        />
+      </div>
+
+      <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
         <Button
+          size="sm"
+          icon={<Icon.Check size={13} />}
           disabled={!canSubmit}
           loading={isPending}
           onClick={onSubmit}
         >
           Sačuvaj
         </Button>
+        <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
+          Odustani
+        </Button>
       </div>
-    </BaseModal>
+    </div>
   );
 }

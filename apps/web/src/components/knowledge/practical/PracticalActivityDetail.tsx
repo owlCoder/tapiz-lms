@@ -63,18 +63,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
     onSuccess: (url) => window.open(url, "_blank"),
   });
 
-  const [grading, setGrading] = useState<{ submissionId: number; score: string; comment: string } | null>(null);
-
-  const gradeMutation = useMutation({
-    mutationFn: () => practicalService.gradeSubmission(grading!.submissionId, {
-      score: grading!.score ? parseFloat(grading!.score) : undefined,
-      comment: grading!.comment || undefined,
-    }),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: qk.practicalSubmissions(activityId) });
-      setGrading(null);
-    },
-  });
+  const [gradingId, setGradingId] = useState<number | null>(null);
 
   if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
   if (!activity) return null;
@@ -157,81 +146,129 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
             Nema predaja.
           </p>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {submissions.map(sub => (
               <SubmissionRow
                 key={sub.id}
                 submission={sub}
-                onGrade={() => setGrading({ submissionId: sub.id, score: sub.score?.toString() ?? "", comment: sub.comment ?? "" })}
+                activityId={activityId}
+                isGrading={gradingId === sub.id}
+                onStartGrade={() => setGradingId(sub.id)}
+                onCancelGrade={() => setGradingId(null)}
+                onGraded={() => {
+                  qc.invalidateQueries({ queryKey: qk.practicalSubmissions(activityId) });
+                  setGradingId(null);
+                }}
                 onDownloadFile={(fid) => downloadSubmissionFileMutation.mutate(fid)}
               />
             ))}
           </div>
         )}
       </div>
-
-      {/* Grade modal */}
-      {grading && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(5,6,8,0.75)" }}
-          onClick={e => e.target === e.currentTarget && setGrading(null)}>
-          <div className="w-full max-w-sm p-6 space-y-4"
-            style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Ocena predaje</h3>
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Poeni</label>
-              <input type="number" value={grading.score} onChange={e => setGrading(g => g && ({ ...g, score: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Komentar</label>
-              <textarea rows={3} value={grading.comment} onChange={e => setGrading(g => g && ({ ...g, comment: e.target.value }))}
-                className="w-full px-3 py-2 text-sm outline-none resize-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="secondary" onClick={() => setGrading(null)}>Otkaži</Button>
-              <Button loading={gradeMutation.isPending} onClick={() => gradeMutation.mutate()}>Sačuvaj</Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
 
-function SubmissionRow({ submission, onGrade, onDownloadFile }: {
+function SubmissionRow({ submission, activityId, isGrading, onStartGrade, onCancelGrade, onGraded, onDownloadFile }: {
   submission: SubmissionDto;
-  onGrade: () => void;
+  activityId: number;
+  isGrading: boolean;
+  onStartGrade: () => void;
+  onCancelGrade: () => void;
+  onGraded: () => void;
   onDownloadFile: (fileId: number) => void;
 }) {
+  const [score, setScore] = useState(submission.score?.toString() ?? "");
+  const [comment, setComment] = useState(submission.comment ?? "");
+
+  const gradeMutation = useMutation({
+    mutationFn: () => practicalService.gradeSubmission(submission.id, {
+      score: score ? parseFloat(score) : undefined,
+      comment: comment || undefined,
+    }),
+    onSuccess: onGraded,
+  });
+
+  const handleStartGrade = () => {
+    setScore(submission.score?.toString() ?? "");
+    setComment(submission.comment ?? "");
+    onStartGrade();
+  };
+
   return (
-    <div className="px-4 py-3 space-y-2" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium" style={{ color: "var(--color-txt-1)" }}>{submission.studentName}</p>
-          <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{submission.indexNumber}</p>
+    <div style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+      <div className="px-4 py-3 space-y-2">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium" style={{ color: "var(--color-txt-1)" }}>{submission.studentName}</p>
+            <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{submission.indexNumber}</p>
+          </div>
+          <div className="flex items-center gap-2">
+            {submission.score !== null && (
+              <span className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{submission.score} bod.</span>
+            )}
+            {!isGrading && (
+              <Button size="xs" variant="outline-primary" onClick={handleStartGrade}>Oceni</Button>
+            )}
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          {submission.score !== null && (
-            <span className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{submission.score} bod.</span>
-          )}
-          <Button size="xs" variant="outline-primary" onClick={onGrade}>Oceni</Button>
-        </div>
+
+        {submission.comment && !isGrading && (
+          <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>Komentar: {submission.comment}</p>
+        )}
+
+        {submission.files.length > 0 && (
+          <div className="space-y-1 pl-2">
+            {submission.files.map(f => (
+              <div key={f.id} className="flex items-center justify-between">
+                <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>{f.fileName}</span>
+                <Button size="xs" variant="ghost" icon={<Icon.Download size={11} />} onClick={() => onDownloadFile(f.id)} title="Preuzmi" />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {submission.comment && (
-        <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>Komentar: {submission.comment}</p>
-      )}
-
-      {submission.files.length > 0 && (
-        <div className="space-y-1 pl-2">
-          {submission.files.map(f => (
-            <div key={f.id} className="flex items-center justify-between">
-              <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>{f.fileName}</span>
-              <Button size="xs" variant="ghost" icon={<Icon.Download size={11} />} onClick={() => onDownloadFile(f.id)} title="Preuzmi" />
+      {isGrading && (
+        <div
+          className="px-4 py-3 space-y-3"
+          style={{ borderTop: "1px solid var(--color-border-hi)", background: "var(--color-ink-200)" }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>Ocena predaje</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Poeni</label>
+              <input
+                type="number"
+                value={score}
+                onChange={e => setScore(e.target.value)}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+              />
             </div>
-          ))}
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Komentar</label>
+              <input
+                value={comment}
+                onChange={e => setComment(e.target.value)}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+              />
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              icon={<Icon.Check size={13} />}
+              loading={gradeMutation.isPending}
+              onClick={() => gradeMutation.mutate()}
+            >
+              Sačuvaj ocenu
+            </Button>
+            <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancelGrade} disabled={gradeMutation.isPending}>
+              Odustani
+            </Button>
+          </div>
         </div>
       )}
     </div>
