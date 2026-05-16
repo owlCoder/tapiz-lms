@@ -9,7 +9,7 @@ import * as Icon from "../../../../shared/components/icons";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
 import type { PracticalActivityDetailDto, PracticalActivitySummaryDto } from "../../models/PracticalActivity";
 
-const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaci", "projekat", "ostalo"];
+const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaći", "projekat", "ostalo"];
 
 function formatDate(d: string | null) {
   if (!d) return "—";

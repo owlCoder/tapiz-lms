@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import { qk } from "../../../../shared/queryKeys";
 import { quizService } from "../../services/knowledgeService";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../shared/components/icons";
 
 interface Props {
@@ -174,6 +176,7 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
 
 export function StudentQuizView({ subjectId }: Props) {
   const [openQuizId, setOpenQuizId] = useState<number | null>(null);
+  const navigate = useNavigate();
 
   const { data: quizzes = [], isLoading } = useQuery({
     queryKey: qk.quizzes(subjectId),
@@ -248,16 +251,26 @@ export function StudentQuizView({ subjectId }: Props) {
                   <span>maks. {q.maxAttempts} pokušaja</span>
                 </div>
               </div>
-              <Icon.ChevronDown
-                size={14}
-                style={{
-                  color: "var(--color-txt-4)",
-                  transform: isOpen ? "rotate(180deg)" : "none",
-                  transition: "transform 0.15s",
-                  flexShrink: 0,
-                  marginTop: 2,
-                }}
-              />
+              <div className="flex items-center gap-2 shrink-0">
+                {q.status === "open" && (
+                  <Button
+                    size="xs"
+                    variant="primary"
+                    icon={<Icon.ChevronRight size={11} />}
+                    onClick={e => { e.stopPropagation(); navigate(`/dashboard/quiz/${q.id}`); }}
+                  >
+                    Počni
+                  </Button>
+                )}
+                <Icon.ChevronDown
+                  size={14}
+                  style={{
+                    color: "var(--color-txt-4)",
+                    transform: isOpen ? "rotate(180deg)" : "none",
+                    transition: "transform 0.15s",
+                  }}
+                />
+              </div>
             </div>
             {isOpen && <QuizAttemptHistory quizId={q.id} />}
           </div>

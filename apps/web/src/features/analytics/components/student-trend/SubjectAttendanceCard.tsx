@@ -90,7 +90,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   );
   const pctVal = total > 0 ? Math.round((present / total) * 100) : 0;
 
-  const overallAbsences = matrixRow ? matrix.totalSessions - matrixRow.totalCount : 0;
+  const overallAbsences = matrixRow ? sessions.length - matrixRow.totalCount : 0;
   const atRisk = overallAbsences > subject.absenceThreshold;
 
   const weeklyBuckets = useMemo(
@@ -172,17 +172,33 @@ interface SubjectDataFetcherProps {
 }
 
 export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps) {
-  const { data: stats } = useAttendanceStats(subject.id);
-  const { data: matrix } = useAttendanceMatrix(subject.id);
+  const { data: stats, isLoading: statsLoading, isError: statsError } = useAttendanceStats(subject.id);
+  const { data: matrix, isLoading: matrixLoading, isError: matrixError } = useAttendanceMatrix(subject.id);
   const { data: sessions = [] } = useSessions(subject.id);
 
-  if (!stats || !matrix) {
+  if (statsLoading || matrixLoading) {
     return (
-      <div className="rounded-xl border border-primary-100 bg-white p-4 shadow-sm animate-pulse">
-        <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
-        <div className="h-3 bg-gray-100 rounded w-1/2" />
+      <div className="border border-border bg-ink-200 p-4 animate-pulse">
+        <div className="h-4 bg-ink-400 rounded w-1/3 mb-2" />
+        <div className="h-3 bg-ink-400 rounded w-1/2" />
       </div>
     );
   }
+
+  if (statsError || matrixError || !stats || !matrix) {
+    return (
+      <div className="border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          <Book size={16} />
+        </div>
+        <div>
+          <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
+          <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
+          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> Podaci nisu dostupni</div>
+        </div>
+      </div>
+    );
+  }
+
   return <SubjectAttendanceCard subject={subject} stats={stats} matrix={matrix} student={student} sessions={sessions as Session[]} />;
 }

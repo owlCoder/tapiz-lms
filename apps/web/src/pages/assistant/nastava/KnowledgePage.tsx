@@ -14,7 +14,7 @@ type KnowledgeTab = "banks" | "quizzes" | "practical";
 const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
   { id: "banks", label: "Banka pitanja", icon: <Icon.Book size={14} /> },
   { id: "quizzes", label: "Kvizovi", icon: <Icon.CheckSquare size={14} /> },
-  { id: "practical", label: "Prakticna provera", icon: <Icon.FileUpload size={14} /> },
+  { id: "practical", label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
 ];
 
 export default function KnowledgePage() {

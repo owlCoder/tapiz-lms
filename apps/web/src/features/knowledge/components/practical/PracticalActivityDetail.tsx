@@ -146,7 +146,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
       {/* Submissions */}
       <div>
         <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>
-          Predaje studenata ({submissions.length})
+          Predati radovi ({submissions.length})
         </p>
         {subsLoading ? (
           <div className="space-y-2 animate-pulse">
@@ -230,7 +230,7 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-medium" style={{ color: "var(--color-txt-1)" }}>{submission.studentName}</p>
-            <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{submission.indexNumber}</p>
+            <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{submission.smer} {submission.indexNumber}/{submission.enrollmentYear}</p>
           </div>
           <div className="flex items-center gap-2">
             {submission.score !== null && (
