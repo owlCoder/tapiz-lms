@@ -9,6 +9,8 @@ const DEDUP_TTL_S = 6 * 3600;
 
 export const pendingKey = (sessionId: number, studentId: number) => `attendance:pending:${sessionId}:${studentId}`;
 export const sessionsSetKey = () => `attendance:pending:sessions`;
+// Tracks all pending keys for a session — avoids O(N) SCAN on flush.
+export const sessionPendingSetKey = (sessionId: number) => `attendance:pending:keys:${sessionId}`;
 export const dedupKey = (sessionId: number, studentId: number) => `attendance:dedup:${sessionId}:${studentId}`;
 
 export interface PendingAttendance {
@@ -27,19 +29,20 @@ export type AtomicScanResult =
   | "not_enrolled"; // student not in enrollment set
 
 // Single Lua round-trip for the entire scan hot-path:
-//   KEYS[1] = session scan key      (session:scan:<sessionId>)
-//   KEYS[2] = enrollment set key    (enrollment:<subjectId>)  — may be "" if unknown yet
-//   KEYS[3] = pending key           (attendance:pending:<sessionId>:<studentId>)
-//   KEYS[4] = dedup key             (attendance:dedup:<sessionId>:<studentId>)
-//   KEYS[5] = sessions set key      (attendance:pending:sessions)
+//   KEYS[1] = session scan key           (session:scan:<sessionId>)
+//   KEYS[2] = enrollment set key         (enrollment:<subjectId>)
+//   KEYS[3] = pending key                (attendance:pending:<sessionId>:<studentId>)
+//   KEYS[4] = dedup key                  (attendance:dedup:<sessionId>:<studentId>)
+//   KEYS[5] = global sessions set key    (attendance:pending:sessions)
+//   KEYS[6] = per-session pending set    (attendance:pending:keys:<sessionId>)
 //   ARGV[1] = submitted token
 //   ARGV[2] = studentId (string)
 //   ARGV[3] = now (unix seconds, string)
 //   ARGV[4] = serialised PendingAttendance JSON
 //   ARGV[5] = pending TTL seconds
 //   ARGV[6] = dedup TTL seconds
-//   ARGV[7] = session_id (string) — for SADD to sessions set
-//   ARGV[8] = "1" if enrollment key is known/populated, "0" to skip enrollment check
+//   ARGV[7] = session_id (string)
+//   ARGV[8] = "1" if enrollment key is populated, "0" to skip enrollment check
 const ATOMIC_SCAN_SCRIPT = `
 local sess_raw = redis.call('GET', KEYS[1])
 if not sess_raw then return "no_session" end
@@ -56,8 +59,11 @@ end
 if redis.call('EXISTS', KEYS[4]) == 1 then return "duplicate" end
 if redis.call('EXISTS', KEYS[3]) == 1 then return "duplicate" end
 
-redis.call('SET', KEYS[3], ARGV[4], 'EX', tonumber(ARGV[5]))
+local ttl = tonumber(ARGV[5])
+redis.call('SET', KEYS[3], ARGV[4], 'EX', ttl)
 redis.call('SADD', KEYS[5], ARGV[7])
+redis.call('SADD', KEYS[6], KEYS[3])
+redis.call('EXPIRE', KEYS[6], ttl)
 return "ok"
 `;
 
@@ -75,10 +81,11 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
   const pk = pendingKey(p.entry.sessionId, p.entry.studentId);
   const dk = dedupKey(p.entry.sessionId, p.entry.studentId);
   const sk = sessionsSetKey();
+  const psk = sessionPendingSetKey(p.entry.sessionId);
   const result = await valkey.eval(
     ATOMIC_SCAN_SCRIPT,
-    5,
-    p.sessionScanKey, p.enrollmentKey, pk, dk, sk,
+    6,
+    p.sessionScanKey, p.enrollmentKey, pk, dk, sk, psk,
     p.token,
     String(p.entry.studentId),
     String(p.nowSeconds),
