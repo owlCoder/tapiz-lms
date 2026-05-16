@@ -94,6 +94,12 @@ export const quizService = {
 
   getResult: (attemptId: number) =>
     apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result`),
+
+  getMyAttempts: (quizId: number) =>
+    apiClient.get<AttemptResultDto[]>(`/knowledge/quizzes/${quizId}/my-attempts`),
+
+  getAttemptResultForAssistant: (attemptId: number) =>
+    apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result-assistant`),
 };
 
 // ── Practical Activities ───────────────────────────────────────────────────────

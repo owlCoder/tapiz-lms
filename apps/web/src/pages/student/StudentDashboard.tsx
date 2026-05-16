@@ -13,7 +13,7 @@ import { getPrimaryColor, buildChartData, computeStats } from "../../utils/atten
 import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
-import { Alert, Check, User } from "../../components/icons";
+import { Alert, Check, User, Megaphone, Layers, CheckSquare, Book, UserPlus, FileUpload } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -22,6 +22,8 @@ import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
 import { PostList } from "../../components/posts/PostList";
 import { StudentMaterialView } from "../../components/materials/StudentMaterialView";
+import { StudentQuizView } from "../../components/knowledge/theoretical/StudentQuizView";
+import { StudentPracticalView } from "../../components/knowledge/practical/StudentPracticalView";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
@@ -277,7 +279,8 @@ export default function StudentDashboard() {
 
         {/* Subject picker */}
         <div className="border border-border bg-ink-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
-          <div className="border-b border-border px-4 py-2.5">
+          <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
+            <Book size={13} className="text-primary-400 shrink-0" />
             <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Predmet</span>
           </div>
           <div className="px-4 py-3">
@@ -327,7 +330,8 @@ export default function StudentDashboard() {
             className="border border-border bg-ink-200"
             style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}
           >
-            <div className="border-b border-border px-4 py-2.5">
+            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
+              <Megaphone size={13} className="text-primary-400 shrink-0" />
               <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Objave</span>
             </div>
             <div className="p-4">
@@ -342,11 +346,44 @@ export default function StudentDashboard() {
             className="border border-border bg-ink-200"
             style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
           >
-            <div className="border-b border-border px-4 py-2.5">
+            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
+              <Layers size={13} className="text-primary-400 shrink-0" />
               <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Materijali</span>
             </div>
             <div className="p-4">
               <StudentMaterialView subjectId={subjectId} />
+            </div>
+          </div>
+        )}
+
+        {/* Provera znanja */}
+        {subjectId && (
+          <div
+            className="border border-border bg-ink-200"
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "110ms" }}
+          >
+            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
+              <CheckSquare size={13} className="text-primary-400 shrink-0" />
+              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Kvizovi</span>
+            </div>
+            <div className="p-4">
+              <StudentQuizView subjectId={subjectId} />
+            </div>
+          </div>
+        )}
+
+        {/* Praktične aktivnosti */}
+        {subjectId && (
+          <div
+            className="border border-border bg-ink-200"
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}
+          >
+            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
+              <FileUpload size={13} className="text-primary-400 shrink-0" />
+              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Praktične aktivnosti</span>
+            </div>
+            <div className="p-4">
+              <StudentPracticalView subjectId={subjectId} />
             </div>
           </div>
         )}
@@ -363,7 +400,7 @@ export default function StudentDashboard() {
             ) : (
               <div
                 className="border border-border bg-ink-200"
-                style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}
+                style={{ animation: "var(--animate-fade-in-up)", animationDelay: "130ms" }}
               >
                 {/* Tab bar — 2-col grid on mobile, single row on sm+ */}
                 <div className="border-b border-border grid grid-cols-2 sm:flex">

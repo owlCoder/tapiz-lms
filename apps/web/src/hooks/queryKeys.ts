@@ -37,6 +37,8 @@ export const qk = {
   quiz:              (quizId: number)    => ["knowledge", "quizzes", "detail", quizId]  as const,
   quizResults:       (quizId: number)    => ["knowledge", "quizzes", quizId, "results"] as const,
   quizAttemptResult: (attemptId: number) => ["knowledge", "attempts", attemptId, "result"] as const,
+  quizMyAttempts:    (quizId: number)    => ["knowledge", "quizzes", quizId, "my-attempts"] as const,
+  quizAttemptResultAssistant: (attemptId: number) => ["knowledge", "attempts", attemptId, "result-assistant"] as const,
   // Knowledge — practical
   practicalActivities:  (subjectId: number)   => ["knowledge", "practical", subjectId]             as const,
   practicalActivity:    (activityId: number)  => ["knowledge", "practical", "detail", activityId]  as const,
