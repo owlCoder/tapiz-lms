@@ -27,9 +27,7 @@ function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "
 }
 
 function rowToQuiz(row: typeof quizzes.$inferSelect): Quiz {
-  const q = Object.assign(new Quiz(), row);
-  q.penaltyPercent = row.penaltyPercent != null ? parseFloat(row.penaltyPercent) : null;
-  return q;
+  return Object.assign(new Quiz(), row);
 }
 
 function rowToAttempt(row: typeof quizAttempts.$inferSelect): QuizAttempt {
@@ -104,7 +102,7 @@ export class QuizRepository implements IQuizRepository {
         shuffleOptions:   q.shuffleOptions,
         showResultsAfter: q.showResultsAfter as "submission" | "closing",
         scoreColumnId:    q.scoreColumnId,
-        penaltyPercent:   q.penaltyPercent != null ? parseFloat(q.penaltyPercent) : null,
+        penaltyPercent:   q.penaltyPercent ?? null,
         questionCount:    questionIds.length,
         questionIds,
         status:           getQuizStatus(q.opensAt, q.closesAt),
@@ -132,7 +130,7 @@ export class QuizRepository implements IQuizRepository {
           shuffleOptions:   dto.shuffleOptions ?? false,
           showResultsAfter: dto.showResultsAfter ?? "submission",
           scoreColumnId:    dto.scoreColumnId ?? null,
-          penaltyPercent:   dto.penaltyPercent != null ? String(dto.penaltyPercent) : null,
+          penaltyPercent:   dto.penaltyPercent ?? null,
         })
         .returning();
 
@@ -164,7 +162,7 @@ export class QuizRepository implements IQuizRepository {
       if (dto.shuffleOptions   !== undefined) values.shuffleOptions   = dto.shuffleOptions;
       if (dto.showResultsAfter !== undefined) values.showResultsAfter = dto.showResultsAfter;
       if (dto.scoreColumnId    !== undefined) values.scoreColumnId    = dto.scoreColumnId;
-      if (dto.penaltyPercent   !== undefined) values.penaltyPercent   = dto.penaltyPercent != null ? String(dto.penaltyPercent) : null;
+      if (dto.penaltyPercent   !== undefined) values.penaltyPercent   = dto.penaltyPercent ?? null;
 
       const [row] = await this.db
         .update(quizzes)

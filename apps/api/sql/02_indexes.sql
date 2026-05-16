@@ -129,13 +129,48 @@ CREATE INDEX idx_form_questions_form
 CREATE INDEX idx_form_responses_form
   ON form_responses (form_id);
 
-CREATE INDEX IF NOT EXISTS idx_posts_subject         ON posts (subject_id);
-CREATE INDEX IF NOT EXISTS idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);
-CREATE INDEX IF NOT EXISTS idx_posts_assistant       ON posts (assistant_id);
+-- ── posts ────────────────────────────────────────────────────
+CREATE INDEX idx_posts_subject         ON posts (subject_id);
+CREATE INDEX idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);
+CREATE INDEX idx_posts_assistant       ON posts (assistant_id);
+CREATE INDEX idx_post_attachments_post ON post_attachments (post_id);
 
-CREATE INDEX IF NOT EXISTS idx_post_attachments_post ON post_attachments (post_id);
+-- ── materials ────────────────────────────────────────────────
+CREATE INDEX idx_materials_subject             ON materials (subject_id);
+CREATE INDEX idx_materials_subject_folder      ON materials (subject_id, folder);
+CREATE INDEX idx_materials_assistant           ON materials (assistant_id);
+CREATE INDEX idx_material_attachments_material ON material_attachments (material_id);
 
-CREATE INDEX IF NOT EXISTS idx_materials_subject        ON materials(subject_id);
-CREATE INDEX IF NOT EXISTS idx_materials_subject_folder ON materials(subject_id, folder);
-CREATE INDEX IF NOT EXISTS idx_materials_assistant      ON materials(assistant_id);
-CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachments(material_id);
+-- ── question_banks ───────────────────────────────────────────
+CREATE INDEX idx_question_banks_subject   ON question_banks (subject_id);
+CREATE INDEX idx_question_banks_assistant ON question_banks (assistant_id);
+
+-- ── questions ────────────────────────────────────────────────
+CREATE INDEX idx_questions_bank          ON questions (bank_id);
+CREATE INDEX idx_question_options_question ON question_options (question_id);
+
+-- ── quizzes ──────────────────────────────────────────────────
+CREATE INDEX idx_quizzes_subject       ON quizzes (subject_id);
+CREATE INDEX idx_quizzes_opens_closes  ON quizzes (subject_id, "opensAt", "closesAt");
+
+-- ── quiz_questions ───────────────────────────────────────────
+CREATE INDEX idx_quiz_questions_quiz   ON quiz_questions (quiz_id);
+
+-- ── quiz_attempts ────────────────────────────────────────────
+CREATE INDEX idx_quiz_attempts_quiz_student ON quiz_attempts (quiz_id, student_id);
+CREATE INDEX idx_quiz_attempts_student      ON quiz_attempts (student_id);
+
+-- ── attempt_answers ──────────────────────────────────────────
+CREATE INDEX idx_attempt_answers_attempt ON attempt_answers (attempt_id);
+
+-- ── practical_activities ─────────────────────────────────────
+CREATE INDEX idx_practical_activities_subject ON practical_activities (subject_id);
+
+-- ── activity_attachments ─────────────────────────────────────
+CREATE INDEX idx_activity_attachments_activity ON activity_attachments (activity_id);
+
+-- ── activity_submissions ─────────────────────────────────────
+CREATE INDEX idx_activity_submissions_activity ON activity_submissions (activity_id);
+
+-- ── submission_files ─────────────────────────────────────────
+CREATE INDEX idx_submission_files_submission ON submission_files (submission_id);
