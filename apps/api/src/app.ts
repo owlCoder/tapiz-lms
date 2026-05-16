@@ -25,6 +25,7 @@ app.route("/api/score-sheets",  routers.scoreSheet);
 app.route("/api/forms",         routers.form);
 app.route("/api/posts",         routers.post);
 app.route("/api/materials",     routers.material);
+app.route("/api/knowledge",     routers.knowledge);
 app.route("/api/versions",      routers.versionHistory);
 app.route("/api/health",        routers.health);
 app.route("/api/maintenance",   routers.maintenance);

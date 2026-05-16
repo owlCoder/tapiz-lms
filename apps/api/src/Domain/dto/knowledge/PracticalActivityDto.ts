@@ -1,0 +1,83 @@
+export interface ActivityAttachmentDto {
+  id: number;
+  fileName: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: Date;
+}
+
+export interface SubmissionFileDto {
+  id: number;
+  fileName: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: Date;
+}
+
+export interface SubmissionDto {
+  id: number;
+  studentId: number;
+  studentName: string;
+  indexNumber: string;
+  score: number | null;
+  comment: string | null;
+  submittedAt: Date;
+  files: SubmissionFileDto[];
+}
+
+export interface MySubmissionDto {
+  id: number;
+  score: number | null;
+  comment: string | null;
+  submittedAt: Date;
+  files: SubmissionFileDto[];
+}
+
+export interface PracticalActivitySummaryDto {
+  id: number;
+  title: string;
+  activityType: string;
+  visibleFrom: Date | null;
+  uploadsOpenAt: Date | null;
+  uploadsCloseAt: Date | null;
+  maxFileSizeMb: number;
+  attachmentCount: number;
+  submissionCount: number;
+  createdAt: Date;
+}
+
+export interface PracticalActivityDetailDto extends PracticalActivitySummaryDto {
+  description: string;
+  allowedMimeTypes: string[];
+  scoreColumnId: number | null;
+  attachments: ActivityAttachmentDto[];
+}
+
+export interface CreatePracticalActivityDto {
+  title: string;
+  activityType?: string;
+  description?: string;
+  visibleFrom?: string;
+  uploadsOpenAt?: string;
+  uploadsCloseAt?: string;
+  allowedMimeTypes?: string[];
+  maxFileSizeMb?: number;
+  scoreColumnId?: number;
+}
+
+export interface UpdatePracticalActivityDto {
+  title?: string;
+  activityType?: string;
+  description?: string;
+  visibleFrom?: string | null;
+  uploadsOpenAt?: string | null;
+  uploadsCloseAt?: string | null;
+  allowedMimeTypes?: string[];
+  maxFileSizeMb?: number;
+  scoreColumnId?: number | null;
+}
+
+export interface GradeSubmissionDto {
+  score?: number;
+  comment?: string;
+}

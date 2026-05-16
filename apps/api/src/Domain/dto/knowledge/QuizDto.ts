@@ -1,0 +1,116 @@
+import type { QuestionOptionDto } from "./QuestionBankDto";
+
+export interface QuizSummaryDto {
+  id: number;
+  title: string;
+  subject_id: number;
+  opensAt: Date | null;
+  closesAt: Date | null;
+  durationMinutes: number | null;
+  maxAttempts: number;
+  showResultsAfter: "submission" | "closing";
+  status: "draft" | "open" | "closed";
+  questionCount: number;
+  createdAt: Date;
+}
+
+export interface QuizDetailDto extends QuizSummaryDto {
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  scoreColumnId: number | null;
+  updatedAt: Date;
+}
+
+export interface CreateQuizDto {
+  title: string;
+  opensAt?: string;
+  closesAt?: string;
+  durationMinutes?: number;
+  maxAttempts?: number;
+  shuffleQuestions?: boolean;
+  shuffleOptions?: boolean;
+  showResultsAfter?: "submission" | "closing";
+  scoreColumnId?: number;
+  questionIds: number[];
+}
+
+export interface UpdateQuizDto {
+  title?: string;
+  opensAt?: string | null;
+  closesAt?: string | null;
+  durationMinutes?: number | null;
+  maxAttempts?: number;
+  shuffleQuestions?: boolean;
+  shuffleOptions?: boolean;
+  showResultsAfter?: "submission" | "closing";
+  scoreColumnId?: number | null;
+  questionIds?: number[];
+}
+
+// Student-facing: questions without is_correct
+export interface AttemptQuestionDto {
+  id: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+  options: QuestionOptionDto[];
+}
+
+export interface QuizAttemptStartDto {
+  attemptId: number;
+  quizId: number;
+  title: string;
+  durationMinutes: number | null;
+  questions: AttemptQuestionDto[];
+  startedAt: Date;
+  expiresAt: Date | null;
+}
+
+export interface SubmitAnswerDto {
+  questionId: number;
+  selectedOptions: number[];
+}
+
+export interface QuizSubmitDto {
+  answers: SubmitAnswerDto[];
+}
+
+export interface AttemptResultDto {
+  attemptId: number;
+  score: number;
+  maxScore: number;
+  percentage: number;
+  submittedAt: Date;
+  answers?: AttemptAnswerResultDto[];
+}
+
+export interface AttemptAnswerResultDto {
+  questionId: number;
+  questionText: string;
+  selectedOptions: number[];
+  isCorrect: boolean;
+  points: number;
+  earnedPoints: number;
+  explanation: string | null;
+}
+
+export interface QuizResultsSummaryDto {
+  quizId: number;
+  title: string;
+  totalSubmissions: number;
+  avgScore: number | null;
+  maxPossible: number;
+  distribution: { range: string; count: number }[];
+  submissions: StudentAttemptRowDto[];
+}
+
+export interface StudentAttemptRowDto {
+  attemptId: number;
+  studentId: number;
+  studentName: string;
+  indexNumber: string;
+  score: number | null;
+  maxScore: number | null;
+  submittedAt: Date | null;
+  startedAt: Date;
+}

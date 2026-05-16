@@ -19,6 +19,7 @@ export interface AppRouters {
   versionHistory: Hono;
   health: Hono;
   maintenance: Hono;
+  knowledge: Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -125,6 +126,15 @@ export function buildContainer(db: Db): AppRouters {
   const postAttachSvc      = new di.PostAttachmentService(postRepo, postAttachmentRepo, fileStorageService);
   const postService        = new di.PostServiceFacade(postBaseService, postAttachSvc);
 
+  // ── Application: knowledge ───────────────────────────────────────────────────
+  const questionBankRepo       = new di.QuestionBankRepository(db);
+  const quizRepo               = new di.QuizRepository(db);
+  const practicalRepo          = new di.PracticalActivityRepository(db);
+  const quizBaseService        = new di.QuizBaseService(quizRepo, questionBankRepo);
+  const practicalBaseService   = new di.PracticalActivityBaseService(practicalRepo, fileStorageService);
+  const quizService            = new di.QuizFacade(quizBaseService);
+  const practicalService       = new di.PracticalActivityFacade(practicalBaseService);
+
   // ── Application: material ────────────────────────────────────────────────────
   const materialRepo           = new di.MaterialRepository(db);
   const materialAttachmentRepo = new di.MaterialAttachmentRepository(db);
@@ -155,5 +165,6 @@ export function buildContainer(db: Db): AppRouters {
     versionHistory: di.createSheetVersionRouter(sheetVersionService),
     health:         di.createHealthRouter(),
     maintenance:    di.createMaintenanceRouter(maintenanceService),
+    knowledge:      di.createKnowledgeRouter(quizService, practicalService),
   };
 }
