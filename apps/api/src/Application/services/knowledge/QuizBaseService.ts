@@ -287,6 +287,58 @@ export class QuizBaseService {
     });
   }
 
+  async getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> {
+    const attemptsResult = await this.quizRepo.findStudentAttempts(quizId, studentId);
+    if (!attemptsResult.ok) return attemptsResult;
+
+    const quizResult = await this.quizRepo.findById(quizId);
+    if (!quizResult.ok) return quizResult;
+    const quiz = quizResult.value!;
+    const showAnswers = quiz.showResultsAfter === "submission" ||
+      (quiz.showResultsAfter === "closing" && quiz.status === "closed");
+
+    const results: AttemptResultDto[] = [];
+    for (const attempt of attemptsResult.value) {
+      if (!attempt.submittedAt) continue;
+      let detailedAnswers = undefined;
+      if (showAnswers) {
+        const answersResult = await this.quizRepo.findAttemptAnswers(attempt.id);
+        if (answersResult.ok) detailedAnswers = answersResult.value;
+      }
+      results.push({
+        attemptId:  attempt.id,
+        score:      attempt.score ?? 0,
+        maxScore:   attempt.maxScore ?? 0,
+        percentage: (attempt.maxScore ?? 0) > 0 ? Math.round(((attempt.score ?? 0) / attempt.maxScore!) * 100) : 0,
+        submittedAt: attempt.submittedAt,
+        answers:    detailedAnswers,
+      });
+    }
+    return Ok(results);
+  }
+
+  async getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>> {
+    const attemptResult = await this.quizRepo.findAttempt(attemptId);
+    if (!attemptResult.ok) return attemptResult;
+    if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const attempt = attemptResult.value;
+    const ownerResult = await this.quizRepo.isOwner(attempt.quiz_id, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
+
+    const answersResult = await this.quizRepo.findAttemptAnswers(attemptId);
+    return Ok({
+      attemptId,
+      score:      attempt.score ?? 0,
+      maxScore:   attempt.maxScore ?? 0,
+      percentage: (attempt.maxScore ?? 0) > 0 ? Math.round(((attempt.score ?? 0) / attempt.maxScore!) * 100) : 0,
+      submittedAt: attempt.submittedAt,
+      answers:    answersResult.ok ? answersResult.value : undefined,
+    });
+  }
+
   async getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>> {
     const ownerResult = await this.quizRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;

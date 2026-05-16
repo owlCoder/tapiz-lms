@@ -222,6 +222,24 @@ export function createKnowledgeRouter(
     return c.json(result.value);
   });
 
+  // GET /knowledge/quizzes/:quizId/my-attempts — student vidi sve svoje pokušaje
+  r.get("/quizzes/:quizId/my-attempts", authenticate, authorize("student"), async (c) => {
+    const quizId = intParam(c.req.param("quizId"));
+    if (isNaN(quizId)) return sendError(c, "quizId mora biti broj", 400);
+    const result = await quizService.getMyAttempts(quizId, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // GET /knowledge/attempts/:attemptId/result-assistant — asistent vidi detalje pokušaja
+  r.get("/attempts/:attemptId/result-assistant", authenticate, authorize("assistant"), async (c) => {
+    const attemptId = intParam(c.req.param("attemptId"));
+    if (isNaN(attemptId)) return sendError(c, "attemptId mora biti broj", 400);
+    const result = await quizService.getAttemptResultForAssistant(attemptId, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   // ═══════════════════════════════════════════════════════════════════
   // PRACTICAL ACTIVITIES
   // ═══════════════════════════════════════════════════════════════════

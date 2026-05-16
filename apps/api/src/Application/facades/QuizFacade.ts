@@ -90,7 +90,15 @@ export class QuizFacade implements IQuizService {
     return this.svc.getAttemptResult(attemptId, studentId);
   }
 
+  getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> {
+    return this.svc.getMyAttempts(quizId, studentId);
+  }
+
   getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>> {
     return this.svc.getResults(quizId, assistantId);
+  }
+
+  getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>> {
+    return this.svc.getAttemptResultForAssistant(attemptId, assistantId);
   }
 }

@@ -45,7 +45,9 @@ export interface IQuizService {
   startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>>;
   submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>>;
   getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>>;
+  getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>>;
 
   // Results (assistant)
   getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>>;
+  getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>>;
 }
