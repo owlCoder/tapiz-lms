@@ -110,6 +110,8 @@ export class QuizBaseService {
 
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
     if (!dto.title?.trim()) return Err("Naziv kviza je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!dto.opensAt) return Err("Datum otvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!dto.closesAt) return Err("Datum zatvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
     if (!dto.questionIds || dto.questionIds.length === 0) return Err("Kviz mora imati najmanje jedno pitanje", StatusByCode[ErrorCode.VALIDATION]);
     return this.quizRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
   }

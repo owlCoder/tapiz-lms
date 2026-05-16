@@ -24,8 +24,8 @@ export interface QuizDetailDto extends QuizSummaryDto {
 
 export interface CreateQuizDto {
   title: string;
-  opensAt?: string;
-  closesAt?: string;
+  opensAt: string;
+  closesAt: string;
   durationMinutes?: number;
   maxAttempts?: number;
   shuffleQuestions?: boolean;
