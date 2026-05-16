@@ -603,26 +603,31 @@ function QuizInlineForm({
         {sheets.length === 0 ? (
           <p className="text-xs py-2" style={{ color: "var(--color-txt-4)" }}>Nema tabela poena za ovaj predmet.</p>
         ) : (
-          <div className="space-y-2">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             {/* None option */}
             <RadioButton
               name="scoreCol"
-              label="Ne upisuj poene automatski"
+              label="Ne upisuj"
               checked={form.scoreColumnId === null}
               onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }}
               size="sm"
             />
             {/* Existing number columns */}
-            {allColumns.map(c => (
-              <RadioButton
-                key={c.id}
-                name="scoreCol"
-                checked={form.scoreColumnId === c.id}
-                onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
-                size="sm"
-                label={`${c.name} — ${c.sheetName}${c.maxPoints != null ? ` (maks. ${c.maxPoints})` : ""}`}
-              />
-            ))}
+            {allColumns.map(c => {
+              const name = c.name.length > 12 ? c.name.slice(0, 12) + "…" : c.name;
+              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "…" : c.sheetName;
+              const maxPts = c.maxPoints != null ? ` (${c.maxPoints})` : "";
+              return (
+                <RadioButton
+                  key={c.id}
+                  name="scoreCol"
+                  checked={form.scoreColumnId === c.id}
+                  onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
+                  size="sm"
+                  label={`${name} — ${sheet}${maxPts}`}
+                />
+              );
+            })}
             {/* Create new column */}
             {!showNewColForm ? (
               <button

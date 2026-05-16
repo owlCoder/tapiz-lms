@@ -55,7 +55,7 @@ export function RadioButton({
             flex items-center justify-center ${s.outer}
             rounded-full border transition-all duration-150
             ${isChecked
-              ? "bg-ink-400 border-primary-300 shadow-[0_0_0_1px_var(--color-primary-300),inset_2px_0_0_0_var(--color-signal-400)]"
+              ? "bg-ink-400 border-primary-300 shadow-[0_0_0_1px_var(--color-primary-300)]"
               : "bg-ink-400 border-border-hi group-hover:border-primary-400"
             }
             ${focused ? "ring-1 ring-primary-300" : ""}

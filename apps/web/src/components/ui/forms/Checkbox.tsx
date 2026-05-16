@@ -54,7 +54,7 @@ export function Checkbox({
             flex items-center justify-center ${s.box}
             border transition-all duration-150
             ${isChecked
-              ? "bg-primary-300 border-primary-300 shadow-[inset_2px_0_0_0_var(--color-signal-400)]"
+              ? "bg-primary-300 border-primary-300"
               : "bg-ink-400 border-border-hi group-hover:border-primary-400"
             }
             ${focused ? "ring-1 ring-primary-300" : ""}
