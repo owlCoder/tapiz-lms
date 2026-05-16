@@ -172,15 +172,16 @@ export function QuestionBankList({ subjectId }: Props) {
                   icon={<Icon.Plus size={12} />}
                   onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
                 >
-                  Dodaj pitanje
+                  Novo pitanje
                 </Button>
                 <Button
                   size="xs"
                   variant="outline-danger"
                   icon={<Icon.Trash size={12} />}
                   onClick={() => setConfirmDelete(bank)}
-                  title="Obriši"
-                />
+                >
+                  Obriši
+                </Button>
               </div>
             </div>
           ))}

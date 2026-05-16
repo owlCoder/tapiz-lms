@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { quizService, bankService } from "../../../services/knowledgeService";
+import { scoreSheetService } from "../../../services/scoreSheetService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
@@ -80,6 +81,7 @@ interface QuizFormState {
   showResultsAfter: "submission" | "closing";
   selectedQuestionIds: number[];
   randomCount: string;
+  scoreColumnId: number | null;
 }
 
 function emptyForm(): QuizFormState {
@@ -94,6 +96,7 @@ function emptyForm(): QuizFormState {
     showResultsAfter: "submission",
     selectedQuestionIds: [],
     randomCount: "",
+    scoreColumnId: null,
   };
 }
 
@@ -109,6 +112,7 @@ function formFromDetail(d: QuizDetailDto, titlePrefix = ""): QuizFormState {
     showResultsAfter: d.showResultsAfter,
     selectedQuestionIds: d.questionIds ?? [],
     randomCount: "",
+    scoreColumnId: d.scoreColumnId ?? null,
   };
 }
 
@@ -321,12 +325,38 @@ function QuizInlineForm({
   onCancel: () => void;
 }) {
   const [selectedBankId, setSelectedBankId] = useState<number | null>(banks[0]?.id ?? null);
+  const [newColSheetId, setNewColSheetId] = useState<number | null>(null);
+  const [newColName, setNewColName] = useState("");
+  const [newColMax, setNewColMax] = useState("");
+  const [creatingCol, setCreatingCol] = useState(false);
+  const [showNewColForm, setShowNewColForm] = useState(false);
 
   const { data: bankDetail } = useQuery({
     queryKey: qk.questionBank(selectedBankId ?? 0),
     queryFn: () => bankService.get(selectedBankId!).then(r => r.data),
     enabled: !!selectedBankId,
   });
+
+  const { data: sheets = [] } = useQuery({
+    queryKey: ["scoreSheets", subjectId],
+    queryFn: () => scoreSheetService.list(subjectId).then(r => r.data),
+  });
+
+  const allColumns = sheets.flatMap(s => (s.columns ?? []).filter(c => c.type === "number").map(c => ({ ...c, sheetName: s.name, sheetId: s.id })));
+
+  const createColumn = async () => {
+    if (!newColSheetId || !newColName.trim()) return;
+    setCreatingCol(true);
+    try {
+      const res = await scoreSheetService.addColumn(newColSheetId, newColName.trim(), "number", newColMax ? parseFloat(newColMax) : null);
+      setForm(f => ({ ...f, scoreColumnId: res.data.id }));
+      setShowNewColForm(false);
+      setNewColName("");
+      setNewColMax("");
+    } finally {
+      setCreatingCol(false);
+    }
+  };
 
   const createMutation = useMutation({
     mutationFn: () => quizService.create(subjectId, {
@@ -339,6 +369,7 @@ function QuizInlineForm({
       shuffleQuestions: form.shuffleQuestions,
       shuffleOptions: form.shuffleOptions,
       showResultsAfter: form.showResultsAfter,
+      scoreColumnId: form.scoreColumnId ?? undefined,
     }),
     onSuccess: onCreated,
   });
@@ -354,6 +385,7 @@ function QuizInlineForm({
       shuffleOptions: form.shuffleOptions,
       showResultsAfter: form.showResultsAfter,
       questionIds: form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
+      scoreColumnId: form.scoreColumnId,
     }),
     onSuccess: onCreated,
   });
@@ -554,6 +586,88 @@ function QuizInlineForm({
               {form.selectedQuestionIds.length} / {allQuestionsInBank.length} pitanja izabrana
             </p>
           </>
+        )}
+      </div>
+
+      {/* Score column picker */}
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
+          Upisivanje u tabelu poena <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(opciono)</span>
+        </label>
+        {sheets.length === 0 ? (
+          <p className="text-xs py-2" style={{ color: "var(--color-txt-4)" }}>Nema tabela poena za ovaj predmet.</p>
+        ) : (
+          <div className="space-y-2">
+            {/* None option */}
+            <label className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: form.scoreColumnId === null ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
+              <input type="radio" name="scoreCol" checked={form.scoreColumnId === null} onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }} />
+              Ne upisuj poene automatski
+            </label>
+            {/* Existing number columns */}
+            {allColumns.map(c => (
+              <label key={c.id} className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: form.scoreColumnId === c.id ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
+                <input type="radio" name="scoreCol" checked={form.scoreColumnId === c.id} onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }} />
+                <span style={{ color: "var(--color-txt-2)" }}>{c.name}</span>
+                <span style={{ color: "var(--color-txt-4)" }}>— {c.sheetName}{c.maxPoints != null ? ` (maks. ${c.maxPoints})` : ""}</span>
+              </label>
+            ))}
+            {/* Create new column */}
+            {!showNewColForm ? (
+              <button
+                type="button"
+                className="flex items-center gap-1.5 text-xs"
+                style={{ color: "var(--color-primary-300)" }}
+                onClick={() => { setShowNewColForm(true); setNewColSheetId(sheets[0]?.id ?? null); }}
+              >
+                <Icon.Plus size={11} /> Nova kolona u tabeli
+              </button>
+            ) : (
+              <div className="space-y-2 pl-4" style={{ borderLeft: "2px solid rgba(94,231,255,0.3)" }}>
+                <div className="flex gap-2 flex-wrap">
+                  {sheets.map(s => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className="px-2 py-0.5 text-xs"
+                      style={{
+                        background: newColSheetId === s.id ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                        border: `1px solid ${newColSheetId === s.id ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                        color: newColSheetId === s.id ? "var(--color-primary-300)" : "var(--color-txt-3)",
+                      }}
+                      onClick={() => setNewColSheetId(s.id)}
+                    >
+                      {s.name}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    autoFocus
+                    value={newColName}
+                    onChange={e => setNewColName(e.target.value)}
+                    placeholder="Naziv kolone"
+                    className="flex-1 px-2 py-1 text-xs outline-none"
+                    style={inputStyle}
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    value={newColMax}
+                    onChange={e => setNewColMax(e.target.value)}
+                    placeholder="Maks."
+                    className="w-20 px-2 py-1 text-xs outline-none"
+                    style={inputStyle}
+                  />
+                  <Button size="xs" icon={<Icon.Check size={11} />} disabled={!newColName.trim() || !newColSheetId} loading={creatingCol} onClick={createColumn}>
+                    Kreiraj
+                  </Button>
+                  <Button size="xs" variant="ghost" icon={<Icon.X size={11} />} onClick={() => setShowNewColForm(false)}>
+                    Odustani
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
