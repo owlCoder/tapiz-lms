@@ -8,8 +8,8 @@ import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../core/Result";
 import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { bufferScan, hasPendingOrCommitted, flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
-import { getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
+import { atomicScan, hasPendingOrCommitted, flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
+import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
   constructor(
@@ -23,19 +23,44 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     if (!dto.sessionId || !dto.token)
       return Err("Neispravan QR kod", StatusByCode[ErrorCode.VALIDATION]);
 
+    const recordedAt = new Date().toISOString();
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    const entry = { sessionId: dto.sessionId, studentId, tokenAtScan: dto.token, recordedAt };
+
+    // --- Happy path: two Valkey round-trips total (GET session cache, then Lua).
+    //     The GET gives us subjectId so Lua can check enrollment atomically.
+    //     Both calls hit the same single-node Valkey — ~0.5ms each at 500 concurrent. ---
+    try {
+      const cachedSession = await getSessionScanCache(dto.sessionId);
+      if (cachedSession) {
+        const result = await atomicScan({
+          entry,
+          token: dto.token,
+          sessionScanKey: sessionScanKey(dto.sessionId),
+          enrollmentKey: enrollmentSetKey(cachedSession.subjectId),
+          enrollmentKeyPopulated: true,
+          nowSeconds,
+        });
+        if (result !== "no_session") {
+          return this._handleAtomicResult(result, dto.sessionId, cachedSession.sessionNumber);
+        }
+        // session key expired between GET and Lua eval (very rare) — fall through
+      }
+    } catch { /* Valkey unavailable — fall through to full DB path */ }
+
+    // --- Cold path: session cache miss or Valkey down.
+    //     Happens only on first scan after server restart or Valkey eviction. ---
     let sessionNumber: number;
     let subjectId: number | undefined;
-    let expiresAt: Date;
 
-    const cachedSession = await getSessionScanCache(dto.sessionId);
-    if (cachedSession) {
-      if (cachedSession.token !== dto.token)
+    const cachedSession2 = await getSessionScanCache(dto.sessionId);
+    if (cachedSession2) {
+      if (cachedSession2.token !== dto.token)
         return Err("Neispravan QR kod", StatusByCode[ErrorCode.VALIDATION]);
-      expiresAt = new Date(cachedSession.expiresAt);
-      if (new Date() > expiresAt)
+      if (nowSeconds > cachedSession2.expiresAtUnix)
         return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
-      sessionNumber = cachedSession.sessionNumber;
-      subjectId = cachedSession.subjectId;
+      sessionNumber = cachedSession2.sessionNumber;
+      subjectId = cachedSession2.subjectId;
     } else {
       const sessionResult = await this.sessionRepo.findById(dto.sessionId);
       if (!sessionResult.ok) return sessionResult;
@@ -45,10 +70,25 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       if (new Date() > session.qrExpiresAt) return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
       sessionNumber = session.sessionNumber;
       subjectId = session.subject?.id;
-      expiresAt = session.qrExpiresAt;
     }
 
     if (subjectId !== undefined) {
+      // Try atomicScan again — session key may now be populated by a parallel request.
+      try {
+        const result = await atomicScan({
+          entry,
+          token: dto.token,
+          sessionScanKey: sessionScanKey(dto.sessionId),
+          enrollmentKey: enrollmentSetKey(subjectId),
+          enrollmentKeyPopulated: true,
+          nowSeconds,
+        });
+        if (result !== "no_session") {
+          return this._handleAtomicResult(result, dto.sessionId, sessionNumber);
+        }
+      } catch { /* fall through */ }
+
+      // Enrollment check via DB only when enrollment cache is also cold.
       const cachedEnrolled = await isEnrolledCached(studentId, subjectId);
       if (cachedEnrolled === null) {
         const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
@@ -59,6 +99,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       }
     }
 
+    // --- Full DB fallback: Valkey completely unavailable ---
     let alreadyExists: boolean;
     try {
       alreadyExists = await hasPendingOrCommitted(dto.sessionId, studentId);
@@ -69,27 +110,40 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     }
     if (alreadyExists) return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
 
-    const recordedAt = new Date().toISOString();
-    let bufferResult: "ok" | "duplicate";
-    try {
-      bufferResult = await bufferScan({ sessionId: dto.sessionId, studentId, tokenAtScan: dto.token, recordedAt });
-    } catch {
-      const studentResult = await this.studentRepo.findByIdFull(studentId);
-      if (!studentResult.ok) return studentResult;
-      const sessionResult = await this.sessionRepo.findById(dto.sessionId);
-      if (!sessionResult.ok) return sessionResult;
-      if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
-      if (!saveResult.ok) return saveResult;
-      return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: saveResult.value.recordedAt });
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return studentResult;
+    const sessionFallback = await this.sessionRepo.findById(dto.sessionId);
+    if (!sessionFallback.ok) return sessionFallback;
+    if (!sessionFallback.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionFallback.value);
+    if (!saveResult.ok) return saveResult;
+    return Ok({
+      message: "Prisustvo je uspešno evidentirano!",
+      sessionNumber: sessionFallback.value.sessionNumber,
+      recordedAt: saveResult.value.recordedAt,
+    });
+  }
+
+  private _handleAtomicResult(
+    result: string,
+    sessionId: number,
+    sessionNumber: number,
+  ): Result<ScanResult> {
+    switch (result) {
+      case "bad_token":   return Err("Neispravan QR kod", StatusByCode[ErrorCode.VALIDATION]);
+      case "expired":     return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
+      case "not_enrolled":return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
+      case "duplicate":   return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+      case "ok":
+        flushForSession(sessionId).catch(() => {});
+        return Ok({
+          message: "Prisustvo je uspešno evidentirano!",
+          sessionNumber,
+          recordedAt: new Date(),
+        });
+      default:
+        return Err("Greška pri evidentiranju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
-
-    if (bufferResult === "duplicate") return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
-
-    // Fire-and-forget flush so Vercel serverless instances don't rely on setInterval
-    flushForSession(dto.sessionId).catch(() => {});
-
-    return Ok({ message: "Prisustvo je uspešno evidentirano!", sessionNumber, recordedAt: new Date(recordedAt) });
   }
 
   async getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> {
