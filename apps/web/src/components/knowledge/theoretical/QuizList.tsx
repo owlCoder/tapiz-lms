@@ -362,8 +362,8 @@ function QuizInlineForm({
     mutationFn: () => quizService.create(subjectId, {
       title: form.title,
       questionIds: form.selectedQuestionIds,
-      opensAt: form.opensAt || undefined,
-      closesAt: form.closesAt || undefined,
+      opensAt: form.opensAt,
+      closesAt: form.closesAt,
       durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes) : undefined,
       maxAttempts: parseInt(form.maxAttempts),
       shuffleQuestions: form.shuffleQuestions,
@@ -408,7 +408,7 @@ function QuizInlineForm({
     setForm(f => ({ ...f, selectedQuestionIds: shuffled.slice(0, n).map(q => q.id) }));
   };
 
-  const canSubmit = form.title.trim() && (mode === "edit" || form.selectedQuestionIds.length > 0);
+  const canSubmit = form.title.trim() && form.opensAt && form.closesAt && (mode === "edit" || form.selectedQuestionIds.length > 0);
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   const titleLabel = mode === "edit" ? "Izmeni kviz" : mode === "duplicate" ? "Duplikat kviza" : "Novi kviz";
@@ -445,14 +445,18 @@ function QuizInlineForm({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Otvara se</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
+            Otvara se <span style={{ color: "var(--color-danger)" }}>*</span>
+          </label>
           <input type="datetime-local" value={form.opensAt} onChange={e => setForm(f => ({ ...f, opensAt: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            className="w-full px-3 py-2 text-sm outline-none" style={{ ...inputStyle, borderColor: !form.opensAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Zatvara se</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
+            Zatvara se <span style={{ color: "var(--color-danger)" }}>*</span>
+          </label>
           <input type="datetime-local" value={form.closesAt} onChange={e => setForm(f => ({ ...f, closesAt: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+            className="w-full px-3 py-2 text-sm outline-none" style={{ ...inputStyle, borderColor: !form.closesAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Trajanje (min, opciono)</label>
