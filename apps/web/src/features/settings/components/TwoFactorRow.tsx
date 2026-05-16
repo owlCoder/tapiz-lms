@@ -1,10 +1,10 @@
-Ôªø// Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
+// Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
 import { useState, useEffect } from "react";
 import { authService } from "../../../services/authService";
 import { SRow, ErrBanner } from "./SettingsSection";
-import { FingerprintIcon, TwoFAIcon, Gear } from "../../../components/icons";
+import { FingerprintIcon, TwoFAIcon, Gear } from "../../../shared/components/icons";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
-import { Button } from "../../../components/ui/forms/Button";
+import { Button } from "../../../shared/components/ui/forms/Button";
 
 type View = "row" | "totp-setup";
 
@@ -38,7 +38,7 @@ export function TwoFactorRow() {
       setEnabled((prev) => (prev !== null ? !prev : prev));
       setMethod("email");
     } catch {
-      setError("Gre≈°ka pri promeni pode≈°avanja");
+      setError("Greöka pri promeni podeöavanja");
     } finally { setLoading(false); }
   };
 
@@ -54,7 +54,7 @@ export function TwoFactorRow() {
       setTotpError("");
       setView("totp-setup");
     } catch {
-      setError("Gre≈°ka pri pokretanju pode≈°avanja autentifikatora");
+      setError("Greöka pri pokretanju podeöavanja autentifikatora");
     } finally { setLoading(false); }
   };
 
@@ -68,7 +68,7 @@ export function TwoFactorRow() {
       setEnabled(true);
       setMethod("totp");
     } catch {
-      setTotpError("Pogre≈°an kod! Proverite da li je vreme na ureƒëaju ispravno");
+      setTotpError("Pogreöan kod! Proverite da li je vreme na uredaju ispravno");
     } finally { setTotpLoading(false); }
   };
 
@@ -85,7 +85,7 @@ export function TwoFactorRow() {
       setEnabled(false);
       setMethod("email");
     } catch {
-      setError("Gre≈°ka pri iskljuƒçivanju 2FA");
+      setError("Greöka pri iskljucivanju 2FA");
     } finally { setLoading(false); }
   };
 
@@ -117,9 +117,9 @@ export function TwoFactorRow() {
     <>
       {enabled
         ? method === "totp"
-          ? "Autentifikator aplikacija je aktivna. Kliknite za iskljuƒçivanje."
-          : "Kodovi se ≈°alju na registrovani email. Kliknite za iskljuƒçivanje ili podesite autentifikator aplikaciju."
-        : "Ukljuƒçite 2FA za dodatnu za≈°titu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
+          ? "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje."
+          : "Kodovi se öalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju."
+        : "Ukljucite 2FA za dodatnu zaötitu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
       {enabled && method === "email" && (
         <>
           {" "}
@@ -145,7 +145,7 @@ export function TwoFactorRow() {
               size="xs"
             >
               <Gear size={14} className="shrink-0" />
-              Pode≈°avanje
+              Podeöavanje
             </Button>
           </span>
         </div>

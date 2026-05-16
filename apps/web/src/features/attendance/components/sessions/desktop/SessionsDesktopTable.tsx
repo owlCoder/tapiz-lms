@@ -1,12 +1,12 @@
-Ôªø// Desktop table for the sessions page.
+// Desktop table for the sessions page.
 import { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
-import { StatusBadge } from "../../../../../components/ui/feedback/StatusBadge";
+import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
-import { Users } from "../../../../../components/icons";
-import { Trash } from "../../../../../components/icons/ActionIcons";
+import { Users } from "../../../../../shared/components/icons";
+import { Trash } from "../../../../../shared/components/icons/ActionIcons";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Spinner } from "../../../../../components/ui/feedback/Spinner";
+import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
 
 interface TableProps {
   sessions: Session[];
@@ -42,7 +42,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
             <th style={TH_STYLE}>Termin</th>
             <th style={TH_STYLE}>Tip</th>
             <th style={TH_STYLE}>Status</th>
-            <th style={TH_STYLE}>Istiƒçe</th>
+            <th style={TH_STYLE}>Istice</th>
             <th style={TH_STYLE}>Kreiran</th>
             <th style={{ ...TH_STYLE, textAlign: "right" }}>Prisustvo</th>
           </tr>
@@ -90,7 +90,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                   <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "nowrap" }}>
                     <button
                       onClick={() => onOpen(s)}
-                      title="Prika≈æi listu studenata i njihovo prisustvo na ovom terminu"
+                      title="Prikaûi listu studenata i njihovo prisustvo na ovom terminu"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -115,7 +115,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                     <button
                       onClick={() => onDelete(s.id)}
                       disabled={deletingId === s.id}
-                      title="Obri≈°i termin i sva prisustva vezana za njega ‚Äî akcija je nepovratna"
+                      title="Obriöi termin i sva prisustva vezana za njega ó akcija je nepovratna"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",

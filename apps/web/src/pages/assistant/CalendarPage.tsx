@@ -1,13 +1,13 @@
-﻿// pages/assistant/CalendarPage.tsx
+// pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SessionCalendar } from "../../features/calendar/components/SessionCalendar";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { Calendar, Info } from "../../components/icons";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { Calendar, Info } from "../../shared/components/icons";
 import { sessionService } from "../../features/attendance/services/sessionService";
 import { subjectService } from "../../features/subjects/services/subjectService";
-import { SkeletonCalendarPage } from "../../components/ui/skeleton/CalendarSkeleton";
+import { SkeletonCalendarPage } from "../../shared/components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {
   const { data: sessions = [], isLoading } = useQuery({
@@ -39,7 +39,7 @@ export default function CalendarPage() {
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
-              Pregled svih termina raspoređenih po datumu i predmetu. Kliknite na termin da biste videli detalje — tip, broj i predmet.
+              Pregled svih termina rasporedenih po datumu i predmetu. Kliknite na termin da biste videli detalje � tip, broj i predmet.
             </p>
           </div>
         )}

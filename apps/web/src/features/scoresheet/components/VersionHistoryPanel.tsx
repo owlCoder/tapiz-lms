@@ -1,11 +1,11 @@
-﻿// VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
+// VersionHistoryContent � read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
-import { History, RotateCcw } from "../../../components/icons";
+import { History, RotateCcw } from "../../../shared/components/icons";
 import { sheetVersionService } from "../services/scoresheetVersionService";
-import { ConfirmDialog } from "../../../components/ui/modals/ConfirmDialog";
-import { SkeletonVersionList } from "../../../components/ui/skeleton/PageSkeletons";
+import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
 import { VersionPagination } from "./versioning/VersionPagination";
@@ -90,12 +90,12 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
   };
 
   const handleSelectCompareBase = async (v: SheetVersionSummary) => {
-    // If already selected as base → deselect
+    // If already selected as base ? deselect
     if (compareBase?.id === v.id) {
       setCompareBase(null);
       return;
     }
-    // If a base is already selected → this is the target, open diff
+    // If a base is already selected ? this is the target, open diff
     if (compareBase) {
       setCompareLoading(v.id);
       try {
@@ -110,7 +110,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
       }
       return;
     }
-    // No base yet → set this as base
+    // No base yet ? set this as base
     setCompareBase(v);
   };
 
@@ -123,8 +123,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
       {restoringFull && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl gap-3">
           <span className="w-8 h-8 rounded-full border-4 border-primary-200 border-t-primary-600 animate-spin" />
-          <p className="text-sm font-medium text-gray-700">Vraćanje verzije...</p>
-          <p className="text-xs text-gray-400">Molimo sačekajte</p>
+          <p className="text-sm font-medium text-gray-700">Vracanje verzije...</p>
+          <p className="text-xs text-gray-400">Molimo sacekajte</p>
         </div>
       )}
 
@@ -148,15 +148,15 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             <p className="text-xs text-gray-600">Tabela</p>
             <p className="text-sm font-medium text-gray-800">
               {sheet.name}{" "}
-              <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
+              <span className="text-gray-400 font-normal">� {sheet.academicYear}</span>
             </p>
           </div>
 
           {/* Info about auto-versioning */}
           <div className="mb-4 px-3 py-2.5 bg-primary-50 rounded-lg border border-primary-100">
-            <p className="text-xs text-primary-700 font-medium">Automatsko čuvanje verzija</p>
+            <p className="text-xs text-primary-700 font-medium">Automatsko cuvanje verzija</p>
             <p className="text-[11px] text-primary-500 mt-0.5">
-              Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Čuva se poslednjih 30 verzija.
+              Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Cuva se poslednjih 30 verzija.
             </p>
           </div>
 
@@ -164,13 +164,13 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
           {compareBase && (
             <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
               <p className="text-xs text-violet-700">
-                <span className="font-semibold">Osnova:</span> {compareBase.label} — izaberite drugu verziju za poređenje
+                <span className="font-semibold">Osnova:</span> {compareBase.label} � izaberite drugu verziju za poredenje
               </p>
               <button
                 onClick={() => setCompareBase(null)}
                 className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap"
               >
-                Otkaži
+                Otka�i
               </button>
             </div>
           )}
@@ -182,8 +182,8 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
             ) : versions.length === 0 ? (
               <div className="text-center py-8 text-gray-400">
                 <History size={28} className="mx-auto mb-2 opacity-30" />
-                <p className="text-sm">Nema sačuvanih verzija</p>
-                <p className="text-xs mt-1 opacity-70">Verzija će biti kreirana nakon prve izmene</p>
+                <p className="text-sm">Nema sacuvanih verzija</p>
+                <p className="text-xs mt-1 opacity-70">Verzija ce biti kreirana nakon prve izmene</p>
               </div>
             ) : (
               <>
@@ -227,23 +227,23 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
           {/* Usage */}
           <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
-            Sačuvane verzije: {versions.length}/30
+            Sacuvane verzije: {versions.length}/30
           </div>
         </>
       )}
 
       {confirmRestore && (
         <ConfirmDialog
-          title="Vraćanje verzije"
+          title="Vracanje verzije"
           description={
             <>
-              Da li želite da vratite tabelu na verziju{" "}
-              <span className="font-medium text-gray-800">„{confirmRestore.label}"</span>?
+              Da li �elite da vratite tabelu na verziju{" "}
+              <span className="font-medium text-gray-800">�{confirmRestore.label}"</span>?
               <br />
-              Trenutno stanje će biti izgubljeno ako nije sačuvano.
+              Trenutno stanje ce biti izgubljeno ako nije sacuvano.
             </>
           }
-          confirmLabel="Vraćanje"
+          confirmLabel="Vracanje"
           loading={restoring === confirmRestore.id}
           onConfirm={handleRestore}
           onCancel={() => setConfirmRestore(null)}

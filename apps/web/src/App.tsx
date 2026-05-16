@@ -1,11 +1,11 @@
-﻿// Root router — lazy-loads all page bundles and handles auth-based redirects.
+// Root router lazy-loads all page bundles and handles auth-based redirects.
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useAuth } from "./hooks/useAuth";
+import { useAuth } from "./features/auth/hooks/useAuth";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
-import { useMaintenance } from "./hooks/maintenance/useMaintenanceHook";
+import { useMaintenance } from "./features/dashboard/hooks/useMaintenance";
 import MaintenancePage from "./pages/public/MaintenancePage";
-import { SkeletonBanner } from "./components/ui/skeleton/CardSkeletons";
+import { SkeletonBanner } from "./shared/components/ui/skeleton/CardSkeletons";
 
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));

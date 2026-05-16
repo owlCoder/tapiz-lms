@@ -1,14 +1,14 @@
-﻿// Scrollable list of students with enroll/unenroll action buttons.
-import { Pagination } from "../../../components/shared/Pagination";
-import { NoStudentsState } from "../../../components/shared/NoStudentsState";
-import { UserPlus, UserMinus, UserCheck } from "../../../components/icons";
+// Scrollable list of students with enroll/unenroll action buttons.
+import { Pagination } from "../../../shared/components/shared/Pagination";
+import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
+import { UserPlus, UserMinus, UserCheck } from "../../../shared/components/icons";
 import { Student } from "../../../shared/models/Student";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
 import { smerStyle } from "../../../config/smerConfig";
-import { SkeletonRows } from "../../../components/ui/skeleton/SkeletonLoaderRows";
-import { Spinner } from "../../../components/ui/feedback/Spinner";
+import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
+import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
 
-// ── Available students list ────────────────────────────────────────────────────
+// -- Available students list ----------------------------------------------------
 
 interface AvailableProps {
   pageStudents: Student[];
@@ -69,7 +69,7 @@ export function AvailableStudentList({
 
       {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
-          Poništavanje filtera
+          Poni�tavanje filtera
         </button>
       )}
 
@@ -79,7 +79,7 @@ export function AvailableStudentList({
         <SkeletonRows />
       ) : filteredCount === 0 ? (
         <NoStudentsState
-          message={hasActiveFilter ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su već upisani."}
+          message={hasActiveFilter ? "Nema studenata za izabrane filtere." : "Svi aktivni studenti su vec upisani."}
           className="py-6"
         />
       ) : (
@@ -104,7 +104,7 @@ export function AvailableStudentList({
                       {enrollLoading === s.id
                         ? <Spinner />
                         : <UserPlus />}
-                      <span>Upiši</span>
+                      <span>Upi�i</span>
                     </button>
                   </div>
                   <hr className="border-t border-primary-200/30" />
@@ -119,7 +119,7 @@ export function AvailableStudentList({
   );
 }
 
-// ── Enrolled students list ─────────────────────────────────────────────────────
+// -- Enrolled students list -----------------------------------------------------
 
 interface EnrolledProps {
   pageStudents: StudentSubject[];
@@ -180,7 +180,7 @@ export function EnrolledStudentList({
 
       {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
-          Poništivanje filtera
+          Poni�tivanje filtera
         </button>
       )}
 
@@ -217,7 +217,7 @@ export function EnrolledStudentList({
                       {enrollLoading === ss.student.id
                         ? <Spinner color="border-warn" />
                         : <UserMinus />}
-                      <span>Ispiši</span>
+                      <span>Ispi�i</span>
                     </button>
                   </div>
                   <hr className="border-t border-primary-200/30" />

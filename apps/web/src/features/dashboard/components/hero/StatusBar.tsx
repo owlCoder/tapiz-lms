@@ -1,5 +1,5 @@
-Ôªøimport { Gear } from "../../../../components/icons";
-import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
+import { Gear } from "../../../../shared/components/icons";
+import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600);
@@ -20,10 +20,10 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
   const dbOk = health?.database.status === "connected";
 
   const pills = [
-    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "‚Äî" },
-    { label: "API", value: health ? `v${health.version} ¬∑ ${health.database.latency_ms ?? "‚Äî"}ms` : "‚Äî" },
-    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "‚Äî") : "‚Äî" },
-    { label: "INFRASTRUKTURA", value: "‚óè Operativno", cls: ok ? "text-good" : "text-warn" },
+    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "ó" },
+    { label: "API", value: health ? `v${health.version} ∑ ${health.database.latency_ms ?? "ó"}ms` : "ó" },
+    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "ó") : "ó" },
+    { label: "INFRASTRUKTURA", value: "? Operativno", cls: ok ? "text-good" : "text-warn" },
   ];
 
   return (

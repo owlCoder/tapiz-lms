@@ -1,13 +1,14 @@
-﻿// Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
+// Istorijski trend po studentu � prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { useStudents, useMySubjects, useSubjectStudents } from "../../hooks/useQueries";
-import { useDebounce } from "../../hooks/debouncer/useDebounce";
-import { User, Book, Search, X, Info } from "../../components/icons";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { useStudents } from "../../features/students/hooks/useStudentQueries";
+import { useMySubjects, useSubjectStudents } from "../../features/subjects/hooks/useSubjectQueries";
+import { useDebounce } from "../../shared/hooks/useDebounce";
+import { User, Book, Search, X, Info } from "../../shared/components/icons";
 import { StudentPicker } from "../../features/analytics/components/student-trend/StudentPicker";
 import { SubjectDataFetcher } from "../../features/analytics/components/student-trend/SubjectAttendanceCard";
-import { SkeletonStudentsTrendPage } from "../../components/ui/skeleton/StudentsTrendSkeleton";
+import { SkeletonStudentsTrendPage } from "../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 
 const PAGE_SIZE = 5;
 
@@ -20,7 +21,7 @@ export default function StudentTrendPage() {
   const [page, setPage] = useState(1);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
 
-  // ── Server-side paginated + filtered student list ─────────────────────────────
+  // -- Server-side paginated + filtered student list -----------------------------
   const { data: pageResult, isLoading: loadingStudents } = useStudents(
     page,
     PAGE_SIZE,
@@ -34,7 +35,7 @@ export default function StudentTrendPage() {
   const totalItems = pageResult?.total ?? 0;
   const totalPages = pageResult?.totalPages ?? 1;
 
-  // ── Subject filter: get enrolled student IDs from the existing endpoint ───────
+  // -- Subject filter: get enrolled student IDs from the existing endpoint -------
   const { data: enrolledRaw = [], isLoading: loadingEnrolled } = useSubjectStudents(selectedSubjectForStudentFilter);
   const enrolledIds = useMemo(() => {
     if (!selectedSubjectForStudentFilter) return null;
@@ -50,7 +51,7 @@ export default function StudentTrendPage() {
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
 
-  // ── Options for dropdowns (first 100 students, no filters) ────────────────────
+  // -- Options for dropdowns (first 100 students, no filters) --------------------
   const { data: allForOptions } = useStudents(1, 100);
   const smerOptions = useMemo(() => {
     const set = new Set((allForOptions?.data ?? []).map((s) => s.smer).filter(Boolean));
@@ -63,7 +64,7 @@ export default function StudentTrendPage() {
 
   const selectedStudent = visibleStudents.find((s) => s.id === selectedStudentId) ?? null;
 
-  // ── Handlers ─────────────────────────────────────────────────────────────────
+  // -- Handlers -----------------------------------------------------------------
   const resetFilters = useCallback(() => {
     setSearch("");
     setSelectedSmer("");
@@ -110,8 +111,8 @@ export default function StudentTrendPage() {
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
-              Detaljan pregled prisustva i napretka po studentu — sedmična aktivnost, poeni po predmetima i istorija
-              pohađanja tokom semestra. Odaberite studenta na levoj strani.
+              Detaljan pregled prisustva i napretka po studentu � sedmicna aktivnost, poeni po predmetima i istorija
+              pohadanja tokom semestra. Odaberite studenta na levoj strani.
             </p>
           </div>
 
@@ -131,7 +132,7 @@ export default function StudentTrendPage() {
                 </div>
 
                 <div className="p-4 space-y-3">
-                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretražite</div>
+                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretra�ite</div>
 
                   <div className="space-y-2">
                     <div className="relative">
@@ -147,7 +148,7 @@ export default function StudentTrendPage() {
                         <button
                           onClick={resetFilters}
                           className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2"
-                          title="Obriši pretragu"
+                          title="Obri�i pretragu"
                         >
                           <X size={13} />
                         </button>
@@ -188,7 +189,7 @@ export default function StudentTrendPage() {
                   </div>
 
                   {isSubjectFilterLoading && (
-                    <div className="kicker text-txt-4">Učitavanje podataka o predmetu...</div>
+                    <div className="kicker text-txt-4">Ucitavanje podataka o predmetu...</div>
                   )}
 
                   <StudentPicker
@@ -235,14 +236,14 @@ export default function StudentTrendPage() {
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
                   <User size={36} className="mb-3 opacity-30" />
                   <p className="text-sm text-txt-3">Odaberite studenta sa liste</p>
-                  <p className="kicker mt-1 text-txt-4">Videćete detaljan pregled prisustva po predmetima</p>
+                  <p className="kicker mt-1 text-txt-4">Videcete detaljan pregled prisustva po predmetima</p>
                 </div>
               )}
 
               {selectedStudent && loadingSubjects && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
                   <div className="w-5 h-5 border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
-                  <span className="kicker text-txt-4">Učitavanje predmeta...</span>
+                  <span className="kicker text-txt-4">Ucitavanje predmeta...</span>
                 </div>
               )}
 

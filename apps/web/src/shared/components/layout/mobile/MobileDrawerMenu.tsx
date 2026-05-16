@@ -1,0 +1,259 @@
+import { useState } from "react";
+import { useLocation, Link } from "react-router-dom";
+import type { NavEntry, NavItem } from "../../../../types/NavItem";
+import { Icons } from "../../icons/LayoutIcons";
+import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
+import { UserNavBarInfo } from "../../../../types/UserNavBarInfo";
+import { User } from "../../icons";
+import { useTheme } from "../../../../shared/hooks/useTheme";
+
+function flattenNav(entries: NavEntry[]): NavItem[] {
+  const items: NavItem[] = [];
+  for (const entry of entries) {
+    if (entry.kind === "item") items.push(entry.item);
+    else items.push(...entry.group.items);
+  }
+  return items;
+}
+
+
+export const MobileDrawerMenu = ({
+  onClose,
+  user,
+  navItems,
+  location,
+  onSettingsClick,
+  onGuideClick,
+  onLogout,
+}: {
+  isOpen?: boolean;
+  onClose: () => void;
+  user: UserNavBarInfo | null;
+  navItems: NavEntry[];
+  location: ReturnType<typeof useLocation>;
+  onSettingsClick: () => void;
+  onGuideClick?: () => void;
+  onLogout: () => void;
+}) => {
+  const [showMoreSheet, setShowMoreSheet] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  if (navItems.length === 0) return null;
+
+  const allFlat = flattenNav(navItems);
+  const primaryItems = allFlat.slice(0, 4);
+
+  // For "Više" sheet: group entries that aren't in primary bar
+  const primaryPaths = new Set(primaryItems.map((i) => i.to));
+  const extraEntries = navItems
+    .map((entry) => {
+      if (entry.kind === "item") {
+        return primaryPaths.has(entry.item.to) ? null : entry;
+      }
+      const filtered = entry.group.items.filter((i) => !primaryPaths.has(i.to));
+      return filtered.length > 0
+        ? { kind: "group" as const, group: { ...entry.group, items: filtered } }
+        : null;
+    })
+    .filter(Boolean) as NavEntry[];
+
+  return (
+    <>
+      <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg border-t shadow-lg sm:hidden pb-safe">
+        <div className="flex justify-around items-center px-2 py-2">
+          {primaryItems.map((item) => {
+            const active = location.pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onClose}
+                className={`flex flex-col items-center gap-1 px-2 py-1 rounded-lg transition-all ${
+                  active
+                    ? "text-primary-600 drop-shadow-sm"
+                    : "text-gray-700 hover:text-primary-500"
+                }`}
+              >
+                <span className="flex items-center justify-center [&_svg]:w-7 [&_svg]:h-7">
+                  {item.icon}
+                </span>
+                <span className="text-[11px] font-medium">{item.label}</span>
+              </Link>
+            );
+          })}
+          <button
+            onClick={() => setShowMoreSheet(true)}
+            className="flex flex-col items-center gap-1 px-2 py-1 rounded-lg transition-colors text-gray-700 hover:text-primary-500"
+          >
+            <span className="text-3xl leading-none">⋮</span>
+            <span className="text-[11px] font-medium">Više</span>
+          </button>
+        </div>
+      </div>
+
+      {showMoreSheet && (
+        <div
+          className="sm:hidden fixed inset-0 z-80 border-t border-primary-100"
+          onClick={() => setShowMoreSheet(false)}
+        >
+          <div className="absolute inset-0 backdrop-blur-lg transition-all" />
+          <div
+            className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 bg-ink-100 backdrop-blur-xl border-t border-border shadow-2xl flex flex-col pb-safe animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)] max-h-[85vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="overflow-y-auto py-2">
+              <div className="px-4 py-3 flex items-center gap-3 border-b border-border mb-2">
+                <UserInitialsAvatar
+                  firstName={user?.firstName}
+                  lastName={user?.lastName}
+                  size="lg"
+                />
+                <div>
+                  <p className="text-base font-semibold text-txt-1">
+                    {user?.firstName} {user?.lastName}
+                  </p>
+                  <span className="inline-flex items-center font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-primary-300 text-primary-300">
+                    {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mb-4">
+                <div className="flex items-center gap-1.5 px-4 pt-4 pb-2">
+                  <User className="text-txt-3 text-base" />
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
+                    Nalog
+                  </p>
+                </div>
+                <div className="grid grid-cols-3 gap-3 px-4">
+                  <button
+                    onClick={() => { setShowMoreSheet(false); onSettingsClick(); }}
+                    className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
+                      {Icons.gear}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">Podešavanja</span>
+                  </button>
+                  <button
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center text-txt-3">
+                      {theme === "dark" ? (
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="5"/>
+                          <line x1="12" y1="1" x2="12" y2="3"/>
+                          <line x1="12" y1="21" x2="12" y2="23"/>
+                          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                          <line x1="1" y1="12" x2="3" y2="12"/>
+                          <line x1="21" y1="12" x2="23" y2="12"/>
+                          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                      ) : (
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                      )}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">
+                      {theme === "dark" ? "Svetla" : "Tamna"}
+                    </span>
+                  </button>
+                  {onGuideClick && user?.role === "assistant" && (
+                    <button
+                      onClick={() => { setShowMoreSheet(false); onGuideClick(); }}
+                      className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
+                    >
+                      <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
+                        {Icons.info}
+                      </span>
+                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">eUputstvo</span>
+                    </button>
+                  )}
+                  <button
+                    onClick={() => { setShowMoreSheet(false); onLogout(); }}
+                    className="flex flex-col items-center gap-2 p-3 bg-[rgba(255,122,77,.08)] hover:bg-[rgba(255,122,77,.15)] border border-[rgba(255,122,77,.25)] text-warn active:scale-95 transition-all"
+                  >
+                    <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-warn">
+                      {Icons.logOut}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-warn">Odjava</span>
+                  </button>
+                </div>
+              </div>
+
+              {extraEntries.length > 0 && (
+                <div className="mt-2 border-t border-border pt-4">
+                  {extraEntries.map((entry) => {
+                    if (entry.kind === "item") {
+                      const active = location.pathname === entry.item.to;
+                      return (
+                        <div key={entry.item.to} className="mb-5 px-4">
+                          <Link
+                            to={entry.item.to}
+                            onClick={() => { setShowMoreSheet(false); onClose(); }}
+                            className={`flex items-center gap-3 p-3 border transition-all active:scale-95 ${
+                              active
+                                ? "bg-primary-50 border-primary-300 text-primary-300"
+                                : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
+                            }`}
+                          >
+                            <span className={`[&_svg]:w-6 [&_svg]:h-6 ${active ? "text-primary-300" : "text-txt-3"}`}>
+                              {entry.item.icon}
+                            </span>
+                            <span className="font-mono text-[13px] font-medium">{entry.item.label}</span>
+                          </Link>
+                        </div>
+                      );
+                    }
+
+                    // group
+                    return (
+                      <div key={entry.group.key} className="mb-5">
+                        <div className="flex items-center gap-2 px-4 pt-2 pb-2">
+                          {entry.group.icon && (
+                            <span className="text-txt-3">{entry.group.icon}</span>
+                          )}
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
+                            {entry.group.label}
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
+                          {entry.group.items.map((item) => {
+                            const active = location.pathname === item.to;
+                            return (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                onClick={() => { setShowMoreSheet(false); onClose(); }}
+                                className={`flex flex-col items-center gap-2 p-3 border transition-all active:scale-95 ${
+                                  active
+                                    ? "bg-primary-50 border-primary-300 text-primary-300"
+                                    : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
+                                }`}
+                              >
+                                <span className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${active ? "text-primary-300" : "text-txt-3"}`}>
+                                  {item.icon}
+                                </span>
+                                <span className="font-mono text-[11px] font-medium text-center leading-tight">
+                                  {item.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};

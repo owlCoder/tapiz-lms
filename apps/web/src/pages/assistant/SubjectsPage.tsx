@@ -1,26 +1,23 @@
-Ôªøimport { useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  useMySubjects, useSubjectStudents, useInactiveSubjects,
-  useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent,
-  qk,
-} from "../../hooks/useQueries";
+import { useMySubjects, useSubjectStudents, useInactiveSubjects, useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent } from "../../features/subjects/hooks/useSubjectQueries";
+import { qk } from "../../shared/queryKeys";
 import { subjectService } from "../../features/subjects/services/subjectService";
-import Layout from "../../components/layout/UILayout";
-import { Toast } from "../../components/ui/feedback/Toast";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { useToast } from "../../hooks/useToast";
-import { useSubjectForm } from "../../hooks/useSubjectForm";
+import Layout from "../../shared/components/layout/UILayout";
+import { Toast } from "../../shared/components/ui/feedback/Toast";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { useToast } from "../../shared/hooks/useToast";
+import { useSubjectForm } from "../../features/subjects/hooks/useSubjectForm";
 import { SubjectForm } from "../../features/subjects/components/SubjectForm";
 import { SubjectListPanel } from "../../features/subjects/components/SubjectListPanel";
 import { StudentSubject } from "../../shared/models/StudentSubject";
 import { Subject } from "../../shared/models/Subject";
-import { Book, Info, Plus, X } from "../../components/icons";
-import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
-import { Button } from "../../components/ui/forms/Button";
-import { useAvailableStudents } from "../../hooks/subjects/useSubjectQueries";
-import { SkeletonSubjectCard } from "../../components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { Book, Info, Plus, X } from "../../shared/components/icons";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { useAvailableStudents } from "../../features/subjects/hooks/useSubjectQueries";
+import { SkeletonSubjectCard } from "../../shared/components/ui/skeleton/CardSkeletons";
+import { SkeletonPageHeader } from "../../shared/components/ui/skeleton/PageSkeletons";
 import { SubjectDetailPanel } from "../../features/subjects/components/SubjectDetailPanel";
 
 type PanelTab = "studenti" | "asistenti";
@@ -105,7 +102,7 @@ export default function SubjectsPage() {
         });
       });
     } catch {
-      showToast("Gre≈°ka pri ƒçuvanju redosleda predmeta", false);
+      showToast("Greöka pri cuvanju redosleda predmeta", false);
     }
   }, [qc, showToast]);
 
@@ -113,7 +110,7 @@ export default function SubjectsPage() {
     if (!confirmActivate) return;
     activateSubject.mutate(confirmActivate.id, {
       onSuccess: () => { if (selectedSubject?.id === confirmActivate.id) setSelectedSubject(null); showToast("Predmet aktiviran", true); setConfirmActivate(null); },
-      onError: (e) => { showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Gre≈°ka pri aktivaciji", false); setConfirmActivate(null); },
+      onError: (e) => { showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greöka pri aktivaciji", false); setConfirmActivate(null); },
     });
   };
 
@@ -121,7 +118,7 @@ export default function SubjectsPage() {
     if (!confirmDeactivate) return;
     deactivateSubject.mutate(confirmDeactivate.id, {
       onSuccess: () => { if (selectedSubject?.id === confirmDeactivate.id) setSelectedSubject(null); showToast("Predmet deaktiviran", true); setConfirmDeactivate(null); },
-      onError: (e) => { showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Gre≈°ka", false); setConfirmDeactivate(null); },
+      onError: (e) => { showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greöka", false); setConfirmDeactivate(null); },
     });
   };
 
@@ -130,7 +127,7 @@ export default function SubjectsPage() {
     setEnrollLoading(studentId);
     enrollStudent.mutate({ subjectId: selectedSubject.id, studentId }, {
       onSuccess: () => { showToast("Student upisan", true); invalidateAvailableStudents(); },
-      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Gre≈°ka", false),
+      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greöka", false),
       onSettled: () => setEnrollLoading(null),
     });
   };
@@ -144,7 +141,7 @@ export default function SubjectsPage() {
       invalidateAvailableStudents();
       showToast(res.data.message, true);
     } catch (e) {
-      showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Gre≈°ka pri grupnom upisu", false);
+      showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greöka pri grupnom upisu", false);
     } finally { setBatchEnrollLoading(false); }
   };
 
@@ -157,7 +154,7 @@ export default function SubjectsPage() {
         invalidateAvailableStudents();
         showToast("Student ispisan", true);
       },
-      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Gre≈°ka", false),
+      onError: (e) => showToast((e as import("axios").AxiosError<{ message?: string }>).response?.data?.message ?? "Greöka", false),
       onSettled: () => setEnrollLoading(null),
     });
   };
@@ -172,8 +169,8 @@ export default function SubjectsPage() {
         });
       }
       invalidateAvailableStudents();
-      showToast(`Uspe≈°no ispisano ${studentIds.length} studenata`, true);
-    } catch { showToast("Gre≈°ka pri grupnom ispisu", false); }
+      showToast(`Uspeöno ispisano ${studentIds.length} studenata`, true);
+    } catch { showToast("Greöka pri grupnom ispisu", false); }
     finally { setBatchUnenrollLoading(false); }
   };
 
@@ -182,9 +179,9 @@ export default function SubjectsPage() {
       const updated = await subjectService.update(subject.id, { allowSelfEnrollment: enabled });
       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === subject.id ? updated.data : s));
       if (selectedSubject?.id === subject.id) setSelectedSubject(updated.data);
-      showToast(enabled ? "Samostalni upis omoguƒáen" : "Samostalni upis onemoguƒáen", true);
+      showToast(enabled ? "Samostalni upis omogucen" : "Samostalni upis onemogucen", true);
     } catch {
-      showToast("Gre≈°ka pri promeni pode≈°avanja upisa", false);
+      showToast("Greöka pri promeni podeöavanja upisa", false);
     }
   };
 
@@ -200,13 +197,13 @@ export default function SubjectsPage() {
 
       {confirmDeactivate && (
         <ConfirmDialog icon={<X className="text-red-800" size={20} />} title="Arhiviranje predmeta" danger
-          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> biƒáe deaktiviran.</>}
+          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> bice deaktiviran.</>}
           confirmLabel="Potvrdi" loading={deactivateSubject.isPending}
           onConfirm={handleDeactivate} onCancel={() => setConfirmDeactivate(null)} />
       )}
       {confirmActivate && (
         <ConfirmDialog icon={<Info className="text-primary-600" size={20} />} title="Aktiviranje predmeta"
-          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> ƒáe biti ponovo aktiviran.</>}
+          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> ce biti ponovo aktiviran.</>}
           confirmLabel="Aktiviranje" loading={activateSubject.isPending}
           onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)} />
       )}
@@ -232,7 +229,7 @@ export default function SubjectsPage() {
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
               <p>
-                Upravljajte predmetima ‚Äî dodajte nove, ureƒëujte podatke, menjajte redosled prevlaƒçenjem i upravljajte
+                Upravljajte predmetima ó dodajte nove, uredujte podatke, menjajte redosled prevlacenjem i upravljajte
                 upisom studenata. Kliknite na predmet za prikaz upisanih studenata i asistenata.
               </p>
             </div>
@@ -252,7 +249,7 @@ export default function SubjectsPage() {
                     ? () => form.handleUpdate(selectedSubject?.id, (updated, wasSelected) => {
                       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === updated.id ? updated : s));
                       if (wasSelected) setSelectedSubject(updated);
-                      showToast("Predmet a≈æuriran", true);
+                      showToast("Predmet aûuriran", true);
                     }, (msg) => showToast(msg, false))
                     : () => form.handleCreate((s) => {
                       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []), s]);

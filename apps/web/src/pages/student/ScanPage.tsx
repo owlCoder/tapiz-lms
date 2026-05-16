@@ -1,11 +1,11 @@
-﻿// Student page for scanning a QR code to mark attendance via camera.
+// Student page for scanning a QR code to mark attendance via camera.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { attendanceService } from "../../features/attendance/services/attendanceService";
-import Layout from "../../components/layout/UILayout";
-import { Button } from "../../components/ui/forms/Button";
-import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../components/icons";
-import { PageHeader } from "../../components/shared/PageHeader";
+import Layout from "../../shared/components/layout/UILayout";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../shared/components/icons";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
@@ -75,7 +75,7 @@ export default function ScanPage() {
           } catch (e: unknown) {
             setScanState("error");
             const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
-            setMessage(axiosErr.response?.data?.message ?? "Greška pri skeniranju");
+            setMessage(axiosErr.response?.data?.message ?? "Gre�ka pri skeniranju");
           }
           return;
         }
@@ -84,7 +84,7 @@ export default function ScanPage() {
       rafRef.current = requestAnimationFrame(() => { void tick(); });
     } catch { void 0;
       setScanState("error");
-      setMessage("Nije moguće pristupiti kameri");
+      setMessage("Nije moguce pristupiti kameri");
     }
   };
 
@@ -105,7 +105,7 @@ export default function ScanPage() {
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
             Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na
-            terminu. Usmerite kameru prema kodu i sačekajte potvrdu.
+            terminu. Usmerite kameru prema kodu i sacekajte potvrdu.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export default function ScanPage() {
         >
           {scanState !== "scanning" ? (
             <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>
-              {scanState === "error" ? "Pokušajte ponovo" : "Pokretanje kamere"}
+              {scanState === "error" ? "Poku�ajte ponovo" : "Pokretanje kamere"}
             </Button>
           ) : (
             <Button

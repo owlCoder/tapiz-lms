@@ -1,5 +1,5 @@
-﻿// Skeleton layout for the form responses panel while data loads.
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+// Skeleton layout for the form responses panel while data loads.
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 
 export function ResponsesLoadingSkeleton() {
   return (

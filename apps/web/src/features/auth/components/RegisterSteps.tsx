@@ -1,5 +1,5 @@
-﻿// Multi-step registration wizard covering study program, personal info, and password.
-import { Book, Calendar, ChevronDown, Eye, EyeOff, Hash, Info, LockIcon, Mail, User,  } from "../../../components/icons";
+// Multi-step registration wizard covering study program, personal info, and password.
+import { Book, Calendar, ChevronDown, Eye, EyeOff, Hash, Info, LockIcon, Mail, User,  } from "../../../shared/components/icons";
 import { SMERS, YEARS, type RegisterForm, passwordStrength } from "../../../utils/register";
 
 function FieldWrapper({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
@@ -76,7 +76,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">Prezime</label>
           <FieldWrapper icon={<User />}>
-            <input type="text" className="input-field pl-10" placeholder="Prezimić" value={form.lastName} onChange={e => set("lastName", e.target.value)} autoFocus />
+            <input type="text" className="input-field pl-10" placeholder="Prezimic" value={form.lastName} onChange={e => set("lastName", e.target.value)} autoFocus />
           </FieldWrapper>
         </div>
         <div>
@@ -100,7 +100,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         </FieldWrapper>
         <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
           <Info size={11} />
-          {form.email ? "Email je automatski generisan — možete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
+          {form.email ? "Email je automatski generisan � mo�ete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
         </p>
       </div>
     </div>

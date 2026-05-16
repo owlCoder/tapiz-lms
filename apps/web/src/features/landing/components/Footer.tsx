@@ -1,6 +1,6 @@
-ï»¿// components/landing/Footer.tsx
+// components/landing/Footer.tsx
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../components/icons";
+import { LogoMark } from "../../../shared/components/icons";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex items-center gap-2">
           <LogoMark size={24} />
           <span className="text-sm font-medium" style={{ color: "var(--color-primary-300)" }}>
-            Tapiz Â· Tapiz Labs &copy; {new Date().getFullYear()} Â· Sva prava zadrÅ¾ana.
+            Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
           </span>
         </div>
         <div className="flex gap-6">

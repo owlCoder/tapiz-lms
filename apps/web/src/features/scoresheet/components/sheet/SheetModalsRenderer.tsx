@@ -1,11 +1,11 @@
-﻿// Renders all scoresheet-level modals from a single place to keep the page clean.
+// Renders all scoresheet-level modals from a single place to keep the page clean.
 import { ReactNode } from "react";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { AddColumnModal } from "../columns/modals/AddColumnModal";
 import { EditColumnModal } from "../columns/modals/EditColumnModal";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
 import { NewSheetModal } from "../modals/NewSheetModal";
 import { TransferWizard } from "../modals/TransferWizard";
 

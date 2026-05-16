@@ -1,5 +1,5 @@
-﻿// Header bar for the AttendanceModal showing session info and close button.
-import { Users, X } from "../../../../components/icons";
+// Header bar for the AttendanceModal showing session info and close button.
+import { Users, X } from "../../../../shared/components/icons";
 import type { Session } from "../../../../shared/models/Session";
 
 interface Props {

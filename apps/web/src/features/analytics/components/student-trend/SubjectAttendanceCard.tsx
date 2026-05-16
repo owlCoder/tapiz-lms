@@ -1,6 +1,7 @@
-﻿import { useMemo, useState } from "react";
-import { Book, Alert, CheckCircle, Info } from "../../../../components/icons";
-import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../../../hooks/useQueries";
+import { useMemo, useState } from "react";
+import { Book, Alert, CheckCircle, Info } from "../../../../shared/components/icons";
+import { useAttendanceStats, useAttendanceMatrix } from "../../../../features/attendance/hooks/useAttendanceQueries";
+import { useSessions } from "../../../../features/attendance/hooks/useSessionQueries";
 import {
   getStudentRow, getStudentMatrix, buildWeeklyBuckets, computeFilteredStats,
 } from "../../../../utils/studentTrendHelpers";
@@ -14,7 +15,7 @@ import type { Session } from "../../../../shared/models/Session";
 import { AttendanceDotGrid } from "./AttendanceDotGrid";
 import { AttendanceTrendChart } from "./AttendanceTrendChart";
 
-// ── Type filter pill bar ──────────────────────────────────────────────────────
+// -- Type filter pill bar ------------------------------------------------------
 interface TypeTabsProps {
   available: SessionType[];
   active: SessionType | null;
@@ -42,7 +43,7 @@ function TypeTabs({ available, active, onChange }: TypeTabsProps) {
   );
 }
 
-// ── Main card ─────────────────────────────────────────────────────────────────
+// -- Main card -----------------------------------------------------------------
 interface SubjectAttendanceCardProps {
   subject: Subject;
   stats: AttendanceStats;
@@ -126,7 +127,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           </div>
           <div className="min-w-0">
             <div className="font-display text-sm font-semibold text-txt-1 truncate">{subject.name}</div>
-            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} · Prag: {subject.absenceThreshold}</div>
+            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} � Prag: {subject.absenceThreshold}</div>
           </div>
         </div>
         <div className="text-right shrink-0">
@@ -164,7 +165,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   );
 }
 
-// ── Data fetcher wrapper ──────────────────────────────────────────────────────
+// -- Data fetcher wrapper ------------------------------------------------------
 interface SubjectDataFetcherProps {
   subject: Subject;
   student: Student;

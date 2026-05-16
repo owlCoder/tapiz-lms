@@ -1,5 +1,5 @@
-﻿import { Section } from "../../../types/SettingsDialog";
-import { X, Gear } from "../../../components/icons";
+import { Section } from "../../../types/SettingsDialog";
+import { X, Gear } from "../../../shared/components/icons";
 
 interface MobileNavProps {
   section: Section;
@@ -96,7 +96,7 @@ export function DesktopNav({ section, setSection, nav }: DesktopNavProps) {
           letterSpacing: "0.2em",
           textTransform: "uppercase",
         }}>
-          Podešavanja
+          Pode�avanja
         </span>
       </div>
       <nav className="flex-1 pt-2" style={{ display: "flex", flexDirection: "column", gap: 2 }}>

@@ -1,14 +1,14 @@
-﻿// Single question card inside the form builder with move/delete controls.
-import * as Icon from "../../../components/icons";
-import { Checkbox } from "../../../components/ui/forms/Checkbox";
+// Single question card inside the form builder with move/delete controls.
+import * as Icon from "../../../shared/components/icons";
+import { Checkbox } from "../../../shared/components/ui/forms/Checkbox";
 import { FormQuestion } from "../models/FormQuestion";
 import { QuestionType } from "../../../types/question";
 
 const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
   { value: "text",     label: "Kratak tekst"   },
-  { value: "textarea", label: "Dugačak tekst"  },
+  { value: "textarea", label: "Dugacak tekst"  },
   { value: "number",   label: "Broj"           },
-  { value: "select",   label: "Padajuća lista" },
+  { value: "select",   label: "Padajuca lista" },
 ];
 
 function needsOptions(type: QuestionType) {

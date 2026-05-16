@@ -1,4 +1,4 @@
-import { ActivityMenu, Book, Users, Calendar, QrCode } from "../components/icons";
+import { ActivityMenu, Book, Users, Calendar, QrCode } from "../shared/components/icons";
 
 export const ONBOARDING_KEY = "tapiz_onboarding_done";
 

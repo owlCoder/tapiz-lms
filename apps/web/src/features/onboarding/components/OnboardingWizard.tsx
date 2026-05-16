@@ -1,13 +1,13 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
-import { useMySubjects } from "../../../hooks/useQueries";
+import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 import { ProgressBar } from "./ProgressBar";
 import { WelcomeStep } from "./steps/WelcomeStep";
 import { SubjectStep } from "./steps/SubjectStep";
 import { StudentsStep } from "./steps/StudentsStep";
 import { SessionStep } from "./steps/SessionStep";
 import { QrStep } from "./steps/QrStep";
-import { ChevronLeft } from "../../../components/icons";
+import { ChevronLeft } from "../../../shared/components/icons";
 import { STEPS } from "../../../constants/OnboardingSteps";
 import { StepStrip } from "./steps/StepStrip";
 import { ONBOARDING_KEY } from "../../../constants/OnboardingSteps";
@@ -114,7 +114,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
                 onClick={finish}
                 className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
               >
-                Preskočite vodič
+                Preskocite vodic
               </button>
             )}
           </div>

@@ -1,5 +1,5 @@
 import type { NavEntry } from "../types/NavItem";
-import { Icons, SectionIcons } from "../components/icons/LayoutIcons";
+import { Icons, SectionIcons } from "../shared/components/icons/LayoutIcons";
 
 export const STUDENT_NAV: NavEntry[] = [
   { kind: "item",  item: { label: "Pregled",    to: "/dashboard",          icon: Icons.home } },

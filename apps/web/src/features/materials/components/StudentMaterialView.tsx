@@ -1,12 +1,12 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
-import { Toast } from "../../../components/ui/feedback/Toast";
-import * as Icon from "../../../components/icons";
-import { qk } from "../../../hooks/queryKeys";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
+import * as Icon from "../../../shared/components/icons";
+import { qk } from "../../../shared/queryKeys";
 import { materialService } from "../services/materialService";
-import { useToast } from "../../../hooks/useToast";
-import { SkeletonMaterialList } from "../../../components/ui/skeleton/PageSkeletons";
+import { useToast } from "../../../shared/hooks/useToast";
+import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import type { MaterialSummaryDto } from "../models/MaterialSummaryDto";
 
 function timeAgo(iso: string): string {
@@ -29,7 +29,7 @@ function MaterialCard({ material }: { material: MaterialSummaryDto }) {
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast("Gre�ka pri preuzimanju fajla", false);
     }
   };
 

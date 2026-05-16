@@ -1,8 +1,8 @@
-﻿import { SessionType } from "../../../../../constants/SessionTypes";
+import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Users, Trash } from "../../../../../components/icons";
-import { StatusBadge } from "../../../../../components/ui/feedback/StatusBadge";
+import { Users, Trash } from "../../../../../shared/components/icons";
+import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
 
 interface TableProps {
@@ -30,7 +30,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
             </div>
             <div className="flex items-center justify-between text-xs text-gray-400">
               <span>
-                Ističe:{" "}
+                Istice:{" "}
                 <span className="text-gray-600 font-medium">
                   {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
                 </span>

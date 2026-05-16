@@ -1,14 +1,14 @@
-﻿// pages/student/StudentCalendarPage.tsx
+// pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { Calendar } from "../../components/icons";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { Calendar } from "../../shared/components/icons";
 import { MinimalSession, SessionCalendar } from "../../features/calendar/components/SessionCalendar";
-import { useMyAttendance } from "../../hooks/useQueries";
+import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
 import type { MyAttendance } from "../../shared/models/Attendance";
-import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
+import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
 
 export default function StudentCalendarPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -30,7 +30,7 @@ export default function StudentCalendarPage() {
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title="Kalendar prisustva"
-          subtitle="Pregled termina i vašeg prisustva po mesecu"
+          subtitle="Pregled termina i va�eg prisustva po mesecu"
           action={
             <SubjectSelector
               value={subjectId}

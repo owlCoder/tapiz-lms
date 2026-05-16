@@ -1,10 +1,10 @@
-﻿// Overview tab: trend, distribution, cumulative, absence-spike charts.
+// Overview tab: trend, distribution, cumulative, absence-spike charts.
 import { TrendChart } from "./charts/TrendChart";
 import { DistributionChart } from "./charts/DistributionChart";
 import { CumulativeAttendanceChart } from "./charts/CumulativeAttendanceChart";
 import { AbsenceSpikesChart } from "./charts/AbsenceSpikesChart";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
-import { Alert, Compare, Grid, History } from "../../../components/icons";
+import { Alert, Compare, Grid, History } from "../../../shared/components/icons";
 
 interface Props {
   stats: AttendanceStats;
@@ -40,7 +40,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">Distribucija prisustva studenata</h3>
-              <p className="text-xs text-primary-600 mt-0.5">Broj studenata po procentu prisustva u normi ≤{absenceThreshold} izostanaka</p>
+              <p className="text-xs text-primary-600 mt-0.5">Broj studenata po procentu prisustva u normi ={absenceThreshold} izostanaka</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -69,9 +69,9 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Alert size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">Neuobičajeni trend odsustva</h3>
+              <h3 className="text-base font-semibold text-gray-900">Neuobicajeni trend odsustva</h3>
               <p className="text-xs text-primary-600 mt-0.5">
-                Termini sa neuobičajeno visokim odsustvom (crveni stubići &gt; 20%)
+                Termini sa neuobicajeno visokim odsustvom (crveni stubici &gt; 20%)
               </p>
             </div>
           </div>

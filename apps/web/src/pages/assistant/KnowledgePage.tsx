@@ -1,10 +1,10 @@
-﻿import { useState, useEffect } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../components/ui/skeleton/PageSkeletons";
-import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import * as Icon from "../../components/icons";
-import { useMySubjects } from "../../hooks/subjects/useSubjectQueries";
+import { useState, useEffect } from "react";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../shared/components/ui/skeleton/PageSkeletons";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../shared/components/icons";
+import { useMySubjects } from "../../features/subjects/hooks/useSubjectQueries";
 import { QuestionBankList } from "../../features/knowledge/components/theoretical/QuestionBankList";
 import { QuizList } from "../../features/knowledge/components/theoretical/QuizList";
 import { PracticalActivityList } from "../../features/knowledge/components/practical/PracticalActivityList";
@@ -14,7 +14,7 @@ type KnowledgeTab = "banks" | "quizzes" | "practical";
 const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
   { id: "banks", label: "Banka pitanja", icon: <Icon.Book size={14} /> },
   { id: "quizzes", label: "Kvizovi", icon: <Icon.CheckSquare size={14} /> },
-  { id: "practical", label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
+  { id: "practical", label: "Prakticna provera", icon: <Icon.FileUpload size={14} /> },
 ];
 
 export default function KnowledgePage() {

@@ -2,7 +2,7 @@ import { useState, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/auth/AuthUser";
 import type { UserRole } from "../types/UserRole";
-import { AuthContext } from "../hooks/useAuth";
+import { AuthContext } from "../features/auth/hooks/useAuth";
 
 interface JwtClaims {
   sub: number;

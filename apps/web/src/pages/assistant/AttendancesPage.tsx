@@ -1,25 +1,28 @@
-Ôªø// Assistant page showing all attendance records for a subject with export.
+// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
-import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
-import { Toast } from "../../components/ui/feedback/Toast";
-import { Button } from "../../components/ui/forms/Button";
+import { useAttendances } from "../../features/attendance/hooks/useAttendanceQueries";
+import { useSessions } from "../../features/attendance/hooks/useSessionQueries";
+import { useSubjectStudents } from "../../features/subjects/hooks/useSubjectQueries";
+import { qk } from "../../shared/queryKeys";
+import Layout from "../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import { Toast } from "../../shared/components/ui/feedback/Toast";
+import { Button } from "../../shared/components/ui/forms/Button";
 import { SessionAttendancePanel } from "../../features/attendance/components/attendance/SessionAttendancePanel";
 import { AttendanceFilters } from "../../features/attendance/components/attendance/AttendanceFilters";
 import { attendanceService } from "../../features/attendance/services/attendanceService";
-import { usePdfExport } from "../../hooks/usePdfExport";
-import { useToast } from "../../hooks/useToast";
+import { usePdfExport } from "../../features/analytics/hooks/usePdfExport";
+import { useToast } from "../../shared/hooks/useToast";
 import type { Attendance } from "../../shared/models/Attendance";
 import type { Subject } from "../../shared/models/Subject";
 import { AttendanceTable } from "../../features/attendance/components/attendance/SessionAttendanceTable";
-import { CheckSquare, Pdf, Trash, Info } from "../../components/icons";
+import { CheckSquare, Pdf, Trash, Info } from "../../shared/components/icons";
 import { SessionType } from "../../constants/SessionTypes";
-import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
+import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
 
 const ATTENDANCE_PER_PAGE = 10;
 
@@ -71,7 +74,7 @@ export default function AttendancesPage() {
       showToast("Prisustvo dodato", true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Gre≈°ka pri dodavanju", false);
+      showToast(ax.response?.data?.message ?? "Greöka pri dodavanju", false);
     }
   };
 
@@ -86,7 +89,7 @@ export default function AttendancesPage() {
       showToast(res.data.message, true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Gre≈°ka pri grupnom dodavanju", false);
+      showToast(ax.response?.data?.message ?? "Greöka pri grupnom dodavanju", false);
     }
   };
 
@@ -99,7 +102,7 @@ export default function AttendancesPage() {
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast("Prisustvo obrisano", true);
-    } catch { showToast("Gre≈°ka pri brisanju", false); }
+    } catch { showToast("Greöka pri brisanju", false); }
   };
 
   const handleDelete = async () => {
@@ -117,7 +120,7 @@ export default function AttendancesPage() {
     if (!selectedSubject) return;
     setExporting(true);
     try { await exportAttendances(filtered, selectedSubject); }
-    catch { showToast("Gre≈°ka pri generisanju PDF-a", false); }
+    catch { showToast("Greöka pri generisanju PDF-a", false); }
     finally { setExporting(false); }
   };
 
@@ -168,7 +171,7 @@ export default function AttendancesPage() {
       {confirmDelete && (
         <ConfirmDialog
           title="Brisanje prisustva"
-          description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> biƒáe trajno obrisano.</>}
+          description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> bice trajno obrisano.</>}
           confirmLabel="Brisanje" loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
           danger
           icon={<Trash size={22} className="text-red-500" />}
@@ -194,8 +197,8 @@ export default function AttendancesPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili ruƒçno.
-            Mo≈æete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
+            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili rucno.
+            Moûete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
           </p>
         </div>
 
@@ -218,7 +221,7 @@ export default function AttendancesPage() {
 
         {subjectId && !isLoading && (
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-            {/* Filters ‚Äì takes remaining space */}
+            {/* Filters ñ takes remaining space */}
             <div className="flex-1 min-w-0">
               <AttendanceFilters
                 search={search}
@@ -236,7 +239,7 @@ export default function AttendancesPage() {
               />
             </div>
 
-            {/* Export button ‚Äì aligned to the right on desktop */}
+            {/* Export button ñ aligned to the right on desktop */}
             {!isLoading && filtered.length > 0 && selectedSubject && (
               <div className="md:mt-0 mt-2">
                 <Button

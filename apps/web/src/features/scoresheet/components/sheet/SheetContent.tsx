@@ -1,9 +1,9 @@
-﻿// Tabbed container switching between the grid view and statistics panel.
+// Tabbed container switching between the grid view and statistics panel.
 import { useState, useMemo } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table, BarChart } from "../../../../components/icons";
+import { Table, BarChart } from "../../../../shared/components/icons";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 

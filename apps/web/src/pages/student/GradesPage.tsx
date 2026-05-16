@@ -1,11 +1,11 @@
-Ôªø// Student page listing score sheets grouped by subject with per-column scores.
+// Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import { Table, Info } from "../../components/icons";
-import { useStudentScoreSubjects } from "../../hooks/useQueries";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { Table, Info } from "../../shared/components/icons";
+import { useStudentScoreSubjects } from "../../features/scoresheet/hooks/useSheetQueries";
 import { SubjectSection } from "../../features/grades/components/SubjectSection";
 
 export default function GradesPage() {
@@ -26,7 +26,7 @@ export default function GradesPage() {
             isLoading
               ? ""
               : totalSheets > 0
-              ? `${subjectGroups.length} ${subjectGroups.length === 1 ? "predmeta" : "predmeta"} ¬∑ ${totalSheets} ${totalSheets === 1 ? "tabela" : "tabele"}`
+              ? `${subjectGroups.length} ${subjectGroups.length === 1 ? "predmeta" : "predmeta"} ∑ ${totalSheets} ${totalSheets === 1 ? "tabela" : "tabele"}`
               : "Nema tabela poena"
           }
         />
@@ -34,7 +34,7 @@ export default function GradesPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Pregled va≈°ih poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa
+            Pregled vaöih poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa
             kolonama koje je asistent kreirao.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function GradesPage() {
 
         {}
         {!isLoading && subjectGroups.length === 0 && (
-          <EmptyState message="Asistenti jo≈° nisu kreirali tabele poena za va≈°e predmete." />
+          <EmptyState message="Asistenti joö nisu kreirali tabele poena za vaöe predmete." />
         )}
 
         {}

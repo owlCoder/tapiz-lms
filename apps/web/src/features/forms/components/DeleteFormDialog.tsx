@@ -1,6 +1,6 @@
-Ôªø// Confirmation dialog for permanently deleting a form.
-import { ConfirmDialog } from "../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../components/icons";
+// Confirmation dialog for permanently deleting a form.
+import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../shared/components/icons";
 
 interface DeleteFormDialogProps {
   open: boolean;
@@ -17,7 +17,7 @@ export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteF
       title="Brisanje forme"
       description={
         <>
-          Da li ste sigurni da ≈æelite da obri≈°ete formu?
+          Da li ste sigurni da ûelite da obriöete formu?
           <br />
           Ova akcija je nepovratna.
         </>

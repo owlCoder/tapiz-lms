@@ -1,9 +1,9 @@
-﻿// Paginated table of per-student attendance statistics with search and sort.
+// Paginated table of per-student attendance statistics with search and sort.
 // Uses server-side pagination when no session-type filter is active;
 // falls back to client-side when a filtered AttendanceStats override is provided.
 import { useState } from "react";
 import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
-import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
+import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { StudentStatsMobile } from "./StudentStatsMobile";
 import { useStudentStatsPaged } from "../../../../features/attendance/hooks/useAttendanceQueries";
 import { useStudentStatsData } from "../../hooks/useStudentStatsData";
@@ -11,7 +11,7 @@ import { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { SortKey, SortDir } from "../../../../shared/types/StatsRow";
 import { StudentSearchInput } from "./StudentSearchInput";
 import { StudentTableHeader } from "./StudentTableHeader";
-import { Pagination } from "../../../../components/shared/Pagination";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 
 const PAGE_SIZE = 20;
 

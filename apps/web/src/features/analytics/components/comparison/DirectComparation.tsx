@@ -1,4 +1,4 @@
-Ôªøimport { Compare } from "../../../../components/icons";
+import { Compare } from "../../../../shared/components/icons";
 
 interface DirectComparisonProps {
   avgA: number;
@@ -37,23 +37,23 @@ export function DirectComparison({
   totalAbsencesA,
   totalAbsencesB,
 }: DirectComparisonProps) {
-  const shortNameA = nameA.length > 15 ? nameA.slice(0, 15) + "‚Ä¶" : nameA;
-  const shortNameB = nameB.length > 15 ? nameB.slice(0, 15) + "‚Ä¶" : nameB;
+  const shortNameA = nameA.length > 15 ? nameA.slice(0, 15) + "Ö" : nameA;
+  const shortNameB = nameB.length > 15 ? nameB.slice(0, 15) + "Ö" : nameB;
 
   const getComparisonLabels = (valA: number, valB: number, higherIsBetter: boolean) => {
     if (valA === valB) return { labelA: "", labelB: "" };
     const aIsBetter = higherIsBetter ? valA > valB : valA < valB;
     if (aIsBetter) {
-      return { labelA: higherIsBetter ? "Vi≈°e" : "Manje", labelB: higherIsBetter ? "Manje" : "Vi≈°e" };
+      return { labelA: higherIsBetter ? "Viöe" : "Manje", labelB: higherIsBetter ? "Manje" : "Viöe" };
     } else {
-      return { labelA: higherIsBetter ? "Manje" : "Vi≈°e", labelB: higherIsBetter ? "Vi≈°e" : "Manje" };
+      return { labelA: higherIsBetter ? "Manje" : "Viöe", labelB: higherIsBetter ? "Viöe" : "Manje" };
     }
   };
 
   const metrics = [
     {
       key: "attendance",
-      label: "Proseƒçno prisustvo",
+      label: "Prosecno prisustvo",
       unit: "%",
       valueA: avgA,
       valueB: avgB,
@@ -71,7 +71,7 @@ export function DirectComparison({
     },
     {
       key: "sessions",
-      label: "Odr≈æanih termina",
+      label: "Odrûanih termina",
       unit: "",
       valueA: sessionsA,
       valueB: sessionsB,
@@ -99,7 +99,7 @@ export function DirectComparison({
     },
     {
       key: "avg_abs",
-      label: "Proseƒçno izostanaka",
+      label: "Prosecno izostanaka",
       unit: "",
       valueA: totalAbsencesA,
       valueB: totalAbsencesB,
@@ -115,8 +115,8 @@ export function DirectComparison({
           <Compare size={18} className="text-primary-600" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">Direktno poreƒëenje</h3>
-          <p className="text-xs text-primary-600 mt-0.5">Uporedni pregled kljuƒçnih pokazatelja</p>
+          <h3 className="text-base font-semibold text-gray-900">Direktno poredenje</h3>
+          <p className="text-xs text-primary-600 mt-0.5">Uporedni pregled kljucnih pokazatelja</p>
         </div>
       </div>
 
@@ -156,7 +156,7 @@ export function DirectComparison({
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelA && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === "Vi≈°e" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === "Viöe" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelA}
                       </span>
                     )}
@@ -178,7 +178,7 @@ export function DirectComparison({
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelB && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === "Vi≈°e" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === "Viöe" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelB}
                       </span>
                     )}
@@ -188,7 +188,7 @@ export function DirectComparison({
 
               {metric.valueA === metric.valueB && (
                 <div className="text-center text-[10px] text-gray-400 pt-2 mt-1 border-t border-primary-200">
-                  izjednaƒçeno
+                  izjednaceno
                 </div>
               )}
             </div>

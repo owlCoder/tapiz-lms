@@ -1,11 +1,11 @@
-ï»¿import { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../../shared/components/icons";
 import type { PracticalActivitySummaryDto } from "../../models/PracticalActivity";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "â€”";
+  if (!d) return "—";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -88,7 +88,7 @@ export function StudentPracticalView({ subjectId }: Props) {
                   )}
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs" style={{ color: "var(--color-txt-4)" }}>
-                  <span>Upload: {formatDate(a.uploadsOpenAt)} â€” {formatDate(a.uploadsCloseAt)}</span>
+                  <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
                   <span>{a.attachmentCount} fajlova zadatka</span>
                 </div>
               </div>
@@ -196,7 +196,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>VaÅ¡a predaja</p>
+          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Vaša predaja</p>
           {uploadOpen && (
             <>
               <input ref={fileInputRef} type="file" className="hidden" onChange={e => {
@@ -232,7 +232,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
                     onClick={() => downloadFileMutation.mutate(f.id)} title="Preuzmi" />
                   {uploadOpen && (
                     <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                      onClick={() => setConfirmDeleteFileId(f.id)} title="ObriÅ¡i" />
+                      onClick={() => setConfirmDeleteFileId(f.id)} title="Obriši" />
                   )}
                 </div>
               </div>
@@ -255,8 +255,8 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
       {confirmDeleteFileId !== null && (
         <ConfirmDialog
           title="Obrisati fajl?"
-          description="Fajl Ä‡e biti trajno obrisan."
-          confirmLabel="ObriÅ¡i"
+          description="Fajl ce biti trajno obrisan."
+          confirmLabel="Obriši"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}

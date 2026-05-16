@@ -1,5 +1,5 @@
-ï»¿// Sortable table of form responses with per-row detail action.
-import * as Icon from "../../../../components/icons";
+// Sortable table of form responses with per-row detail action.
+import * as Icon from "../../../../shared/components/icons";
 import { FormResponse } from "../../models/FormResponse";
 
 interface ResponsesTableProps {
@@ -39,7 +39,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
   };
 
   const renderAnswerCell = (display: string | null) => {
-    if (!display) return <span className="text-gray-300">â€”</span>;
+    if (!display) return <span className="text-gray-300">—</span>;
     if (isUrl(display)) {
       return (
         <a
@@ -59,7 +59,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
   };
 
   const renderAnswerMobile = (display: string | null) => {
-    if (!display) return <span className="text-gray-300">â€”</span>;
+    if (!display) return <span className="text-gray-300">—</span>;
     if (isUrl(display)) {
       return (
         <a
@@ -116,7 +116,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                 })}
                 {hasMoreCols && (
                   <td className="px-4 py-3">
-                    <span className="text-xs text-gray-300">Â·Â·Â·</span>
+                    <span className="text-xs text-gray-300">···</span>
                   </td>
                 )}
                 <td className="px-4 py-3 text-right">
@@ -195,7 +195,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                 ))}
                 {remainingCount > 0 && (
                   <div className="text-xs text-gray-400 pt-1">
-                    + {remainingCount} joÅ¡ polja
+                    + {remainingCount} još polja
                   </div>
                 )}
               </div>

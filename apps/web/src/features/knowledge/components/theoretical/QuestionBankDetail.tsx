@@ -1,11 +1,11 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../../shared/components/icons";
 import type { QuestionDetailDto } from "../../models/QuestionBank";
 
 interface Props {
@@ -18,9 +18,9 @@ interface Props {
 type QuestionType = "single" | "multiple" | "truefalse";
 
 const TYPE_LABELS: Record<QuestionType, string> = {
-  single: "Jedan tačan odgovor",
-  multiple: "Više tačnih odgovora",
-  truefalse: "Tačno/Netačno",
+  single: "Jedan tacan odgovor",
+  multiple: "Vi�e tacnih odgovora",
+  truefalse: "Tacno/Netacno",
 };
 
 function emptyForm() {
@@ -53,7 +53,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.addQuestion(bankId, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Tacno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netacno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -68,7 +68,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Tacno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netacno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -90,7 +90,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     setEditingQuestion(q);
     setShowForm(false);
     const tfCorrect = q.type === "truefalse"
-      ? (q.options.find(o => o.is_correct)?.text === "Tačno" ? "true" : "false")
+      ? (q.options.find(o => o.is_correct)?.text === "Tacno" ? "true" : "false")
       : "true";
     setForm({
       text: q.text,
@@ -177,7 +177,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-mono mb-1" style={{ color: "var(--color-txt-4)" }}>
-                    #{i + 1} · {TYPE_LABELS[q.type]} · {q.points} {q.points === 1 ? "bod" : "boda"}
+                    #{i + 1} � {TYPE_LABELS[q.type]} � {q.points} {q.points === 1 ? "bod" : "boda"}
                   </p>
                   <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
                 </div>
@@ -188,7 +188,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDeleteQ(q)}
-                    title="Obriši"
+                    title="Obri�i"
                   />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               </div>
               {q.explanation && (
                 <p className="text-xs italic pl-2" style={{ color: "var(--color-txt-4)" }}>
-                  Objašnjenje: {q.explanation}
+                  Obja�njenje: {q.explanation}
                 </p>
               )}
             </div>
@@ -222,8 +222,8 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       {confirmDeleteQ && (
         <ConfirmDialog
           title="Obrisati pitanje?"
-          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" će biti trajno obrisano.`}
-          confirmLabel="Obriši"
+          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "�" : ""}" ce biti trajno obrisano.`}
+          confirmLabel="Obri�i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -334,7 +334,7 @@ function QuestionInlineForm({
 
       {form.type === "truefalse" && (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tačan odgovor</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tacan odgovor</label>
           <div className="flex gap-2">
             {(["true", "false"] as const).map(v => (
               <button
@@ -348,7 +348,7 @@ function QuestionInlineForm({
                   color: form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-txt-3)",
                 }}
               >
-                {v === "true" ? "Tačno" : "Netačno"}
+                {v === "true" ? "Tacno" : "Netacno"}
               </button>
             ))}
           </div>
@@ -405,7 +405,7 @@ function QuestionInlineForm({
 
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>
-          Objašnjenje (opciono)
+          Obja�njenje (opciono)
         </label>
         <textarea
           rows={2}
@@ -413,7 +413,7 @@ function QuestionInlineForm({
           onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none resize-none"
           style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-          placeholder="Opciono objašnjenje..."
+          placeholder="Opciono obja�njenje..."
         />
       </div>
 
@@ -425,7 +425,7 @@ function QuestionInlineForm({
           loading={isPending}
           onClick={onSubmit}
         >
-          Sačuvaj
+          Sacuvaj
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
           Odustani

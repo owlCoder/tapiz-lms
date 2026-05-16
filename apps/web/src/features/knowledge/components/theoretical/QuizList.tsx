@@ -1,14 +1,14 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { quizService, bankService } from "../../services/knowledgeService";
 import { scoreSheetService } from "../../../../features/scoresheet/services/scoreSheetService";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Checkbox } from "../../../../components/ui/forms/Checkbox";
-import { RadioButton } from "../../../../components/ui/forms/RadioButton";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Checkbox } from "../../../../shared/components/ui/forms/Checkbox";
+import { RadioButton } from "../../../../shared/components/ui/forms/RadioButton";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../../shared/components/icons";
 import type { QuizSummaryDto, QuizDetailDto } from "../../models/Quiz";
 import type { QuestionBankSummaryDto } from "../../models/QuestionBank";
 import { QuizResults } from "./QuizResults";
@@ -30,7 +30,7 @@ const STATUS_LABELS = {
 };
 
 function formatDate(d: string | null) {
-  if (!d) return "‚Äî";
+  if (!d) return "ó";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -172,7 +172,7 @@ export function QuizList({ subjectId }: Props) {
     try {
       const detail = await quizService.get(quiz.id).then(r => r.data);
       setEditingQuiz(null);
-      setForm(formFromDetail(detail, "Kopija ‚Äî "));
+      setForm(formFromDetail(detail, "Kopija ó "));
       setFormMode("duplicate");
     } finally {
       setLoadingDupId(null);
@@ -257,7 +257,7 @@ export function QuizList({ subjectId }: Props) {
                   </div>
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
                     <span>{quiz.questionCount} pitanja</span>
-                    <span>maks. {quiz.maxAttempts} poku≈°aja</span>
+                    <span>maks. {quiz.maxAttempts} pokuöaja</span>
                     {quiz.durationMinutes && <span>{quiz.durationMinutes} min</span>}
                     <span>Od: {formatDate(quiz.opensAt)}</span>
                     <span>Do: {formatDate(quiz.closesAt)}</span>
@@ -292,7 +292,7 @@ export function QuizList({ subjectId }: Props) {
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(quiz)}
-                    title="Obri≈°i"
+                    title="Obriöi"
                   />
                 </div>
               </div>
@@ -304,8 +304,8 @@ export function QuizList({ subjectId }: Props) {
       {confirmDelete && (
         <ConfirmDialog
           title={`Obrisati kviz?`}
-          description={`"${confirmDelete.title}" ƒáe biti trajno obrisan.`}
-          confirmLabel="Obri≈°i"
+          description={`"${confirmDelete.title}" ce biti trajno obrisan.`}
+          confirmLabel="Obriöi"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -446,7 +446,7 @@ function QuizInlineForm({
           onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none"
           style={inputStyle}
-          placeholder="Kolokvijum 1 ‚Äî teorijski deo"
+          placeholder="Kolokvijum 1 ó teorijski deo"
         />
       </div>
 
@@ -472,18 +472,18 @@ function QuizInlineForm({
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Trajanje (min)</label>
           <input type="number" min={1} value={form.durationMinutes}
             onChange={e => setForm(f => ({ ...f, durationMinutes: e.target.value }))}
-            placeholder="neograniƒçeno"
+            placeholder="neograniceno"
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. poku≈°aja</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. pokuöaja</label>
           <input type="number" min={1} value={form.maxAttempts}
             onChange={e => setForm(f => ({ ...f, maxAttempts: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
-            Kazna za pogre≈°an <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
+            Kazna za pogreöan <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
           </label>
           <input
             type="number"
@@ -501,12 +501,12 @@ function QuizInlineForm({
 
       <div className="flex gap-4">
         <Checkbox
-          label="Me≈°a pitanja"
+          label="Meöa pitanja"
           checked={form.shuffleQuestions}
           onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))}
         />
         <Checkbox
-          label="Me≈°a opcije"
+          label="Meöa opcije"
           checked={form.shuffleOptions}
           onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))}
         />
@@ -538,7 +538,7 @@ function QuizInlineForm({
           Pitanja iz banke{" "}
           {mode === "edit" && (
             <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>
-              ({form.selectedQuestionIds.length} izabrano ‚Äî izmenite po potrebi)
+              ({form.selectedQuestionIds.length} izabrano ó izmenite po potrebi)
             </span>
           )}
         </label>
@@ -582,14 +582,14 @@ function QuizInlineForm({
                 className="w-16 px-2 py-1 text-xs outline-none"
                 style={inputStyle}
               />
-              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlaƒçenje</Button>
+              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlacenje</Button>
               <Button size="xs" variant="ghost" icon={<Icon.Check size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: allQuestionsInBank.map(q => q.id) }))}>
                 Izaberi sve
               </Button>
               <Button size="xs" variant="ghost" icon={<Icon.X size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
-                Poni≈°ti
+                Poniöti
               </Button>
             </div>
             <div className="space-y-1 max-h-48 overflow-y-auto">
@@ -606,7 +606,7 @@ function QuizInlineForm({
                   >
                     <Checkbox checked={selected} onChange={() => toggleQuestion(q.id)} />
                     <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>
-                      {q.text.length > 80 ? q.text.slice(0, 80) + "‚Ä¶" : q.text}
+                      {q.text.length > 80 ? q.text.slice(0, 80) + "Ö" : q.text}
                       <span className="ml-1" style={{ color: "var(--color-txt-4)" }}>({q.points} bod.)</span>
                     </span>
                   </label>
@@ -639,8 +639,8 @@ function QuizInlineForm({
             />
             {/* Existing number columns */}
             {allColumns.map(c => {
-              const name = c.name.length > 12 ? c.name.slice(0, 12) + "‚Ä¶" : c.name;
-              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "‚Ä¶" : c.sheetName;
+              const name = c.name.length > 12 ? c.name.slice(0, 12) + "Ö" : c.name;
+              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "Ö" : c.sheetName;
               const maxPts = c.maxPoints != null ? ` (${c.maxPoints})` : "";
               return (
                 <RadioButton
@@ -649,7 +649,7 @@ function QuizInlineForm({
                   checked={form.scoreColumnId === c.id}
                   onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
                   size="sm"
-                  label={`${name} ‚Äî ${sheet}${maxPts}`}
+                  label={`${name} ó ${sheet}${maxPts}`}
                 />
               );
             })}
@@ -721,7 +721,7 @@ function QuizInlineForm({
           loading={isPending}
           onClick={() => mode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
         >
-          {mode === "edit" ? "Saƒçuvaj izmene" : "Kreiraj kviz"}
+          {mode === "edit" ? "Sacuvaj izmene" : "Kreiraj kviz"}
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
           Odustani

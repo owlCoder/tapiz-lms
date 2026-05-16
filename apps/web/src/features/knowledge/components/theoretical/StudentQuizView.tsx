@@ -1,21 +1,21 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { quizService } from "../../services/knowledgeService";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import * as Icon from "../../../../components/icons";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../../../shared/components/icons";
 
 interface Props {
   subjectId: number;
 }
 
 function pct(score: number, max: number) {
-  if (!max) return "‚Äî";
+  if (!max) return "ó";
   return `${Math.round((score / max) * 100)}%`;
 }
 
 function formatDate(d: string | Date | null) {
-  if (!d) return "‚Äî";
+  if (!d) return "ó";
   return new Date(d as string).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -38,7 +38,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
   if (!attempt?.answers || attempt.answers.length === 0) {
     return (
       <div className="px-4 py-3 text-xs text-center" style={{ background: "var(--color-ink-400)", borderTop: "1px solid var(--color-border-hi)", color: "var(--color-txt-4)" }}>
-        Odgovori nisu dostupni (kviz jo≈° nije zatvoren ili rezultati nisu javni).
+        Odgovori nisu dostupni (kviz joö nije zatvoren ili rezultati nisu javni).
       </div>
     );
   }
@@ -108,7 +108,7 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
   if (attempts.length === 0) {
     return (
       <p className="text-xs px-4 py-3" style={{ color: "var(--color-txt-4)" }}>
-        Niste re≈°avali ovaj kviz.
+        Niste reöavali ovaj kviz.
       </p>
     );
   }
@@ -127,7 +127,7 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
           {best.score}/{best.maxScore} bod. ({pct(best.score, best.maxScore)})
         </span>
         <span className="text-[10px] ml-auto" style={{ color: "var(--color-txt-4)" }}>
-          {attempts.length} {attempts.length === 1 ? "poku≈°aj" : "poku≈°aja"}
+          {attempts.length} {attempts.length === 1 ? "pokuöaj" : "pokuöaja"}
         </span>
       </div>
 
@@ -245,7 +245,7 @@ export function StudentQuizView({ subjectId }: Props) {
                 <div className="flex flex-wrap gap-3 text-xs" style={{ color: "var(--color-txt-4)" }}>
                   <span>{q.questionCount} pitanja</span>
                   {q.durationMinutes && <span>{q.durationMinutes} min</span>}
-                  <span>maks. {q.maxAttempts} poku≈°aja</span>
+                  <span>maks. {q.maxAttempts} pokuöaja</span>
                 </div>
               </div>
               <Icon.ChevronDown

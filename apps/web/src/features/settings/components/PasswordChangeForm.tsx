@@ -1,9 +1,9 @@
-Ôªø// Form for changing the current user's password.
+// Form for changing the current user's password.
 import { useState } from "react";
 import { authService } from "../../../services/authService";
-import { Button } from "../../../components/ui/forms/Button";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import { SInput, ErrBanner } from "./SettingsSection";
-import {  X, Check, LockIcon } from "../../../components/icons";
+import {  X, Check, LockIcon } from "../../../shared/components/icons";
 
 interface PasswordFormProps {
   onBack: () => void;
@@ -32,7 +32,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       onBack();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setPwError(ax.response?.data?.message ?? "Gre≈°ka pri promeni lozinke");
+      setPwError(ax.response?.data?.message ?? "Greöka pri promeni lozinke");
     } finally { setPwLoading(false); }
   };
 
@@ -51,15 +51,15 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
             Promena lozinke
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-            Unesite trenutnu lozinku i izaberite novu. Preporuƒçuje se kombinacija velikih i malih slova, brojeva i simbola.
+            Unesite trenutnu lozinku i izaberite novu. Preporucuje se kombinacija velikih i malih slova, brojeva i simbola.
           </div>
         </div>
       </div>
 
       <div className="space-y-3">
-        <SInput label="Trenutna lozinka" type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢" disabled={pwLoading} />
+        <SInput label="Trenutna lozinka" type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="ïïïïïïïï" disabled={pwLoading} />
         <SInput label="Nova lozinka" type="password" value={pwNew} onChange={setPwNew} placeholder="Minimum 6 karaktera" disabled={pwLoading} />
-        <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢" disabled={pwLoading} />
+        <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="ïïïïïïïï" disabled={pwLoading} />
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>

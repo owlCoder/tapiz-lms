@@ -1,8 +1,8 @@
-﻿import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
-import { Alert } from "../../../../components/icons";
-import { AllPresentState } from "../../../../components/shared/AllPresentState";
-import { Pagination } from "../../../../components/shared/Pagination";
+import { Alert } from "../../../../shared/components/icons";
+import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 
 const AT_RISK_PAGE_SIZE = 6;
 
@@ -37,7 +37,7 @@ export function AtRiskCard({
     (page + 1) * AT_RISK_PAGE_SIZE,
   );
 
-  // Reset page when filter changes – deferred to avoid lint error
+  // Reset page when filter changes � deferred to avoid lint error
   useEffect(() => {
     const timer = setTimeout(() => setPage(0), 0);
 
@@ -64,7 +64,7 @@ export function AtRiskCard({
             <div className="kicker mt-0.5 text-txt-3">
               {monthlyAvg !== null
                 ? `Prosek prisustva: ${monthlyAvg}%`
-                : "Mesečni podaci"}
+                : "Mesecni podaci"}
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export function AtRiskCard({
                   </div>
 
                   <div className="font-mono text-[9px] text-primary-300">
-                    još{" "}
+                    jo�{" "}
                     {s.remainingAllowed < 0
                       ? 0
                       : s.remainingAllowed}{" "}

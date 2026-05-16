@@ -1,5 +1,5 @@
 import { useState, useLayoutEffect, ReactNode, useCallback } from "react";
-import { ThemeContext } from "../hooks/useTheme";
+import { ThemeContext } from "../shared/hooks/useTheme";
 
 type Theme = "light" | "dark";
 

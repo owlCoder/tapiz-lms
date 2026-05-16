@@ -1,19 +1,19 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
 import { PostCard } from "./PostCard";
 import { PostDetailModal } from "./PostDetailModal";
 import { PostEditorModal } from "./PostEditorModal";
-import { ConfirmDialog } from "../../../components/ui/modals/ConfirmDialog";
-import { Pagination } from "../../../components/shared/Pagination";
-import { Toast } from "../../../components/ui/feedback/Toast";
-import { Button } from "../../../components/ui/forms/Button";
-import * as Icon from "../../../components/icons";
-import { qk } from "../../../hooks/queryKeys";
+import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import { Pagination } from "../../../shared/components/shared/Pagination";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
+import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
-import { useToast } from "../../../hooks/useToast";
-import { SkeletonPostList } from "../../../components/ui/skeleton/PageSkeletons";
+import { useToast } from "../../../shared/hooks/useToast";
+import { SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import type { PostDetailDto } from "../models/PostDetailDto";
 
 const PAGE_SIZE = 10;
@@ -34,7 +34,7 @@ function extractPlainText(content: unknown): string {
   return "";
 }
 
-// ── Student full post card ────────────────────────────────────────────────────
+// -- Student full post card ----------------------------------------------------
 function StudentPostCard({ postId }: { postId: number }) {
   const [expanded, setExpanded] = useState(false);
   const { toast, showToast } = useToast();
@@ -49,7 +49,7 @@ function StudentPostCard({ postId }: { postId: number }) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast("Gre�ka pri preuzimanju fajla", false);
     }
   };
 
@@ -90,7 +90,7 @@ function StudentPostCard({ postId }: { postId: number }) {
             <p className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
               {new Date(post.createdAt).toLocaleDateString("sr-RS", { dateStyle: "long" })}
               {post.updatedAt !== post.createdAt && (
-                <span> · izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
+                <span> � izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
               )}
             </p>
           </div>
@@ -103,7 +103,7 @@ function StudentPostCard({ postId }: { postId: number }) {
           ) : (
             <p className="text-sm" style={{ color: "var(--color-txt-2)", lineHeight: 1.6 }}>
               {plainText.slice(0, PREVIEW_LIMIT)}
-              <span style={{ color: "var(--color-txt-4)" }}>…</span>
+              <span style={{ color: "var(--color-txt-4)" }}>�</span>
             </p>
           )}
           {isLong && (
@@ -112,7 +112,7 @@ function StudentPostCard({ postId }: { postId: number }) {
               className="mt-1 text-xs font-medium"
               style={{ color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
             >
-              {expanded ? "Prikaži manje" : "Pročitajte više"}
+              {expanded ? "Prika�i manje" : "Procitajte vi�e"}
             </button>
           )}
         </div>
@@ -121,7 +121,7 @@ function StudentPostCard({ postId }: { postId: number }) {
         {post.attachments.length > 0 && (
           <div className="flex flex-col gap-1.5" style={{ paddingLeft: "2.25rem" }}>
             <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-              Priloženi fajlovi ({post.attachments.length})
+              Prilo�eni fajlovi ({post.attachments.length})
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
           </div>
@@ -133,7 +133,7 @@ function StudentPostCard({ postId }: { postId: number }) {
   );
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
+// -- Main component ------------------------------------------------------------
 export function PostList({ subjectId, isAssistant }: PostListProps) {
   const qc = useQueryClient();
 
@@ -208,12 +208,12 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
         </div>
       )}
 
-      {/* Student — full post cards */}
+      {/* Student � full post cards */}
       {!isAssistant && posts.map(post => (
         <StudentPostCard key={post.id} postId={post.id} />
       ))}
 
-      {/* Assistant — summary cards with actions */}
+      {/* Assistant � summary cards with actions */}
       {isAssistant && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {posts.map(post => (
@@ -241,8 +241,8 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       {deleteId != null && (
         <ConfirmDialog
           title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove."
-          confirmLabel="Obriši"
+          description="Da li ste sigurni? Ova akcija je nepovratna i bri�e sve prilo�ene fajlove."
+          confirmLabel="Obri�i"
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

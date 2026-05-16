@@ -1,10 +1,10 @@
-Ôªøimport { useState } from "react";
-import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { EmptyState } from "../../components/shared/EmptyState";
+import { useState } from "react";
+import Layout from "../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
 import { AbsencePanel } from "../../features/attendance/components/qr/AbsencePanel";
-import { UserMinus, Info } from "../../components/icons";
+import { UserMinus, Info } from "../../shared/components/icons";
 import type { Subject } from "../../shared/models/Subject";
 
 export default function AbsencesReportPage() {
@@ -16,7 +16,7 @@ export default function AbsencesReportPage() {
       <div className="space-y-6">
         <PageHeader
           title="Izostanci"
-          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili odr≈æanog termina"
+          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili odrûanog termina"
           icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
           action={
             <SubjectSelector
@@ -32,9 +32,9 @@ export default function AbsencesReportPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Izve≈°taj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
-            (ili su ispod zadatog praga) ‚Äî bez obzira da li je prisustvo evidentirano putem QR koda ili ruƒçnog unosa.
-            Koristite filtere za preciznije pretra≈æivanje.
+            Izveötaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
+            (ili su ispod zadatog praga) ó bez obzira da li je prisustvo evidentirano putem QR koda ili rucnog unosa.
+            Koristite filtere za preciznije pretraûivanje.
           </p>
         </div>
 

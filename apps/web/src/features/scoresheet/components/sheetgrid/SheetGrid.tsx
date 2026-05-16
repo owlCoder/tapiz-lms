@@ -1,4 +1,4 @@
-﻿// Virtualised scrollable grid rendering rows and columns of a score sheet.
+// Virtualised scrollable grid rendering rows and columns of a score sheet.
 import { useRef, useDeferredValue, useState, useEffect, useCallback } from "react";
 import { SheetToolbar } from "./SheetToolbar";
 import { SheetTableHeader } from "./SheetTableHeader";
@@ -7,7 +7,7 @@ import { SheetGridFooter } from "./SheetGridFooter";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table } from "../../../../components/icons";
+import { Table } from "../../../../shared/components/icons";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;

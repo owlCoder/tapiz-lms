@@ -1,10 +1,10 @@
-﻿// Drag-and-drop question builder for creating and editing survey forms.
+// Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
-import { Button } from "../../../components/ui/forms/Button";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
-import { Alert, Check, Edit, Plus, X } from "../../../components/icons";
+import { Alert, Check, Edit, Plus, X } from "../../../shared/components/icons";
 
 interface Props {
   initialForm?: Form;
@@ -83,7 +83,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       });
     } catch {
-      setError("Ovaj javni identifikator je već zauzet. Izaberite drugi.");
+      setError("Ovaj javni identifikator je vec zauzet. Izaberite drugi.");
     } finally { setSaving(false); }
   };
 
@@ -97,7 +97,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <h3 className="text-base font-semibold text-gray-900">
-            {initialForm ? "Uređivanje forme" : "Nova forma"}
+            {initialForm ? "Uredivanje forme" : "Nova forma"}
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
             Dodajte pitanja i podelite javni link
@@ -120,7 +120,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <label className="label">Opis <span className="text-gray-400 font-normal">(opciono)</span></label>
-          <textarea className="input-field resize-none" rows={2} placeholder="Kratko objašnjenje svrhe forme..."
+          <textarea className="input-field resize-none" rows={2} placeholder="Kratko obja�njenje svrhe forme..."
             value={description} onChange={(e) => setDescription(e.target.value)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
@@ -132,7 +132,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
               value={openAt}
               onChange={(e) => setOpenAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma neće biti dostupna pre ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">Forma nece biti dostupna pre ovog trenutka.</p>
           </div>
           <div>
             <label className="label">Datum zatvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
@@ -142,7 +142,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
               value={closeAt}
               onChange={(e) => setCloseAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma neće prihvatati odgovore posle ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">Forma nece prihvatati odgovore posle ovog trenutka.</p>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
         <div className="flex gap-2 mt-5 justify-start">
           <Button variant="primary" className="w-1/2 sm:w-auto" icon={<Check size={16} />} onClick={handleSave} loading={saving}>
-            {saving ? "Čuvanje..." : "Čuvanje forme"}
+            {saving ? "Cuvanje..." : "Cuvanje forme"}
           </Button>
           <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
 

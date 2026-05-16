@@ -1,8 +1,8 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { Mail, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../components/icons";
-import { Button } from "../../components/ui/forms/Button";
+import { Mail, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
+import { Button } from "../../shared/components/ui/forms/Button";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { TapizCaptcha } from "../../features/auth/components/TapizCaptcha";
 
@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
       await authService.requestPasswordReset(email.trim().toLowerCase());
       setSuccess(true);
     } catch {
-      setError("Gre≈°ka pri slanju zahteva. Proverite email i poku≈°ajte ponovo.");
+      setError("Greöka pri slanju zahteva. Proverite email i pokuöajte ponovo.");
     } finally {
       setLoading(false);
     }
@@ -48,7 +48,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h2 className="text-xl font-bold text-gray-900">Proverite email</h2>
               <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
-                Ukoliko nalog postoji, poslaƒáemo vam link za resetovanje lozinke na{" "}
+                Ukoliko nalog postoji, poslacemo vam link za resetovanje lozinke na{" "}
                 <span className="font-medium text-gray-700">{email}</span>.
               </p>
               <Link
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
                   Zaboravili ste lozinku?
                 </h1>
                 <p className="text-gray-400 mt-1 text-sm">
-                  Unesite va≈° email i poslaƒáemo vam link za resetovanje.
+                  Unesite vaö email i poslacemo vam link za resetovanje.
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
                     iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                     disabled={!captchaPassed}
                   >
-                    {loading ? "Slanje..." : "Po≈°alji link za resetovanje"}
+                    {loading ? "Slanje..." : "Poöalji link za resetovanje"}
                   </Button>
                 </div>
               </div>

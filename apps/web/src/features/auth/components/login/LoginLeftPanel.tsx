@@ -1,4 +1,4 @@
-ï»¿import { LogoMark } from "../../../../components/icons";
+import { LogoMark } from "../../../../shared/components/icons";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -25,7 +25,7 @@ export default function LoginLeftPanel() {
             Tapiz
           </div>
           <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
-            RELEASE Â· v{APP_VERSION}
+            RELEASE · v{APP_VERSION}
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default function LoginLeftPanel() {
           mestu.
         </h1>
         <p className="text-txt-2 text-sm max-w-95 leading-relaxed mb-8">
-          QR sken za 2 sekunde, automatsko bodovanje, kalendar svih sesija â€” od asistenta do dekanata.
+          QR sken za 2 sekunde, automatsko bodovanje, kalendar svih sesija — od asistenta do dekanata.
         </p>
 
         {/* Stat block */}
@@ -64,9 +64,9 @@ export default function LoginLeftPanel() {
           "
         >
           {[
-            ["ETF Â· 248 grupa", "142 sesija/dan"],
-            ["FON Â· 91 grupa", "58 sesija/dan"],
-            ["PMF Â· 67 grupa", "34 sesija/dan"],
+            ["ETF · 248 grupa", "142 sesija/dan"],
+            ["FON · 91 grupa", "58 sesija/dan"],
+            ["PMF · 67 grupa", "34 sesija/dan"],
           ].map(([a, b], i) => (
             <div
               key={i}
@@ -116,11 +116,11 @@ export default function LoginLeftPanel() {
         "
       >
         <span className="font-mono text-[10px] tracking-[0.15em] text-txt-4">
-          Â© 2026 TAPIZ LABS
+          © 2026 TAPIZ LABS
         </span>
         <span className="flex items-center gap-2 font-mono text-[10px] text-txt-4">
           <span className="w-1.5 h-1.5 bg-good rounded-full animate-pulse" />
-          STATUS Â· OPERATIONAL
+          STATUS · OPERATIONAL
         </span>
       </div>
 

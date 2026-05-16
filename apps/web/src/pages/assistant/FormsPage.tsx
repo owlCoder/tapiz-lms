@@ -1,19 +1,20 @@
-ï»¿// Assistant page for creating, sharing, and viewing responses to survey forms.
+// Assistant page for creating, sharing, and viewing responses to survey forms.
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useForms, qk } from "../../hooks/useQueries";
-import { useAuth } from "../../hooks/useAuth";
-import Layout from "../../components/layout/UILayout";
+import { useForms } from "../../features/forms/hooks/useFormQueries";
+import { qk } from "../../shared/queryKeys";
+import { useAuth } from "../../features/auth/hooks/useAuth";
+import Layout from "../../shared/components/layout/UILayout";
 import { FormBuilder } from "../../features/forms/components/FormBuilder";
 import { FormResponsesView } from "../../features/forms/components/FormResponsesView";
 import { formService } from "../../features/forms/services/formService";
 import { Form } from "../../features/forms/models/Form";
-import { useToast } from "../../hooks/useToast";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { FormIcon, Plus, X, ArrowLeft, Info } from "../../components/icons";
-import { Button } from "../../components/ui/forms/Button";
+import { useToast } from "../../shared/hooks/useToast";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { FormIcon, Plus, X, ArrowLeft, Info } from "../../shared/components/icons";
+import { Button } from "../../shared/components/ui/forms/Button";
 import { FormList } from "../../features/forms/components/FormList";
-import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader } from "../../shared/components/ui/skeleton/PageSkeletons";
 
 type View = "list" | "edit" | "responses";
 
@@ -87,7 +88,7 @@ export default function FormsPage() {
           <PageHeader
             icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
             title="Forme"
-            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} Â· Kreirajte ankete i prikupljajte odgovore`}
+            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
             action={getHeaderAction()}
           />
         )}
@@ -97,7 +98,7 @@ export default function FormsPage() {
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
               Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi
-              studenti mogli da je popune â€” neaktivne forme ne prihvataju nove odgovore.
+              studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.
             </p>
           </div>
         )}
@@ -111,7 +112,7 @@ export default function FormsPage() {
                 await formService.update(selectedForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
                 qc.invalidateQueries({ queryKey: qk.forms() });
                 backToList();
-                showToast("Forma aÅ¾urirana!", true);
+                showToast("Forma ažurirana!", true);
               }}
               onCancel={backToList}
             />
@@ -134,7 +135,7 @@ export default function FormsPage() {
           </div>
         )}
 
-        {/* List of forms â€“ only visible when not in edit mode */}
+        {/* List of forms – only visible when not in edit mode */}
         {view === "list" && (
           <FormList
             forms={forms}
@@ -159,7 +160,7 @@ export default function FormsPage() {
                 );
                 showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
               } catch {
-                showToast("GreÅ¡ka", false);
+                showToast("Greška", false);
               }
             }}
             onDeleteForm={async (id) => {
@@ -168,7 +169,7 @@ export default function FormsPage() {
                 qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
                 showToast("Forma obrisana", true);
               } catch {
-                showToast("GreÅ¡ka pri brisanju", false);
+                showToast("Greška pri brisanju", false);
               }
             }}
           />

@@ -1,18 +1,18 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../../shared/components/icons";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
 import type { PracticalActivityDetailDto, PracticalActivitySummaryDto } from "../../models/PracticalActivity";
 
-const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaći", "projekat", "ostalo"];
+const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaci", "projekat", "ostalo"];
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "�";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -283,7 +283,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. veličina fajla (MB)</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. velicina fajla (MB)</label>
               <input type="number" min={1} max={100} value={form.maxFileSizeMb}
                 onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
@@ -298,7 +298,7 @@ export function PracticalActivityList({ subjectId }: Props) {
               loading={isPending}
               onClick={() => formMode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
             >
-              {formMode === "edit" ? "Sačuvaj izmene" : "Kreiraj aktivnost"}
+              {formMode === "edit" ? "Sacuvaj izmene" : "Kreiraj aktivnost"}
             </Button>
             <Button
               variant="ghost"
@@ -316,8 +316,8 @@ export function PracticalActivityList({ subjectId }: Props) {
       {confirmDelete && (
         <ConfirmDialog
           title="Obrisati aktivnost?"
-          description={`"${confirmDelete.title}" će biti trajno obrisana.`}
-          confirmLabel="Obriši"
+          description={`"${confirmDelete.title}" ce biti trajno obrisana.`}
+          confirmLabel="Obri�i"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -351,7 +351,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
                     <span>{a.submissionCount} predaja</span>
                     <span>{a.attachmentCount} fajlova zadatka</span>
-                    <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
+                    <span>Upload: {formatDate(a.uploadsOpenAt)} � {formatDate(a.uploadsCloseAt)}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -375,7 +375,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(a)}
-                    title="Obriši"
+                    title="Obri�i"
                   />
                 </div>
               </div>

@@ -1,8 +1,8 @@
-﻿// React Query hooks for student data and mutations.
+// React Query hooks for student data and mutations.
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { studentService } from "../services/studentService";
 import type { Student } from "../../../shared/models/Student";
-import { qk } from "../../../hooks/queryKeys";
+import { qk } from "../../../shared/queryKeys";
 
 export function useStudents(page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") {
   return useQuery({

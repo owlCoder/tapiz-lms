@@ -1,5 +1,5 @@
-ï»¿import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../../components/icons";
-import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
+import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../../shared/components/icons";
+import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
 export interface HealthData {
   status: "healthy" | "unhealthy";
   timestamp: string;
@@ -16,9 +16,9 @@ export interface HealthData {
   memory: { rss_mb: number; heap_total_mb: number; heap_used_mb: number; external_mb: number };
   system: { cpu_load_avg: number[]; total_memory_mb: number; free_memory_mb: number; memory_usage_percent: number };
 }
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400);
@@ -68,7 +68,7 @@ export function SystemStatusCard() {
         </div>
         <div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-txt-1)" }}>Status sistema</div>
-          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi Â· infrastruktura</div>
+          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi · infrastruktura</div>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export function SystemStatusCard() {
             <div className="kicker" style={{ marginTop: 2 }}>Proverite internet konekciju</div>
           </div>
           <button onClick={fetchHealth} style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer" }}>
-            POKUÅ AJ PONOVO
+            POKUŠAJ PONOVO
           </button>
         </div>
       ) : (
@@ -112,7 +112,7 @@ export function SystemStatusCard() {
                 {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
               </div>
               <div className="kicker" style={{ marginTop: 2 }}>
-                {health.service} Â· {health.environment} Â· v{health.version} Â· {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
+                {health.service} · {health.environment} · v{health.version} · {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function SystemStatusCard() {
                 {cpuLoad.toFixed(2)} load (1m)
               </div>
               <MetricBar pct={Math.min(sysPct, 100)} ok={ok} />
-              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% Â· {health.system.free_memory_mb} MB slobodno</div>
+              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</div>
             </div>
 
             {/* API */}

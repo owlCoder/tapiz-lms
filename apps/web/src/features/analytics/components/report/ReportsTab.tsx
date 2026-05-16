@@ -1,11 +1,11 @@
-Ôªø// Tab content rendering weekly and monthly attendance report cards.
+// Tab content rendering weekly and monthly attendance report cards.
 import { useState, useCallback, useMemo } from "react";
-import { Button } from "../../../../components/ui/forms/Button";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "../../../../services/reportService";
-import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../../../../components/icons";
+import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../../../../shared/components/icons";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 
 type Period = "weekly" | "monthly";
@@ -82,11 +82,11 @@ export function ReportsTab() {
     return (
       <div className="card text-center py-16 text-gray-400">
         <FileText size={44} className="mx-auto mb-3 opacity-30" />
-        <p className="font-medium">Kliknite "Generisanje izve≈°taja" da vidite analizu</p>
-        <p className="text-sm mt-1">Nedeljni ‚Äî poslednjih 7 dana ¬∑ Meseƒçni ‚Äî poslednjih 30 dana</p>
+        <p className="font-medium">Kliknite "Generisanje izveötaja" da vidite analizu</p>
+        <p className="text-sm mt-1">Nedeljni ó poslednjih 7 dana ∑ Mesecni ó poslednjih 30 dana</p>
         <div className="mt-6">
           <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
-            Generisanje izve≈°taja
+            Generisanje izveötaja
           </Button>
         </div>
       </div>
@@ -126,16 +126,16 @@ export function ReportsTab() {
                 }`}
             >
               {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
-              {p === "weekly" ? "Nedeljni" : "Meseƒçni"}
+              {p === "weekly" ? "Nedeljni" : "Mesecni"}
             </button>
           ))}
         </div>
         <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? "Uƒçitavanje..." : "Osve≈æavanje izve≈°taja"}
+          {loading ? "Ucitavanje..." : "Osveûavanje izveötaja"}
         </Button>
       </div>
 
-      {/* Session type filter ‚Äì only shown when there are multiple types */}
+      {/* Session type filter ñ only shown when there are multiple types */}
       {availableSessionTypes.size > 1 && (
         <div className="flex flex-wrap gap-2 items-center">
           <span className="text-xs text-gray-400 font-medium shrink-0">Tip termina:</span>
@@ -172,9 +172,9 @@ export function ReportsTab() {
           <Alert size={18} className="shrink-0 mt-0.5 text-primary-600" />
           <div>
             <p className="text-sm font-semibold text-primary-800">
-              {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoraƒçilo dozvoljeni broj izostanaka!
+              {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoracilo dozvoljeni broj izostanaka!
             </p>
-            <p className="text-xs text-primary-600 mt-0.5">Predmeti sa riziƒçnim studentima su automatski prikazani ispod.</p>
+            <p className="text-xs text-primary-600 mt-0.5">Predmeti sa rizicnim studentima su automatski prikazani ispod.</p>
           </div>
         </div>
       )}
@@ -183,7 +183,7 @@ export function ReportsTab() {
         <div className="card text-center py-12 text-gray-400">
           <p>
             {sessionTypeFilter
-              ? `Nema podataka za tip termina ‚Äû${sessionTypeFilter}".`
+              ? `Nema podataka za tip termina Ñ${sessionTypeFilter}".`
               : "Nemate predmeta za ovaj period."}
           </p>
         </div>
@@ -192,7 +192,7 @@ export function ReportsTab() {
           <div className="flex items-center justify-between">
             {sessionTypeFilter && (
               <span className="text-xs text-gray-400">
-                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za ‚Äû{sessionTypeFilter}"
+                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za Ñ{sessionTypeFilter}"
               </span>
             )}
             <button
@@ -201,7 +201,7 @@ export function ReportsTab() {
               }
               className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors ml-auto"
             >
-              {expandedIds.size === filteredReports.length ? "Skupi sve" : "Pro≈°iri sve"}
+              {expandedIds.size === filteredReports.length ? "Skupi sve" : "Proöiri sve"}
             </button>
           </div>
           {filteredReports.map((r) => (

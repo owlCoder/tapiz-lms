@@ -1,8 +1,8 @@
-﻿// Button that marks all students in the current view as present at once.
-import { Plus } from "../../../../../components/icons";
-import { Button } from "../../../../../components/ui/forms/Button";
-import { Spinner } from "../../../../../components/ui/feedback/Spinner";
-import { Tooltip } from "../../../../../components/ui/Tooltip";
+// Button that marks all students in the current view as present at once.
+import { Plus } from "../../../../../shared/components/icons";
+import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
+import { Tooltip } from "../../../../../shared/components/ui/Tooltip";
 
 interface BulkAddButtonProps {
   count: number;

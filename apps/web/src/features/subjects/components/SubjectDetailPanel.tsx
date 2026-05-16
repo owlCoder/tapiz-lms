@@ -1,10 +1,10 @@
-ï»¿// Right-side panel in SubjectsPage: shows student enrollment or inactive subject state.
-import { Users, UserCheck } from "../../../components/icons";
+// Right-side panel in SubjectsPage: shows student enrollment or inactive subject state.
+import { Users, UserCheck } from "../../../shared/components/icons";
 import { EnrollmentPanel } from "./EnrollmentPanel";
 import { AssistantPanel } from "./AssistantPanel";
-import { EmptyState } from "../../../components/shared/EmptyState";
-import { Button } from "../../../components/ui/forms/Button";
-import { CheckCircle, Info } from "../../../components/icons";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { CheckCircle, Info } from "../../../shared/components/icons";
 import type { Subject } from "../../../shared/models/Subject";
 import type { Student } from "../../../shared/models/Student";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
@@ -89,7 +89,7 @@ export function SubjectDetailPanel({
       return (
         <div className="hidden md:block space-y-3 sm:space-y-4">
           <GhostTabs />
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za viÅ¡e detalja" />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
         </div>
       );
     }
@@ -112,7 +112,7 @@ export function SubjectDetailPanel({
     return (
       <div className="hidden md:block space-y-3 sm:space-y-4">
         <GhostTabs />
-        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za viÅ¡e detalja" />
+        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
       </div>
     );
   }

@@ -1,8 +1,8 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll } from "../hooks/useSubjectQueries";
-import { Button } from "../../../components/ui/forms/Button";
-import { ArrowRight, Plus } from "../../../components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { ArrowRight, Plus } from "../../../shared/components/icons";
 
 type Tab = "dostupni" | "upisani";
 
@@ -163,7 +163,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnen
         onClick={enrolled ? onUnenroll : onEnroll}
         className="py-1.5 px-3"
       >
-        {enrolled ? "Ispi≈°i se" : "Upi≈°i se"}
+        {enrolled ? "Ispiöi se" : "Upiöi se"}
       </Button>
     </div>
   );

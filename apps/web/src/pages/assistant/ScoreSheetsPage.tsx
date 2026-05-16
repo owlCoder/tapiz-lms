@@ -1,22 +1,22 @@
-﻿// Assistant page for building and editing score sheets with columns, formulas, and versioning.
+// Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
-import { Table, Plus, History, Info } from "../../components/icons";
-import Layout from "../../components/layout/UILayout";
+import { Table, Plus, History, Info } from "../../shared/components/icons";
+import Layout from "../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../features/scoresheet/components/sheet/SheetActionBar";
 import { SheetContent } from "../../features/scoresheet/components/sheet/SheetContent";
 import { SheetList } from "../../features/scoresheet/components/sheet/SheetList";
 import { SheetModalsRenderer } from "../../features/scoresheet/components/sheet/SheetModalsRenderer";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { Toast } from "../../components/ui/feedback/Toast";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { Toast } from "../../shared/components/ui/feedback/Toast";
 import { applyFormulas } from "../../utils/scoreSheet";
-import { useSheets, useSheet } from "../../hooks/useQueries";
-import { useCellSaveQueue, useColumnDragDrop } from "../../hooks/useSpreadsheets";
-import { useSheetActions } from "../../hooks/useSheetActions";
+import { useSheets, useSheet } from "../../features/scoresheet/hooks/useSheetQueries";
+import { useCellSaveQueue, useColumnDragDrop } from "../../features/scoresheet/hooks/useSpreadsheets";
+import { useSheetActions } from "../../features/scoresheet/hooks/useSheetActions";
 import { SheetFull } from "../../shared/models/SheetFull";
-import { Button } from "../../components/ui/forms/Button";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { BaseModal } from "../../components/ui/modals/BaseModal";
-import { SkeletonSheetTabs, SkeletonSheetContent } from "../../components/ui/skeleton/SheetSkeletons";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { BaseModal } from "../../shared/components/ui/modals/BaseModal";
+import { SkeletonSheetTabs, SkeletonSheetContent } from "../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../features/scoresheet/components/VersionHistoryPanel";
 
 export default function ScoreSheetsPage() {
@@ -77,7 +77,7 @@ export default function ScoreSheetsPage() {
         onCloseTransfer={() => actions.setShowTransfer(false)}
         onTransferDone={() => {
           if (activeSheetId) {
-            actions.showToast("Prenos završen", true);
+            actions.showToast("Prenos zavr�en", true);
             // Refetch fresh data after transfer
             void actions.handleRefetchSheet();
           }
@@ -113,8 +113,8 @@ export default function ScoreSheetsPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone (numeričke, tekstualne ili
-            formule), unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.
+            Tabelarni editor za unos i pracenje poena studenata po predmetu. Dodajte kolone (numericke, tekstualne ili
+            formule), unosite vrednosti u celije i pratite istoriju izmena po verzijama.
           </p>
         </div>
 
@@ -186,7 +186,7 @@ export default function ScoreSheetsPage() {
       </div>
 
       {actions.showHistory && sheet && (
-        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sačuvane istorije verzija tabele" size="lg">
+        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sacuvane istorije verzija tabele" size="lg">
           <VersionHistoryContent
             sheet={sheet}
             onRestore={actions.handleRestoreVersion}

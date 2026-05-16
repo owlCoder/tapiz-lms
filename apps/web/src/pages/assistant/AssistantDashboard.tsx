@@ -1,12 +1,12 @@
-Ôªøimport { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import Layout from "../../components/layout/UILayout";
-import { EmptyState } from "../../components/shared/EmptyState";
+import Layout from "../../shared/components/layout/UILayout";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
 import { useWeeklyReport, useMonthlyReport } from "../../features/analytics/hooks/useReportQueries";
-import { useStudents } from "../../hooks/students/useStudentQueries";
-import { useMySubjects, useInactiveSubjects } from "../../hooks/subjects/useSubjectQueries";
-import { useAssistantProfile } from "../../hooks/profile/useProfileQueries";
-import { useAuth } from "../../hooks/useAuth";
+import { useStudents } from "../../features/students/hooks/useStudentQueries";
+import { useMySubjects, useInactiveSubjects } from "../../features/subjects/hooks/useSubjectQueries";
+import { useAssistantProfile } from "../../features/settings/hooks/useProfileQueries";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 import { AtRiskCard } from "../../features/dashboard/components/card/AtRiskCard";
 import { AttendanceChart } from "../../features/dashboard/components/charts/AttendanceChart";
 import { DashboardKpiCard } from "../../features/dashboard/components/kpi/KpiCard";
@@ -15,9 +15,9 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { DashboardHero } from "../../features/dashboard/components/hero/DashboardHero";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { AdminDrawer } from "../../features/dashboard/components/admin/AdminDrawer";
-import { Plus, QrCode, FileText, Calendar, Info, Table } from "../../components/icons";
+import { Plus, QrCode, FileText, Calendar, Info, Table } from "../../shared/components/icons";
 import type { AtRiskStudent } from "../../shared/types/StatsRow";
-import { DashboardSkeleton } from "../../components/ui/skeleton/DashboardSkeleton";
+import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -78,8 +78,8 @@ export default function AssistantDashboard() {
   };
 
   const pillData = [
-    { label: "Studenti", value: String(totalStudents ?? "‚Äî"), cls: "" },
-    { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "‚Äî", cls: "" },
+    { label: "Studenti", value: String(totalStudents ?? "ó"), cls: "" },
+    { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "ó", cls: "" },
     { label: "U riziku", value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
     { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden sm:flex" },
   ];
@@ -103,9 +103,9 @@ export default function AssistantDashboard() {
 
           <div className="py-7 flex flex-col gap-7">
 
-            {/* 00 ¬∑ Quick actions */}
+            {/* 00 ∑ Quick actions */}
             <section>
-              <SectionHeader num="00" title="BRZE PREƒåICE" />
+              <SectionHeader num="00" title="BRZE PRECICE" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 {quickActions.map((action) => (
                   <Link
@@ -131,30 +131,30 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 01 ¬∑ KPI cards */}
+            {/* 01 ∑ KPI cards */}
             <section>
-              <SectionHeader num="01" title="KLJUƒåNI POKAZATELJI" />
+              <SectionHeader num="01" title="KLJUCNI POKAZATELJI" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 <DashboardKpiCard
                   label="Registrovani studenti"
-                  value={String(totalStudents ?? "‚Äî")}
+                  value={String(totalStudents ?? "ó")}
                   sub={weeklyReports.reduce((s, r) => s + r.enrolledCount, 0) > 0 ? `${weeklyReports.reduce((s, r) => s + r.enrolledCount, 0)} upisanih` : undefined}
                   spark={kpiSparks.students.length > 1 ? kpiSparks.students : [0, totalStudents ?? 0]}
                   color="text-txt-1"
-                  trend={{ dir: "flat", val: "‚Äî" }}
+                  trend={{ dir: "flat", val: "ó" }}
                 />
                 <DashboardKpiCard
                   label="Aktivnih predmeta"
-                  value={String(activeSubjCount ?? "‚Äî")}
+                  value={String(activeSubjCount ?? "ó")}
                   sub={inactiveSubjCount > 0 ? `${inactiveSubjCount} neaktivnih` : "svi aktivni"}
                   spark={kpiSparks.subjects.length > 1 ? kpiSparks.subjects : [0, activeSubjCount ?? 0]}
                   color="text-txt-1"
-                  trend={{ dir: "flat", val: "‚Äî" }}
+                  trend={{ dir: "flat", val: "ó" }}
                 />
                 <DashboardKpiCard
-                  label="Proseƒçno prisustvo"
-                  value={weeklyAvg !== null ? `${weeklyAvg}%` : "‚Äî"}
-                  sub="sedmiƒçni prosek"
+                  label="Prosecno prisustvo"
+                  value={weeklyAvg !== null ? `${weeklyAvg}%` : "ó"}
+                  sub="sedmicni prosek"
                   spark={kpiSparks.attend.length > 1 ? kpiSparks.attend : [0, weeklyAvg ?? 0]}
                   color={weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1"}
                   trend={weeklyAvg !== null ? { dir: weeklyAvg >= 65 ? "up" : "down", val: `${weeklyAvg}%` } : undefined}
@@ -162,15 +162,15 @@ export default function AssistantDashboard() {
                 <DashboardKpiCard
                   label="Studenti u riziku"
                   value={String(uniqueAtRisk.length)}
-                  sub={monthlyAvg !== null ? `${monthlyAvg}% meseƒçni prosek` : undefined}
+                  sub={monthlyAvg !== null ? `${monthlyAvg}% mesecni prosek` : undefined}
                   spark={kpiSparks.risk.length > 1 ? kpiSparks.risk : [0, uniqueAtRisk.length]}
                   color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
-                  trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: "‚Äî" }}
+                  trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: "ó" }}
                 />
               </div>
             </section>
 
-            {/* 02 ¬∑ Attendance chart + subjects by attendance */}
+            {/* 02 ∑ Attendance chart + subjects by attendance */}
             <section>
               <SectionHeader num="02" title="PRISUSTVO I PREDMETI" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
@@ -183,7 +183,7 @@ export default function AssistantDashboard() {
                     </div>
                     <div>
                       <div className="font-display text-sm font-semibold text-txt-1">Predmeti po prisustvu</div>
-                      <div className="kicker mt-0.5 text-txt-3">Sedmiƒçni izve≈°taj</div>
+                      <div className="kicker mt-0.5 text-txt-3">Sedmicni izveötaj</div>
                     </div>
                   </div>
                   {subjectsSorted.length === 0 ? (
@@ -219,9 +219,9 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 03 ¬∑ Monthly subject overview + At-risk students */}
+            {/* 03 ∑ Monthly subject overview + At-risk students */}
             <section>
-              <SectionHeader num="03" title="MESEƒåNI PREGLED I STUDENTI U RIZIKU" />
+              <SectionHeader num="03" title="MESECNI PREGLED I STUDENTI U RIZIKU" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
 
                 <div className="bg-ink-200 flex flex-col">
@@ -230,13 +230,13 @@ export default function AssistantDashboard() {
                       <Table size={16} />
                     </div>
                     <div>
-                      <div className="font-display text-sm font-semibold text-txt-1">Meseƒçni pregled predmeta</div>
+                      <div className="font-display text-sm font-semibold text-txt-1">Mesecni pregled predmeta</div>
                       <div className="kicker mt-0.5 text-txt-3">Prisustvo po predmetima</div>
                     </div>
                   </div>
                   {monthlyReports.length === 0 ? (
                     <div className="px-4.5 py-3.5">
-                      <EmptyState icon={<Info size={24} />} message="Nema meseƒçnih podataka." />
+                      <EmptyState icon={<Info size={24} />} message="Nema mesecnih podataka." />
                     </div>
                   ) : (
                     <>

@@ -1,6 +1,6 @@
-﻿// Empty-state illustration shown when a form has no responses yet.
-import { Button } from "../../../../components/ui/forms/Button";
-import * as Icon from "../../../../components/icons";
+// Empty-state illustration shown when a form has no responses yet.
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../../shared/components/icons";
 
 interface EmptyResponsesProps {
   onCopyLink: () => void;

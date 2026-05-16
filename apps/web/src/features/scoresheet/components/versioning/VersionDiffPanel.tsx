@@ -1,10 +1,10 @@
-﻿// VersionDiffModal.tsx
+// VersionDiffModal.tsx
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { X, Table, Grid, Compare } from "../../../../components/icons";
-import { Pagination } from "../../../../components/shared/Pagination";
+import { X, Table, Grid, Compare } from "../../../../shared/components/icons";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { computeUnifiedChanges } from "../../../../helpers/computeTableDiff";
 import { Badge, ValuePill } from "./DiffBadge";
 import { TabularDiffView } from "./TabularDiffView";
@@ -71,7 +71,7 @@ export function VersionDiffModal({
         style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", boxShadow: "0 24px 64px rgba(0,0,0,0.5)" }}
       >
 
-        {/* ── Header ── */}
+        {/* -- Header -- */}
         <div className="flex items-center justify-between px-5 py-3.5 shrink-0" style={{ borderBottom: "1px solid var(--color-border-hi)" }}>
           <div className="flex items-center gap-2 min-w-0">
             <div className="p-1" style={{ background: "rgba(94,231,255,0.1)", border: "1px solid rgba(94,231,255,0.2)", color: "var(--color-primary-400)" }}>
@@ -79,7 +79,7 @@ export function VersionDiffModal({
             </div>
             <div>
               <h2 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Uporedni prikaz izmena</h2>
-              <p className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>Promene između verzija tabele</p>
+              <p className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>Promene izmedu verzija tabele</p>
             </div>
           </div>
           <button
@@ -93,7 +93,7 @@ export function VersionDiffModal({
           </button>
         </div>
 
-        {/* ── Scrollable content ── */}
+        {/* -- Scrollable content -- */}
         <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 space-y-4">
           {/* Summary badges */}
           {!noChanges && (
@@ -136,14 +136,14 @@ export function VersionDiffModal({
           )}
 
 
-          {/* ── List view ── */}
+          {/* -- List view -- */}
           {viewMode === "list" && (
             <div className="space-y-2">
               {noChanges ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
-                  <div className="w-10 h-10 flex items-center justify-center text-xl" style={{ background: "rgba(77,214,163,0.15)", border: "1px solid rgba(77,214,163,0.3)", color: "var(--color-good)" }}>✓</div>
+                  <div className="w-10 h-10 flex items-center justify-center text-xl" style={{ background: "rgba(77,214,163,0.15)", border: "1px solid rgba(77,214,163,0.3)", color: "var(--color-good)" }}>?</div>
                   <p className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>Nema razlika</p>
-                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Obe verzije imaju identičan sadržaj</p>
+                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Obe verzije imaju identican sadr�aj</p>
                 </div>
               ) : (
                 <>
@@ -182,7 +182,7 @@ export function VersionDiffModal({
                           <span className="w-5 h-5 flex items-center justify-center text-xs font-bold shrink-0" style={isAdded
                             ? { background: "rgba(77,214,163,0.2)", color: "var(--color-good)" }
                             : { background: "rgba(255,122,77,0.2)", color: "var(--color-warn)" }}>
-                            {isAdded ? "+" : "−"}
+                            {isAdded ? "+" : "-"}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>
@@ -202,13 +202,13 @@ export function VersionDiffModal({
                       return (
                         <div key={`col-${idx}`} className="flex flex-wrap items-center gap-1.5 px-2 py-1.5 text-[11px]" style={{ background: "rgba(167,139,250,0.08)", border: "1px solid rgba(167,139,250,0.25)" }}>
                           <span className="w-5 h-5 flex items-center justify-center text-[10px] font-bold shrink-0" style={{ background: "rgba(167,139,250,0.15)", color: "#a78bfa" }}>
-                            {change.kind === "added" ? "+" : change.kind === "removed" ? "−" : "↔"}
+                            {change.kind === "added" ? "+" : change.kind === "removed" ? "-" : "?"}
                           </span>
                           <span className="break-all" style={{ color: "var(--color-txt-2)" }}>
                             {change.kind === "renamed" ? (
                               <>
                                 <span className="font-mono line-through" style={{ color: "var(--color-warn)" }}>{change.oldName}</span>
-                                <span className="mx-1" style={{ color: "var(--color-txt-4)" }}>→</span>
+                                <span className="mx-1" style={{ color: "var(--color-txt-4)" }}>?</span>
                                 <span className="font-mono font-semibold" style={{ color: "var(--color-good)" }}>{change.newName}</span>
                               </>
                             ) : (
@@ -231,7 +231,7 @@ export function VersionDiffModal({
             </div>
           )}
 
-          {/* ── Table view ── */}
+          {/* -- Table view -- */}
           {viewMode === "table" && (
             <TabularDiffView
               older={resolvedOlderSnapshot}
@@ -253,7 +253,7 @@ export function VersionDiffModal({
                 Ukupno <span className="font-semibold" style={{ color: "var(--color-txt-2)" }}>{totalChanges}</span>{" "}
                 {totalChanges === 1 ? "promena" : "promena"}
               </p>
-              <p className="truncate">{resolvedOlderLabel} → {resolvedNewerLabel}</p>
+              <p className="truncate">{resolvedOlderLabel} ? {resolvedNewerLabel}</p>
             </div>
           )}
         </div>

@@ -1,8 +1,8 @@
-Ôªø// Draggable column header with rename, hide, and delete actions.
+// Draggable column header with rename, hide, and delete actions.
 import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../../shared/models/Column";
-import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../../../components/icons";
-import { Tooltip } from "../../../../components/ui/Tooltip";
+import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../../../shared/components/icons";
+import { Tooltip } from "../../../../shared/components/ui/Tooltip";
 
 interface Props {
   col: Column;
@@ -48,9 +48,9 @@ export const ColHeader = memo(({
     col.type === "formula" ? "bg-primary-50" :
       col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
   const typeTooltip =
-    col.type === "formula" ? "Formula ‚Äî vrednost se automatski izraƒçunava" :
-      col.type === "text" ? "Tekst ‚Äî slobodan unos teksta" :
-        "Broj ‚Äî unos bodova ili ocene";
+    col.type === "formula" ? "Formula ó vrednost se automatski izracunava" :
+      col.type === "text" ? "Tekst ó slobodan unos teksta" :
+        "Broj ó unos bodova ili ocene";
 
   return (
     <th

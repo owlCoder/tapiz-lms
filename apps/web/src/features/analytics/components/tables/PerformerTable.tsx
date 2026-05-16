@@ -1,10 +1,10 @@
-﻿// Ranked table of top-attending students with medal icons.
+// Ranked table of top-attending students with medal icons.
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { pct } from "../../../../utils/math";
-import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
-import { AllPresentState } from "../../../../components/shared/AllPresentState";
-import { SectionTitle } from "../../../../components/shared/SectionTitle";
-import { Icons } from "../../../../components/icons/LayoutIcons";
+import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
+import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
+import { SectionTitle } from "../../../../shared/components/shared/SectionTitle";
+import { Icons } from "../../../../shared/components/icons/LayoutIcons";
 
 
 interface Props {
@@ -56,14 +56,14 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} Najprisutniji studenti</span></SectionTitle>
         {passing.length > 0
           ? passing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good />)
-          : <NoStudentsState message={`Nema studenata koji ispunjavaju normu (≤${absenceThreshold} izost.)`} className="py-4" />
+          : <NoStudentsState message={`Nema studenata koji ispunjavaju normu (=${absenceThreshold} izost.)`} className="py-4" />
         }
       </div>
       <div className="card">
-        <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Često odsutni studenti</span></SectionTitle>
+        <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Cesto odsutni studenti</span></SectionTitle>
         {failing.length > 0
           ? failing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good={false} />)
-          : <AllPresentState message={`Svi studenti ispunjavaju normu (≤${absenceThreshold} izost.)`} className="py-4" />
+          : <AllPresentState message={`Svi studenti ispunjavaju normu (=${absenceThreshold} izost.)`} className="py-4" />
         }
       </div>
     </div>

@@ -1,15 +1,15 @@
-﻿import { useState, useMemo } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
+import { useState, useMemo } from "react";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { KpiCard } from "../../features/analytics/components/cards/KpiCard";
 import { useSessions } from "../../features/attendance/hooks/useSessionQueries";
-import { useAttendanceMatrix } from "../../hooks/attendance/useAttendanceQueries";
-import { Compare, Info } from "../../components/icons";
-import { NoStudentsState } from "../../components/shared/NoStudentsState";
-import { SearchInput } from "../../components/shared/SearchInput";
-import { Tooltip } from "../../components/ui/Tooltip";
+import { useAttendanceMatrix } from "../../features/attendance/hooks/useAttendanceQueries";
+import { Compare, Info } from "../../shared/components/icons";
+import { NoStudentsState } from "../../shared/components/shared/NoStudentsState";
+import { SearchInput } from "../../shared/components/shared/SearchInput";
+import { Tooltip } from "../../shared/components/ui/Tooltip";
 import { SessionPicker } from "../../features/analytics/components/comparison/SessionPicker";
 import { ComparisonResultSkeleton } from "../../features/analytics/components/comparison/ComparisonResultSkeleton";
 import { ComparisonStudentRow } from "../../features/analytics/components/comparison/ComparisonStudentRow";
@@ -111,15 +111,15 @@ export default function SessionComparisonPage() {
       <div className="space-y-4">
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-0.5" />}
-          title="Poređenje termina"
-          subtitle="Uporedite prisustvo studenata između dva termina"
+          title="Poredenje termina"
+          subtitle="Uporedite prisustvo studenata izmedu dva termina"
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Presek prisustva između dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom.
-            Korisno za otkrivanje neravnomernog pohađanja nastave.
+            Presek prisustva izmedu dva odabrana termina � koji studenti su bili na oba, samo na jednom ili ni na jednom.
+            Korisno za otkrivanje neravnomernog pohadanja nastave.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export default function SessionComparisonPage() {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-900">Odaberite predmet i termine</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Studenti će biti grupisani prema prisustvu u odabranim terminima</p>
+              <p className="text-xs text-gray-400 mt-0.5">Studenti ce biti grupisani prema prisustvu u odabranim terminima</p>
             </div>
           </div>
 
@@ -177,11 +177,11 @@ export default function SessionComparisonPage() {
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-gray-100">
               <span className="text-xs px-2.5 py-1 rounded-lg bg-primary-50 text-primary-700 font-medium border border-primary-100">
-                A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
+                A: #{sessionAMeta.sessionNumber} � {sessionAMeta.sessionType}
               </span>
               <span className="text-xs text-gray-300 font-bold">vs</span>
               <span className="text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-medium border border-amber-100">
-                B: #{sessionBMeta.sessionNumber} — {sessionBMeta.sessionType}
+                B: #{sessionBMeta.sessionNumber} � {sessionBMeta.sessionType}
               </span>
             </div>
           )}
@@ -191,7 +191,7 @@ export default function SessionComparisonPage() {
           <div className="rounded-xl border border-primary-100 bg-white shadow-sm">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
-              message="Odaberite predmet i dva termina da biste vidjeli poređenje"
+              message="Odaberite predmet i dva termina da biste vidjeli poredenje"
             />
           </div>
         )}
@@ -239,7 +239,7 @@ export default function SessionComparisonPage() {
                 <SearchInput
                   value={search}
                   onChange={(v) => setSearch(v)}
-                  placeholder="Pretraži studente..."
+                  placeholder="Pretra�i studente..."
                 />
               </div>
 

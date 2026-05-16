@@ -1,8 +1,8 @@
-ï»¿import { useState } from "react";
-import * as Icon from "../../../components/icons";
+import { useState } from "react";
+import * as Icon from "../../../shared/components/icons";
 import { Form } from "../models/Form";
-import { Tooltip } from "../../../components/ui/Tooltip";
-import { Button } from "../../../components/ui/forms/Button";
+import { Tooltip } from "../../../shared/components/ui/Tooltip";
+import { Button } from "../../../shared/components/ui/forms/Button";
 
 function formatDt(iso: string): string {
   return new Date(iso).toLocaleString("sr-RS", { dateStyle: "short", timeStyle: "short" });
@@ -105,7 +105,7 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
             Izmena
           </Button>
         </Tooltip>
-        <Tooltip text={form.isActive ? "Deaktiviraj formu â€” zatvori primanje novih odgovora" : "Aktiviraj formu â€” dozvoli slanje odgovora"}>
+        <Tooltip text={form.isActive ? "Deaktiviraj formu — zatvori primanje novih odgovora" : "Aktiviraj formu — dozvoli slanje odgovora"}>
           <Button
             variant={form.isActive ? "outline-secondary" : "success"}
             size="xs"
@@ -116,7 +116,7 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
           </Button>
         </Tooltip>
         {isOwner && (
-          <Tooltip text="Trajno obriÅ¡i formu i sve njene odgovore">
+          <Tooltip text="Trajno obriši formu i sve njene odgovore">
             <Button variant="danger" size="xs" icon={<Icon.Trash size={12} />} onClick={handleDelete} loading={deleting}>
               Brisanje
             </Button>

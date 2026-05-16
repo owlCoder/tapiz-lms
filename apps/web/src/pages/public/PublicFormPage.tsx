@@ -1,9 +1,9 @@
-ï»¿// Public survey form page accessible via a token link without authentication.
+// Public survey form page accessible via a token link without authentication.
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Button } from "../../components/ui/forms/Button";
-import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import * as Icon from "../../components/icons";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../shared/components/icons";
 import { Form } from "../../features/forms/models/Form";
 import { FormQuestion } from "../../features/forms/models/FormQuestion";
 import { formService } from "../../features/forms/services/formService";
@@ -86,7 +86,7 @@ export default function PublicFormPage() {
       await formService.submitPublic(token, answers);
       setSubmitted(true);
     } catch {
-      setSubmitError("GreÅ¡ka pri slanju odgovora. PokuÅ¡ajte ponovo.");
+      setSubmitError("Greška pri slanju odgovora. Pokušajte ponovo.");
     } finally {
       setSubmitting(false);
     }
@@ -161,7 +161,7 @@ export default function PublicFormPage() {
           <Icon.Check size={64} className="text-emerald-500" />
         </div>
         <h1 className="text-xl font-bold text-gray-900 mb-2">Hvala!</h1>
-        <p className="text-gray-400 text-sm">VaÅ¡ odgovor je uspeÅ¡no poslat.</p>
+        <p className="text-gray-400 text-sm">Vaš odgovor je uspešno poslat.</p>
       </div>
     </div>
   );
@@ -185,7 +185,7 @@ export default function PublicFormPage() {
                 <Icon.LogoMark size={32} className="text-white" />
               </div>
               <div>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz Â· Forme</p>
+                <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Tapiz · Forme</p>
               </div>
             </div>
             <h1 className="text-xl font-bold text-gray-900">{form!.title}</h1>
@@ -208,7 +208,7 @@ export default function PublicFormPage() {
             {q.type === "text" && (
               <input
                 className="input-field w-full"
-                placeholder="VaÅ¡ odgovor..."
+                placeholder="Vaš odgovor..."
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -218,7 +218,7 @@ export default function PublicFormPage() {
               <textarea
                 className="input-field w-full resize-none"
                 rows={3}
-                placeholder="VaÅ¡ odgovor..."
+                placeholder="Vaš odgovor..."
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -240,7 +240,7 @@ export default function PublicFormPage() {
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               >
-                <option value="">â€” Izaberite opciju â€”</option>
+                <option value="">— Izaberite opciju —</option>
                 {q.options.map((opt, i) => (
                   <option key={i} value={opt}>{opt}</option>
                 ))}
@@ -270,11 +270,11 @@ export default function PublicFormPage() {
           onClick={handleSubmit}
           icon={<Icon.Check size={15} />}
         >
-          {submitting ? "Slanje..." : "PoÅ¡alji odgovore"}
+          {submitting ? "Slanje..." : "Pošalji odgovore"}
         </Button>
 
         <p className="text-center text-xs text-primary-700 italic pb-6">
-          Tapiz Â· Tapiz Labs &copy; {new Date().getFullYear()} Â· Sva prava zadrÅ¾ana.
+          Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
         </p>
       </div>
     </div>

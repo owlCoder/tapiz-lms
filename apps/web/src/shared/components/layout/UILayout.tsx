@@ -1,0 +1,142 @@
+// Main app shell — sidebar on desktop, drawer on mobile.
+import { ReactNode, useState, useEffect, useCallback, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { LogoSection } from "./logo/LogoSection";
+import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
+import { NotificationBell } from "../ui/feedback/NotificationBell";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
+import { DesktopSidebar } from "./DesktopSidebar";
+import { STUDENT_NAV, ASSISTANT_NAV } from "../../../config/navConfig";
+
+export default function Layout({
+  children,
+  wide,
+}: {
+  children: ReactNode;
+  wide?: boolean;
+}) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [showSettings, setShowSettings] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem("sidebar-collapsed") === "true"
+  );
+
+  const navItems = user?.role === "assistant" ? ASSISTANT_NAV : STUDENT_NAV;
+  const isStudent = user?.role === "student";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
+  const handleScroll = useCallback(() => {
+    setShowScrollTop(window.scrollY > 300);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <SpeedInsights />
+      <Analytics />
+
+      {/* Mobile header */}
+      <header
+        className="bg-white border-b border-gray-200 sticky top-0 z-30 sm:hidden"
+        style={{ animation: "var(--animate-fade-in-down)" }}
+      >
+        <div className="mx-auto px-4">
+          <div className="flex items-center justify-between h-14">
+            <LogoSection />
+            <div className="flex items-center gap-1.5">
+              {isStudent && <NotificationBell className="px-3 py-2.5" />}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <MobileDrawerMenu
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        user={user}
+        navItems={navItems}
+        location={location}
+        onSettingsClick={() => setShowSettings(true)}
+        onGuideClick={!isStudent ? () => setShowOnboarding(true) : undefined}
+        onLogout={handleLogout}
+      />
+
+      {/* Desktop layout: sidebar + content */}
+      <div className="hidden sm:flex flex-1 min-h-0">
+        <DesktopSidebar
+          user={user}
+          navItems={navItems}
+          collapsed={sidebarCollapsed}
+          isStudent={isStudent}
+          showSettings={showSettings}
+          showOnboarding={showOnboarding}
+          onToggleCollapse={() => setSidebarCollapsed((v) => {
+            localStorage.setItem("sidebar-collapsed", String(!v));
+            return !v;
+          })}
+          onSettingsOpen={() => setShowSettings(true)}
+          onSettingsClose={() => setShowSettings(false)}
+          onOnboardingClose={() => setShowOnboarding(false)}
+          onGuideOpen={() => setShowOnboarding(true)}
+          onLogout={handleLogout}
+        />
+
+        {/* Main content */}
+        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
+          <div
+            key={location.pathname}
+            className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6 py-6`}
+            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
+          >
+            {children}
+          </div>
+        </main>
+      </div>
+
+      {/* Mobile main content */}
+      <main className="sm:hidden flex-1 px-4 pt-6 pb-24 overflow-x-hidden">
+        <div key={location.pathname} style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+          {children}
+        </div>
+      </main>
+
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
+          aria-label="Back to top"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}

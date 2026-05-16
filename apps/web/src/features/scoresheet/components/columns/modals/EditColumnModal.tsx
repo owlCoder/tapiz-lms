@@ -1,12 +1,12 @@
-﻿// Modal for renaming a column or editing its formula.
+// Modal for renaming a column or editing its formula.
 import { useState } from "react";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { Check, X, Edit } from "../../../../../components/icons";
-import { Button } from "../../../../../components/ui/forms/Button";
+import { Check, X, Edit } from "../../../../../shared/components/icons";
+import { Button } from "../../../../../shared/components/ui/forms/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "./ColumnTypeSelector";
-import { BaseModal } from "../../../../../components/ui/modals/BaseModal";
+import { BaseModal } from "../../../../../shared/components/ui/modals/BaseModal";
 
 interface EditColumnModalProps {
   col: Column;
@@ -104,7 +104,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             Potvrdi
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaži
+            Otka�i
           </Button>
         </div>
       </div>

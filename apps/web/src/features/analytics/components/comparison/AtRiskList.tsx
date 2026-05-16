@@ -1,6 +1,6 @@
-﻿import { useState } from "react";
-import { Pagination } from "../../../../components/shared/Pagination";
-import { AllPresentState } from "../../../../components/shared/AllPresentState";
+import { useState } from "react";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 
 const ITEMS_PER_PAGE = 6;
@@ -28,7 +28,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const textColorClass = colorTheme === "primary" ? "text-primary-600" : "text-amber-600";
 
   if (totalItems === 0) {
-    return <AllPresentState message="Svi studenti su u normi" sub="Nijedan student nije prekoračio prag izostanaka" />;
+    return <AllPresentState message="Svi studenti su u normi" sub="Nijedan student nije prekoracio prag izostanaka" />;
   }
 
   return (
@@ -60,7 +60,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
                 <span className="text-sm font-bold text-red-600">{attendancePct}%</span>
               </div>
               <p className={`text-[9px] ${textColorClass}`}>
-                još {remainingAllowed < 0 ? 0 : remainingAllowed} dozvoljeno
+                jo� {remainingAllowed < 0 ? 0 : remainingAllowed} dozvoljeno
               </p>
             </div>
           );

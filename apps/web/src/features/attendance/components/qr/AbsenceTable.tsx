@@ -1,7 +1,7 @@
-﻿// Responsive table/card list of absence students with sortable columns.
+// Responsive table/card list of absence students with sortable columns.
 import { useState } from "react";
-import { Pagination } from "../../../../components/shared/Pagination";
-import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { AbsenceStudent } from "../../../../shared/models/Absence";
 import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../../../constants/SessionTypes";
 import type { SessionType } from "../../../../constants/SessionTypes";
@@ -24,7 +24,7 @@ function formatIndex(s: AbsenceStudent) {
 }
 
 function AttendanceBar({ attended, total }: { attended: number; total: number }) {
-  if (total === 0) return <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>—</span>;
+  if (total === 0) return <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>�</span>;
   const pct = Math.round((attended / total) * 100);
   const barColor = pct === 0 ? "var(--color-warn)" : pct < 25 ? "rgba(255,180,80,0.9)" : "var(--color-good)";
   return (
@@ -91,7 +91,7 @@ function SortTh({
     >
       <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
         {children}
-        <span style={{ fontSize: 8, opacity: 0.7 }}>{active ? (sortDir === "asc" ? "↑" : "↓") : ""}</span>
+        <span style={{ fontSize: 8, opacity: 0.7 }}>{active ? (sortDir === "asc" ? "?" : "?") : ""}</span>
       </span>
     </th>
   );

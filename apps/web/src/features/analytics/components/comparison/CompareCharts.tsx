@@ -1,8 +1,8 @@
-ï»¿import { useMemo } from "react";
+import { useMemo } from "react";
 import { Line, Bar } from "react-chartjs-2";
 import { getPrimaryColor, resolveEnrolled } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats, AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart as BarChartIcon } from "../../../../components/icons";
+import { BarChart as BarChartIcon } from "../../../../shared/components/icons";
 
 const AMBER = "#f59e0b";
 
@@ -128,7 +128,7 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
     return buckets;
   };
 
-  const labels = ["0â€“20%", "20â€“40%", "40â€“60%", "60â€“80%", "80â€“100%"];
+  const labels = ["0–20%", "20–40%", "40–60%", "60–80%", "80–100%"];
 
   return (
     <Bar

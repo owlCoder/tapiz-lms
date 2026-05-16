@@ -1,24 +1,26 @@
-﻿// pages/student/StudentDashboard.tsx
+// pages/student/StudentDashboard.tsx
 import { useState, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
 } from "chart.js";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { RadialProgress } from "../../features/attendance/components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../shared/models/Subject";
-import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
-import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../components/icons";
+import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
+import { useStudentSessions } from "../../features/attendance/hooks/useSessionQueries";
+import { useStudentMe } from "../../features/students/hooks/useStudentQueries";
+import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
 import { TypeBadge } from "../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
-import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
-import { Skeleton } from "../../components/ui/skeleton/Skeleton";
+import { SkeletonKpiCard } from "../../shared/components/ui/skeleton/CardSkeletons";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
 import { PostList } from "../../features/posts/components/PostList";
 import { StudentMaterialView } from "../../features/materials/components/StudentMaterialView";
@@ -28,7 +30,7 @@ import type { MyAttendance } from "../../shared/models/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
-// ─── Per-type pre-computed data bag ───────────────────────────────────────────
+// --- Per-type pre-computed data bag -------------------------------------------
 interface PerTypeData {
   type: SessionType;
   attendances: MyAttendance[];
@@ -42,7 +44,7 @@ interface PerTypeData {
   doughnutData: ReturnType<typeof buildChartData>["doughnut"];
 }
 
-// ─── Tab panel content for a single session type ──────────────────────────────
+// --- Tab panel content for a single session type ------------------------------
 interface SessionTypePanelProps {
   data: PerTypeData;
   absenceThreshold: number;
@@ -74,7 +76,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
-      <Alert size={10} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih` : "Prekoračen prag!"}
+      <Alert size={10} />{remainingAbsences > 0 ? `Jo� ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
     </span>
   );
 
@@ -206,7 +208,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
   );
 }
 
-// ─── Main dashboard ────────────────────────────────────────────────────────────
+// --- Main dashboard ------------------------------------------------------------
 export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -270,7 +272,7 @@ export default function StudentDashboard() {
       <div className="space-y-5">
         <PageHeader
           icon={<User size={18} className="text-primary-400 mt-1" />}
-          title={profile ? `Dobrodošli, ${profile.firstName}` : "Moj pregled"}
+          title={profile ? `Dobrodo�li, ${profile.firstName}` : "Moj pregled"}
           subtitle={"Danas je " + dateStr}
           className="flex-row! justify-between! items-start!"
         />
@@ -372,7 +374,7 @@ export default function StudentDashboard() {
           </div>
         )}
 
-        {/* Praktične aktivnosti */}
+        {/* Prakticne aktivnosti */}
         {subjectId && (
           <div
             className="border border-border bg-ink-200"
@@ -380,7 +382,7 @@ export default function StudentDashboard() {
           >
             <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
               <FileUpload size={13} className="text-primary-400 shrink-0" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Praktične aktivnosti</span>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prakticne aktivnosti</span>
             </div>
             <div className="p-4">
               <StudentPracticalView subjectId={subjectId} />
@@ -402,7 +404,7 @@ export default function StudentDashboard() {
                 className="border border-border bg-ink-200"
                 style={{ animation: "var(--animate-fade-in-up)", animationDelay: "130ms" }}
               >
-                {/* Tab bar — 2-col grid on mobile, single row on sm+ */}
+                {/* Tab bar � 2-col grid on mobile, single row on sm+ */}
                 <div className="border-b border-border grid grid-cols-2 sm:flex">
                   {perTypeDataList.map((d, i) => {
                     const isActive = d.type === resolvedTab;

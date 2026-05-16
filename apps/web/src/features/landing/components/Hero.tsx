@@ -1,5 +1,5 @@
-﻿import { Link } from "react-router-dom";
-import { useAuth } from "../../../hooks/useAuth";
+import { Link } from "react-router-dom";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { ArrowRight, AppleIcon, GooglePlayIcon } from "./LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
 
@@ -66,7 +66,7 @@ export function Hero() {
               style={{ background: "color-mix(in srgb, var(--color-signal-400) 18%, transparent)", color: "var(--color-signal-400)" }}>
               NOVO
             </span>
-            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>Analitika i tabele · napredne statistike</span>
+            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>Analitika i tabele � napredne statistike</span>
           </div>
 
           <h1 className="text-[clamp(2.5rem,6vw,5.8rem)] font-black leading-[0.96] mb-5 animate-fade-up [animation-delay:80ms] tracking-normal"

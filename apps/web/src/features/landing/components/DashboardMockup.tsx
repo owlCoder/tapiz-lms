@@ -1,9 +1,9 @@
-﻿// components/landing/DashboardMockup.tsx
-import { LogoMark } from "../../../components/icons";
+// components/landing/DashboardMockup.tsx
+import { LogoMark } from "../../../shared/components/icons";
 
 export function DashboardMockup() {
   const bars = [38, 55, 47, 68, 72, 65, 80];
-  const days = ["P", "U", "S", "Č", "P", "S", "N"];
+  const days = ["P", "U", "S", "C", "P", "S", "N"];
 
   return (
     <div className="w-full rounded-2xl bg-[var(--color-ink-200)] border border-[var(--color-border)] overflow-hidden shadow-lg ring-1 ring-[var(--color-border)]">
@@ -64,7 +64,7 @@ export function DashboardMockup() {
         {/* Two column: chart + QR */}
         <div className="grid grid-cols-[1fr_0.8fr] gap-2">
           <div className="p-2.5 rounded-lg bg-[var(--color-ink-100)] border border-[var(--color-border)]">
-            <div className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider mb-2">Prisustvo — ova nedelja</div>
+            <div className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider mb-2">Prisustvo � ova nedelja</div>
             <div className="flex items-end gap-1.5" style={{ height: "50px" }}>
               {bars.map((h, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
@@ -104,7 +104,7 @@ export function DashboardMockup() {
             </svg>
             <div className="text-[7px] text-[var(--color-primary-300)] px-2 py-0.5 bg-[var(--color-primary-300)]/10 rounded-full flex items-center gap-1">
               <span className="w-1 h-1 rounded-full bg-[var(--color-good)] inline-block animate-pulse" />
-              Aktivan · 28s
+              Aktivan � 28s
             </div>
           </div>
         </div>
@@ -113,12 +113,12 @@ export function DashboardMockup() {
         <div className="rounded-lg bg-[var(--color-ink-100)] border border-[var(--color-border)] overflow-hidden">
           <div className="flex justify-between px-2.5 py-1.5 border-b border-[var(--color-border)]">
             <span className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider">Poslednje aktivnosti</span>
-            <span className="text-[7px] text-[var(--color-primary-300)] cursor-pointer hover:text-[var(--color-primary-400)] transition-colors">Vidi sve →</span>
+            <span className="text-[7px] text-[var(--color-primary-300)] cursor-pointer hover:text-[var(--color-primary-400)] transition-colors">Vidi sve ?</span>
           </div>
           {[
-            { name: "Ana Popović", action: "Prisustvo potvrđeno", time: "2m", ok: true },
-            { name: "Marko Jović", action: "Bod dodat · UVIT", time: "5m", ok: true },
-            { name: "Nina Stanić", action: "Izostanak evidentiran", time: "12m", ok: false },
+            { name: "Ana Popovic", action: "Prisustvo potvrdeno", time: "2m", ok: true },
+            { name: "Marko Jovic", action: "Bod dodat � UVIT", time: "5m", ok: true },
+            { name: "Nina Stanic", action: "Izostanak evidentiran", time: "12m", ok: false },
           ].map((r, i) => (
             <div key={i} className={`flex items-center gap-2 px-2.5 py-1.5 ${i < 2 ? "border-b border-[var(--color-border)]" : ""}`}>
               <div

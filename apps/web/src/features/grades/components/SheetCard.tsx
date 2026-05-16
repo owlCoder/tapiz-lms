@@ -1,7 +1,7 @@
-ï»¿// Card displaying a score sheet name, academic year, and a link to open it.
-import { useStudentSheetView } from "../../../hooks/useQueries";
-import { NumberIcon, TextIcon, FormulaIcon, Table } from "../../../components/icons";
-import { Skeleton } from "../../../components/ui/skeleton/Skeleton";
+// Card displaying a score sheet name, academic year, and a link to open it.
+import { useStudentSheetView } from "../../../features/scoresheet/hooks/useSheetQueries";
+import { NumberIcon, TextIcon, FormulaIcon, Table } from "../../../shared/components/icons";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { ScoreBar } from "./ScoreBar";
 
 interface SheetCardProps {
@@ -45,7 +45,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">
-            ÄŒeka se unos
+            Ceka se unos
           </span>
         )}
       </div>
@@ -53,7 +53,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       {}
       {!row && (
         <p className="text-sm text-gray-400 text-center py-4">
-          Asistent joÅ¡ nije uneo vaÅ¡e poene u ovu tabelu.
+          Asistent još nije uneo vaše poene u ovu tabelu.
         </p>
       )}
 
@@ -84,7 +84,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                     </>
                   )}
                   {!isNumeric && raw !== "" && raw}
-                  {!isNumeric && raw === "" && "â€”"}
+                  {!isNumeric && raw === "" && "—"}
                 </p>
                 {isNumeric && col.maxPoints && raw !== "" && (
                   <ScoreBar value={num} max={col.maxPoints} />
@@ -103,7 +103,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             .map((col) => {
               const raw = row.computedCells[col.id] ?? "";
               const num = parseFloat(raw);
-              let displayValue = raw === "" ? "â€”" : raw;
+              let displayValue = raw === "" ? "—" : raw;
               if (!isNaN(num) && raw !== "") {
                 displayValue = Number.isInteger(num) ? num.toString() : num.toFixed(2);
               }

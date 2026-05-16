@@ -1,13 +1,13 @@
-Ôªø// Step-by-step wizard for copying scores from one sheet into another.
+// Step-by-step wizard for copying scores from one sheet into another.
 import { useState, useEffect } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { subjectService } from "../../../../features/subjects/services/subjectService";
-import { X, Check, ArrowRight, Repeat } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { BaseModal } from "../../../../components/ui/modals/BaseModal";
+import { X, Check, ArrowRight, Repeat } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
 
 interface SheetOption {
   sheet: SheetSummary;
@@ -84,9 +84,9 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <Check size={28} className="text-green-600" />
           </div>
-          <p className="text-lg font-semibold text-gray-900">Prenos zavr≈°en</p>
+          <p className="text-lg font-semibold text-gray-900">Prenos zavröen</p>
           <p className="text-sm text-gray-500 mt-1">
-            Preneto <span className="font-bold text-emerald-600">{result.transferred}</span> vrednosti ƒáelija
+            Preneto <span className="font-bold text-emerald-600">{result.transferred}</span> vrednosti celija
           </p>
           <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Check size={14} />}>
             Gotovo
@@ -104,10 +104,10 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                 value={sourceId}
                 onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
               >
-                <option value="">‚Äî Odaberi ‚Äî</option>
+                <option value="">ó Odaberi ó</option>
                 {allOptions.map(o => (
                   <option key={o.sheet.id} value={o.sheet.id}>
-                    [{o.subjectCode}] {o.subjectName} ‚Äî {o.sheet.name} ({o.sheet.academicYear})
+                    [{o.subjectCode}] {o.subjectName} ó {o.sheet.name} ({o.sheet.academicYear})
                   </option>
                 ))}
               </select>
@@ -129,7 +129,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           {sourceSheet && !loadingSrc && (
             <div>
               <p className="text-xs font-medium text-gray-600 mb-2">Mapiranje kolona</p>
-              {srcCols.length === 0 && <p className="text-xs text-gray-400">Nema numeriƒçkih kolona.</p>}
+              {srcCols.length === 0 && <p className="text-xs text-gray-400">Nema numerickih kolona.</p>}
               <div className="space-y-2">
                 {srcCols.map(sc => (
                   <div key={sc.id} className="flex items-center gap-3">
@@ -140,7 +140,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                       value={mapping[sc.id] ?? ""}
                       onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
                     >
-                      <option value="">‚Äî Ne prenosi ‚Äî</option>
+                      <option value="">ó Ne prenosi ó</option>
                       {tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>

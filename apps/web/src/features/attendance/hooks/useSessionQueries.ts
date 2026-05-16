@@ -1,7 +1,7 @@
-﻿// React Query hooks for session and active-session data.
+// React Query hooks for session and active-session data.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { sessionService } from "../services/sessionService";
-import { qk } from "../../../hooks/queryKeys";
+import { qk } from "../../../shared/queryKeys";
 import { Session } from "../../../shared/models/Session";
 
 export function useSessions(subjectId: number | null) {

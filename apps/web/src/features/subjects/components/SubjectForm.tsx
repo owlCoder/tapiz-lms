@@ -1,6 +1,6 @@
-﻿import { Check, X } from "../../../components/icons";
-import { Button } from "../../../components/ui/forms/Button";
-import { Edit, Plus } from "../../../components/icons/ActionIcons";
+import { Check, X } from "../../../shared/components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { Edit, Plus } from "../../../shared/components/icons/ActionIcons";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { SMERS } from "../../../utils/register";
@@ -47,16 +47,16 @@ export function SubjectForm({
       </div>
 
       <div className="space-y-3">
-        {/* Naziv — pun red */}
+        {/* Naziv � pun red */}
         <div>
           <label className="label">Naziv predmeta</label>
           <input className="input-field w-full" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
 
-        {/* Ostali atributi — 4 kolone na većim ekranima */}
+        {/* Ostali atributi � 4 kolone na vecim ekranima */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label className="label">Šifra predmeta</label>
+            <label className="label">�ifra predmeta</label>
             <input className="input-field w-full" placeholder="npr. ODP" value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
           </div>
           <div>
@@ -94,7 +94,7 @@ export function SubjectForm({
             ) : (
               <div className="flex items-center gap-2 px-3 h-9.5 rounded-lg bg-gray-50 border border-gray-200">
                 <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
-                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguće menjati</span>
+                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguce menjati</span>
               </div>
             )}
           </div>
@@ -103,7 +103,7 @@ export function SubjectForm({
 
       <div className="flex gap-2 mt-4">
         <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
-          {mode === "edit" ? "Čuvanje izmena" : "Potvrdi"}
+          {mode === "edit" ? "Cuvanje izmena" : "Potvrdi"}
         </Button>
         <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>Odustani</Button>
       </div>

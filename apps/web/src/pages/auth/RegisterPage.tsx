@@ -1,10 +1,10 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step0, Step1, Step2 } from "../../features/auth/components/RegisterSteps";
-import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../components/icons";
-import { Button } from "../../components/ui/forms/Button";
+import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
+import { Button } from "../../shared/components/ui/forms/Button";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -59,7 +59,7 @@ export default function RegisterPage() {
       setSuccess(true); setTimeout(() => navigate("/login"), 2800);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Greška pri registraciji"); setLoading(false);
+      setError(ax.response?.data?.message ?? "Gre�ka pri registraciji"); setLoading(false);
     }
   };
 
@@ -88,10 +88,10 @@ export default function RegisterPage() {
         </div>
         <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 8 }}>// NALOG KREIRAN</div>
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 8px", color: "var(--color-txt-1)" }}>
-          Dobrodošli!
+          Dobrodo�li!
         </h2>
         <p style={{ fontSize: 13, color: "var(--color-txt-2)", marginBottom: 24 }}>
-          Uspešno ste se registrovali. Za trenutak ćete biti preusmereni na prijavu.
+          Uspe�no ste se registrovali. Za trenutak cete biti preusmereni na prijavu.
         </p>
         <div style={{ height: 2, background: "var(--color-ink-400)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "var(--color-primary-300)", animation: "progress-fill 2.8s linear both" }} />
@@ -103,7 +103,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen bg-ink-100">
-      {/* ── Left brand panel ─────────────────────────────────── */}
+      {/* -- Left brand panel ----------------------------------- */}
       <div
         className="relative hidden overflow-hidden border-r border-border bg-ink-200 lg:flex lg:w-[46%] lg:flex-col"
         style={{
@@ -120,12 +120,12 @@ export default function RegisterPage() {
                     Tapiz
                   </div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
-                    RELEASE · v{APP_VERSION}
+                    RELEASE � v{APP_VERSION}
                   </div>
                 </div>
               </div>
 
-        {/* Center — step wizard */}
+        {/* Center � step wizard */}
         <div
           className="flex flex-1 flex-col justify-center px-10 pb-6"
           style={{
@@ -134,7 +134,7 @@ export default function RegisterPage() {
           }}
         >
           <div className="kicker mb-5 text-primary-300">
-          // NEW ACCOUNT · {step + 1} OD {STEPS.length}
+          // NEW ACCOUNT � {step + 1} OD {STEPS.length}
           </div>
 
           <h1
@@ -222,7 +222,7 @@ export default function RegisterPage() {
             className="text-[10px] tracking-[0.15em] text-txt-4"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            © 2026 TAPIZ LABS
+            � 2026 TAPIZ LABS
           </span>
 
           <Link
@@ -230,7 +230,7 @@ export default function RegisterPage() {
             className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            PRIJAVITE SE →
+            PRIJAVITE SE ?
           </Link>
         </div>
 
@@ -249,7 +249,7 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      {/* ── Right form panel ─────────────────────────────────── */}
+      {/* -- Right form panel ----------------------------------- */}
       <div className="flex flex-1 flex-col bg-ink-100 lg:border-l lg:border-border">
         {/* Progress bar */}
         <div className="h-0.5 shrink-0 bg-ink-400">
@@ -308,8 +308,8 @@ export default function RegisterPage() {
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {step === 0 && "Podaci o studiranju"}
-                {step === 1 && "Lični podaci"}
-                {step === 2 && "Zaštita naloga"}
+                {step === 1 && "Licni podaci"}
+                {step === 2 && "Za�tita naloga"}
               </h1>
 
               <p
@@ -317,11 +317,11 @@ export default function RegisterPage() {
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 {step === 0 &&
-                  "Unesite vaš smer, broj i godinu indeksa"}
+                  "Unesite va� smer, broj i godinu indeksa"}
                 {step === 1 &&
                   "Ime, prezime i UNS email adresa"}
                 {step === 2 &&
-                  "Izaberite jaku lozinku za vaš nalog"}
+                  "Izaberite jaku lozinku za va� nalog"}
               </p>
             </div>
 
@@ -411,7 +411,7 @@ export default function RegisterPage() {
               className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              Već imate nalog?{" "}
+              Vec imate nalog?{" "}
               <Link
                 to="/login"
                 className="border-b border-primary-300 pb-px text-primary-300"
@@ -427,8 +427,8 @@ export default function RegisterPage() {
           className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          <span>FORM_ID · REGISTRACIJA</span>
-          <span>ENCRYPTED · TLS 1.3</span>
+          <span>FORM_ID � REGISTRACIJA</span>
+          <span>ENCRYPTED � TLS 1.3</span>
         </div>
       </div>
     </div>

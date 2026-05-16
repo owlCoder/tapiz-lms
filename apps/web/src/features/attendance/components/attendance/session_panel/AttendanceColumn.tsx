@@ -1,11 +1,11 @@
-﻿// Reusable column showing either present or absent students with pagination.
-import { UserCheck, UserMinus } from "../../../../../components/icons";
-import { NoStudentsState } from "../../../../../components/shared/NoStudentsState";
-import { AllPresentState } from "../../../../../components/shared/AllPresentState";
+// Reusable column showing either present or absent students with pagination.
+import { UserCheck, UserMinus } from "../../../../../shared/components/icons";
+import { NoStudentsState } from "../../../../../shared/components/shared/NoStudentsState";
+import { AllPresentState } from "../../../../../shared/components/shared/AllPresentState";
 import { PresentStudentItem } from "./PresentStudentItem";
 import { AbsentStudentItem } from "./AbsentStudentItem";
 import { BulkAddButton } from "./BulkAddButton";
-import { Pagination } from "../../../../../components/shared/Pagination";
+import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import type { Student } from "../../../../../shared/models/Student";
 import type { Attendance } from "../../../../../shared/models/Attendance";
 

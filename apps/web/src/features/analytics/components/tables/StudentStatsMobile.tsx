@@ -1,6 +1,6 @@
-﻿// Mobile card layout for a single student attendance row.
+// Mobile card layout for a single student attendance row.
 import { Row } from "../../../../shared/types/StatsRow";
-import { StatusBadge } from "../../../../components/ui/feedback/StatusBadge";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
 export function StudentStatsMobile({
   rows,

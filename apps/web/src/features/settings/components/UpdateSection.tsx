@@ -1,5 +1,5 @@
-Ôªøimport { useState, useCallback } from "react";
-import { Book, CheckCircle, RefreshCw } from "../../../components/icons";
+import { useState, useCallback } from "react";
+import { Book, CheckCircle, RefreshCw } from "../../../shared/components/icons";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -67,7 +67,7 @@ export function UpdateCheckPage() {
           color: isSuccess ? "var(--color-good)" : "var(--color-primary-300)",
           marginBottom: 6,
         }}>
-          {isSuccess ? "// SISTEM ¬∑ A≈ΩURAN" : "// SISTEM ¬∑ A≈ΩURIRANJE"}
+          {isSuccess ? "// SISTEM ∑ AéURAN" : "// SISTEM ∑ AéURIRANJE"}
         </div>
 
         {/* Title */}
@@ -79,7 +79,7 @@ export function UpdateCheckPage() {
           margin: "0 0 8px",
           letterSpacing: "-0.02em",
         }}>
-          {isSuccess ? "Aplikacija je a≈æurna" : "Provera a≈æuriranja"}
+          {isSuccess ? "Aplikacija je aûurna" : "Provera aûuriranja"}
         </h2>
 
         {/* Description */}
@@ -91,9 +91,9 @@ export function UpdateCheckPage() {
           marginBottom: 20,
           maxWidth: 360,
         }}>
-          {status === "idle" && "Redovnim a≈æuriranjem Tapiz sistema obezbeƒëujete najnovije bezbednosne zakrpe, optimizacije performansi i pobolj≈°anja korisniƒçkog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
+          {status === "idle" && "Redovnim aûuriranjem Tapiz sistema obezbedujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljöanja korisnickog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
           {status === "checking" && "Provera servera za najnoviju verziju u toku..."}
-          {status === "success" && "Veƒá koristite poslednju dostupnu verziju Tapiz sistema."}
+          {status === "success" && "Vec koristite poslednju dostupnu verziju Tapiz sistema."}
         </p>
 
         {/* Progress bar */}
@@ -142,7 +142,7 @@ export function UpdateCheckPage() {
                 <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 8 }}>
                   OBJAVLJENO: {RELEASE_DATE}
                 </div>
-                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 6 }}>≈†TA JE NOVO</div>
+                <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 6 }}>äTA JE NOVO</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {LATEST_FEATURES.map((f, i) => {
                     const Icon = f.icon;
@@ -174,7 +174,7 @@ export function UpdateCheckPage() {
           style={status === "checking" ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
         >
           <RefreshCw size={16} className={status === "checking" ? "animate-spin" : ""} />
-          {status === "checking" ? "Provera u toku..." : "Provera a≈æuriranja"}
+          {status === "checking" ? "Provera u toku..." : "Provera aûuriranja"}
         </button>
 
       </div>

@@ -1,5 +1,5 @@
-import * as Icon from "../../../components/icons";
-import { Button } from "../../../components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import type { PostAttachmentDto } from "../models/PostAttachmentDto";
 
 function formatSize(bytes: number): string {

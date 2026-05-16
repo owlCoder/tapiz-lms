@@ -1,6 +1,6 @@
-﻿// Multi-step TOTP setup wizard: scan → verify → recovery codes.
+// Multi-step TOTP setup wizard: scan ? verify ? recovery codes.
 import { useState, useEffect } from "react";
-import { Check } from "../../../components/icons";
+import { Check } from "../../../shared/components/icons";
 import { TotpStepScan } from "./totp/TotpStepScan";
 import { TotpStepVerify } from "./totp/TotpStepVerify";
 import { TotpStepRecovery } from "./totp/TotpStepRecovery";

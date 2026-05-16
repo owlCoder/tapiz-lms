@@ -1,7 +1,7 @@
-﻿// Card showing avatar, display name, role, email, and account dates.
+// Card showing avatar, display name, role, email, and account dates.
 import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
-import { Mail, Clock, Calendar, Copy, Check } from "../../../components/icons";
+import { Mail, Clock, Calendar, Copy, Check } from "../../../shared/components/icons";
 import { useState } from "react";
 
 export function ProfileCard({
@@ -30,7 +30,7 @@ export function ProfileCard({
       }}
     >
       <div className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-        Korisnički nalog
+        Korisnicki nalog
       </div>
       <div className="flex items-start gap-4">
         {/* Avatar */}

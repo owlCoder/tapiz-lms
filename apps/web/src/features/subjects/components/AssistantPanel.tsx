@@ -1,13 +1,8 @@
-ï»¿import { useState, useRef, useEffect } from "react";
-import {
-  useSubjectAssistants,
-  useAddAssistant,
-  useRemoveAssistant,
-  useAllAssistants,
-} from "../../../hooks/useQueries";
-import { Button } from "../../../components/ui/forms/Button";
-import { Skeleton } from "../../../components/ui/skeleton/Skeleton";
-import { UserMinus, Users, X } from "../../../components/icons";
+import { useState, useRef, useEffect } from "react";
+import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../../../features/subjects/hooks/useSubjectQueries";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { UserMinus, Users, X } from "../../../shared/components/icons";
 
 interface AssistantPanelProps {
   subjectId: number;
@@ -65,8 +60,8 @@ export function AssistantPanel({
       onError: (err: Error) => {
         onShowToast(
           err.message === "NOT_FOUND"
-            ? "Asistent sa tim emailom nije pronaÄ‘en"
-            : "GreÅ¡ka pri dodavanju",
+            ? "Asistent sa tim emailom nije pronaden"
+            : "Greška pri dodavanju",
           false
         );
       },
@@ -91,8 +86,8 @@ export function AssistantPanel({
       onError: (err: Error) => {
         onShowToast(
           err.message === "NOT_FOUND"
-            ? "Asistent sa tim emailom nije pronaÄ‘en"
-            : "GreÅ¡ka pri dodavanju",
+            ? "Asistent sa tim emailom nije pronaden"
+            : "Greška pri dodavanju",
           false
         );
       },
@@ -102,7 +97,7 @@ export function AssistantPanel({
   const handleRemove = (assistantId: number) => {
     removeMutation.mutate(assistantId, {
       onSuccess: () => onShowToast("Asistent uklonjen", true),
-      onError: () => onShowToast("GreÅ¡ka pri uklanjanju", false),
+      onError: () => onShowToast("Greška pri uklanjanju", false),
     });
   };
 
@@ -201,7 +196,7 @@ export function AssistantPanel({
                 if (e.key === "Enter") handleAdd();
                 if (e.key === "Escape") setIsOpen(false);
               }}
-              placeholder="PretraÅ¾i po imenu ili email-u..."
+              placeholder="Pretraži po imenu ili email-u..."
               className="w-full input-field pr-8"
               autoComplete="off"
             />

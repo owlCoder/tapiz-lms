@@ -1,14 +1,15 @@
-ï»¿// Assistant analytics page â€” attendance charts and student details table.
+// Assistant analytics page — attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
 import { resolveTotalStudents } from "../../utils/math";
-import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { usePdfActions } from "../../hooks/usePdfActions";
-import { Button } from "../../components/ui/forms/Button";
+import Layout from "../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { usePdfActions } from "../../features/analytics/hooks/usePdfActions";
+import { Button } from "../../shared/components/ui/forms/Button";
 import { Subject } from "../../shared/models/Subject";
-import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
-import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../components/icons";
+import { useAttendanceStats, useAttendanceMatrix } from "../../features/attendance/hooks/useAttendanceQueries";
+import { useSessions } from "../../features/attendance/hooks/useSessionQueries";
+import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../shared/components/icons";
 import { AnalyticsKpiRow } from "../../features/analytics/components/AnalyticsKpiRow";
 import { AnalyticsOverviewTab } from "../../features/analytics/components/AnalyticsOverviewTab";
 import { PerformerTable } from "../../features/analytics/components/tables/PerformerTable";
@@ -17,8 +18,8 @@ import type { AnalyticsTab } from "../../features/analytics/types/analyticsTypes
 import type { SessionType } from "../../constants/SessionTypes";
 import { TypeFilterBar } from "../../features/attendance/components/sessions/TypeFilterBar";
 import type { AttendanceMatrix } from "../../shared/models/AttendanceStats";
-import { SkeletonAnalyticsPage } from "../../components/ui/skeleton/AnalyticsSkeleton";
-import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
+import { SkeletonAnalyticsPage } from "../../shared/components/ui/skeleton/AnalyticsSkeleton";
+import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
@@ -147,7 +148,7 @@ export default function AnalyticsPage() {
                     {exporting ? "Generisanje..." : "Izvoz u PDF"}
                   </Button>
                   <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
-                    {printing ? "Priprema..." : "Å tampanje"}
+                    {printing ? "Priprema..." : "Štampanje"}
                   </Button>
                 </div>
               )}
@@ -158,8 +159,8 @@ export default function AnalyticsPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Pregled prisustva za izabrani predmet â€” grafici po terminima, rang lista studenata po redovnosti i tabela
-            izostanaka. Koristite filtere za prikaz odreÄ‘enih tipova nastave ili izvoz podataka u PDF.
+            Pregled prisustva za izabrani predmet — grafici po terminima, rang lista studenata po redovnosti i tabela
+            izostanaka. Koristite filtere za prikaz odredenih tipova nastave ili izvoz podataka u PDF.
           </p>
         </div>
 

@@ -1,13 +1,13 @@
-Ôªø// Full responses panel with stats, table, and export actions.
+// Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
-import { PageHeader } from "../../../components/shared/PageHeader";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { formService } from "../services/formService";
-import { useAuth } from "../../../hooks/useAuth";
-import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../../hooks/useFormExport";
-import { useToast } from "../../../hooks/useToast";
-import { Toast } from "../../../components/ui/feedback/Toast";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../../features/forms/hooks/useFormExport";
+import { useToast } from "../../../shared/hooks/useToast";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";
@@ -49,7 +49,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       if (detailIdx !== null) setDetailIdx(null);
       showToast("Odgovor obrisan", true);
     } catch {
-      showToast("Gre≈°ka pri brisanju odgovora", false);
+      showToast("Greöka pri brisanju odgovora", false);
     }
   };
 
@@ -66,7 +66,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       await exportFormResponsesExcel(form.title, data);
       showToast("Excel fajl sa odgovorima kreiran", true);
     } catch {
-      showToast("Gre≈°ka pri izvozu u Excel", false);
+      showToast("Greöka pri izvozu u Excel", false);
     } finally {
       setExportingExcel(false);
     }
@@ -79,7 +79,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       await exportFormResponsesPdf(form.title, data);
       showToast("PDF sa podacima kreiran", true);
     } catch {
-      showToast("Gre≈°ka pri izvozu u PDF", false);
+      showToast("Greöka pri izvozu u PDF", false);
     } finally {
       setExportingPdf(false);
     }
@@ -106,7 +106,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       <div className="space-y-5">
         <PageHeader
           title={form.title}
-          subtitle={`Odgovori ¬∑ ${data?.responses.length ?? "..."} unosa`}
+          subtitle={`Odgovori ∑ ${data?.responses.length ?? "..."} unosa`}
           action={
             <FormResponsesHeaderActions
               onCopyLink={copyLink}

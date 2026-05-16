@@ -1,4 +1,4 @@
-ï»¿import { ChevronDown } from "../../../../components/icons";
+import { ChevronDown } from "../../../../shared/components/icons";
 import type { Subject } from "../../../../shared/models/Subject";
 
 export interface SubjectPickerProps {
@@ -25,7 +25,7 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
             if (found) onChange(id, found);
           }}
         >
-          <option value="">â€” Odaberite predmet â€”</option>
+          <option value="">— Odaberite predmet —</option>
           {available.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name} {s.academicYear}

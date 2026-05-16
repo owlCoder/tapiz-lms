@@ -1,16 +1,16 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostForm } from "./PostForm";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { ConfirmDialog } from "../../../components/ui/modals/ConfirmDialog";
-import { Pagination } from "../../../components/shared/Pagination";
-import { Toast } from "../../../components/ui/feedback/Toast";
-import { Button } from "../../../components/ui/forms/Button";
-import * as Icon from "../../../components/icons";
-import { qk } from "../../../hooks/queryKeys";
+import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import { Pagination } from "../../../shared/components/shared/Pagination";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
+import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
-import { useToast } from "../../../hooks/useToast";
-import { SkeletonPostList } from "../../../components/ui/skeleton/PageSkeletons";
+import { useToast } from "../../../shared/hooks/useToast";
+import { SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 
 import type { PostDetailDto } from "../models/PostDetailDto";
 import type { PostSummaryDto } from "../models/PostSummaryDto";
@@ -54,7 +54,7 @@ function AssistantPostRow({
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Gre≈°ka pri preuzimanju fajla", false);
+      showToast("Greöka pri preuzimanju fajla", false);
     }
   };
 
@@ -156,7 +156,7 @@ function AssistantPostRow({
           >
             {post.isPublished ? "Nacrt" : "Objavi"}
           </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obri≈°i</Button>
+          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obriöi</Button>
         </div>
       </div>
 
@@ -310,8 +310,8 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       {deleteId != null && (
         <ConfirmDialog
           title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i bri≈°e sve prilo≈æene fajlove."
-          confirmLabel="Obri≈°i"
+          description="Da li ste sigurni? Ova akcija je nepovratna i briöe sve priloûene fajlove."
+          confirmLabel="Obriöi"
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

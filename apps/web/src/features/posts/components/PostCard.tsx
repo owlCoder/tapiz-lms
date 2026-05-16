@@ -1,9 +1,9 @@
-﻿import * as Icon from "../../../components/icons";
-import { Button } from "../../../components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { Toast } from "../../../components/ui/feedback/Toast";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { postService } from "../services/postService";
-import { useToast } from "../../../hooks/useToast";
+import { useToast } from "../../../shared/hooks/useToast";
 import type { PostSummaryDto } from "../models/PostSummaryDto";
 
 function timeAgo(iso: string): string {
@@ -35,7 +35,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast("Gre�ka pri preuzimanju fajla", false);
     }
   };
 
@@ -115,7 +115,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         style={{ borderTop: "1px solid var(--color-border)" }}
       >
         <Button variant="ghost" size="xs" iconRight={<Icon.ChevronRight size={11} />} onClick={onView}>
-          Čitaj više
+          Citaj vi�e
         </Button>
 
         {isAssistant && (

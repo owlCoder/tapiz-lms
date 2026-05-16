@@ -1,15 +1,16 @@
-Ôªø// Assistant page that generates and displays a session check-in QR code.
+// Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useActiveSessions, qk } from "../../hooks/useQueries";
-import Layout from "../../components/layout/UILayout";
-import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { Button } from "../../components/ui/forms/Button";
+import { useActiveSessions } from "../../features/attendance/hooks/useSessionQueries";
+import { qk } from "../../shared/queryKeys";
+import Layout from "../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { Button } from "../../shared/components/ui/forms/Button";
 import { sessionService } from "../../features/attendance/services/sessionService";
-import { Skeleton } from "../../components/ui/skeleton/Skeleton";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../shared/models/QRGenerateResponse";
-import { Alert, QrCode, Info } from "../../components/icons";
+import { Alert, QrCode, Info } from "../../shared/components/icons";
 import { RollingQRCard } from "../../features/attendance/components/qr/RollingQRCard";
 import { SESSION_TYPES, type SessionType } from "../../shared/models/Session";
 
@@ -17,7 +18,7 @@ export default function QRPage() {
   const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
-  const [sessionType, setSessionType]     = useState<SessionType>("Raƒçunarske ve≈æbe");
+  const [sessionType, setSessionType]     = useState<SessionType>("Racunarske veûbe");
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
 
@@ -43,7 +44,7 @@ export default function QRPage() {
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      setError(err.response?.data?.message ?? "Gre≈°ka pri kreiranju QR koda");
+      setError(err.response?.data?.message ?? "Greöka pri kreiranju QR koda");
     } finally { setLoading(false); }
   };
 
@@ -75,14 +76,14 @@ export default function QRPage() {
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title="Kreiranje QR koda"
-          subtitle={`QR kod va≈æi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta ¬∑ Token se periodiƒçno menja`}
+          subtitle={`QR kod vaûi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta ∑ Token se periodicno menja`}
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Generi≈°ite QR kod za odreƒëeni termin ‚Äî studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
-            automatski menja radi bezbednosti i va≈æi ograniƒçeno vreme.
+            Generiöite QR kod za odredeni termin ó studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
+            automatski menja radi bezbednosti i vaûi ograniceno vreme.
           </p>
         </div>
 

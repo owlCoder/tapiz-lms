@@ -1,7 +1,7 @@
-﻿// React Query hooks for forms and responses.
+// React Query hooks for forms and responses.
 import { useQuery } from "@tanstack/react-query";
 import { formService } from "../services/formService";
-import { qk } from "../../../hooks/queryKeys";
+import { qk } from "../../../shared/queryKeys";
 
 export function useForms() {
   return useQuery({

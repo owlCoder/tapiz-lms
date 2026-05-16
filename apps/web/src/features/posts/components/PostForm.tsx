@@ -1,9 +1,9 @@
-Ôªøimport { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { Button } from "../../../components/ui/forms/Button";
-import * as Icon from "../../../components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
 import { postService } from "../services/postService";
 import type { PostDetailDto } from "../models/PostDetailDto";
 import type { PostAttachmentDto } from "../models/PostAttachmentDto";
@@ -47,7 +47,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim())   throw new Error("Naslov je obavezan");
-      if (!content.trim() || content === "{}") throw new Error("Sadr≈æaj je obavezan");
+      if (!content.trim() || content === "{}") throw new Error("Sadrûaj je obavezan");
       if (isEdit) {
         await postService.update(post.id, { title, content, isPublished });
       } else {
@@ -83,7 +83,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
         setAttachments(prev => [...prev, res.data]);
         qc.invalidateQueries({ queryKey: invalidateKey });
       } catch {
-        setError("Gre≈°ka pri upload-u fajla");
+        setError("Greöka pri upload-u fajla");
       } finally {
         setUploadingFile(false);
       }
@@ -100,7 +100,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       await postService.deleteAttachment(post.id, attachmentId);
       setAttachments(prev => prev.filter(a => a.id !== attachmentId));
     } catch {
-      setError("Gre≈°ka pri brisanju fajla");
+      setError("Greöka pri brisanju fajla");
     } finally {
       setDeletingId(null);
     }
@@ -111,7 +111,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      setError("Gre≈°ka pri preuzimanju fajla");
+      setError("Greöka pri preuzimanju fajla");
     }
   };
 
@@ -165,7 +165,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       {/* Content */}
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-          Sadr≈æaj *
+          Sadrûaj *
         </label>
         <PostEditor content={content} onChange={setContent} />
       </div>
@@ -174,7 +174,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Prilo≈æeni fajlovi
+            Priloûeni fajlovi
           </label>
           <Button
             variant="muted-primary"
@@ -197,7 +197,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
               deletingId={deletingId}
             />
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
           )
         ) : (
           pendingFiles.length > 0 ? (
@@ -227,7 +227,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
               ))}
             </div>
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
           )
         )}
       </div>
@@ -268,7 +268,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Saƒçuvaj izmene" : "Kreiraj objavu"}
+          {isEdit ? "Sacuvaj izmene" : "Kreiraj objavu"}
         </Button>
         <Button
           variant="ghost"

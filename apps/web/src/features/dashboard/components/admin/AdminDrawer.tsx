@@ -1,10 +1,10 @@
-ï»¿import { useState, useEffect } from "react";
-import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../../../components/icons";
-import { useMaintenance } from "../../../../hooks/maintenance/useMaintenanceHook";
-import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
+import { useState, useEffect } from "react";
+import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../../../shared/components/icons";
+import { useMaintenance } from "../../../../features/dashboard/hooks/useMaintenance";
+import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
 import { useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import { qk } from "../../../../shared/queryKeys";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -75,12 +75,12 @@ function DrawerSystemStatus() {
                   {dbOk ? "PostgreSQL v17.9" : health.database.status}
                 </span>,
                 health.database.latency_ms !== null
-                  ? `${health.database.latency_ms} ms Â· pool ${health.database.pool.active}/${health.database.pool.total}`
+                  ? `${health.database.latency_ms} ms · pool ${health.database.pool.active}/${health.database.pool.total}`
                   : undefined
               )}
               {cell(<Clock size={11} />, "UPTIME",
                 formatUptime(health.uptime),
-                `${health.node.version} Â· ${health.node.platform}/${health.node.arch}`
+                `${health.node.version} · ${health.node.platform}/${health.node.arch}`
               )}
               {cell(<HardDrive size={11} />, "HEAP",
                 <span className={memPct > 85 ? "text-warn" : "text-txt-1"}>
@@ -93,7 +93,7 @@ function DrawerSystemStatus() {
                 <span className={cpuLoad > 2 ? "text-warn" : cpuLoad > 1 ? "text-signal-400" : "text-primary-300"}>
                   {cpuLoad.toFixed(2)} load (1m)
                 </span>,
-                `mem ${sysPct}% Â· ${health.system.free_memory_mb} MB slobodno`
+                `mem ${sysPct}% · ${health.system.free_memory_mb} MB slobodno`
               )}
               {cell(<Server size={11} />, "API",
                 `v${health.version}`,
@@ -137,15 +137,15 @@ function DrawerMaintenance({ userId }: { userId: number }) {
         </div>
         <div>
           <div className={`font-mono text-[9.5px] tracking-[.2em] uppercase mb-1 ${isActive ? "text-warn" : "text-primary-300"}`}>
-            {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM Â· ODRÅ½AVANJE"}
+            {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM · ODRŽAVANJE"}
           </div>
           <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
-            {isActive ? "Sistem je u reÅ¾imu odrÅ¾avanja" : "ReÅ¾im odrÅ¾avanja sistema"}
+            {isActive ? "Sistem je u režimu održavanja" : "Režim održavanja sistema"}
           </div>
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed mt-1.5">
             {isActive
-              ? "Svi studenti i ostali korisnici vide obaveÅ¡tenje o nadogradnji."
-              : <>Kada pokrenete reÅ¾im, korisnici biÄ‡e preusmereni na stranicu &bdquo;Sistem u nadogradnji&ldquo;.</>}
+              ? "Svi studenti i ostali korisnici vide obaveštenje o nadogradnji."
+              : <>Kada pokrenete režim, korisnici bice preusmereni na stranicu &bdquo;Sistem u nadogradnji&ldquo;.</>}
           </p>
         </div>
       </div>
@@ -159,7 +159,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             </span>
           </div>
           <button onClick={stop} className="btn-danger w-full justify-center gap-2 py-3">
-            <Ban size={15} /> Zaustavite reÅ¾im odrÅ¾avanja
+            <Ban size={15} /> Zaustavite režim održavanja
           </button>
         </>
       ) : confirm ? (
@@ -168,7 +168,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             <div className="w-0.5 self-stretch bg-warn shrink-0" />
             <p className="font-mono text-[11px] text-txt-2 leading-relaxed">
               Potvrdite pokretanje u trajanju od{" "}
-              <span className="text-warn font-semibold">{duration} minuta</span>. Svi studenti biÄ‡e odjavljeni.
+              <span className="text-warn font-semibold">{duration} minuta</span>. Svi studenti bice odjavljeni.
             </p>
           </div>
           <div className="flex gap-2.5">
@@ -198,7 +198,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             </div>
           </div>
           <button onClick={() => setConfirm(true)} className="btn-primary w-full justify-center gap-2 py-3">
-            <Shield size={15} /> Pokrenite reÅ¾im odrÅ¾avanja
+            <Shield size={15} /> Pokrenite režim održavanja
           </button>
         </>
       )}
@@ -227,7 +227,7 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
         <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">ADMINISTRACIJA</div>
-            <div className="font-display text-[19px] font-semibold text-txt-1">Status sistema i odrÅ¾avanje</div>
+            <div className="font-display text-[19px] font-semibold text-txt-1">Status sistema i održavanje</div>
           </div>
           <button
             onClick={onClose}

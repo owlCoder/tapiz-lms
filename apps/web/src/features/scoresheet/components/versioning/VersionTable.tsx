@@ -1,16 +1,16 @@
-ï»¿// Desktop table showing saved sheet versions with diff-select and vs-current support.
+// Desktop table showing saved sheet versions with diff-select and vs-current support.
 import React from "react";
-import { RotateCcw, Trash, Compare } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
+import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { Spinner } from "../../../../components/ui/feedback/Spinner";
+import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
 
 interface Props {
   versions: SheetVersionSummary[];
   restoring: number | null;
   deleting: number | null;
   onRestore: (v: SheetVersionSummary) => void;
-  /** Optional â€” when not provided the delete button is hidden */
+  /** Optional — when not provided the delete button is hidden */
   onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
@@ -68,7 +68,7 @@ export function VersionTable({
                   {v.label}
                 </td>
                 <td className="px-4 py-3 text-xs text-gray-500">
-                  {v.createdByName ?? <span className="text-gray-300">â€”</span>}
+                  {v.createdByName ?? <span className="text-gray-300">—</span>}
                 </td>
                 <td className="px-4 py-3 text-primary-600 text-xs whitespace-nowrap">
                   {formatDate(v.createdAt)}
@@ -90,10 +90,10 @@ export function VersionTable({
                         ].join(" ")}
                         title={
                           isCompareBase
-                            ? "OtkaÅ¾i odabir osnove"
+                            ? "Otkaži odabir osnove"
                             : compareBase
                               ? "Uporedi sa ovom verzijom"
-                              : "Postavi kao osnovu za poreÄ‘enje"
+                              : "Postavi kao osnovu za poredenje"
                         }
                       >
                         {isCompareLoading

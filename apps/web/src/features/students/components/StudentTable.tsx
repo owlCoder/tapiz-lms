@@ -1,11 +1,11 @@
-﻿// Table of registered students with edit and password-reset actions.
+// Table of registered students with edit and password-reset actions.
 import { memo } from "react";
-import { Edit, Refresh } from "../../../components/icons";
-import { Pagination } from "../../../components/shared/Pagination";
-import { NoStudentsState } from "../../../components/shared/NoStudentsState";
+import { Edit, Refresh } from "../../../shared/components/icons";
+import { Pagination } from "../../../shared/components/shared/Pagination";
+import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
-import { StatusBadge } from "../../../components/ui/feedback/StatusBadge";
-import { Spinner } from "../../../components/ui/feedback/Spinner";
+import { StatusBadge } from "../../../shared/components/ui/feedback/StatusBadge";
+import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
 
 interface Props {
   students: Student[];
@@ -57,7 +57,7 @@ export const StudentTable = memo(function StudentTable({
 
   const thSort = (field: string, label: string, extraStyle: React.CSSProperties = {}) => {
     const active = sortField === field;
-    const arrow = active && sortDir === "desc" ? "↑" : "↓";
+    const arrow = active && sortDir === "desc" ? "?" : "?";
     return (
       <th
         style={{ ...TH_BASE, color: active ? "var(--color-primary-300)" : "var(--color-txt-4)", ...extraStyle }}
@@ -225,7 +225,7 @@ export const StudentTable = memo(function StudentTable({
                 <td className="hidden xl:table-cell" style={TD}>
                   {s.grupa != null
                     ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 700, color: "var(--color-primary-300)", padding: "1px 5px", border: "1px solid rgba(94,231,255,0.2)" }}>G{s.grupa}</span>
-                    : <span style={{ color: "var(--color-txt-4)" }}>—</span>}
+                    : <span style={{ color: "var(--color-txt-4)" }}>�</span>}
                 </td>
                 <td style={{ ...TD, textAlign: "right" }}>
                   {renderActions(s)}

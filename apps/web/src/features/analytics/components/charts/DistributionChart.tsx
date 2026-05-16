@@ -1,9 +1,9 @@
-﻿// Bar chart showing how many students fall into each attendance-rate bucket.
+// Bar chart showing how many students fall into each attendance-rate bucket.
 import { Bar } from "react-chartjs-2";
 import { pct } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "../../../../components/icons";
+import { BarChart } from "../../../../shared/components/icons";
 
 export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
   const { rows, totalSessions } = matrix;
@@ -26,7 +26,7 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
     buckets[Math.min(9, Math.floor(percent / 10))]++;
   });
 
-  const labels = buckets.map((_, i) => `${i * 10}–${i * 10 + 10}%`);
+  const labels = buckets.map((_, i) => `${i * 10}�${i * 10 + 10}%`);
   const maxBucket = Math.max(...buckets, 1);
   const p700 = getPrimary(700);
 

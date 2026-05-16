@@ -1,8 +1,8 @@
-Ôªøimport { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
-import { Button } from "../../../components/ui/forms/Button";
-import * as Icon from "../../../components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
 import { materialService } from "../services/materialService";
 import type { MaterialDetailDto } from "../models/MaterialDetailDto";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
@@ -82,7 +82,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
         setAttachments(prev => [...prev, res.data]);
         qc.invalidateQueries({ queryKey: invalidateKey });
       } catch {
-        setError("Gre≈°ka pri upload-u fajla");
+        setError("Greöka pri upload-u fajla");
       } finally {
         setUploadingFile(false);
       }
@@ -99,7 +99,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       await materialService.deleteAttachment(material.id, attachmentId);
       setAttachments(prev => prev.filter(a => a.id !== attachmentId));
     } catch {
-      setError("Gre≈°ka pri brisanju fajla");
+      setError("Greöka pri brisanju fajla");
     } finally {
       setDeletingId(null);
     }
@@ -110,7 +110,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      setError("Gre≈°ka pri preuzimanju fajla");
+      setError("Greöka pri preuzimanju fajla");
     }
   };
 
@@ -193,7 +193,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           list="folder-suggestions"
           value={folder}
           onChange={e => setFolder(e.target.value)}
-          placeholder="npr. Predavanja, Ve≈æbe, Ispiti (opciono)"
+          placeholder="npr. Predavanja, Veûbe, Ispiti (opciono)"
           className="px-3 py-2 text-sm w-full"
           style={{
             background: "var(--color-ink-300)",
@@ -215,7 +215,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Prilo≈æeni fajlovi
+            Priloûeni fajlovi
           </label>
           <Button
             variant="muted-primary"
@@ -238,7 +238,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
               deletingId={deletingId}
             />
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
           )
         ) : (
           pendingFiles.length > 0 ? (
@@ -268,7 +268,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
               ))}
             </div>
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema prilo≈æenih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloûenih fajlova.</p>
           )
         )}
       </div>
@@ -286,7 +286,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Saƒçuvaj izmene" : "Kreiraj materijal"}
+          {isEdit ? "Sacuvaj izmene" : "Kreiraj materijal"}
         </Button>
         <Button
           variant="ghost"

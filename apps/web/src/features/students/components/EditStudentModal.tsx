@@ -1,9 +1,9 @@
-﻿// Modal for editing a student's name and email.
+// Modal for editing a student's name and email.
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "../../../components/ui/forms/Button";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import { Student } from "../../../shared/models/Student";
-import { Edit, X, Check } from "../../../components/icons";
+import { Edit, X, Check } from "../../../shared/components/icons";
 
 interface Props {
   student: Student;
@@ -43,7 +43,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     if (year < 2000 || year > new Date().getFullYear()) return "Godina upisa nije validna.";
     if (form.grupa.trim()) {
       const g = Number(form.grupa);
-      if (!Number.isInteger(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
+      if (!Number.isInteger(g) || g < 1 || g > 100) return "Broj grupe mora biti izmedu 1 i 100.";
     }
     return null;
   };
@@ -171,7 +171,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 type="number"
                 min="1"
                 max="100"
-                placeholder="—"
+                placeholder="�"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             <div>
               <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-txt-1)" }}>Status naloga</p>
               <p style={{ fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
-                {form.isActive ? "Student može da se prijavi" : "Pristup je blokiran"}
+                {form.isActive ? "Student mo�e da se prijavi" : "Pristup je blokiran"}
               </p>
             </div>
             <button
@@ -206,7 +206,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             Odustani
           </Button>
           <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={16} />}>
-            Čuvanje&nbsp;izmena
+            Cuvanje&nbsp;izmena
           </Button>
         </div>
       </div>

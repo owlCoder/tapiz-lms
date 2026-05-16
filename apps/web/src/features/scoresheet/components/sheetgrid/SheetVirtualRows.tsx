@@ -1,9 +1,9 @@
-ï»¿// Renders only the visible subset of sheet rows for performance.
+// Renders only the visible subset of sheet rows for performance.
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetRow } from "../../../../shared/models/SheetRow";
 import { Cell } from "../sheet/SheetCell";
-import { X } from "../../../../components/icons";
+import { X } from "../../../../shared/components/icons";
 
 interface SheetVirtualRowsProps {
   rows: SheetRow[];
@@ -56,12 +56,12 @@ export function SheetVirtualRows({
                   />
                 )}
                 <span className="text-xs font-medium text-gray-800 truncate">
-                  {row.studentName || <span className="text-gray-300 italic">â€”</span>}
+                  {row.studentName || <span className="text-gray-300 italic">—</span>}
                 </span>
               </div>
             </td>
             <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">
-              {row.indexNumber || <span className="text-gray-300">â€”</span>}
+              {row.indexNumber || <span className="text-gray-300">—</span>}
             </td>
             {visibleCols.map(col => (
               <Cell

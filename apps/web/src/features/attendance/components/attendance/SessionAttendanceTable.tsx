@@ -1,11 +1,11 @@
-﻿// Table listing all attendances for a given subject with sorting and delete actions.
+// Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
-import { Trash, User } from "../../../../components/icons";
-import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
+import { Trash, User } from "../../../../shared/components/icons";
+import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import { SessionType } from "../../../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
-import { Pagination } from "../../../../components/shared/Pagination";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 
 type SortKey = "student" | "session" | "type" | "date";
 type SortDir = "asc" | "desc";
@@ -36,7 +36,7 @@ function SortTh({
     >
       {label}{" "}
       <span className="inline-block w-3">
-        {active ? (sortDir === "asc" ? "↑" : "↓") : ""}
+        {active ? (sortDir === "asc" ? "?" : "?") : ""}
       </span>
     </th>
   );

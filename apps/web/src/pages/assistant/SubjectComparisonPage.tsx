@@ -1,10 +1,11 @@
-﻿// Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
+// Komparacija izmedu dva predmeta � prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
-import Layout from "../../components/layout/UILayout";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { EmptyState } from "../../components/shared/EmptyState";
-import { useAttendanceStats, useAttendanceMatrix, useMySubjects } from "../../hooks/useQueries";
-import { Compare, BarChart, Alert, Info, Activity } from "../../components/icons";
+import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
+import { useAttendanceStats, useAttendanceMatrix } from "../../features/attendance/hooks/useAttendanceQueries";
+import { useMySubjects } from "../../features/subjects/hooks/useSubjectQueries";
+import { Compare, BarChart, Alert, Info, Activity } from "../../shared/components/icons";
 import { calcAvgAttendance, calcAtRiskCount } from "../../utils/comparisonHelpers";
 import { SubjectPicker } from "../../features/analytics/components/comparison/SubjectPicker";
 import { SubjectSummaryCard } from "../../features/analytics/components/comparison/SubjectSummaryCard";
@@ -12,7 +13,7 @@ import { TrendCompareChart, DistCompareChart } from "../../features/analytics/co
 import { AtRiskList } from "../../features/analytics/components/comparison/AtRiskList";
 import type { Subject } from "../../shared/models/Subject";
 import { DirectComparison } from "../../features/analytics/components/comparison/DirectComparation";
-import { SkeletonSubjectComparationPage } from "../../components/ui/skeleton/SubjectCompareSkeleton";
+import { SkeletonSubjectComparationPage } from "../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 
 export default function SubjectComparisonPage() {
   const { data: subjects = [] } = useMySubjects();
@@ -74,7 +75,7 @@ export default function SubjectComparisonPage() {
           <SubjectSummaryCard subject={subjectB} stats={statsB!} colorTheme="amber" />
         </div>
 
-        {/* Row 2: Direktno poređenje (full width) */}
+        {/* Row 2: Direktno poredenje (full width) */}
         {kpiData && (
           <DirectComparison
             {...kpiData}
@@ -125,7 +126,7 @@ export default function SubjectComparisonPage() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">{subjectA.name}</h3>
-                <p className="text-xs text-gray-400">Studenti sa prekoračenjem praga izostanaka</p>
+                <p className="text-xs text-gray-400">Studenti sa prekoracenjem praga izostanaka</p>
               </div>
             </div>
             <AtRiskList stats={statsA!} threshold={kpiData.threshA} colorTheme="primary" />
@@ -137,7 +138,7 @@ export default function SubjectComparisonPage() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">{subjectB.name}</h3>
-                <p className="text-xs text-gray-400">Studenti sa prekoračenjem praga izostanaka</p>
+                <p className="text-xs text-gray-400">Studenti sa prekoracenjem praga izostanaka</p>
               </div>
             </div>
             <AtRiskList stats={statsB!} threshold={kpiData.threshB} colorTheme="amber" />
@@ -153,13 +154,13 @@ export default function SubjectComparisonPage() {
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-1" />}
           title="Komparacija predmeta"
-          subtitle="Poređenje analitike prisustva između dva predmeta"
+          subtitle="Poredenje analitike prisustva izmedu dva predmeta"
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Uporedite prisustvo, trend i rizične studente između dva predmeta. Korisno za otkrivanje razlika u pohađanju nastave.
+            Uporedite prisustvo, trend i rizicne studente izmedu dva predmeta. Korisno za otkrivanje razlika u pohadanju nastave.
           </p>
         </div>
 
@@ -170,7 +171,7 @@ export default function SubjectComparisonPage() {
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">Odaberite predmete</h3>
-              <p className="text-xs text-primary-600 mt-0.5">Izaberite dva predmeta za detaljno poređenje</p>
+              <p className="text-xs text-primary-600 mt-0.5">Izaberite dva predmeta za detaljno poredenje</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-5 md:items-end">
@@ -210,32 +211,32 @@ export default function SubjectComparisonPage() {
               <div className="flex-1">
                 {/* Title row */}
                 <p className="text-sm font-semibold text-gray-800 mb-2">
-                  Zaključak poređenja
+                  Zakljucak poredenja
                 </p>
 
                 {/* Description row */}
                 <p className="text-sm text-gray-700 leading-relaxed">
                   {kpiData.avgA > kpiData.avgB ? (
                     <>
-                      <span className="font-semibold text-primary-600">{subjectA.name}</span> ima bolje prosečno prisustvo ({kpiData.avgA}% / {kpiData.avgB}%).
+                      <span className="font-semibold text-primary-600">{subjectA.name}</span> ima bolje prosecno prisustvo ({kpiData.avgA}% / {kpiData.avgB}%).
                     </>
                   ) : kpiData.avgA < kpiData.avgB ? (
                     <>
-                      <span className="font-semibold text-amber-600">{subjectB.name}</span> ima bolje prosečno prisustvo ({kpiData.avgB}% / {kpiData.avgA}%).
+                      <span className="font-semibold text-amber-600">{subjectB.name}</span> ima bolje prosecno prisustvo ({kpiData.avgB}% / {kpiData.avgA}%).
                     </>
                   ) : (
-                    "Oba predmeta imaju jednako prosečno prisustvo."
+                    "Oba predmeta imaju jednako prosecno prisustvo."
                   )}{" "}
                   {kpiData.atRiskA < kpiData.atRiskB ? (
                     <>
-                      <span className="font-semibold text-primary-600">{subjectA.name}</span> ima manje rizičnih studenata ({kpiData.atRiskA} / {kpiData.atRiskB}).
+                      <span className="font-semibold text-primary-600">{subjectA.name}</span> ima manje rizicnih studenata ({kpiData.atRiskA} / {kpiData.atRiskB}).
                     </>
                   ) : kpiData.atRiskA > kpiData.atRiskB ? (
                     <>
-                      <span className="font-semibold text-amber-600">{subjectB.name}</span> ima manje rizičnih studenata ({kpiData.atRiskB} / {kpiData.atRiskA}).
+                      <span className="font-semibold text-amber-600">{subjectB.name}</span> ima manje rizicnih studenata ({kpiData.atRiskB} / {kpiData.atRiskA}).
                     </>
                   ) : (
-                    "Oba predmeta imaju jednak broj rizičnih studenata."
+                    "Oba predmeta imaju jednak broj rizicnih studenata."
                   )}
                 </p>
               </div>
@@ -246,7 +247,7 @@ export default function SubjectComparisonPage() {
           <div className="rounded-xl border border-primary-100 bg-white shadow-sm">
             <EmptyState
               icon={<Compare size={40} className="text-primary-300" />}
-              message="Odaberite oba predmeta da biste videli poređenje"
+              message="Odaberite oba predmeta da biste videli poredenje"
             />
           </div>
         )}

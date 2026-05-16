@@ -1,11 +1,11 @@
-Ôªøimport { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../../../shared/components/icons";
 import type { SubmissionDto } from "../../models/PracticalActivity";
 
 interface Props {
@@ -20,7 +20,7 @@ function formatBytes(bytes: number) {
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "‚Äî";
+  if (!d) return "ó";
   return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -93,7 +93,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         </div>
         <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
           <span>Vidljiv: {formatDate(activity.visibleFrom)}</span>
-          <span>Upload: {formatDate(activity.uploadsOpenAt)} ‚Äî {formatDate(activity.uploadsCloseAt)}</span>
+          <span>Upload: {formatDate(activity.uploadsOpenAt)} ó {formatDate(activity.uploadsCloseAt)}</span>
           <span>Maks. {activity.maxFileSizeMb} MB</span>
         </div>
         {activity.description && (
@@ -119,7 +119,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         </div>
         {activity.attachments.length === 0 ? (
           <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            Nema prilo≈æenih fajlova.
+            Nema priloûenih fajlova.
           </p>
         ) : (
           <div className="space-y-1">
@@ -135,7 +135,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
                     loading={downloadAttachmentMutation.isPending}
                     onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
                   <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                    onClick={() => setConfirmDeleteAttId(att.id)} title="Obri≈°i" />
+                    onClick={() => setConfirmDeleteAttId(att.id)} title="Obriöi" />
                 </div>
               </div>
             ))}
@@ -186,8 +186,8 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
       {confirmDeleteAttId !== null && (
         <ConfirmDialog
           title="Obrisati fajl zadatka?"
-          description="Fajl ƒáe biti trajno obrisan."
-          confirmLabel="Obri≈°i"
+          description="Fajl ce biti trajno obrisan."
+          confirmLabel="Obriöi"
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteAttachmentMutation.isPending}
@@ -292,7 +292,7 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
               loading={gradeMutation.isPending}
               onClick={() => gradeMutation.mutate()}
             >
-              Saƒçuvaj ocenu
+              Sacuvaj ocenu
             </Button>
             <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancelGrade} disabled={gradeMutation.isPending}>
               Odustani

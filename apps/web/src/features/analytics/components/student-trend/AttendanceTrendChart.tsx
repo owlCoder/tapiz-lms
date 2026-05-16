@@ -1,6 +1,6 @@
-﻿// Bar chart showing attendance grouped into buckets of 4 sessions.
+// Bar chart showing attendance grouped into buckets of 4 sessions.
 import { Bar } from "react-chartjs-2";
-import { Info } from "../../../../components/icons";
+import { Info } from "../../../../shared/components/icons";
 import { getCssVar } from "../../../../utils/theme";
 
 interface Bucket {
@@ -22,7 +22,7 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
     <div>
       <div className="flex items-center gap-1 mb-2">
         <p className="text-xs text-gray-600">
-          Trend prisustva (grupe od 4 termina{activeType ? ` · ${activeType}` : ""})
+          Trend prisustva (grupe od 4 termina{activeType ? ` � ${activeType}` : ""})
         </p>
         <div className="relative group">
           <Info size={12} className="text-gray-400 cursor-help" />

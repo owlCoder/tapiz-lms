@@ -1,5 +1,5 @@
-Ôªøimport React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "../../../components/icons";
+import React, { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight } from "../../../shared/components/icons";
 
 interface ChangelogEntry {
   version: string;
@@ -8,12 +8,12 @@ interface ChangelogEntry {
   changes: string[];
 }
 
-function getPageNumbers(page: number, totalPages: number): (number | "‚Ä¶")[] {
+function getPageNumbers(page: number, totalPages: number): (number | "Ö")[] {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-  const pages: (number | "‚Ä¶")[] = [1];
-  if (page > 3) pages.push("‚Ä¶");
+  const pages: (number | "Ö")[] = [1];
+  if (page > 3) pages.push("Ö");
   for (let i = Math.max(2, page - 1); i <= Math.min(totalPages - 1, page + 1); i++) pages.push(i);
-  if (page < totalPages - 2) pages.push("‚Ä¶");
+  if (page < totalPages - 2) pages.push("Ö");
   pages.push(totalPages);
   return pages;
 }
@@ -21,7 +21,7 @@ function getPageNumbers(page: number, totalPages: number): (number | "‚Ä¶")[] {
 export function AboutSection() {
   const [changelog, setChangelog] = useState<ChangelogEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(0); // 0‚Äëbased
+  const [currentPage, setCurrentPage] = useState(0); // 0-based
 
   useEffect(() => {
     fetch("/changelog.json")
@@ -50,7 +50,7 @@ export function AboutSection() {
       <div style={{ animation: "var(--animate-fade-in-up)" }} className="flex flex-col min-h-0">
         <div className="overflow-x-hidden pr-1">
           <div className="max-w-3xl mx-auto text-center text-gray-500 py-12">
-            Uƒçitavanje izmena...
+            Ucitavanje izmena...
           </div>
         </div>
       </div>
@@ -95,9 +95,9 @@ export function AboutSection() {
             {/* Page numbers */}
             <div className="flex items-center gap-1">
               {pageNumbers.map((p, i) =>
-                p === "‚Ä¶" ? (
+                p === "Ö" ? (
                   <span key={`ellipsis-${i}`} className="w-9 text-center text-xs text-gray-400">
-                    ‚Ä¶
+                    Ö
                   </span>
                 ) : (
                   <button
@@ -121,7 +121,7 @@ export function AboutSection() {
               disabled={pageNumber >= totalPages}
               className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
             >
-              <span className="hidden sm:inline">Sledeƒáa</span>
+              <span className="hidden sm:inline">Sledeca</span>
               <ChevronRight size={14} />
             </button>
           </div>
@@ -155,7 +155,7 @@ function ReleaseBlock({ children, version, date, badge }: ReleaseBlockProps) {
       </div>
       <ul className="list-none m-0 p-0 flex flex-col gap-2">
         {React.Children.map(children, (child) => (
-          <li className="text-[13px] text-gray-700 pl-5 relative leading-relaxed before:content-['‚Ä¢'] before:absolute before:left-1 before:text-primary-600 before:text-xs">
+          <li className="text-[13px] text-gray-700 pl-5 relative leading-relaxed before:content-['ï'] before:absolute before:left-1 before:text-primary-600 before:text-xs">
             {child}
           </li>
         ))}

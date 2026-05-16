@@ -1,4 +1,4 @@
-﻿import { Users, Calendar, Alert } from "../../../../components/icons";
+import { Users, Calendar, Alert } from "../../../../shared/components/icons";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../../shared/models/Subject";
@@ -67,7 +67,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
 
         <div className="mt-3">
           <div className="flex justify-between items-center mb-1">
-            <p className="text-[10px] text-gray-400">Prosječno prisustvo</p>
+            <p className="text-[10px] text-gray-400">Prosjecno prisustvo</p>
             <p className={`text-sm font-bold ${attendanceColor}`}>{attendancePct}%</p>
           </div>
           <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
@@ -78,7 +78,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
             <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-gray-400"} />
-            <p className="mt-0.5 text-[10px] text-gray-500">Rizičnih studenata</p>
+            <p className="mt-0.5 text-[10px] text-gray-500">Rizicnih studenata</p>
           </div>
           <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-600" : "text-gray-500"}`}>{atRisk}</p>
         </div>

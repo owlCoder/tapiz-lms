@@ -1,5 +1,5 @@
-﻿// Month navigation header with session count and type legend.
-import { ChevronLeft, ChevronRight } from "../../../components/icons";
+// Month navigation header with session count and type legend.
+import { ChevronLeft, ChevronRight } from "../../../shared/components/icons";
 import { TYPE_DOT_LEGEND, type SessionType } from "../../../constants/SessionTypes";
 import { MONTH_NAMES } from "../../../utils/date";
 
@@ -65,7 +65,7 @@ export function CalendarHeader({
       <div className="flex items-center gap-3 mt-1.5 flex-wrap">
         <span className="text-xs text-gray-400">
           {loading
-            ? "Učitavanje..."
+            ? "Ucitavanje..."
             : sessionCount === 0
               ? "Nema termina ovog meseca"
               : `${sessionCount} ${sessionCount === 1 ? "termin" : "termina"}`}

@@ -1,17 +1,17 @@
-Ôªø// Card summarising attendance and at-risk student stats for one subject.
+// Card summarising attendance and at-risk student stats for one subject.
 import { useState, useMemo } from "react";
 import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   Title, Tooltip, Legend,
 } from "chart.js";
-import { useTheme } from "../../../../hooks/useTheme";
+import { useTheme } from "../../../../shared/hooks/useTheme";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { ChevronDown, Info, Alert, Check, Eye, Users } from "../../../../components/icons";
+import { ChevronDown, Info, Alert, Check, Eye, Users } from "../../../../shared/components/icons";
 import { getPrimaryColor } from "../../../../utils/attendance";
-import { SectionTitle } from "../../../../components/shared/SectionTitle";
+import { SectionTitle } from "../../../../shared/components/shared/SectionTitle";
 import { SessionType } from "../../../../constants/SessionTypes";
-import { EmptyState } from "../../../../components/shared/EmptyState";
+import { EmptyState } from "../../../../shared/components/shared/EmptyState";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -120,7 +120,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName}</p>
-            <p className="text-xs text-gray-400">{report.enrolledCount} studenata ¬∑ {sessionCountLabel}</p>
+            <p className="text-xs text-gray-400">{report.enrolledCount} studenata ∑ {sessionCountLabel}</p>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -159,7 +159,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 }`}
             >
               <Users size={14} />
-              Riziƒçni studenti
+              Rizicni studenti
               {atRiskCount > 0 && (
                 <span className="ml-1 px-1.5 py-0.5 bg-red-100 text-red-600 rounded-full text-xs font-bold leading-none">
                   {atRiskCount}
@@ -172,7 +172,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
             <div className="flex items-center gap-2 px-3 py-2 bg-primary-50 border border-primary-100 rounded-xl">
               <span className="text-xs text-primary-600 font-medium">
                 Prikazano za: <span className="font-semibold">{activeSessionType}</span>
-                {" "}¬∑ {filteredSessionCount} {filteredSessionCount === 1 ? "termin" : "termina"}
+                {" "}∑ {filteredSessionCount} {filteredSessionCount === 1 ? "termin" : "termina"}
               </span>
             </div>
           )}
@@ -181,9 +181,9 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
             <div className="space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { label: "Proseƒçno prisustvo", value: `${derivedAvgPct}%`, color: derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600" },
+                  { label: "Prosecno prisustvo", value: `${derivedAvgPct}%`, color: derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600" },
                   { label: "Na ivici praga", value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
-                  { label: "Prekoraƒçili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
+                  { label: "Prekoracili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
                   { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
                 ].map((kpi) => (
                   <div key={kpi.label} className="rounded-xl p-5 shadow-sm border transition-colors text-center">
@@ -196,7 +196,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
               {filteredSessions.length > 0 ? (
                 <div>
                   <SectionTitle>Trend odziva po terminu</SectionTitle>
-                  <p className="text-xs text-primary-600 mb-4">Preko ‚â• 50% odziva - zelena oznaka, ispod 50% ≈æuta oznaka</p>
+                  <p className="text-xs text-primary-600 mb-4">Preko = 50% odziva - zelena oznaka, ispod 50% ûuta oznaka</p>
                   <TrendMini report={report} />
                 </div>
               )
@@ -208,7 +208,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
 
               {lowestFiltered.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najni≈æim odzivom</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najniûim odzivom</p>
                   <div className="flex flex-wrap gap-2">
                     {lowestFiltered.map((s) => (
                       <div key={s.sessionNumber + (s.sessionType ?? "")} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
@@ -230,8 +230,8 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
               {scopedAtRisk.length > 0 ? (
                 <div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-                    Studenti na ivici praga ili prekoraƒçili
-                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">‚Äî skopovano na ‚Äû{activeSessionType}"</span>}
+                    Studenti na ivici praga ili prekoracili
+                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">ó skopovano na Ñ{activeSessionType}"</span>}
                   </p>
                   <div className="rounded-xl border border-gray-100 overflow-hidden">
                     <table className="w-full text-sm">
@@ -259,11 +259,11 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                               <td className="px-3 py-2.5 text-center">
                                 {exceeded ? (
                                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
-                                    <Info size={10} />Prekoraƒçio
+                                    <Info size={10} />Prekoracio
                                   </span>
                                 ) : (
                                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">
-                                    <Alert size={10} />Jo≈° {remaining} dozvoljeno
+                                    <Alert size={10} />Joö {remaining} dozvoljeno
                                   </span>
                                 )}
                               </td>
@@ -278,8 +278,8 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
                   <Check size={16} />
                   {activeSessionType
-                    ? `Niko nije na ivici praga za ‚Äû${activeSessionType}".`
-                    : "Svi studenti su na pozitivnom putu ‚Äî niko nije na ivici praga."}
+                    ? `Niko nije na ivici praga za Ñ${activeSessionType}".`
+                    : "Svi studenti su na pozitivnom putu ó niko nije na ivici praga."}
                 </div>
               )}
             </>

@@ -1,8 +1,8 @@
-Ôªø// components/auth/LoginForm.tsx
+// components/auth/LoginForm.tsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
+import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 
 interface LoginFormProps {
   loading: boolean;
@@ -28,8 +28,8 @@ export default function LoginForm({
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodo≈°li nazad</h1>
-        <p className="text-gray-400 mt-1 text-sm">Unesite va≈°e podatke za prijavu</p>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodoöli nazad</h1>
+        <p className="text-gray-400 mt-1 text-sm">Unesite vaöe podatke za prijavu</p>
       </div>
 
       {import.meta.env.VITE_DEV_ENV === "true" && (
@@ -39,12 +39,12 @@ export default function LoginForm({
         >
           <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
           <div>
-            <p className="font-semibold">Testno okru≈æenje</p>
+            <p className="font-semibold">Testno okruûenje</p>
             <p className="text-primary-700 text-xs mt-0.5">
-              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne utiƒçu na produkciono okru≈æenje.
+              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne uticu na produkciono okruûenje.
             </p>
             <p className="text-primary-700 text-xs mt-2">
-              Ako ste ovde gre≈°kom, preƒëite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
+              Ako ste ovde greökom, predite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
             </p>
 
             <br />
@@ -97,7 +97,7 @@ export default function LoginForm({
             <input
               type={showPw ? "text" : "password"}
               className="input-field pl-10 pr-10"
-              placeholder="‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢‚Ä¢"
+              placeholder="ïïïïïïïï"
               value={password}
               onChange={(e) => { setPassword(e.target.value); onErrorClear(); }}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}

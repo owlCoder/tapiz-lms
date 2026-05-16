@@ -1,8 +1,8 @@
-﻿// React Query hooks for score sheets and student score views.
+// React Query hooks for score sheets and student score views.
 import { useQuery } from "@tanstack/react-query";
 import { scoreSheetService } from "../services/scoreSheetService";
 import apiClient from "../../../services/apiClient";
-import { qk, studentScoreQk } from "../../../hooks/queryKeys";
+import { qk, studentScoreQk } from "../../../shared/queryKeys";
 
 export function useSheets(subjectId: number | null) {
   return useQuery({

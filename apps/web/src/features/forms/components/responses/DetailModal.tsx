@@ -1,7 +1,7 @@
-﻿// Modal showing all answers for a single form response.
+// Modal showing all answers for a single form response.
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import * as Icon from "../../../../components/icons";
+import * as Icon from "../../../../shared/components/icons";
 import { FormResponse } from "../../models/FormResponse";
 
 interface DetailModalProps {
@@ -106,13 +106,13 @@ export function DetailModal({ response, questions, index, onClose, onPrev, onNex
           >
             <Icon.ChevronLeft size={14} /> Prethodni
           </button>
-          <span className="text-xs text-gray-400">← → navigacija</span>
+          <span className="text-xs text-gray-400">? ? navigacija</span>
           <button
             onClick={onNext ?? undefined}
             disabled={!onNext}
             className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100 disabled:hover:bg-transparent"
           >
-            Sledeći <Icon.ChevronRight size={14} />
+            Sledeci <Icon.ChevronRight size={14} />
           </button>
         </div>
       </div>

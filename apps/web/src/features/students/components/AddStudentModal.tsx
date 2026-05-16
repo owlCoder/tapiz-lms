@@ -1,8 +1,8 @@
-﻿// Modal for manually adding a new student account (assistant-only).
+// Modal for manually adding a new student account (assistant-only).
 // Email is auto-generated from prezime + smer + broj + godina, but can be overridden.
 import { useState } from "react";
-import { Button } from "../../../components/ui/forms/Button";
-import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../../../components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../../../shared/components/icons";
 import { SMERS, YEARS, generateEmail } from "../../../utils/register";
 
 interface AddStudentForm {
@@ -90,16 +90,16 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     if (!form.smer.trim()) return "Smer je obavezan.";
     const idx = parseInt(form.indexNumber);
     if (isNaN(idx) || idx < 1 || idx > 300)
-      return "Broj indeksa mora biti između 1 i 300.";
+      return "Broj indeksa mora biti izmedu 1 i 300.";
     const year = parseInt(form.enrollmentYear);
     if (isNaN(year) || year < 2012 || year > new Date().getFullYear())
-      return `Godina upisa mora biti između 2012 i ${new Date().getFullYear()}.`;
+      return `Godina upisa mora biti izmedu 2012 i ${new Date().getFullYear()}.`;
     if (form.grupa.trim()) {
       const g = parseInt(form.grupa);
-      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
+      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti izmedu 1 i 100.";
     }
     if (!form.email.endsWith("@uns.ac.rs"))
-      return "Email mora završavati sa @uns.ac.rs.";
+      return "Email mora zavr�avati sa @uns.ac.rs.";
     if (form.password.length < 6)
       return "Lozinka mora imati najmanje 6 karaktera.";
     return null;
@@ -143,7 +143,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             Dodavanje studenta
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
-            Ručno kreiranje studentskog naloga
+            Rucno kreiranje studentskog naloga
           </p>
         </div>
       </div>
@@ -213,7 +213,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               type="number"
               min={1}
               max={100}
-              placeholder="1–100"
+              placeholder="1�100"
               value={form.grupa}
               onChange={(e) => setField("grupa", e.target.value)}
             />
@@ -226,7 +226,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <label className="label">Prezime</label>
             <input
               className="input-field w-full"
-              placeholder="Jovanović"
+              placeholder="Jovanovic"
               value={form.lastName}
               onChange={(e) => setField("lastName", e.target.value)}
             />
@@ -251,7 +251,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
                   onClick={resetEmailToAuto}
                   className="text-[10px] text-primary-600 hover:text-primary-700 hover:underline transition-colors"
                 >
-                  ↩ Vrati na automatski
+                  ? Vrati na automatski
                 </button>
               )}
             </div>
@@ -265,9 +265,9 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <p className="mt-1 text-[10px] text-gray-400 flex items-center gap-1">
               <Info size={10} />
               {emailManuallyEdited
-                ? "Email je ručno izmenjen"
+                ? "Email je rucno izmenjen"
                 : form.email
-                  ? "Email je automatski generisan — možete ga izmeniti"
+                  ? "Email je automatski generisan � mo�ete ga izmeniti"
                   : "Popunite prezime, smer i broj indeksa za automatski email"}
             </p>
           </div>

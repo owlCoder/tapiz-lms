@@ -1,0 +1,52 @@
+import type { Row } from "../../../../shared/types/StatsRow";
+
+const BASE =
+  "inline-flex items-center px-2 py-0.5 border font-mono text-[9px] tracking-[0.15em] uppercase font-medium";
+
+const attendanceStyles: Record<Row["status"], string> = {
+  Ispunio:    "border-[var(--color-good)]  text-[var(--color-good)]",
+  Rizik:      "border-[var(--color-warn)]  text-[var(--color-warn)]",
+  Nedovoljno: "border-[var(--color-warn)]  text-[var(--color-warn)]",
+};
+
+interface AttendanceStatusProps {
+  status: Row["status"];
+  variant?: never;
+  label?: never;
+}
+
+type Variant = "active" | "inactive" | "warning" | "success" | "danger" | "pending";
+
+const variantStyles: Record<Variant, string> = {
+  active:   "border-[var(--color-primary-300)] text-[var(--color-primary-300)]",
+  success:  "border-[var(--color-good)]        text-[var(--color-good)]",
+  inactive: "border-[var(--color-txt-4)]       text-[var(--color-txt-4)]",
+  warning:  "border-[var(--color-warn)]         text-[var(--color-warn)]",
+  danger:   "border-[var(--color-warn)]         text-[var(--color-warn)]",
+  pending:  "border-[var(--color-txt-3)]        text-[var(--color-txt-3)]",
+};
+
+interface VariantLabelProps {
+  variant: Variant;
+  label: string;
+  status?: never;
+}
+
+type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps;
+
+export function StatusBadge(props: StatusBadgeProps) {
+  if ("status" in props && props.status !== undefined) {
+    return (
+      <span className={`${BASE} ${attendanceStyles[props.status]}`}>
+        {props.status}
+      </span>
+    );
+  }
+
+  const { variant, label } = props as VariantLabelProps;
+  return (
+    <span className={`${BASE} ${variantStyles[variant]}`}>
+      {label}
+    </span>
+  );
+}

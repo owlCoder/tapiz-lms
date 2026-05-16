@@ -1,7 +1,9 @@
-﻿// Derives "QR no-show" student list from existing attendance + session + enrolled data.
-// No new API endpoint required — all data is already fetched on the Attendances page.
+// Derives "QR no-show" student list from existing attendance + session + enrolled data.
+// No new API endpoint required � all data is already fetched on the Attendances page.
 import { useMemo } from "react";
-import { useAttendances, useSessions, useSubjectStudents } from "../../../hooks/useQueries";
+import { useAttendances } from "../../../features/attendance/hooks/useAttendanceQueries";
+import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
+import { useSubjectStudents } from "../../../features/subjects/hooks/useSubjectQueries";
 import type { AbsenceStudent, AbsenceFilter } from "../../../shared/models/Absence";
 import type { SessionType } from "../../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
@@ -25,7 +27,7 @@ export function useAbsences(subjectId: number | null, filter: AbsenceFilter = "z
       sessionsByType[s.sessionType].push(s.id);
     }
 
-    // Build a map: studentId → sessionId → true (attended)
+    // Build a map: studentId ? sessionId ? true (attended)
     const attendedMap = new Map<number, Set<number>>();
     for (const a of attendances) {
       if (!attendedMap.has(a.student.id)) attendedMap.set(a.student.id, new Set());

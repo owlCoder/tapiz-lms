@@ -1,9 +1,9 @@
-Ôªøimport { useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { qk } from "../../../../hooks/queryKeys";
+import { qk } from "../../../../shared/queryKeys";
 import { quizService } from "../../services/knowledgeService";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
-import * as Icon from "../../../../components/icons";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../../../shared/components/icons";
 import { Bar } from "react-chartjs-2";
 import type { StudentAttemptRowDto } from "../../models/Quiz";
 
@@ -40,7 +40,7 @@ function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose
 
       {data && !data.answers && (
         <p className="text-xs text-center py-4" style={{ color: "var(--color-txt-4)" }}>
-          Odgovori nisu saƒçuvani za ovaj poku≈°aj.
+          Odgovori nisu sacuvani za ovaj pokuöaj.
         </p>
       )}
 
@@ -99,12 +99,12 @@ interface Props {
 }
 
 function pct(score: number | null, max: number | null) {
-  if (score === null || !max) return "‚Äî";
+  if (score === null || !max) return "ó";
   return `${Math.round((score / max) * 100)}%`;
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "‚Äî";
+  if (!d) return "ó";
   return new Date(d).toLocaleString("sr-RS");
 }
 
@@ -193,7 +193,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
       <div className="grid grid-cols-3 gap-3">
         {[
           { label: "Studenata", value: groups.length },
-          { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "‚Äî" },
+          { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "ó" },
           { label: "Maks. bodova", value: data.maxPossible },
         ].map(s => (
           <div key={s.label} className="px-4 py-3 text-center" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
@@ -304,15 +304,15 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                       {g.indexLabel}
                     </span>
                     <span className="font-mono" style={{ color: "var(--color-txt-1)" }}>
-                      {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "‚Äî"}
+                      {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "ó"}
                     </span>
                     <span className="font-semibold" style={{ color: "var(--color-good)" }}>
                       {pct(g.best.score, g.best.maxScore)}
                     </span>
                     <span style={{ color: hasMultiple ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
-                      {hasMultiple ? `${g.attempts.length} poku≈°aja` : formatDate(g.best.submittedAt)}
+                      {hasMultiple ? `${g.attempts.length} pokuöaja` : formatDate(g.best.submittedAt)}
                     </span>
-                    {/* Pregled dugme za jedini/best poku≈°aj */}
+                    {/* Pregled dugme za jedini/best pokuöaj */}
                     {!hasMultiple && g.best.submittedAt && (
                       <button
                         onClick={e => { e.stopPropagation(); setViewAttemptId(viewAttemptId === g.best.attemptId ? null : g.best.attemptId); }}
@@ -348,10 +348,10 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                             }}
                           >
                             <span style={{ borderLeft: "2px solid rgba(94,231,255,0.35)", height: "100%", display: "block" }} />
-                            <span style={{ color: "var(--color-txt-3)", paddingLeft: 8 }}>Poku≈°aj {ai + 1}</span>
+                            <span style={{ color: "var(--color-txt-3)", paddingLeft: 8 }}>Pokuöaj {ai + 1}</span>
                             <span />
                             <span className="font-mono" style={{ color: "var(--color-txt-2)" }}>
-                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "‚Äî"}
+                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "ó"}
                             </span>
                             <span className="font-semibold" style={{ color: "var(--color-good)" }}>
                               {pct(a.score, a.maxScore)}

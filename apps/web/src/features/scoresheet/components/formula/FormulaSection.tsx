@@ -1,7 +1,7 @@
-ï»¿// Wrapper section that shows the formula input when a formula column is selected.
+// Wrapper section that shows the formula input when a formula column is selected.
 import { Column } from "../../../../shared/models/Column";
 import { FormulaBuilder } from "./FormulaBuilder";
-import { Info, Check } from "../../../../components/icons";
+import { Info, Check } from "../../../../shared/components/icons";
 
 interface FormulaSectionProps {
   numCols: Column[];
@@ -29,17 +29,17 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
 
       <details className="group">
         <summary className="text-[10px] text-gray-400 cursor-pointer hover:text-gray-600 select-none">
-          Primeri sintakse â–¸
+          Primeri sintakse ?
         </summary>
         <div className="mt-1.5 bg-gray-50 rounded-lg p-2.5 text-[10px] text-gray-500 space-y-1">
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> â€” sabiranje
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> — sabiranje
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> â€” isto, zbir
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> — isto, zbir
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> â€” ocene
+            <span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — ocene
           </p>
         </div>
       </details>

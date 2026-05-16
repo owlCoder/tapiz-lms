@@ -1,7 +1,7 @@
-﻿import { memo } from "react";
+import { memo } from "react";
 import type { Subject } from "../../../shared/models/Subject";
-import { CheckCircle, Edit, EyeOff } from "../../../components/icons";
-import { Tooltip } from "../../../components/ui/Tooltip";
+import { CheckCircle, Edit, EyeOff } from "../../../shared/components/icons";
+import { Tooltip } from "../../../shared/components/ui/Tooltip";
 
 interface DragHandleProps {
   onMouseDown?: React.MouseEventHandler;
@@ -139,7 +139,7 @@ export const SubjectCard = memo(function SubjectCard({
                 whiteSpace: "nowrap",
               }}
             >
-              ≤{subject.absenceThreshold} izost.
+              ={subject.absenceThreshold} izost.
             </span>
           </Tooltip>
 
@@ -147,7 +147,7 @@ export const SubjectCard = memo(function SubjectCard({
           {onToggleSelfEnrollment && (
             <Tooltip
               text={subject.allowSelfEnrollment
-                ? "Samostalni upis je omogućen — kliknite da onemogućite"
+                ? "Samostalni upis je omogucen � kliknite da onemogucite"
                 : "Kliknite da dozvolite studentima samostalni upis"}
             >
               <button

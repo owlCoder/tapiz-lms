@@ -1,4 +1,4 @@
-﻿import { ChevronRight, Info } from "../../../components/icons";
+import { ChevronRight, Info } from "../../../shared/components/icons";
 
 export function SRow({
   icon,

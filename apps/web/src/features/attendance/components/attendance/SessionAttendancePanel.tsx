@@ -1,11 +1,11 @@
-ï»¿// Side panel for marking present/absent students in a live session.
+// Side panel for marking present/absent students in a live session.
 import { useState, useMemo } from "react";
 import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
 import { Tab } from "../../../../types/SessionAttendanceTabs";
-import { Calendar } from "../../../../components/icons";
-import { SearchInput } from "../../../../components/shared/SearchInput";
+import { Calendar } from "../../../../shared/components/icons";
+import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { SessionSelector } from "./session_panel/SessionSelector";
 import { TabButtons } from "./session_panel/TabButtons";
 import { AttendanceColumn } from "./session_panel/AttendanceColumn";
@@ -155,7 +155,7 @@ export function SessionAttendancePanel({
 
       {selectedSession && (
         <>
-          {/* Mobile â€” tabbed */}
+          {/* Mobile — tabbed */}
           <div className="block md:hidden">
             <TabButtons
               activeTab={activeTab}
@@ -198,7 +198,7 @@ export function SessionAttendancePanel({
             </div>
           </div>
 
-          {/* Desktop â€” two columns */}
+          {/* Desktop — two columns */}
           <div className="hidden md:grid md:grid-cols-2 gap-6">
             <AttendanceColumn
               mode="present"

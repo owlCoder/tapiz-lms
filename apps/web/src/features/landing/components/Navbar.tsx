@@ -1,9 +1,9 @@
-﻿// components/landing/Navbar.tsx
+// components/landing/Navbar.tsx
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../../../hooks/useAuth";
-import { LogoMark } from "../../../components/icons";
-import { useTheme } from "../../../hooks/useTheme";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { LogoMark } from "../../../shared/components/icons";
+import { useTheme } from "../../../shared/hooks/useTheme";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -78,7 +78,7 @@ export function Navbar() {
           )}
           {!isLoading && isAuthenticated && (
             <span className="text-sm" style={{ color: "var(--color-txt-1)" }}>
-              Dobrodošli,{" "}
+              Dobrodo�li,{" "}
               <span className="font-medium pr-1">
                 {user?.firstName} {user?.lastName}
               </span>

@@ -1,9 +1,9 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
-import { useAuth } from "../../hooks/useAuth";
-import { LogoMark } from "../../components/icons";
+import { useAuth } from "../../features/auth/hooks/useAuth";
+import { LogoMark } from "../../shared/components/icons";
 import LoginForm from "../../features/auth/components/login/LoginForm";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import TwoFactorForm from "../../features/auth/components/login/TwoFactorForm";
@@ -44,14 +44,14 @@ export default function LoginPage() {
       const axiosErr = err as AxiosError;
       if (axiosErr.response) {
         const status = axiosErr.response.status;
-        if (status === 401) triggerShake("Pogrešno korisničko ime ili lozinka.");
+        if (status === 401) triggerShake("Pogre�no korisnicko ime ili lozinka.");
         else if (status === 403) triggerShake("Nalog je deaktiviran. Kontaktirajte administratora.");
-        else if (status === 429) triggerShake("Previše pokušaja. Pokušajte kasnije.");
-        else triggerShake("Greška pri prijavi. Pokušajte ponovo.");
+        else if (status === 429) triggerShake("Previ�e poku�aja. Poku�ajte kasnije.");
+        else triggerShake("Gre�ka pri prijavi. Poku�ajte ponovo.");
       } else if (axiosErr.request) {
         triggerShake("Server ne odgovara. Proverite internet konekciju.");
       } else {
-        triggerShake("Došlo je do greške. Pokušajte ponovo.");
+        triggerShake("Do�lo je do gre�ke. Poku�ajte ponovo.");
       }
       setLoading(false);
     }
@@ -66,7 +66,7 @@ export default function LoginPage() {
       login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(res.data.role === "assistant" ? "/assistant" : "/dashboard", { replace: true });
     } catch {
-      triggerShake("Pogrešan ili istekao kod");
+      triggerShake("Pogre�an ili istekao kod");
       setLoading(false);
     }
   };
@@ -83,7 +83,7 @@ export default function LoginPage() {
               <LogoMark bgClassName="fill-primary-700/80" size={50} />
             </div>
             <p className="text-sm font-semibold text-gray-900">Tapiz</p>
-            <p className="text-xs text-gray-400">Fakultet tehničkih nauka, UNS</p>
+            <p className="text-xs text-gray-400">Fakultet tehnickih nauka, UNS</p>
           </div>
         )}
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>

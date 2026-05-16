@@ -1,7 +1,7 @@
-ï»¿import { useState } from "react";
+import { useState } from "react";
 import { subjectService } from "../../../../features/subjects/services/subjectService";
 import { getCurrentAcademicYear } from "../../../../utils/academicYear";
-import { CheckCircle, Alert, ChevronRight } from "../../../../components/icons";
+import { CheckCircle, Alert, ChevronRight } from "../../../../shared/components/icons";
 
 interface SubjectStepProps {
   onNext: (subjectId: number, subjectName: string) => void;
@@ -17,7 +17,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
   const [error, setError]         = useState("");
 
   const handleCreate = async () => {
-    if (!name.trim() || !code.trim()) { setError("Unesite naziv i Å¡ifru predmeta."); return; }
+    if (!name.trim() || !code.trim()) { setError("Unesite naziv i šifru predmeta."); return; }
     setLoading(true);
     setError("");
     try {
@@ -25,7 +25,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
       onNext(res.data.id, res.data.name);
     } catch (e: unknown) {
       const ax = e as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "GreÅ¡ka pri kreiranju predmeta.");
+      setError(ax.response?.data?.message ?? "Greška pri kreiranju predmeta.");
     } finally { setLoading(false); }
   };
 
@@ -35,8 +35,8 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
           <CheckCircle size={16} className="text-emerald-600 mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-emerald-800">Predmet veÄ‡ postoji</p>
-            <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> â€” moÅ¾ete nastaviti sa njim ili kreirati novi.</p>
+            <p className="text-sm font-semibold text-emerald-800">Predmet vec postoji</p>
+            <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> — možete nastaviti sa njim ili kreirati novi.</p>
           </div>
         </div>
       )}
@@ -47,7 +47,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Å ifra</label>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Šifra</label>
             <input className="input-field w-full text-sm" placeholder="npr. BP401" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={20} />
           </div>
           <div>

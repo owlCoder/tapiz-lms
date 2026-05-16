@@ -1,6 +1,6 @@
-﻿// Export and filter buttons in the responses panel header.
-import { Button } from "../../../../components/ui/forms/Button";
-import * as Icon from "../../../../components/icons";
+// Export and filter buttons in the responses panel header.
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../../shared/components/icons";
 
 interface FormResponsesHeaderActionsProps {
   onCopyLink: () => void;

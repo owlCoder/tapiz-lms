@@ -1,8 +1,8 @@
-﻿// Sidebar list of score sheets for the selected subject.
+// Sidebar list of score sheets for the selected subject.
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Table, X, Plus } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
-import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import { Table, X, Plus } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 
 interface SheetListProps {
   sheets: SheetSummary[];

@@ -1,6 +1,6 @@
-﻿// Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
+// Toolbar inside the sheet grid with search, hide-columns, and import controls.
+import { Search, X, Eye, UserPlus, Plus, Info } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 
 interface SheetToolbarProps {
   searchQuery: string;
@@ -32,7 +32,7 @@ export function SheetToolbar({
           type="text"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
-          placeholder="Pretražite tabelu..."
+          placeholder="Pretra�ite tabelu..."
           className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
         />
         {searchQuery && (
@@ -65,7 +65,7 @@ export function SheetToolbar({
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
           <span className="text-xs text-gray-400 flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />Čuvanje...
+            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />Cuvanje...
           </span>
         )}
         {hiddenCount > 0 && (
@@ -73,7 +73,7 @@ export function SheetToolbar({
             onClick={onUnhideAll}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all"
           >
-            <Eye size={12} />Prikaži sve ({hiddenCount})
+            <Eye size={12} />Prika�i sve ({hiddenCount})
           </button>
         )}
         <Button

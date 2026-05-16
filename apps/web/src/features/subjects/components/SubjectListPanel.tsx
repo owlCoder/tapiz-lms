@@ -1,4 +1,4 @@
-﻿import { useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import {
   DndContext, closestCenter, PointerSensor, useSensor, useSensors,
   DragEndEvent, DragStartEvent, DragOverlay,
@@ -9,7 +9,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
-import { EmptyState } from "../../../components/shared/EmptyState";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
 
 type SubjectTab = "aktivni" | "neaktivni";
 

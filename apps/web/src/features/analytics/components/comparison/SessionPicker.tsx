@@ -1,4 +1,4 @@
-ï»¿import { ChevronDown } from "../../../../components/icons";
+import { ChevronDown } from "../../../../shared/components/icons";
 
 interface Props {
   label: string;
@@ -35,10 +35,10 @@ export function SessionPicker({
             if (!isNaN(n)) onChange(n);
           }}
         >
-          <option value="">â€” Odaberite termin â€”</option>
+          <option value="">— Odaberite termin —</option>
           {available.map((s) => (
             <option key={s.id} value={s.id}>
-              #{s.sessionNumber} â€” {s.sessionType}
+              #{s.sessionNumber} — {s.sessionType}
             </option>
           ))}
         </select>

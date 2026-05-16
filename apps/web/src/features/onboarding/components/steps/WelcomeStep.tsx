@@ -1,4 +1,4 @@
-﻿import { Book, Users, Calendar, QrCode, ChevronRight } from "../../../../components/icons";
+import { Book, Users, Calendar, QrCode, ChevronRight } from "../../../../shared/components/icons";
 
 export function WelcomeStep({ onNext }: { onNext: () => void }) {
   const features = [
@@ -13,7 +13,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
       <div className="rounded-xl bg-primary-50 border border-primary-100 p-5">
         <p className="text-sm text-primary-800 leading-relaxed">
           Tapiz je platforma za evidenciju i analitiku prisustva studenata.
-          Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.
+          Ovaj vodic provodi vas kroz osnovna pode�avanja za prvi predmet.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         onClick={onNext}
         className="btn-primary w-full flex items-center justify-center gap-2"
       >
-        Pokrenite Tapiz vodič<ChevronRight size={16} />
+        Pokrenite Tapiz vodic<ChevronRight size={16} />
       </button>
     </div>
   );

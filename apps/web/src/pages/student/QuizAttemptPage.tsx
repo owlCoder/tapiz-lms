@@ -1,12 +1,12 @@
-﻿import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { quizService } from "../../features/knowledge/services/knowledgeService";
-import { Button } from "../../components/ui/forms/Button";
-import { Spinner } from "../../components/ui/feedback/Spinner";
-import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
-import * as Icon from "../../components/icons";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Spinner } from "../../shared/components/ui/feedback/Spinner";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "../../shared/components/icons";
 import type { QuizAttemptStartDto, AttemptResultDto } from "../../features/knowledge/models/Quiz";
 
 function useCountdown(expiresAt: string | null, onExpire: () => void) {
@@ -55,7 +55,7 @@ export default function QuizAttemptPage() {
       setAttempt(res.data);
       setPhase("attempt");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Gre�ka pri pokretanju kviza"),
   });
 
   const submitMutation = useMutation({
@@ -65,7 +65,7 @@ export default function QuizAttemptPage() {
       setResult(res.data);
       setPhase("result");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Gre�ka pri predaji"),
   });
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export default function QuizAttemptPage() {
       <div className="fixed inset-0 flex items-center justify-center" style={{ background: "var(--color-ink-100)" }}>
         <div className="text-center space-y-3">
           <Spinner />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Učitavanje kviza...</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Ucitavanje kviza...</p>
         </div>
       </div>
     );
@@ -307,15 +307,15 @@ export default function QuizAttemptPage() {
         <div className="max-w-2xl mx-auto space-y-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-4)" }}>
-              Pitanje {currentQ + 1} od {totalQ} · {q.points} {q.points === 1 ? "bod" : "boda"}
+              Pitanje {currentQ + 1} od {totalQ} � {q.points} {q.points === 1 ? "bod" : "boda"}
             </p>
             <p className="text-base" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)", lineHeight: 1.6 }}>
               {q.text}
             </p>
             <p className="text-xs mt-1" style={{ color: "var(--color-txt-4)" }}>
-              {q.type === "single" ? "Izaberite jedan tačan odgovor" :
-               q.type === "truefalse" ? "Tačno ili netačno" :
-               "Izaberite sve tačne odgovore"}
+              {q.type === "single" ? "Izaberite jedan tacan odgovor" :
+               q.type === "truefalse" ? "Tacno ili netacno" :
+               "Izaberite sve tacne odgovore"}
             </p>
           </div>
 
@@ -379,14 +379,14 @@ export default function QuizAttemptPage() {
           disabled={currentQ === totalQ - 1}
           onClick={() => setCurrentQ(c => c + 1)}
         >
-          Sledeće
+          Sledece
         </Button>
       </div>
 
       {showSubmitConfirm && (
         <ConfirmDialog
           title="Predati kviz?"
-          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne može poništiti.`}
+          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne mo�e poni�titi.`}
           confirmLabel="Predaj"
           icon={<Icon.Check size={16} />}
           loading={submitMutation.isPending}

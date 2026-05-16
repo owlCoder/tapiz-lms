@@ -1,16 +1,16 @@
-﻿// Settings section for profile info, password change, and account deactivation.
+// Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
-import { useAuth } from "../../../hooks/useAuth";
-import { Skeleton } from "../../../components/ui/skeleton/Skeleton";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
-import { useProfile } from "../../../hooks/useProfile";
+import { useProfile } from "../../../features/settings/hooks/useProfile";
 import { AssistantProfile, StudentProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, LockIcon, Shield } from "../../../components/icons";
+import { Ban, ChevronRight, Edit, LockIcon, Shield } from "../../../shared/components/icons";
 import { SRow } from "./SettingsSection";
 import { DeactivationForm } from "./DeactivationForm";
-import { SessionsSubSection } from "../../../components/shared/SessionsSubSection";
+import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
 import { ProfileEditForm } from "./ProfileEditForm";
 
 interface CardProps {
@@ -71,7 +71,7 @@ export function AccountSection() {
   const displayName = profile
     ? `${profile.firstName} ${profile.lastName}`
     : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
-  const displayEmail = profile?.email ?? "—";
+  const displayEmail = profile?.email ?? "�";
   const initials =
     `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${
       (profile?.lastName ?? user?.lastName ?? "")[0] ?? ""
@@ -127,14 +127,14 @@ export function AccountSection() {
           <SRow
             icon={<LockIcon size={18} />}
             label="Promena lozinke"
-            desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
+            desc="A�urirajte lozinku za prijavu. Preporucuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
             onClick={() => setPwView("form")}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
           <SRow
             icon={<Shield size={18} />}
             label="Aktivna sesija"
-            desc="Pregled podataka o trenutnoj prijavi: uređaj, vreme prijave, istek tokena i opcija odjave."
+            desc="Pregled podataka o trenutnoj prijavi: uredaj, vreme prijave, istek tokena i opcija odjave."
             onClick={() => setShowSessions(true)}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
@@ -144,7 +144,7 @@ export function AccountSection() {
 
       <Card>
         <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-          Lični podaci
+          Licni podaci
         </h3>
         <div className="space-y-3">
           <SRow
@@ -158,7 +158,7 @@ export function AccountSection() {
             icon={<Ban size={18} />}
             danger
             label="Deaktiviranje naloga"
-            desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
+            desc="Trajno onemogucava pristup. Podaci ostaju sacuvani, ali se vi�e necete moci prijaviti."
             onClick={() => setDeactView("form")}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />

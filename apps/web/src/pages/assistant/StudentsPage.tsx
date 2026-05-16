@@ -1,28 +1,23 @@
-ï»¿import { useState } from "react";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useDebounce } from "../../hooks/debouncer/useDebounce";
-import {
-  useStudents,
-  useUpdateStudent,
-  useResetStudentPassword,
-  useCreateStudent,
-  qk,
-} from "../../hooks/useQueries";
-import Layout from "../../components/layout/UILayout";
-import { Toast } from "../../components/ui/feedback/Toast";
-import { PageHeader } from "../../components/shared/PageHeader";
-import { SearchInput } from "../../components/shared/SearchInput";
-import { EmptyState } from "../../components/shared/EmptyState";
+import { useDebounce } from "../../shared/hooks/useDebounce";
+import { useStudents, useUpdateStudent, useResetStudentPassword, useCreateStudent } from "../../features/students/hooks/useStudentQueries";
+import { qk } from "../../shared/queryKeys";
+import Layout from "../../shared/components/layout/UILayout";
+import { Toast } from "../../shared/components/ui/feedback/Toast";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SearchInput } from "../../shared/components/shared/SearchInput";
+import { EmptyState } from "../../shared/components/shared/EmptyState";
 import { StudentTable } from "../../features/students/components/StudentTable";
 import { EditStudentModal } from "../../features/students/components/EditStudentModal";
 import { AddStudentModal } from "../../features/students/components/AddStudentModal";
-import { useToast } from "../../hooks/useToast";
+import { useToast } from "../../shared/hooks/useToast";
 import { Student } from "../../shared/models/Student";
-import { Refresh, Users, UserPlus, Info } from "../../components/icons";
-import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
-import { Button } from "../../components/ui/forms/Button";
-import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
-import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
+import { Refresh, Users, UserPlus, Info } from "../../shared/components/icons";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { SkeletonPageHeader } from "../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
 
 const LIMIT = 12;
 
@@ -73,7 +68,7 @@ export default function StudentsPage() {
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "GreÅ¡ka pri resetovanju", false);
+        showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
         setConfirmStudent(null);
       },
     });
@@ -85,12 +80,12 @@ export default function StudentsPage() {
       { id: editStudent.id, data },
       {
         onSuccess: () => {
-          showToast("Podaci studenta su uspeÅ¡no aÅ¾urirani", true);
+          showToast("Podaci studenta su uspešno ažurirani", true);
           setEditStudent(null);
         },
         onError: (err: unknown) => {
           const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-          showToast(axiosErr.response?.data?.message ?? "GreÅ¡ka pri aÅ¾uriranju", false);
+          showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
         },
       },
     );
@@ -107,12 +102,12 @@ export default function StudentsPage() {
   }) => {
     createStudent.mutate(data, {
       onSuccess: () => {
-        showToast("Student je uspeÅ¡no dodat", true);
+        showToast("Student je uspešno dodat", true);
         setAddStudentOpen(false);
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "GreÅ¡ka pri dodavanju studenta", false);
+        showToast(axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta", false);
       },
     });
   };
@@ -134,7 +129,7 @@ export default function StudentsPage() {
               <span className="font-medium text-gray-800">
                 {confirmStudent.firstName} {confirmStudent.lastName}
               </span>{" "}
-              biÄ‡e resetovana na{" "}
+              bice resetovana na{" "}
               <span className="font-mono font-medium text-gray-800">
                 {import.meta.env.VITE_DEFAULT_STUDENT_PASSWORD}
               </span>
@@ -192,13 +187,13 @@ export default function StudentsPage() {
                       icon={<Refresh size={15} />}
                       className="flex-1 sm:flex-initial"
                     >
-                      OsveÅ¾avanje&nbsp;liste
+                      Osvežavanje&nbsp;liste
                     </Button>
                   </div>
                   <SearchInput
                     value={search}
                     onChange={handleSearchChange}
-                    placeholder="PretraÅ¾ite studente..."
+                    placeholder="Pretražite studente..."
                     className="w-full sm:w-80"
                   />
                 </div>
@@ -208,7 +203,7 @@ export default function StudentsPage() {
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
               <p>
-                Pregled svih registrovanih studenata sa moguÄ‡noÅ¡Ä‡u pretrage, izmene podataka, dodavanja novih studenata
+                Pregled svih registrovanih studenata sa mogucnošcu pretrage, izmene podataka, dodavanja novih studenata
                 i resetovanja lozinke.
               </p>
             </div>

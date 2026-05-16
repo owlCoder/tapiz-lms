@@ -1,7 +1,7 @@
-﻿// Step 3: Show and copy one-time recovery codes.
+// Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
-import { Check } from "../../../../components/icons";
-import { Button } from "../../../../components/ui/forms/Button";
+import { Check } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
 
 interface Props {
   recoveryCodes: string[];
@@ -19,8 +19,8 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-gray-900 mb-1">Sačuvajte kodove za vraćanje pristupa</h2>
-        <p className="text-sm text-gray-500">Ovi kodovi su prikazani <strong>samo jednom</strong>. Svaki se može koristiti jednom ako ne možete pristupiti aplikaciji.</p>
+        <h2 className="text-lg font-bold text-gray-900 mb-1">Sacuvajte kodove za vracanje pristupa</h2>
+        <p className="text-sm text-gray-500">Ovi kodovi su prikazani <strong>samo jednom</strong>. Svaki se mo�e koristiti jednom ako ne mo�ete pristupiti aplikaciji.</p>
       </div>
       <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">
@@ -39,7 +39,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         {copied ? "Kopirano!" : "Kopiranje kodova"}
       </button>
       <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
-        Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite.
+        Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, necete moci da se prijavite.
       </div>
       <Button variant="primary" fullWidth onClick={onDone} icon={<Check size={14} />}>Autentifikator aplikacija je sada aktivna</Button>
     </div>

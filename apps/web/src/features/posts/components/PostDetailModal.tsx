@@ -1,12 +1,12 @@
-Ôªøimport { useQuery } from "@tanstack/react-query";
-import { BaseModal } from "../../../components/ui/modals/BaseModal";
+import { useQuery } from "@tanstack/react-query";
+import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { Toast } from "../../../components/ui/feedback/Toast";
-import * as Icon from "../../../components/icons";
-import { qk } from "../../../hooks/queryKeys";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
+import * as Icon from "../../../shared/components/icons";
+import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
-import { useToast } from "../../../hooks/useToast";
+import { useToast } from "../../../shared/hooks/useToast";
 
 interface PostDetailModalProps {
   postId: number | null;
@@ -26,7 +26,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Gre≈°ka pri preuzimanju fajla", false);
+      showToast("Greöka pri preuzimanju fajla", false);
     }
   };
 
@@ -43,7 +43,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     >
       {isLoading && (
         <div className="py-8 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-          Uƒçitavanje...
+          Ucitavanje...
         </div>
       )}
 
@@ -66,14 +66,14 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
             </span>
           </div>
 
-          {/* Content ‚Äî TipTap read-only */}
+          {/* Content ó TipTap read-only */}
           <PostEditor content={post.content} onChange={() => {}} readOnly />
 
           {/* Attachments */}
           {post.attachments.length > 0 && (
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-                Prilo≈æeni fajlovi ({post.attachments.length})
+                Priloûeni fajlovi ({post.attachments.length})
               </p>
               <PostAttachmentList
                 attachments={post.attachments}

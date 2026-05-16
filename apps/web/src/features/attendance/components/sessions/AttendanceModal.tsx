@@ -1,13 +1,13 @@
-﻿import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { CheckCircle, X } from "../../../../components/icons";
-import { SearchInput } from "../../../../components/shared/SearchInput";
+import { CheckCircle, X } from "../../../../shared/components/icons";
+import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
 import type { Session } from "../../../../shared/models/Session";
 import { matchesQuery } from "../../../../utils/search";
-import { AttendanceModalSkeleton } from "../../../../components/ui/skeleton/ModalSkeletons";
+import { AttendanceModalSkeleton } from "../../../../shared/components/ui/skeleton/ModalSkeletons";
 import { AttendanceModalHeader } from "./AttendanceModalHeader";
 import { AttendanceTabContent, type AttendanceStudent, type AllRow } from "./AttendanceTabContent";
 
@@ -150,7 +150,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
               {/* Search */}
               {presentCount + absentCount > 0 && (
                 <div className="px-5 pt-3 pb-0 shrink-0">
-                  <SearchInput value={search} onChange={setSearch} placeholder="Pretražite po imenu, smeru, indeksu..." />
+                  <SearchInput value={search} onChange={setSearch} placeholder="Pretra�ite po imenu, smeru, indeksu..." />
                 </div>
               )}
 

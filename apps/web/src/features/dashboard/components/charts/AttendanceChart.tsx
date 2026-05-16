@@ -1,7 +1,7 @@
-﻿import { useState, useEffect, useMemo } from "react";
-import { EmptyState } from "../../../../components/shared/EmptyState";
+import { useState, useEffect, useMemo } from "react";
+import { EmptyState } from "../../../../shared/components/shared/EmptyState";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { Info, BarChart } from "../../../../components/icons";
+import { Info, BarChart } from "../../../../shared/components/icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
@@ -45,7 +45,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
             </div>
             <div className="min-w-0">
               <div className="font-display text-sm font-semibold text-txt-1">Prisustvo po terminima</div>
-              <div className="kicker mt-0.5 text-txt-3">Sedmični grafik prisustva</div>
+              <div className="kicker mt-0.5 text-txt-3">Sedmicni grafik prisustva</div>
             </div>
           </div>
           <select

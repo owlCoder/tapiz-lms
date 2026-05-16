@@ -1,9 +1,9 @@
-Ôªø// Form for editing the current user's basic profile data.
+// Form for editing the current user's basic profile data.
 import { useState } from "react";
-import { Button } from "../../../components/ui/forms/Button";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import { SInput, ErrBanner } from "./SettingsSection";
-import { X, Check, User } from "../../../components/icons";
-import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../../../hooks/useQueries";
+import { X, Check, User } from "../../../shared/components/icons";
+import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../../../features/settings/hooks/useProfileQueries";
 
 interface Props {
   isAssistant: boolean;
@@ -38,7 +38,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
       } else {
         const grupaNum = grupa.trim() === "" ? null : parseInt(grupa.trim(), 10);
         if (grupa.trim() !== "" && (isNaN(grupaNum!) || grupaNum! < 1 || grupaNum! > 100)) {
-          setError("Broj grupe mora biti izmeƒëu 1 i 100");
+          setError("Broj grupe mora biti izmedu 1 i 100");
           return;
         }
         await updateStudent.mutateAsync({ firstName: firstName.trim(), lastName: lastName.trim(), grupa: grupaNum });
@@ -46,7 +46,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
       onSuccess();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? "Gre≈°ka pri a≈æuriranju podataka");
+      setError(ax.response?.data?.message ?? "Greöka pri aûuriranju podataka");
     }
   };
 
@@ -66,8 +66,8 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
             {isAssistant
-              ? "A≈æurirajte ime, prezime ili email adresu Va≈°eg naloga."
-              : "A≈æurirajte ime, prezime ili broj grupe Va≈°eg studentskog naloga."}
+              ? "Aûurirajte ime, prezime ili email adresu Vaöeg naloga."
+              : "Aûurirajte ime, prezime ili broj grupe Vaöeg studentskog naloga."}
           </div>
         </div>
       </div>
@@ -87,7 +87,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
             Odustani
           </Button>
           <Button variant="primary" fullWidth loading={isPending} icon={<Check size={14} />} onClick={handleSave}>
-            Saƒçuvaj izmene
+            Sacuvaj izmene
           </Button>
         </div>
       </div>
