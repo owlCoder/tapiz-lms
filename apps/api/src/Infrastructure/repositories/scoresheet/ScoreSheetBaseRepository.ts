@@ -14,9 +14,25 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
   async listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>> {
     try {
-      const rows = await this.db.select().from(scoreSheets)
-        .where(eq(scoreSheets.subject_id, subjectId)).orderBy(desc(scoreSheets.id));
-      return Ok(rows.map(r => Object.assign(new ScoreSheet(), r)));
+      const rows = await this.db
+        .select({ sheet: scoreSheets, col: scoreColumns })
+        .from(scoreSheets)
+        .leftJoin(scoreColumns, eq(scoreColumns.sheet_id, scoreSheets.id))
+        .where(eq(scoreSheets.subject_id, subjectId))
+        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position));
+
+      const sheetMap = new Map<number, ScoreSheet>();
+      for (const r of rows) {
+        if (!sheetMap.has(r.sheet.id)) {
+          const s = Object.assign(new ScoreSheet(), r.sheet);
+          s.columns = [];
+          sheetMap.set(r.sheet.id, s);
+        }
+        if (r.col) {
+          sheetMap.get(r.sheet.id)!.columns.push(Object.assign(new ScoreColumn(), r.col));
+        }
+      }
+      return Ok(Array.from(sheetMap.values()));
     } catch {
       return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -41,16 +57,22 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
       const colMap = new Map(cols.map(c => [c.id, Object.assign(new ScoreColumn(), c)]));
       sheet.columns = Array.from(colMap.values());
+
+      const cellsByRow = new Map<number, (typeof scoreCells.$inferSelect)[]>();
+      for (const c of cells) {
+        const list = cellsByRow.get((c as any).row_id);
+        if (list) list.push(c);
+        else cellsByRow.set((c as any).row_id, [c]);
+      }
+
       sheet.rows = rows.map(r => {
         const row = Object.assign(new ScoreRow(), r);
-        row.cells = cells
-          .filter((c: any) => c.row_id === r.id)
-          .map((c: any) => {
-            const cell = Object.assign(new ScoreCell(), c);
-            const col = colMap.get(c.column_id);
-            if (col) cell.column = col;
-            return cell;
-          });
+        row.cells = (cellsByRow.get(r.id) ?? []).map((c: any) => {
+          const cell = Object.assign(new ScoreCell(), c);
+          const col = colMap.get(c.column_id);
+          if (col) cell.column = col;
+          return cell;
+        });
         return row;
       });
       return Ok(sheet);

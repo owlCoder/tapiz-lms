@@ -8,13 +8,16 @@ export const enrollmentSetKey = (subjectId: number) => `enrollment:${subjectId}`
 export interface SessionScanCache {
   token: string;
   expiresAt: string;
+  expiresAtUnix: number; // unix seconds — used by Lua atomic scan script
   subjectId: number;
   sessionNumber: number;
 }
 
-export async function setSessionScanCache(sessionId: number, data: SessionScanCache): Promise<void> {
-  const ttl = Math.max(1, Math.floor((new Date(data.expiresAt).getTime() - Date.now()) / 1000));
-  await getValkeyClient().setex(sessionScanKey(sessionId), ttl, JSON.stringify(data));
+export async function setSessionScanCache(sessionId: number, data: Omit<SessionScanCache, "expiresAtUnix">): Promise<void> {
+  const expiresAtUnix = Math.floor(new Date(data.expiresAt).getTime() / 1000);
+  const ttl = Math.max(1, expiresAtUnix - Math.floor(Date.now() / 1000));
+  const full: SessionScanCache = { ...data, expiresAtUnix };
+  await getValkeyClient().setex(sessionScanKey(sessionId), ttl, JSON.stringify(full));
 }
 
 export async function getSessionScanCache(sessionId: number): Promise<SessionScanCache | null> {

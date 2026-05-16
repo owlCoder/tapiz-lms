@@ -53,11 +53,13 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
 
   async findSubjectsByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
-      const owned = await this.db.select().from(subjects)
-        .where(and(eq(subjects.assistant_id, assistantId), eq(subjects.isActive, true)));
-      const coRows = await this.db.select({ subject: subjects }).from(subjectAssistants)
-        .innerJoin(subjects, eq(subjectAssistants.subject_id, subjects.id))
-        .where(and(eq(subjectAssistants.assistant_id, assistantId), eq(subjects.isActive, true)));
+      const [owned, coRows] = await Promise.all([
+        this.db.select().from(subjects)
+          .where(and(eq(subjects.assistant_id, assistantId), eq(subjects.isActive, true))),
+        this.db.select({ subject: subjects }).from(subjectAssistants)
+          .innerJoin(subjects, eq(subjectAssistants.subject_id, subjects.id))
+          .where(and(eq(subjectAssistants.assistant_id, assistantId), eq(subjects.isActive, true))),
+      ]);
 
       const seen = new Set(owned.map(s => s.id));
       const all = [...owned.map(r => Object.assign(new Subject(), r))];

@@ -27,19 +27,34 @@ export class TransferService implements ITransferService {
     if (!(await this.accessHelper.checkAccess(assistantId, tgt.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    let transferred = 0;
+    const tgtRowByStudent = new Map(tgt.rows.filter(r => r.studentId).map(r => [r.studentId, r]));
+
+    const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
+    const rowIdsToUpdate = new Set<number>();
+
     for (const srcRow of src.rows) {
       if (!srcRow.studentId) continue;
-      const tgtRow = tgt.rows.find(r => r.studentId === srcRow.studentId);
+      const tgtRow = tgtRowByStudent.get(srcRow.studentId);
       if (!tgtRow) continue;
       for (const { sourceColId, targetColId } of columnMapping) {
         const srcCell = srcRow.cells.find(c => c.column.id === sourceColId);
         if (!srcCell?.value) continue;
-        await this.cellRepo.upsertCell(tgtRow.id, targetColId, srcCell.value);
-        transferred++;
+        cellsToUpsert.push({ rowId: tgtRow.id, columnId: targetColId, value: srcCell.value });
       }
-      await this.rowRepo.updateRow(tgtRow.id, { transferredFromYear: src.academicYear });
+      if (cellsToUpsert.some(c => c.rowId === tgtRow.id)) {
+        rowIdsToUpdate.add(tgtRow.id);
+      }
     }
-    return Ok({ transferred });
+
+    const upsertResult = await this.cellRepo.upsertCells(cellsToUpsert);
+    if (!upsertResult.ok) return upsertResult;
+
+    await Promise.all(
+      Array.from(rowIdsToUpdate).map(id =>
+        this.rowRepo.updateRow(id, { transferredFromYear: src.academicYear }),
+      ),
+    );
+
+    return Ok({ transferred: cellsToUpsert.length });
   }
 }

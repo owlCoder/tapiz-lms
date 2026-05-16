@@ -26,18 +26,23 @@ export class EnrollmentService implements IEnrollmentService {
     if (!enrolledResult.ok) return enrolledResult;
 
     const existingIds = new Set(sheet.rows.map(r => r.studentId).filter((id): id is number => id !== null));
-    let added = 0;
-    for (const s of enrolledResult.value) {
-      if (existingIds.has(s.id)) continue;
-      await this.rowRepo.addRow({
-        sheet,
-        studentId: s.id,
-        studentName: `${s.lastName} ${s.firstName}`,
-        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-        position: sheet.rows.length + added,
-      });
-      added++;
-    }
-    return Ok({ added });
+    const toAdd = enrolledResult.value.filter(s => !existingIds.has(s.id));
+
+    const results = await Promise.all(
+      toAdd.map((s, i) =>
+        this.rowRepo.addRow({
+          sheet,
+          studentId: s.id,
+          studentName: `${s.lastName} ${s.firstName}`,
+          indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+          position: sheet.rows.length + i,
+        }),
+      ),
+    );
+
+    const failed = results.find(r => !r.ok);
+    if (failed && !failed.ok) return failed;
+
+    return Ok({ added: toAdd.length });
   }
 }

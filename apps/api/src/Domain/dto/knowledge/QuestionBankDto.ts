@@ -1,0 +1,59 @@
+export interface QuestionOptionDto {
+  id: number;
+  text: string;
+  position: number;
+}
+
+export interface QuestionOptionWithCorrectDto extends QuestionOptionDto {
+  is_correct: boolean;
+}
+
+export interface QuestionSummaryDto {
+  id: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+  position: number;
+}
+
+export interface QuestionDetailDto extends QuestionSummaryDto {
+  explanation: string | null;
+  options: QuestionOptionWithCorrectDto[];
+}
+
+export interface QuestionBankSummaryDto {
+  id: number;
+  name: string;
+  subject_id: number;
+  questionCount: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface QuestionBankDetailDto extends QuestionBankSummaryDto {
+  questions: QuestionDetailDto[];
+}
+
+export interface CreateQuestionBankDto {
+  name: string;
+}
+
+export interface UpdateQuestionBankDto {
+  name?: string;
+}
+
+export interface CreateQuestionDto {
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+  explanation?: string;
+  options: { text: string; is_correct: boolean }[];
+}
+
+export interface UpdateQuestionDto {
+  text?: string;
+  type?: "single" | "multiple" | "truefalse";
+  points?: number;
+  explanation?: string;
+  options?: { text: string; is_correct: boolean }[];
+}

@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import type Redis from "ioredis";
 import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
 
@@ -17,55 +18,104 @@ export interface PendingAttendance {
   recordedAt: string;
 }
 
-// Atomically check for duplicate and buffer the scan in a single round-trip.
-// Returns "ok", "duplicate", or throws on Valkey error.
-// Lua executes atomically on the Redis server — no TOCTOU race between
-// hasPendingOrCommitted() and bufferScan() across concurrent requests.
-const BUFFER_SCAN_SCRIPT = `
-local pk = KEYS[1]
-local dk = KEYS[2]
-local sk = KEYS[3]
-local payload = ARGV[1]
-local ttl = tonumber(ARGV[2])
-local dedup_ttl = tonumber(ARGV[3])
-local session_id = ARGV[4]
+export type AtomicScanResult =
+  | "ok"
+  | "duplicate"
+  | "no_session"    // session key missing from cache — caller must fall back to DB
+  | "expired"       // QR token has expired
+  | "bad_token"     // token mismatch
+  | "not_enrolled"; // student not in enrollment set
 
-if redis.call('EXISTS', dk) == 1 then return "duplicate" end
-if redis.call('EXISTS', pk) == 1 then return "duplicate" end
+// Single Lua round-trip for the entire scan hot-path:
+//   KEYS[1] = session scan key      (session:scan:<sessionId>)
+//   KEYS[2] = enrollment set key    (enrollment:<subjectId>)  — may be "" if unknown yet
+//   KEYS[3] = pending key           (attendance:pending:<sessionId>:<studentId>)
+//   KEYS[4] = dedup key             (attendance:dedup:<sessionId>:<studentId>)
+//   KEYS[5] = sessions set key      (attendance:pending:sessions)
+//   ARGV[1] = submitted token
+//   ARGV[2] = studentId (string)
+//   ARGV[3] = now (unix seconds, string)
+//   ARGV[4] = serialised PendingAttendance JSON
+//   ARGV[5] = pending TTL seconds
+//   ARGV[6] = dedup TTL seconds
+//   ARGV[7] = session_id (string) — for SADD to sessions set
+//   ARGV[8] = "1" if enrollment key is known/populated, "0" to skip enrollment check
+const ATOMIC_SCAN_SCRIPT = `
+local sess_raw = redis.call('GET', KEYS[1])
+if not sess_raw then return "no_session" end
 
-redis.call('SET', pk, payload, 'EX', ttl)
-redis.call('SADD', sk, session_id)
+local sess = cjson.decode(sess_raw)
+if sess.token ~= ARGV[1] then return "bad_token" end
+if tonumber(sess.expiresAt) < tonumber(ARGV[3]) then return "expired" end
+
+if ARGV[8] == "1" then
+  local enrolled = redis.call('SISMEMBER', KEYS[2], ARGV[2])
+  if enrolled == 0 then return "not_enrolled" end
+end
+
+if redis.call('EXISTS', KEYS[4]) == 1 then return "duplicate" end
+if redis.call('EXISTS', KEYS[3]) == 1 then return "duplicate" end
+
+redis.call('SET', KEYS[3], ARGV[4], 'EX', tonumber(ARGV[5]))
+redis.call('SADD', KEYS[5], ARGV[7])
 return "ok"
 `;
 
-export async function bufferScan(entry: PendingAttendance): Promise<"ok" | "duplicate"> {
-  const valkey = getValkeyClient();
-  const pk = pendingKey(entry.sessionId, entry.studentId);
-  const dk = dedupKey(entry.sessionId, entry.studentId);
-  const sk = sessionsSetKey();
-  const result = await valkey.eval(
-    BUFFER_SCAN_SCRIPT,
-    3,
-    pk, dk, sk,
-    JSON.stringify(entry),
-    String(SESSION_BUFFER_TTL_S),
-    String(DEDUP_TTL_S),
-    String(entry.sessionId),
-  ) as string;
-  return result === "ok" ? "ok" : "duplicate";
+export interface AtomicScanParams {
+  entry: PendingAttendance;
+  token: string;
+  sessionScanKey: string;
+  enrollmentKey: string;
+  enrollmentKeyPopulated: boolean;
+  nowSeconds: number;
 }
 
+export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult> {
+  const valkey = getValkeyClient();
+  const pk = pendingKey(p.entry.sessionId, p.entry.studentId);
+  const dk = dedupKey(p.entry.sessionId, p.entry.studentId);
+  const sk = sessionsSetKey();
+  const result = await valkey.eval(
+    ATOMIC_SCAN_SCRIPT,
+    5,
+    p.sessionScanKey, p.enrollmentKey, pk, dk, sk,
+    p.token,
+    String(p.entry.studentId),
+    String(p.nowSeconds),
+    JSON.stringify(p.entry),
+    String(SESSION_BUFFER_TTL_S),
+    String(DEDUP_TTL_S),
+    String(p.entry.sessionId),
+    p.enrollmentKeyPopulated ? "1" : "0",
+  ) as string;
+  return result as AtomicScanResult;
+}
+
+// Kept for the DB-fallback path only.
 export async function hasPendingOrCommitted(sessionId: number, studentId: number): Promise<boolean> {
   const valkey = getValkeyClient();
-  const [pending, deduped] = await Promise.all([
-    valkey.exists(pendingKey(sessionId, studentId)),
-    valkey.exists(dedupKey(sessionId, studentId)),
-  ]);
-  return pending > 0 || deduped > 0;
+  const results = await valkey.mget(pendingKey(sessionId, studentId), dedupKey(sessionId, studentId));
+  return results[0] !== null || results[1] !== null;
 }
+
+const flushLockKey = (sessionId: number) => `attendance:flush:lock:${sessionId}`;
+const FLUSH_LOCK_TTL_S = 30;
 
 export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
   const valkey = getValkeyClient();
+
+  // Only one flush runs at a time per session — prevents 200 concurrent scan/flush storms.
+  const lockAcquired = await valkey.set(flushLockKey(sessionId), "1", "EX", FLUSH_LOCK_TTL_S, "NX");
+  if (!lockAcquired) return { flushed: 0, skipped: 0 };
+
+  try {
+    return await _doFlushForSession(sessionId, valkey);
+  } finally {
+    await valkey.del(flushLockKey(sessionId)).catch(() => {});
+  }
+}
+
+async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ flushed: number; skipped: number }> {
   const pattern = `attendance:pending:${sessionId}:*`;
   const keys: string[] = [];
   let cursor = "0";

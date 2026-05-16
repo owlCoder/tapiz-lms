@@ -7,4 +7,5 @@ export interface ISheetVersionBaseRepository {
   findById(versionId: number): Promise<Result<SheetVersion | null>>;
   countBySheet(sheetId: number): Promise<number>;
   deleteOldest(sheetId: number): Promise<Result<void>>;
+  deleteOldestN(sheetId: number, count: number): Promise<Result<void>>;
 }

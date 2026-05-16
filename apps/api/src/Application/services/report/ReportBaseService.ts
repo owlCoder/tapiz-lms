@@ -41,12 +41,15 @@ export class ReportBaseService implements IReportBaseService {
     const now = new Date();
     const periodStart = new Date(now.getTime() - periodDays * 24 * 60 * 60 * 1000);
 
-    return Promise.all(
-      subjectsResult.value.map(async (subject) => {
-        const [rows, enrolledRows] = await Promise.all([
-          this.reportQueryService.getSessionRows(subject.id),
-          this.reportQueryService.getEnrolledRows(subject.id),
-        ]);
+    const subjectIds = subjectsResult.value.map(s => s.id);
+    const [sessionBatch, enrolledBatch] = await Promise.all([
+      this.reportQueryService.getSessionRowsBatch(subjectIds),
+      this.reportQueryService.getEnrolledRowsBatch(subjectIds),
+    ]);
+
+    return subjectsResult.value.map((subject) => {
+        const rows = sessionBatch.get(subject.id) ?? [];
+        const enrolledRows = enrolledBatch.get(subject.id) ?? [];
 
         const totalSessions = rows.length;
         const enrolledCount = enrolledRows.length;
@@ -114,7 +117,6 @@ export class ReportBaseService implements IReportBaseService {
           periodStart: periodStart.toISOString(),
           periodEnd: now.toISOString(),
         } satisfies ReportData;
-      }),
-    );
+      });
   }
 }

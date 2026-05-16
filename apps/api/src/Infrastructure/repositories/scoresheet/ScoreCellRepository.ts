@@ -21,4 +21,19 @@ export class ScoreCellRepository implements IScoreCellRepository {
       return Err("Greška pri čuvanju ćelije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async upsertCells(cells: { rowId: number; columnId: number; value: string }[]): Promise<Result<void>> {
+    if (cells.length === 0) return Ok(undefined);
+    try {
+      await this.db.insert(scoreCells)
+        .values(cells.map(c => ({ row_id: c.rowId, column_id: c.columnId, value: c.value })))
+        .onConflictDoUpdate({
+          target: [scoreCells.row_id, scoreCells.column_id],
+          set: { value: scoreCells.value },
+        });
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri čuvanju ćelija", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

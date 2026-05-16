@@ -13,7 +13,7 @@ export { AssistantRepository }             from "../../Infrastructure/repositori
 export { NotificationBaseRepository }      from "../../Infrastructure/repositories/notification/NotificationBaseRepository";
 export { SessionBaseRepository as SessionRepository } from "../../Infrastructure/repositories/session/SessionBaseRepository";
 export { StudentBaseRepository }           from "../../Infrastructure/repositories/student/StudentBaseRepository";
-export { SubjectAssistantBaseRepository }  from "../../Infrastructure/repositories/subject_assistant/SubjectAssistantBaseRepository";
+export { SubjectAssistantBaseRepository }  from "../../Infrastructure/repositories/subject/SubjectAssistantBaseRepository";
 export { SheetVersionBaseRepository }      from "../../Infrastructure/repositories/SheetVersionBaseRepository";
 export { AttendanceBaseRepository }        from "../../Infrastructure/repositories/attendance/AttendanceBaseRepository";
 export { AttendanceStatisticsRepository }  from "../../Infrastructure/repositories/attendance/AttendanceStatisticsRepository";
@@ -97,6 +97,17 @@ export { MaterialBaseService }                from "../../Application/services/m
 export { MaterialAttachmentService }          from "../../Application/services/material/MaterialAttachmentService";
 export { MaterialServiceFacade }              from "../../Application/facades/MaterialService";
 
+// ── Infrastructure: knowledge repositories ───────────────────────────────────
+export { QuestionBankRepository }             from "../repositories/knowledge/QuestionBankRepository";
+export { QuizRepository }                     from "../repositories/knowledge/QuizRepository";
+export { PracticalActivityRepository }        from "../repositories/knowledge/PracticalActivityRepository";
+
+// ── Application: knowledge ───────────────────────────────────────────────────
+export { QuizBaseService }                    from "../../Application/services/knowledge/QuizBaseService";
+export { PracticalActivityBaseService }       from "../../Application/services/knowledge/PracticalActivityBaseService";
+export { QuizFacade }                         from "../../Application/facades/QuizFacade";
+export { PracticalActivityFacade }            from "../../Application/facades/PracticalActivityFacade";
+
 // ── Application: maintenance ─────────────────────────────────────────────────
 export { MaintenanceService }           from "../../Application/services/maintenance/MaintenanceService";
 
@@ -121,3 +132,4 @@ export { createHealthRouter }           from "../../Presentation/routes/healthRo
 export { createMaintenanceRouter }      from "../../Presentation/routes/maintenanceRoutes";
 export { createPostRouter }             from "../../Presentation/routes/postRoutes";
 export { createMaterialRouter }         from "../../Presentation/routes/materialRoutes";
+export { createKnowledgeRouter }        from "../../Presentation/routes/knowledgeRoutes";

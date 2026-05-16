@@ -113,40 +113,40 @@ export class SheetService implements ISheetService {
     const snapColIds  = new Set(snapshot.columns.map(c => c.id));
 
     // Delete live columns absent from snapshot
-    for (const liveCol of sheet.columns) {
-      if (!snapColIds.has(liveCol.id)) {
-        const r = await this.columnRepo.deleteColumn(liveCol.id);
-        if (!r.ok) return r;
-      }
-    }
+    const colDeleteResults = await Promise.all(
+      sheet.columns.filter(c => !snapColIds.has(c.id)).map(c => this.columnRepo.deleteColumn(c.id)),
+    );
+    const failedColDelete = colDeleteResults.find(r => !r.ok);
+    if (failedColDelete && !failedColDelete.ok) return failedColDelete;
 
     // Add snapshot columns absent from live sheet (re-create with original id is not
     // possible via ORM insert; create new and build a remapping table)
     const colIdRemap = new Map<number, number>(); // snapColId → live colId
-    for (const snapCol of snapshot.columns) {
-      if (liveColIds.has(snapCol.id)) {
-        // Column still exists — update metadata in case name/maxPoints changed
-        await this.columnRepo.updateColumn(snapCol.id, {
-          name:      snapCol.name,
-          type:      snapCol.type,
-          maxPoints: snapCol.maxPoints,
-          formula:   snapCol.formula,
-          position:  snapCol.position,
-        });
-        colIdRemap.set(snapCol.id, snapCol.id);
-      } else {
-        // Column was deleted — re-create it
-        const created = await this.columnRepo.addColumn({
-          name:      snapCol.name,
-          type:      snapCol.type as any,
-          maxPoints: snapCol.maxPoints,
-          formula:   snapCol.formula,
-          position:  snapCol.position,
-          sheet:     { id: sheetId } as any,
-        });
-        if (!created.ok) return created;
-        colIdRemap.set(snapCol.id, created.value.id);
-      }
+
+    const existingCols = snapshot.columns.filter(c => liveColIds.has(c.id));
+    const newCols = snapshot.columns.filter(c => !liveColIds.has(c.id));
+
+    // Existing columns: update in parallel
+    const updateResults = await Promise.all(
+      existingCols.map(c => this.columnRepo.updateColumn(c.id, {
+        name: c.name, type: c.type, maxPoints: c.maxPoints, formula: c.formula, position: c.position,
+      })),
+    );
+    const failedUpdate = updateResults.find(r => !r.ok);
+    if (failedUpdate && !failedUpdate.ok) return failedUpdate;
+    for (const c of existingCols) colIdRemap.set(c.id, c.id);
+
+    // New columns: create in parallel
+    const createResults = await Promise.all(
+      newCols.map(c => this.columnRepo.addColumn({
+        name: c.name, type: c.type as any, maxPoints: c.maxPoints,
+        formula: c.formula, position: c.position, sheet: { id: sheetId } as any,
+      })),
+    );
+    for (let i = 0; i < newCols.length; i++) {
+      const r = createResults[i];
+      if (!r.ok) return r;
+      colIdRemap.set(newCols[i].id, r.value.id);
     }
 
     // ── 2. Rows: delete rows not in snapshot, add rows missing from live ──
@@ -157,14 +157,15 @@ export class SheetService implements ISheetService {
     const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
 
     // Delete live rows absent from snapshot
-    for (const liveRow of sheet.rows) {
-      if (!snapRowByKey.has(liveRowKey(liveRow))) {
-        const r = await this.rowRepo.deleteRow(liveRow.id);
-        if (!r.ok) return r;
-      }
-    }
+    const rowDeleteResults = await Promise.all(
+      sheet.rows.filter(r => !snapRowByKey.has(liveRowKey(r))).map(r => this.rowRepo.deleteRow(r.id)),
+    );
+    const failedRowDelete = rowDeleteResults.find(r => !r.ok);
+    if (failedRowDelete && !failedRowDelete.ok) return failedRowDelete;
 
     // For rows present in snapshot: upsert cells; for missing rows: re-create
+    const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
+
     for (const snapRow of snapshot.rows) {
       const key     = snapRowKey(snapRow);
       const liveRow = liveRowByKey.get(key);
@@ -174,7 +175,6 @@ export class SheetService implements ISheetService {
       if (liveRow) {
         targetRowId = liveRow.id;
       } else {
-        // Row was deleted — re-create it
         const created = await this.rowRepo.addRow({
           studentId:   snapRow.studentId,
           studentName: snapRow.studentName,
@@ -186,15 +186,16 @@ export class SheetService implements ISheetService {
         targetRowId = created.value.id;
       }
 
-      // Upsert cells using remapped column ids
       for (const [snapColIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
-        const snapColId  = Number(snapColIdStr);
-        const liveColId  = colIdRemap.get(snapColId);
-        if (liveColId == null) continue; // column no longer in snapshot (already handled)
-        const cellResult = await this.cellRepo.upsertCell(targetRowId, liveColId, value ?? "");
-        if (!cellResult.ok) return cellResult;
+        const snapColId = Number(snapColIdStr);
+        const liveColId = colIdRemap.get(snapColId);
+        if (liveColId == null) continue;
+        cellsToUpsert.push({ rowId: targetRowId, columnId: liveColId, value: value ?? "" });
       }
     }
+
+    const cellResult = await this.cellRepo.upsertCells(cellsToUpsert);
+    if (!cellResult.ok) return cellResult;
 
     return Ok(undefined);
   }

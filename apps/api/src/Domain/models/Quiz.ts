@@ -1,0 +1,17 @@
+export class Quiz {
+  id!: number;
+  title!: string;
+  subject_id!: number;
+  assistant_id!: number;
+  opensAt!: Date | null;
+  closesAt!: Date | null;
+  durationMinutes!: number | null;
+  maxAttempts!: number;
+  shuffleQuestions!: boolean;
+  shuffleOptions!: boolean;
+  showResultsAfter!: "submission" | "closing";
+  scoreColumnId!: number | null;
+  penaltyPercent!: number | null;
+  createdAt!: Date;
+  updatedAt!: Date;
+}

@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreRows, scoreSheets, subjects } from "../../db/schema";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -59,6 +59,19 @@ export class ScoreRowRepository implements IScoreRowRepository {
         if (rows[0].subject) row.sheet.subject = Object.assign(new Subject(), rows[0].subject);
       }
       return Ok(row);
+    } catch {
+      return Err("Greška pri učitavanju reda", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findRowByStudentAndSheet(studentId: number, sheetId: number): Promise<Result<ScoreRow | null>> {
+    try {
+      const rows = await this.db.select({ row: scoreRows })
+        .from(scoreRows)
+        .where(and(eq(scoreRows.studentId, studentId), eq(scoreRows.sheet_id, sheetId)))
+        .limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(Object.assign(new ScoreRow(), rows[0].row));
     } catch {
       return Err("Greška pri učitavanju reda", StatusByCode[ErrorCode.INTERNAL]);
     }
