@@ -61,16 +61,13 @@ export function DesktopSidebar({
     () => new Set(activeGroupKey ? [activeGroupKey] : [])
   );
 
-  // Keep active group open when route changes
+  // Keep active group open when route changes, close others smoothly
   useEffect(() => {
-    if (activeGroupKey) {
-      setOpenGroups((prev) => {
-        if (prev.has(activeGroupKey)) return prev;
-        const next = new Set(prev);
-        next.add(activeGroupKey);
-        return next;
-      });
-    }
+    if (!activeGroupKey) return;
+    setOpenGroups((prev) => {
+      if (prev.has(activeGroupKey) && prev.size === 1) return prev;
+      return new Set([activeGroupKey]);
+    });
   }, [activeGroupKey]);
 
   function toggleGroup(key: string) {
@@ -194,7 +191,7 @@ export function DesktopSidebar({
                 {/* Group items — grid trick for smooth height animation */}
                 {!collapsed && (
                   <div
-                    className="grid transition-[grid-template-rows,opacity] duration-200 ease-in-out"
+                    className="grid transition-[grid-template-rows,opacity] duration-300 ease-in-out"
                     style={{
                       gridTemplateRows: isOpen ? "1fr" : "0fr",
                       opacity: isOpen ? 1 : 0,
