@@ -78,7 +78,7 @@ export function VersionMobileCards({
                           ? "bg-violet-50 hover:bg-violet-100 text-violet-500"
                           : "bg-violet-50 hover:bg-violet-100 text-violet-400",
                     ].join(" ")}
-                    title={isCompareBase ? "Otkaži odabir osnove" : compareBase ? "Uporedi sa ovom verzijom" : "Postavi kao osnovu za poredenje"}
+                    title={isCompareBase ? "Otkaži odabir osnove" : compareBase ? "Uporedi sa ovom verzijom" : "Postavi kao osnovu za poređenje"}
                   >
                     {isCompareLoading
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />

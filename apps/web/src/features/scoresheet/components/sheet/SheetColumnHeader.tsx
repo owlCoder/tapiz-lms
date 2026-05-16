@@ -1,7 +1,7 @@
 // Draggable column header with rename, hide, and delete actions.
 import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../../shared/models/Column";
-import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../../../shared/components/icons";
+import { ChevronUp, ChevronDown, Edit, EyeOff, Trash, FormulaIcon, NumberIcon, TextIcon, Gear } from "../../../../shared/components/icons";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
 
 interface Props {
@@ -41,14 +41,14 @@ export const ColHeader = memo(({
     if (val.trim() && val !== col.name) onRename(col.id, val.trim());
   };
 
+  const TypeIcon =
+    col.type === "formula" ? FormulaIcon :
+      col.type === "text" ? TextIcon : NumberIcon;
   const typeColor =
     col.type === "formula" ? "text-primary-600" :
       col.type === "text" ? "text-sky-600" : "text-emerald-600";
-  const typeBg =
-    col.type === "formula" ? "bg-primary-50" :
-      col.type === "text" ? "bg-sky-50" : "bg-emerald-50";
   const typeTooltip =
-    col.type === "formula" ? "Formula — vrednost se automatski izracunava" :
+    col.type === "formula" ? "Formula — vrednost se automatski izračunava" :
       col.type === "text" ? "Tekst — slobodan unos teksta" :
         "Broj — unos bodova ili ocene";
 
@@ -59,7 +59,7 @@ export const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
+      className={`select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs uppercase tracking-wider whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
@@ -73,8 +73,8 @@ export const ColHeader = memo(({
 
         {}
         <Tooltip text={typeTooltip} position="bottom">
-          <span className={`text-[10px] font-bold px-1 py-0.5 rounded shrink-0 ${typeBg} ${typeColor}`}>
-            {col.type === "formula" ? "fx" : col.type === "text" ? "T" : "#"}
+          <span className={`shrink-0 ${typeColor}`}>
+            <TypeIcon size={12} />
           </span>
         </Tooltip>
 
@@ -118,31 +118,31 @@ export const ColHeader = memo(({
           </Tooltip>
 
           {menu && (
-            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl  w-48 text-xs p-0.5">
+            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl w-48 text-xs p-1">
               <button
-                className="w-full text-left px-3 py-2 hover:bg-blue-100 flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors rounded-lg"
+                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
-                <Edit size={13} /> Promena naziva kolone
+                <Edit size={13} /> Promena naziva
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-primary-100 flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors rounded-lg"
+                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
-                <Hash size={13} /> Izmena kolone
+                <Gear size={13} /> Izmena kolone
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-amber-100 flex items-center gap-2 text-gray-600 hover:text-amber-600 transition-colors rounded-lg mb-1"
+                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
-                <EyeOff size={13} /> Sakrivanje kolone
+                <EyeOff size={13} /> Sakrij kolonu
               </button>
-              <hr className="border-1.5 border-gray-600 pb-1" />
+              <hr className="border-gray-200 my-1" />
               <button
-                className="w-full text-left px-3 py-2 hover:bg-red-100 flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors rounded-lg"
+                className="w-full text-left px-3 py-2 hover:bg-red-50 flex items-center gap-2 text-red-500 hover:text-red-700 transition-colors rounded-md"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
-                <Trash size={13} /> Brisanje kolone
+                <Trash size={13} /> Obriši kolonu
               </button>
             </div>
           )}

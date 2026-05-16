@@ -186,7 +186,7 @@ export default function ScoreSheetsPage() {
       </div>
 
       {actions.showHistory && sheet && (
-        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sacuvane istorije verzija tabele" size="lg">
+        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sačuvane istorije verzija tabele" size="lg">
           <VersionHistoryContent
             sheet={sheet}
             onRestore={actions.handleRestoreVersion}

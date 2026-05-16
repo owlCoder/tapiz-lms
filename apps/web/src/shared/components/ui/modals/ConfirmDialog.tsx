@@ -28,7 +28,7 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return createPortal(
     <div className="fixed inset-0 z-300 flex items-center justify-center px-4"
-      style={{ background: "rgba(5,6,8,0.75)", backdropFilter: "blur(2px)" }}
+      style={{ background: "rgba(5,6,8,0.4)", backdropFilter: "blur(8px)" }}
     >
       <div
         className="relative w-full max-w-sm"

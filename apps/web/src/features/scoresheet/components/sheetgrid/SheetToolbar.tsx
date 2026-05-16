@@ -65,7 +65,7 @@ export function SheetToolbar({
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
           <span className="text-xs text-gray-400 flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />Cuvanje...
+            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />Čuvanje...
           </span>
         )}
         {hiddenCount > 0 && (

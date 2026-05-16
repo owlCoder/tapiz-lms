@@ -93,7 +93,7 @@ export function VersionTable({
                             ? "Otkaži odabir osnove"
                             : compareBase
                               ? "Uporedi sa ovom verzijom"
-                              : "Postavi kao osnovu za poredenje"
+                              : "Postavi kao osnovu za poređenje"
                         }
                       >
                         {isCompareLoading
