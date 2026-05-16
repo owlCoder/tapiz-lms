@@ -175,15 +175,10 @@ export function PracticalActivityList({ subjectId }: Props) {
   if (selectedId) {
     const activity = activities.find(a => a.id === selectedId);
     return (
-      <div>
-        <button
-          onClick={() => setSelectedId(null)}
-          className="flex items-center gap-1.5 text-sm mb-4"
-          style={{ color: "var(--color-txt-3)" }}
-        >
-          <Icon.ChevronLeft size={14} />
+      <div className="space-y-4">
+        <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setSelectedId(null)}>
           Sve aktivnosti
-        </button>
+        </Button>
         {activity && <PracticalActivityDetail activityId={selectedId} subjectId={subjectId} />}
       </div>
     );

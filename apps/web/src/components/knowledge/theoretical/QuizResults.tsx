@@ -48,7 +48,7 @@ function SkeletonQuizResults() {
 interface StudentGroup {
   studentId: number;
   studentName: string;
-  indexNumber: string;
+  indexLabel: string;
   attempts: StudentAttemptRowDto[];
   best: StudentAttemptRowDto;
 }
@@ -60,7 +60,7 @@ function groupByStudent(submissions: StudentAttemptRowDto[]): StudentGroup[] {
       map.set(s.studentId, {
         studentId: s.studentId,
         studentName: s.studentName,
-        indexNumber: s.indexNumber,
+        indexLabel: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
         attempts: [],
         best: s,
       });
@@ -116,104 +116,142 @@ export function QuizResults({ quizId, quizTitle }: Props) {
         ))}
       </div>
 
-      {data.totalSubmissions > 0 && (
-        <div className="p-4" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
-          <p className="text-xs font-semibold mb-3" style={{ color: "var(--color-txt-3)" }}>Raspodela poena</p>
-          <div style={{ height: 160 }}>
-            <Bar
-              data={chartData}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                  y: { beginAtZero: true, ticks: { stepSize: 1, color: "var(--color-txt-4)" as string }, grid: { color: "rgba(255,255,255,0.05)" } },
-                  x: { ticks: { color: "var(--color-txt-4)" as string }, grid: { display: false } },
-                },
-              }}
-            />
+      {data.totalSubmissions > 0 && (() => {
+        const tickColor = getComputedStyle(document.documentElement).getPropertyValue("--color-txt-4").trim() || "#888";
+        const gridColor = getComputedStyle(document.documentElement).getPropertyValue("--color-border-hi").trim() || "rgba(255,255,255,0.08)";
+        return (
+          <div className="p-4" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+            <p className="text-xs font-semibold mb-3" style={{ color: "var(--color-txt-3)" }}>Raspodela poena</p>
+            <div style={{ height: 160 }}>
+              <Bar
+                data={chartData}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: { legend: { display: false } },
+                  scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1, color: tickColor }, grid: { color: gridColor } },
+                    x: { ticks: { color: tickColor }, grid: { display: false } },
+                  },
+                }}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       <div>
         <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>
           Predaje studenata ({data.totalSubmissions})
         </p>
+
         {groups.length === 0 ? (
           <p className="text-sm text-center py-6" style={{ color: "var(--color-txt-4)" }}>Nema predaja.</p>
         ) : (
-          <div className="space-y-1">
-            {groups.map(g => {
+          <div style={{ border: "1px solid var(--color-border-hi)", overflow: "hidden" }}>
+            {/* Header */}
+            <div
+              className="hidden md:grid text-[10px] font-semibold uppercase tracking-wide px-3 py-2"
+              style={{
+                gridTemplateColumns: "20px 1fr 160px 80px 60px 130px",
+                gap: "0 12px",
+                color: "var(--color-txt-4)",
+                background: "var(--color-ink-300)",
+                borderBottom: "1px solid var(--color-border-hi)",
+              }}
+            >
+              <span />
+              <span>Student</span>
+              <span>Indeks</span>
+              <span>Poeni</span>
+              <span>%</span>
+              <span>Predata</span>
+            </div>
+
+            {groups.map((g, gi) => {
               const isExpanded = expandedStudentId === g.studentId;
               const hasMultiple = g.attempts.length > 1;
               return (
-                <div
-                  key={g.studentId}
-                  style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
-                >
-                  {/* Student row */}
+                <div key={g.studentId}>
+                  {/* Student summary row */}
                   <div
-                    className="flex items-center gap-3 px-3 py-2.5"
-                    style={{ cursor: hasMultiple ? "pointer" : "default" }}
+                    className="grid px-3 py-2.5 text-xs"
+                    style={{
+                      gridTemplateColumns: "20px 1fr 160px 80px 60px 130px",
+                      gap: "0 12px",
+                      alignItems: "center",
+                      borderTop: gi > 0 ? "1px solid var(--color-border-hi)" : undefined,
+                      cursor: hasMultiple ? "pointer" : "default",
+                    }}
                     onClick={() => hasMultiple && setExpandedStudentId(isExpanded ? null : g.studentId)}
                   >
-                    {hasMultiple && (
-                      <Icon.ChevronRight
-                        size={13}
-                        style={{
-                          color: "var(--color-txt-4)",
-                          transform: isExpanded ? "rotate(90deg)" : "none",
-                          transition: "transform 0.15s",
-                          flexShrink: 0,
-                        }}
-                      />
-                    )}
-                    <div className={`flex-1 min-w-0 grid gap-x-4 text-xs ${hasMultiple ? "" : "pl-[21px]"}`}
-                      style={{ gridTemplateColumns: "1fr 100px 80px 80px 130px" }}>
-                      <span className="font-medium truncate" style={{ color: "var(--color-txt-1)" }}>{g.studentName}</span>
-                      <span className="font-mono" style={{ color: "var(--color-txt-3)" }}>{g.indexNumber}</span>
-                      <span style={{ color: "var(--color-txt-1)" }}>
-                        {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "—"}
-                      </span>
-                      <span style={{ color: "var(--color-good)" }}>
-                        {pct(g.best.score, g.best.maxScore)}
-                      </span>
-                      <span style={{ color: "var(--color-txt-4)" }}>
-                        {hasMultiple
-                          ? <span style={{ color: "var(--color-primary-300)" }}>{g.attempts.length} pokušaja</span>
-                          : formatDate(g.best.submittedAt)}
-                      </span>
-                    </div>
+                    <span className="flex items-center justify-center">
+                      {hasMultiple && (
+                        <Icon.ChevronRight
+                          size={12}
+                          style={{
+                            color: "var(--color-txt-4)",
+                            transform: isExpanded ? "rotate(90deg)" : "none",
+                            transition: "transform 0.15s",
+                          }}
+                        />
+                      )}
+                    </span>
+                    <span className="font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>
+                      {g.studentName}
+                    </span>
+                    <span
+                      className="font-mono text-[10px]"
+                      style={{
+                        color: "var(--color-primary-300)",
+                        background: "rgba(94,231,255,0.08)",
+                        border: "1px solid rgba(94,231,255,0.25)",
+                        padding: "1px 6px",
+                        display: "inline-flex",
+                        width: "fit-content",
+                        fontWeight: 700,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {g.indexLabel}
+                    </span>
+                    <span className="font-mono" style={{ color: "var(--color-txt-1)" }}>
+                      {g.best.submittedAt ? `${g.best.score ?? 0} / ${g.best.maxScore ?? 0}` : "—"}
+                    </span>
+                    <span className="font-semibold" style={{ color: "var(--color-good)" }}>
+                      {pct(g.best.score, g.best.maxScore)}
+                    </span>
+                    <span style={{ color: hasMultiple ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
+                      {hasMultiple ? `${g.attempts.length} pokušaja` : formatDate(g.best.submittedAt)}
+                    </span>
                   </div>
 
-                  {/* Expanded attempts */}
+                  {/* Expanded per-attempt rows */}
                   {isExpanded && hasMultiple && (
-                    <div style={{ borderTop: "1px solid var(--color-border-hi)" }}>
-                      {g.attempts.map((a, i) => (
+                    <div style={{ borderTop: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}>
+                      {g.attempts.map((a, ai) => (
                         <div
                           key={a.attemptId}
-                          className="flex items-center gap-3 px-3 py-2"
+                          className="grid px-3 py-2 text-xs"
                           style={{
-                            background: "var(--color-ink-400)",
-                            borderTop: i > 0 ? "1px solid var(--color-border-hi)" : undefined,
+                            gridTemplateColumns: "20px 1fr 160px 80px 60px 130px",
+                            gap: "0 12px",
+                            alignItems: "center",
+                            borderTop: ai > 0 ? "1px solid var(--color-border-hi)" : undefined,
                           }}
                         >
-                          <span className="w-[21px] shrink-0" />
-                          <div className="flex-1 min-w-0 grid gap-x-4 text-xs"
-                            style={{ gridTemplateColumns: "1fr 100px 80px 80px 130px" }}>
-                            <span style={{ color: "var(--color-txt-4)" }}>Pokušaj {i + 1}</span>
-                            <span />
-                            <span style={{ color: "var(--color-txt-1)" }}>
-                              {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "—"}
-                            </span>
-                            <span style={{ color: "var(--color-good)" }}>
-                              {pct(a.score, a.maxScore)}
-                            </span>
-                            <span style={{ color: "var(--color-txt-4)" }}>
-                              {formatDate(a.submittedAt)}
-                            </span>
-                          </div>
+                          <span style={{ borderLeft: "2px solid rgba(94,231,255,0.35)", height: "100%", display: "block" }} />
+                          <span style={{ color: "var(--color-txt-3)", paddingLeft: 8 }}>Pokušaj {ai + 1}</span>
+                          <span />
+                          <span className="font-mono" style={{ color: "var(--color-txt-2)" }}>
+                            {a.submittedAt ? `${a.score ?? 0} / ${a.maxScore ?? 0}` : "—"}
+                          </span>
+                          <span className="font-semibold" style={{ color: "var(--color-good)" }}>
+                            {pct(a.score, a.maxScore)}
+                          </span>
+                          <span style={{ color: "var(--color-txt-4)" }}>
+                            {formatDate(a.submittedAt)}
+                          </span>
                         </div>
                       ))}
                     </div>

@@ -180,15 +180,10 @@ export function QuizList({ subjectId }: Props) {
   if (viewResultsId) {
     const quiz = quizzes.find(q => q.id === viewResultsId);
     return (
-      <div>
-        <button
-          onClick={() => setViewResultsId(null)}
-          className="flex items-center gap-1.5 text-sm mb-4"
-          style={{ color: "var(--color-txt-3)" }}
-        >
-          <Icon.ChevronLeft size={14} />
+      <div className="space-y-4">
+        <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setViewResultsId(null)}>
           Svi kvizovi
-        </button>
+        </Button>
         {quiz && <QuizResults quizId={viewResultsId} quizTitle={quiz.title} />}
       </div>
     );

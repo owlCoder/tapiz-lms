@@ -67,6 +67,8 @@ export interface StudentAttemptRowDto {
   studentId: number;
   studentName: string;
   indexNumber: string;
+  smer: string;
+  enrollmentYear: number;
   score: number | null;
   maxScore: number | null;
   submittedAt: string | null;

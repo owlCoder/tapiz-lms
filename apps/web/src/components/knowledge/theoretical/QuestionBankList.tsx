@@ -65,15 +65,10 @@ export function QuestionBankList({ subjectId }: Props) {
   if (selectedBankId) {
     const bank = banks.find(b => b.id === selectedBankId);
     return (
-      <div>
-        <button
-          onClick={() => setSelectedBankId(null)}
-          className="flex items-center gap-1.5 text-sm mb-4"
-          style={{ color: "var(--color-txt-3)" }}
-        >
-          <Icon.ChevronLeft size={14} />
+      <div className="space-y-4">
+        <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setSelectedBankId(null)}>
           Sve banke
-        </button>
+        </Button>
         {bank && <QuestionBankDetail bankId={selectedBankId} bankName={bank.name} subjectId={subjectId} autoOpenForm={openWithForm} />}
       </div>
     );
