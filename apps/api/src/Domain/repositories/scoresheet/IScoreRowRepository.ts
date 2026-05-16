@@ -6,4 +6,5 @@ export interface IScoreRowRepository {
   updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>>;
   deleteRow(rowId: number): Promise<Result<void>>;
   findRowById(rowId: number): Promise<Result<ScoreRow | null>>;
+  findRowByStudentAndSheet(studentId: number, sheetId: number): Promise<Result<ScoreRow | null>>;
 }

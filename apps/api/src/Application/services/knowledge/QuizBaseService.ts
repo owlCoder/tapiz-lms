@@ -4,6 +4,9 @@ import type { Quiz } from "../../../Domain/models/Quiz";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuizRepository } from "../../../Domain/repositories/knowledge/IQuizRepository";
 import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/IQuestionBankRepository";
+import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
@@ -17,6 +20,9 @@ export class QuizBaseService {
   constructor(
     private readonly quizRepo: IQuizRepository,
     private readonly bankRepo: IQuestionBankRepository,
+    private readonly scoreColumnRepo: IScoreColumnRepository,
+    private readonly scoreRowRepo: IScoreRowRepository,
+    private readonly scoreCellRepo: IScoreCellRepository,
   ) {}
 
   // ── Banks ──────────────────────────────────────────────────────────────────────
@@ -221,6 +227,20 @@ export class QuizBaseService {
 
     const submitResult = await this.quizRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
     if (!submitResult.ok) return submitResult;
+
+    // Write score to score sheet column if configured
+    const quizForScore = await this.quizRepo.findById(attempt.quiz_id);
+    if (quizForScore.ok && quizForScore.value?.scoreColumnId) {
+      const colId = quizForScore.value.scoreColumnId;
+      const colResult = await this.scoreColumnRepo.findColumnById(colId);
+      if (colResult.ok && colResult.value?.sheet) {
+        const sheetId = colResult.value.sheet.id;
+        const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, sheetId);
+        if (rowResult.ok && rowResult.value) {
+          await this.scoreCellRepo.upsertCell(rowResult.value.id, colId, String(totalScore));
+        }
+      }
+    }
 
     return Ok({
       attemptId,

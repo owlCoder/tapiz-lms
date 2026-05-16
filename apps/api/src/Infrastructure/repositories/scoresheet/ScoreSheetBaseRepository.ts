@@ -14,9 +14,25 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
   async listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>> {
     try {
-      const rows = await this.db.select().from(scoreSheets)
-        .where(eq(scoreSheets.subject_id, subjectId)).orderBy(desc(scoreSheets.id));
-      return Ok(rows.map(r => Object.assign(new ScoreSheet(), r)));
+      const rows = await this.db
+        .select({ sheet: scoreSheets, col: scoreColumns })
+        .from(scoreSheets)
+        .leftJoin(scoreColumns, eq(scoreColumns.sheet_id, scoreSheets.id))
+        .where(eq(scoreSheets.subject_id, subjectId))
+        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position));
+
+      const sheetMap = new Map<number, ScoreSheet>();
+      for (const r of rows) {
+        if (!sheetMap.has(r.sheet.id)) {
+          const s = Object.assign(new ScoreSheet(), r.sheet);
+          s.columns = [];
+          sheetMap.set(r.sheet.id, s);
+        }
+        if (r.col) {
+          sheetMap.get(r.sheet.id)!.columns.push(Object.assign(new ScoreColumn(), r.col));
+        }
+      }
+      return Ok(Array.from(sheetMap.values()));
     } catch {
       return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
     }
