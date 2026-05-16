@@ -1,39 +1,21 @@
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { NavItem } from "../../../types/NavItem";
+import type { NavEntry, NavItem } from "../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../types/UserNavBarInfo";
 import { User } from "../../icons";
 import { useTheme } from "../../../hooks/useTheme";
 
-interface NavSection {
-  key?: string;
-  header?: string;
-  icon?: React.ReactNode;
-  items: NavItem[];
-}
-
-function buildSections(items: NavItem[]): NavSection[] {
-  const sections: NavSection[] = [];
-  let current: NavSection = { items: [] };
-
-  for (const item of items) {
-    if (item.sectionKey) {
-      if (current.items.length > 0) sections.push(current);
-      current = {
-        key: item.sectionKey,
-        header: item.sectionHeader,
-        icon: item.sectionIcon,
-        items: [item],
-      };
-    } else {
-      current.items.push(item);
-    }
+function flattenNav(entries: NavEntry[]): NavItem[] {
+  const items: NavItem[] = [];
+  for (const entry of entries) {
+    if (entry.kind === "item") items.push(entry.item);
+    else items.push(...entry.group.items);
   }
-  if (current.items.length > 0) sections.push(current);
-  return sections;
+  return items;
 }
+
 
 export const MobileDrawerMenu = ({
   onClose,
@@ -47,7 +29,7 @@ export const MobileDrawerMenu = ({
   isOpen?: boolean;
   onClose: () => void;
   user: UserNavBarInfo | null;
-  navItems: NavItem[];
+  navItems: NavEntry[];
   location: ReturnType<typeof useLocation>;
   onSettingsClick: () => void;
   onGuideClick?: () => void;
@@ -56,11 +38,24 @@ export const MobileDrawerMenu = ({
   const [showMoreSheet, setShowMoreSheet] = useState(false);
   const { theme, setTheme } = useTheme();
 
-  const primaryItems = navItems.slice(0, 4);
-  const extraItems = navItems.slice(4);
-  const extraSections = buildSections(extraItems);
-
   if (navItems.length === 0) return null;
+
+  const allFlat = flattenNav(navItems);
+  const primaryItems = allFlat.slice(0, 4);
+
+  // For "Više" sheet: group entries that aren't in primary bar
+  const primaryPaths = new Set(primaryItems.map((i) => i.to));
+  const extraEntries = navItems
+    .map((entry) => {
+      if (entry.kind === "item") {
+        return primaryPaths.has(entry.item.to) ? null : entry;
+      }
+      const filtered = entry.group.items.filter((i) => !primaryPaths.has(i.to));
+      return filtered.length > 0
+        ? { kind: "group" as const, group: { ...entry.group, items: filtered } }
+        : null;
+    })
+    .filter(Boolean) as NavEntry[];
 
   return (
     <>
@@ -132,18 +127,13 @@ export const MobileDrawerMenu = ({
                 </div>
                 <div className="grid grid-cols-3 gap-3 px-4">
                   <button
-                    onClick={() => {
-                      setShowMoreSheet(false);
-                      onSettingsClick();
-                    }}
+                    onClick={() => { setShowMoreSheet(false); onSettingsClick(); }}
                     className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
                   >
                     <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                       {Icons.gear}
                     </span>
-                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">
-                      Podešavanja
-                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">Podešavanja</span>
                   </button>
                   <button
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -174,89 +164,90 @@ export const MobileDrawerMenu = ({
                   </button>
                   {onGuideClick && user?.role === "assistant" && (
                     <button
-                      onClick={() => {
-                        setShowMoreSheet(false);
-                        onGuideClick();
-                      }}
+                      onClick={() => { setShowMoreSheet(false); onGuideClick(); }}
                       className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
                     >
                       <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                         {Icons.info}
                       </span>
-                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">
-                        eUputstvo
-                      </span>
+                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">eUputstvo</span>
                     </button>
                   )}
                   <button
-                    onClick={() => {
-                      setShowMoreSheet(false);
-                      onLogout();
-                    }}
+                    onClick={() => { setShowMoreSheet(false); onLogout(); }}
                     className="flex flex-col items-center gap-2 p-3 bg-[rgba(255,122,77,.08)] hover:bg-[rgba(255,122,77,.15)] border border-[rgba(255,122,77,.25)] text-warn active:scale-95 transition-all"
                   >
                     <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-warn">
                       {Icons.logOut}
                     </span>
-                    <span className="font-mono text-[11px] font-medium text-center text-warn">
-                      Odjava
-                    </span>
+                    <span className="font-mono text-[11px] font-medium text-center text-warn">Odjava</span>
                   </button>
                 </div>
               </div>
 
-              {extraSections.length > 0 && (
+              {extraEntries.length > 0 && (
                 <div className="mt-2 border-t border-border pt-4">
-                  {extraSections.map((section, idx) => (
-                    <div
-                      key={section.key ?? `section-${idx}`}
-                      className="mb-5"
-                    >
-                      {section.header && (
-                        <div className="flex items-center gap-2 px-4 pt-4 pb-2">
-                          {section.icon && (
-                            <span className="text-txt-3 text-base">
-                              {section.icon}
+                  {extraEntries.map((entry) => {
+                    if (entry.kind === "item") {
+                      const active = location.pathname === entry.item.to;
+                      return (
+                        <div key={entry.item.to} className="mb-5 px-4">
+                          <Link
+                            to={entry.item.to}
+                            onClick={() => { setShowMoreSheet(false); onClose(); }}
+                            className={`flex items-center gap-3 p-3 border transition-all active:scale-95 ${
+                              active
+                                ? "bg-primary-50 border-primary-300 text-primary-300"
+                                : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
+                            }`}
+                          >
+                            <span className={`[&_svg]:w-6 [&_svg]:h-6 ${active ? "text-primary-300" : "text-txt-3"}`}>
+                              {entry.item.icon}
                             </span>
+                            <span className="font-mono text-[13px] font-medium">{entry.item.label}</span>
+                          </Link>
+                        </div>
+                      );
+                    }
+
+                    // group
+                    return (
+                      <div key={entry.group.key} className="mb-5">
+                        <div className="flex items-center gap-2 px-4 pt-2 pb-2">
+                          {entry.group.icon && (
+                            <span className="text-txt-3">{entry.group.icon}</span>
                           )}
                           <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
-                            {section.header}
+                            {entry.group.label}
                           </p>
                         </div>
-                      )}
-                      <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
-                        {section.items.map((item) => {
-                          const active = location.pathname === item.to;
-                          return (
-                            <Link
-                              key={item.to}
-                              to={item.to}
-                              onClick={() => {
-                                setShowMoreSheet(false);
-                                onClose();
-                              }}
-                              className={`flex flex-col items-center gap-2 p-3 border transition-all active:scale-95 ${
-                                active
-                                  ? "bg-primary-50 border-primary-300 text-primary-300"
-                                  : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
-                              }`}
-                            >
-                              <span
-                                className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${
-                                  active ? "text-primary-300" : "text-txt-3"
+                        <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
+                          {entry.group.items.map((item) => {
+                            const active = location.pathname === item.to;
+                            return (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                onClick={() => { setShowMoreSheet(false); onClose(); }}
+                                className={`flex flex-col items-center gap-2 p-3 border transition-all active:scale-95 ${
+                                  active
+                                    ? "bg-primary-50 border-primary-300 text-primary-300"
+                                    : "bg-ink-200 hover:bg-ink-300 border-border text-txt-2"
                                 }`}
                               >
-                                {item.icon}
-                              </span>
-                              <span className="font-mono text-[11px] font-medium text-center leading-tight">
-                                {item.label}
-                              </span>
-                            </Link>
-                          );
-                        })}
+                                <span className={`flex items-center justify-center [&_svg]:w-9 [&_svg]:h-9 ${active ? "text-primary-300" : "text-txt-3"}`}>
+                                  {item.icon}
+                                </span>
+                                <span className="font-mono text-[11px] font-medium text-center leading-tight">
+                                  {item.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
