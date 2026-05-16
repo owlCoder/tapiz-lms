@@ -53,8 +53,7 @@ function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose
               style={{
                 background: "var(--color-ink-300)",
                 borderLeft: `3px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
-                border: `1px solid ${a.isCorrect ? "rgba(77,214,163,0.2)" : "rgba(255,122,77,0.2)"}`,
-                borderLeft: `3px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
+                border: `1px solid ${a.isCorrect ? "rgba(77,214,163,0.2)" : "rgba(255,122,77,0.2)"}`
               }}
             >
               <div className="flex items-start justify-between gap-3">

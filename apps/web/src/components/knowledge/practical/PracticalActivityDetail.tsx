@@ -169,7 +169,6 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
               <SubmissionRow
                 key={sub.id}
                 submission={sub}
-                activityId={activityId}
                 isGrading={gradingId === sub.id}
                 onStartGrade={() => setGradingId(sub.id)}
                 onCancelGrade={() => setGradingId(null)}
@@ -200,9 +199,8 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
   );
 }
 
-function SubmissionRow({ submission, activityId, isGrading, onStartGrade, onCancelGrade, onGraded, onDownloadFile }: {
+function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onGraded, onDownloadFile }: {
   submission: SubmissionDto;
-  activityId: number;
   isGrading: boolean;
   onStartGrade: () => void;
   onCancelGrade: () => void;

@@ -4,7 +4,6 @@ import { qk } from "../../../hooks/queryKeys";
 import { quizService } from "../../../services/knowledgeService";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
 import * as Icon from "../../icons";
-import type { AttemptResultDto } from "../../../models/knowledge/Quiz";
 
 interface Props {
   subjectId: number;
@@ -53,8 +52,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
           style={{
             background: "var(--color-ink-300)",
             borderLeft: `3px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
-            border: `1px solid ${a.isCorrect ? "rgba(77,214,163,0.25)" : "rgba(255,122,77,0.25)"}`,
-            borderLeft: `3px solid ${a.isCorrect ? "var(--color-good)" : "var(--color-warn)"}`,
+            border: `1px solid ${a.isCorrect ? "rgba(77,214,163,0.25)" : "rgba(255,122,77,0.25)"}`
           }}
         >
           <div className="flex items-start justify-between gap-3">
@@ -92,7 +90,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
   );
 }
 
-function QuizAttemptHistory({ quizId, quizTitle }: { quizId: number; quizTitle: string }) {
+function QuizAttemptHistory({ quizId }: { quizId: number }) {
   const [expandedAttemptId, setExpandedAttemptId] = useState<number | null>(null);
 
   const { data: attempts = [], isLoading } = useQuery({
@@ -261,7 +259,7 @@ export function StudentQuizView({ subjectId }: Props) {
                 }}
               />
             </div>
-            {isOpen && <QuizAttemptHistory quizId={q.id} quizTitle={q.title} />}
+            {isOpen && <QuizAttemptHistory quizId={q.id} />}
           </div>
         );
       })}

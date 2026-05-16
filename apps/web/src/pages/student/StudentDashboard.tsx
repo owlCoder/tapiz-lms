@@ -13,7 +13,7 @@ import { getPrimaryColor, buildChartData, computeStats } from "../../utils/atten
 import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
-import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, UserPlus, FileUpload } from "../../components/icons";
+import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
