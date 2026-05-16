@@ -1,5 +1,5 @@
 // Collapsible desktop sidebar with accordion groups
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
@@ -57,21 +57,18 @@ export function DesktopSidebar({
   const { theme, setTheme } = useTheme();
 
   const activeGroupKey = groupKeyForPath(navItems, location.pathname);
-  const [openGroups, setOpenGroups] = useState<Set<string>>(
+  const [manuallyOpenGroups, setManuallyOpenGroups] = useState<Set<string>>(
     () => new Set(activeGroupKey ? [activeGroupKey] : [])
   );
 
-  // Keep active group open when route changes, close others smoothly
-  useEffect(() => {
-    if (!activeGroupKey) return;
-    setOpenGroups((prev) => {
-      if (prev.has(activeGroupKey) && prev.size === 1) return prev;
-      return new Set([activeGroupKey]);
-    });
-  }, [activeGroupKey]);
+  const openGroups = useMemo(() => {
+    if (!activeGroupKey) return manuallyOpenGroups;
+    if (manuallyOpenGroups.has(activeGroupKey)) return manuallyOpenGroups;
+    return new Set([activeGroupKey, ...manuallyOpenGroups]);
+  }, [activeGroupKey, manuallyOpenGroups]);
 
   function toggleGroup(key: string) {
-    setOpenGroups((prev) => {
+    setManuallyOpenGroups((prev) => {
       const next = new Set(prev);
       if (next.has(key)) next.delete(key);
       else next.add(key);

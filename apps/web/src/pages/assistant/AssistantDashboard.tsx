@@ -47,8 +47,8 @@ export default function AssistantDashboard() {
   const totalStudents = studentsPage?.total ?? null;
   const activeSubjCount = activeSubjects?.length ?? null;
   const inactiveSubjCount = inactiveSubjects?.length ?? 0;
-  const weeklyReports = weeklyReport?.reports ?? [];
-  const monthlyReports = monthlyReport?.reports ?? [];
+  const weeklyReports = useMemo(() => weeklyReport?.reports ?? [], [weeklyReport]);
+  const monthlyReports = useMemo(() => monthlyReport?.reports ?? [], [monthlyReport]);
   const weeklyTotalSessions = weeklyReports.reduce((s, r) => s + r.totalSessions, 0);
 
   const weeklyTotalWeight = weeklyReports.reduce((s, r) => s + r.totalSessions, 0);

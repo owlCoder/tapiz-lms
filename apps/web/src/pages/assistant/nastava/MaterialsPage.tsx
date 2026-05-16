@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { AssistantMaterialList } from "../../../features/materials/components/AssistantMaterialList";
@@ -13,15 +13,11 @@ export default function MaterialsPage() {
     .filter(s => s.isActive !== false)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
+  const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (subjects.length > 0 && selectedId === null) {
-      setSelectedId(subjects[0].id);
-    }
-  }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const selected = subjects.find(s => s.id === selectedId) ?? null;
+  const resolvedId = selectedId ?? defaultId;
+  const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
     <Layout wide>
@@ -53,7 +49,7 @@ export default function MaterialsPage() {
             </p>
             <div className="flex flex-wrap gap-2">
               {subjects.map(s => {
-                const active = selectedId === s.id;
+                const active = resolvedId === s.id;
                 return (
                   <button
                     key={s.id}

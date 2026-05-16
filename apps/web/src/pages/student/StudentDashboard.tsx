@@ -1,5 +1,5 @@
 // pages/student/StudentDashboard.tsx
-import { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -44,6 +44,21 @@ interface PerTypeData {
   doughnutData: ReturnType<typeof buildChartData>["doughnut"];
 }
 
+// --- Threshold badge ----------------------------------------------------------
+interface ThresholdBadgeProps { meetsRequirement: boolean; remainingAbsences: number; }
+
+function ThresholdBadge({ meetsRequirement, remainingAbsences }: ThresholdBadgeProps) {
+  return meetsRequirement ? (
+    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-good/30 bg-good/10 text-good shrink-0">
+      <Check size={10} />Uslov ispunjen
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
+      <Alert size={10} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
+    </span>
+  );
+}
+
 // --- Tab panel content for a single session type ------------------------------
 interface SessionTypePanelProps {
   data: PerTypeData;
@@ -69,16 +84,6 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
     { label: "IZOSTAO",         value: missing,     sub: "termina",                              color: "text-warn" },
     { label: "STREAK",          value: streak,      sub: "uzastopnih",                           color: "text-signal-400" },
   ];
-
-  const ThresholdBadge = () => meetsRequirement ? (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-good/30 bg-good/10 text-good shrink-0">
-      <Check size={10} />Uslov ispunjen
-    </span>
-  ) : (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
-      <Alert size={10} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
-    </span>
-  );
 
   return (
     <div className="space-y-4 pt-4">
@@ -106,7 +111,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
         >
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-widest text-txt-3">PRISUSTVO</span>
-            <ThresholdBadge />
+            <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
           </div>
           <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0">
@@ -208,6 +213,26 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
   );
 }
 
+// --- Section block wrapper ----------------------------------------------------
+function SectionBlock({ icon, title, children, delay = 0 }: {
+  icon: React.ReactNode; title: string; children: React.ReactNode; delay?: number;
+}) {
+  return (
+    <div
+      className="border border-border bg-ink-200"
+      style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${delay}ms` }}
+    >
+      <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
+        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          {icon}
+        </div>
+        <span className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium">{title}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 // --- Main dashboard ------------------------------------------------------------
 export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -220,7 +245,7 @@ export default function StudentDashboard() {
   const { data: allSessions = [] } = useStudentSessions(subjectId);
   const { data: enrolledSubjects = [] } = useEnrolledSubjects();
 
-  const allAttendances = attendanceData?.attendances ?? [];
+  const allAttendances = useMemo(() => attendanceData?.attendances ?? [], [attendanceData]);
 
   const availableSessionTypes = useMemo(
     () => new Set(allSessions.map(s => s.sessionType as SessionType)),
@@ -248,7 +273,6 @@ export default function StudentDashboard() {
         return { type, attendances, totalSessions, attended, pct, missing,
                  remainingAbsences, meetsRequirement, streak, doughnutData };
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700],
   );
 
@@ -282,25 +306,6 @@ export default function StudentDashboard() {
   }
   const dayName = DAY_SR[now.getDay()];
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
-
-  function SectionBlock({ icon, title, children, delay = 0 }: {
-    icon: React.ReactNode; title: string; children: React.ReactNode; delay?: number;
-  }) {
-    return (
-      <div
-        className="border border-border bg-ink-200"
-        style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${delay}ms` }}
-      >
-        <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
-          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-            {icon}
-          </div>
-          <span className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium">{title}</span>
-        </div>
-        {children}
-      </div>
-    );
-  }
 
   return (
     <Layout wide>

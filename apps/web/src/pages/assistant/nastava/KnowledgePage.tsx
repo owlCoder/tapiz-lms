@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
@@ -23,14 +23,11 @@ export default function KnowledgePage() {
     .filter(s => s.isActive !== false)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
+  const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<KnowledgeTab>("banks");
 
-  useEffect(() => {
-    if (subjects.length > 0 && selectedId === null) {
-      setSelectedId(subjects[0].id);
-    }
-  }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const resolvedId = selectedId ?? defaultId;
 
   return (
     <Layout wide>
@@ -63,7 +60,7 @@ export default function KnowledgePage() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {subjects.map(s => {
-                  const active = selectedId === s.id;
+                  const active = resolvedId === s.id;
                   return (
                     <button
                       key={s.id}
@@ -90,7 +87,7 @@ export default function KnowledgePage() {
 
             {isLoading && <SkeletonKnowledgeList />}
 
-            {selectedId && (
+            {resolvedId && (
               <div className="flex flex-col gap-4">
                 <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit">
                   {TABS.map(tab => {
@@ -115,9 +112,9 @@ export default function KnowledgePage() {
                 </div>
 
                 <div>
-                  {activeTab === "banks"    && <QuestionBankList subjectId={selectedId} />}
-                  {activeTab === "quizzes"  && <QuizList subjectId={selectedId} />}
-                  {activeTab === "practical" && <PracticalActivityList subjectId={selectedId} />}
+                  {activeTab === "banks"    && <QuestionBankList subjectId={resolvedId} />}
+                  {activeTab === "quizzes"  && <QuizList subjectId={resolvedId} />}
+                  {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
                 </div>
               </div>
             )}
