@@ -1,14 +1,14 @@
 // pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { EmptyState } from "../../shared/components/shared/EmptyState";
-import { Calendar } from "../../shared/components/icons";
-import { MinimalSession, SessionCalendar } from "../../features/calendar/components/SessionCalendar";
-import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
-import type { MyAttendance } from "../../shared/models/Attendance";
-import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Calendar } from "../../../shared/components/icons";
+import { MinimalSession, SessionCalendar } from "../../../features/calendar/components/SessionCalendar";
+import { useMyAttendance } from "../../../features/attendance/hooks/useAttendanceQueries";
+import type { MyAttendance } from "../../../shared/models/Attendance";
+import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 
 export default function StudentCalendarPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

@@ -1,18 +1,18 @@
 // Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useActiveSessions } from "../../features/attendance/hooks/useSessionQueries";
-import { qk } from "../../shared/queryKeys";
-import Layout from "../../shared/components/layout/UILayout";
-import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { sessionService } from "../../features/attendance/services/sessionService";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { QRGenerateResponse } from "../../shared/models/QRGenerateResponse";
-import { Alert, QrCode, Info } from "../../shared/components/icons";
-import { RollingQRCard } from "../../features/attendance/components/qr/RollingQRCard";
-import { SESSION_TYPES, type SessionType } from "../../shared/models/Session";
+import { useActiveSessions } from "../../../features/attendance/hooks/useSessionQueries";
+import { qk } from "../../../shared/queryKeys";
+import Layout from "../../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { sessionService } from "../../../features/attendance/services/sessionService";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
+import { Alert, QrCode, Info } from "../../../shared/components/icons";
+import { RollingQRCard } from "../../../features/attendance/components/qr/RollingQRCard";
+import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 
 export default function QRPage() {
   const qc = useQueryClient();

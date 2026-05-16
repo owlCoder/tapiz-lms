@@ -1,13 +1,13 @@
 // pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SessionCalendar } from "../../features/calendar/components/SessionCalendar";
-import { EmptyState } from "../../shared/components/shared/EmptyState";
-import { Calendar, Info } from "../../shared/components/icons";
-import { sessionService } from "../../features/attendance/services/sessionService";
-import { subjectService } from "../../features/subjects/services/subjectService";
-import { SkeletonCalendarPage } from "../../shared/components/ui/skeleton/CalendarSkeleton";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { SessionCalendar } from "../../../features/calendar/components/SessionCalendar";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Calendar, Info } from "../../../shared/components/icons";
+import { sessionService } from "../../../features/attendance/services/sessionService";
+import { subjectService } from "../../../features/subjects/services/subjectService";
+import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {
   const { data: sessions = [], isLoading } = useQuery({

@@ -1,14 +1,14 @@
 // Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { useStudents } from "../../features/students/hooks/useStudentQueries";
-import { useMySubjects, useSubjectStudents } from "../../features/subjects/hooks/useSubjectQueries";
-import { useDebounce } from "../../shared/hooks/useDebounce";
-import { User, Book, Search, X, Info } from "../../shared/components/icons";
-import { StudentPicker } from "../../features/analytics/components/student-trend/StudentPicker";
-import { SubjectDataFetcher } from "../../features/analytics/components/student-trend/SubjectAttendanceCard";
-import { SkeletonStudentsTrendPage } from "../../shared/components/ui/skeleton/StudentsTrendSkeleton";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { useStudents } from "../../../features/students/hooks/useStudentQueries";
+import { useMySubjects, useSubjectStudents } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useDebounce } from "../../../shared/hooks/useDebounce";
+import { User, Book, Search, X, Info } from "../../../shared/components/icons";
+import { StudentPicker } from "../../../features/analytics/components/student-trend/StudentPicker";
+import { SubjectDataFetcher } from "../../../features/analytics/components/student-trend/SubjectAttendanceCard";
+import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 
 const PAGE_SIZE = 5;
 

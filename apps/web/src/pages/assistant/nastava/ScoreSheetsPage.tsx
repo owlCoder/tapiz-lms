@@ -1,23 +1,23 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
-import { Table, Plus, History, Info } from "../../shared/components/icons";
-import Layout from "../../shared/components/layout/UILayout";
-import { SheetActionBar } from "../../features/scoresheet/components/sheet/SheetActionBar";
-import { SheetContent } from "../../features/scoresheet/components/sheet/SheetContent";
-import { SheetList } from "../../features/scoresheet/components/sheet/SheetList";
-import { SheetModalsRenderer } from "../../features/scoresheet/components/sheet/SheetModalsRenderer";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { Toast } from "../../shared/components/ui/feedback/Toast";
-import { applyFormulas } from "../../utils/scoreSheet";
-import { useSheets, useSheet } from "../../features/scoresheet/hooks/useSheetQueries";
-import { useCellSaveQueue, useColumnDragDrop } from "../../features/scoresheet/hooks/useSpreadsheets";
-import { useSheetActions } from "../../features/scoresheet/hooks/useSheetActions";
-import { SheetFull } from "../../shared/models/SheetFull";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { BaseModal } from "../../shared/components/ui/modals/BaseModal";
-import { SkeletonSheetTabs, SkeletonSheetContent } from "../../shared/components/ui/skeleton/SheetSkeletons";
-import { VersionHistoryContent } from "../../features/scoresheet/components/VersionHistoryPanel";
+import { Table, Plus, History, Info } from "../../../shared/components/icons";
+import Layout from "../../../shared/components/layout/UILayout";
+import { SheetActionBar } from "../../../features/scoresheet/components/sheet/SheetActionBar";
+import { SheetContent } from "../../../features/scoresheet/components/sheet/SheetContent";
+import { SheetList } from "../../../features/scoresheet/components/sheet/SheetList";
+import { SheetModalsRenderer } from "../../../features/scoresheet/components/sheet/SheetModalsRenderer";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { Toast } from "../../../shared/components/ui/feedback/Toast";
+import { applyFormulas } from "../../../utils/scoreSheet";
+import { useSheets, useSheet } from "../../../features/scoresheet/hooks/useSheetQueries";
+import { useCellSaveQueue, useColumnDragDrop } from "../../../features/scoresheet/hooks/useSpreadsheets";
+import { useSheetActions } from "../../../features/scoresheet/hooks/useSheetActions";
+import { SheetFull } from "../../../shared/models/SheetFull";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
+import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
+import { VersionHistoryContent } from "../../../features/scoresheet/components/VersionHistoryPanel";
 
 export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

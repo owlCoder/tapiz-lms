@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../shared/components/ui/skeleton/PageSkeletons";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import * as Icon from "../../shared/components/icons";
-import { useMySubjects } from "../../features/subjects/hooks/useSubjectQueries";
-import { QuestionBankList } from "../../features/knowledge/components/theoretical/QuestionBankList";
-import { QuizList } from "../../features/knowledge/components/theoretical/QuizList";
-import { PracticalActivityList } from "../../features/knowledge/components/practical/PracticalActivityList";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../../shared/components/icons";
+import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { QuestionBankList } from "../../../features/knowledge/components/theoretical/QuestionBankList";
+import { QuizList } from "../../../features/knowledge/components/theoretical/QuizList";
+import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical";
 

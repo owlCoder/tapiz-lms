@@ -1,11 +1,11 @@
 // Student page for scanning a QR code to mark attendance via camera.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { attendanceService } from "../../features/attendance/services/attendanceService";
-import Layout from "../../shared/components/layout/UILayout";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../shared/components/icons";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { attendanceService } from "../../../features/attendance/services/attendanceService";
+import Layout from "../../../shared/components/layout/UILayout";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../../shared/components/icons";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 

@@ -1,12 +1,12 @@
 // Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../shared/components/shared/EmptyState";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { Table, Info } from "../../shared/components/icons";
-import { useStudentScoreSubjects } from "../../features/scoresheet/hooks/useSheetQueries";
-import { SubjectSection } from "../../features/grades/components/SubjectSection";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { Table, Info } from "../../../shared/components/icons";
+import { useStudentScoreSubjects } from "../../../features/scoresheet/hooks/useSheetQueries";
+import { SubjectSection } from "../../../features/grades/components/SubjectSection";
 
 export default function GradesPage() {
   const { data: subjectGroups = [], isLoading } = useStudentScoreSubjects();

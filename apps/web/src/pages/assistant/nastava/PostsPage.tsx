@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { AssistantPostList } from "../../features/posts/components/AssistantPostList";
-import { SkeletonPageHeader, SkeletonPostList } from "../../shared/components/ui/skeleton/PageSkeletons";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import * as Icon from "../../shared/components/icons";
-import { useMySubjects } from "../../features/subjects/hooks/useSubjectQueries";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { AssistantPostList } from "../../../features/posts/components/AssistantPostList";
+import { SkeletonPageHeader, SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import * as Icon from "../../../shared/components/icons";
+import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 
 export default function PostsPage() {
   const { data: rawSubjects = [], isLoading } = useMySubjects();

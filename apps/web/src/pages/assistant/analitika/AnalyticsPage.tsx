@@ -1,25 +1,25 @@
 // Assistant analytics page — attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
-import { resolveTotalStudents } from "../../utils/math";
-import Layout from "../../shared/components/layout/UILayout";
-import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { usePdfActions } from "../../features/analytics/hooks/usePdfActions";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { Subject } from "../../shared/models/Subject";
-import { useAttendanceStats, useAttendanceMatrix } from "../../features/attendance/hooks/useAttendanceQueries";
-import { useSessions } from "../../features/attendance/hooks/useSessionQueries";
-import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../shared/components/icons";
-import { AnalyticsKpiRow } from "../../features/analytics/components/AnalyticsKpiRow";
-import { AnalyticsOverviewTab } from "../../features/analytics/components/AnalyticsOverviewTab";
-import { PerformerTable } from "../../features/analytics/components/tables/PerformerTable";
-import { StudentStatsTable } from "../../features/analytics/components/tables/StudentStatsTable";
-import type { AnalyticsTab } from "../../features/analytics/types/analyticsTypes";
-import type { SessionType } from "../../constants/SessionTypes";
-import { TypeFilterBar } from "../../features/attendance/components/sessions/TypeFilterBar";
-import type { AttendanceMatrix } from "../../shared/models/AttendanceStats";
-import { SkeletonAnalyticsPage } from "../../shared/components/ui/skeleton/AnalyticsSkeleton";
-import { SkeletonTable } from "../../shared/components/ui/skeleton/TableSkeletons";
+import { resolveTotalStudents } from "../../../utils/math";
+import Layout from "../../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { usePdfActions } from "../../../features/analytics/hooks/usePdfActions";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import { Subject } from "../../../shared/models/Subject";
+import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
+import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
+import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../../shared/components/icons";
+import { AnalyticsKpiRow } from "../../../features/analytics/components/AnalyticsKpiRow";
+import { AnalyticsOverviewTab } from "../../../features/analytics/components/AnalyticsOverviewTab";
+import { PerformerTable } from "../../../features/analytics/components/tables/PerformerTable";
+import { StudentStatsTable } from "../../../features/analytics/components/tables/StudentStatsTable";
+import type { AnalyticsTab } from "../../../features/analytics/types/analyticsTypes";
+import type { SessionType } from "../../../constants/SessionTypes";
+import { TypeFilterBar } from "../../../features/attendance/components/sessions/TypeFilterBar";
+import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
+import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
+import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 
 const INNER_TABS = [
   { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },

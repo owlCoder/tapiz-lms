@@ -1,19 +1,19 @@
 // Komparacija izmedu dva predmeta — prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
-import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../shared/components/shared/EmptyState";
-import { useAttendanceStats, useAttendanceMatrix } from "../../features/attendance/hooks/useAttendanceQueries";
-import { useMySubjects } from "../../features/subjects/hooks/useSubjectQueries";
-import { Compare, BarChart, Alert, Info, Activity } from "../../shared/components/icons";
-import { calcAvgAttendance, calcAtRiskCount } from "../../utils/comparisonHelpers";
-import { SubjectPicker } from "../../features/analytics/components/comparison/SubjectPicker";
-import { SubjectSummaryCard } from "../../features/analytics/components/comparison/SubjectSummaryCard";
-import { TrendCompareChart, DistCompareChart } from "../../features/analytics/components/comparison/CompareCharts";
-import { AtRiskList } from "../../features/analytics/components/comparison/AtRiskList";
-import type { Subject } from "../../shared/models/Subject";
-import { DirectComparison } from "../../features/analytics/components/comparison/DirectComparation";
-import { SkeletonSubjectComparationPage } from "../../shared/components/ui/skeleton/SubjectCompareSkeleton";
+import Layout from "../../../shared/components/layout/UILayout";
+import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
+import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { Compare, BarChart, Alert, Info, Activity } from "../../../shared/components/icons";
+import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
+import { SubjectPicker } from "../../../features/analytics/components/comparison/SubjectPicker";
+import { SubjectSummaryCard } from "../../../features/analytics/components/comparison/SubjectSummaryCard";
+import { TrendCompareChart, DistCompareChart } from "../../../features/analytics/components/comparison/CompareCharts";
+import { AtRiskList } from "../../../features/analytics/components/comparison/AtRiskList";
+import type { Subject } from "../../../shared/models/Subject";
+import { DirectComparison } from "../../../features/analytics/components/comparison/DirectComparation";
+import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 
 export default function SubjectComparisonPage() {
   const { data: subjects = [] } = useMySubjects();
