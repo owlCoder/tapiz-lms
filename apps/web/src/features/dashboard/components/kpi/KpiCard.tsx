@@ -20,7 +20,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, trend }: Das
   return (
     <div className="bg-ink-200 border border-border p-5 flex flex-col gap-0 animate-fade-in-up">
       <div className="flex justify-between items-start gap-2">
-        <div className="font-mono text-[10px] tracking-[.18em] uppercase text-txt-3 font-medium">{label}</div>
+        <div className="font-mono text-[10px] tracking-[.18em] text-txt-3 font-medium">{label}</div>
         {trend && (
           <span className={`font-mono text-[10px] inline-flex items-center gap-1 px-2 py-0.5 ${!trend?.dir || trend.dir === "flat" ? "text-txt-3" : ""}`} style={trendStyle}>
             {trend.val}
