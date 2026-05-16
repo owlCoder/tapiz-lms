@@ -13,7 +13,7 @@ import { getPrimaryColor, buildChartData, computeStats } from "../../utils/atten
 import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../models/subjects/Subject";
 import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
-import { Alert, Check, User, Megaphone, Layers, CheckSquare, Book, UserPlus, FileUpload } from "../../components/icons";
+import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, UserPlus, FileUpload } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -331,7 +331,7 @@ export default function StudentDashboard() {
             style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}
           >
             <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-              <Megaphone size={13} className="text-primary-400 shrink-0" />
+              <Clipboard size={13} className="text-primary-400 shrink-0" />
               <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Objave</span>
             </div>
             <div className="p-4">
