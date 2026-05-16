@@ -12,4 +12,5 @@ export interface INotificationBaseRepository {
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>>;
   create(student: Student, subject: Subject | undefined, type: NotificationType, message: string): Promise<Result<Notification>>;
   existsUnread(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>>;
+  createMany(studentIds: number[], subjectId: number | null, type: NotificationType, message: string): Promise<Result<number>>;
 }

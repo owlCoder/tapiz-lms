@@ -100,7 +100,7 @@ export function buildContainer(db: Db): AppRouters {
   const formService = new di.FormServiceFacade(formBaseService, formResponseService, formPublicService);
 
   // ── Application: notification ───────────────────────────────────────────────
-  const notificationBaseService = new di.NotificationBaseService(notificationRepo);
+  const notificationBaseService = new di.NotificationBaseService(notificationRepo, enrollmentQueryRepo, subjectAssistantRepo);
   const notificationService     = new di.NotificationServiceFacade(notificationBaseService);
 
   // ── Application: score sheet ─────────────────────────────────────────────────

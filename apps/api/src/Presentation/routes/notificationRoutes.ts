@@ -34,5 +34,20 @@ export function createNotificationRouter(notificationService: INotificationBaseS
     return c.json({ message: "Notifikacija pročitana" });
   });
 
+  // POST /api/notifications/send — assistant sends notification to subject (or single student)
+  r.post("/send", authenticate, authorize("assistant"), async (c) => {
+    const body = await c.req.json<{ subjectId: number; message: string; targetStudentId?: number }>();
+    if (!body.subjectId || !body.message?.trim()) {
+      return sendError(c, "subjectId i message su obavezni", 400);
+    }
+    const result = await svc.send(c.get("user").sub, {
+      subjectId: body.subjectId,
+      message: body.message.trim(),
+      targetStudentId: body.targetStudentId,
+    });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ sent: result.value.sent });
+  });
+
   return r;
 }

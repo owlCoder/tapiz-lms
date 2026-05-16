@@ -1,12 +1,19 @@
-import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
+import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
 import type { Notification } from "../../../Domain/models/Notification";
-import { Result, Ok } from "../../../core/Result";
+import { Result, Ok, Err } from "../../../core/Result";
 import { PageQuery, PageResult } from "../../../core/pagination";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
+import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
+import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
 
 export class NotificationBaseService implements INotificationBaseService {
-  constructor(private readonly notificationRepo: INotificationBaseRepository) {}
+  constructor(
+    private readonly notificationRepo: INotificationBaseRepository,
+    private readonly enrollmentQueryRepo: IEnrollmentQueryRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+  ) {}
 
   async getAll(studentId: number): Promise<Result<Notification[]>> {
     return this.notificationRepo.findAllByStudent(studentId);
@@ -35,5 +42,26 @@ export class NotificationBaseService implements INotificationBaseService {
 
   async markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
     return this.notificationRepo.markOneRead(notificationId, studentId);
+  }
+
+  async send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>> {
+    const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
+    if (!access.ok) return Err(access.error, access.statusCode);
+    if (!access.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    if (dto.targetStudentId) {
+      const count = await this.notificationRepo.createMany([dto.targetStudentId], dto.subjectId, "INFO", dto.message);
+      if (!count.ok) return Err(count.error, count.statusCode);
+      return Ok({ sent: count.value });
+    }
+
+    const enrolled = await this.enrollmentQueryRepo.findEnrolledStudents(dto.subjectId);
+    if (!enrolled.ok) return Err(enrolled.error, enrolled.statusCode);
+    if (enrolled.value.length === 0) return Ok({ sent: 0 });
+
+    const studentIds = enrolled.value.map(s => s.id);
+    const count = await this.notificationRepo.createMany(studentIds, dto.subjectId, "INFO", dto.message);
+    if (!count.ok) return Err(count.error, count.statusCode);
+    return Ok({ sent: count.value });
   }
 }

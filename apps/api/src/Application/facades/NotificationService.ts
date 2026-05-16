@@ -1,5 +1,5 @@
 import { INotificationService } from "../../Domain/services/facades/INotificationService";
-import { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
+import { INotificationBaseService, SendNotificationDto } from "../../Domain/services/notification/INotificationBaseService";
 import { Result } from "../../core/Result";
 import { Notification } from "../../Domain/models/Notification";
 import { PageQuery, PageResult } from "../../core/pagination";
@@ -25,5 +25,9 @@ export class NotificationServiceFacade implements INotificationService {
 
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
     return this.baseService.markOneRead(notificationId, studentId);
+  }
+
+  send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>> {
+    return this.baseService.send(assistantId, dto);
   }
 }

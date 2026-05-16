@@ -102,4 +102,15 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       return Err("Greška pri proveri notifikacija", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async createMany(studentIds: number[], subjectId: number | null, type: NotificationType, message: string): Promise<Result<number>> {
+    if (studentIds.length === 0) return Ok(0);
+    try {
+      const values = studentIds.map(sid => ({ student_id: sid, subject_id: subjectId, type, message }));
+      await this.db.insert(notifications).values(values);
+      return Ok(studentIds.length);
+    } catch {
+      return Err("Greška pri slanju obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }
