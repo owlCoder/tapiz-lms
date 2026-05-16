@@ -56,8 +56,6 @@ export class ScoresheetVersionBaseService implements IScoresheetVersionBaseServi
   private async pruneOldVersions(sheetId: number): Promise<void> {
     const currentCount = await this.versionRepo.countBySheet(sheetId);
     const toDelete = currentCount - MAX_VERSIONS;
-    for (let i = 0; i < toDelete; i++) {
-      await this.versionRepo.deleteOldest(sheetId);
-    }
+    if (toDelete > 0) await this.versionRepo.deleteOldestN(sheetId, toDelete);
   }
 }

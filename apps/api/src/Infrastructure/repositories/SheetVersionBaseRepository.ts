@@ -1,4 +1,4 @@
-import { eq, desc, asc } from "drizzle-orm";
+import { eq, desc, asc, inArray } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { Result, Ok, Err } from "../../core/Result";
 import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
@@ -115,6 +115,21 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju najstarije verzije", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteOldestN(sheetId: number, count: number): Promise<Result<void>> {
+    if (count <= 0) return Ok(undefined);
+    try {
+      const oldest = await this.db.select({ id: sheetVersions.id }).from(sheetVersions)
+        .where(eq(sheetVersions.sheet_id, sheetId)).orderBy(asc(sheetVersions.createdAt)).limit(count);
+      if (oldest.length > 0) {
+        const ids = oldest.map(r => r.id);
+        await this.db.delete(sheetVersions).where(inArray(sheetVersions.id, ids));
+      }
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri brisanju starih verzija", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

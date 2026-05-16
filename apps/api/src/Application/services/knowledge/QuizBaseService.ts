@@ -205,10 +205,9 @@ export class QuizBaseService {
     let maxScore = 0;
     const answers: { questionId: number; selectedOptions: number[] }[] = [];
 
-    const quizForPenalty = await this.quizRepo.findById(attempt.quiz_id);
-    const penaltyFactor = (quizForPenalty.ok && quizForPenalty.value?.penaltyPercent)
-      ? quizForPenalty.value.penaltyPercent / 100
-      : 0;
+    const quizResult2 = await this.quizRepo.findById(attempt.quiz_id);
+    const quiz = quizResult2.ok ? quizResult2.value : null;
+    const penaltyFactor = quiz?.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
 
     for (const q of bankResult.value) {
       maxScore += q.points;
@@ -243,9 +242,8 @@ export class QuizBaseService {
     if (!submitResult.ok) return submitResult;
 
     // Write score to score sheet column if configured
-    const quizForScore = await this.quizRepo.findById(attempt.quiz_id);
-    if (quizForScore.ok && quizForScore.value?.scoreColumnId) {
-      const colId = quizForScore.value.scoreColumnId;
+    if (quiz?.scoreColumnId) {
+      const colId = quiz.scoreColumnId;
       const colResult = await this.scoreColumnRepo.findColumnById(colId);
       if (colResult.ok && colResult.value?.sheet) {
         const sheetId = colResult.value.sheet.id;
@@ -309,24 +307,22 @@ export class QuizBaseService {
     const showAnswers = quiz.showResultsAfter === "submission" ||
       (quiz.showResultsAfter === "closing" && quiz.status === "closed");
 
-    const results: AttemptResultDto[] = [];
-    for (const attempt of attemptsResult.value) {
-      if (!attempt.submittedAt) continue;
-      let detailedAnswers = undefined;
-      if (showAnswers) {
-        const answersResult = await this.quizRepo.findAttemptAnswers(attempt.id);
-        if (answersResult.ok) detailedAnswers = answersResult.value;
-      }
-      results.push({
-        attemptId:  attempt.id,
-        score:      attempt.score ?? 0,
-        maxScore:   attempt.maxScore ?? 0,
-        percentage: (attempt.maxScore ?? 0) > 0 ? Math.round(((attempt.score ?? 0) / attempt.maxScore!) * 100) : 0,
-        submittedAt: attempt.submittedAt,
-        answers:    detailedAnswers,
-      });
+    const submitted = attemptsResult.value.filter(a => a.submittedAt);
+
+    let answersMap = new Map<number, any[]>();
+    if (showAnswers && submitted.length > 0) {
+      const batchResult = await this.quizRepo.findAttemptAnswersBatch(submitted.map(a => a.id));
+      if (batchResult.ok) answersMap = batchResult.value;
     }
-    return Ok(results);
+
+    return Ok(submitted.map(attempt => ({
+      attemptId:   attempt.id,
+      score:       attempt.score ?? 0,
+      maxScore:    attempt.maxScore ?? 0,
+      percentage:  (attempt.maxScore ?? 0) > 0 ? Math.round(((attempt.score ?? 0) / attempt.maxScore!) * 100) : 0,
+      submittedAt: attempt.submittedAt!,
+      answers:     showAnswers ? (answersMap.get(attempt.id) ?? undefined) : undefined,
+    })));
   }
 
   async getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>> {

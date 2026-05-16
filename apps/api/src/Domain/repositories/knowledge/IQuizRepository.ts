@@ -26,6 +26,7 @@ export interface IQuizRepository {
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
   submitAttempt(attemptId: number, score: number, maxScore: number, answers: { questionId: number; selectedOptions: number[] }[]): Promise<Result<void>>;
   findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>>;
+  findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>>;
 
   findSubmissions(quizId: number): Promise<Result<StudentAttemptRowDto[]>>;
   findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>>;

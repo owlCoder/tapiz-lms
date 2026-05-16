@@ -113,12 +113,11 @@ export class SheetService implements ISheetService {
     const snapColIds  = new Set(snapshot.columns.map(c => c.id));
 
     // Delete live columns absent from snapshot
-    for (const liveCol of sheet.columns) {
-      if (!snapColIds.has(liveCol.id)) {
-        const r = await this.columnRepo.deleteColumn(liveCol.id);
-        if (!r.ok) return r;
-      }
-    }
+    const colDeleteResults = await Promise.all(
+      sheet.columns.filter(c => !snapColIds.has(c.id)).map(c => this.columnRepo.deleteColumn(c.id)),
+    );
+    const failedColDelete = colDeleteResults.find(r => !r.ok);
+    if (failedColDelete && !failedColDelete.ok) return failedColDelete;
 
     // Add snapshot columns absent from live sheet (re-create with original id is not
     // possible via ORM insert; create new and build a remapping table)
@@ -157,14 +156,15 @@ export class SheetService implements ISheetService {
     const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
 
     // Delete live rows absent from snapshot
-    for (const liveRow of sheet.rows) {
-      if (!snapRowByKey.has(liveRowKey(liveRow))) {
-        const r = await this.rowRepo.deleteRow(liveRow.id);
-        if (!r.ok) return r;
-      }
-    }
+    const rowDeleteResults = await Promise.all(
+      sheet.rows.filter(r => !snapRowByKey.has(liveRowKey(r))).map(r => this.rowRepo.deleteRow(r.id)),
+    );
+    const failedRowDelete = rowDeleteResults.find(r => !r.ok);
+    if (failedRowDelete && !failedRowDelete.ok) return failedRowDelete;
 
     // For rows present in snapshot: upsert cells; for missing rows: re-create
+    const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
+
     for (const snapRow of snapshot.rows) {
       const key     = snapRowKey(snapRow);
       const liveRow = liveRowByKey.get(key);
@@ -174,7 +174,6 @@ export class SheetService implements ISheetService {
       if (liveRow) {
         targetRowId = liveRow.id;
       } else {
-        // Row was deleted — re-create it
         const created = await this.rowRepo.addRow({
           studentId:   snapRow.studentId,
           studentName: snapRow.studentName,
@@ -186,15 +185,16 @@ export class SheetService implements ISheetService {
         targetRowId = created.value.id;
       }
 
-      // Upsert cells using remapped column ids
       for (const [snapColIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
-        const snapColId  = Number(snapColIdStr);
-        const liveColId  = colIdRemap.get(snapColId);
-        if (liveColId == null) continue; // column no longer in snapshot (already handled)
-        const cellResult = await this.cellRepo.upsertCell(targetRowId, liveColId, value ?? "");
-        if (!cellResult.ok) return cellResult;
+        const snapColId = Number(snapColIdStr);
+        const liveColId = colIdRemap.get(snapColId);
+        if (liveColId == null) continue;
+        cellsToUpsert.push({ rowId: targetRowId, columnId: liveColId, value: value ?? "" });
       }
     }
+
+    const cellResult = await this.cellRepo.upsertCells(cellsToUpsert);
+    if (!cellResult.ok) return cellResult;
 
     return Ok(undefined);
   }

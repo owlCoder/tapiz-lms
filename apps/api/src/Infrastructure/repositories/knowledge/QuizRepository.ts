@@ -405,6 +405,56 @@ export class QuizRepository implements IQuizRepository {
     }
   }
 
+  async findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>> {
+    if (attemptIds.length === 0) return Ok(new Map());
+    try {
+      const answers = await this.db
+        .select()
+        .from(attemptAnswers)
+        .where(inArray(attemptAnswers.attempt_id, attemptIds));
+
+      const questionIds = [...new Set(answers.map(a => a.question_id))];
+      if (questionIds.length === 0) return Ok(new Map());
+
+      const [allQ, allOpts] = await Promise.all([
+        this.db.select().from(questions).where(inArray(questions.id, questionIds)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+      ]);
+
+      const map = new Map<number, AttemptAnswerResultDto[]>();
+      for (const a of answers) {
+        const q = allQ.find(q => q.id === a.question_id)!;
+        const opts = allOpts.filter(o => o.question_id === a.question_id);
+        const selected = (a.selectedOptions as number[]) ?? [];
+        const correctIds = opts.filter(o => o.is_correct).map(o => o.id);
+
+        let isCorrect = false;
+        let earnedPoints = 0;
+        if (q.type === "single" || q.type === "truefalse") {
+          isCorrect = selected.length === 1 && correctIds.includes(selected[0]);
+          earnedPoints = isCorrect ? q.points : 0;
+        } else {
+          const selectedSet = new Set(selected);
+          isCorrect = correctIds.length === selected.length && correctIds.every(id => selectedSet.has(id));
+          earnedPoints = isCorrect ? q.points : 0;
+        }
+
+        const dto: AttemptAnswerResultDto = {
+          questionId: a.question_id, questionText: q.text,
+          selectedOptions: selected, isCorrect, points: q.points,
+          earnedPoints, explanation: q.explanation,
+        };
+
+        const list = map.get(a.attempt_id);
+        if (list) list.push(dto);
+        else map.set(a.attempt_id, [dto]);
+      }
+      return Ok(map);
+    } catch {
+      return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findSubmissions(quizId: number): Promise<Result<StudentAttemptRowDto[]>> {
     try {
       const rows = await this.db
