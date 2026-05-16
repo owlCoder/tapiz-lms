@@ -4,6 +4,8 @@ import { qk } from "../../../hooks/queryKeys";
 import { quizService, bankService } from "../../../services/knowledgeService";
 import { scoreSheetService } from "../../../services/scoreSheetService";
 import { Button } from "../../ui/forms/Button";
+import { Checkbox } from "../../ui/forms/Checkbox";
+import { RadioButton } from "../../ui/forms/RadioButton";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
@@ -473,16 +475,16 @@ function QuizInlineForm({
       </div>
 
       <div className="flex gap-4">
-        <label className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: "var(--color-txt-2)" }}>
-          <input type="checkbox" checked={form.shuffleQuestions}
-            onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))} />
-          Meša pitanja
-        </label>
-        <label className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: "var(--color-txt-2)" }}>
-          <input type="checkbox" checked={form.shuffleOptions}
-            onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))} />
-          Meša opcije
-        </label>
+        <Checkbox
+          label="Meša pitanja"
+          checked={form.shuffleQuestions}
+          onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))}
+        />
+        <Checkbox
+          label="Meša opcije"
+          checked={form.shuffleOptions}
+          onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))}
+        />
       </div>
 
       <div>
@@ -577,7 +579,7 @@ function QuizInlineForm({
                       border: `1px solid ${selected ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
                     }}
                   >
-                    <input type="checkbox" checked={selected} onChange={() => toggleQuestion(q.id)} className="mt-0.5" />
+                    <Checkbox checked={selected} onChange={() => toggleQuestion(q.id)} />
                     <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>
                       {q.text.length > 80 ? q.text.slice(0, 80) + "…" : q.text}
                       <span className="ml-1" style={{ color: "var(--color-txt-4)" }}>({q.points} bod.)</span>
@@ -603,17 +605,23 @@ function QuizInlineForm({
         ) : (
           <div className="space-y-2">
             {/* None option */}
-            <label className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: form.scoreColumnId === null ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
-              <input type="radio" name="scoreCol" checked={form.scoreColumnId === null} onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }} />
-              Ne upisuj poene automatski
-            </label>
+            <RadioButton
+              name="scoreCol"
+              label="Ne upisuj poene automatski"
+              checked={form.scoreColumnId === null}
+              onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }}
+              size="sm"
+            />
             {/* Existing number columns */}
             {allColumns.map(c => (
-              <label key={c.id} className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: form.scoreColumnId === c.id ? "var(--color-primary-300)" : "var(--color-txt-3)" }}>
-                <input type="radio" name="scoreCol" checked={form.scoreColumnId === c.id} onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }} />
-                <span style={{ color: "var(--color-txt-2)" }}>{c.name}</span>
-                <span style={{ color: "var(--color-txt-4)" }}>— {c.sheetName}{c.maxPoints != null ? ` (maks. ${c.maxPoints})` : ""}</span>
-              </label>
+              <RadioButton
+                key={c.id}
+                name="scoreCol"
+                checked={form.scoreColumnId === c.id}
+                onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
+                size="sm"
+                label={`${c.name} — ${c.sheetName}${c.maxPoints != null ? ` (maks. ${c.maxPoints})` : ""}`}
+              />
             ))}
             {/* Create new column */}
             {!showNewColForm ? (

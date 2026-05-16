@@ -1,5 +1,6 @@
 // Single question card inside the form builder with move/delete controls.
 import * as Icon from "../icons";
+import { Checkbox } from "../ui/forms/Checkbox";
 import { FormQuestion } from "../../models/forms/FormQuestion";
 import { QuestionType } from "../../types/question";
 
@@ -96,15 +97,12 @@ export function FormQuestionCard({
             </div>
           )}
 
-          <label className="flex items-center gap-2 cursor-pointer w-fit">
-            <input
-              type="checkbox"
-              checked={question.required}
-              onChange={(e) => onUpdate({ required: e.target.checked })}
-              className="rounded"
-            />
-            <span className="text-xs text-gray-500">Obavezno polje</span>
-          </label>
+          <Checkbox
+            label="Obavezno polje"
+            checked={question.required}
+            onChange={(e) => onUpdate({ required: e.target.checked })}
+            size="sm"
+          />
         </div>
 
         {/* Remove */}
