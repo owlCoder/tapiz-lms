@@ -65,7 +65,7 @@ export function CalendarHeader({
       <div className="flex items-center gap-3 mt-1.5 flex-wrap">
         <span className="text-xs text-gray-400">
           {loading
-            ? "Ucitavanje..."
+            ? "Učitavanje..."
             : sessionCount === 0
               ? "Nema termina ovog meseca"
               : `${sessionCount} ${sessionCount === 1 ? "termin" : "termina"}`}

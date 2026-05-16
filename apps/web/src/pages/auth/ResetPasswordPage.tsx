@@ -170,7 +170,7 @@ export default function ResetPasswordPage() {
                     icon={<LockIcon size={15} />}
                     iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                   >
-                    {loading ? "Cuvanje..." : "Sacuvaj novu lozinku"}
+                    {loading ? "Čuvanje..." : "Sačuvaj novu lozinku"}
                   </Button>
                 </div>
               </div>

@@ -132,7 +132,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
               value={openAt}
               onChange={(e) => setOpenAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma nece biti dostupna pre ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">Forma neće biti dostupna pre ovog trenutka.</p>
           </div>
           <div>
             <label className="label">Datum zatvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
@@ -171,7 +171,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
         <div className="flex gap-2 mt-5 justify-start">
           <Button variant="primary" className="w-1/2 sm:w-auto" icon={<Check size={16} />} onClick={handleSave} loading={saving}>
-            {saving ? "Cuvanje..." : "Cuvanje forme"}
+            {saving ? "Čuvanje..." : "Čuvanje forme"}
           </Button>
           <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
 

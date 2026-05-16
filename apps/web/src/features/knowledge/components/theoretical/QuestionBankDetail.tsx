@@ -18,9 +18,9 @@ interface Props {
 type QuestionType = "single" | "multiple" | "truefalse";
 
 const TYPE_LABELS: Record<QuestionType, string> = {
-  single: "Jedan tacan odgovor",
-  multiple: "Više tacnih odgovora",
-  truefalse: "Tacno/Netacno",
+  single: "Jedan tačan odgovor",
+  multiple: "Više tačnih odgovora",
+  truefalse: "Tačno/Netačno",
 };
 
 function emptyForm() {
@@ -53,7 +53,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.addQuestion(bankId, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tacno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netacno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -68,7 +68,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tacno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netacno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -90,7 +90,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     setEditingQuestion(q);
     setShowForm(false);
     const tfCorrect = q.type === "truefalse"
-      ? (q.options.find(o => o.is_correct)?.text === "Tacno" ? "true" : "false")
+      ? (q.options.find(o => o.is_correct)?.text === "Tačno" ? "true" : "false")
       : "true";
     setForm({
       text: q.text,
@@ -222,7 +222,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       {confirmDeleteQ && (
         <ConfirmDialog
           title="Obrisati pitanje?"
-          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" ce biti trajno obrisano.`}
+          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" će biti trajno obrisano.`}
           confirmLabel="Obriši"
           danger
           icon={<Icon.Trash size={16} />}
@@ -334,7 +334,7 @@ function QuestionInlineForm({
 
       {form.type === "truefalse" && (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tacan odgovor</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tačan odgovor</label>
           <div className="flex gap-2">
             {(["true", "false"] as const).map(v => (
               <button
@@ -348,7 +348,7 @@ function QuestionInlineForm({
                   color: form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-txt-3)",
                 }}
               >
-                {v === "true" ? "Tacno" : "Netacno"}
+                {v === "true" ? "Tačno" : "Netačno"}
               </button>
             ))}
           </div>
@@ -425,7 +425,7 @@ function QuestionInlineForm({
           loading={isPending}
           onClick={onSubmit}
         >
-          Sacuvaj
+          Sačuvaj
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
           Odustani

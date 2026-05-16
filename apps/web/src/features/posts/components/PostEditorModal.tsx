@@ -279,7 +279,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
             loading={saveMutation.isPending}
             onClick={() => { setError(null); saveMutation.mutate(); }}
           >
-            {isEdit ? "Sacuvaj izmene" : "Kreiraj objavu"}
+            {isEdit ? "Sačuvaj izmene" : "Kreiraj objavu"}
           </Button>
         </div>
       </div>

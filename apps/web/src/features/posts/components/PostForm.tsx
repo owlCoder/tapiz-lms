@@ -268,7 +268,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Sacuvaj izmene" : "Kreiraj objavu"}
+          {isEdit ? "Sačuvaj izmene" : "Kreiraj objavu"}
         </Button>
         <Button
           variant="ghost"

@@ -103,7 +103,7 @@ export function SubjectForm({
 
       <div className="flex gap-2 mt-4">
         <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
-          {mode === "edit" ? "Cuvanje izmena" : "Potvrdi"}
+          {mode === "edit" ? "Čuvanje izmena" : "Potvrdi"}
         </Button>
         <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>Odustani</Button>
       </div>

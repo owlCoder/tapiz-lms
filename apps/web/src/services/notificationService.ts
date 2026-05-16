@@ -9,4 +9,6 @@ export const notificationService = {
   getUnreadCount: () => apiClient.get<{ count: number }>("/notifications/unread-count"),
   markAllRead: () => apiClient.post("/notifications/read-all", {}),
   markOneRead: (id: number) => apiClient.patch(`/notifications/${id}/read`, {}),
+  send: (subjectId: number, message: string, targetStudentId?: number) =>
+    apiClient.post<{ sent: number }>("/notifications/send", { subjectId, message, targetStudentId }),
 };

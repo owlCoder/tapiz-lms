@@ -189,7 +189,7 @@ export default function StudentTrendPage() {
                   </div>
 
                   {isSubjectFilterLoading && (
-                    <div className="kicker text-txt-4">Ucitavanje podataka o predmetu...</div>
+                    <div className="kicker text-txt-4">Učitavanje podataka o predmetu...</div>
                   )}
 
                   <StudentPicker
@@ -243,7 +243,7 @@ export default function StudentTrendPage() {
               {selectedStudent && loadingSubjects && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
                   <div className="w-5 h-5 border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
-                  <span className="kicker text-txt-4">Ucitavanje predmeta...</span>
+                  <span className="kicker text-txt-4">Učitavanje predmeta...</span>
                 </div>
               )}
 

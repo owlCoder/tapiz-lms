@@ -5,6 +5,7 @@ import { practicalService } from "../../services/knowledgeService";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { PostEditor } from "../../../posts/components/PostEditor";
 import * as Icon from "../../../../shared/components/icons";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
 import type { PracticalActivityDetailDto, PracticalActivitySummaryDto } from "../../models/PracticalActivity";
@@ -252,14 +253,11 @@ export function PracticalActivityList({ subjectId }: Props) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Opis (markdown)</label>
-            <textarea
-              rows={3}
-              value={form.description}
-              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-              className="w-full px-3 py-2 text-sm outline-none resize-none font-mono"
-              style={inputStyle}
-              placeholder="Opis zadatka u markdown formatu..."
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Opis</label>
+            <PostEditor
+              content={form.description}
+              onChange={val => setForm(f => ({ ...f, description: val }))}
+              placeholder="Opis zadatka..."
             />
           </div>
 
@@ -283,7 +281,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. velicina fajla (MB)</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. veličina fajla (MB)</label>
               <input type="number" min={1} max={100} value={form.maxFileSizeMb}
                 onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
@@ -298,7 +296,7 @@ export function PracticalActivityList({ subjectId }: Props) {
               loading={isPending}
               onClick={() => formMode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
             >
-              {formMode === "edit" ? "Sacuvaj izmene" : "Kreiraj aktivnost"}
+              {formMode === "edit" ? "Sačuvaj izmene" : "Kreiraj aktivnost"}
             </Button>
             <Button
               variant="ghost"
@@ -316,7 +314,7 @@ export function PracticalActivityList({ subjectId }: Props) {
       {confirmDelete && (
         <ConfirmDialog
           title="Obrisati aktivnost?"
-          description={`"${confirmDelete.title}" ce biti trajno obrisana.`}
+          description={`"${confirmDelete.title}" će biti trajno obrisana.`}
           confirmLabel="Obriši"
           danger
           icon={<Icon.Trash size={16} />}

@@ -144,7 +144,7 @@ export function useSheetActions(
 
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
-      title: "Obriši tabelu", description: "Bice obrisana cela tabela. Ova akcija je trajna.",
+      title: "Obriši tabelu", description: "Biće obrisana cela tabela. Ova akcija je trajna.",
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.delete(sheetId);

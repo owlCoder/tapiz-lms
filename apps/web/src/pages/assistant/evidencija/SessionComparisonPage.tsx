@@ -131,7 +131,7 @@ export default function SessionComparisonPage() {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-900">Odaberite predmet i termine</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Studenti ce biti grupisani prema prisustvu u odabranim terminima</p>
+              <p className="text-xs text-gray-400 mt-0.5">Studenti će biti grupisani prema prisustvu u odabranim terminima</p>
             </div>
           </div>
 

@@ -43,7 +43,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     >
       {isLoading && (
         <div className="py-8 text-center text-sm" style={{ color: "var(--color-txt-4)" }}>
-          Ucitavanje...
+          Učitavanje...
         </div>
       )}
 

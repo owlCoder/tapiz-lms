@@ -110,7 +110,7 @@ export default function QuizAttemptPage() {
       <div className="fixed inset-0 flex items-center justify-center" style={{ background: "var(--color-ink-100)" }}>
         <div className="text-center space-y-3">
           <Spinner />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Ucitavanje kviza...</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Učitavanje kviza...</p>
         </div>
       </div>
     );
@@ -313,9 +313,9 @@ export default function QuizAttemptPage() {
               {q.text}
             </p>
             <p className="text-xs mt-1" style={{ color: "var(--color-txt-4)" }}>
-              {q.type === "single" ? "Izaberite jedan tacan odgovor" :
-               q.type === "truefalse" ? "Tacno ili netacno" :
-               "Izaberite sve tacne odgovore"}
+              {q.type === "single" ? "Izaberite jedan tačan odgovor" :
+               q.type === "truefalse" ? "Tačno ili netačno" :
+               "Izaberite sve tačne odgovore"}
             </p>
           </div>
 
@@ -379,7 +379,7 @@ export default function QuizAttemptPage() {
           disabled={currentQ === totalQ - 1}
           onClick={() => setCurrentQ(c => c + 1)}
         >
-          Sledece
+          Sledeće
         </Button>
       </div>
 

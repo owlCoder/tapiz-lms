@@ -286,7 +286,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Sacuvaj izmene" : "Kreiraj materijal"}
+          {isEdit ? "Sačuvaj izmene" : "Kreiraj materijal"}
         </Button>
         <Button
           variant="ghost"

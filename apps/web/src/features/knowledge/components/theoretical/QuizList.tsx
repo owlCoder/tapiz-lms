@@ -304,7 +304,7 @@ export function QuizList({ subjectId }: Props) {
       {confirmDelete && (
         <ConfirmDialog
           title={`Obrisati kviz?`}
-          description={`"${confirmDelete.title}" ce biti trajno obrisan.`}
+          description={`"${confirmDelete.title}" će biti trajno obrisan.`}
           confirmLabel="Obriši"
           danger
           icon={<Icon.Trash size={16} />}
@@ -721,7 +721,7 @@ function QuizInlineForm({
           loading={isPending}
           onClick={() => mode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
         >
-          {mode === "edit" ? "Sacuvaj izmene" : "Kreiraj kviz"}
+          {mode === "edit" ? "Sačuvaj izmene" : "Kreiraj kviz"}
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
           Odustani

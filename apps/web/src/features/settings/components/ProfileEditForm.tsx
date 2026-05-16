@@ -87,7 +87,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
             Odustani
           </Button>
           <Button variant="primary" fullWidth loading={isPending} icon={<Check size={14} />} onClick={handleSave}>
-            Sacuvaj izmene
+            Sačuvaj izmene
           </Button>
         </div>
       </div>

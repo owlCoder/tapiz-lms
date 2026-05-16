@@ -5,8 +5,13 @@ import { practicalService } from "../../services/knowledgeService";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { PostEditor } from "../../../posts/components/PostEditor";
 import * as Icon from "../../../../shared/components/icons";
 import type { PracticalActivitySummaryDto } from "../../models/PracticalActivity";
+
+function isJsonContent(s: string) {
+  try { const p = JSON.parse(s); return p && typeof p === "object"; } catch { return false; }
+}
 
 interface Props {
   subjectId: number;
@@ -170,7 +175,10 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
       {activity.description && (
         <div>
           <p className="text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Opis zadatka</p>
-          <p className="text-sm whitespace-pre-wrap" style={{ color: "var(--color-txt-2)" }}>{activity.description}</p>
+          {isJsonContent(activity.description)
+            ? <PostEditor content={activity.description} onChange={() => {}} readOnly />
+            : <p className="text-sm whitespace-pre-wrap" style={{ color: "var(--color-txt-2)" }}>{activity.description}</p>
+          }
         </div>
       )}
 
@@ -255,7 +263,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
       {confirmDeleteFileId !== null && (
         <ConfirmDialog
           title="Obrisati fajl?"
-          description="Fajl ce biti trajno obrisan."
+          description="Fajl će biti trajno obrisan."
           confirmLabel="Obriši"
           danger
           icon={<Icon.Trash size={16} />}

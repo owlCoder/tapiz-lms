@@ -8,6 +8,8 @@ import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQuerie
 import { QuestionBankList } from "../../../features/knowledge/components/theoretical/QuestionBankList";
 import { QuizList } from "../../../features/knowledge/components/theoretical/QuizList";
 import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
+import { SendNotificationModal } from "../../../features/notifications/SendNotificationModal";
+import { Button } from "../../../shared/components/ui/forms/Button";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical";
 
@@ -26,8 +28,10 @@ export default function KnowledgePage() {
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<KnowledgeTab>("banks");
+  const [showNotif, setShowNotif] = useState(false);
 
   const resolvedId = selectedId ?? defaultId;
+  const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
     <Layout wide>
@@ -87,36 +91,52 @@ export default function KnowledgePage() {
 
             {isLoading && <SkeletonKnowledgeList />}
 
-            {resolvedId && (
+            {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit">
-                  {TABS.map(tab => {
-                    const active = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
-                          active ? "bg-white shadow-sm" : "hover:text-gray-700"
-                        }`}
-                        style={{
-                          color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
-                        }}
-                      >
-                        {tab.icon}
-                        {tab.label}
-                      </button>
-                    );
-                  })}
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+                    {TABS.map(tab => {
+                      const active = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
+                            active ? "bg-white shadow-sm" : "hover:text-gray-700"
+                          }`}
+                          style={{ color: active ? "var(--color-txt-1)" : "var(--color-txt-3)" }}
+                        >
+                          {tab.icon}
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={<Icon.Megaphone size={13} />}
+                    onClick={() => setShowNotif(true)}
+                  >
+                    Pošalji obaveštenje
+                  </Button>
                 </div>
 
                 <div>
-                  {activeTab === "banks"    && <QuestionBankList subjectId={resolvedId} />}
-                  {activeTab === "quizzes"  && <QuizList subjectId={resolvedId} />}
+                  {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
+                  {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
                   {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
                 </div>
               </div>
+            )}
+
+            {showNotif && resolvedSubject && (
+              <SendNotificationModal
+                subjectId={resolvedSubject.id}
+                subjectName={resolvedSubject.name}
+                onClose={() => setShowNotif(false)}
+              />
             )}
           </>
         )}

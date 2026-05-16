@@ -50,7 +50,7 @@ export function AboutSection() {
       <div style={{ animation: "var(--animate-fade-in-up)" }} className="flex flex-col min-h-0">
         <div className="overflow-x-hidden pr-1">
           <div className="max-w-3xl mx-auto text-center text-gray-500 py-12">
-            Ucitavanje izmena...
+            Učitavanje izmena...
           </div>
         </div>
       </div>

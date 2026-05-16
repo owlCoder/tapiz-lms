@@ -53,7 +53,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
       Link.configure({ openOnClick: false, HTMLAttributes: { class: "tiptap-link" } }),
       Placeholder.configure({ placeholder }),
     ],
-    content: content ? JSON.parse(content) : "",
+    content: (() => { try { return content ? JSON.parse(content) : ""; } catch { return ""; } })(),
     editable: !readOnly,
     onUpdate: ({ editor }) => {
       onChange(JSON.stringify(editor.getJSON()));
@@ -63,11 +63,13 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
   // Sync external content changes (e.g. when editing an existing post)
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
-    const incoming = content ? JSON.stringify(JSON.parse(content)) : "";
-    const current  = JSON.stringify(editor.getJSON());
-    if (incoming !== current) {
-      editor.commands.setContent(content ? JSON.parse(content) : "");
-    }
+    try {
+      const incoming = content ? JSON.stringify(JSON.parse(content)) : "";
+      const current  = JSON.stringify(editor.getJSON());
+      if (incoming !== current) {
+        editor.commands.setContent(content ? JSON.parse(content) : "");
+      }
+    } catch { /* ignore invalid content */ }
   }, [content, editor]);
 
   if (!editor) return null;

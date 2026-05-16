@@ -203,7 +203,7 @@ export default function SubjectsPage() {
       )}
       {confirmActivate && (
         <ConfirmDialog icon={<Info className="text-primary-600" size={20} />} title="Aktiviranje predmeta"
-          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> ce biti ponovo aktiviran.</>}
+          description={<>Predmet <span className="font-medium">{confirmActivate.name}</span> će biti ponovo aktiviran.</>}
           confirmLabel="Aktiviranje" loading={activateSubject.isPending}
           onConfirm={handleActivate} onCancel={() => setConfirmActivate(null)} />
       )}

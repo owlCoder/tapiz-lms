@@ -131,7 +131,7 @@ export function ReportsTab() {
           ))}
         </div>
         <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? "Ucitavanje..." : "Osvežavanje izveštaja"}
+          {loading ? "Učitavanje..." : "Osvežavanje izveštaja"}
         </Button>
       </div>
 
