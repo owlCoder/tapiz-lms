@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { Book, Alert, CheckCircle, Info } from "../icons";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
 import {
@@ -8,8 +8,8 @@ import { getPrimary } from "../../utils/theme";
 import { ALL_SESSION_TYPES, TYPE_DOT_LEGEND } from "../../constants/SessionTypes";
 import type { SessionType } from "../../constants/SessionTypes";
 import type { AttendanceStats, AttendanceMatrix } from "../../models/attendance/AttendanceStats";
-import type { Student } from "../../models/students/Student";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Student } from "../../shared/models/Student";
+import type { Subject } from "../../shared/models/Subject";
 import type { Session } from "../../models/sessions/Session";
 import { AttendanceDotGrid } from "./AttendanceDotGrid";
 import { AttendanceTrendChart } from "./AttendanceTrendChart";

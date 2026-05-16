@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../hooks/useQueries";
-import { Subject } from "../../../models/subjects/Subject";
+import { Subject } from "../../../shared/models/Subject";
 import { Skeleton } from "../skeleton/Skeleton";
 
 interface SubjectSelectorProps {

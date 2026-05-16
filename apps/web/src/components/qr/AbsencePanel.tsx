@@ -1,4 +1,4 @@
-// Full QR no-show report for one subject: stats, filters, table, CSV export.
+﻿// Full QR no-show report for one subject: stats, filters, table, CSV export.
 import { useState, useMemo } from "react";
 import { useAbsences } from "../../hooks/attendance/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
@@ -7,7 +7,7 @@ import { AbsenceTable } from "./AbsenceTable";
 import { EmptyState } from "../shared/EmptyState";
 import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
 import type { AbsenceFilter } from "../../models/attendance/Absence";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Subject } from "../../shared/models/Subject";
 import { UserMinus } from "../icons";
 
 const PAGE_SIZE = 15;

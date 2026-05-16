@@ -1,5 +1,5 @@
-// Row for an absent student with a quick mark-present button.
-import { Student } from "../../../models/students/Student";
+﻿// Row for an absent student with a quick mark-present button.
+import { Student } from "../../../shared/models/Student";
 import { Plus } from "../../icons";
 import { Spinner } from "../../ui/feedback/Spinner";
 

@@ -1,11 +1,11 @@
-// pages/student/StudentCalendarPage.tsx
+﻿// pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar } from "../../components/icons";
-import { MinimalSession, SessionCalendar } from "../../components/calendar/SessionCalendar";
+import { MinimalSession, SessionCalendar } from "../../features/calendar/components/SessionCalendar";
 import { useMyAttendance } from "../../hooks/useQueries";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";

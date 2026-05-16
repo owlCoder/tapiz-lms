@@ -1,13 +1,13 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+﻿import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
-import { quizService } from "../../services/knowledgeService";
+import { quizService } from "../../features/knowledge/services/knowledgeService";
 import { Button } from "../../components/ui/forms/Button";
 import { Spinner } from "../../components/ui/feedback/Spinner";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import * as Icon from "../../components/icons";
-import type { QuizAttemptStartDto, AttemptResultDto } from "../../models/knowledge/Quiz";
+import type { QuizAttemptStartDto, AttemptResultDto } from "../../features/knowledge/models/Quiz";
 
 function useCountdown(expiresAt: string | null, onExpire: () => void) {
   const [remaining, setRemaining] = useState<number | null>(null);

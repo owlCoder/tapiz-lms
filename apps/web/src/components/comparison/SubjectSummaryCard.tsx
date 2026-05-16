@@ -1,7 +1,7 @@
-import { Users, Calendar, Alert } from "../icons";
+﻿import { Users, Calendar, Alert } from "../icons";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../models/attendance/AttendanceStats";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Subject } from "../../shared/models/Subject";
 
 export interface SubjectSummaryCardProps {
   subject: Subject;

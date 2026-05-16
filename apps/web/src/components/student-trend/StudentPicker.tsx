@@ -1,7 +1,7 @@
-import { User, CheckCircle } from "../icons";
+﻿import { User, CheckCircle } from "../icons";
 import { Pagination } from "../shared/Pagination";
 import { Skeleton } from "../ui/skeleton/Skeleton";
-import type { Student } from "../../models/students/Student";
+import type { Student } from "../../shared/models/Student";
 import { UserInitialsAvatar } from "../layout/avatar/UserInitialsAvatar";
 import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
 

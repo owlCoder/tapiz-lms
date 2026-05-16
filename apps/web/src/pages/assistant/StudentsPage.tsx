@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "../../hooks/debouncer/useDebounce";
 import {
@@ -13,11 +13,11 @@ import { Toast } from "../../components/ui/feedback/Toast";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SearchInput } from "../../components/shared/SearchInput";
 import { EmptyState } from "../../components/shared/EmptyState";
-import { StudentTable } from "../../components/students/StudentTable";
-import { EditStudentModal } from "../../components/students/EditStudentModal";
-import { AddStudentModal } from "../../components/students/AddStudentModal";
+import { StudentTable } from "../../features/students/components/StudentTable";
+import { EditStudentModal } from "../../features/students/components/EditStudentModal";
+import { AddStudentModal } from "../../features/students/components/AddStudentModal";
 import { useToast } from "../../hooks/useToast";
-import { Student } from "../../models/students/Student";
+import { Student } from "../../shared/models/Student";
 import { Refresh, Users, UserPlus, Info } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";

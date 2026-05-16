@@ -1,10 +1,10 @@
-import { useEffect, useState, useMemo } from "react";
+﻿import { useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { CheckCircle, X } from "../icons";
 import { SearchInput } from "../shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../models/attendance/Attendance";
-import type { Student } from "../../models/students/Student";
+import type { Student } from "../../shared/models/Student";
 import type { Session } from "../../models/sessions/Session";
 import { matchesQuery } from "../../utils/search";
 import { AttendanceModalSkeleton } from "../ui/skeleton/ModalSkeletons";

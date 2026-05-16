@@ -1,9 +1,9 @@
-// Hook encapsulating PDF export and print logic for the analytics page.
+﻿// Hook encapsulating PDF export and print logic for the analytics page.
 import { useState } from "react";
 import { usePdfExport } from "./usePdfExport";
 import { useToast } from "./useToast";
 import type { AttendanceStats, AttendanceMatrix } from "../models/attendance/AttendanceStats";
-import type { Subject } from "../models/subjects/Subject";
+import type { Subject } from "../shared/models/Subject";
 
 export function usePdfActions() {
   const [exporting, setExporting] = useState(false);

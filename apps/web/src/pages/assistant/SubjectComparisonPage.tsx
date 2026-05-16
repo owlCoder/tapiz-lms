@@ -1,4 +1,4 @@
-// Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
+﻿// Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -10,7 +10,7 @@ import { SubjectPicker } from "../../components/comparison/SubjectPicker";
 import { SubjectSummaryCard } from "../../components/comparison/SubjectSummaryCard";
 import { TrendCompareChart, DistCompareChart } from "../../components/comparison/CompareCharts";
 import { AtRiskList } from "../../components/comparison/AtRiskList";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Subject } from "../../shared/models/Subject";
 import { DirectComparison } from "../../components/comparison/DirectComparation";
 import { SkeletonSubjectComparationPage } from "../../components/ui/skeleton/SubjectCompareSkeleton";
 

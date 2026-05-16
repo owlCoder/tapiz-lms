@@ -1,8 +1,8 @@
-// Side panel for marking present/absent students in a live session.
+﻿// Side panel for marking present/absent students in a live session.
 import { useState, useMemo } from "react";
 import type { Session } from "../../models/sessions/Session";
 import type { Attendance } from "../../models/attendance/Attendance";
-import type { Student } from "../../models/students/Student";
+import type { Student } from "../../shared/models/Student";
 import { Tab } from "../../types/SessionAttendanceTabs";
 import { Calendar } from "../icons";
 import { SearchInput } from "../shared/SearchInput";

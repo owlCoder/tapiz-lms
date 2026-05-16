@@ -1,18 +1,18 @@
-// Assistant page for creating, sharing, and viewing responses to survey forms.
+﻿// Assistant page for creating, sharing, and viewing responses to survey forms.
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForms, qk } from "../../hooks/useQueries";
 import { useAuth } from "../../hooks/useAuth";
 import Layout from "../../components/layout/UILayout";
-import { FormBuilder } from "../../components/forms/FormBuilder";
-import { FormResponsesView } from "../../components/forms/FormResponsesView";
-import { formService } from "../../services/formService";
-import { Form } from "../../models/forms/Form";
+import { FormBuilder } from "../../features/forms/components/FormBuilder";
+import { FormResponsesView } from "../../features/forms/components/FormResponsesView";
+import { formService } from "../../features/forms/services/formService";
+import { Form } from "../../features/forms/models/Form";
 import { useToast } from "../../hooks/useToast";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { FormIcon, Plus, X, ArrowLeft, Info } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
-import { FormList } from "../../components/forms/FormList";
+import { FormList } from "../../features/forms/components/FormList";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
 
 type View = "list" | "edit" | "responses";

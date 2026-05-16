@@ -1,12 +1,12 @@
-// pages/assistant/CalendarPage.tsx
+﻿// pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { SessionCalendar } from "../../components/calendar/SessionCalendar";
+import { SessionCalendar } from "../../features/calendar/components/SessionCalendar";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { Calendar, Info } from "../../components/icons";
 import { sessionService } from "../../services/sessionService";
-import { subjectService } from "../../services/subjectService";
+import { subjectService } from "../../features/subjects/services/subjectService";
 import { SkeletonCalendarPage } from "../../components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {

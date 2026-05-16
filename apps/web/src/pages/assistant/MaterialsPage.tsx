@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
-import { AssistantMaterialList } from "../../components/materials/AssistantMaterialList";
+import { AssistantMaterialList } from "../../features/materials/components/AssistantMaterialList";
 import { SkeletonPageHeader, SkeletonMaterialList } from "../../components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";

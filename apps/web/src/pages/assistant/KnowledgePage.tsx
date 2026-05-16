@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";
 import { useMySubjects } from "../../hooks/subjects/useSubjectQueries";
-import { QuestionBankList } from "../../components/knowledge/theoretical/QuestionBankList";
-import { QuizList } from "../../components/knowledge/theoretical/QuizList";
-import { PracticalActivityList } from "../../components/knowledge/practical/PracticalActivityList";
+import { QuestionBankList } from "../../features/knowledge/components/theoretical/QuestionBankList";
+import { QuizList } from "../../features/knowledge/components/theoretical/QuizList";
+import { PracticalActivityList } from "../../features/knowledge/components/practical/PracticalActivityList";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical";
 

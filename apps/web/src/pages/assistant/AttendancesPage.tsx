@@ -1,4 +1,4 @@
-// Assistant page showing all attendance records for a subject with export.
+﻿// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAttendances, useSessions, useSubjectStudents, qk } from "../../hooks/useQueries";
@@ -15,7 +15,7 @@ import { attendanceService } from "../../services/attendanceService";
 import { usePdfExport } from "../../hooks/usePdfExport";
 import { useToast } from "../../hooks/useToast";
 import type { Attendance } from "../../models/attendance/Attendance";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Subject } from "../../shared/models/Subject";
 import { AttendanceTable } from "../../components/attendance/SessionAttendanceTable";
 import { CheckSquare, Pdf, Trash, Info } from "../../components/icons";
 import { SessionType } from "../../constants/SessionTypes";

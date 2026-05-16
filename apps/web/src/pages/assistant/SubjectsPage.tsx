@@ -1,27 +1,27 @@
-import { useState, useCallback } from "react";
+﻿import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useMySubjects, useSubjectStudents, useInactiveSubjects,
   useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent,
   qk,
 } from "../../hooks/useQueries";
-import { subjectService } from "../../services/subjectService";
+import { subjectService } from "../../features/subjects/services/subjectService";
 import Layout from "../../components/layout/UILayout";
 import { Toast } from "../../components/ui/feedback/Toast";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { useToast } from "../../hooks/useToast";
 import { useSubjectForm } from "../../hooks/useSubjectForm";
-import { SubjectForm } from "../../components/subjects/SubjectForm";
-import { SubjectListPanel } from "../../components/subjects/SubjectListPanel";
-import { StudentSubject } from "../../models/students/StudentSubject";
-import { Subject } from "../../models/subjects/Subject";
+import { SubjectForm } from "../../features/subjects/components/SubjectForm";
+import { SubjectListPanel } from "../../features/subjects/components/SubjectListPanel";
+import { StudentSubject } from "../../shared/models/StudentSubject";
+import { Subject } from "../../shared/models/Subject";
 import { Book, Info, Plus, X } from "../../components/icons";
 import { ConfirmDialog } from "../../components/ui/modals/ConfirmDialog";
 import { Button } from "../../components/ui/forms/Button";
 import { useAvailableStudents } from "../../hooks/subjects/useSubjectQueries";
 import { SkeletonSubjectCard } from "../../components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
-import { SubjectDetailPanel } from "../../components/subjects/SubjectDetailPanel";
+import { SubjectDetailPanel } from "../../features/subjects/components/SubjectDetailPanel";
 
 type PanelTab = "studenti" | "asistenti";
 type SubjectTab = "aktivni" | "neaktivni";

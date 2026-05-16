@@ -1,7 +1,7 @@
-// Domain utilities for computing attendance streaks, stats, and chart datasets.
+﻿// Domain utilities for computing attendance streaks, stats, and chart datasets.
 import type { MyAttendance } from "../models/attendance/Attendance";
 import { getPrimary, getCssVar } from "./theme";
-import type { Subject } from "../models/subjects/Subject";
+import type { Subject } from "../shared/models/Subject";
 
 export function getPrimaryColor(shade: number): string {
   return getPrimary(shade);

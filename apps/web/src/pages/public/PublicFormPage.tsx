@@ -1,12 +1,12 @@
-// Public survey form page accessible via a token link without authentication.
+﻿// Public survey form page accessible via a token link without authentication.
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Button } from "../../components/ui/forms/Button";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";
-import { Form } from "../../models/forms/Form";
-import { FormQuestion } from "../../models/forms/FormQuestion";
-import { formService } from "../../services/formService";
+import { Form } from "../../features/forms/models/Form";
+import { FormQuestion } from "../../features/forms/models/FormQuestion";
+import { formService } from "../../features/forms/services/formService";
 
 type Answers = Record<string, string | string[]>;
 

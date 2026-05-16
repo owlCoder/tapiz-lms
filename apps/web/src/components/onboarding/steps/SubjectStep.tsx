@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { subjectService } from "../../../services/subjectService";
+﻿import { useState } from "react";
+import { subjectService } from "../../../features/subjects/services/subjectService";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
 import { CheckCircle, Alert, ChevronRight } from "../../icons";
 

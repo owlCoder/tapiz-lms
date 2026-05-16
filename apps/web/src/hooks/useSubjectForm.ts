@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { subjectService } from "../services/subjectService";
-import { Subject } from "../models/subjects/Subject";
+﻿import { useState } from "react";
+import { subjectService } from "../features/subjects/services/subjectService";
+import { Subject } from "../shared/models/Subject";
 import { getCurrentAcademicYear } from "../utils/academicYear";
 
 const DEFAULT_YEAR = getCurrentAcademicYear();

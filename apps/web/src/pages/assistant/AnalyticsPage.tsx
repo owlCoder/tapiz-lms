@@ -1,4 +1,4 @@
-// Assistant analytics page — attendance charts and student details table.
+﻿// Assistant analytics page — attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
 import { resolveTotalStudents } from "../../utils/math";
 import Layout from "../../components/layout/UILayout";
@@ -6,7 +6,7 @@ import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { usePdfActions } from "../../hooks/usePdfActions";
 import { Button } from "../../components/ui/forms/Button";
-import { Subject } from "../../models/subjects/Subject";
+import { Subject } from "../../shared/models/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
 import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../components/icons";
 import { AnalyticsKpiRow } from "../../components/analytics/AnalyticsKpiRow";

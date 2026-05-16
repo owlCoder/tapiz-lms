@@ -1,11 +1,11 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { SubjectSelector } from "../../components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { EmptyState } from "../../components/shared/EmptyState";
 import { AbsencePanel } from "../../components/qr/AbsencePanel";
 import { UserMinus, Info } from "../../components/icons";
-import type { Subject } from "../../models/subjects/Subject";
+import type { Subject } from "../../shared/models/Subject";
 
 export default function AbsencesReportPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);

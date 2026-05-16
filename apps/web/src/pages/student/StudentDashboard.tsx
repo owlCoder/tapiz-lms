@@ -1,4 +1,4 @@
-// pages/student/StudentDashboard.tsx
+﻿// pages/student/StudentDashboard.tsx
 import { useState, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
 import {
@@ -11,7 +11,7 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { RadialProgress } from "../../components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { getCssVar } from "../../utils/theme";
-import { Subject } from "../../models/subjects/Subject";
+import { Subject } from "../../shared/models/Subject";
 import { useStudentMe, useMyAttendance, useStudentSessions } from "../../hooks/useQueries";
 import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../components/icons";
 import { TypeBadge } from "../../components/sessions/TypeBadge";
@@ -19,11 +19,11 @@ import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { SkeletonKpiCard } from "../../components/ui/skeleton/CardSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
-import { SelfEnrollmentPanel } from "../../components/subjects/SelfEnrollmentPanel";
-import { PostList } from "../../components/posts/PostList";
-import { StudentMaterialView } from "../../components/materials/StudentMaterialView";
-import { StudentQuizView } from "../../components/knowledge/theoretical/StudentQuizView";
-import { StudentPracticalView } from "../../components/knowledge/practical/StudentPracticalView";
+import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
+import { PostList } from "../../features/posts/components/PostList";
+import { StudentMaterialView } from "../../features/materials/components/StudentMaterialView";
+import { StudentQuizView } from "../../features/knowledge/components/theoretical/StudentQuizView";
+import { StudentPracticalView } from "../../features/knowledge/components/practical/StudentPracticalView";
 import type { MyAttendance } from "../../models/attendance/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);

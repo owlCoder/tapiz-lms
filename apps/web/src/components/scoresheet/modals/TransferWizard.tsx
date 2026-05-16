@@ -1,9 +1,9 @@
-// Step-by-step wizard for copying scores from one sheet into another.
+﻿// Step-by-step wizard for copying scores from one sheet into another.
 import { useState, useEffect } from "react";
 import { SheetFull } from "../../../models/sheet/SheetFull";
 import { SheetSummary } from "../../../models/sheet/SheetSummary";
 import { scoreSheetService } from "../../../services/scoreSheetService";
-import { subjectService } from "../../../services/subjectService";
+import { subjectService } from "../../../features/subjects/services/subjectService";
 import { X, Check, ArrowRight, Repeat } from "../../icons";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";

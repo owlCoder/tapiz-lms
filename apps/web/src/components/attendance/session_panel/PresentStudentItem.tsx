@@ -1,6 +1,6 @@
-// Row for a present student with a quick remove-attendance button.
+﻿// Row for a present student with a quick remove-attendance button.
 import { Attendance } from "../../../models/attendance/Attendance";
-import { Student } from "../../../models/students/Student";
+import { Student } from "../../../shared/models/Student";
 import { X } from "../../icons";
 import { Spinner } from "../../ui/feedback/Spinner";
 

@@ -1,4 +1,4 @@
-// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
+﻿// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -23,7 +23,7 @@ import { useDeleteSession, useSessions } from "../../hooks/sessions/useSessionQu
 import { Button } from "../../components/ui/forms/Button";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../hooks/usePdfExport";
-import { Subject } from "../../models/subjects/Subject";
+import { Subject } from "../../shared/models/Subject";
 import { SkeletonTable } from "../../components/ui/skeleton/TableSkeletons";
 
 const SESSIONS_PER_PAGE = 10;
