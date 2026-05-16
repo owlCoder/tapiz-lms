@@ -20,6 +20,7 @@ export interface IQuizRepository {
   isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
 
   countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
+  autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>>;
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;

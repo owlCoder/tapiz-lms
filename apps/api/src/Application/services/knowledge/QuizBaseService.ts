@@ -134,6 +134,8 @@ export class QuizBaseService {
 
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
+    await this.quizRepo.autoSubmitExpiredAttempts(quizId, studentId);
+
     const countResult = await this.quizRepo.countAttempts(quizId, studentId);
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
@@ -290,7 +292,7 @@ export class QuizBaseService {
       avgScore,
       maxPossible,
       distribution,
-      submissions:       submissionsResult.value,
+      submissions:       subs,
     });
   }
 

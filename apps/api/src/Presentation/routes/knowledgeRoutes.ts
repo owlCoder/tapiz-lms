@@ -125,7 +125,10 @@ export function createKnowledgeRouter(
     const assistantId = user.role === "assistant" ? user.sub : undefined;
     const result = await quizService.getQuizzes(subjectId, assistantId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    const quizzes = user.role === "student"
+      ? result.value.filter(q => q.status === "open" || q.status === "closed")
+      : result.value;
+    return c.json(quizzes);
   });
 
   // GET /knowledge/quizzes/:quizId

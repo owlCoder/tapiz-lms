@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count } from "drizzle-orm";
+import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   quizzes, quizQuestions, quizAttempts, attemptAnswers,
@@ -21,8 +21,7 @@ import { Ok, Err, type Result } from "../../../core/Result";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
-  if (!opensAt) return "draft";
-  if (now < opensAt) return "draft";
+  if (opensAt && now < opensAt) return "draft";
   if (closesAt && now > closesAt) return "closed";
   return "open";
 }
@@ -83,10 +82,13 @@ export class QuizRepository implements IQuizRepository {
       if (!rows[0]) return Ok(null);
       const q = rows[0];
 
-      const [{ questionCount }] = await this.db
-        .select({ questionCount: count(quizQuestions.id) })
+      const questionRows = await this.db
+        .select({ question_id: quizQuestions.question_id })
         .from(quizQuestions)
-        .where(eq(quizQuestions.quiz_id, id));
+        .where(eq(quizQuestions.quiz_id, id))
+        .orderBy(asc(quizQuestions.position));
+
+      const questionIds = questionRows.map(r => r.question_id);
 
       return Ok({
         id:               q.id,
@@ -100,7 +102,8 @@ export class QuizRepository implements IQuizRepository {
         shuffleOptions:   q.shuffleOptions,
         showResultsAfter: q.showResultsAfter as "submission" | "closing",
         scoreColumnId:    q.scoreColumnId,
-        questionCount,
+        questionCount:    questionIds.length,
+        questionIds,
         status:           getQuizStatus(q.opensAt, q.closesAt),
         createdAt:        q.createdAt,
         updatedAt:        q.updatedAt,
@@ -210,10 +213,45 @@ export class QuizRepository implements IQuizRepository {
       const [{ total }] = await this.db
         .select({ total: count() })
         .from(quizAttempts)
-        .where(and(eq(quizAttempts.quiz_id, quizId), eq(quizAttempts.student_id, studentId)));
+        .where(and(
+          eq(quizAttempts.quiz_id, quizId),
+          eq(quizAttempts.student_id, studentId),
+          isNotNull(quizAttempts.submittedAt),
+        ));
       return Ok(total);
     } catch {
       return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
+    try {
+      const now = new Date();
+      const unsubmitted = await this.db
+        .select()
+        .from(quizAttempts)
+        .where(and(
+          eq(quizAttempts.quiz_id, quizId),
+          eq(quizAttempts.student_id, studentId),
+          isNull(quizAttempts.submittedAt),
+        ));
+
+      for (const attempt of unsubmitted) {
+        const order = (attempt.questionOrder as number[]) ?? [];
+        const allQ = await this.db
+          .select({ id: questions.id, points: questions.points })
+          .from(questions)
+          .where(inArray(questions.id, order.length > 0 ? order : [-1]));
+
+        const maxScore = allQ.reduce((s, q) => s + q.points, 0);
+        await this.db
+          .update(quizAttempts)
+          .set({ submittedAt: now, score: 0, maxScore })
+          .where(eq(quizAttempts.id, attempt.id));
+      }
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
