@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 import * as Icon from "../../icons";
 import type { SubmissionDto } from "../../../models/knowledge/PracticalActivity";
 
@@ -65,7 +65,16 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
 
   const [gradingId, setGradingId] = useState<number | null>(null);
 
-  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (isLoading) return (
+    <div className="space-y-6 animate-pulse">
+      <div className="space-y-2">
+        <div className="flex items-center gap-2"><Skeleton className="h-4 w-48" /><Skeleton className="h-4 w-20" /></div>
+        <Skeleton className="h-3 w-64" />
+      </div>
+      <div className="space-y-1">{[0, 1].map(i => <div key={i} className="px-3 py-2" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}><Skeleton className="h-4 w-40" /></div>)}</div>
+      <div className="space-y-2">{[0, 1, 2].map(i => <div key={i} className="px-4 py-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}><Skeleton className="h-4 w-full" /></div>)}</div>
+    </div>
+  );
   if (!activity) return null;
 
   return (
@@ -140,7 +149,16 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
           Predaje studenata ({submissions.length})
         </p>
         {subsLoading ? (
-          <div className="py-4 flex justify-center"><Spinner /></div>
+          <div className="space-y-2 animate-pulse">
+            {[0, 1, 2].map(i => (
+              <div key={i} className="px-4 py-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+                <div className="flex items-center justify-between">
+                  <div className="space-y-1.5"><Skeleton className="h-4 w-36" /><Skeleton className="h-3 w-20" /></div>
+                  <Skeleton className="h-6 w-14" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : submissions.length === 0 ? (
           <p className="text-xs py-4 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
             Nema predaja.

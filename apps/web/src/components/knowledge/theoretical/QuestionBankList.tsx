@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 import * as Icon from "../../icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
 
@@ -39,7 +39,23 @@ export function QuestionBankList({ subjectId }: Props) {
     },
   });
 
-  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (isLoading) return (
+    <div className="space-y-4 animate-pulse">
+      <div className="flex items-center justify-between">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-9 w-28" />
+      </div>
+      {[0, 1, 2].map(i => (
+        <div key={i} className="flex items-center justify-between px-4 py-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+          <div className="space-y-1.5">
+            <Skeleton className="h-4 w-40" />
+            <Skeleton className="h-3 w-20" />
+          </div>
+          <div className="flex gap-1.5"><Skeleton className="h-6 w-6" /><Skeleton className="h-6 w-6" /></div>
+        </div>
+      ))}
+    </div>
+  );
 
   if (selectedBankId) {
     const bank = banks.find(b => b.id === selectedBankId);

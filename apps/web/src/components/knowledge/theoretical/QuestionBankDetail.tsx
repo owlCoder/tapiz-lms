@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 import * as Icon from "../../icons";
 import type { QuestionDetailDto } from "../../../models/knowledge/QuestionBank";
 
@@ -104,7 +104,23 @@ export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
     setEditingQuestion(null);
   };
 
-  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (isLoading) return (
+    <div className="space-y-4 animate-pulse">
+      <div className="flex items-center justify-between">
+        <div className="space-y-1.5"><Skeleton className="h-4 w-40" /><Skeleton className="h-3 w-20" /></div>
+        <Skeleton className="h-9 w-32" />
+      </div>
+      {[0, 1, 2].map(i => (
+        <div key={i} className="px-4 py-3 space-y-2" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+          <div className="flex justify-between gap-3">
+            <div className="flex-1 space-y-2"><Skeleton className="h-3 w-32" /><Skeleton className="h-4 w-full" /></div>
+            <div className="flex gap-1.5 shrink-0"><Skeleton className="h-6 w-6" /><Skeleton className="h-6 w-6" /></div>
+          </div>
+          <div className="space-y-1 pl-2">{[0, 1, 2].map(j => <div key={j} className="flex items-center gap-2"><Skeleton className="w-3 h-3 rounded-full" /><Skeleton className="h-3 w-36" /></div>)}</div>
+        </div>
+      ))}
+    </div>
+  );
   if (!bank) return null;
 
   const questions = bank.questions ?? [];

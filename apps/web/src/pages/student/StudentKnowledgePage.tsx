@@ -84,7 +84,7 @@ export default function StudentKnowledgePage() {
 
             {selectedId && (
               <div className="flex flex-col gap-4">
-                <div className="flex gap-1 border-b" style={{ borderColor: "var(--color-border-hi)" }}>
+                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit">
                   {([
                     { id: "quizzes" as Tab, label: "Teorijska provera", icon: <Icon.CheckSquare size={14} /> },
                     { id: "practical" as Tab, label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
@@ -95,12 +95,11 @@ export default function StudentKnowledgePage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className="flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold transition-colors"
+                        className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
+                          active ? "bg-white shadow-sm" : "hover:text-gray-700"
+                        }`}
                         style={{
-                          color: active ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                          borderBottom: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                          marginBottom: -1,
-                          background: "transparent",
+                          color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
                         }}
                       >
                         {tab.icon}

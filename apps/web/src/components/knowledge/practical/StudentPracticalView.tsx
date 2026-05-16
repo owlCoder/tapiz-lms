@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../hooks/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Skeleton } from "../../ui/skeleton/Skeleton";
 import * as Icon from "../../icons";
 import type { PracticalActivitySummaryDto } from "../../../models/knowledge/PracticalActivity";
 
@@ -37,7 +37,21 @@ export function StudentPracticalView({ subjectId }: Props) {
 
   const [openId, setOpenId] = useState<number | null>(null);
 
-  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (isLoading) return (
+    <div className="space-y-3 animate-pulse">
+      {[0, 1, 2].map(i => (
+        <div key={i} className="px-4 py-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1 space-y-2">
+              <div className="flex items-center gap-2"><Skeleton className="h-4 w-40" /><Skeleton className="h-4 w-20" /></div>
+              <Skeleton className="h-3 w-64" />
+            </div>
+            <Skeleton className="h-6 w-16 shrink-0" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   if (activities.length === 0) {
     return (
@@ -131,8 +145,12 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
 
   if (actLoading || subLoading) {
     return (
-      <div className="flex justify-center py-4" style={{ background: "var(--color-ink-400)", borderBottom: "1px solid var(--color-border-hi)", borderLeft: "1px solid var(--color-border-hi)", borderRight: "1px solid var(--color-border-hi)" }}>
-        <Spinner />
+      <div
+        className="px-4 py-4 space-y-3 animate-pulse"
+        style={{ background: "var(--color-ink-400)", borderBottom: "1px solid var(--color-border-hi)", borderLeft: "1px solid var(--color-border-hi)", borderRight: "1px solid var(--color-border-hi)" }}
+      >
+        <Skeleton className="h-3 w-48" />
+        <Skeleton className="h-8 w-full" />
       </div>
     );
   }

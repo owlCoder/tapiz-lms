@@ -92,8 +92,7 @@ export default function KnowledgePage() {
 
             {selectedId && (
               <div className="flex flex-col gap-4">
-                {/* Inner tabs */}
-                <div className="flex gap-1 border-b" style={{ borderColor: "var(--color-border-hi)" }}>
+                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-full sm:w-fit">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (
@@ -101,12 +100,11 @@ export default function KnowledgePage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className="flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold transition-colors"
+                        className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
+                          active ? "bg-white shadow-sm" : "hover:text-gray-700"
+                        }`}
                         style={{
-                          color: active ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                          borderBottom: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                          marginBottom: -1,
-                          background: "transparent",
+                          color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
                         }}
                       >
                         {tab.icon}
@@ -116,7 +114,7 @@ export default function KnowledgePage() {
                   })}
                 </div>
 
-                <div className="pt-2">
+                <div>
                   {activeTab === "banks"    && <QuestionBankList subjectId={selectedId} />}
                   {activeTab === "quizzes"  && <QuizList subjectId={selectedId} />}
                   {activeTab === "practical" && <PracticalActivityList subjectId={selectedId} />}
