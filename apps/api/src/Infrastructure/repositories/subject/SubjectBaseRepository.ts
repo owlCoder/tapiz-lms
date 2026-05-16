@@ -115,13 +115,15 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     try {
-      const owned = await this.db.select({ subject: subjects })
-        .from(subjects)
-        .where(and(eq(subjects.isActive, false), eq(subjects.assistant_id, assistantId)));
-      const coOwned = await this.db.select({ subject: subjects })
-        .from(subjects)
-        .innerJoin(subjectAssistants, and(eq(subjectAssistants.subject_id, subjects.id), eq(subjectAssistants.assistant_id, assistantId)))
-        .where(eq(subjects.isActive, false));
+      const [owned, coOwned] = await Promise.all([
+        this.db.select({ subject: subjects })
+          .from(subjects)
+          .where(and(eq(subjects.isActive, false), eq(subjects.assistant_id, assistantId))),
+        this.db.select({ subject: subjects })
+          .from(subjects)
+          .innerJoin(subjectAssistants, and(eq(subjectAssistants.subject_id, subjects.id), eq(subjectAssistants.assistant_id, assistantId)))
+          .where(eq(subjects.isActive, false)),
+      ]);
       const seen = new Set<number>();
       const results: Subject[] = [];
       for (const { subject } of [...owned, ...coOwned]) {

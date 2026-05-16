@@ -2,7 +2,7 @@ import { ISessionBaseService } from "../../Domain/services/session/ISessionBaseS
 import { Result } from "../../core/Result";
 import { Session } from "../../Domain/models/Session";
 import { QRGenerateResult } from "../../Domain/dto/common/QRGenerateResult";
-import { ISessionService } from "../../Domain/services/facades/ISesssionService";
+import { ISessionService } from "../../Domain/services/facades/ISessionService";
 import { SessionType } from "../../types";
 
 export class SessionServiceFacade implements ISessionService {

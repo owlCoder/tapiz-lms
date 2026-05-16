@@ -13,7 +13,7 @@ export { AssistantRepository }             from "../../Infrastructure/repositori
 export { NotificationBaseRepository }      from "../../Infrastructure/repositories/notification/NotificationBaseRepository";
 export { SessionBaseRepository as SessionRepository } from "../../Infrastructure/repositories/session/SessionBaseRepository";
 export { StudentBaseRepository }           from "../../Infrastructure/repositories/student/StudentBaseRepository";
-export { SubjectAssistantBaseRepository }  from "../../Infrastructure/repositories/subject_assistant/SubjectAssistantBaseRepository";
+export { SubjectAssistantBaseRepository }  from "../../Infrastructure/repositories/subject/SubjectAssistantBaseRepository";
 export { SheetVersionBaseRepository }      from "../../Infrastructure/repositories/SheetVersionBaseRepository";
 export { AttendanceBaseRepository }        from "../../Infrastructure/repositories/attendance/AttendanceBaseRepository";
 export { AttendanceStatisticsRepository }  from "../../Infrastructure/repositories/attendance/AttendanceStatisticsRepository";

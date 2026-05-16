@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intQuery } from "../middleware/params";
-import { ISessionService } from "../../Domain/services/facades/ISesssionService";
+import { ISessionService } from "../../Domain/services/facades/ISessionService";
 import { SessionType } from "../../types";
 
 const VALID_SESSION_TYPES: SessionType[] = [
