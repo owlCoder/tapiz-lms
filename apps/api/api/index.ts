@@ -4,9 +4,7 @@ import type { IncomingMessage, ServerResponse } from "http";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { db, pool } from "../src/Infrastructure/db/index";
-import { buildContainer } from "../src/Infrastructure/di/container";
-import { errorHandler } from "../src/Presentation/middleware/errorHandler";
-import { docsHtml } from "../src/core/docs";
+import { registerRoutes } from "../src/app";
 import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
 
 export const config = { runtime: "nodejs" };
@@ -14,33 +12,7 @@ export const config = { runtime: "nodejs" };
 const app = new Hono();
 app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
 
-let routersInitialized = false;
-
-function ensureRouters(): void {
-  if (routersInitialized) return;
-  const routers = buildContainer(db);
-  app.route("/api/auth",          routers.auth);
-  app.route("/api/sessions",      routers.session);
-  app.route("/api/attendance",    routers.attendance);
-  app.route("/api/students",      routers.student);
-  app.route("/api/subjects",      routers.subject);
-  app.route("/api/notifications", routers.notification);
-  app.route("/api/reports",       routers.report);
-  app.route("/api/assistants",    routers.assistant);
-  app.route("/api/score-sheets",  routers.scoreSheet);
-  app.route("/api/forms",         routers.form);
-  app.route("/api/posts",         routers.post);
-  app.route("/api/materials",     routers.material);
-  app.route("/api/versions",      routers.versionHistory);
-  app.route("/api/health",        routers.health);
-  app.route("/api/maintenance",   routers.maintenance);
-  app.get("/",         (c) => c.html(docsHtml));
-  app.get("/api/docs", (c) => c.html(docsHtml));
-  app.onError(errorHandler);
-  routersInitialized = true;
-}
-
-ensureRouters();
+registerRoutes(app, db);
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return bridge(req, res);
