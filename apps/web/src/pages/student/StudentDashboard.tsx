@@ -14,7 +14,8 @@ import { Subject } from "../../shared/models/Subject";
 import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
 import { useStudentSessions } from "../../features/attendance/hooks/useSessionQueries";
 import { useStudentMe } from "../../features/students/hooks/useStudentQueries";
-import { Alert, Check, User, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
+import { useEnrolledSubjects } from "../../features/subjects/hooks/useSubjectQueries";
+import { Alert, Check, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
 import { TypeBadge } from "../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -217,6 +218,7 @@ export default function StudentDashboard() {
   const { data: profile } = useStudentMe();
   const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
   const { data: allSessions = [] } = useStudentSessions(subjectId);
+  const { data: enrolledSubjects = [] } = useEnrolledSubjects();
 
   const allAttendances = attendanceData?.attendances ?? [];
 
@@ -249,6 +251,13 @@ export default function StudentDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700],
   );
+
+  const overallAttendancePct = useMemo(() => {
+    const totalAttended = perTypeDataList.reduce((s, d) => s + d.attended, 0);
+    const totalSessions = perTypeDataList.reduce((s, d) => s + d.totalSessions, 0);
+    if (totalSessions === 0) return null;
+    return Math.round((totalAttended / totalSessions) * 100);
+  }, [perTypeDataList]);
 
   // Reset active tab when subject changes, or auto-select first available
   const resolvedTab = useMemo(() => {
@@ -317,15 +326,18 @@ export default function StudentDashboard() {
           <div className="border border-border bg-ink-200 self-end flex">
             <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
               <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">UPIS NA PREDMETE</div>
-              <div className="font-display font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
-                <User size={20} />
+              <div className="font-mono font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
+                {enrolledSubjects.length}
               </div>
             </div>
             <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
-              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">VREME</div>
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">PRISUSTVO</div>
               <div className="font-mono font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
-                {pad(now.getHours())}:{pad(now.getMinutes())}
+                {overallAttendancePct !== null ? `${overallAttendancePct}%` : "—"}
               </div>
+              {subjectId && (
+                <div className="font-mono text-[9px] text-txt-4 mt-0.5">za izabrani predmet</div>
+              )}
             </div>
           </div>
         </section>
