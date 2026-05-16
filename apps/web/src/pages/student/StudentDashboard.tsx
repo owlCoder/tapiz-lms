@@ -7,7 +7,6 @@ import {
 } from "chart.js";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { RadialProgress } from "../../features/attendance/components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import { getCssVar } from "../../utils/theme";
@@ -64,10 +63,10 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
   );
 
   const statCards = [
-    { label: "Stopa prisustva", value: `${pct}%`,  sub: `${attended}/${totalSessions} termina`, color: "text-primary-400" },
-    { label: "Prisutan",        value: attended,    sub: "termina",                              color: "text-good" },
-    { label: "Izostao",         value: missing,     sub: "termina",                              color: "text-warn" },
-    { label: "Streak",          value: streak,      sub: "uzastopnih",                           color: "text-signal-400" },
+    { label: "STOPA PRISUSTVA", value: `${pct}%`,  sub: `${attended}/${totalSessions} termina`, color: "text-primary-400" },
+    { label: "PRISUTAN",        value: attended,    sub: "termina",                              color: "text-good" },
+    { label: "IZOSTAO",         value: missing,     sub: "termina",                              color: "text-warn" },
+    { label: "STREAK",          value: streak,      sub: "uzastopnih",                           color: "text-signal-400" },
   ];
 
   const ThresholdBadge = () => meetsRequirement ? (
@@ -91,7 +90,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
             style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
-            <p className="font-mono text-[10px] mt-1.5 uppercase tracking-widest text-txt-3">{k.label}</p>
+            <p className="font-mono text-[10px] mt-1.5 tracking-widest text-txt-3">{k.label}</p>
             <p className="text-xs mt-0.5 text-txt-4">{k.sub}</p>
           </div>
         ))}
@@ -105,7 +104,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
           style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
         >
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prisustvo</span>
+            <span className="font-mono text-[10px] tracking-widest text-txt-3">PRISUSTVO</span>
             <ThresholdBadge />
           </div>
           <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
@@ -144,7 +143,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
           style={{ animation: "var(--animate-fade-in)", animationDelay: "100ms" }}
         >
           <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prisutan / Izostao</span>
+            <span className="font-mono text-[10px] tracking-widest text-txt-3">PRISUTAN / IZOSTAO</span>
           </div>
           <div className="flex-1 p-4 flex flex-col items-center justify-center">
             <div className="w-40 h-40 sm:w-44 sm:h-44">
@@ -173,7 +172,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
         style={{ animation: "var(--animate-fade-in-up)", animationDelay: "140ms" }}
       >
         <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Evidentirani termini</span>
+          <span className="font-mono text-[10px] tracking-widest text-txt-3">EVIDENTIRANI TERMINI</span>
           {attended > 0 && (
             <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
               {attended}
@@ -265,190 +264,251 @@ export default function StudentDashboard() {
     setActiveTab(null);
   };
 
-  const dateStr = now.toLocaleDateString("sr-Latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  function pad(n: number) { return String(n).padStart(2, "0"); }
+  const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
+  function greeting(h: number) {
+    if (h >= 6 && h < 12) return "Dobro jutro";
+    if (h >= 12 && h < 20) return "Dobar dan";
+    return "Dobro veče";
+  }
+  const dayName = DAY_SR[now.getDay()];
+  const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+
+  function SectionBlock({ icon, title, children, delay = 0 }: {
+    icon: React.ReactNode; title: string; children: React.ReactNode; delay?: number;
+  }) {
+    return (
+      <div
+        className="border border-border bg-ink-200"
+        style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${delay}ms` }}
+      >
+        <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
+          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+            {icon}
+          </div>
+          <span className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium">{title}</span>
+        </div>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <Layout wide>
-      <div className="space-y-5">
-        <PageHeader
-          icon={<User size={18} className="text-primary-400 mt-1" />}
-          title={profile ? `Dobrodošli, ${profile.firstName}` : "Moj pregled"}
-          subtitle={"Danas je " + dateStr}
-          className="flex-row! justify-between! items-start!"
-        />
+      <div className="flex flex-col gap-0">
 
-        <SelfEnrollmentPanel />
-
-        {/* Subject picker */}
-        <div className="border border-border bg-ink-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
-          <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-            <Book size={13} className="text-primary-400 shrink-0" />
-            <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Predmet</span>
-          </div>
-          <div className="px-4 py-3">
-            <SubjectSelector
-              value={subjectId}
-              onChange={handleSubjectChange}
-              onSubjectChange={setSelectedSubject}
-              role="student"
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        {/* Loading skeleton */}
-        {loading && (
-          <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
-            {/* Tab bar skeleton */}
-            <div className="border border-border bg-ink-200 px-4 py-2.5 flex gap-2">
-              <Skeleton className="h-7 w-28" />
-              <Skeleton className="h-7 w-28" />
-              <Skeleton className="h-7 w-28" />
+        {/* Hero — identičan kao assistant dashboard */}
+        <section className="grid gap-7 pb-7 pt-2 border-b border-border grid-cols-1 lg:grid-cols-2">
+          <div>
+            <div className="font-mono text-[10.5px] tracking-[.18em] text-txt-3 flex items-center gap-3 mb-3.5">
+              <span className="w-2 h-2 bg-signal-400 tz-pulse shrink-0" />
+              <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
             </div>
-            {/* KPI row skeleton */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 60} />)}
+            <h1 className="font-display font-semibold leading-[1.02] tracking-tight"
+              style={{ fontSize: "clamp(32px, 5vw, 56px)" }}>
+              {greeting(now.getHours())},{" "}
+              <span className="text-primary-300 relative inline-block px-0.5 isolate">
+                {profile?.firstName ?? "studente"}
+                <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
+              </span>
+              <span className="text-signal-400">.</span>
+            </h1>
+          </div>
+          <div className="border border-border bg-ink-200 self-end flex">
+            <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">UPIS NA PREDMETE</div>
+              <div className="font-display font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
+                <User size={20} />
+              </div>
             </div>
-            {/* 2-col skeleton */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="border border-border bg-ink-200 flex flex-col sm:flex-row gap-6 items-center py-8 px-6">
-                <Skeleton className="h-28 w-28 rounded-full shrink-0" />
-                <div className="flex-1 space-y-2 w-full">
-                  <Skeleton className="h-3 w-3/4" />
-                  <Skeleton className="h-2 w-full" />
-                  <Skeleton className="h-2 w-1/2" />
+            <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">VREME</div>
+              <div className="font-mono font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
+                {pad(now.getHours())}:{pad(now.getMinutes())}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="py-7 flex flex-col gap-7">
+
+          {/* 00 · Upis na predmete */}
+          <section>
+            <div className="flex items-baseline gap-3 mb-3 px-0.5">
+              <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">00</span>
+              <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">UPIS NA PREDMETE</span>
+            </div>
+            <SelfEnrollmentPanel />
+          </section>
+
+          {/* 01 · Predmet */}
+          <section>
+            <div className="flex items-baseline gap-3 mb-3 px-0.5">
+              <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">01</span>
+              <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PREDMET</span>
+            </div>
+            <SectionBlock icon={<Book size={16} />} title="IZBOR PREDMETA">
+              <div className="px-4.5 py-3.5">
+                <SubjectSelector
+                  value={subjectId}
+                  onChange={handleSubjectChange}
+                  onSubjectChange={setSelectedSubject}
+                  role="student"
+                  className="w-full"
+                />
+              </div>
+            </SectionBlock>
+          </section>
+
+          {/* Loading skeleton */}
+          {loading && (
+            <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+              <div className="border border-border bg-ink-200 px-4 py-2.5 flex gap-2">
+                <Skeleton className="h-7 w-28" />
+                <Skeleton className="h-7 w-28" />
+                <Skeleton className="h-7 w-28" />
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[0, 1, 2, 3].map(i => <SkeletonKpiCard key={i} delay={i * 60} />)}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="border border-border bg-ink-200 flex flex-col sm:flex-row gap-6 items-center py-8 px-6">
+                  <Skeleton className="h-28 w-28 rounded-full shrink-0" />
+                  <div className="flex-1 space-y-2 w-full">
+                    <Skeleton className="h-3 w-3/4" />
+                    <Skeleton className="h-2 w-full" />
+                    <Skeleton className="h-2 w-1/2" />
+                  </div>
+                </div>
+                <div className="border border-border bg-ink-200 p-5 flex items-center justify-center">
+                  <Skeleton className="h-36 w-36 rounded-full" />
                 </div>
               </div>
-              <div className="border border-border bg-ink-200 p-5 flex items-center justify-center">
-                <Skeleton className="h-36 w-36 rounded-full" />
+            </div>
+          )}
+
+          {/* 02 · Objave */}
+          {subjectId && (
+            <section>
+              <div className="flex items-baseline gap-3 mb-3 px-0.5">
+                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">02</span>
+                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">OBJAVE</span>
               </div>
-            </div>
-          </div>
-        )}
+              <SectionBlock icon={<Clipboard size={16} />} title="OBJAVE" delay={80}>
+                <div className="p-4.5">
+                  <PostList subjectId={subjectId} isAssistant={false} />
+                </div>
+              </SectionBlock>
+            </section>
+          )}
 
-        {/* Objave */}
-        {subjectId && (
-          <div
-            className="border border-border bg-ink-200"
-            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}
-          >
-            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-              <Clipboard size={13} className="text-primary-400 shrink-0" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Objave</span>
-            </div>
-            <div className="p-4">
-              <PostList subjectId={subjectId} isAssistant={false} />
-            </div>
-          </div>
-        )}
-
-        {/* Materijali */}
-        {subjectId && (
-          <div
-            className="border border-border bg-ink-200"
-            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
-          >
-            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-              <Layers size={13} className="text-primary-400 shrink-0" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Materijali</span>
-            </div>
-            <div className="p-4">
-              <StudentMaterialView subjectId={subjectId} />
-            </div>
-          </div>
-        )}
-
-        {/* Provera znanja */}
-        {subjectId && (
-          <div
-            className="border border-border bg-ink-200"
-            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "110ms" }}
-          >
-            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-              <CheckSquare size={13} className="text-primary-400 shrink-0" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Kvizovi</span>
-            </div>
-            <div className="p-4">
-              <StudentQuizView subjectId={subjectId} />
-            </div>
-          </div>
-        )}
-
-        {/* Prakticne aktivnosti */}
-        {subjectId && (
-          <div
-            className="border border-border bg-ink-200"
-            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "120ms" }}
-          >
-            <div className="border-b border-border px-4 py-2.5 flex items-center gap-2">
-              <FileUpload size={13} className="text-primary-400 shrink-0" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-txt-3">Prakticne aktivnosti</span>
-            </div>
-            <div className="p-4">
-              <StudentPracticalView subjectId={subjectId} />
-            </div>
-          </div>
-        )}
-
-        {/* Tabs + panel */}
-        {!loading && subjectId && (
-          <>
-            {perTypeDataList.length === 0 ? (
-              <div className="border border-border bg-ink-200 px-4 py-8 text-center">
-                <p className="font-mono text-[11px] text-txt-4 uppercase tracking-widest">
-                  Nema termina za ovaj predmet.
-                </p>
+          {/* 03 · Materijali */}
+          {subjectId && (
+            <section>
+              <div className="flex items-baseline gap-3 mb-3 px-0.5">
+                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">03</span>
+                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">MATERIJALI</span>
               </div>
-            ) : (
-              <div
-                className="border border-border bg-ink-200"
-                style={{ animation: "var(--animate-fade-in-up)", animationDelay: "130ms" }}
-              >
-                {/* Tab bar — 2-col grid on mobile, single row on sm+ */}
-                <div className="border-b border-border grid grid-cols-2 sm:flex">
-                  {perTypeDataList.map((d, i) => {
-                    const isActive = d.type === resolvedTab;
-                    const hasWarning = !d.meetsRequirement;
-                    const isOddLast = perTypeDataList.length % 2 !== 0 && i === perTypeDataList.length - 1;
-                    return (
-                      <button
-                        key={d.type}
-                        onClick={() => setActiveTab(d.type)}
-                        className={`
-                          flex items-center gap-2 px-3 py-3 font-mono text-[11px] tracking-wide
-                          border-b-2 transition-colors sm:shrink-0 sm:whitespace-nowrap
-                          ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
-                          ${isActive
-                            ? "border-primary-400 text-txt-1 bg-ink-300"
-                            : "border-transparent text-txt-3 hover:text-txt-2 hover:bg-ink-300"
+              <SectionBlock icon={<Layers size={16} />} title="MATERIJALI" delay={100}>
+                <div className="p-4.5">
+                  <StudentMaterialView subjectId={subjectId} />
+                </div>
+              </SectionBlock>
+            </section>
+          )}
+
+          {/* 04 · Kvizovi */}
+          {subjectId && (
+            <section>
+              <div className="flex items-baseline gap-3 mb-3 px-0.5">
+                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">04</span>
+                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">KVIZOVI</span>
+              </div>
+              <SectionBlock icon={<CheckSquare size={16} />} title="KVIZOVI" delay={110}>
+                <div className="p-4.5">
+                  <StudentQuizView subjectId={subjectId} />
+                </div>
+              </SectionBlock>
+            </section>
+          )}
+
+          {/* 05 · Praktične aktivnosti */}
+          {subjectId && (
+            <section>
+              <div className="flex items-baseline gap-3 mb-3 px-0.5">
+                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">05</span>
+                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PRAKTIČNE AKTIVNOSTI</span>
+              </div>
+              <SectionBlock icon={<FileUpload size={16} />} title="PRAKTIČNE AKTIVNOSTI" delay={120}>
+                <div className="p-4.5">
+                  <StudentPracticalView subjectId={subjectId} />
+                </div>
+              </SectionBlock>
+            </section>
+          )}
+
+          {/* 06 · Prisustvo po tipu nastave */}
+          {!loading && subjectId && (
+            <section>
+              <div className="flex items-baseline gap-3 mb-3 px-0.5">
+                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">06</span>
+                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PRISUSTVO PO TIPU NASTAVE</span>
+              </div>
+              {perTypeDataList.length === 0 ? (
+                <div className="border border-border bg-ink-200 px-4 py-8 text-center">
+                  <p className="font-mono text-[11px] text-txt-4 tracking-widest">
+                    Nema termina za ovaj predmet.
+                  </p>
+                </div>
+              ) : (
+                <div
+                  className="border border-border bg-ink-200"
+                  style={{ animation: "var(--animate-fade-in-up)", animationDelay: "130ms" }}
+                >
+                  <div className="border-b border-border grid grid-cols-2 sm:flex">
+                    {perTypeDataList.map((d, i) => {
+                      const isActive = d.type === resolvedTab;
+                      const hasWarning = !d.meetsRequirement;
+                      const isOddLast = perTypeDataList.length % 2 !== 0 && i === perTypeDataList.length - 1;
+                      return (
+                        <button
+                          key={d.type}
+                          onClick={() => setActiveTab(d.type)}
+                          className={`
+                            flex items-center gap-2 px-3 py-3 font-mono text-[11px] tracking-wide
+                            border-b-2 transition-colors sm:shrink-0 sm:whitespace-nowrap
+                            ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
+                            ${isActive
+                              ? "border-primary-400 text-txt-1 bg-ink-300"
+                              : "border-transparent text-txt-3 hover:text-txt-2 hover:bg-ink-300"
+                            }
+                          `}
+                        >
+                          <TypeBadge type={d.type} />
+                          <span className="text-txt-4 font-mono text-[10px] ml-auto shrink-0">{d.attended}/{d.totalSessions}</span>
+                          {hasWarning
+                            ? <Alert size={11} className="text-warn shrink-0" />
+                            : <Check size={11} className="text-good shrink-0" />
                           }
-                        `}
-                      >
-                        <TypeBadge type={d.type} />
-                        <span className="text-txt-4 font-mono text-[10px] ml-auto shrink-0">{d.attended}/{d.totalSessions}</span>
-                        {hasWarning
-                          ? <Alert size={11} className="text-warn shrink-0" />
-                          : <Check size={11} className="text-good shrink-0" />
-                        }
-                      </button>
-                    );
-                  })}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="px-4.5 pb-4.5">
+                    {activeData && (
+                      <SessionTypePanel
+                        key={activeData.type}
+                        data={activeData}
+                        absenceThreshold={absenceThreshold}
+                      />
+                    )}
+                  </div>
                 </div>
+              )}
+            </section>
+          )}
 
-                {/* Active tab panel */}
-                <div className="px-4 pb-4">
-                  {activeData && (
-                    <SessionTypePanel
-                      key={activeData.type}
-                      data={activeData}
-                      absenceThreshold={absenceThreshold}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-          </>
-        )}
+        </div>
       </div>
     </Layout>
   );

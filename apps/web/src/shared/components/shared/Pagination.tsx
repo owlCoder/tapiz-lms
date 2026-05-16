@@ -27,46 +27,44 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
   const to = pageSize && totalItems ? Math.min(page * pageSize, totalItems) : null;
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 pt-4 border-t border-gray-100">
-      {/* Item range indicator */}
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-border">
       {totalItems != null && from != null && to != null ? (
-        <span className="text-xs text-gray-500 order-2 sm:order-1">
-          Prikazano <span className="font-medium text-gray-700">{from}–{to}</span> od{" "}
-          <span className="font-medium text-gray-700">{totalItems}</span>
+        <span className="font-mono text-[10px] text-txt-4 order-2 sm:order-1">
+          Prikazano <span className="text-txt-2">{from}–{to}</span> od{" "}
+          <span className="text-txt-2">{totalItems}</span>
         </span>
       ) : (
-        <span className="text-xs text-gray-500 order-2 sm:order-1">
-          Strana <span className="font-medium text-gray-700">{page}</span> od{" "}
-          <span className="font-medium text-gray-700">{totalPages}</span>
+        <span className="font-mono text-[10px] text-txt-4 order-2 sm:order-1">
+          Strana <span className="text-txt-2">{page}</span> od{" "}
+          <span className="text-txt-2">{totalPages}</span>
         </span>
       )}
 
-      {/* Pagination buttons */}
       <div className="flex items-center gap-1 order-1 sm:order-2">
         <button
           onClick={() => onChange(Math.max(1, page - 1))}
           disabled={page === 1}
           title="Prethodna strana"
-          className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
+          className="flex items-center gap-1 px-2.5 py-1.5 font-mono text-[10px] text-txt-3 border border-border hover:text-txt-1 hover:border-border-hi disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
-          <Icon.ChevronLeft size={14} />
+          <Icon.ChevronLeft size={12} />
           <span className="hidden sm:inline">Prethodna</span>
         </button>
 
         <div className="flex items-center gap-1">
           {pageNumbers.map((p, i) =>
             p === "…" ? (
-              <span key={`ellipsis-${i}`} className="w-9 text-center text-xs text-gray-400">
+              <span key={`ellipsis-${i}`} className="w-7 text-center font-mono text-[10px] text-txt-4">
                 …
               </span>
             ) : (
               <button
                 key={p}
                 onClick={() => onChange(p as number)}
-                className={`w-7 h-7 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`w-7 h-7 font-mono text-[10px] border transition-colors ${
                   page === p
-                    ? "bg-primary-600/80 text-white shadow-sm"
-                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                    ? "border-primary-300 bg-primary-300/10 text-primary-300"
+                    : "border-border text-txt-3 hover:border-border-hi hover:text-txt-1"
                 }`}
               >
                 {p}
@@ -79,10 +77,10 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize }:
           onClick={() => onChange(Math.min(totalPages, page + 1))}
           disabled={page >= totalPages}
           title="Sledeća strana"
-          className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
+          className="flex items-center gap-1 px-2.5 py-1.5 font-mono text-[10px] text-txt-3 border border-border hover:text-txt-1 hover:border-border-hi disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <span className="hidden sm:inline">Sledeća</span>
-          <Icon.ChevronRight size={14} />
+          <Icon.ChevronRight size={12} />
         </button>
       </div>
     </div>

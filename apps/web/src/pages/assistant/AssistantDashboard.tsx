@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../shared/components/layout/UILayout";
 import { EmptyState } from "../../shared/components/shared/EmptyState";
@@ -18,6 +18,7 @@ import { AdminDrawer } from "../../features/dashboard/components/admin/AdminDraw
 import { Plus, QrCode, FileText, Calendar, Info, Table } from "../../shared/components/icons";
 import type { AtRiskStudent } from "../../shared/types/StatsRow";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
+import { Pagination } from "../../shared/components/shared/Pagination";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -32,6 +33,9 @@ export default function AssistantDashboard() {
 
   const [now, setNow] = useState(new Date());
   const [adminOpen, setAdminOpen] = useState(false);
+  const [weeklyPage, setWeeklyPage] = useState(1);
+  const [monthlyPage, setMonthlyPage] = useState(1);
+  const PAGE_SIZE = 3;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -64,6 +68,17 @@ export default function AssistantDashboard() {
 
   const subjectOptions = monthlyReports.map((r) => ({ id: r.subjectId, name: r.subjectName, academicYear: r.academicYear }));
   const subjectsSorted = [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct);
+
+  const weeklyPageCount = Math.ceil(subjectsSorted.length / PAGE_SIZE);
+  const weeklyPaged = useMemo(
+    () => subjectsSorted.slice((weeklyPage - 1) * PAGE_SIZE, weeklyPage * PAGE_SIZE),
+    [subjectsSorted, weeklyPage],
+  );
+  const monthlyPageCount = Math.ceil(monthlyReports.length / PAGE_SIZE);
+  const monthlyPaged = useMemo(
+    () => monthlyReports.slice((monthlyPage - 1) * PAGE_SIZE, monthlyPage * PAGE_SIZE),
+    [monthlyReports, monthlyPage],
+  );
 
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
@@ -203,8 +218,8 @@ export default function AssistantDashboard() {
                           <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
                         ))}
                       </div>
-                      <div className="flex-1 overflow-auto px-4.5 pb-2">
-                        {subjectsSorted.map((s) => (
+                      <div className="flex-1 px-4.5 pb-2">
+                        {weeklyPaged.map((s) => (
                           <SubjectRow
                             key={s.subjectId}
                             name={s.subjectName}
@@ -214,6 +229,15 @@ export default function AssistantDashboard() {
                             enrolled={s.enrolledCount}
                           />
                         ))}
+                      </div>
+                      <div className="px-4.5 pb-3">
+                        <Pagination
+                          page={weeklyPage}
+                          totalPages={weeklyPageCount}
+                          onChange={setWeeklyPage}
+                          totalItems={subjectsSorted.length}
+                          pageSize={PAGE_SIZE}
+                        />
                       </div>
                     </>
                   )}
@@ -251,8 +275,8 @@ export default function AssistantDashboard() {
                           <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
                         ))}
                       </div>
-                      <div className="flex-1 overflow-auto px-4.5 pb-2">
-                        {monthlyReports.map((r) => (
+                      <div className="flex-1 px-4.5 pb-2">
+                        {monthlyPaged.map((r) => (
                           <SubjectRow
                             key={r.subjectId}
                             name={r.subjectName}
@@ -263,6 +287,15 @@ export default function AssistantDashboard() {
                             isAtRisk={r.studentsAtRisk.length > 0}
                           />
                         ))}
+                      </div>
+                      <div className="px-4.5 pb-3">
+                        <Pagination
+                          page={monthlyPage}
+                          totalPages={monthlyPageCount}
+                          onChange={setMonthlyPage}
+                          totalItems={monthlyReports.length}
+                          pageSize={PAGE_SIZE}
+                        />
                       </div>
                     </>
                   )}
