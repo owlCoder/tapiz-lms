@@ -64,6 +64,7 @@ export const quizService = {
     shuffleOptions?: boolean;
     showResultsAfter?: "submission" | "closing";
     scoreColumnId?: number;
+    penaltyPercent?: number;
   }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
 
   update: (quizId: number, data: Partial<{
@@ -77,6 +78,7 @@ export const quizService = {
     shuffleOptions: boolean;
     showResultsAfter: "submission" | "closing";
     scoreColumnId: number | null;
+    penaltyPercent: number | null;
   }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
 
   delete: (quizId: number) =>

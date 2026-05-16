@@ -33,6 +33,7 @@ function emptyForm() {
       { text: "", is_correct: false },
       { text: "", is_correct: false },
     ],
+    trueFalseCorrect: "true" as "true" | "false",
   };
 }
 
@@ -52,7 +53,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.addQuestion(bankId, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: true }, { text: "Netačno", is_correct: false }]
+        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -67,7 +68,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: true }, { text: "Netačno", is_correct: false }]
+        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: () => {
@@ -88,12 +89,16 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
   const openEdit = (q: QuestionDetailDto) => {
     setEditingQuestion(q);
     setShowForm(false);
+    const tfCorrect = q.type === "truefalse"
+      ? (q.options.find(o => o.is_correct)?.text === "Tačno" ? "true" : "false")
+      : "true";
     setForm({
       text: q.text,
       type: q.type,
       points: q.points,
       explanation: q.explanation ?? "",
       options: q.options.map(o => ({ text: o.text, is_correct: o.is_correct })),
+      trueFalseCorrect: tfCorrect as "true" | "false",
     });
   };
 
@@ -236,6 +241,7 @@ interface FormState {
   points: number;
   explanation: string;
   options: { text: string; is_correct: boolean }[];
+  trueFalseCorrect: "true" | "false";
 }
 
 function QuestionInlineForm({
@@ -265,7 +271,7 @@ function QuestionInlineForm({
 
   return (
     <div
-      className="p-4 space-y-4"
+      className="p-4 space-y-4 animate-fade-in-up"
       style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
     >
       <div className="flex items-center gap-3">
@@ -325,6 +331,29 @@ function QuestionInlineForm({
           />
         </div>
       </div>
+
+      {form.type === "truefalse" && (
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tačan odgovor</label>
+          <div className="flex gap-2">
+            {(["true", "false"] as const).map(v => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setForm(f => ({ ...f, trueFalseCorrect: v }))}
+                className="px-4 py-1.5 text-sm transition-all duration-150"
+                style={{
+                  background: form.trueFalseCorrect === v ? "rgba(77,214,163,0.12)" : "var(--color-ink-400)",
+                  border: `1px solid ${form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-border-hi)"}`,
+                  color: form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-txt-3)",
+                }}
+              >
+                {v === "true" ? "Tačno" : "Netačno"}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {form.type !== "truefalse" && (
         <div className="space-y-2">

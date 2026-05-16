@@ -84,6 +84,7 @@ interface QuizFormState {
   selectedQuestionIds: number[];
   randomCount: string;
   scoreColumnId: number | null;
+  penaltyPercent: string;
 }
 
 function emptyForm(): QuizFormState {
@@ -99,6 +100,7 @@ function emptyForm(): QuizFormState {
     selectedQuestionIds: [],
     randomCount: "",
     scoreColumnId: null,
+    penaltyPercent: "",
   };
 }
 
@@ -115,6 +117,7 @@ function formFromDetail(d: QuizDetailDto, titlePrefix = ""): QuizFormState {
     selectedQuestionIds: d.questionIds ?? [],
     randomCount: "",
     scoreColumnId: d.scoreColumnId ?? null,
+    penaltyPercent: d.penaltyPercent != null ? String(d.penaltyPercent) : "",
   };
 }
 
@@ -372,6 +375,7 @@ function QuizInlineForm({
       shuffleOptions: form.shuffleOptions,
       showResultsAfter: form.showResultsAfter,
       scoreColumnId: form.scoreColumnId ?? undefined,
+      penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : undefined,
     }),
     onSuccess: onCreated,
   });
@@ -388,6 +392,7 @@ function QuizInlineForm({
       showResultsAfter: form.showResultsAfter,
       questionIds: form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
       scoreColumnId: form.scoreColumnId,
+      penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : null,
     }),
     onSuccess: onCreated,
   });
@@ -420,7 +425,7 @@ function QuizInlineForm({
 
   return (
     <div
-      className="p-4 space-y-4"
+      className="p-4 space-y-4 animate-fade-in-up"
       style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
     >
       <div className="flex items-center gap-3">
@@ -460,10 +465,14 @@ function QuizInlineForm({
           <input type="datetime-local" value={form.closesAt} onChange={e => setForm(f => ({ ...f, closesAt: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={{ ...inputStyle, borderColor: !form.closesAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
         </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Trajanje (min, opciono)</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Trajanje (min)</label>
           <input type="number" min={1} value={form.durationMinutes}
             onChange={e => setForm(f => ({ ...f, durationMinutes: e.target.value }))}
+            placeholder="neograničeno"
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
@@ -471,6 +480,22 @@ function QuizInlineForm({
           <input type="number" min={1} value={form.maxAttempts}
             onChange={e => setForm(f => ({ ...f, maxAttempts: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>
+            Kazna za pogrešan <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={100}
+            step={5}
+            value={form.penaltyPercent}
+            onChange={e => setForm(f => ({ ...f, penaltyPercent: e.target.value }))}
+            placeholder="0 = bez kazne"
+            className="w-full px-3 py-2 text-sm outline-none"
+            style={inputStyle}
+          />
         </div>
       </div>
 

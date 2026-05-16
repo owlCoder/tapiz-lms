@@ -4,10 +4,8 @@ import { qk } from "../../../hooks/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
 import { Button } from "../../ui/forms/Button";
 import { Skeleton } from "../../ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
 import * as Icon from "../../icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
-import type { QuestionBankSummaryDto } from "../../../models/knowledge/QuestionBank";
 
 interface Props {
   subjectId: number;
@@ -19,8 +17,6 @@ export function QuestionBankList({ subjectId }: Props) {
   const [openWithForm, setOpenWithForm] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
-  const [confirmDelete, setConfirmDelete] = useState<QuestionBankSummaryDto | null>(null);
-
   const { data: banks = [], isLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
     queryFn: () => bankService.list(subjectId).then(r => r.data),
@@ -32,15 +28,6 @@ export function QuestionBankList({ subjectId }: Props) {
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       setShowCreate(false);
       setNewName("");
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: (bankId: number) => bankService.delete(bankId),
-    onSuccess: (_, bankId) => {
-      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
-      if (selectedBankId === bankId) setSelectedBankId(null);
-      setConfirmDelete(null);
     },
   });
 
@@ -89,7 +76,7 @@ export function QuestionBankList({ subjectId }: Props) {
 
       {showCreate && (
         <div
-          className="p-4 space-y-3"
+          className="p-4 space-y-3 animate-fade-in-up"
           style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
         >
           <div className="flex items-center gap-3 mb-1">
@@ -174,32 +161,12 @@ export function QuestionBankList({ subjectId }: Props) {
                 >
                   Novo pitanje
                 </Button>
-                <Button
-                  size="xs"
-                  variant="outline-danger"
-                  icon={<Icon.Trash size={12} />}
-                  onClick={() => setConfirmDelete(bank)}
-                >
-                  Obriši
-                </Button>
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {confirmDelete && (
-        <ConfirmDialog
-          title="Obrisati banku pitanja?"
-          description={`"${confirmDelete.name}" i sva pitanja u njoj biće trajno obrisani.`}
-          confirmLabel="Obriši"
-          danger
-          icon={<Icon.Trash size={16} />}
-          loading={deleteMutation.isPending}
-          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
-          onCancel={() => setConfirmDelete(null)}
-        />
-      )}
     </div>
   );
 }
