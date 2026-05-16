@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
-import { Pagination } from "../shared/Pagination";
-import { AllPresentState } from "../shared/AllPresentState";
+import { Pagination } from "../../../../components/shared/Pagination";
+import { AllPresentState } from "../../../../components/shared/AllPresentState";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 
 const ITEMS_PER_PAGE = 6;

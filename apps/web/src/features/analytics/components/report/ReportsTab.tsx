@@ -1,12 +1,12 @@
 ﻿// Tab content rendering weekly and monthly attendance report cards.
 import { useState, useCallback, useMemo } from "react";
-import { Button } from "../ui/forms/Button";
+import { Button } from "../../../../components/ui/forms/Button";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "../ui/skeleton/Skeleton";
+import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { reportService } from "../../services/reportService";
-import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../icons";
-import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../constants/SessionTypes";
+import { reportService } from "../../../../services/reportService";
+import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../../../../components/icons";
+import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 
 type Period = "weekly" | "monthly";
 

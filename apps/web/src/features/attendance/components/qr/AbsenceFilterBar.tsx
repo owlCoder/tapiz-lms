@@ -1,8 +1,8 @@
 ﻿// Filter strip: zero/low/all pills with icons, search input, CSV export button.
-import { Download, Alert, Users, UserMinus } from "../icons";
-import { Button } from "../ui/forms/Button";
-import { SearchInput } from "../shared/SearchInput";
-import { Tooltip } from "../ui/Tooltip";
+import { Download, Alert, Users, UserMinus } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
+import { SearchInput } from "../../../../components/shared/SearchInput";
+import { Tooltip } from "../../../../components/ui/Tooltip";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
 
 const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [

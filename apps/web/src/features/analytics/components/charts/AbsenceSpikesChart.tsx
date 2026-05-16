@@ -1,11 +1,11 @@
 ﻿// Bar chart highlighting sessions with unusually high absence rates.
 import { useRef, useEffect } from "react";
-import { resolveTotalStudents } from "../../../utils/math";
-import { getCssVar } from "../../../utils/theme";
+import { resolveTotalStudents } from "../../../../utils/math";
+import { getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "../../icons";
-import { NoStudentsState } from "../../shared/NoStudentsState";
+import { BarChart } from "../../../../components/icons";
+import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
 
 Chart.register(...registerables);
 

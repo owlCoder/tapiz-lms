@@ -5,13 +5,13 @@ import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   Title, Tooltip, Legend,
 } from "chart.js";
-import { useTheme } from "../../hooks/useTheme";
+import { useTheme } from "../../../../hooks/useTheme";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { ChevronDown, Info, Alert, Check, Eye, Users } from "../icons";
-import { getPrimaryColor } from "../../utils/attendance";
-import { SectionTitle } from "../shared/SectionTitle";
-import { SessionType } from "../../constants/SessionTypes";
-import { EmptyState } from "../shared/EmptyState";
+import { ChevronDown, Info, Alert, Check, Eye, Users } from "../../../../components/icons";
+import { getPrimaryColor } from "../../../../utils/attendance";
+import { SectionTitle } from "../../../../components/shared/SectionTitle";
+import { SessionType } from "../../../../constants/SessionTypes";
+import { EmptyState } from "../../../../components/shared/EmptyState";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 

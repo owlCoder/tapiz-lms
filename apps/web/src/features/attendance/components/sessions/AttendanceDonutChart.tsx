@@ -1,7 +1,7 @@
-// Doughnut chart showing present vs absent ratio inside the attendance modal.
+﻿// Doughnut chart showing present vs absent ratio inside the attendance modal.
 import { Doughnut } from "react-chartjs-2";
 import type { TooltipItem } from "chart.js";
-import { getCssVar } from "../../utils/theme";
+import { getCssVar } from "../../../../utils/theme";
 
 interface Props {
   presentCount: number;

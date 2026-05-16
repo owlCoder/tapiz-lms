@@ -1,6 +1,6 @@
-// Toggle between Present and Absent tabs in the session attendance panel.
-import { Tab } from "../../../types/SessionAttendanceTabs";
-import { CheckCircle, X } from "../../icons";
+﻿// Toggle between Present and Absent tabs in the session attendance panel.
+import { Tab } from "../../../../../types/SessionAttendanceTabs";
+import { CheckCircle, X } from "../../../../../components/icons";
 
 interface TabButtonsProps {
   activeTab: Tab;

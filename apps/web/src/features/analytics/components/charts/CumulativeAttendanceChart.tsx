@@ -1,9 +1,9 @@
 ﻿// Line chart showing cumulative attendance totals across sessions.
 import { useRef, useEffect } from "react";
-import { getPrimary, getCssVar } from "../../../utils/theme";
+import { getPrimary, getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "../../icons";
+import { Info } from "../../../../components/icons";
 
 Chart.register(...registerables);
 

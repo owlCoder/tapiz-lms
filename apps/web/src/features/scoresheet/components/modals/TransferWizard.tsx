@@ -3,11 +3,11 @@ import { useState, useEffect } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
-import { subjectService } from "../../../features/subjects/services/subjectService";
-import { X, Check, ArrowRight, Repeat } from "../../icons";
-import { Button } from "../../ui/forms/Button";
-import { Skeleton } from "../../ui/skeleton/Skeleton";
-import { BaseModal } from "../../ui/modals/BaseModal";
+import { subjectService } from "../../../../features/subjects/services/subjectService";
+import { X, Check, ArrowRight, Repeat } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
+import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import { BaseModal } from "../../../../components/ui/modals/BaseModal";
 
 interface SheetOption {
   sheet: SheetSummary;

@@ -1,8 +1,8 @@
 ﻿// Row for a present student with a quick remove-attendance button.
 import { Attendance } from "../../../../../shared/models/Attendance";
-import { Student } from "../../../shared/models/Student";
-import { X } from "../../icons";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Student } from "../../../../../shared/models/Student";
+import { X } from "../../../../../components/icons";
+import { Spinner } from "../../../../../components/ui/feedback/Spinner";
 
 interface PresentStudentItemProps {
   student: Student;

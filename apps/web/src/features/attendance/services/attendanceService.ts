@@ -2,9 +2,9 @@
 import apiClient from "../../../services/apiClient";
 import type { Attendance, MyAttendance } from "../../../shared/models/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
-import type { PageResult } from "../types/pagination";
-import type { Row } from "../shared/types/StatsRow";
-import type { SortKey, SortDir } from "../shared/types/StatsRow";
+import type { PageResult } from "../../../types/pagination";
+import type { Row } from "../../../shared/types/StatsRow";
+import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 
 export const attendanceService = {
   scan: (sessionId: number, token: string) =>

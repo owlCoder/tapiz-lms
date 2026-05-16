@@ -1,5 +1,5 @@
 ﻿// Score sheet statistics panel showing per-column averages and distributions.
-import { numVal } from "../../utils/scoreSheet";
+import { numVal } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {

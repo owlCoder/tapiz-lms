@@ -2,9 +2,9 @@
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
 import type { SessionType } from "../../../../shared/models/Session";
-import { Ban, Shield, Info, ArrowRight } from "../icons";
-import { Button } from "../ui/forms/Button";
-import { Spinner } from "../ui/feedback/Spinner";
+import { Ban, Shield, Info, ArrowRight } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
+import { Spinner } from "../../../../components/ui/feedback/Spinner";
 
 const ROLL_INTERVAL_MS = 30_000;  // rotate token every 30 s
 const PREFETCH_MS = 3_000;  // start preparing new token 3 s before rotation

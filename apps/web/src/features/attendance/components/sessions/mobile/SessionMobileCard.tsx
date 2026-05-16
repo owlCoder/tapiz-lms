@@ -1,8 +1,8 @@
-﻿import { SessionType } from "../../../constants/SessionTypes";
+﻿import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
-import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
-import { Users, Trash } from "../../icons";
-import { StatusBadge } from "../../ui/feedback/StatusBadge";
+import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { Users, Trash } from "../../../../../components/icons";
+import { StatusBadge } from "../../../../../components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
 
 interface TableProps {

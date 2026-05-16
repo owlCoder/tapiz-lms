@@ -1,12 +1,12 @@
 ﻿// Reusable column showing either present or absent students with pagination.
-import { UserCheck, UserMinus } from "../../icons";
-import { NoStudentsState } from "../../shared/NoStudentsState";
-import { AllPresentState } from "../../shared/AllPresentState";
+import { UserCheck, UserMinus } from "../../../../../components/icons";
+import { NoStudentsState } from "../../../../../components/shared/NoStudentsState";
+import { AllPresentState } from "../../../../../components/shared/AllPresentState";
 import { PresentStudentItem } from "./PresentStudentItem";
 import { AbsentStudentItem } from "./AbsentStudentItem";
 import { BulkAddButton } from "./BulkAddButton";
-import { Pagination } from "../../shared/Pagination";
-import type { Student } from "../../../shared/models/Student";
+import { Pagination } from "../../../../../components/shared/Pagination";
+import type { Student } from "../../../../../shared/models/Student";
 import type { Attendance } from "../../../../../shared/models/Attendance";
 
 interface AttendanceColumnProps {

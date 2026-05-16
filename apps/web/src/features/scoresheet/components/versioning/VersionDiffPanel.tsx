@@ -3,9 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { X, Table, Grid, Compare } from "../../icons";
-import { Pagination } from "../../shared/Pagination";
-import { computeUnifiedChanges } from "../../../helpers/computeTableDiff";
+import { X, Table, Grid, Compare } from "../../../../components/icons";
+import { Pagination } from "../../../../components/shared/Pagination";
+import { computeUnifiedChanges } from "../../../../helpers/computeTableDiff";
 import { Badge, ValuePill } from "./DiffBadge";
 import { TabularDiffView } from "./TabularDiffView";
 

@@ -1,4 +1,4 @@
-import { SessionType, TYPE_COLORS } from "../../constants/SessionTypes";
+﻿import { SessionType, TYPE_COLORS } from "../../../../constants/SessionTypes";
 
 interface TypeBadgeProps {
   type: SessionType;

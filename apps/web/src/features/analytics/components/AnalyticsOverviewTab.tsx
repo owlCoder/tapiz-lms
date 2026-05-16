@@ -4,7 +4,7 @@ import { DistributionChart } from "./charts/DistributionChart";
 import { CumulativeAttendanceChart } from "./charts/CumulativeAttendanceChart";
 import { AbsenceSpikesChart } from "./charts/AbsenceSpikesChart";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
-import { Alert, Compare, Grid, History } from "../icons";
+import { Alert, Compare, Grid, History } from "../../../components/icons";
 
 interface Props {
   stats: AttendanceStats;

@@ -1,4 +1,4 @@
-import { SessionAttendance } from "../sessions/SessionAttendance";
+import { SessionAttendance } from "./SessionAttendance";
 import { StudentAtRisk } from "./StudentAtRisk";
 
 export interface SubjectReport {

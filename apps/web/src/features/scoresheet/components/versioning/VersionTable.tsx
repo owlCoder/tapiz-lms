@@ -1,9 +1,9 @@
 ﻿// Desktop table showing saved sheet versions with diff-select and vs-current support.
 import React from "react";
-import { RotateCcw, Trash, Compare } from "../../icons";
-import { Button } from "../../ui/forms/Button";
+import { RotateCcw, Trash, Compare } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Spinner } from "../../../../components/ui/feedback/Spinner";
 
 interface Props {
   versions: SheetVersionSummary[];

@@ -1,4 +1,4 @@
-import { ChevronDown } from "../icons";
+﻿import { ChevronDown } from "../../../../components/icons";
 
 interface Props {
   label: string;

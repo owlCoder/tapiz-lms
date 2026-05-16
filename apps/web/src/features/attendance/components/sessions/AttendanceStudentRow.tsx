@@ -1,5 +1,5 @@
-// Single student row inside the attendance modal list.
-import { CheckCircle, X } from "../icons";
+﻿// Single student row inside the attendance modal list.
+import { CheckCircle, X } from "../../../../components/icons";
 
 interface PresentRowProps {
   id: number;

@@ -31,6 +31,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
   };
 
   return (
+    <>
     <BaseModal
       isOpen={postId != null}
       onClose={onClose}
@@ -84,5 +85,6 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
       )}
     </BaseModal>
     {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
+    </>
   );
 }

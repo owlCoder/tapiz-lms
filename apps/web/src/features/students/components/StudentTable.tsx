@@ -1,10 +1,10 @@
 ﻿// Table of registered students with edit and password-reset actions.
 import { memo } from "react";
-import { Edit, Refresh } from "../../components/icons";
-import { Pagination } from "../../components/shared/Pagination";
-import { NoStudentsState } from "../../components/shared/NoStudentsState";
+import { Edit, Refresh } from "../../../components/icons";
+import { Pagination } from "../../../components/shared/Pagination";
+import { NoStudentsState } from "../../../components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
-import { StatusBadge } from "../../components/ui/feedback/StatusBadge";
+import { StatusBadge } from "../../../components/ui/feedback/StatusBadge";
 import { Spinner } from "../../../components/ui/feedback/Spinner";
 
 interface Props {

@@ -1,4 +1,4 @@
-﻿import { Compare } from "../../components/icons";
+﻿import { Compare } from "../../../../components/icons";
 
 interface DirectComparisonProps {
   avgA: number;

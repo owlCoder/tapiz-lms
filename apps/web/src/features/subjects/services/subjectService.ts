@@ -2,7 +2,7 @@
 import type { Subject } from "../../../shared/models/Subject";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
 import { Student } from "../../../shared/models/Student";
-import { PageResult } from "../types/pagination";
+import { PageResult } from "../../../types/pagination";
 
 export interface SubjectAssistant {
   id: number;

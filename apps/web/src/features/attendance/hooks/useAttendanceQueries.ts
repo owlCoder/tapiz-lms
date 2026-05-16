@@ -2,7 +2,7 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { attendanceService } from "../services/attendanceService";
 import { qk } from "../../../hooks/queryKeys";
-import type { SortKey, SortDir } from "../../shared/types/StatsRow";
+import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 
 export function useAttendances(subjectId: number | null) {
   return useQuery({

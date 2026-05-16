@@ -1,12 +1,12 @@
 ﻿// Modal for adding a new column to a score sheet.
 import { useState } from "react";
-import { validateFormula } from "../../../../utils/scoreSheet";
+import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { X, Plus } from "../../../icons";
-import { Button } from "../../../ui/forms/Button";
+import { X, Plus } from "../../../../../components/icons";
+import { Button } from "../../../../../components/ui/forms/Button";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
-import { BaseModal } from "../../../ui/modals/BaseModal";
+import { BaseModal } from "../../../../../components/ui/modals/BaseModal";
 
 interface AddColumnModalProps {
   sheetColumns: Column[];

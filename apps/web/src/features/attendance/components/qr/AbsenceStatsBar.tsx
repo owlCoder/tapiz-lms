@@ -1,5 +1,5 @@
-// KPI strip: no-shows count, % of enrolled, total sessions scoped to filter.
-import { Users, Alert, CheckCircle } from "../icons";
+﻿// KPI strip: no-shows count, % of enrolled, total sessions scoped to filter.
+import { Users, Alert, CheckCircle } from "../../../../components/icons";
 
 interface Props {
   totalEnrolled: number;

@@ -1,9 +1,9 @@
-// Modal for creating a new score sheet with a name and academic year.
+﻿// Modal for creating a new score sheet with a name and academic year.
 import { useState } from "react";
-import { currentAcademicYear } from "../../../utils/scoreSheet";
-import { X, Plus } from "../../icons";
-import { Button } from "../../ui/forms/Button";
-import { BaseModal } from "../../ui/modals/BaseModal";
+import { currentAcademicYear } from "../../../../utils/scoreSheet";
+import { X, Plus } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
+import { BaseModal } from "../../../../components/ui/modals/BaseModal";
 
 export function NewSheetModal({ onClose, onCreate }: {
   onClose: () => void; onCreate: (name: string, year: string) => void;

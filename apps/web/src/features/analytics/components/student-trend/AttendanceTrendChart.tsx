@@ -1,7 +1,7 @@
-// Bar chart showing attendance grouped into buckets of 4 sessions.
+﻿// Bar chart showing attendance grouped into buckets of 4 sessions.
 import { Bar } from "react-chartjs-2";
-import { Info } from "../icons";
-import { getCssVar } from "../../utils/theme";
+import { Info } from "../../../../components/icons";
+import { getCssVar } from "../../../../utils/theme";
 
 interface Bucket {
   label: string;

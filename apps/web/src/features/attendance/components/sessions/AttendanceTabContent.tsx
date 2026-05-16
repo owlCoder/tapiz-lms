@@ -1,6 +1,6 @@
 ﻿// Tab content for AttendanceModal: renders the correct student list for the active tab.
-import { NoStudentsState } from "../shared/NoStudentsState";
-import { AllPresentState } from "../shared/AllPresentState";
+import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
+import { AllPresentState } from "../../../../components/shared/AllPresentState";
 import { AttendanceDonutChart } from "./AttendanceDonutChart";
 import { PresentStudentRow, AbsentStudentRow } from "./AttendanceStudentRow";
 

@@ -1,6 +1,6 @@
 ﻿// Desktop table row for a single student attendance record.
 import { Row } from "../../../../shared/types/StatsRow";
-import { StatusBadge } from "../../ui/feedback/StatusBadge";
+import { StatusBadge } from "../../../../components/ui/feedback/StatusBadge";
 
 export function StudentStatsRowDesktop({
   student,

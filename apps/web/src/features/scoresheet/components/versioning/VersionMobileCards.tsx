@@ -1,4 +1,4 @@
-﻿import { RotateCcw, Trash, Compare } from "../../icons";
+﻿import { RotateCcw, Trash, Compare } from "../../../../components/icons";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 
 interface Props {

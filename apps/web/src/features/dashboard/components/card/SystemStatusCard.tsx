@@ -1,5 +1,5 @@
-import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../components/icons";
-import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
+﻿import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../../components/icons";
+import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
 export interface HealthData {
   status: "healthy" | "unhealthy";
   timestamp: string;
@@ -16,9 +16,9 @@ export interface HealthData {
   memory: { rss_mb: number; heap_total_mb: number; heap_used_mb: number; external_mb: number };
   system: { cpu_load_avg: number[]; total_memory_mb: number; free_memory_mb: number; memory_usage_percent: number };
 }
-import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
 import { useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../hooks/queryKeys";
+import { qk } from "../../../../hooks/queryKeys";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400);

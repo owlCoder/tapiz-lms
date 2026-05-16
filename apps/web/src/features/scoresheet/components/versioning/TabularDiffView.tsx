@@ -1,6 +1,6 @@
 ﻿import { useState, useMemo } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { computeTableDiff } from "../../../helpers/computeTableDiff";
+import { computeTableDiff } from "../../../../helpers/computeTableDiff";
 
 export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
     older: SheetFull;

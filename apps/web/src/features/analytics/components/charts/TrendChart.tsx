@@ -1,9 +1,9 @@
 ﻿// Line chart tracking per-session attendance counts over time.
 import { Line } from "react-chartjs-2";
-import { resolveTotalStudents } from "../../../utils/math";
-import { getPrimary, getCssVar } from "../../../utils/theme";
+import { resolveTotalStudents } from "../../../../utils/math";
+import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "../../icons"; // Make sure the import path matches your project
+import { Info } from "../../../../components/icons"; // Make sure the import path matches your project
 
 export function TrendChart({ stats }: { stats: AttendanceStats }) {
   const p700 = getPrimary(700);

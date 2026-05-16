@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "../../../components/ui/forms/Button";
 import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../../../components/icons";
-import { SMERS, YEARS, generateEmail } from "../../utils/register";
+import { SMERS, YEARS, generateEmail } from "../../../utils/register";
 
 interface AddStudentForm {
   smer: string;

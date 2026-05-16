@@ -1,12 +1,12 @@
 ﻿// Desktop table for the sessions page.
 import { Session } from "../../../../../shared/models/Session";
-import { SessionType } from "../../../constants/SessionTypes";
-import { StatusBadge } from "../../ui/feedback/StatusBadge";
+import { SessionType } from "../../../../../constants/SessionTypes";
+import { StatusBadge } from "../../../../../components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
-import { Users } from "../../icons";
-import { Trash } from "../../icons/ActionIcons";
-import { isActive, formatTime, formatDateLong, formatDate } from "../../../utils/date";
-import { Spinner } from "../../ui/feedback/Spinner";
+import { Users } from "../../../../../components/icons";
+import { Trash } from "../../../../../components/icons/ActionIcons";
+import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { Spinner } from "../../../../../components/ui/feedback/Spinner";
 
 interface TableProps {
   sessions: Session[];

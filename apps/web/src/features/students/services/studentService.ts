@@ -1,8 +1,8 @@
 ﻿// API calls for student CRUD operations.
 import { Student } from "../../../shared/models/Student";
 import apiClient from "../../../services/apiClient";
-import type { PageResult } from "../types/pagination";
-import { RegisterDto } from "../models/auth/RegisterDto";
+import type { PageResult } from "../../../types/pagination";
+import { RegisterDto } from "../../../models/auth/RegisterDto";
 
 export const studentService = {
   getAll: (page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") => {

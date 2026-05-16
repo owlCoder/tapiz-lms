@@ -1,8 +1,8 @@
 ﻿import { useMemo } from "react";
 import { Line, Bar } from "react-chartjs-2";
-import { getPrimaryColor, resolveEnrolled } from "../../utils/comparisonHelpers";
+import { getPrimaryColor, resolveEnrolled } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats, AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart as BarChartIcon } from "../../components/icons";
+import { BarChart as BarChartIcon } from "../../../../components/icons";
 
 const AMBER = "#f59e0b";
 

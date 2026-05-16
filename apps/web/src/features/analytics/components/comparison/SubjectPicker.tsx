@@ -1,5 +1,5 @@
-﻿import { ChevronDown } from "../icons";
-import type { Subject } from "../../shared/models/Subject";
+﻿import { ChevronDown } from "../../../../components/icons";
+import type { Subject } from "../../../../shared/models/Subject";
 
 export interface SubjectPickerProps {
   label: string;

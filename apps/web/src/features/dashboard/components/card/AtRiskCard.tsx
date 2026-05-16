@@ -1,8 +1,8 @@
 ﻿import { useState, useEffect, useMemo } from "react";
-import type { AtRiskStudent } from "../../../shared/types/StatsRow";
-import { Alert } from "../../icons";
-import { AllPresentState } from "../../shared/AllPresentState";
-import { Pagination } from "../../shared/Pagination";
+import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
+import { Alert } from "../../../../components/icons";
+import { AllPresentState } from "../../../../components/shared/AllPresentState";
+import { Pagination } from "../../../../components/shared/Pagination";
 
 const AT_RISK_PAGE_SIZE = 6;
 

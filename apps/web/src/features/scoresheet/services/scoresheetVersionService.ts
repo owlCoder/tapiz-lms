@@ -1,6 +1,6 @@
 ﻿// API calls for listing and restoring score sheet versions.
 // Versions are created automatically by the auto-versioning hook.
-import { localVersionStorage } from "../utils/scoresheetVersions";
+import { localVersionStorage } from "../../../utils/scoresheetVersions";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary, SheetVersion } from "../../../shared/models/SheetVersion";
 import apiClient from "../../../services/apiClient";

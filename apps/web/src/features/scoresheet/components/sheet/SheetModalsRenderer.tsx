@@ -5,7 +5,7 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { AddColumnModal } from "../columns/modals/AddColumnModal";
 import { EditColumnModal } from "../columns/modals/EditColumnModal";
-import { ConfirmDialog } from "../../ui/modals/ConfirmDialog";
+import { ConfirmDialog } from "../../../../components/ui/modals/ConfirmDialog";
 import { NewSheetModal } from "../modals/NewSheetModal";
 import { TransferWizard } from "../modals/TransferWizard";
 

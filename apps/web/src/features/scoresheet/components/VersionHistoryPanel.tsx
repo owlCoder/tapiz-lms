@@ -2,10 +2,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
-import { History, RotateCcw } from "../icons";
+import { History, RotateCcw } from "../../../components/icons";
 import { sheetVersionService } from "../services/scoresheetVersionService";
-import { ConfirmDialog } from "../ui/modals/ConfirmDialog";
-import { SkeletonVersionList } from "../ui/skeleton/PageSkeletons";
+import { ConfirmDialog } from "../../../components/ui/modals/ConfirmDialog";
+import { SkeletonVersionList } from "../../../components/ui/skeleton/PageSkeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
 import { VersionPagination } from "./versioning/VersionPagination";

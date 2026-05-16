@@ -1,10 +1,10 @@
 ﻿// Derives "QR no-show" student list from existing attendance + session + enrolled data.
 // No new API endpoint required — all data is already fetched on the Attendances page.
 import { useMemo } from "react";
-import { useAttendances, useSessions, useSubjectStudents } from "../useQueries";
+import { useAttendances, useSessions, useSubjectStudents } from "../../../hooks/useQueries";
 import type { AbsenceStudent, AbsenceFilter } from "../../../shared/models/Absence";
-import type { SessionType } from "../../constants/SessionTypes";
-import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
+import type { SessionType } from "../../../constants/SessionTypes";
+import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
 
 export function useAbsences(subjectId: number | null, filter: AbsenceFilter = "zero") {
   const { data: attendances = [], isLoading: loadingAtt }     = useAttendances(subjectId);

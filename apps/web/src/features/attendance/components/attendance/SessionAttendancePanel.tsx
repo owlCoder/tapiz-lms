@@ -2,10 +2,10 @@
 import { useState, useMemo } from "react";
 import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
-import type { Student } from "../../shared/models/Student";
-import { Tab } from "../../types/SessionAttendanceTabs";
-import { Calendar } from "../icons";
-import { SearchInput } from "../shared/SearchInput";
+import type { Student } from "../../../../shared/models/Student";
+import { Tab } from "../../../../types/SessionAttendanceTabs";
+import { Calendar } from "../../../../components/icons";
+import { SearchInput } from "../../../../components/shared/SearchInput";
 import { SessionSelector } from "./session_panel/SessionSelector";
 import { TabButtons } from "./session_panel/TabButtons";
 import { AttendanceColumn } from "./session_panel/AttendanceColumn";

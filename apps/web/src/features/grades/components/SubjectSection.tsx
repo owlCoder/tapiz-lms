@@ -1,6 +1,6 @@
 ﻿// Grouped section showing a subject's score sheets for the student grades view.
 import { useState } from "react";
-import { StudentSubjectWithSheets } from "../../hooks/useQueries";
+import { StudentSubjectWithSheets } from "../../../hooks/useQueries";
 import { ChevronDown } from "../../../components/icons";
 import { SheetCard } from "./SheetCard";
 

@@ -1,4 +1,4 @@
-// Barrel re-exporting all domain query hooks and the query key factory.
+﻿// Barrel re-exporting all domain query hooks and the query key factory.
 export { qk } from "./queryKeys";
 
 export {
@@ -42,7 +42,7 @@ export {
 
 export type { StudentSubjectWithSheets } from "./sheets/useSheetQueries";
 
-export { useForms } from "./forms/useFormQueries";
+export { useForms } from "../features/forms/hooks/useFormQueries";
 
 export {
   useNotifications,

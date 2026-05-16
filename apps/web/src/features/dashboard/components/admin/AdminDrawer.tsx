@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
-import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../icons";
-import { useMaintenance } from "../../../hooks/maintenance/useMaintenanceHook";
-import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
+﻿import { useState, useEffect } from "react";
+import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../../../components/icons";
+import { useMaintenance } from "../../../../hooks/maintenance/useMaintenanceHook";
+import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
 import { useQueryClient } from "@tanstack/react-query";
-import { qk } from "../../../hooks/queryKeys";
-import { Skeleton } from "../../ui/skeleton/Skeleton";
+import { qk } from "../../../../hooks/queryKeys";
+import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

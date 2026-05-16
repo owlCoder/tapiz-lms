@@ -1,9 +1,9 @@
 ﻿import { Check, X } from "../../../components/icons";
 import { Button } from "../../../components/ui/forms/Button";
 import { Edit, Plus } from "../../../components/icons/ActionIcons";
-import { getAcademicYearOptions, getCurrentAcademicYear } from "../../utils/academicYear";
-import { smerStyle } from "../../config/smerConfig";
-import { SMERS } from "../../utils/register";
+import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
+import { smerStyle } from "../../../config/smerConfig";
+import { SMERS } from "../../../utils/register";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 

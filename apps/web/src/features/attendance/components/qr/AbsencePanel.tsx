@@ -4,11 +4,11 @@ import { useAbsences } from "../../hooks/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
 import { AbsenceTable } from "./AbsenceTable";
-import { EmptyState } from "../shared/EmptyState";
-import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
+import { EmptyState } from "../../../../components/shared/EmptyState";
+import { SkeletonTable } from "../../../../components/ui/skeleton/TableSkeletons";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
-import type { Subject } from "../../shared/models/Subject";
-import { UserMinus } from "../icons";
+import type { Subject } from "../../../../shared/models/Subject";
+import { UserMinus } from "../../../../components/icons";
 
 const PAGE_SIZE = 15;
 

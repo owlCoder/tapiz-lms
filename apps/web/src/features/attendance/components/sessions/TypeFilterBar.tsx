@@ -1,4 +1,4 @@
-import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../constants/SessionTypes";
+﻿import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 
 interface TypeFilterProps {
   active: SessionType | null;

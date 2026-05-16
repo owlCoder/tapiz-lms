@@ -1,4 +1,4 @@
-﻿import { UserInitialsAvatar } from "../layout/avatar/UserInitialsAvatar";
+﻿import { UserInitialsAvatar } from "../../../../components/layout/avatar/UserInitialsAvatar";
 import type { AttendanceMatrixRow } from "../../../../shared/models/AttendanceStats";
 
 interface Props {

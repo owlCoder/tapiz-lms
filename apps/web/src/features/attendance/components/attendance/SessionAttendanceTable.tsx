@@ -1,11 +1,11 @@
 ﻿// Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
-import { Trash, User } from "../icons";
-import { NoStudentsState } from "../shared/NoStudentsState";
+import { Trash, User } from "../../../../components/icons";
+import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
 import type { Attendance } from "../../../../shared/models/Attendance";
-import { SessionType } from "../../constants/SessionTypes";
+import { SessionType } from "../../../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
-import { Pagination } from "../shared/Pagination";
+import { Pagination } from "../../../../components/shared/Pagination";
 
 type SortKey = "student" | "session" | "type" | "date";
 type SortDir = "asc" | "desc";

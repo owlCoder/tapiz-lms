@@ -1,5 +1,5 @@
 ﻿// Smer and year filter bars for the enrollment panel.
-import { smerStyle } from "../../config/smerConfig";
+import { smerStyle } from "../../../config/smerConfig";
 
 // ── Smer filter ────────────────────────────────────────────────────────────────
 

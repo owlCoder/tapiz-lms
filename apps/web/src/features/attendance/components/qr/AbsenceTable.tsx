@@ -1,10 +1,10 @@
 ﻿// Responsive table/card list of absence students with sortable columns.
 import { useState } from "react";
-import { Pagination } from "../shared/Pagination";
-import { NoStudentsState } from "../shared/NoStudentsState";
+import { Pagination } from "../../../../components/shared/Pagination";
+import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
 import type { AbsenceStudent } from "../../../../shared/models/Absence";
-import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../constants/SessionTypes";
-import type { SessionType } from "../../constants/SessionTypes";
+import { ALL_SESSION_TYPES, TYPE_COLORS } from "../../../../constants/SessionTypes";
+import type { SessionType } from "../../../../constants/SessionTypes";
 
 type SortKey = "name" | "index" | "attendance";
 type SortDir = "asc" | "desc";

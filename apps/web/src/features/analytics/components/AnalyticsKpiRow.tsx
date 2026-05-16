@@ -1,8 +1,8 @@
 ﻿// KPI card row for the analytics page.
-import { KpiCard } from "../analytics/cards/KpiCard";
+import { KpiCard } from "./cards/KpiCard";
 import type { AttendanceStats } from "../../../shared/models/AttendanceStats";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
-import { pct } from "../../../../utils/math";
+import { pct } from "../../../utils/math";
 
 interface Props {
   stats: AttendanceStats;

@@ -1,8 +1,8 @@
-// Filter bar for the attendances list: search, date, session-number, and session-type selectors.
-import { Search, X } from "../../components/icons";
-import { Button } from "../../components/ui/forms/Button";
+﻿// Filter bar for the attendances list: search, date, session-number, and session-type selectors.
+import { Search, X } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
 import { TypeFilterBar } from "../sessions/TypeFilterBar";
-import type { SessionType } from "../../constants/SessionTypes";
+import type { SessionType } from "../../../../constants/SessionTypes";
 
 interface AttendanceFiltersProps {
   search: string;

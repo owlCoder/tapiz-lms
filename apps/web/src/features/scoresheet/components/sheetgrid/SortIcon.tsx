@@ -1,5 +1,5 @@
-// Small up/down arrow icon indicating sort direction in table headers.
-import { ChevronUp, ChevronDown } from "../../icons";
+﻿// Small up/down arrow icon indicating sort direction in table headers.
+import { ChevronUp, ChevronDown } from "../../../../components/icons";
 
 interface SortIconProps {
   colId: number | "studentName" | "indexNumber";

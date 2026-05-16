@@ -1,6 +1,6 @@
-// Editable table cell that saves on blur or Enter.
+﻿// Editable table cell that saves on blur or Enter.
 import { memo, useState, useEffect, useRef } from "react";
-import { numVal } from "../../../utils/scoreSheet";
+import { numVal } from "../../../../utils/scoreSheet";
 
 interface Props {
   value: string;

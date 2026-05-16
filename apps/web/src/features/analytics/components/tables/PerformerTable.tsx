@@ -1,10 +1,10 @@
 ﻿// Ranked table of top-attending students with medal icons.
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { pct } from "../../../utils/math";
-import { NoStudentsState } from "../../shared/NoStudentsState";
-import { AllPresentState } from "../../shared/AllPresentState";
-import { SectionTitle } from "../../shared/SectionTitle";
-import { Icons } from "../../icons/LayoutIcons";
+import { pct } from "../../../../utils/math";
+import { NoStudentsState } from "../../../../components/shared/NoStudentsState";
+import { AllPresentState } from "../../../../components/shared/AllPresentState";
+import { SectionTitle } from "../../../../components/shared/SectionTitle";
+import { Icons } from "../../../../components/icons/LayoutIcons";
 
 
 interface Props {

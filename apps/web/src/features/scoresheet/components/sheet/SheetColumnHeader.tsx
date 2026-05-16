@@ -1,8 +1,8 @@
 ﻿// Draggable column header with rename, hide, and delete actions.
 import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../../shared/models/Column";
-import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../icons";
-import { Tooltip } from "../../ui/Tooltip";
+import { ChevronUp, ChevronDown, Edit, Hash, EyeOff, Trash } from "../../../../components/icons";
+import { Tooltip } from "../../../../components/ui/Tooltip";
 
 interface Props {
   col: Column;

@@ -2,7 +2,7 @@
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { studentService } from "../services/studentService";
 import type { Student } from "../../../shared/models/Student";
-import { qk } from "../queryKeys";
+import { qk } from "../../../hooks/queryKeys";
 
 export function useStudents(page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") {
   return useQuery({
@@ -52,7 +52,7 @@ export function useCreateStudent() {
 export function useResetStudentPassword() {
   return useMutation({
     mutationFn: (studentId: number) =>
-      import("../../services/authService").then((m) =>
+      import("../../../services/authService").then((m) =>
         m.authService.resetStudentPassword(studentId).then((r) => r.data),
       ),
   });

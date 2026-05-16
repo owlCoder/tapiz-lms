@@ -1,13 +1,13 @@
 ﻿import { useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { CheckCircle, X } from "../icons";
-import { SearchInput } from "../shared/SearchInput";
+import { CheckCircle, X } from "../../../../components/icons";
+import { SearchInput } from "../../../../components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../../../shared/models/Attendance";
-import type { Student } from "../../shared/models/Student";
+import type { Student } from "../../../../shared/models/Student";
 import type { Session } from "../../../../shared/models/Session";
-import { matchesQuery } from "../../utils/search";
-import { AttendanceModalSkeleton } from "../ui/skeleton/ModalSkeletons";
+import { matchesQuery } from "../../../../utils/search";
+import { AttendanceModalSkeleton } from "../../../../components/ui/skeleton/ModalSkeletons";
 import { AttendanceModalHeader } from "./AttendanceModalHeader";
 import { AttendanceTabContent, type AttendanceStudent, type AllRow } from "./AttendanceTabContent";
 

@@ -1,15 +1,15 @@
 ﻿import { useMemo, useState } from "react";
-import { Book, Alert, CheckCircle, Info } from "../icons";
-import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../hooks/useQueries";
+import { Book, Alert, CheckCircle, Info } from "../../../../components/icons";
+import { useAttendanceStats, useAttendanceMatrix, useSessions } from "../../../../hooks/useQueries";
 import {
   getStudentRow, getStudentMatrix, buildWeeklyBuckets, computeFilteredStats,
-} from "../../utils/studentTrendHelpers";
-import { getPrimary } from "../../utils/theme";
-import { ALL_SESSION_TYPES, TYPE_DOT_LEGEND } from "../../constants/SessionTypes";
-import type { SessionType } from "../../constants/SessionTypes";
+} from "../../../../utils/studentTrendHelpers";
+import { getPrimary } from "../../../../utils/theme";
+import { ALL_SESSION_TYPES, TYPE_DOT_LEGEND } from "../../../../constants/SessionTypes";
+import type { SessionType } from "../../../../constants/SessionTypes";
 import type { AttendanceStats, AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import type { Student } from "../../shared/models/Student";
-import type { Subject } from "../../shared/models/Subject";
+import type { Student } from "../../../../shared/models/Student";
+import type { Subject } from "../../../../shared/models/Subject";
 import type { Session } from "../../../../shared/models/Session";
 import { AttendanceDotGrid } from "./AttendanceDotGrid";
 import { AttendanceTrendChart } from "./AttendanceTrendChart";

@@ -1,5 +1,5 @@
-import { Gear } from "../../icons";
-import { useHealthQuery } from "../../../hooks/health/useHealthQuery";
+﻿import { Gear } from "../../../../components/icons";
+import { useHealthQuery } from "../../../../hooks/health/useHealthQuery";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600);

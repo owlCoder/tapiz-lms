@@ -1,7 +1,7 @@
 ﻿import { useState, useEffect, useMemo } from "react";
-import { EmptyState } from "../../../components/shared/EmptyState";
+import { EmptyState } from "../../../../components/shared/EmptyState";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { Info, BarChart } from "../../icons";
+import { Info, BarChart } from "../../../../components/icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");

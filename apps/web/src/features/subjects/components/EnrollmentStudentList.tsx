@@ -4,7 +4,7 @@ import { NoStudentsState } from "../../../components/shared/NoStudentsState";
 import { UserPlus, UserMinus, UserCheck } from "../../../components/icons";
 import { Student } from "../../../shared/models/Student";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
-import { smerStyle } from "../../config/smerConfig";
+import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../components/ui/skeleton/SkeletonLoaderRows";
 import { Spinner } from "../../../components/ui/feedback/Spinner";
 

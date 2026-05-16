@@ -1,9 +1,9 @@
-﻿import { User, CheckCircle } from "../icons";
-import { Pagination } from "../shared/Pagination";
-import { Skeleton } from "../ui/skeleton/Skeleton";
-import type { Student } from "../../shared/models/Student";
-import { UserInitialsAvatar } from "../layout/avatar/UserInitialsAvatar";
-import { SkeletonTable } from "../ui/skeleton/TableSkeletons";
+﻿import { User, CheckCircle } from "../../../../components/icons";
+import { Pagination } from "../../../../components/shared/Pagination";
+import { Skeleton } from "../../../../components/ui/skeleton/Skeleton";
+import type { Student } from "../../../../shared/models/Student";
+import { UserInitialsAvatar } from "../../../../components/layout/avatar/UserInitialsAvatar";
+import { SkeletonTable } from "../../../../components/ui/skeleton/TableSkeletons";
 
 export interface StudentPickerProps {
   students: Student[];

@@ -1,5 +1,5 @@
-// Pagination strip for the version history list.
-import { ChevronLeft, ChevronRight } from "../../icons";
+﻿// Pagination strip for the version history list.
+import { ChevronLeft, ChevronRight } from "../../../../components/icons";
 
 interface Props {
   page: number;

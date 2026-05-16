@@ -1,6 +1,6 @@
-// Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info } from "../../icons";
-import { Button } from "../../ui/forms/Button";
+﻿// Toolbar inside the sheet grid with search, hide-columns, and import controls.
+import { Search, X, Eye, UserPlus, Plus, Info } from "../../../../components/icons";
+import { Button } from "../../../../components/ui/forms/Button";
 
 interface SheetToolbarProps {
   searchQuery: string;
