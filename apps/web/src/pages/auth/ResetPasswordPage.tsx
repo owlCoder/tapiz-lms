@@ -1,11 +1,11 @@
-// pages/auth/ResetPasswordPage.tsx
+﻿// pages/auth/ResetPasswordPage.tsx
 // Reads ?token= from URL, shows a new-password form, and calls confirmPasswordReset.
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
-import LoginLeftPanel from "../../components/auth/login/LoginLeftPanel";
+import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
 export default function ResetPasswordPage() {

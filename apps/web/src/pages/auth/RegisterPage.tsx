@@ -1,8 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
-import { Step0, Step1, Step2 } from "../../components/auth/RegisterSteps";
+import { Step0, Step1, Step2 } from "../../features/auth/components/RegisterSteps";
 import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../components/icons";
 import { Button } from "../../components/ui/forms/Button";
 

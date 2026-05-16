@@ -1,9 +1,9 @@
-import { Navbar, Hero, Features, RolesSection, CTA, Footer } from "../../components/landing";
-import { StatsStrip } from "../../components/landing/StatsStrip";
-import { LogoMarquee } from "../../components/landing/LogoMarquee";
-import { HowItWorks } from "../../components/landing/HowItWorks";
-import { WhyTapiz } from "../../components/landing/WhyTapiz";
-import { Testimonials } from "../../components/landing/Testimonials";
+﻿import { Navbar, Hero, Features, RolesSection, CTA, Footer } from "../../features/landing/components";
+import { StatsStrip } from "../../features/landing/components/StatsStrip";
+import { LogoMarquee } from "../../features/landing/components/LogoMarquee";
+import { HowItWorks } from "../../features/landing/components/HowItWorks";
+import { WhyTapiz } from "../../features/landing/components/WhyTapiz";
+import { Testimonials } from "../../features/landing/components/Testimonials";
 
 export default function LandingPage() {
   return (

@@ -1,9 +1,9 @@
-// Collapsible desktop sidebar with accordion groups
+﻿// Collapsible desktop sidebar with accordion groups
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
-import { OnboardingWizard } from "../onboarding/OnboardingWizard";
+import { OnboardingWizard } from "../../features/onboarding/components/OnboardingWizard";
 import { Icons } from "../icons/LayoutIcons";
 import type { NavEntry } from "../../types/NavItem";
 import type { AuthUser } from "../../models/auth/AuthUser";

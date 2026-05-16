@@ -1,12 +1,12 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import { LogoMark } from "../../components/icons";
-import LoginForm from "../../components/auth/login/LoginForm";
-import LoginLeftPanel from "../../components/auth/login/LoginLeftPanel";
-import TwoFactorForm from "../../components/auth/login/TwoFactorForm";
+import LoginForm from "../../features/auth/components/login/LoginForm";
+import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
+import TwoFactorForm from "../../features/auth/components/login/TwoFactorForm";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);

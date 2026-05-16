@@ -1,12 +1,12 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Section } from "../../../types/SettingsDialog";
 import { NAV_ITEMS, TITLES } from "../../../config/settingsConstants";
 import { X } from "../../icons";
-import { AboutSection } from "../../shared/settings/AboutSection";
-import { AccountSection } from "../../shared/settings/AccountSection";
-import { MobileNav, DesktopNav } from "../../shared/settings/SettingsLeftNavbar";
-import { UpdateCheckPage } from "../../shared/settings/UpdateSection";
+import { AboutSection } from "../../../features/settings/components/AboutSection";
+import { AccountSection } from "../../../features/settings/components/AccountSection";
+import { MobileNav, DesktopNav } from "../../../features/settings/components/SettingsLeftNavbar";
+import { UpdateCheckPage } from "../../../features/settings/components/UpdateSection";
 
 interface SettingsDialogProps {
   onClose: () => void;
