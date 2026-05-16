@@ -43,4 +43,60 @@ export class AttendanceQueryService implements IReportQueryRepository {
     );
     return result.rows as unknown as EnrolledRow[];
   }
+
+  async getSessionRowsBatch(subjectIds: number[]): Promise<Map<number, SessionRow[]>> {
+    if (subjectIds.length === 0) return new Map();
+    const idList = sql.join(subjectIds.map(id => sql`${id}`), sql`, `);
+    const result = await this.db.execute(
+      sql`SELECT se.subject_id AS "subjectId",
+                 se.id AS "sessionId",
+                 se."sessionNumber",
+                 se."sessionType",
+                 se."createdAt" AS "sessionCreatedAt",
+                 COUNT(a.id)::int AS "attendanceCount"
+          FROM sessions se
+          LEFT JOIN attendances a ON a.session_id = se.id
+          WHERE se.subject_id IN (${idList})
+          GROUP BY se.subject_id, se.id, se."sessionNumber", se."sessionType", se."createdAt"
+          ORDER BY se."sessionNumber" ASC`,
+    );
+    const map = new Map<number, SessionRow[]>();
+    for (const r of result.rows as any[]) {
+      const sid: number = r.subjectId;
+      if (!map.has(sid)) map.set(sid, []);
+      map.get(sid)!.push(r as SessionRow);
+    }
+    return map;
+  }
+
+  async getEnrolledRowsBatch(subjectIds: number[]): Promise<Map<number, EnrolledRow[]>> {
+    if (subjectIds.length === 0) return new Map();
+    const idList = sql.join(subjectIds.map(id => sql`${id}`), sql`, `);
+    const result = await this.db.execute(
+      sql`SELECT ss.subject_id AS "subjectId",
+                 st.id AS "studentId",
+                 st."firstName",
+                 st."lastName",
+                 st."indexNumber",
+                 st."smer",
+                 st."enrollmentYear",
+                 COUNT(a.id)::int AS "attended"
+          FROM student_subjects ss
+          JOIN students st ON st.id = ss.student_id
+          LEFT JOIN attendances a
+            ON  a.student_id = st.id
+            AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = ss.subject_id)
+          WHERE ss.subject_id IN (${idList})
+          GROUP BY ss.subject_id, st.id, st."firstName", st."lastName",
+                   st."indexNumber", st."smer", st."enrollmentYear"
+          ORDER BY COUNT(a.id) ASC`,
+    );
+    const map = new Map<number, EnrolledRow[]>();
+    for (const r of result.rows as any[]) {
+      const sid: number = r.subjectId;
+      if (!map.has(sid)) map.set(sid, []);
+      map.get(sid)!.push(r as EnrolledRow);
+    }
+    return map;
+  }
 }

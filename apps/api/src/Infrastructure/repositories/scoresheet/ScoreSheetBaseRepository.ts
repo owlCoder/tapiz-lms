@@ -57,16 +57,22 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
       const colMap = new Map(cols.map(c => [c.id, Object.assign(new ScoreColumn(), c)]));
       sheet.columns = Array.from(colMap.values());
+
+      const cellsByRow = new Map<number, (typeof scoreCells.$inferSelect)[]>();
+      for (const c of cells) {
+        const list = cellsByRow.get((c as any).row_id);
+        if (list) list.push(c);
+        else cellsByRow.set((c as any).row_id, [c]);
+      }
+
       sheet.rows = rows.map(r => {
         const row = Object.assign(new ScoreRow(), r);
-        row.cells = cells
-          .filter((c: any) => c.row_id === r.id)
-          .map((c: any) => {
-            const cell = Object.assign(new ScoreCell(), c);
-            const col = colMap.get(c.column_id);
-            if (col) cell.column = col;
-            return cell;
-          });
+        row.cells = (cellsByRow.get(r.id) ?? []).map((c: any) => {
+          const cell = Object.assign(new ScoreCell(), c);
+          const col = colMap.get(c.column_id);
+          if (col) cell.column = col;
+          return cell;
+        });
         return row;
       });
       return Ok(sheet);
