@@ -205,6 +205,11 @@ export class QuizBaseService {
     let maxScore = 0;
     const answers: { questionId: number; selectedOptions: number[] }[] = [];
 
+    const quizForPenalty = await this.quizRepo.findById(attempt.quiz_id);
+    const penaltyFactor = (quizForPenalty.ok && quizForPenalty.value?.penaltyPercent)
+      ? quizForPenalty.value.penaltyPercent / 100
+      : 0;
+
     for (const q of bankResult.value) {
       maxScore += q.points;
       const submitted = dto.answers.find(a => a.questionId === q.id);
@@ -214,18 +219,25 @@ export class QuizBaseService {
       let earned = 0;
 
       if (q.type === "single" || q.type === "truefalse") {
-        if (selected.length === 1 && correctIds.includes(selected[0])) earned = q.points;
+        if (selected.length === 1 && correctIds.includes(selected[0])) {
+          earned = q.points;
+        } else if (selected.length === 1 && penaltyFactor > 0) {
+          earned = -q.points * penaltyFactor;
+        }
       } else {
-        const correctSet = new Set(correctIds);
         const selectedSet = new Set(selected);
         if (correctIds.length === selected.length && correctIds.every(id => selectedSet.has(id))) {
           earned = q.points;
+        } else if (selected.length > 0 && penaltyFactor > 0) {
+          earned = -q.points * penaltyFactor;
         }
       }
 
       totalScore += earned;
       answers.push({ questionId: q.id, selectedOptions: selected });
     }
+
+    totalScore = Math.max(0, totalScore);
 
     const submitResult = await this.quizRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
     if (!submitResult.ok) return submitResult;

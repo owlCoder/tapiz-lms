@@ -333,6 +333,7 @@ export const quizzes = pgTable("quizzes", {
   shuffleOptions:  boolean("shuffleOptions").notNull().default(false),
   showResultsAfter: varchar("showResultsAfter", { length: 20 }).notNull().default("submission"), // submission | closing
   scoreColumnId:   integer("scoreColumnId"),
+  penaltyPercent:  numeric("penaltyPercent", { precision: 5, scale: 2 }),
   createdAt:       timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:       timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

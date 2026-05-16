@@ -18,6 +18,7 @@ export interface QuizDetailDto extends QuizSummaryDto {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   scoreColumnId: number | null;
+  penaltyPercent: number | null;
   questionIds: number[];
   updatedAt: Date;
 }
@@ -32,6 +33,7 @@ export interface CreateQuizDto {
   shuffleOptions?: boolean;
   showResultsAfter?: "submission" | "closing";
   scoreColumnId?: number;
+  penaltyPercent?: number;
   questionIds: number[];
 }
 
@@ -45,6 +47,7 @@ export interface UpdateQuizDto {
   shuffleOptions?: boolean;
   showResultsAfter?: "submission" | "closing";
   scoreColumnId?: number | null;
+  penaltyPercent?: number | null;
   questionIds?: number[];
 }
 

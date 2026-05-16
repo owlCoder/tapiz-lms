@@ -11,6 +11,7 @@ export class Quiz {
   shuffleOptions!: boolean;
   showResultsAfter!: "submission" | "closing";
   scoreColumnId!: number | null;
+  penaltyPercent!: number | null;
   createdAt!: Date;
   updatedAt!: Date;
 }
