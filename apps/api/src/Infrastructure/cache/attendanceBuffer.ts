@@ -123,17 +123,16 @@ export async function flushForSession(sessionId: number): Promise<{ flushed: num
 }
 
 async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ flushed: number; skipped: number }> {
-  const pattern = `attendance:pending:${sessionId}:*`;
-  const keys: string[] = [];
-  let cursor = "0";
-  do {
-    const [next, found] = await valkey.scan(cursor, "MATCH", pattern, "COUNT", 200);
-    cursor = next;
-    keys.push(...found);
-  } while (cursor !== "0");
+  // SMEMBERS on the per-session pending set: O(N students) in one round-trip,
+  // vs iterative SCAN which is O(total keys in Valkey). Much faster at scale.
+  const psk = sessionPendingSetKey(sessionId);
+  const keys = await valkey.smembers(psk);
 
   if (keys.length === 0) {
-    await valkey.srem(sessionsSetKey(), String(sessionId));
+    await Promise.all([
+      valkey.srem(sessionsSetKey(), String(sessionId)),
+      valkey.del(psk),
+    ]);
     return { flushed: 0, skipped: 0 };
   }
 
@@ -162,14 +161,15 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     flushed = result.rows.length;
     skipped = entries.length - flushed;
 
-    if (flushed > 0) {
-      const pipeline = valkey.pipeline();
-      for (const entry of entries) {
-        pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
-      }
-      await pipeline.exec();
+    const pipeline = valkey.pipeline();
+    for (const entry of entries) {
+      pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
     }
+    pipeline.del(psk);
+    pipeline.srem(sessionsSetKey(), String(sessionId));
+    await pipeline.exec();
   } catch (err) {
+    // Restore pending keys so next flush can retry.
     const pipeline = valkey.pipeline();
     for (const entry of entries) {
       pipeline.set(pendingKey(entry.sessionId, entry.studentId), JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX");
@@ -178,7 +178,6 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     throw err;
   }
 
-  await valkey.srem(sessionsSetKey(), String(sessionId));
   return { flushed, skipped };
 }
 
