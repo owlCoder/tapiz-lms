@@ -43,7 +43,6 @@ export default function AssistantDashboard() {
   }, []);
 
   const isLoading = loadingWeekly || loadingMonthly || loadingStudents || loadingSubjects;
-  if (isLoading) return <DashboardSkeleton />;
 
   const totalStudents = studentsPage?.total ?? null;
   const activeSubjCount = activeSubjects?.length ?? null;
@@ -52,7 +51,6 @@ export default function AssistantDashboard() {
   const monthlyReports = monthlyReport?.reports ?? [];
   const weeklyTotalSessions = weeklyReports.reduce((s, r) => s + r.totalSessions, 0);
 
-  // Weighted average: each subject contributes proportionally to its session count
   const weeklyTotalWeight = weeklyReports.reduce((s, r) => s + r.totalSessions, 0);
   const weeklyAvg = weeklyTotalWeight > 0
     ? Math.round(weeklyReports.reduce((s, r) => s + r.avgAttendancePct * r.totalSessions, 0) / weeklyTotalWeight)
@@ -67,7 +65,10 @@ export default function AssistantDashboard() {
     .filter((s, i, arr) => arr.findIndex((x) => x.studentId === s.studentId) === i);
 
   const subjectOptions = monthlyReports.map((r) => ({ id: r.subjectId, name: r.subjectName, academicYear: r.academicYear }));
-  const subjectsSorted = [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct);
+  const subjectsSorted = useMemo(
+    () => [...weeklyReports].sort((a, b) => b.avgAttendancePct - a.avgAttendancePct),
+    [weeklyReports],
+  );
 
   const weeklyPageCount = Math.ceil(subjectsSorted.length / PAGE_SIZE);
   const weeklyPaged = useMemo(
@@ -79,6 +80,8 @@ export default function AssistantDashboard() {
     () => monthlyReports.slice((monthlyPage - 1) * PAGE_SIZE, monthlyPage * PAGE_SIZE),
     [monthlyReports, monthlyPage],
   );
+
+  if (isLoading) return <DashboardSkeleton />;
 
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
