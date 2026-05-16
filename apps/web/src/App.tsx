@@ -34,6 +34,9 @@ const SessionComparisonPage  = lazy(() => import("./pages/assistant/SessionCompa
 const StudentTrendPage      = lazy(() => import("./pages/assistant/StudentTrendPage"));
 const PostsPage             = lazy(() => import("./pages/assistant/PostsPage"));
 const MaterialsPage         = lazy(() => import("./pages/assistant/MaterialsPage"));
+const KnowledgePage         = lazy(() => import("./pages/assistant/KnowledgePage"));
+const StudentKnowledgePage  = lazy(() => import("./pages/student/StudentKnowledgePage"));
+const QuizAttemptPage       = lazy(() => import("./pages/student/QuizAttemptPage"));
 
 const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
 const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
@@ -88,6 +91,8 @@ export default function App() {
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
           <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
           <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
+          <Route path="/dashboard/knowledge" element={<ProtectedRoute requiredRole="student"><StudentKnowledgePage /></ProtectedRoute>} />
+          <Route path="/dashboard/quiz/:quizId" element={<ProtectedRoute requiredRole="student"><QuizAttemptPage /></ProtectedRoute>} />
 
           <Route path="/assistant"                    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
           <Route path="/assistant/students"           element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
@@ -106,6 +111,7 @@ export default function App() {
           <Route path="/assistant/reports"           element={<ProtectedRoute requiredRole="assistant"><ReportsPage /></ProtectedRoute>} />
           <Route path="/assistant/posts"             element={<ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute>} />
           <Route path="/assistant/materials"         element={<ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute>} />
+          <Route path="/assistant/knowledge"         element={<ProtectedRoute requiredRole="assistant"><KnowledgePage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

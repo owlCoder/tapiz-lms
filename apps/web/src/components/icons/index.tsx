@@ -11,6 +11,7 @@ export {
   Report,
   QrCode,
   Layers,
+  FileUpload,
 } from "./NavigationIcons";
 
 export {

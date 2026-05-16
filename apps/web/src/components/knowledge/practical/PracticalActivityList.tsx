@@ -1,0 +1,239 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../hooks/queryKeys";
+import { practicalService } from "../../../services/knowledgeService";
+import { Button } from "../../ui/forms/Button";
+import { BaseModal } from "../../ui/modals/BaseModal";
+import { Spinner } from "../../ui/feedback/Spinner";
+import * as Icon from "../../icons";
+import { PracticalActivityDetail } from "./PracticalActivityDetail";
+
+const ACTIVITY_TYPES = ["kolokvijum", "popravni kolokvijum", "domaći", "projekat", "ostalo"];
+
+function formatDate(d: string | null) {
+  if (!d) return "—";
+  return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+interface Props {
+  subjectId: number;
+}
+
+export function PracticalActivityList({ subjectId }: Props) {
+  const qc = useQueryClient();
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [form, setForm] = useState({
+    title: "",
+    activityType: "kolokvijum",
+    description: "",
+    visibleFrom: "",
+    uploadsOpenAt: "",
+    uploadsCloseAt: "",
+    maxFileSizeMb: "10",
+    allowedMimeTypes: [] as string[],
+  });
+
+  const { data: activities = [], isLoading } = useQuery({
+    queryKey: qk.practicalActivities(subjectId),
+    queryFn: () => practicalService.list(subjectId).then(r => r.data),
+  });
+
+  const createMutation = useMutation({
+    mutationFn: () => practicalService.create(subjectId, {
+      title: form.title,
+      activityType: form.activityType,
+      description: form.description,
+      visibleFrom: form.visibleFrom || undefined,
+      uploadsOpenAt: form.uploadsOpenAt || undefined,
+      uploadsCloseAt: form.uploadsCloseAt || undefined,
+      maxFileSizeMb: parseInt(form.maxFileSizeMb) || 10,
+      allowedMimeTypes: form.allowedMimeTypes,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      setShowCreate(false);
+      setForm({ title: "", activityType: "kolokvijum", description: "", visibleFrom: "", uploadsOpenAt: "", uploadsCloseAt: "", maxFileSizeMb: "10", allowedMimeTypes: [] });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => practicalService.delete(id),
+    onSuccess: (_, id) => {
+      qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      if (selectedId === id) setSelectedId(null);
+    },
+  });
+
+  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+
+  if (selectedId) {
+    const activity = activities.find(a => a.id === selectedId);
+    return (
+      <div>
+        <button
+          onClick={() => setSelectedId(null)}
+          className="flex items-center gap-1.5 text-sm mb-4"
+          style={{ color: "var(--color-txt-3)" }}
+        >
+          <Icon.ChevronLeft size={14} />
+          Sve aktivnosti
+        </button>
+        {activity && <PracticalActivityDetail activityId={selectedId} subjectId={subjectId} />}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
+          Aktivnosti ({activities.length})
+        </h3>
+        <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
+          Nova aktivnost
+        </Button>
+      </div>
+
+      {activities.length === 0 ? (
+        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
+          <Icon.FileUpload size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema aktivnosti za ovaj predmet.</p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {activities.map(a => (
+            <div
+              key={a.id}
+              className="px-4 py-3"
+              style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{a.title}</p>
+                    <span className="text-[10px] px-1.5 py-0.5 font-mono"
+                      style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-3)" }}>
+                      {a.activityType}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
+                    <span>{a.submissionCount} predaja</span>
+                    <span>{a.attachmentCount} fajlova zadatka</span>
+                    <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    icon={<Icon.ChevronRight size={12} />}
+                    onClick={() => setSelectedId(a.id)}
+                    title="Otvori"
+                  />
+                  <Button
+                    size="xs"
+                    variant="outline-danger"
+                    icon={<Icon.Trash size={12} />}
+                    loading={deleteMutation.isPending}
+                    onClick={() => {
+                      if (confirm(`Obrisati aktivnost "${a.title}"?`)) deleteMutation.mutate(a.id);
+                    }}
+                    title="Obriši"
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <BaseModal isOpen={showCreate} onClose={() => setShowCreate(false)} title="Nova aktivnost" xShown size="lg">
+        <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+          <div>
+            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Naziv</label>
+            <input
+              value={form.title}
+              onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
+              className="w-full px-3 py-2 text-sm outline-none"
+              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+              placeholder="Kolokvijum 1"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tip aktivnosti</label>
+            <div className="flex flex-wrap gap-2">
+              {ACTIVITY_TYPES.map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setForm(f => ({ ...f, activityType: t }))}
+                  className="px-2.5 py-1 text-xs"
+                  style={{
+                    background: form.activityType === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                    border: `1px solid ${form.activityType === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                    color: form.activityType === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
+                  }}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Opis (markdown)</label>
+            <textarea
+              rows={4}
+              value={form.description}
+              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              className="w-full px-3 py-2 text-sm outline-none resize-none font-mono"
+              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+              placeholder="Opis zadatka u markdown formatu..."
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Vidljiv od</label>
+              <input type="datetime-local" value={form.visibleFrom} onChange={e => setForm(f => ({ ...f, visibleFrom: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Upload otvoren od</label>
+              <input type="datetime-local" value={form.uploadsOpenAt} onChange={e => setForm(f => ({ ...f, uploadsOpenAt: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Upload zatvoren do</label>
+              <input type="datetime-local" value={form.uploadsCloseAt} onChange={e => setForm(f => ({ ...f, uploadsCloseAt: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Maks. veličina fajla (MB)</label>
+              <input type="number" min={1} max={100} value={form.maxFileSizeMb}
+                onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-2 pt-2 border-t" style={{ borderColor: "var(--color-border-hi)" }}>
+          <Button variant="secondary" onClick={() => setShowCreate(false)}>Otkaži</Button>
+          <Button
+            disabled={!form.title.trim()}
+            loading={createMutation.isPending}
+            onClick={() => createMutation.mutate()}
+          >
+            Kreiraj
+          </Button>
+        </div>
+      </BaseModal>
+    </div>
+  );
+}

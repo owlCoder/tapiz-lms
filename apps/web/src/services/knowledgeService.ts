@@ -1,0 +1,170 @@
+import apiClient from "./apiClient";
+import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto } from "../models/knowledge/QuestionBank";
+import type {
+  QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto,
+} from "../models/knowledge/Quiz";
+import type {
+  PracticalActivitySummaryDto, PracticalActivityDetailDto,
+  MySubmissionDto, SubmissionDto, ActivityAttachmentDto, SubmissionFileDto,
+} from "../models/knowledge/PracticalActivity";
+
+// ── Question Banks ─────────────────────────────────────────────────────────────
+export const bankService = {
+  list: (subjectId: number) =>
+    apiClient.get<QuestionBankSummaryDto[]>(`/knowledge/banks/subject/${subjectId}`),
+
+  get: (bankId: number) =>
+    apiClient.get<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`),
+
+  create: (subjectId: number, name: string) =>
+    apiClient.post<QuestionBankDetailDto>(`/knowledge/banks/subject/${subjectId}`, { name }),
+
+  update: (bankId: number, name: string) =>
+    apiClient.patch<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`, { name }),
+
+  delete: (bankId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/banks/${bankId}`),
+
+  addQuestion: (bankId: number, data: {
+    text: string;
+    type: "single" | "multiple" | "truefalse";
+    points: number;
+    explanation?: string;
+    options: { text: string; is_correct: boolean }[];
+  }) => apiClient.post<QuestionDetailDto>(`/knowledge/banks/${bankId}/questions`, data),
+
+  updateQuestion: (bankId: number, questionId: number, data: Partial<{
+    text: string;
+    type: "single" | "multiple" | "truefalse";
+    points: number;
+    explanation: string;
+    options: { text: string; is_correct: boolean }[];
+  }>) => apiClient.patch<QuestionDetailDto>(`/knowledge/banks/${bankId}/questions/${questionId}`, data),
+
+  deleteQuestion: (bankId: number, questionId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/banks/${bankId}/questions/${questionId}`),
+};
+
+// ── Quizzes ────────────────────────────────────────────────────────────────────
+export const quizService = {
+  list: (subjectId: number) =>
+    apiClient.get<QuizSummaryDto[]>(`/knowledge/quizzes/subject/${subjectId}`),
+
+  get: (quizId: number) =>
+    apiClient.get<QuizDetailDto>(`/knowledge/quizzes/${quizId}`),
+
+  create: (subjectId: number, data: {
+    title: string;
+    questionIds: number[];
+    opensAt?: string;
+    closesAt?: string;
+    durationMinutes?: number;
+    maxAttempts?: number;
+    shuffleQuestions?: boolean;
+    shuffleOptions?: boolean;
+    showResultsAfter?: "submission" | "closing";
+    scoreColumnId?: number;
+  }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
+
+  update: (quizId: number, data: Partial<{
+    title: string;
+    questionIds: number[];
+    opensAt: string | null;
+    closesAt: string | null;
+    durationMinutes: number | null;
+    maxAttempts: number;
+    shuffleQuestions: boolean;
+    shuffleOptions: boolean;
+    showResultsAfter: "submission" | "closing";
+    scoreColumnId: number | null;
+  }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
+
+  delete: (quizId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/quizzes/${quizId}`),
+
+  getResults: (quizId: number) =>
+    apiClient.get<QuizResultsSummaryDto>(`/knowledge/quizzes/${quizId}/results`),
+
+  // Student
+  start: (quizId: number) =>
+    apiClient.post<QuizAttemptStartDto>(`/knowledge/quizzes/${quizId}/start`, {}),
+
+  submit: (attemptId: number, answers: { questionId: number; selectedOptions: number[] }[]) =>
+    apiClient.post<AttemptResultDto>(`/knowledge/attempts/${attemptId}/submit`, { answers }),
+
+  getResult: (attemptId: number) =>
+    apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result`),
+};
+
+// ── Practical Activities ───────────────────────────────────────────────────────
+export const practicalService = {
+  list: (subjectId: number) =>
+    apiClient.get<PracticalActivitySummaryDto[]>(`/knowledge/practical/subject/${subjectId}`),
+
+  get: (activityId: number) =>
+    apiClient.get<PracticalActivityDetailDto>(`/knowledge/practical/${activityId}`),
+
+  create: (subjectId: number, data: {
+    title: string;
+    activityType?: string;
+    description?: string;
+    visibleFrom?: string;
+    uploadsOpenAt?: string;
+    uploadsCloseAt?: string;
+    allowedMimeTypes?: string[];
+    maxFileSizeMb?: number;
+    scoreColumnId?: number;
+  }) => apiClient.post<PracticalActivityDetailDto>(`/knowledge/practical/subject/${subjectId}`, data),
+
+  update: (activityId: number, data: Partial<{
+    title: string;
+    activityType: string;
+    description: string;
+    visibleFrom: string | null;
+    uploadsOpenAt: string | null;
+    uploadsCloseAt: string | null;
+    allowedMimeTypes: string[];
+    maxFileSizeMb: number;
+    scoreColumnId: number | null;
+  }>) => apiClient.patch<PracticalActivityDetailDto>(`/knowledge/practical/${activityId}`, data),
+
+  delete: (activityId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/practical/${activityId}`),
+
+  uploadAttachment: (activityId: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return apiClient.post<ActivityAttachmentDto>(`/knowledge/practical/${activityId}/attachments`, form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
+  deleteAttachment: (activityId: number, attachmentId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/practical/${activityId}/attachments/${attachmentId}`),
+
+  getAttachmentDownloadUrl: (attachmentId: number) =>
+    apiClient.get<{ url: string }>(`/knowledge/practical/attachments/${attachmentId}/download`),
+
+  getAllSubmissions: (activityId: number) =>
+    apiClient.get<SubmissionDto[]>(`/knowledge/practical/${activityId}/submissions`),
+
+  getMySubmission: (activityId: number) =>
+    apiClient.get<MySubmissionDto | null>(`/knowledge/practical/${activityId}/my-submission`),
+
+  uploadFile: (activityId: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return apiClient.post<SubmissionFileDto>(`/knowledge/practical/${activityId}/submit`, form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
+  deleteFile: (activityId: number, fileId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/practical/${activityId}/submit/${fileId}`),
+
+  getFileDownloadUrl: (fileId: number) =>
+    apiClient.get<{ url: string }>(`/knowledge/practical/submission-files/${fileId}/download`),
+
+  gradeSubmission: (submissionId: number, data: { score?: number; comment?: string }) =>
+    apiClient.patch<{ message: string }>(`/knowledge/practical/submissions/${submissionId}/grade`, data),
+};

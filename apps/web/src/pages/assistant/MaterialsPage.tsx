@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { AssistantMaterialList } from "../../components/materials/AssistantMaterialList";
-import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader, SkeletonMaterialList } from "../../components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";
 import { useMySubjects } from "../../hooks/subjects/useSubjectQueries";
@@ -31,7 +31,7 @@ export default function MaterialsPage() {
         ) : (
           <PageHeader
             title="Materijali"
-            subtitle={`${subjects.length} ${subjects.length === 1 ? "predmet" : "predmeta"}`}
+            subtitle="Nastavni materijali i fajlovi organizovani po predmetima"
             icon={<Icon.Layers size={20} />}
           />
         )}
@@ -80,7 +80,7 @@ export default function MaterialsPage() {
         )}
 
         {/* Material list */}
-        {selected && <AssistantMaterialList subjectId={selected.id} />}
+        {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
       </div>
     </Layout>
   );

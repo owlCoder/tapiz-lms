@@ -30,6 +30,18 @@ export const qk = {
   materialsBySubject:(id: number, page = 1, limit = 10) => ["materials", "subject", id, page, limit] as const,
   materialsGrouped:  (id: number)      => ["materials", "subject", id, "grouped"] as const,
   material:          (id: number)      => ["materials", id]                    as const,
+  // Knowledge — theoretical
+  questionBanks:     (subjectId: number) => ["knowledge", "banks", subjectId]           as const,
+  questionBank:      (bankId: number)    => ["knowledge", "banks", "detail", bankId]    as const,
+  quizzes:           (subjectId: number) => ["knowledge", "quizzes", subjectId]         as const,
+  quiz:              (quizId: number)    => ["knowledge", "quizzes", "detail", quizId]  as const,
+  quizResults:       (quizId: number)    => ["knowledge", "quizzes", quizId, "results"] as const,
+  quizAttemptResult: (attemptId: number) => ["knowledge", "attempts", attemptId, "result"] as const,
+  // Knowledge — practical
+  practicalActivities:  (subjectId: number)   => ["knowledge", "practical", subjectId]             as const,
+  practicalActivity:    (activityId: number)  => ["knowledge", "practical", "detail", activityId]  as const,
+  practicalSubmissions: (activityId: number)  => ["knowledge", "practical", activityId, "submissions"] as const,
+  mySubmission:         (activityId: number)  => ["knowledge", "practical", activityId, "my-submission"] as const,
   notifications:     ()               => ["notifications"]                    as const,
   notifUnread:       ()               => ["notifications", "unread"]          as const,
   reportWeekly:      ()               => ["reports", "weekly"]                as const,

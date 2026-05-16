@@ -1,0 +1,239 @@
+import { useRef, useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../hooks/queryKeys";
+import { practicalService } from "../../../services/knowledgeService";
+import { Button } from "../../ui/forms/Button";
+import { Spinner } from "../../ui/feedback/Spinner";
+import * as Icon from "../../icons";
+import type { SubmissionDto } from "../../../models/knowledge/PracticalActivity";
+
+interface Props {
+  activityId: number;
+  subjectId: number;
+}
+
+function formatBytes(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function formatDate(d: string | null) {
+  if (!d) return "—";
+  return new Date(d).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+export function PracticalActivityDetail({ activityId, subjectId }: Props) {
+  const qc = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const { data: activity, isLoading } = useQuery({
+    queryKey: qk.practicalActivity(activityId),
+    queryFn: () => practicalService.get(activityId).then(r => r.data),
+  });
+
+  const { data: submissions = [], isLoading: subsLoading } = useQuery({
+    queryKey: qk.practicalSubmissions(activityId),
+    queryFn: () => practicalService.getAllSubmissions(activityId).then(r => r.data),
+  });
+
+  const uploadMutation = useMutation({
+    mutationFn: (file: File) => practicalService.uploadAttachment(activityId, file),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.practicalActivity(activityId) });
+      qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+    },
+  });
+
+  const deleteAttachmentMutation = useMutation({
+    mutationFn: (attachmentId: number) => practicalService.deleteAttachment(activityId, attachmentId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.practicalActivity(activityId) });
+      qc.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+    },
+  });
+
+  const downloadAttachmentMutation = useMutation({
+    mutationFn: (attachmentId: number) => practicalService.getAttachmentDownloadUrl(attachmentId).then(r => r.data.url),
+    onSuccess: (url) => window.open(url, "_blank"),
+  });
+
+  const downloadSubmissionFileMutation = useMutation({
+    mutationFn: (fileId: number) => practicalService.getFileDownloadUrl(fileId).then(r => r.data.url),
+    onSuccess: (url) => window.open(url, "_blank"),
+  });
+
+  const [grading, setGrading] = useState<{ submissionId: number; score: string; comment: string } | null>(null);
+
+  const gradeMutation = useMutation({
+    mutationFn: () => practicalService.gradeSubmission(grading!.submissionId, {
+      score: grading!.score ? parseFloat(grading!.score) : undefined,
+      comment: grading!.comment || undefined,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.practicalSubmissions(activityId) });
+      setGrading(null);
+    },
+  });
+
+  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (!activity) return null;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div>
+        <div className="flex items-center gap-2 mb-1">
+          <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{activity.title}</h3>
+          <span className="text-[10px] px-1.5 py-0.5 font-mono"
+            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-3)" }}>
+            {activity.activityType}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
+          <span>Vidljiv: {formatDate(activity.visibleFrom)}</span>
+          <span>Upload: {formatDate(activity.uploadsOpenAt)} — {formatDate(activity.uploadsCloseAt)}</span>
+          <span>Maks. {activity.maxFileSizeMb} MB</span>
+        </div>
+        {activity.description && (
+          <p className="text-sm mt-2 whitespace-pre-wrap" style={{ color: "var(--color-txt-2)" }}>{activity.description}</p>
+        )}
+      </div>
+
+      {/* Task attachments */}
+      <div>
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Fajlovi zadatka ({activity.attachments.length})</p>
+          <div>
+            <input ref={fileInputRef} type="file" className="hidden" onChange={e => {
+              const f = e.target.files?.[0];
+              if (f) uploadMutation.mutate(f);
+              e.target.value = "";
+            }} />
+            <Button size="xs" variant="ghost" icon={<Icon.Plus size={12} />} loading={uploadMutation.isPending}
+              onClick={() => fileInputRef.current?.click()}>
+              Dodaj fajl
+            </Button>
+          </div>
+        </div>
+        {activity.attachments.length === 0 ? (
+          <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
+            Nema priloženih fajlova.
+          </p>
+        ) : (
+          <div className="space-y-1">
+            {activity.attachments.map(att => (
+              <div key={att.id} className="flex items-center justify-between px-3 py-2"
+                style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+                <div>
+                  <p className="text-xs font-medium" style={{ color: "var(--color-txt-1)" }}>{att.fileName}</p>
+                  <p className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>{formatBytes(att.size)}</p>
+                </div>
+                <div className="flex gap-1.5">
+                  <Button size="xs" variant="ghost" icon={<Icon.Download size={12} />}
+                    loading={downloadAttachmentMutation.isPending}
+                    onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
+                  <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
+                    loading={deleteAttachmentMutation.isPending}
+                    onClick={() => {
+                      if (confirm("Obrisati fajl?")) deleteAttachmentMutation.mutate(att.id);
+                    }} title="Obriši" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Submissions */}
+      <div>
+        <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>
+          Predaje studenata ({submissions.length})
+        </p>
+        {subsLoading ? (
+          <div className="py-4 flex justify-center"><Spinner /></div>
+        ) : submissions.length === 0 ? (
+          <p className="text-xs py-4 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
+            Nema predaja.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {submissions.map(sub => (
+              <SubmissionRow
+                key={sub.id}
+                submission={sub}
+                onGrade={() => setGrading({ submissionId: sub.id, score: sub.score?.toString() ?? "", comment: sub.comment ?? "" })}
+                onDownloadFile={(fid) => downloadSubmissionFileMutation.mutate(fid)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Grade modal */}
+      {grading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(5,6,8,0.75)" }}
+          onClick={e => e.target === e.currentTarget && setGrading(null)}>
+          <div className="w-full max-w-sm p-6 space-y-4"
+            style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}>
+            <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Ocena predaje</h3>
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Poeni</label>
+              <input type="number" value={grading.score} onChange={e => setGrading(g => g && ({ ...g, score: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Komentar</label>
+              <textarea rows={3} value={grading.comment} onChange={e => setGrading(g => g && ({ ...g, comment: e.target.value }))}
+                className="w-full px-3 py-2 text-sm outline-none resize-none"
+                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setGrading(null)}>Otkaži</Button>
+              <Button loading={gradeMutation.isPending} onClick={() => gradeMutation.mutate()}>Sačuvaj</Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SubmissionRow({ submission, onGrade, onDownloadFile }: {
+  submission: SubmissionDto;
+  onGrade: () => void;
+  onDownloadFile: (fileId: number) => void;
+}) {
+  return (
+    <div className="px-4 py-3 space-y-2" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium" style={{ color: "var(--color-txt-1)" }}>{submission.studentName}</p>
+          <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{submission.indexNumber}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          {submission.score !== null && (
+            <span className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{submission.score} bod.</span>
+          )}
+          <Button size="xs" variant="outline-primary" onClick={onGrade}>Oceni</Button>
+        </div>
+      </div>
+
+      {submission.comment && (
+        <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>Komentar: {submission.comment}</p>
+      )}
+
+      {submission.files.length > 0 && (
+        <div className="space-y-1 pl-2">
+          {submission.files.map(f => (
+            <div key={f.id} className="flex items-center justify-between">
+              <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>{f.fileName}</span>
+              <Button size="xs" variant="ghost" icon={<Icon.Download size={11} />} onClick={() => onDownloadFile(f.id)} title="Preuzmi" />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

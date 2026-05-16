@@ -1,0 +1,365 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../hooks/queryKeys";
+import { bankService } from "../../../services/knowledgeService";
+import { Button } from "../../ui/forms/Button";
+import { BaseModal } from "../../ui/modals/BaseModal";
+import { Spinner } from "../../ui/feedback/Spinner";
+import * as Icon from "../../icons";
+import type { QuestionDetailDto } from "../../../models/knowledge/QuestionBank";
+
+interface Props {
+  bankId: number;
+  bankName: string;
+  subjectId: number;
+}
+
+type QuestionType = "single" | "multiple" | "truefalse";
+
+const TYPE_LABELS: Record<QuestionType, string> = {
+  single: "Jedan tačan odgovor",
+  multiple: "Više tačnih odgovora",
+  truefalse: "Tačno/Netačno",
+};
+
+function emptyForm() {
+  return {
+    text: "",
+    type: "single" as QuestionType,
+    points: 1,
+    explanation: "",
+    options: [
+      { text: "", is_correct: false },
+      { text: "", is_correct: false },
+    ],
+  };
+}
+
+export function QuestionBankDetail({ bankId, bankName, subjectId }: Props) {
+  const qc = useQueryClient();
+  const [showForm, setShowForm] = useState(false);
+  const [editingQuestion, setEditingQuestion] = useState<QuestionDetailDto | null>(null);
+  const [form, setForm] = useState(emptyForm());
+
+  const { data: bank, isLoading } = useQuery({
+    queryKey: qk.questionBank(bankId),
+    queryFn: () => bankService.get(bankId).then(r => r.data),
+  });
+
+  const addMutation = useMutation({
+    mutationFn: () => bankService.addQuestion(bankId, {
+      ...form,
+      options: form.type === "truefalse"
+        ? [{ text: "Tačno", is_correct: true }, { text: "Netačno", is_correct: false }]
+        : form.options,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
+      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
+      setShowForm(false);
+      setForm(emptyForm());
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
+      ...form,
+      options: form.type === "truefalse"
+        ? [{ text: "Tačno", is_correct: true }, { text: "Netačno", is_correct: false }]
+        : form.options,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
+      setEditingQuestion(null);
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (questionId: number) => bankService.deleteQuestion(bankId, questionId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
+      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
+    },
+  });
+
+  const openEdit = (q: QuestionDetailDto) => {
+    setEditingQuestion(q);
+    setForm({
+      text: q.text,
+      type: q.type,
+      points: q.points,
+      explanation: q.explanation ?? "",
+      options: q.options.map(o => ({ text: o.text, is_correct: o.is_correct })),
+    });
+  };
+
+  const openNew = () => {
+    setForm(emptyForm());
+    setShowForm(true);
+  };
+
+  if (isLoading) return <div className="py-8 flex justify-center"><Spinner /></div>;
+  if (!bank) return null;
+
+  const questions = bank.questions ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{bankName}</h3>
+          <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+            {questions.length} {questions.length === 1 ? "pitanje" : "pitanja"}
+          </p>
+        </div>
+        <Button icon={<Icon.Plus size={15} />} onClick={openNew}>
+          Dodaj pitanje
+        </Button>
+      </div>
+
+      {questions.length === 0 ? (
+        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema pitanja u ovoj banci.</p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {questions.map((q, i) => (
+            <div
+              key={q.id}
+              className="px-4 py-3 space-y-2"
+              style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-mono mb-1" style={{ color: "var(--color-txt-4)" }}>
+                    #{i + 1} · {TYPE_LABELS[q.type]} · {q.points} {q.points === 1 ? "bod" : "boda"}
+                  </p>
+                  <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Button size="xs" variant="ghost" icon={<Icon.Edit size={12} />} onClick={() => openEdit(q)} title="Uredi" />
+                  <Button
+                    size="xs"
+                    variant="outline-danger"
+                    icon={<Icon.Trash size={12} />}
+                    loading={deleteMutation.isPending}
+                    onClick={() => {
+                      if (confirm("Obrisati pitanje?")) deleteMutation.mutate(q.id);
+                    }}
+                    title="Obriši"
+                  />
+                </div>
+              </div>
+              <div className="space-y-1 pl-2">
+                {q.options.map(o => (
+                  <div key={o.id} className="flex items-center gap-2">
+                    <span
+                      className="w-3 h-3 shrink-0"
+                      style={{
+                        background: o.is_correct ? "var(--color-good)" : "transparent",
+                        border: `1px solid ${o.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
+                        borderRadius: q.type === "multiple" ? 2 : "50%",
+                      }}
+                    />
+                    <span className="text-xs" style={{ color: o.is_correct ? "var(--color-good)" : "var(--color-txt-3)" }}>
+                      {o.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {q.explanation && (
+                <p className="text-xs italic pl-2" style={{ color: "var(--color-txt-4)" }}>
+                  Objašnjenje: {q.explanation}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* New question modal */}
+      <QuestionFormModal
+        isOpen={showForm}
+        onClose={() => setShowForm(false)}
+        title="Novo pitanje"
+        form={form}
+        setForm={setForm}
+        onSubmit={() => addMutation.mutate()}
+        isPending={addMutation.isPending}
+      />
+
+      {/* Edit question modal */}
+      <QuestionFormModal
+        isOpen={editingQuestion !== null}
+        onClose={() => setEditingQuestion(null)}
+        title="Uredi pitanje"
+        form={form}
+        setForm={setForm}
+        onSubmit={() => updateMutation.mutate()}
+        isPending={updateMutation.isPending}
+      />
+    </div>
+  );
+}
+
+interface FormState {
+  text: string;
+  type: QuestionType;
+  points: number;
+  explanation: string;
+  options: { text: string; is_correct: boolean }[];
+}
+
+function QuestionFormModal({
+  isOpen, onClose, title, form, setForm, onSubmit, isPending,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  form: FormState;
+  setForm: React.Dispatch<React.SetStateAction<FormState>>;
+  onSubmit: () => void;
+  isPending: boolean;
+}) {
+  const canSubmit =
+    form.text.trim() &&
+    (form.type === "truefalse" || (form.options.length >= 2 && form.options.some(o => o.is_correct)));
+
+  const setOption = (i: number, field: "text" | "is_correct", val: string | boolean) => {
+    setForm(f => {
+      const opts = [...f.options];
+      opts[i] = { ...opts[i], [field]: val };
+      if (field === "is_correct" && val === true && f.type === "single") {
+        return { ...f, options: opts.map((o, j) => ({ ...o, is_correct: j === i })) };
+      }
+      return { ...f, options: opts };
+    });
+  };
+
+  return (
+    <BaseModal isOpen={isOpen} onClose={onClose} title={title} xShown size="lg">
+      <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+        <div>
+          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tip pitanja</label>
+          <div className="flex gap-2 flex-wrap">
+            {(["single", "multiple", "truefalse"] as QuestionType[]).map(t => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setForm(f => ({ ...f, type: t }))}
+                className="px-3 py-1.5 text-xs"
+                style={{
+                  background: form.type === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                  border: `1px solid ${form.type === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                  color: form.type === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
+                }}
+              >
+                {TYPE_LABELS[t]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Tekst pitanja</label>
+          <textarea
+            rows={3}
+            value={form.text}
+            onChange={e => setForm(f => ({ ...f, text: e.target.value }))}
+            className="w-full px-3 py-2 text-sm outline-none resize-none"
+            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+            placeholder="Unesite tekst pitanja..."
+          />
+        </div>
+
+        <div className="flex gap-4 items-center">
+          <div className="flex-1">
+            <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Bodovi</label>
+            <input
+              type="number"
+              min={0.5}
+              step={0.5}
+              value={form.points}
+              onChange={e => setForm(f => ({ ...f, points: parseFloat(e.target.value) || 1 }))}
+              className="w-full px-3 py-2 text-sm outline-none"
+              style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+            />
+          </div>
+        </div>
+
+        {form.type !== "truefalse" && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Opcije odgovora</label>
+              <Button
+                size="xs"
+                variant="ghost"
+                icon={<Icon.Plus size={11} />}
+                onClick={() => setForm(f => ({ ...f, options: [...f.options, { text: "", is_correct: false }] }))}
+              >
+                Dodaj opciju
+              </Button>
+            </div>
+            {form.options.map((opt, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOption(i, "is_correct", !opt.is_correct)}
+                  className="w-4 h-4 shrink-0 flex items-center justify-center"
+                  style={{
+                    background: opt.is_correct ? "var(--color-good)" : "transparent",
+                    border: `1px solid ${opt.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
+                    borderRadius: form.type === "multiple" ? 2 : "50%",
+                  }}
+                >
+                  {opt.is_correct && <Icon.Check size={10} style={{ color: "black" }} />}
+                </button>
+                <input
+                  value={opt.text}
+                  onChange={e => setOption(i, "text", e.target.value)}
+                  className="flex-1 px-2 py-1.5 text-sm outline-none"
+                  style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+                  placeholder={`Opcija ${i + 1}`}
+                />
+                {form.options.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setForm(f => ({ ...f, options: f.options.filter((_, j) => j !== i) }))}
+                    style={{ color: "var(--color-warn)" }}
+                  >
+                    <Icon.X size={13} />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div>
+          <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>
+            Objašnjenje (opciono — prikazuje se studentu posle zatvaranja testa)
+          </label>
+          <textarea
+            rows={2}
+            value={form.explanation}
+            onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
+            className="w-full px-3 py-2 text-sm outline-none resize-none"
+            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+            placeholder="Opciono objašnjenje..."
+          />
+        </div>
+      </div>
+
+      <div className="flex justify-end gap-2 pt-2 border-t" style={{ borderColor: "var(--color-border-hi)" }}>
+        <Button variant="secondary" onClick={onClose}>Otkaži</Button>
+        <Button
+          disabled={!canSubmit}
+          loading={isPending}
+          onClick={onSubmit}
+        >
+          Sačuvaj
+        </Button>
+      </div>
+    </BaseModal>
+  );
+}

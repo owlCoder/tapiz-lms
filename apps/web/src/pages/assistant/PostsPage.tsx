@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Layout from "../../components/layout/UILayout";
 import { PageHeader } from "../../components/shared/PageHeader";
 import { AssistantPostList } from "../../components/posts/AssistantPostList";
-import { SkeletonPageHeader } from "../../components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader, SkeletonPostList } from "../../components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../components/ui/skeleton/Skeleton";
 import * as Icon from "../../components/icons";
 import { useMySubjects } from "../../hooks/subjects/useSubjectQueries";
@@ -31,7 +31,7 @@ export default function PostsPage() {
         ) : (
           <PageHeader
             title="Objave"
-            subtitle={`${subjects.length} ${subjects.length === 1 ? "predmet" : "predmeta"}`}
+            subtitle="Obaveštenja i informacije za studente po predmetima"
             icon={<Icon.Clipboard size={20} />}
           />
         )}
@@ -80,7 +80,7 @@ export default function PostsPage() {
         )}
 
         {/* Post list */}
-        {selected && <AssistantPostList subjectId={selected.id} />}
+        {isLoading ? <SkeletonPostList /> : selected && <AssistantPostList subjectId={selected.id} />}
       </div>
     </Layout>
   );
