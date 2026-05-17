@@ -1,7 +1,7 @@
 import apiClient from "../../../services/apiClient";
 
-const BASE = "/api/admin";
-const INST = "/api/institutions";
+const BASE = "/admin";
+const INST = "/institutions";
 
 export const adminService = {
   // ── Institutions ──────────────────────────────────────────────────────────

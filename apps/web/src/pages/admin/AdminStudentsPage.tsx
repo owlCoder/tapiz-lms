@@ -6,7 +6,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import Pagination from "../../shared/components/ui/Pagination";
-import { ActivityMenu, X } from "../../shared/components/icons";
+import { ActivityMenu, X, Check, Book, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface StudentRow { id: number; firstName: string; lastName: string; email: string; smer: string; indexNumber: number; enrollmentYear: number; isActive: boolean; universityId: number | null; facultyId: number | null; }
@@ -92,7 +92,7 @@ export default function AdminStudentsPage() {
           <div className="border-2 border-warn/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
             <SectionHeader num="⚠" title={`PROMENA FAKULTETA — ${facultyTarget.firstName} ${facultyTarget.lastName}`} />
             <div className="flex items-start gap-2 px-3 py-2.5 bg-warn/10 border border-warn text-xs text-warn font-mono">
-              Ova akcija brise prethodne enrollment podatke studenta.
+              Ova akcija briše prethodne enrollment podatke studenta.
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Univerzitet">
@@ -112,8 +112,8 @@ export default function AdminStudentsPage() {
               )}
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={() => setFacultyTarget(null)}>Odustani</Button>
-              <Button variant="warning" onClick={() => facultyMutation.mutate()} loading={facultyMutation.isPending}>Promeni</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={() => setFacultyTarget(null)}>Odustani</Button>
+              <Button variant="warning" icon={<Check size={14} />} onClick={() => facultyMutation.mutate()} loading={facultyMutation.isPending}>Promeni</Button>
             </div>
           </div>
         )}
@@ -160,8 +160,11 @@ export default function AdminStudentsPage() {
                     <td className="px-4 py-3 text-txt-4 text-xs">{s.facultyId ? `F:${s.facultyId}` : "—"}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1.5">
-                        <Button variant="outline-secondary" size="xs" onClick={() => openFaculty(s)}>Fakultet</Button>
-                        <Button variant={s.isActive ? "outline-danger" : "outline-success"} size="xs" onClick={() => activateMutation.mutate({ id: s.id, isActive: !s.isActive })}>
+                        <Button variant="outline-secondary" size="xs" icon={<Book size={12} />} onClick={() => openFaculty(s)}>Fakultet</Button>
+                        <Button
+                          variant={s.isActive ? "outline-danger" : "outline-success"} size="xs"
+                          icon={s.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
+                          onClick={() => activateMutation.mutate({ id: s.id, isActive: !s.isActive })}>
                           {s.isActive ? "Deaktiviraj" : "Aktiviraj"}
                         </Button>
                       </div>

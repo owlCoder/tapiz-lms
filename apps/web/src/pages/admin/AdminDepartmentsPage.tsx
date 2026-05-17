@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { Table, Plus, X } from "../../shared/components/icons";
+import { Table, Plus, X, Check, Trash } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface University { id: number; name: string; shortName: string; }
@@ -129,7 +129,7 @@ export default function AdminDepartmentsPage() {
                 <div className="border-2 border-primary-300/40 bg-ink-200 p-4 space-y-3 animate-fade-in-up">
                   <div className="grid grid-cols-2 gap-3">
                     <Field label="Naziv">
-                      <input className={iS} value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} placeholder="Npr. Departman za racunarstvo" />
+                      <input className={iS} value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} placeholder="Npr. Departman za računarstvo" />
                     </Field>
                     <Field label="Kratko ime (opciono)">
                       <input className={iS} value={deptForm.shortName} onChange={(e) => setDeptForm({ ...deptForm, shortName: e.target.value })} placeholder="Npr. DRC" />
@@ -137,7 +137,7 @@ export default function AdminDepartmentsPage() {
                   </div>
                   <div className="flex gap-2 justify-end">
                     <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => setShowDeptForm(false)}>Odustani</Button>
-                    <Button variant="primary" size="xs" onClick={() => createDeptMutation.mutate()} loading={createDeptMutation.isPending}>Sacuvaj</Button>
+                    <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createDeptMutation.mutate()} loading={createDeptMutation.isPending}>Sačuvaj</Button>
                   </div>
                 </div>
               )}
@@ -157,7 +157,10 @@ export default function AdminDepartmentsPage() {
                       <div className="text-sm font-semibold text-txt-1">{d.name}</div>
                       {d.shortName && <div className="font-mono text-[10px] text-txt-4">{d.shortName}</div>}
                     </div>
-                    <Button variant="outline-danger" size="xs" onClick={(e) => { e.stopPropagation(); if (window.confirm("Obrisati departman?")) deleteDeptMutation.mutate(d.id); }}>Obrisi</Button>
+                    <Button variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                      onClick={(e) => { e.stopPropagation(); if (window.confirm("Obrisati departman?")) deleteDeptMutation.mutate(d.id); }}>
+                      Obriši
+                    </Button>
                   </div>
                 ))}
               </div>
@@ -176,7 +179,7 @@ export default function AdminDepartmentsPage() {
                 <div className="border-2 border-signal-400/40 bg-ink-200 p-4 space-y-3 animate-fade-in-up">
                   <div className="grid grid-cols-2 gap-3">
                     <Field label="Naziv">
-                      <input className={iS} value={chairForm.name} onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })} placeholder="Npr. Katedra za softversko inzenjerstvo" />
+                      <input className={iS} value={chairForm.name} onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })} placeholder="Npr. Katedra za softversko inženjerstvo" />
                     </Field>
                     <Field label="Kratko ime (opciono)">
                       <input className={iS} value={chairForm.shortName} onChange={(e) => setChairForm({ ...chairForm, shortName: e.target.value })} placeholder="Npr. KSI" />
@@ -184,7 +187,7 @@ export default function AdminDepartmentsPage() {
                   </div>
                   <div className="flex gap-2 justify-end">
                     <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => setShowChairForm(false)}>Odustani</Button>
-                    <Button variant="primary" size="xs" onClick={() => createChairMutation.mutate()} loading={createChairMutation.isPending}>Sacuvaj</Button>
+                    <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createChairMutation.mutate()} loading={createChairMutation.isPending}>Sačuvaj</Button>
                   </div>
                 </div>
               )}
@@ -203,7 +206,10 @@ export default function AdminDepartmentsPage() {
                         <div className="text-sm font-semibold text-txt-1">{ch.name}</div>
                         {ch.shortName && <div className="font-mono text-[10px] text-txt-4">{ch.shortName}</div>}
                       </div>
-                      <Button variant="outline-danger" size="xs" onClick={() => { if (window.confirm("Obrisati katedru?")) deleteChairMutation.mutate(ch.id); }}>Obrisi</Button>
+                      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                        onClick={() => { if (window.confirm("Obrisati katedru?")) deleteChairMutation.mutate(ch.id); }}>
+                        Obriši
+                      </Button>
                     </div>
                   ))}
                 </div>

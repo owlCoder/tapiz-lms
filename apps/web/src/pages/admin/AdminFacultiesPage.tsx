@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { Book, Plus, X } from "../../shared/components/icons";
+import { Book, Plus, X, Check, Trash, Gear } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface University { id: number; name: string; shortName: string; }
@@ -18,7 +18,7 @@ function PlanBadge({ plan }: { plan: string }) {
   const cls = plan === "institution" ? "bg-primary-300/20 text-primary-300"
     : plan === "pro" ? "bg-signal-400/20 text-signal-400"
     : "bg-ink-400/60 text-txt-4";
-  return <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
+  return <span className={`inline-block font-semibold font-mono text-[9px] tracking-[.1em] uppercase px-2 py-0.5 ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
 }
 
 function SkeletonRows({ cols }: { cols: number }) {
@@ -124,16 +124,16 @@ export default function AdminFacultiesPage() {
             <SectionHeader num="+" title="NOVI FAKULTET" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Naziv">
-                <input className={iS} value={createForm.name} onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })} placeholder="Npr. Fakultet tehnickih nauka" />
+                <input className={iS} value={createForm.name} onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })} placeholder="Npr. Fakultet tehničkih nauka" />
               </Field>
               <Field label="Kratko ime">
                 <input className={iS} value={createForm.shortName} onChange={(e) => setCreateForm({ ...createForm, shortName: e.target.value })} placeholder="Npr. FTN" />
               </Field>
             </div>
-            {createMutation.isError && <p className="text-warn text-xs font-mono">Greska pri kreiranju.</p>}
+            {createMutation.isError && <p className="text-warn text-xs font-mono">Greška pri kreiranju.</p>}
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
-              <Button variant="primary" onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sacuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -148,7 +148,7 @@ export default function AdminFacultiesPage() {
                   {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
                 </select>
               </Field>
-              <Field label="Licenca istice (opciono)">
+              <Field label="Licenca ističe (opciono)">
                 <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
               </Field>
               <div className="flex items-center gap-3 pt-5">
@@ -157,8 +157,8 @@ export default function AdminFacultiesPage() {
               </div>
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
-              <Button variant="primary" onClick={() => licenseMutation.mutate(licTarget.id)} loading={licenseMutation.isPending}>Sacuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => licenseMutation.mutate(licTarget.id)} loading={licenseMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -188,17 +188,17 @@ export default function AdminFacultiesPage() {
                       <td className="px-4 py-3"><PlanBadge plan={f.plan} /></td>
                       <td className="px-4 py-3">
                         {f.licenseActive
-                          ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">Aktivna</span>
+                          ? <span className="font-mono text-[9px] tracking-[.1em] uppercase text-signal-400">Aktivna</span>
                           : <span className="text-txt-4 text-xs">—</span>}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex gap-1.5">
-                          <Button variant="outline-secondary" size="xs" onClick={() => {
+                          <Button variant="outline-secondary" size="xs" icon={<Gear size={12} />} onClick={() => {
                             setLicForm({ plan: f.plan, licenseActive: f.licenseActive ?? false, licenseExpiresAt: f.licenseExpiresAt?.slice(0, 10) ?? "" });
                             setLicTarget(f);
                             setInlineForm("license");
                           }}>Licenca</Button>
-                          <Button variant="outline-danger" size="xs" onClick={() => { if (window.confirm(`Obrisati "${f.name}"?`)) deleteMutation.mutate(f.id); }}>Obrisi</Button>
+                          <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => { if (window.confirm(`Obrisati "${f.name}"?`)) deleteMutation.mutate(f.id); }}>Obriši</Button>
                         </div>
                       </td>
                     </tr>

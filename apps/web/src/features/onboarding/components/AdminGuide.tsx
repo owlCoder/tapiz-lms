@@ -5,10 +5,10 @@ interface Props { open: boolean; onClose: () => void; }
 
 const SECTIONS = [
   { icon: <Layers size={16} />, title: "Univerziteti", desc: "Dodajte univerzitete, podesite plan (Starter/Pro/Institucija) i upravljajte licencama." },
-  { icon: <Book size={16} />, title: "Fakulteti", desc: "Po svakom univerzitetu mozete kreirati fakultete i dodeliti im plan i licencu." },
+  { icon: <Book size={16} />, title: "Fakulteti", desc: "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu." },
   { icon: <Users size={16} />, title: "Asistenti", desc: "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu." },
   { icon: <ActivityMenu size={16} />, title: "Studenti", desc: "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet." },
-  { icon: <Clipboard size={16} />, title: "Menadzeri", desc: "Kreirajte naloge za faculty menadzere i dodeljujte ih fakultetima." },
+  { icon: <Clipboard size={16} />, title: "Menadžeri", desc: "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima." },
 ];
 
 export function AdminGuide({ open, onClose }: Props) {
@@ -21,7 +21,7 @@ export function AdminGuide({ open, onClose }: Props) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="font-mono text-[9px] tracking-[.18em] uppercase text-primary-300 mb-0.5">TAPIZ LMS · SUPER ADMIN</div>
-            <div className="font-display font-bold text-sm text-txt-1">eUputstvo — Adminstratorski panel</div>
+            <div className="font-display font-bold text-sm text-txt-1">eUputstvo — Administratorski panel</div>
           </div>
           <button onClick={onClose} className="text-txt-4 hover:text-txt-1 bg-none border-none cursor-pointer p-1">
             <X size={18} />
@@ -31,7 +31,7 @@ export function AdminGuide({ open, onClose }: Props) {
         {/* Body */}
         <div className="overflow-y-auto p-5 space-y-4">
           <p className="font-mono text-xs text-txt-3 leading-relaxed">
-            Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled kljucnih sekcija.
+            Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled ključnih sekcija.
           </p>
 
           {SECTIONS.map(({ icon, title, desc }) => (
@@ -49,7 +49,7 @@ export function AdminGuide({ open, onClose }: Props) {
           <div className="border border-warn/40 bg-warn/5 p-3.5">
             <div className="font-mono text-[10px] tracking-[.1em] uppercase text-warn mb-1">Napomena</div>
             <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
-              Brisanje univerziteta ili fakulteta moze uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.
+              Brisanje univerziteta ili fakulteta može uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.
             </p>
           </div>
         </div>

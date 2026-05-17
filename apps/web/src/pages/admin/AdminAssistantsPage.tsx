@@ -6,7 +6,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import Pagination from "../../shared/components/ui/Pagination";
-import { Users, X } from "../../shared/components/icons";
+import { Users, X, Check, Gear, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface AssistantRow { id: number; firstName: string; lastName: string; email: string; isActive: boolean; plan: string; facultyId: number | null; universityId: number | null; }
@@ -105,13 +105,13 @@ export default function AdminAssistantsPage() {
                   {PLANS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
                 </select>
               </Field>
-              <Field label="Istice (opciono)">
+              <Field label="Ističe (opciono)">
                 <input type="date" className={iS} value={planForm.planExpiresAt} onChange={(e) => setPlanForm({ ...planForm, planExpiresAt: e.target.value })} />
               </Field>
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={() => setInlineForm(null)}>Odustani</Button>
-              <Button variant="primary" onClick={() => planMutation.mutate(inlineForm.a.id)} loading={planMutation.isPending}>Sacuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={() => setInlineForm(null)}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => planMutation.mutate(inlineForm.a.id)} loading={planMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -139,8 +139,8 @@ export default function AdminAssistantsPage() {
               )}
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={() => setInlineForm(null)}>Odustani</Button>
-              <Button variant="primary" onClick={() => instMutation.mutate(inlineForm.a.id)} loading={instMutation.isPending}>Sacuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={() => setInlineForm(null)}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => instMutation.mutate(inlineForm.a.id)} loading={instMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -186,9 +186,18 @@ export default function AdminAssistantsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1.5 flex-wrap">
-                        <Button variant="outline-secondary" size="xs" onClick={() => { setPlanForm({ plan: a.plan, planExpiresAt: "" }); setInlineForm({ type: "plan", a }); }}>Plan</Button>
-                        <Button variant="outline-secondary" size="xs" onClick={() => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setInlineForm({ type: "inst", a }); }}>Institucija</Button>
-                        <Button variant={a.isActive ? "outline-danger" : "outline-success"} size="xs" onClick={() => activateMutation.mutate({ id: a.id, isActive: !a.isActive })}>
+                        <Button variant="outline-secondary" size="xs" icon={<Gear size={12} />}
+                          onClick={() => { setPlanForm({ plan: a.plan, planExpiresAt: "" }); setInlineForm({ type: "plan", a }); }}>
+                          Plan
+                        </Button>
+                        <Button variant="outline-secondary" size="xs" icon={<Users size={12} />}
+                          onClick={() => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setInlineForm({ type: "inst", a }); }}>
+                          Institucija
+                        </Button>
+                        <Button
+                          variant={a.isActive ? "outline-danger" : "outline-success"} size="xs"
+                          icon={a.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
+                          onClick={() => activateMutation.mutate({ id: a.id, isActive: !a.isActive })}>
                           {a.isActive ? "Deaktiviraj" : "Aktiviraj"}
                         </Button>
                       </div>

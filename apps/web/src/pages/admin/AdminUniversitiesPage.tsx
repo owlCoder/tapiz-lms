@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { Layers, Plus, X } from "../../shared/components/icons";
+import { Layers, Plus, X, Check, Edit, Trash, Gear } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface University {
@@ -133,8 +133,8 @@ export default function AdminUniversitiesPage() {
             </div>
             {createMutation.isError && <p className="text-warn text-xs font-mono">Greška pri kreiranju.</p>}
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
-              <Button variant="primary" onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sačuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -155,8 +155,8 @@ export default function AdminUniversitiesPage() {
               </Field>
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
-              <Button variant="primary" onClick={() => updateMutation.mutate(editTarget.id)} loading={updateMutation.isPending}>Sačuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => updateMutation.mutate(editTarget.id)} loading={updateMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -171,7 +171,7 @@ export default function AdminUniversitiesPage() {
                   {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
                 </select>
               </Field>
-              <Field label="Licenca istice (opciono)">
+              <Field label="Licenca ističe (opciono)">
                 <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
               </Field>
               <div className="flex items-center gap-3 pt-5">
@@ -180,8 +180,8 @@ export default function AdminUniversitiesPage() {
               </div>
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
-              <Button variant="primary" onClick={() => licenseMutation.mutate(editTarget.id)} loading={licenseMutation.isPending}>Sačuvaj</Button>
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" icon={<Check size={14} />} onClick={() => licenseMutation.mutate(editTarget.id)} loading={licenseMutation.isPending}>Sačuvaj</Button>
             </div>
           </div>
         )}
@@ -216,9 +216,9 @@ export default function AdminUniversitiesPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1.5">
-                        <Button variant="outline-secondary" size="xs" onClick={() => openEdit(u)}>Izmeni</Button>
-                        <Button variant="outline-secondary" size="xs" onClick={() => openLicense(u)}>Licenca</Button>
-                        <Button variant="outline-danger" size="xs" onClick={() => { if (window.confirm(`Obrisati "${u.name}"?`)) deleteMutation.mutate(u.id); }}>Obrisi</Button>
+                        <Button variant="outline-secondary" size="xs" icon={<Edit size={12} />} onClick={() => openEdit(u)}>Izmeni</Button>
+                        <Button variant="outline-secondary" size="xs" icon={<Gear size={12} />} onClick={() => openLicense(u)}>Licenca</Button>
+                        <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => { if (window.confirm(`Obrisati "${u.name}"?`)) deleteMutation.mutate(u.id); }}>Obriši</Button>
                       </div>
                     </td>
                   </tr>
