@@ -157,6 +157,29 @@ export function createAdminRouter(adminService: AdminService, institutionService
     return c.json(result.value);
   });
 
+  r.post("/universities", async (c) => {
+    const body = await c.req.json();
+    if (!body.name || !body.shortName) return sendError(c, "name i shortName su obavezni", 400);
+    const result = await institutionService.createUniversity({ name: body.name, shortName: body.shortName, city: body.city ?? null, country: null, contactEmail: null, website: null, plan: "starter", licenseActive: null, licenseExpiresAt: null, licenseUpdatedAt: null, isActive: true });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
+  r.patch("/universities/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await institutionService.updateUniversity(id, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.delete("/universities/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const result = await institutionService.deleteUniversity(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Univerzitet obrisan" });
+  });
+
   r.get("/faculties", async (c) => {
     const univId = c.req.query("universityId");
     if (univId) {
