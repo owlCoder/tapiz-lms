@@ -53,11 +53,11 @@ export const adminService = {
     apiClient.patch(`${BASE}/assistants/${id}/activate`, { isActive }),
 
   // ── Students ──────────────────────────────────────────────────────────────
-  getStudents: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null, departmentId?: number | null) => {
+  getStudents: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null, smer?: string | null) => {
     const params = new URLSearchParams({ page: String(page), limit: String(limit), search });
     if (universityId) params.set("universityId", String(universityId));
     if (facultyId) params.set("facultyId", String(facultyId));
-    if (departmentId) params.set("departmentId", String(departmentId));
+    if (smer?.trim()) params.set("smer", smer.trim().toUpperCase());
     return apiClient.get(`${BASE}/students?${params}`);
   },
   activateStudent: (id: number, isActive: boolean) =>

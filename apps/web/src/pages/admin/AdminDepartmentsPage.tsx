@@ -6,112 +6,15 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Table, Plus, X, Check, Edit, Ban, RefreshCw } from "../../shared/components/icons";
+import { Table, Plus, Ban, RefreshCw } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { Field, iS, InfoBanner } from "../../features/admin/components/shared";
+import { InfoBanner } from "../../features/admin/components/shared";
+import { NameForm } from "../../features/admin/components/departments/NameForm";
+import { DepartmentCard, type Department } from "../../features/admin/components/departments/DepartmentCard";
+import { ChairCard, type Chair } from "../../features/admin/components/departments/ChairCard";
 
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
-interface Department { id: number; name: string; shortName: string | null; isActive?: boolean; }
-interface Chair { id: number; name: string; shortName: string | null; isActive?: boolean; }
-
-// ── Sub-components ───────────────────────────────────────────────────────────
-
-interface NameFormProps {
-  title: string;
-  form: { name: string; shortName: string };
-  onChange: (f: { name: string; shortName: string }) => void;
-  onSave: () => void;
-  onCancel: () => void;
-  isPending: boolean;
-  borderColor?: string;
-}
-function NameForm({ title, form, onChange, onSave, onCancel, isPending, borderColor = "border-primary-300/40" }: NameFormProps) {
-  return (
-    <div className={`border-2 ${borderColor} bg-ink-200 p-4 space-y-3 animate-fade-in-up`}>
-      <p className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4">{title}</p>
-      <div className="grid grid-cols-2 gap-3">
-        <Field label="Naziv">
-          <input className={iS} value={form.name} onChange={(e) => onChange({ ...form, name: e.target.value })} placeholder="Naziv" />
-        </Field>
-        <Field label="Kratko ime (opciono)">
-          <input className={iS} value={form.shortName} onChange={(e) => onChange({ ...form, shortName: e.target.value })} placeholder="Kratko" />
-        </Field>
-      </div>
-      <div className="flex gap-2 justify-end">
-        <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={onCancel}>Odustani</Button>
-        <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={onSave} loading={isPending}>Sačuvaj</Button>
-      </div>
-    </div>
-  );
-}
-
-interface DeptCardProps {
-  d: Department;
-  isSelected: boolean;
-  onSelect: () => void;
-  onEdit: (d: Department) => void;
-  onArchive: (d: Department) => void;
-}
-function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: DeptCardProps) {
-  return (
-    <div
-      onClick={onSelect}
-      className={`cursor-pointer border border-border bg-ink-200 p-3 transition-colors ${
-        isSelected ? "border-primary-300 bg-primary-300/5" : "hover:border-border-hi hover:bg-ink-300/30"
-      } ${!d.isActive ? "opacity-50" : ""}`}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="text-sm font-semibold text-txt-1 truncate">{d.name}</div>
-          {d.shortName && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{d.shortName}</div>}
-          {!d.isActive && (
-            <span className="inline-block mt-1 font-mono text-[9px] tracking-widest uppercase text-warn">Arhivirano</span>
-          )}
-        </div>
-        <div className="flex gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-          <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => onEdit(d)} />
-          <Button
-            variant={d.isActive ? "outline-danger" : "outline-success"} size="xs"
-            icon={d.isActive ? <Ban size={11} /> : <RefreshCw size={11} />}
-            onClick={() => onArchive(d)}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-interface ChairCardProps {
-  ch: Chair;
-  onEdit: (ch: Chair) => void;
-  onArchive: (ch: Chair) => void;
-}
-function ChairCard({ ch, onEdit, onArchive }: ChairCardProps) {
-  return (
-    <div className={`border border-border bg-ink-200 p-3 transition-colors hover:border-border-hi ${!ch.isActive ? "opacity-50" : ""}`}>
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="text-sm font-semibold text-txt-1 truncate">{ch.name}</div>
-          {ch.shortName && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{ch.shortName}</div>}
-          {!ch.isActive && (
-            <span className="inline-block mt-1 font-mono text-[9px] tracking-widest uppercase text-warn">Arhivirano</span>
-          )}
-        </div>
-        <div className="flex gap-1 shrink-0">
-          <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => onEdit(ch)} />
-          <Button
-            variant={ch.isActive ? "outline-danger" : "outline-success"} size="xs"
-            icon={ch.isActive ? <Ban size={11} /> : <RefreshCw size={11} />}
-            onClick={() => onArchive(ch)}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── Page ─────────────────────────────────────────────────────────────────────
 
 type ArchiveTarget = { kind: "dept"; item: Department } | { kind: "chair"; item: Chair } | null;
 type EditTarget = { kind: "dept"; item: Department } | { kind: "chair"; item: Chair } | null;
@@ -203,7 +106,6 @@ export default function AdminDepartmentsPage() {
 
         <InfoBanner text="Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka." />
 
-        {/* Selectors */}
         <section>
           <SectionHeader num="00" title="ODABIR KONTEKSTA" />
           <div className="border border-border bg-ink-200 px-4 py-3 flex flex-wrap items-center gap-4">
@@ -242,7 +144,6 @@ export default function AdminDepartmentsPage() {
 
         {selectedFacId && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Departments column */}
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <SectionHeader num="01" title="DEPARTMANI" />
@@ -280,8 +181,7 @@ export default function AdminDepartmentsPage() {
                 <div className="space-y-2">
                   {departments.map((d) => (
                     <DepartmentCard
-                      key={d.id}
-                      d={d}
+                      key={d.id} d={d}
                       isSelected={selectedDeptId === d.id}
                       onSelect={() => setSelectedDeptId(d.id === selectedDeptId ? null : d.id)}
                       onEdit={openEditDept}
@@ -292,7 +192,6 @@ export default function AdminDepartmentsPage() {
               )}
             </section>
 
-            {/* Chairs column */}
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <SectionHeader num="02" title={selectedDeptId ? "KATEDRE" : "ODABERITE DEPARTMAN"} />
@@ -332,8 +231,7 @@ export default function AdminDepartmentsPage() {
                 <div className="space-y-2">
                   {chairs.map((ch) => (
                     <ChairCard
-                      key={ch.id}
-                      ch={ch}
+                      key={ch.id} ch={ch}
                       onEdit={openEditChair}
                       onArchive={(item) => setArchiveTarget({ kind: "chair", item })}
                     />

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { adminService } from "../../features/admin/services/adminService";
 import { Layers, Book, Table, Users, ActivityMenu, Clipboard } from "../../shared/components/icons";
 
@@ -46,25 +47,27 @@ export default function AdminDashboardPage() {
     return () => clearInterval(id);
   }, []);
 
-  const { data: universities = [] } = useQuery<University[]>({
+  const { data: universities = [], isLoading: loadingUnivs } = useQuery<University[]>({
     queryKey: ["admin", "universities"],
     queryFn: () => adminService.getUniversities().then((r) => r.data),
   });
 
-  const { data: assistantsPage } = useQuery<PageResult>({
+  const { data: assistantsPage, isLoading: loadingAssistants } = useQuery<PageResult>({
     queryKey: ["admin", "assistants", 1, ""],
     queryFn: () => adminService.getAssistants(1, 1, "").then((r) => r.data),
   });
 
-  const { data: studentsPage } = useQuery<PageResult>({
+  const { data: studentsPage, isLoading: loadingStudents } = useQuery<PageResult>({
     queryKey: ["admin", "students", 1, ""],
     queryFn: () => adminService.getStudents(1, 1, "").then((r) => r.data),
   });
 
-  const { data: managers = [] } = useQuery<unknown[]>({
+  const { data: managers = [], isLoading: loadingManagers } = useQuery<unknown[]>({
     queryKey: ["admin", "faculty-managers"],
     queryFn: () => adminService.getFacultyManagers().then((r) => r.data),
   });
+
+  const isLoading = loadingUnivs || loadingAssistants || loadingStudents || loadingManagers;
 
   const dayName = DAY_SR[now.getDay()];
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
@@ -109,7 +112,9 @@ export default function AdminDashboardPage() {
             {pillData.map(({ label, value }, i) => (
               <div key={i} className="p-3.5 px-4 border-r border-border last:border-r-0 flex-1 flex flex-col">
                 <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
-                <div className="font-display font-semibold text-[22px] mt-1.5 leading-none text-txt-1">{value}</div>
+                {isLoading
+                  ? <Skeleton className="h-6 w-10 mt-1.5" />
+                  : <div className="font-display font-semibold text-[22px] mt-1.5 leading-none text-txt-1">{value}</div>}
               </div>
             ))}
           </div>
@@ -121,10 +126,23 @@ export default function AdminDashboardPage() {
           <section>
             <SectionHeader num="01" title="SISTEM U BROJEVIMA" />
             <div className="grid grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
-              <KpiCard label="Univerziteta" value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} aktivnih` : undefined} />
-              <KpiCard label="Asistenata" value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub="registrovanih" />
-              <KpiCard label="Studenata" value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub="registrovanih" />
-              <KpiCard label="Menadzera" value={String(managers.length)} sub="faculty manageri" />
+              {isLoading ? (
+                <>
+                  {["Univerziteta", "Asistenata", "Studenata", "Menadzera"].map((label) => (
+                    <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
+                      <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
+                      <Skeleton className="h-8 w-16 mt-1" />
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <KpiCard label="Univerziteta" value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} aktivnih` : undefined} />
+                  <KpiCard label="Asistenata" value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub="registrovanih" />
+                  <KpiCard label="Studenata" value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub="registrovanih" />
+                  <KpiCard label="Menadzera" value={String(managers.length)} sub="faculty manageri" />
+                </>
+              )}
             </div>
           </section>
 

@@ -73,29 +73,29 @@ export function InfoBanner({ text }: InfoBannerProps) {
   );
 }
 
-interface UniversityFilterProps {
+interface FilterBarProps {
   universities: { id: number; name: string; shortName: string }[];
   faculties: { id: number; name: string; shortName: string }[];
-  departments?: { id: number; name: string; shortName: string | null }[];
   universityId: number | null;
   facultyId: number | null;
-  departmentId?: number | null;
   onUniversity: (id: number | null) => void;
   onFaculty: (id: number | null) => void;
-  onDepartment?: (id: number | null) => void;
+  smer?: string;
+  onSmer?: (v: string) => void;
 }
 
 export function FilterBar({
-  universities, faculties, departments,
-  universityId, facultyId, departmentId,
-  onUniversity, onFaculty, onDepartment,
-}: UniversityFilterProps) {
+  universities, faculties,
+  universityId, facultyId,
+  onUniversity, onFaculty,
+  smer, onSmer,
+}: FilterBarProps) {
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
       <label className={labelCls + " mb-0"}>Filteri:</label>
       <select
         value={universityId ?? ""}
-        onChange={(e) => { onUniversity(e.target.value ? Number(e.target.value) : null); onFaculty(null); onDepartment?.(null); }}
+        onChange={(e) => { onUniversity(e.target.value ? Number(e.target.value) : null); onFaculty(null); onSmer?.(""); }}
         className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
         style={{ minWidth: 180 }}
       >
@@ -104,7 +104,7 @@ export function FilterBar({
       </select>
       <select
         value={facultyId ?? ""}
-        onChange={(e) => { onFaculty(e.target.value ? Number(e.target.value) : null); onDepartment?.(null); }}
+        onChange={(e) => { onFaculty(e.target.value ? Number(e.target.value) : null); onSmer?.(""); }}
         disabled={!universityId}
         className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40"
         style={{ minWidth: 180 }}
@@ -112,17 +112,15 @@ export function FilterBar({
         <option value="">Svi fakulteti</option>
         {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
       </select>
-      {departments && (
-        <select
-          value={departmentId ?? ""}
-          onChange={(e) => onDepartment?.(e.target.value ? Number(e.target.value) : null)}
-          disabled={!facultyId}
-          className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40"
-          style={{ minWidth: 180 }}
-        >
-          <option value="">Svi smerovi</option>
-          {departments.map((d) => <option key={d.id} value={d.id}>{d.shortName ?? d.name}</option>)}
-        </select>
+      {onSmer !== undefined && (
+        <input
+          type="text"
+          placeholder="Smer (npr. PR)"
+          value={smer ?? ""}
+          onChange={(e) => onSmer(e.target.value)}
+          className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 uppercase"
+          style={{ minWidth: 140 }}
+        />
       )}
     </div>
   );
