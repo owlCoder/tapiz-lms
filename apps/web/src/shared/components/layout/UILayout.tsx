@@ -11,6 +11,7 @@ import { DesktopSidebar } from "./DesktopSidebar";
 import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from "../../../config/navConfig";
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 import { FMGuide } from "../../../features/onboarding/components/FMGuide";
+import { InstitutionSetupDialog, INSTITUTION_SETUP_KEY } from "../../../features/auth/components/InstitutionSetupDialog";
 
 export default function Layout({
   children,
@@ -40,6 +41,12 @@ export default function Layout({
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";
+  const isAssistant = user?.role === "assistant";
+  const needsInstitutionSetup =
+    (isAssistant || isStudent) &&
+    !user?.universityId &&
+    localStorage.getItem(INSTITUTION_SETUP_KEY) !== "true";
+  const [institutionDismissed, setInstitutionDismissed] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -116,6 +123,9 @@ export default function Layout({
         />
         {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
         {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+        {needsInstitutionSetup && !institutionDismissed && (
+          <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => setInstitutionDismissed(true)} />
+        )}
 
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">

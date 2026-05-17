@@ -116,10 +116,16 @@ export const MobileDrawerMenu = ({
                     {user?.role === "assistant" ? "Nastavno osoblje" : user?.role === "faculty_manager" ? "Menadžer" : user?.role === "super_admin" ? "Super Admin" : "Student"}
                   </span>
                   {(user?.facultyName || user?.facultyShortName) && (
-                    <p className="text-xs text-txt-3 mt-0.5">
-                      {user.facultyName ?? user.facultyShortName}
-                      {(user.universityName || user.universityShortName) ? ` · ${user.universityName ?? user.universityShortName}` : ""}
-                    </p>
+                    <div className="mt-1 flex flex-col gap-0.5">
+                      <span className="inline-flex items-center self-start font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-px border border-border text-txt-3">
+                        {user.facultyName ?? user.facultyShortName}
+                      </span>
+                      {(user.universityName || user.universityShortName) && (
+                        <span className="inline-flex items-center self-start font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-px border border-border text-txt-4">
+                          {user.universityName ?? user.universityShortName}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

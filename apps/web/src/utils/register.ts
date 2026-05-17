@@ -41,9 +41,10 @@ const CURRENT_YEAR = new Date().getFullYear();
 export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => CURRENT_YEAR - i);
 
 export const STEPS = [
-  { label: "Studije",     desc: "Smer i indeks"   },
-  { label: "Lični podaci", desc: "Ime i kontakt"   },
-  { label: "Lozinka",     desc: "Pristup nalogu"  },
+  { label: "Studije",      desc: "Smer i indeks"        },
+  { label: "Institucija",  desc: "Univerzitet i fakultet" },
+  { label: "Lični podaci", desc: "Ime i kontakt"          },
+  { label: "Lozinka",      desc: "Pristup nalogu"         },
 ];
 
 export interface RegisterForm {
@@ -51,6 +52,8 @@ export interface RegisterForm {
   indexNumber: string;
   enrollmentYear: string;
   grupa: string;
+  universityId: string;
+  facultyId: string;
   lastName: string;
   firstName: string;
   email: string;
@@ -63,6 +66,8 @@ export const defaultForm: RegisterForm = {
   indexNumber:     "",
   enrollmentYear:  String(CURRENT_YEAR),
   grupa:           "",
+  universityId:    "",
+  facultyId:       "",
   lastName:        "",
   firstName:       "",
   email:           "",
@@ -75,11 +80,12 @@ export function validateStep(step: number, form: RegisterForm): string | null {
     const idx = parseInt(form.indexNumber);
     if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti između 1 i 300";
   }
-  if (step === 1) {
+  // step 1 (institution) is optional — no validation required
+  if (step === 2) {
     if (!form.lastName.trim() || !form.firstName.trim()) return "Ime i prezime su obavezni";
     if (!form.email.endsWith("@uns.ac.rs")) return "Email mora završavati sa @uns.ac.rs";
   }
-  if (step === 2) {
+  if (step === 3) {
     if (form.password.length < 6) return "Lozinka mora imati najmanje 6 karaktera";
     if (form.password !== form.confirmPassword) return "Lozinke se ne poklapaju";
   }

@@ -266,13 +266,19 @@ export function DesktopSidebar({
                   <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-txt-1">
                     {user?.firstName} {user?.lastName}
                   </div>
-                  <div className="kicker mt-0.5 text-primary-300">
+                  <div className="mt-0.5 inline-flex items-center font-mono text-[9px] tracking-[.14em] uppercase px-1.5 py-px border border-primary-300/60 text-primary-300">
                     {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : user?.role === "super_admin" ? "SUPER ADMIN" : "STUDENT"}
                   </div>
                   {(user?.facultyName || user?.facultyShortName) && (
-                    <div className="kicker mt-0.5 text-txt-4" title={[user.facultyName, user.universityName].filter(Boolean).join(" · ") || undefined}>
-                      {user.facultyName ?? user.facultyShortName}
-                      {(user.universityName || user.universityShortName) ? ` · ${user.universityName ?? user.universityShortName}` : ""}
+                    <div className="mt-1 space-y-0.5">
+                      <div className="kicker truncate text-txt-3" title={user.facultyName ?? user.facultyShortName ?? undefined}>
+                        {user.facultyName ?? user.facultyShortName}
+                      </div>
+                      {(user.universityName || user.universityShortName) && (
+                        <div className="kicker truncate text-txt-4" title={user.universityName ?? user.universityShortName ?? undefined}>
+                          {user.universityName ?? user.universityShortName}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

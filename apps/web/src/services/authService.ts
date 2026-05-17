@@ -58,9 +58,18 @@ export const authService = {
   confirmPasswordReset: (token: string, newPassword: string): Promise<{ data: { message: string } }> =>
     apiClient.post<{ message: string }>("/auth/confirm-password-reset", { token, newPassword }),
 
-  updateStudentProfile: (data: { firstName?: string; lastName?: string; grupa?: number | null }) =>
+  updateStudentProfile: (data: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }) =>
     apiClient.patch<{ message: string }>("/auth/student-profile", data),
 
-  updateAssistantProfile: (data: { firstName?: string; lastName?: string; email?: string }) =>
+  updateAssistantProfile: (data: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }) =>
     apiClient.patch<{ message: string }>("/auth/assistant-profile", data),
+
+  refreshToken: () =>
+    apiClient.post<{ token: string; role: string; firstName: string; lastName: string }>("/auth/refresh", {}),
+
+  getUniversities: () =>
+    apiClient.get<{ id: number; name: string; shortName: string }[]>("/institutions/universities"),
+
+  getFacultiesByUniversity: (universityId: number) =>
+    apiClient.get<{ id: number; name: string; shortName: string }[]>(`/institutions/universities/${universityId}/faculties`),
 };

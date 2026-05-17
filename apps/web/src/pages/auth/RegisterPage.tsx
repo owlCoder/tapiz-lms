@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
-import { Step0, Step1, Step2 } from "../../features/auth/components/RegisterSteps";
+import { Step0, Step1Institution, Step1, Step2 } from "../../features/auth/components/RegisterSteps";
 import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
 
@@ -51,11 +51,13 @@ export default function RegisterPage() {
   const handleBack = () => { setError(""); setStep(s => s - 1); };
 
   const handleSubmit = async () => {
-    const err = validateStep(2, form); if (err) { setError(err); return; }
+    const err = validateStep(3, form); if (err) { setError(err); return; }
     setError(""); setLoading(true);
     try {
       const grupaNum = form.grupa.trim() ? parseInt(form.grupa) : null;
-      await authService.register({ smer: form.smer, indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum });
+      const univId = form.universityId ? parseInt(form.universityId) : null;
+      const facId = form.facultyId ? parseInt(form.facultyId) : null;
+      await authService.register({ smer: form.smer, indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId });
       setSuccess(true); setTimeout(() => navigate("/login"), 2800);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
@@ -308,20 +310,19 @@ export default function RegisterPage() {
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {step === 0 && "Podaci o studiranju"}
-                {step === 1 && "Licni podaci"}
-                {step === 2 && "Zaštita naloga"}
+                {step === 1 && "Institucija"}
+                {step === 2 && "Lični podaci"}
+                {step === 3 && "Zaštita naloga"}
               </h1>
 
               <p
                 className="mt-1.5 text-[11px] text-txt-3"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                {step === 0 &&
-                  "Unesite vaš smer, broj i godinu indeksa"}
-                {step === 1 &&
-                  "Ime, prezime i UNS email adresa"}
-                {step === 2 &&
-                  "Izaberite jaku lozinku za vaš nalog"}
+                {step === 0 && "Unesite vaš smer, broj i godinu indeksa"}
+                {step === 1 && "Izaberite univerzitet i fakultet"}
+                {step === 2 && "Ime, prezime i UNS email adresa"}
+                {step === 3 && "Izaberite jaku lozinku za vaš nalog"}
               </p>
             </div>
 
@@ -345,7 +346,9 @@ export default function RegisterPage() {
 
             {step === 0 && <Step0 form={form} set={set} />}
 
-            {step === 1 && (
+            {step === 1 && <Step1Institution form={form} set={set} />}
+
+            {step === 2 && (
               <Step1
                 form={form}
                 set={set}
@@ -353,7 +356,7 @@ export default function RegisterPage() {
               />
             )}
 
-            {step === 2 && (
+            {step === 3 && (
               <Step2
                 form={form}
                 set={set}
@@ -381,7 +384,7 @@ export default function RegisterPage() {
                 </Button>
               )}
 
-              {step < 2 ? (
+              {step < 3 ? (
                 <Button
                   variant="primary"
                   onClick={handleNext}
