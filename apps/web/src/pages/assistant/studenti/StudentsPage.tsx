@@ -203,7 +203,7 @@ export default function StudentsPage() {
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
               <p>
-                Pregled svih registrovanih studenata sa mogucnošcu pretrage, izmene podataka, dodavanja novih studenata
+                Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka, dodavanja novih studenata
                 i resetovanja lozinke.
               </p>
             </div>

@@ -32,6 +32,14 @@ export const authService = {
   confirmTotpSetup: (totpCode: string) =>
     apiClient.post<{ recoveryCodes: string[]; message: string }>("/auth/2fa/totp/confirm", { totpCode }),
 
+  adminInitTotpSetup: (tempToken: string) =>
+    apiClient.post<TotpSetupResult>("/auth/admin/totp/init", {}, { headers: { Authorization: `Bearer ${tempToken}` } }),
+
+  adminConfirmTotpSetup: (tempToken: string, totpCode: string) =>
+    apiClient.post<{ token: string; role: string; firstName: string; lastName: string; recoveryCodes: string[] }>(
+      "/auth/admin/totp/confirm", { totpCode }, { headers: { Authorization: `Bearer ${tempToken}` } }
+    ),
+
   register: (data: RegisterDto) =>
     apiClient.post<{ message: string }>("/auth/register", data),
 

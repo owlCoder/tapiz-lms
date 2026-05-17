@@ -6,4 +6,6 @@ export interface LoginResult {
   twoFactorRequired?: boolean;
   twoFactorMethod?: "email" | "totp";
   email?: string;
+  requiresTotpSetup?: boolean;
+  tempToken?: string;
 }
