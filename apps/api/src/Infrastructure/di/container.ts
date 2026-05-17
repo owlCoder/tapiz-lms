@@ -67,15 +67,14 @@ export function buildContainer(db: Db): AppRouters {
   const accessHelper = new di.AccessHelper(subjectAssistantRepo);
 
   // ── Application: auth ───────────────────────────────────────────────────────
-  const tokenService            = new di.TokenService(studentRepo, assistantRepo);
+  const tokenService            = new di.TokenService();
   const twoFactorService        = new di.TwoFactorService(studentRepo, assistantRepo, emailService, superAdminRepo);
   const studentAccountService   = new di.StudentAccountService(studentRepo, emailService);
   const assistantAccountService = new di.AssistantAccountService(assistantRepo, emailService);
   const loginService            = new di.LoginService(studentRepo, assistantRepo, twoFactorService, tokenService, planService, universityRepo, facultyRepo, superAdminRepo, facultyManagerRepo);
-  const seedService             = new di.AssistantSeedService(assistantRepo);
   const authService = new di.AuthServiceFacade(
     studentAccountService, assistantAccountService,
-    loginService, twoFactorService, seedService,
+    loginService, twoFactorService,
   );
 
   // ── Application: assistant ──────────────────────────────────────────────────
@@ -160,7 +159,7 @@ export function buildContainer(db: Db): AppRouters {
   const institutionService = new di.InstitutionService(universityRepo, facultyRepo, departmentRepo, chairRepo);
 
   // ── Application: admin ────────────────────────────────────────────────────────
-  const adminService = new di.AdminService(superAdminRepo, facultyManagerRepo, assistantRepo, studentRepo, universityRepo, facultyRepo, departmentRepo, chairRepo);
+  const adminService = new di.AdminService(facultyManagerRepo, assistantRepo, studentRepo, facultyRepo);
 
   // ── Application: faculty manager service ─────────────────────────────────────
   const fmService = new di.FacultyManagerService(facultyManagerRepo, assistantRepo, studentRepo, departmentRepo, chairRepo, facultyRepo);

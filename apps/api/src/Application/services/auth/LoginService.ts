@@ -9,16 +9,17 @@ import { ILoginService } from "../../../Domain/services/auth/ILoginService";
 import { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
 import type { PlanService } from "../plan/PlanService";
-import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
-import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
-import type { SuperAdminRepository } from "../../../Infrastructure/repositories/SuperAdminRepository";
-import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { ISuperAdminRepository } from "../../../Domain/repositories/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/IFacultyManagerRepository";
 
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { PlanType } from "../../../Domain/types";
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
+// Isti bcrypt delay kada korisnik ne postoji — sprečava timing napad koji otkriva validne emailove
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 
 export class LoginService implements ILoginService {
@@ -28,10 +29,10 @@ export class LoginService implements ILoginService {
     private readonly twoFactorService: ITwoFactorService,
     private readonly tokenService: ITokenService,
     private readonly planService?: PlanService,
-    private readonly universityRepo?: UniversityRepository,
-    private readonly facultyRepo?: FacultyRepository,
-    private readonly superAdminRepo?: SuperAdminRepository,
-    private readonly facultyManagerRepo?: FacultyManagerRepository,
+    private readonly universityRepo?: IUniversityRepository,
+    private readonly facultyRepo?: IFacultyRepository,
+    private readonly superAdminRepo?: ISuperAdminRepository,
+    private readonly facultyManagerRepo?: IFacultyManagerRepository,
   ) {}
 
   private async buildAssistantToken(assistant: Assistant): Promise<string> {

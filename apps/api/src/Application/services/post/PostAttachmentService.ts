@@ -1,22 +1,10 @@
 ﻿import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { PostAttachment } from "../../../Domain/models/PostAttachment";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
 import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.ms-powerpoint",
-  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  "application/zip",
-  "application/x-zip-compressed",
-  "text/plain",
-]);
 
 export class PostAttachmentService {
   constructor(
@@ -32,11 +20,11 @@ export class PostAttachmentService {
     mimeType: string,
     buffer: Buffer,
   ): Promise<Result<PostAttachment>> {
-    if (buffer.byteLength > MAX_FILE_SIZE) {
+    if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
       return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
     }
 
-    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+    if (!ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
       return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
     }
 

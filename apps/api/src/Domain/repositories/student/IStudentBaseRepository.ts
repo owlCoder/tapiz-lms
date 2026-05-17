@@ -4,7 +4,7 @@ import { Student } from "../../models/Student";
 
 export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;
-  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc"): Promise<Result<PageResult<Student>>>;
+  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;
   findByEmail(email: string): Promise<Result<Student | null>>;

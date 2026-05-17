@@ -3,8 +3,8 @@ import type { LoginResult } from "../../dto/auth/LoginResult";
 import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../dto/auth/ChangePasswordDto";
 import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
-import { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
-import { TotpSetupResult, TwoFactorMethod } from "../auth/twofa/ITwoFactorService";
+import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
+import type { TotpSetupResult, TwoFactorMethod } from "../auth/twofa/ITwoFactorService";
 
 export interface IAuthService {
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>>;
@@ -27,8 +27,6 @@ export interface IAuthService {
   get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;
   initTotpSetup(userId: number, role: "assistant" | "student"): Promise<Result<TotpSetupResult>>;
   confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>>;
-
-  seedAssistant(email: string, password: string, firstName: string, lastName: string, secretKey: string): Promise<Result<void>>;
 
   requestPasswordReset(email: string): Promise<Result<void>>;
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;

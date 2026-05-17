@@ -5,7 +5,7 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import type { SuperAdminRepository } from "../../../../Infrastructure/repositories/SuperAdminRepository";
+import type { ISuperAdminRepository } from "../../../../Domain/repositories/ISuperAdminRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
@@ -37,7 +37,7 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
-    private readonly superAdminRepo?: SuperAdminRepository,
+    private readonly superAdminRepo?: ISuperAdminRepository,
   ) {}
 
   // ── Email OTP send ────────────────────────────────────────────────────────

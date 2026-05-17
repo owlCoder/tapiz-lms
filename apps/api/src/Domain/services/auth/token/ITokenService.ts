@@ -1,6 +1,4 @@
-﻿import { Result } from "../../../../shared/result";
-import { LoginResult } from "../../../../Domain/dto/auth/LoginResult";
-import type { PlanType } from "../../../types";
+﻿import type { PlanType } from "../../../types";
 
 export interface InstitutionalContext {
   universityId: number | null;
@@ -23,5 +21,4 @@ export interface ITokenService {
     plan?: PlanType,
     institutionalContext?: InstitutionalContext,
   ): string;
-  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>>;
 }

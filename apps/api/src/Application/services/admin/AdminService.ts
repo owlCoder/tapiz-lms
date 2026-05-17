@@ -1,36 +1,29 @@
 import bcrypt from "bcryptjs";
-import type { SuperAdminRepository } from "../../../Infrastructure/repositories/SuperAdminRepository";
-import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
-import type { AssistantRepository } from "../../../Infrastructure/repositories/assistant/AssistantRepository";
-import type { StudentBaseRepository } from "../../../Infrastructure/repositories/student/StudentBaseRepository";
-import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
-import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
-import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
-import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/IFacultyManagerRepository";
+import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
+import type { IAdminService } from "../../../Domain/services/admin/IAdminService";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery } from "../../../shared/pagination";
 
-export class AdminService {
+export class AdminService implements IAdminService {
   constructor(
-    private readonly superAdminRepo: SuperAdminRepository,
-    private readonly facultyManagerRepo: FacultyManagerRepository,
-    private readonly assistantRepo: AssistantRepository,
-    private readonly studentRepo: StudentBaseRepository,
-    private readonly universityRepo: UniversityRepository,
-    private readonly facultyRepo: FacultyRepository,
-    private readonly departmentRepo: DepartmentRepository,
-    private readonly chairRepo: ChairRepository,
+    private readonly facultyManagerRepo: IFacultyManagerRepository,
+    private readonly assistantRepo: IAssistantRepository,
+    private readonly studentRepo: IStudentBaseRepository,
+    private readonly facultyRepo: IFacultyRepository,
   ) {}
 
   // ── Faculty Managers ────────────────────────────────────────────────────────
 
-  async getAllFacultyManagers(): ReturnType<FacultyManagerRepository["findAll"]> {
+  async getAllFacultyManagers(): Promise<Result<FacultyManager[]>> {
     return this.facultyManagerRepo.findAll();
   }
 
-  async getFacultyManagersByFaculty(facultyId: number): ReturnType<FacultyManagerRepository["findByFaculty"]> {
+  async getFacultyManagersByFaculty(facultyId: number): Promise<Result<FacultyManager[]>> {
     return this.facultyManagerRepo.findByFaculty(facultyId);
   }
 

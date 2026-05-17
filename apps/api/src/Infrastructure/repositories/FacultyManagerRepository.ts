@@ -2,6 +2,7 @@ import { eq, asc } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { facultyManagers } from "../db/schema";
 import type { FacultyManager } from "../../Domain/models/FacultyManager";
+import type { IFacultyManagerRepository } from "../../Domain/repositories/IFacultyManagerRepository";
 import { ErrorCode, StatusByCode } from "../../shared/errorCode";
 import { Result, Ok, Err } from "../../shared/result";
 
@@ -23,7 +24,7 @@ function rowToFM(row: typeof facultyManagers.$inferSelect): FacultyManager {
   };
 }
 
-export class FacultyManagerRepository {
+export class FacultyManagerRepository implements IFacultyManagerRepository {
   constructor(private readonly db: Db) {}
 
   async findByEmail(email: string): Promise<Result<FacultyManager | null>> {

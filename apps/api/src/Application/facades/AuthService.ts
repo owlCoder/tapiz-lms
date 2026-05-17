@@ -1,15 +1,14 @@
-﻿import { IAuthService } from "../../Domain/services/facades/IAuthService";
-import { ILoginService } from "../../Domain/services/auth/ILoginService";
-import { RegisterStudentDto } from "../../Domain/dto/auth/RegisterStudentDto";
-import { ChangePasswordDto } from "../../Domain/dto/auth/ChangePasswordDto";
-import { LoginResult } from "../../Domain/dto/auth/LoginResult";
-import { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
-import { StudentProfileDto } from "../../Domain/dto/common/StudentProfileDto";
-import { Result } from "../../shared/result";
-import { IAssistantSeedService } from "../../Domain/services/auth/seed/IAssistantSeedService";
-import { IAssistantAccountService } from "../../Domain/services/auth/account/IAssistantAccountService";
-import { IStudentAccountService } from "../../Domain/services/auth/account/IStudentAccountService";
-import { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
+﻿import type { IAuthService } from "../../Domain/services/facades/IAuthService";
+import type { ILoginService } from "../../Domain/services/auth/ILoginService";
+import type { RegisterStudentDto } from "../../Domain/dto/auth/RegisterStudentDto";
+import type { ChangePasswordDto } from "../../Domain/dto/auth/ChangePasswordDto";
+import type { LoginResult } from "../../Domain/dto/auth/LoginResult";
+import type { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
+import type { StudentProfileDto } from "../../Domain/dto/common/StudentProfileDto";
+import type { Result } from "../../shared/result";
+import type { IAssistantAccountService } from "../../Domain/services/auth/account/IAssistantAccountService";
+import type { IStudentAccountService } from "../../Domain/services/auth/account/IStudentAccountService";
+import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
 
 export class AuthServiceFacade implements IAuthService {
   constructor(
@@ -17,7 +16,6 @@ export class AuthServiceFacade implements IAuthService {
     private readonly assistantAccountService: IAssistantAccountService,
     private readonly loginService: ILoginService,
     private readonly twoFactorService: ITwoFactorService,
-    private readonly seedService: IAssistantSeedService,
   ) {}
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
@@ -37,9 +35,6 @@ export class AuthServiceFacade implements IAuthService {
     return this.twoFactorService.confirmTotpSetup(userId, role, totpCode);
   }
 
-  seedAssistant(email: string, password: string, firstName: string, lastName: string, secretKey: string): Promise<Result<void>> {
-    return this.seedService.seedAssistant(email, password, firstName, lastName, secretKey);
-  }
   resetStudentPassword(studentId: number): Promise<Result<string>> { return this.studentAccountService.resetPassword(studentId); }
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
   changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.assistantAccountService.changePassword(assistantId, dto); }

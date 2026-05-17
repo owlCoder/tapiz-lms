@@ -5,6 +5,7 @@ import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachme
 import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import { MAX_TASK_FILE_SIZE } from "../../../shared/fileUpload";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,
@@ -15,7 +16,6 @@ import type {
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 
-const ASSISTANT_MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB for task files
 
 export class PracticalActivityBaseService {
   constructor(
@@ -63,7 +63,7 @@ export class PracticalActivityBaseService {
     assistantId: number, activityId: number,
     fileName: string, mimeType: string, buffer: Buffer,
   ): Promise<Result<ActivityAttachment>> {
-    if (buffer.byteLength > ASSISTANT_MAX_FILE_SIZE) {
+    if (buffer.byteLength > MAX_TASK_FILE_SIZE) {
       return Err("Fajl ne sme biti veći od 50 MB", StatusByCode[ErrorCode.VALIDATION]);
     }
 

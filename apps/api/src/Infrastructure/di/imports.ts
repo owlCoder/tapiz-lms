@@ -36,7 +36,6 @@ export { AssistantAccountService }  from "../../Application/services/auth/accoun
 export { TwoFactorService }         from "../../Application/services/auth/twofa/TwoFactorService";
 export { LoginService }             from "../../Application/services/auth/LoginService";
 export { TokenService }             from "../../Application/services/auth/token/TokenService";
-export { AssistantSeedService }     from "../../Application/services/auth/seed/AssistantSeedService";
 export { AuthServiceFacade }        from "../../Application/facades/AuthService";
 
 // ── Application: assistant ───────────────────────────────────────────────────

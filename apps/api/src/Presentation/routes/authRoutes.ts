@@ -5,14 +5,14 @@ import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFac
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
-import type { SuperAdminRepository } from "../../Infrastructure/repositories/SuperAdminRepository";
-import type { FacultyManagerRepository } from "../../Infrastructure/repositories/FacultyManagerRepository";
+import type { ISuperAdminRepository } from "../../Domain/repositories/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../Domain/repositories/IFacultyManagerRepository";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPayload = any;
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
-export function createAuthRouter(authService: IAuthService, superAdminRepo?: SuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: FacultyManagerRepository): Hono {
+export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: IFacultyManagerRepository): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -76,13 +76,6 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
     const result = await svc.confirmTotpSetup(user.sub, user.role as "assistant" | "student", totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
-  });
-
-  r.post("/seed-assistant", async (c) => {
-    const { email, password, firstName, lastName, secretKey } = await c.req.json();
-    const result = await svc.seedAssistant(email, password, firstName, lastName, secretKey);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Asistent kreiran" }, 201);
   });
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {

@@ -223,13 +223,6 @@ function buildContent(): string {
 "newPassword":     "..."`,
     null,[[200,"Lozinka je uspešno promenjena"],[401,"Pogrešna lozinka"]]));
   parts.push(ep("POST","/api/auth/deactivate-student-account","Deactivate student's own account","student","r-deacs",'"password": "..."',null,[[200,"Nalog je deaktiviran"]]));
-  parts.push(ep("POST","/api/auth/seed-assistant","Bootstrap first assistant account (one-time setup)","public","r-seed",
-    `"email":     "admin@edu.rs",
-"password":  "...",
-"firstName": "Marko",
-"lastName":  "Jovic",
-"secretKey": "<SEED_SECRET from .env>"`,
-    null,[[201,"Asistent kreiran"],[403,"Pogrešan secretKey"]]));
   parts.push("</div>");
 
   parts.push(section("sub","Subjects — /api/subjects"));

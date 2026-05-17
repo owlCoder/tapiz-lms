@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { universities } from "../../db/schema";
 import type { University } from "../../../Domain/models/University";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
@@ -23,7 +24,7 @@ function rowToUniversity(row: typeof universities.$inferSelect): University {
   };
 }
 
-export class UniversityRepository {
+export class UniversityRepository implements IUniversityRepository {
   constructor(private readonly db: Db) {}
 
   async findAll(): Promise<Result<University[]>> {

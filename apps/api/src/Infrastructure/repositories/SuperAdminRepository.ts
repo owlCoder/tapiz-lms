@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { superAdmins } from "../db/schema";
 import type { SuperAdmin } from "../../Domain/models/SuperAdmin";
+import type { ISuperAdminRepository } from "../../Domain/repositories/ISuperAdminRepository";
 import { ErrorCode, StatusByCode } from "../../shared/errorCode";
 import { Result, Ok, Err } from "../../shared/result";
 
@@ -22,7 +23,7 @@ function rowToSuperAdmin(row: typeof superAdmins.$inferSelect): SuperAdmin {
   };
 }
 
-export class SuperAdminRepository {
+export class SuperAdminRepository implements ISuperAdminRepository {
   constructor(private readonly db: Db) {}
 
   async findByEmail(email: string): Promise<Result<SuperAdmin | null>> {

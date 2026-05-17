@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { chairs } from "../../db/schema";
 import type { Chair } from "../../../Domain/models/Chair";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
@@ -16,7 +17,7 @@ function rowToChair(row: typeof chairs.$inferSelect): Chair {
   };
 }
 
-export class ChairRepository {
+export class ChairRepository implements IChairRepository {
   constructor(private readonly db: Db) {}
 
   async findByDepartment(departmentId: number): Promise<Result<Chair[]>> {

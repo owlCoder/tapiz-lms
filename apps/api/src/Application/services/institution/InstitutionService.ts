@@ -1,7 +1,7 @@
-import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
-import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
-import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
-import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
 import type { University } from "../../../Domain/models/University";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { Department } from "../../../Domain/models/Department";
@@ -11,10 +11,10 @@ import { Result, Ok, Err } from "../../../shared/result";
 
 export class InstitutionService {
   constructor(
-    private readonly universityRepo: UniversityRepository,
-    private readonly facultyRepo: FacultyRepository,
-    private readonly departmentRepo: DepartmentRepository,
-    private readonly chairRepo: ChairRepository,
+    private readonly universityRepo: IUniversityRepository,
+    private readonly facultyRepo: IFacultyRepository,
+    private readonly departmentRepo: IDepartmentRepository,
+    private readonly chairRepo: IChairRepository,
   ) {}
 
   // ── Universities ────────────────────────────────────────────────────────────

@@ -1,10 +1,10 @@
 import bcrypt from "bcryptjs";
-import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
-import type { AssistantRepository } from "../../../Infrastructure/repositories/assistant/AssistantRepository";
-import type { StudentBaseRepository } from "../../../Infrastructure/repositories/student/StudentBaseRepository";
-import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
-import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
-import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/IFacultyManagerRepository";
+import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
@@ -13,12 +13,12 @@ import type { Chair } from "../../../Domain/models/Chair";
 
 export class FacultyManagerService {
   constructor(
-    private readonly fmRepo: FacultyManagerRepository,
-    private readonly assistantRepo: AssistantRepository,
-    private readonly studentRepo: StudentBaseRepository,
-    private readonly departmentRepo: DepartmentRepository,
-    private readonly chairRepo: ChairRepository,
-    private readonly facultyRepo?: FacultyRepository,
+    private readonly fmRepo: IFacultyManagerRepository,
+    private readonly assistantRepo: IAssistantRepository,
+    private readonly studentRepo: IStudentBaseRepository,
+    private readonly departmentRepo: IDepartmentRepository,
+    private readonly chairRepo: IChairRepository,
+    private readonly facultyRepo?: IFacultyRepository,
   ) {}
 
   // ── Profile ─────────────────────────────────────────────────────────────────

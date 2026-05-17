@@ -1,7 +1,7 @@
 import type { Assistant } from "../../../Domain/models/Assistant";
 import { PLAN_LIMITS, type FeatureKey, type PlanType } from "../../../Domain/types";
-import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
-import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 
 function isExpired(expiresAt: Date | null | undefined): boolean {
   if (!expiresAt) return false;
@@ -10,8 +10,8 @@ function isExpired(expiresAt: Date | null | undefined): boolean {
 
 export class PlanService {
   constructor(
-    private readonly universityRepo: UniversityRepository,
-    private readonly facultyRepo: FacultyRepository,
+    private readonly universityRepo: IUniversityRepository,
+    private readonly facultyRepo: IFacultyRepository,
   ) {}
 
   async resolveEffectivePlan(assistant: Assistant): Promise<PlanType> {
