@@ -159,6 +159,15 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
     return c.json(result.value);
   });
 
+  r.get("/admin-profile", authenticate, authorize("super_admin"), async (c) => {
+    if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
+    const result = await superAdminRepo.findById(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return sendError(c, "Admin nije pronađen", 404);
+    const { passwordHash: _, totpSecret: __, totpRecoveryCodes: ___, ...safe } = result.value;
+    return c.json(safe);
+  });
+
   r.post("/request-password-reset", async (c) => {
     const { email } = await c.req.json();
     if (!email) return sendError(c, "Email je obavezan", 400);
