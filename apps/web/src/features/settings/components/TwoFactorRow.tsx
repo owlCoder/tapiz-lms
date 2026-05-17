@@ -1,6 +1,7 @@
 // Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
 import { useState, useEffect } from "react";
 import { authService } from "../../../services/authService";
+import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow, ErrBanner } from "./SettingsSection";
 import { FingerprintIcon, TwoFAIcon, Gear } from "../../../shared/components/icons";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
@@ -9,6 +10,9 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 type View = "row" | "totp-setup";
 
 export function TwoFactorRow() {
+  const { user } = useAuth();
+  const isSuperAdmin = user?.role === "super_admin";
+
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [method, setMethod] = useState<"email" | "totp">("email");
   const [loading, setLoading] = useState(false);
@@ -23,10 +27,15 @@ export function TwoFactorRow() {
   const [totpLoading, setTotpLoading] = useState(false);
 
   useEffect(() => {
+    if (isSuperAdmin) {
+      setEnabled(true);
+      setMethod("totp");
+      return;
+    }
     authService.get2FAStatus()
       .then((r) => { setEnabled(r.data.enabled); setMethod(r.data.method ?? "email"); })
       .catch(() => setEnabled(false));
-  }, []);
+  }, [isSuperAdmin]);
 
   // Toggle email OTP on/off
   const toggleEmailOTP = async () => {

@@ -7,6 +7,11 @@ export const adminService = {
   // ── Institutions ──────────────────────────────────────────────────────────
   getUniversities: () => apiClient.get(`${BASE}/universities`),
   getUniversity: (id: number) => apiClient.get(`${BASE}/universities/${id}`),
+  createUniversity: (data: { name: string; shortName: string; city?: string | null }) =>
+    apiClient.post(`${BASE}/universities`, data),
+  updateUniversity: (id: number, data: { name?: string; shortName?: string; city?: string | null }) =>
+    apiClient.patch(`${BASE}/universities/${id}`, data),
+  deleteUniversity: (id: number) => apiClient.delete(`${BASE}/universities/${id}`),
   getFaculties: (universityId: number) => apiClient.get(`${BASE}/faculties?universityId=${universityId}`),
 
   // Departments & Chairs (via institutions admin routes)

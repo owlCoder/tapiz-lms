@@ -34,6 +34,7 @@ export const Card: React.FC<CardProps> = ({ children, className = "" }) => (
 export function AccountSection() {
   const { user } = useAuth();
   const isAssistant = user?.role === "assistant";
+  const isSuperAdmin = user?.role === "super_admin";
   const { profile, loading: profileLoading } = useProfile(isAssistant);
   const [pwView, setPwView] = useState<"menu" | "form">("menu");
   const [deactView, setDeactView] = useState<"menu" | "form">("menu");
@@ -68,15 +69,19 @@ export function AccountSection() {
     );
   }
 
-  const displayName = profile
-    ? `${profile.firstName} ${profile.lastName}`
-    : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
-  const displayEmail = profile?.email ?? "—";
+  const displayName = isSuperAdmin
+    ? `${user?.firstName ?? ""} ${user?.lastName ?? ""}`
+    : profile
+      ? `${profile.firstName} ${profile.lastName}`
+      : `${user?.firstName ?? ""} ${user?.lastName ?? ""}`;
+  const displayEmail = isSuperAdmin
+    ? (localStorage.getItem("token") ? (() => { try { const t = localStorage.getItem("token")!; const p = JSON.parse(atob(t.split(".")[1])); return p.email ?? "—"; } catch { return "—"; } })() : "—")
+    : (profile?.email ?? "—");
   const initials =
-    `${(profile?.firstName ?? user?.firstName ?? "")[0] ?? ""}${
-      (profile?.lastName ?? user?.lastName ?? "")[0] ?? ""
+    `${(isSuperAdmin ? user?.firstName : (profile?.firstName ?? user?.firstName) ?? "")[0] ?? ""}${
+      (isSuperAdmin ? user?.lastName : (profile?.lastName ?? user?.lastName) ?? "")[0] ?? ""
     }`.toUpperCase() || "??";
-  const roleLabel = isAssistant ? "Nastavno Osoblje" : "Student";
+  const roleLabel = isSuperAdmin ? "Super Admin" : isAssistant ? "Nastavno Osoblje" : "Student";
 
   if (pwView === "form") {
     return <PasswordChangeForm onBack={() => setPwView("menu")} isAssistant={isAssistant} />;
@@ -142,28 +147,30 @@ export function AccountSection() {
         </div>
       </Card>
 
-      <Card>
-        <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-          Licni podaci
-        </h3>
-        <div className="space-y-3">
-          <SRow
-            icon={<Edit size={18} />}
-            label="Izmena podataka"
-            desc={isAssistant ? "Promenite ime, prezime ili email adresu." : "Promenite ime, prezime ili broj grupe."}
-            onClick={() => setEditView(true)}
-            right={<ChevronRight size={14} className="text-gray-400" />}
-          />
-          <SRow
-            icon={<Ban size={18} />}
-            danger
-            label="Deaktiviranje naloga"
-            desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
-            onClick={() => setDeactView("form")}
-            right={<ChevronRight size={14} className="text-gray-400" />}
-          />
-        </div>
-      </Card>
+      {!isSuperAdmin && (
+        <Card>
+          <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
+            Licni podaci
+          </h3>
+          <div className="space-y-3">
+            <SRow
+              icon={<Edit size={18} />}
+              label="Izmena podataka"
+              desc={isAssistant ? "Promenite ime, prezime ili email adresu." : "Promenite ime, prezime ili broj grupe."}
+              onClick={() => setEditView(true)}
+              right={<ChevronRight size={14} className="text-gray-400" />}
+            />
+            <SRow
+              icon={<Ban size={18} />}
+              danger
+              label="Deaktiviranje naloga"
+              desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
+              onClick={() => setDeactView("form")}
+              right={<ChevronRight size={14} className="text-gray-400" />}
+            />
+          </div>
+        </Card>
+      )}
     </div>
   );
 }
