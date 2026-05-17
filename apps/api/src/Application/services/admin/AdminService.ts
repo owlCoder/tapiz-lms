@@ -68,8 +68,8 @@ export class AdminService {
 
   // ── Assistants ──────────────────────────────────────────────────────────────
 
-  async getAllAssistantsPaged(query: PageQuery, search?: string) {
-    return this.assistantRepo.findAllPaged(query, search);
+  async getAllAssistantsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number) {
+    return this.assistantRepo.findAllPaged(query, search, universityId, facultyId);
   }
 
   async getAssistantById(id: number) {
@@ -111,8 +111,8 @@ export class AdminService {
 
   // ── Students ────────────────────────────────────────────────────────────────
 
-  async getAllStudentsPaged(query: PageQuery, search?: string) {
-    return this.studentRepo.findAllPaged(query, search);
+  async getAllStudentsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number, smer?: string) {
+    return this.studentRepo.findAllPaged(query, search, smer, undefined, undefined, undefined, universityId, facultyId);
   }
 
   async activateStudent(id: number, isActive: boolean): Promise<Result<void>> {

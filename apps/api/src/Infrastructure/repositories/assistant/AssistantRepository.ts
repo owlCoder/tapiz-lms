@@ -1,4 +1,4 @@
-﻿import { eq, asc, ilike, or, sql } from "drizzle-orm";
+﻿import { eq, asc, ilike, or, and, sql } from "drizzle-orm";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
@@ -96,20 +96,22 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>> {
+  async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>> {
     try {
-      const searchFilter = search
-        ? or(
-            ilike(assistants.firstName, `%${search}%`),
-            ilike(assistants.lastName, `%${search}%`),
-            ilike(assistants.email, `%${search}%`),
-          )
-        : undefined;
+      const conditions: any[] = [];
+      if (universityId) conditions.push(eq(assistants.universityId, universityId));
+      if (facultyId) conditions.push(eq(assistants.facultyId, facultyId));
+      if (search) conditions.push(or(
+        ilike(assistants.firstName, `%${search}%`),
+        ilike(assistants.lastName, `%${search}%`),
+        ilike(assistants.email, `%${search}%`),
+      ));
+      const where = conditions.length > 0 ? and(...conditions) : undefined;
 
       const [{ total }] = await this.db
         .select({ total: sql<number>`count(*)::int` })
         .from(assistants)
-        .where(searchFilter);
+        .where(where);
 
       const rows = await this.db
         .select({
@@ -123,7 +125,7 @@ export class AssistantRepository implements IAssistantRepository {
           universityId: assistants.universityId,
         })
         .from(assistants)
-        .where(searchFilter)
+        .where(where)
         .orderBy(asc(assistants.lastName))
         .limit(query.limit)
         .offset((query.page - 1) * query.limit);

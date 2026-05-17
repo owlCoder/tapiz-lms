@@ -71,7 +71,9 @@ export function createAdminRouter(adminService: AdminService, institutionService
   r.get("/assistants", async (c) => {
     const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
     const search = c.req.query("search");
-    const result = await adminService.getAllAssistantsPaged(query, search);
+    const universityId = c.req.query("universityId") ? Number(c.req.query("universityId")) : undefined;
+    const facultyId = c.req.query("facultyId") ? Number(c.req.query("facultyId")) : undefined;
+    const result = await adminService.getAllAssistantsPaged(query, search, universityId, facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -121,7 +123,10 @@ export function createAdminRouter(adminService: AdminService, institutionService
   r.get("/students", async (c) => {
     const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
     const search = c.req.query("search");
-    const result = await adminService.getAllStudentsPaged(query, search);
+    const universityId = c.req.query("universityId") ? Number(c.req.query("universityId")) : undefined;
+    const facultyId = c.req.query("facultyId") ? Number(c.req.query("facultyId")) : undefined;
+    const smer = c.req.query("smer") ?? undefined;
+    const result = await adminService.getAllStudentsPaged(query, search, universityId, facultyId, smer);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
