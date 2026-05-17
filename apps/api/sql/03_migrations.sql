@@ -117,6 +117,9 @@ CREATE TABLE IF NOT EXISTS faculty_managers (
 -- Zamenjuje fan-out (N kopija) jednim zapisom + tabela čitanja
 -- ══════════════════════════════════════════════════════════════
 
+-- Stare notifikacije su nekompatibilne sa novom strukturom — briši ih pre migracije
+DELETE FROM notifications;
+
 -- Migrate existing data before dropping columns
 DO $$
 BEGIN

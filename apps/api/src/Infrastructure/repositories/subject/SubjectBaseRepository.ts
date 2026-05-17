@@ -7,11 +7,22 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
-function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
+// Safe subset — never read passwordHash / totpSecret for display
+const ASSISTANT_SAFE_COLS = {
+  id: assistants.id,
+  firstName: assistants.firstName,
+  lastName: assistants.lastName,
+  email: assistants.email,
+  isActive: assistants.isActive,
+};
+
+type AssistantSafe = Pick<typeof assistants.$inferSelect, "id" | "firstName" | "lastName" | "email" | "isActive">;
+
+function rowToAssistant(row: AssistantSafe): Assistant {
   return Object.assign(new Assistant(), row);
 }
 
-function rowToSubject(row: typeof subjects.$inferSelect, assistant?: typeof assistants.$inferSelect): Subject {
+function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSafe): Subject {
   const s = Object.assign(new Subject(), row) as Subject;
   s.academicYear = (row as any).academicYear ?? (row as any).academic_year ?? "";
   s.sortOrder = (row as any).sortOrder ?? (row as any).sort_order ?? 0;
@@ -24,7 +35,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findAll(): Promise<Result<Subject[]>> {
     try {
-      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+      const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .orderBy(asc(subjects.name));
       return Ok(rows.map(r => rowToSubject(r.subject, r.assistant ?? undefined)));
@@ -46,7 +57,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findById(id: number): Promise<Result<Subject | null>> {
     try {
-      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+      const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.id, id)).limit(1);
       if (!rows[0]) return Ok(null);

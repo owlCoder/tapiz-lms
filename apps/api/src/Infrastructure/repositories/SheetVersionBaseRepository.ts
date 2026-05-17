@@ -8,10 +8,16 @@ import { sheetVersions, assistants } from "../db/schema";
 import { computePatch, applyPatch } from "../utils/jsonPatch";
 import type { Operation } from "fast-json-patch";
 
-function rowToVersion(row: typeof sheetVersions.$inferSelect, assistant?: typeof assistants.$inferSelect): SheetVersion {
+const ASSISTANT_NAME_COLS = {
+  id: assistants.id,
+  firstName: assistants.firstName,
+  lastName: assistants.lastName,
+};
+type AssistantName = Pick<typeof assistants.$inferSelect, "id" | "firstName" | "lastName">;
+
+function rowToVersion(row: typeof sheetVersions.$inferSelect, assistant?: AssistantName): SheetVersion {
   const v = Object.assign(new SheetVersion(), row);
   if (assistant) {
-    (v as any).assistant = assistant;
     v.createdByName = `${assistant.firstName ?? ""} ${assistant.lastName ?? ""}`.trim();
   }
   return v;
@@ -59,7 +65,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         assistant_id: data.assistantId,
       }).returning();
 
-      const assistantRows = await this.db.select().from(assistants).where(eq(assistants.id, data.assistantId)).limit(1);
+      const assistantRows = await this.db.select(ASSISTANT_NAME_COLS).from(assistants).where(eq(assistants.id, data.assistantId)).limit(1);
       const v = rowToVersion(row, assistantRows[0]);
       v.snapshot = await this.reconstructFullSnapshot(row);
       return Ok(v);
@@ -71,7 +77,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
   async listBySheet(sheetId: number): Promise<Result<SheetVersion[]>> {
     try {
       const rows = await this.db
-        .select({ version: sheetVersions, assistant: assistants })
+        .select({ version: sheetVersions, assistant: ASSISTANT_NAME_COLS })
         .from(sheetVersions)
         .leftJoin(assistants, eq(sheetVersions.assistant_id, assistants.id))
         .where(eq(sheetVersions.sheet_id, sheetId))

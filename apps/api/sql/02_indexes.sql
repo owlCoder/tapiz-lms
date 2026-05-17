@@ -4,7 +4,42 @@
 -- Each index is justified by a real query in the codebase.
 -- ============================================================
 
+-- ── universities ─────────────────────────────────────────────
+-- Lookup active universities (browse/admin queries)
+CREATE INDEX idx_universities_active
+  ON universities (is_active)
+  WHERE is_active = TRUE;
+
+-- ── faculties ────────────────────────────────────────────────
+-- getFacultiesByUniversity — primary access pattern
+CREATE INDEX idx_faculties_university
+  ON faculties (university_id);
+
+-- ── departments ──────────────────────────────────────────────
+-- getDepartmentsByFaculty
+CREATE INDEX idx_departments_faculty
+  ON departments (faculty_id);
+
+-- ── chairs ───────────────────────────────────────────────────
+-- getChairsByDepartment
+CREATE INDEX idx_chairs_department
+  ON chairs (department_id);
+
+-- ── faculty_managers ─────────────────────────────────────────
+-- findByFaculty — scope-isolated FM queries
+CREATE INDEX idx_faculty_managers_faculty
+  ON faculty_managers (faculty_id);
+
 -- ── assistants ───────────────────────────────────────────────
+-- Admin listing queries filter by faculty/university
+CREATE INDEX idx_assistants_faculty
+  ON assistants ("facultyId")
+  WHERE "facultyId" IS NOT NULL;
+
+CREATE INDEX idx_assistants_university
+  ON assistants ("universityId")
+  WHERE "universityId" IS NOT NULL;
+
 -- (email UNIQUE constraint already creates an index — nothing extra needed)
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -34,6 +69,11 @@ CREATE INDEX idx_students_index_number
 -- Queries that filter or group by grupa
 CREATE INDEX idx_students_grupa
   ON students (grupa);
+
+-- Admin listing by faculty
+CREATE INDEX idx_students_faculty
+  ON students ("facultyId")
+  WHERE "facultyId" IS NOT NULL;
 
 -- (email UNIQUE + smer/indexNumber/enrollmentYear UNIQUE already covered by constraints)
 
@@ -74,9 +114,19 @@ CREATE INDEX idx_student_subjects_enrolled
   ON student_subjects (subject_id, "enrolledAt" DESC);
 
 -- ── notifications ────────────────────────────────────────────
--- All notification queries filter on student_id + isRead + order by createdAt
-CREATE INDEX idx_notifications_student_read
-  ON notifications (student_id, "isRead", "createdAt" DESC);
+-- Primary query: all notifications for a subject ordered by date
+CREATE INDEX idx_notif_subject
+  ON notifications (subject_id, "createdAt" DESC);
+
+-- Targeted notifications lookup (target_student_id IS NOT NULL branch)
+CREATE INDEX idx_notif_target_student
+  ON notifications (target_student_id)
+  WHERE target_student_id IS NOT NULL;
+
+-- ── notification_reads ───────────────────────────────────────
+-- Per-student read status lookup (JOIN condition in getUnreadCount / findAllByStudentPaged)
+CREATE INDEX idx_notif_read_student
+  ON notification_reads (student_id);
 
 -- ── score_sheets ─────────────────────────────────────────────
 -- listBySubject — primary access pattern for sheets
@@ -146,7 +196,7 @@ CREATE INDEX idx_question_banks_subject   ON question_banks (subject_id);
 CREATE INDEX idx_question_banks_assistant ON question_banks (assistant_id);
 
 -- ── questions ────────────────────────────────────────────────
-CREATE INDEX idx_questions_bank          ON questions (bank_id);
+CREATE INDEX idx_questions_bank            ON questions (bank_id);
 CREATE INDEX idx_question_options_question ON question_options (question_id);
 
 -- ── quizzes ──────────────────────────────────────────────────

@@ -3,6 +3,93 @@
 -- Run this first, then run 02_indexes.sql
 -- ============================================================
 
+-- ── universities ─────────────────────────────────────────────
+CREATE TABLE universities (
+  id                  SERIAL        PRIMARY KEY,
+  name                TEXT          NOT NULL,
+  short_name          TEXT          NOT NULL,
+  city                TEXT,
+  country             TEXT                     DEFAULT 'Serbia',
+  contact_email       TEXT,
+  website             TEXT,
+  plan                TEXT          NOT NULL    DEFAULT 'starter',
+  license_active      BOOLEAN                  DEFAULT FALSE,
+  license_expires_at  TIMESTAMPTZ,
+  license_updated_at  TIMESTAMPTZ,
+  is_active           BOOLEAN                  DEFAULT TRUE,
+  created_at          TIMESTAMPTZ              DEFAULT NOW()
+);
+
+-- ── faculties ────────────────────────────────────────────────
+CREATE TABLE faculties (
+  id                  SERIAL        PRIMARY KEY,
+  university_id       INTEGER       NOT NULL REFERENCES universities(id),
+  name                TEXT          NOT NULL,
+  short_name          TEXT          NOT NULL,
+  city                TEXT,
+  contact_email       TEXT,
+  website             TEXT,
+  plan                TEXT          NOT NULL    DEFAULT 'starter',
+  license_active      BOOLEAN                  DEFAULT FALSE,
+  license_expires_at  TIMESTAMPTZ,
+  license_updated_at  TIMESTAMPTZ,
+  is_active           BOOLEAN                  DEFAULT TRUE,
+  created_at          TIMESTAMPTZ              DEFAULT NOW()
+);
+
+-- ── departments ──────────────────────────────────────────────
+CREATE TABLE departments (
+  id           SERIAL  PRIMARY KEY,
+  faculty_id   INTEGER NOT NULL REFERENCES faculties(id),
+  name         TEXT    NOT NULL,
+  short_name   TEXT,
+  is_active    BOOLEAN DEFAULT TRUE,
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ── chairs ───────────────────────────────────────────────────
+CREATE TABLE chairs (
+  id             SERIAL  PRIMARY KEY,
+  department_id  INTEGER NOT NULL REFERENCES departments(id),
+  name           TEXT    NOT NULL,
+  short_name     TEXT,
+  is_active      BOOLEAN DEFAULT TRUE,
+  created_at     TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ── super_admins ─────────────────────────────────────────────
+CREATE TABLE super_admins (
+  id                    SERIAL        PRIMARY KEY,
+  email                 TEXT          NOT NULL UNIQUE,
+  password_hash         TEXT          NOT NULL,
+  first_name            TEXT          NOT NULL,
+  last_name             TEXT          NOT NULL,
+  two_factor_enabled    BOOLEAN                DEFAULT TRUE,
+  two_factor_method     TEXT                   DEFAULT 'totp',
+  totp_secret           TEXT,
+  totp_recovery_codes   TEXT,
+  last_login_at         TIMESTAMPTZ,
+  is_active             BOOLEAN                DEFAULT TRUE,
+  created_at            TIMESTAMPTZ            DEFAULT NOW()
+);
+
+-- ── faculty_managers ─────────────────────────────────────────
+CREATE TABLE faculty_managers (
+  id                    SERIAL        PRIMARY KEY,
+  faculty_id            INTEGER       NOT NULL REFERENCES faculties(id),
+  email                 TEXT          NOT NULL UNIQUE,
+  password_hash         TEXT          NOT NULL,
+  first_name            TEXT          NOT NULL,
+  last_name             TEXT          NOT NULL,
+  two_factor_enabled    BOOLEAN                DEFAULT TRUE,
+  two_factor_method     TEXT                   DEFAULT 'totp',
+  totp_secret           TEXT,
+  totp_recovery_codes   TEXT,
+  last_login_at         TIMESTAMPTZ,
+  is_active             BOOLEAN                DEFAULT TRUE,
+  created_at            TIMESTAMPTZ            DEFAULT NOW()
+);
+
 -- ── assistants ───────────────────────────────────────────────
 CREATE TABLE assistants (
   id                    SERIAL        PRIMARY KEY,
@@ -16,7 +103,16 @@ CREATE TABLE assistants (
   "totpSecret"          TEXT,
   "totpRecoveryCodes"   TEXT,
   "lastLoginAt"         TIMESTAMPTZ            DEFAULT NULL,
-  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  -- Plan system
+  plan                  TEXT          NOT NULL DEFAULT 'pro',
+  "planExpiresAt"       TIMESTAMPTZ,
+  "planUpdatedAt"       TIMESTAMPTZ,
+  -- Institutional affiliation (nullable)
+  "universityId"        INTEGER                REFERENCES universities(id),
+  "facultyId"           INTEGER                REFERENCES faculties(id),
+  "departmentId"        INTEGER                REFERENCES departments(id),
+  "chairId"             INTEGER                REFERENCES chairs(id)
 );
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -61,6 +157,9 @@ CREATE TABLE students (
   "totpRecoveryCodes"   TEXT,
   grupa                 SMALLINT,
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  -- Institutional affiliation (nullable)
+  "universityId"        INTEGER                REFERENCES universities(id),
+  "facultyId"           INTEGER                REFERENCES faculties(id),
   UNIQUE (smer, "indexNumber", "enrollmentYear")
 );
 
@@ -94,15 +193,26 @@ CREATE TABLE student_subjects (
   UNIQUE (student_id, subject_id)
 );
 
--- ── notifications ────────────────────────────────────────────
+-- ── notifications (broadcast model) ──────────────────────────
+-- One row per send action. Recipients determined by enrollment or target_student_id.
 CREATE TABLE notifications (
-  id          SERIAL       PRIMARY KEY,
-  student_id  INTEGER      NOT NULL REFERENCES students(id)  ON DELETE CASCADE,
-  subject_id  INTEGER               REFERENCES subjects(id)  ON DELETE CASCADE,
-  type        VARCHAR(50)  NOT NULL DEFAULT 'ABSENCE_WARNING',
-  message     TEXT         NOT NULL,
-  "isRead"    BOOLEAN      NOT NULL DEFAULT FALSE,
-  "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+  id                SERIAL       PRIMARY KEY,
+  subject_id        INTEGER               REFERENCES subjects(id)   ON DELETE CASCADE,
+  assistant_id      INTEGER               REFERENCES assistants(id) ON DELETE SET NULL,
+  type              VARCHAR(50)  NOT NULL DEFAULT 'ABSENCE_WARNING',
+  message           TEXT         NOT NULL,
+  -- NULL = broadcast to all enrolled; non-null = targeted to one student
+  target_student_id INTEGER               REFERENCES students(id)   ON DELETE CASCADE,
+  "createdAt"       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ── notification_reads ───────────────────────────────────────
+-- Tracks per-student read status. Absence of row = unread.
+CREATE TABLE notification_reads (
+  notification_id  INTEGER      NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+  student_id       INTEGER      NOT NULL REFERENCES students(id)      ON DELETE CASCADE,
+  "readAt"         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (notification_id, student_id)
 );
 
 -- ── score_sheets ─────────────────────────────────────────────

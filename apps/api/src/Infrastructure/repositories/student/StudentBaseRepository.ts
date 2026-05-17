@@ -12,6 +12,7 @@ const PUBLIC_COLS = {
   enrollmentYear: students.enrollmentYear, lastName: students.lastName,
   firstName: students.firstName, email: students.email,
   isActive: students.isActive, createdAt: students.createdAt, grupa: students.grupa,
+  universityId: students.universityId, facultyId: students.facultyId,
 };
 
 function rowToStudent(row: object): Student {

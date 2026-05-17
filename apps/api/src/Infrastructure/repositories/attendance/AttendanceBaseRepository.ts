@@ -9,9 +9,22 @@ import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendan
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
+// Safe columns — never read passwordHash / sensitive auth fields for attendance display
+const STUDENT_SAFE_COLS = {
+  id: students.id,
+  firstName: students.firstName,
+  lastName: students.lastName,
+  email: students.email,
+  smer: students.smer,
+  indexNumber: students.indexNumber,
+  enrollmentYear: students.enrollmentYear,
+  grupa: students.grupa,
+  isActive: students.isActive,
+};
+
 function buildAttendance(
   row: typeof attendances.$inferSelect,
-  student?: typeof students.$inferSelect,
+  student?: Partial<typeof students.$inferSelect>,
   session?: typeof sessions.$inferSelect,
   subject?: typeof subjects.$inferSelect,
 ): Attendance {
@@ -48,7 +61,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async findAllBySubject(subjectId: number): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: students, session: sessions })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
@@ -75,7 +88,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async findById(id: number): Promise<Result<Attendance | null>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: students, session: sessions, subject: subjects })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, subject: subjects })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
