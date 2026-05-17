@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { ScoreSheet } from "../../models/ScoreSheet";
 
 export interface IScoreSheetBaseRepository {

@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
-import { Ok, Err, Result } from "../../../core/Result";
+﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Ok, Err, Result } from "../../../shared/result";
 import { ReportData } from "../../../Domain/dto/reports/ReportDataDto";
 import { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";

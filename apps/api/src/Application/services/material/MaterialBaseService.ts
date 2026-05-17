@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+﻿import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Material } from "../../../Domain/models/Material";
 import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
 import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialSummaryDto";

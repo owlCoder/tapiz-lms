@@ -1,4 +1,4 @@
-import type { Result } from "../../../core/Result";
+﻿import type { Result } from "../../../shared/result";
 import type { QuestionBank } from "../../models/QuestionBank";
 import type { Question } from "../../models/Question";
 import type { QuestionOption } from "../../models/QuestionOption";

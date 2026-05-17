@@ -1,8 +1,8 @@
-import { eq, and, asc, desc } from "drizzle-orm";
+﻿import { eq, and, asc, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses } from "../../db/schema";
-import { Result, Ok, Err } from "../../../core/Result";
-import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";

@@ -1,5 +1,5 @@
-import { Result } from "../../../../core/Result";
-import { TwoFaIdentity } from "../../../../types";
+﻿import { Result } from "../../../../shared/result";
+import { TwoFaIdentity } from "../../../../Domain/types";
 
 export type TwoFactorMethod = "email" | "totp";
 

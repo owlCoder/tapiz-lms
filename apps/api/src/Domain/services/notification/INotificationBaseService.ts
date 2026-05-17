@@ -1,5 +1,5 @@
-import { Result } from "../../../core/Result";
-import { PageQuery, PageResult } from "../../../core/pagination";
+﻿import { Result } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Notification } from "../../models/Notification";
 
 export interface SendNotificationDto {

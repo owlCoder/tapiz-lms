@@ -4,7 +4,7 @@ import { cors } from "hono/cors";
 import { db } from "./Infrastructure/db/index";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
-import { docsHtml } from "./core/docs";
+import { docsHtml } from "./Presentation/docs";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);

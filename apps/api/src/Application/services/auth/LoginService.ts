@@ -1,7 +1,7 @@
-import bcrypt from "bcryptjs";
+﻿import bcrypt from "bcryptjs";
 import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Err, Ok } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Err, Ok } from "../../../shared/result";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { ILoginService } from "../../../Domain/services/auth/ILoginService";

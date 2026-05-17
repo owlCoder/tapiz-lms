@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { ScoreColumn } from "../../models/ScoreColumn";
 
 export interface IScoreColumnRepository {

@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuizRepository } from "../../../Domain/repositories/knowledge/IQuizRepository";

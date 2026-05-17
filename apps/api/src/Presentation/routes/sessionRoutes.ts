@@ -3,7 +3,7 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intQuery } from "../middleware/params";
 import { ISessionService } from "../../Domain/services/facades/ISessionService";
-import { SessionType } from "../../types";
+import { SessionType } from "../../Domain/types";
 
 const VALID_SESSION_TYPES: SessionType[] = [
   "Predavanja",
@@ -83,10 +83,7 @@ export function createSessionRouter(sessionService: ISessionService): Hono {
     if (!sessionId) return sendError(c, "sessionId je obavezan", 400);
     const parsedId = parseInt(sessionId);
     if (isNaN(parsedId)) return sendError(c, "Neispravan ID termina", 400);
-    const result = await svc.deactivateSession(
-      c.get("user").sub,
-      parsedId
-    );
+    const result = await svc.deactivateSession(c.get("user").sub, parsedId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });
   });

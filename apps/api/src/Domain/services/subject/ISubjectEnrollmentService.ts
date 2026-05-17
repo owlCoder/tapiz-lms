@@ -1,7 +1,7 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { Subject } from "../../models/Subject";
 import { StudentSubject } from "../../models/StudentSubject";
-import { PageQuery, PageResult } from "../../../core/pagination";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../models/Student";
 
 export interface ISubjectEnrollmentService {

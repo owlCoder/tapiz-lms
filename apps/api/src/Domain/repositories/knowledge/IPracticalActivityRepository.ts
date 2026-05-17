@@ -1,4 +1,4 @@
-import type { Result } from "../../../core/Result";
+﻿import type { Result } from "../../../shared/result";
 import type { PracticalActivity } from "../../models/PracticalActivity";
 import type { ActivityAttachment } from "../../models/ActivityAttachment";
 import type { ActivitySubmission } from "../../models/ActivitySubmission";

@@ -1,8 +1,8 @@
-import { INotificationService } from "../../Domain/services/facades/INotificationService";
+﻿import { INotificationService } from "../../Domain/services/facades/INotificationService";
 import { INotificationBaseService, SendNotificationDto } from "../../Domain/services/notification/INotificationBaseService";
-import { Result } from "../../core/Result";
+import { Result } from "../../shared/result";
 import { Notification } from "../../Domain/models/Notification";
-import { PageQuery, PageResult } from "../../core/pagination";
+import { PageQuery, PageResult } from "../../shared/pagination";
 
 export class NotificationServiceFacade implements INotificationService {
   constructor(private readonly baseService: INotificationBaseService) {}

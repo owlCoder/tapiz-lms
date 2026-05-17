@@ -1,6 +1,6 @@
 import { Attendance } from "./Attendance";
 import { Subject } from "./Subject";
-import { SessionType } from "../../types";
+import { SessionType } from "../../Domain/types";
 
 export class Session {
   id!: number;

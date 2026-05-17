@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
-import { Err, Result } from "../../../core/Result";
+﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Err, Result } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";

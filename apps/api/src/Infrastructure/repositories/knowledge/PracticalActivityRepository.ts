@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count } from "drizzle-orm";
+﻿import { eq, and, asc, desc, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   practicalActivities, activityAttachments, activitySubmissions, submissionFiles, students,
@@ -17,8 +17,8 @@ import type {
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Ok, Err, type Result } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
 
 function rowToActivity(row: typeof practicalActivities.$inferSelect): PracticalActivity {
   const a = Object.assign(new PracticalActivity(), row);

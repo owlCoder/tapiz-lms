@@ -1,11 +1,11 @@
-import { IAuthService } from "../../Domain/services/facades/IAuthService";
+﻿import { IAuthService } from "../../Domain/services/facades/IAuthService";
 import { ILoginService } from "../../Domain/services/auth/ILoginService";
 import { RegisterStudentDto } from "../../Domain/dto/auth/RegisterStudentDto";
 import { ChangePasswordDto } from "../../Domain/dto/auth/ChangePasswordDto";
 import { LoginResult } from "../../Domain/dto/auth/LoginResult";
 import { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
 import { StudentProfileDto } from "../../Domain/dto/common/StudentProfileDto";
-import { Result } from "../../core/Result";
+import { Result } from "../../shared/result";
 import { IAssistantSeedService } from "../../Domain/services/auth/seed/IAssistantSeedService";
 import { IAssistantAccountService } from "../../Domain/services/auth/account/IAssistantAccountService";
 import { IStudentAccountService } from "../../Domain/services/auth/account/IStudentAccountService";

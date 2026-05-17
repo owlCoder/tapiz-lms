@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { EnrolledStudentRow } from "../../dto/subject/EnrolledStudentRow";
 
 export interface IEnrollmentQueryRepository {

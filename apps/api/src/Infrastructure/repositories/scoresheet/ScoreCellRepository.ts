@@ -1,9 +1,9 @@
-import { eq, and } from "drizzle-orm";
+﻿import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreCells } from "../../db/schema";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 export class ScoreCellRepository implements IScoreCellRepository {
   constructor(private readonly db: Db) {}

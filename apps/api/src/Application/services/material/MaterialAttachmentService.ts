@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+﻿import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";

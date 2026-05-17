@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
 import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
 import { IFormPublicService } from "../../../Domain/services/form/IFormPublicService";

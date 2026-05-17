@@ -1,4 +1,4 @@
-import type { Result } from "../../../core/Result";
+﻿import type { Result } from "../../../shared/result";
 import type { LoginResult } from "../../dto/auth/LoginResult";
 import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../dto/auth/ChangePasswordDto";

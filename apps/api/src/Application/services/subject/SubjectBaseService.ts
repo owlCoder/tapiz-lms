@@ -1,13 +1,13 @@
-import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+﻿import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";
 import { Subject } from "../../../Domain/models/Subject";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Err, Ok } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Err, Ok } from "../../../shared/result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
-import { getCurrentAcademicYear } from "../../../helpers/academicYear";
+import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
 
 const SUBJECT_TTL = 60;
 

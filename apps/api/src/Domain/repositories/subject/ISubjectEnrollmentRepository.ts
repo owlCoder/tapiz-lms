@@ -1,5 +1,5 @@
-import { PageQuery, PageResult } from "../../../core/pagination";
-import { Result } from "../../../core/Result";
+﻿import { PageQuery, PageResult } from "../../../shared/pagination";
+import { Result } from "../../../shared/result";
 import { Student } from "../../models/Student";
 import { StudentSubject } from "../../models/StudentSubject";
 import { Subject } from "../../models/Subject";

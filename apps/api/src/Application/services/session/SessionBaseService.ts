@@ -4,14 +4,14 @@ import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResu
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Err, Ok } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Err, Ok } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IEmailService } from "../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
-import { SessionType } from "../../../types";
+import { SessionType } from "../../../Domain/types";
 import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
   setSessionScanCache,

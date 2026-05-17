@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { ScanQRDto } from "../../dto/attendance/ScanQRDto";
 import { ScanResult } from "../../dto/attendance/ScanResult";
 import { Attendance } from "../../models/Attendance";

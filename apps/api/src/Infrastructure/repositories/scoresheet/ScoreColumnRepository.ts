@@ -1,12 +1,12 @@
-import { eq, asc, sql } from "drizzle-orm";
+﻿import { eq, asc, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}

@@ -1,5 +1,5 @@
-import { evalFormula as evalFormulaRaw } from "./EvalFormulaHelper";
-import type { ColumnType } from "../../Domain/models/ScoreColumn";
+import { evalFormula } from "./evalFormula";
+import type { ColumnType } from "../models/ScoreColumn";
 
 export class FormulaHelper {
   static buildComputedCells(
@@ -23,7 +23,7 @@ export class FormulaHelper {
         numericVals[String(col.id)] = isNaN(val) ? 0 : val;
       }
       for (const col of formulaCols) {
-        const newVal = String(evalFormulaRaw(col.formula!, numericVals));
+        const newVal = String(evalFormula(col.formula!, numericVals));
         if (newVal !== computed[col.id]) { computed[col.id] = newVal; changed = true; }
       }
       if (!changed) break;

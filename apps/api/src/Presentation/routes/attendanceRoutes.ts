@@ -1,29 +1,14 @@
 import { Hono } from "hono";
-import { rateLimiter } from "hono-rate-limiter";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, requireBody, requireIntQuery, parsePageQuery } from "../middleware/params";
 import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
 
-// 5 attempts per student per minute — covers legitimate retry after network error,
-// blocks runaway clients that would otherwise saturate the Valkey/DB connection pools.
-const scanRateLimiter = rateLimiter({
-  windowMs: 60_000,
-  limit: 5,
-  standardHeaders: "draft-6",
-  keyGenerator: (c) => {
-    // Key by student ID from JWT (set by authenticate middleware before this runs).
-    // IP-based keying would block all students behind the same university NAT.
-    const user = c.get("user") as { sub: number } | undefined;
-    return user ? `scan:${user.sub}` : c.req.header("x-forwarded-for") ?? "unknown";
-  },
-});
-
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();
 
   // POST /scan — student scans QR code
-  r.post("/scan", authenticate, authorize("student"), scanRateLimiter, async (c) => {
+  r.post("/scan", authenticate, authorize("student"), async (c) => {
     const body = await requireBody(c, "sessionId", "token");
     if (!body) return c.res; // requireBody already sent 400
 

@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, sql, count } from "drizzle-orm";
+﻿import { eq, and, asc, desc, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materials, materialAttachments } from "../../db/schema";
 import { Material } from "../../../Domain/models/Material";
@@ -8,8 +8,8 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function rowToMaterial(row: typeof materials.$inferSelect): Material {
   return Object.assign(new Material(), row);

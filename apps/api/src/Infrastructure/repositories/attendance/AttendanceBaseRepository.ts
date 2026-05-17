@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, sql } from "drizzle-orm";
+﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
@@ -6,8 +6,8 @@ import { Student } from "../../../Domain/models/Student";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function buildAttendance(
   row: typeof attendances.$inferSelect,

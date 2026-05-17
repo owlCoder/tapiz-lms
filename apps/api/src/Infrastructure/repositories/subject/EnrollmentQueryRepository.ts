@@ -1,8 +1,8 @@
-import { sql } from "drizzle-orm";
+﻿import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { EnrolledStudentRow } from "../../../Domain/dto/subject/EnrolledStudentRow";
 
 export class EnrollmentQueryRepository implements IEnrollmentQueryRepository {

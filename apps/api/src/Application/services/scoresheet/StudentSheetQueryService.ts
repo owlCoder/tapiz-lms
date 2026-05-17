@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../core/ErrorCode";
-import { Err, Ok, Result } from "../../../core/Result";
+﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Err, Ok, Result } from "../../../shared/result";
 import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
@@ -7,8 +7,8 @@ import { IStudentSheetQueryRepository } from "../../../Domain/repositories/score
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
-import { FormulaHelper } from "../../../helpers/scoresheet/FormulaHelper";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
 
 const SHEET_TTL = 30; // seconds
 
