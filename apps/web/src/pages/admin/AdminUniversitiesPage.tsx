@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { Layers, Plus, X } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface University {
@@ -14,11 +19,7 @@ interface University {
   isActive: boolean | null;
 }
 
-type ModalState =
-  | { type: "create" }
-  | { type: "edit"; univ: University }
-  | { type: "license"; univ: University }
-  | null;
+type InlineForm = "create" | "edit" | "license" | null;
 
 const PLAN_OPTS = ["starter", "pro", "institution"];
 const PLAN_LABEL: Record<string, string> = { starter: "Starter", pro: "Pro", institution: "Institucija" };
@@ -28,55 +29,44 @@ function PlanBadge({ plan }: { plan: string }) {
     : plan === "pro" ? "bg-signal-400/20 text-signal-400"
     : "bg-ink-400/60 text-txt-4";
   return (
-    <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", padding: "2px 8px", border: "1px solid", borderColor: "transparent" }}
-      className={`inline-block font-semibold ${cls}`}>
+    <span className={`inline-block font-semibold font-mono text-[9px] tracking-[.1em] uppercase px-2 py-0.5 ${cls}`}>
       {PLAN_LABEL[plan] ?? plan}
     </span>
   );
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function SkeletonRows({ cols }: { cols: number }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.7)" }}>
-      <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", width: 380, maxWidth: "92vw" }}>
-        <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid var(--color-border)" }}>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, color: "var(--color-txt-1)" }}>{title}</span>
-          <button onClick={onClose} style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer", fontSize: 18, lineHeight: 1 }}>×</button>
-        </div>
-        <div className="p-5 space-y-4">{children}</div>
-      </div>
-    </div>
+    <>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <tr key={i} className="border-t border-border">
+          {Array.from({ length: cols }).map((_, j) => (
+            <td key={j} className="px-4 py-3">
+              <Skeleton className={`h-4 ${j === 0 ? "w-48" : j === 1 ? "w-16" : "w-24"}`} />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </>
   );
 }
+
+const iS = "w-full px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300";
+const labelCls = "block font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 mb-1.5";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>{label}</label>
+      <label className={labelCls}>{label}</label>
       {children}
-    </div>
-  );
-}
-
-const inputCls = "w-full px-3 py-2 text-sm" as const;
-const inputStyle = { background: "var(--color-ink-300)", border: "1px solid var(--color-border)", color: "var(--color-txt-1)", outline: "none" } as const;
-
-function ModalButtons({ onCancel, onSave, saving }: { onCancel: () => void; onSave: () => void; saving: boolean }) {
-  return (
-    <div className="flex gap-2 justify-end pt-1">
-      <button onClick={onCancel} style={{ border: "1px solid var(--color-border)", background: "none", color: "var(--color-txt-3)", padding: "6px 14px", fontSize: 12, cursor: "pointer" }}>
-        Odustani
-      </button>
-      <button onClick={onSave} disabled={saving} style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "none", padding: "6px 14px", fontSize: 12, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1 }}>
-        {saving ? "Čuvanje..." : "Sačuvaj"}
-      </button>
     </div>
   );
 }
 
 export default function AdminUniversitiesPage() {
   const qc = useQueryClient();
-  const [modal, setModal] = useState<ModalState>(null);
+  const [inlineForm, setInlineForm] = useState<InlineForm>(null);
+  const [editTarget, setEditTarget] = useState<University | null>(null);
   const [form, setForm] = useState({ name: "", shortName: "", city: "" });
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
 
@@ -87,17 +77,17 @@ export default function AdminUniversitiesPage() {
 
   const createMutation = useMutation({
     mutationFn: () => adminService.createUniversity({ name: form.name, shortName: form.shortName, city: form.city || null }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setInlineForm(null); },
   });
 
   const updateMutation = useMutation({
     mutationFn: (id: number) => adminService.updateUniversity(id, { name: form.name, shortName: form.shortName, city: form.city || null }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setInlineForm(null); setEditTarget(null); },
   });
 
   const licenseMutation = useMutation({
     mutationFn: (id: number) => adminService.updateUniversity(id, { plan: licForm.plan } as any),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "universities"] }); setInlineForm(null); setEditTarget(null); },
   });
 
   const deleteMutation = useMutation({
@@ -105,131 +95,139 @@ export default function AdminUniversitiesPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "universities"] }),
   });
 
-  const openCreate = () => { setForm({ name: "", shortName: "", city: "" }); setModal({ type: "create" }); };
-  const openEdit = (u: University) => { setForm({ name: u.name, shortName: u.shortName, city: u.city ?? "" }); setModal({ type: "edit", univ: u }); };
-  const openLicense = (u: University) => { setLicForm({ plan: u.plan, licenseActive: u.licenseActive ?? false, licenseExpiresAt: u.licenseExpiresAt?.slice(0, 10) ?? "" }); setModal({ type: "license", univ: u }); };
+  const openCreate = () => { setForm({ name: "", shortName: "", city: "" }); setEditTarget(null); setInlineForm("create"); };
+  const openEdit = (u: University) => { setForm({ name: u.name, shortName: u.shortName, city: u.city ?? "" }); setEditTarget(u); setInlineForm("edit"); };
+  const openLicense = (u: University) => { setLicForm({ plan: u.plan, licenseActive: u.licenseActive ?? false, licenseExpiresAt: u.licenseExpiresAt?.slice(0, 10) ?? "" }); setEditTarget(u); setInlineForm("license"); };
+  const closeForm = () => { setInlineForm(null); setEditTarget(null); };
 
   return (
-    <Layout>
-      <div className="p-6 space-y-5">
+    <Layout wide>
+      <div className="space-y-6">
+        <PageHeader
+          icon={<Layers size={18} />}
+          title="Univerziteti"
+          subtitle={`${universities.length} ${universities.length === 1 ? "univerzitet" : "univerziteta"} · Upravljanje licencama i planovima`}
+          action={
+            inlineForm ? (
+              <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Zatvori</Button>
+            ) : (
+              <Button variant="primary" icon={<Plus size={14} />} onClick={openCreate}>Novi univerzitet</Button>
+            )
+          }
+        />
 
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18, color: "var(--color-txt-1)" }}>Univerziteti</h1>
-            <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)", marginTop: 2, letterSpacing: "0.06em" }}>
-              {universities.length} {universities.length === 1 ? "univerzitet" : "univerziteta"}
-            </p>
+        {/* Inline create form */}
+        {inlineForm === "create" && (
+          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="+" title="NOVI UNIVERZITET" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Field label="Naziv">
+                <input className={iS} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Npr. Univerzitet u Novom Sadu" />
+              </Field>
+              <Field label="Kratko ime">
+                <input className={iS} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} placeholder="Npr. UNS" />
+              </Field>
+              <Field label="Grad (opciono)">
+                <input className={iS} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Npr. Novi Sad" />
+              </Field>
+            </div>
+            {createMutation.isError && <p className="text-warn text-xs font-mono">Greška pri kreiranju.</p>}
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sačuvaj</Button>
+            </div>
           </div>
-          <button
-            onClick={openCreate}
-            style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "none", padding: "8px 16px", fontSize: 12, fontWeight: 600, cursor: "pointer", letterSpacing: "0.04em" }}
-          >
-            + Novi univerzitet
-          </button>
-        </div>
+        )}
+
+        {/* Inline edit form */}
+        {inlineForm === "edit" && editTarget && (
+          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="✎" title={`IZMENA — ${editTarget.shortName}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Field label="Naziv">
+                <input className={iS} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </Field>
+              <Field label="Kratko ime">
+                <input className={iS} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
+              </Field>
+              <Field label="Grad (opciono)">
+                <input className={iS} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
+              </Field>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" onClick={() => updateMutation.mutate(editTarget.id)} loading={updateMutation.isPending}>Sačuvaj</Button>
+            </div>
+          </div>
+        )}
+
+        {/* Inline license form */}
+        {inlineForm === "license" && editTarget && (
+          <div className="border-2 border-signal-400/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="⚙" title={`PLAN I LICENCA — ${editTarget.shortName}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Field label="Plan">
+                <select className={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
+                  {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
+                </select>
+              </Field>
+              <Field label="Licenca istice (opciono)">
+                <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
+              </Field>
+              <div className="flex items-center gap-3 pt-5">
+                <input type="checkbox" id="licActive" checked={licForm.licenseActive} onChange={(e) => setLicForm({ ...licForm, licenseActive: e.target.checked })} className="accent-primary-300 w-4 h-4" />
+                <label htmlFor="licActive" className="text-sm text-txt-2">Licenca aktivna</label>
+              </div>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" onClick={() => licenseMutation.mutate(editTarget.id)} loading={licenseMutation.isPending}>Sačuvaj</Button>
+            </div>
+          </div>
+        )}
 
         {/* Table */}
-        <div style={{ border: "1px solid var(--color-border)" }}>
-          <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                {["NAZIV", "KRATKO", "GRAD", "PLAN", "LICENCA", "AKCIJE"].map((h) => (
-                  <th key={h} className="px-4 py-2.5 text-left"
-                    style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", color: "var(--color-txt-4)", fontWeight: 600 }}>
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr><td colSpan={6} className="px-4 py-8 text-center" style={{ color: "var(--color-txt-4)", fontSize: 13 }}>Učitavanje...</td></tr>
-              ) : universities.length === 0 ? (
-                <tr><td colSpan={6} className="px-4 py-8 text-center" style={{ color: "var(--color-txt-4)", fontSize: 13 }}>Nema univerziteta</td></tr>
-              ) : universities.map((u) => (
-                <tr key={u.id} style={{ borderTop: "1px solid var(--color-border)" }}
-                  className="group hover:bg-ink-300/50 transition-colors">
-                  <td className="px-4 py-3" style={{ fontWeight: 600, color: "var(--color-txt-1)", fontSize: 13 }}>{u.name}</td>
-                  <td className="px-4 py-3" style={{ color: "var(--color-txt-3)", fontFamily: "var(--font-mono)", fontSize: 11 }}>{u.shortName}</td>
-                  <td className="px-4 py-3" style={{ color: "var(--color-txt-3)", fontSize: 12 }}>{u.city ?? "—"}</td>
-                  <td className="px-4 py-3"><PlanBadge plan={u.plan} /></td>
-                  <td className="px-4 py-3">
-                    {u.licenseActive
-                      ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-signal-400)" }}>Aktivna</span>
-                      : <span style={{ color: "var(--color-txt-4)", fontSize: 12 }}>—</span>}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-1.5">
-                      {[
-                        { label: "Izmeni", action: () => openEdit(u) },
-                        { label: "Licenca", action: () => openLicense(u) },
-                        { label: "Obriši", action: () => { if (window.confirm(`Obrisati "${u.name}"?`)) deleteMutation.mutate(u.id); }, danger: true },
-                      ].map(({ label, action, danger }) => (
-                        <button key={label} onClick={action}
-                          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border)", color: danger ? "var(--color-warn)" : "var(--color-txt-2)", padding: "4px 10px", fontSize: 11, cursor: "pointer" }}
-                          onMouseEnter={e => (e.currentTarget.style.color = danger ? "var(--color-bad)" : "var(--color-txt-1)")}
-                          onMouseLeave={e => (e.currentTarget.style.color = danger ? "var(--color-warn)" : "var(--color-txt-2)")}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </td>
+        <section>
+          <SectionHeader num="01" title="LISTA UNIVERZITETA" />
+          <div className="border border-border">
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+              <thead>
+                <tr className="border-b border-border bg-ink-300">
+                  {["NAZIV", "KRATKO", "GRAD", "PLAN", "LICENCA", "AKCIJE"].map((h) => (
+                    <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <SkeletonRows cols={6} />
+                ) : universities.length === 0 ? (
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema univerziteta</td></tr>
+                ) : universities.map((u) => (
+                  <tr key={u.id} className="border-t border-border hover:bg-ink-300/50 transition-colors">
+                    <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{u.name}</td>
+                    <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{u.shortName}</td>
+                    <td className="px-4 py-3 text-txt-3 text-[12px]">{u.city ?? "—"}</td>
+                    <td className="px-4 py-3"><PlanBadge plan={u.plan} /></td>
+                    <td className="px-4 py-3">
+                      {u.licenseActive
+                        ? <span className="font-mono text-[9px] tracking-[.1em] uppercase text-signal-400">Aktivna</span>
+                        : <span className="text-txt-4 text-xs">—</span>}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex gap-1.5">
+                        <Button variant="outline-secondary" size="xs" onClick={() => openEdit(u)}>Izmeni</Button>
+                        <Button variant="outline-secondary" size="xs" onClick={() => openLicense(u)}>Licenca</Button>
+                        <Button variant="outline-danger" size="xs" onClick={() => { if (window.confirm(`Obrisati "${u.name}"?`)) deleteMutation.mutate(u.id); }}>Obrisi</Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-
-      {/* Create Modal */}
-      {modal?.type === "create" && (
-        <Modal title="Novi univerzitet" onClose={() => setModal(null)}>
-          <Field label="Naziv">
-            <input className={inputCls} style={inputStyle} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Npr. Univerzitet u Novom Sadu" />
-          </Field>
-          <Field label="Kratko ime">
-            <input className={inputCls} style={inputStyle} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} placeholder="Npr. UNS" />
-          </Field>
-          <Field label="Grad (opciono)">
-            <input className={inputCls} style={inputStyle} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Npr. Novi Sad" />
-          </Field>
-          <ModalButtons onCancel={() => setModal(null)} onSave={() => createMutation.mutate()} saving={createMutation.isPending} />
-          {createMutation.isError && <p style={{ color: "var(--color-warn)", fontSize: 12 }}>Greška pri kreiranju.</p>}
-        </Modal>
-      )}
-
-      {/* Edit Modal */}
-      {modal?.type === "edit" && (
-        <Modal title="Izmena univerziteta" onClose={() => setModal(null)}>
-          <Field label="Naziv">
-            <input className={inputCls} style={inputStyle} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          </Field>
-          <Field label="Kratko ime">
-            <input className={inputCls} style={inputStyle} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
-          </Field>
-          <Field label="Grad (opciono)">
-            <input className={inputCls} style={inputStyle} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
-          </Field>
-          <ModalButtons onCancel={() => setModal(null)} onSave={() => updateMutation.mutate(modal.univ.id)} saving={updateMutation.isPending} />
-        </Modal>
-      )}
-
-      {/* License Modal */}
-      {modal?.type === "license" && (
-        <Modal title="Plan & licenca" onClose={() => setModal(null)}>
-          <Field label="Plan">
-            <select className={inputCls} style={inputStyle} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
-              {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
-            </select>
-          </Field>
-          <Field label="Ističe (opciono)">
-            <input type="date" className={inputCls} style={inputStyle} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
-          </Field>
-          <ModalButtons onCancel={() => setModal(null)} onSave={() => licenseMutation.mutate(modal.univ.id)} saving={licenseMutation.isPending} />
-        </Modal>
-      )}
     </Layout>
   );
 }

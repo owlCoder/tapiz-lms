@@ -9,6 +9,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from "../../../config/navConfig";
+import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 
 export default function Layout({
   children,
@@ -36,6 +37,7 @@ export default function Layout({
     user?.role === "assistant" ? ASSISTANT_NAV :
     STUDENT_NAV;
   const isStudent = user?.role === "student";
+  const isSuperAdmin = user?.role === "super_admin";
 
   const handleLogout = () => {
     logout();
@@ -99,7 +101,7 @@ export default function Layout({
           collapsed={sidebarCollapsed}
           isStudent={isStudent}
           showSettings={showSettings}
-          showOnboarding={showOnboarding}
+          showOnboarding={!isSuperAdmin && showOnboarding}
           onToggleCollapse={() => setSidebarCollapsed((v) => {
             localStorage.setItem("sidebar-collapsed", String(!v));
             return !v;
@@ -110,6 +112,7 @@ export default function Layout({
           onGuideOpen={() => setShowOnboarding(true)}
           onLogout={handleLogout}
         />
+        {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
 
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">

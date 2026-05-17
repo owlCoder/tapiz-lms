@@ -267,7 +267,7 @@ export function DesktopSidebar({
                     {user?.firstName} {user?.lastName}
                   </div>
                   <div className="kicker mt-0.5 text-primary-300">
-                    {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : "STUDENT"}
+                    {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : user?.role === "super_admin" ? "SUPER ADMIN" : "STUDENT"}
                   </div>
                   {user?.facultyShortName && (
                     <div className="kicker mt-0.5 text-txt-4">

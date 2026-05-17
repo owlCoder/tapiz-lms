@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import Pagination from "../../shared/components/ui/Pagination";
+import { Users, X } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface AssistantRow { id: number; firstName: string; lastName: string; email: string; isActive: boolean; plan: string; facultyId: number | null; universityId: number | null; }
@@ -9,48 +14,40 @@ interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
 interface PageResult { data: AssistantRow[]; total: number; page: number; totalPages: number; }
 
-type ModalState = { type: "plan"; a: AssistantRow } | { type: "inst"; a: AssistantRow } | null;
+type InlineForm = { type: "plan"; a: AssistantRow } | { type: "inst"; a: AssistantRow } | null;
 const PLANS = ["starter", "pro", "institution"];
 const PLAN_LABEL: Record<string, string> = { starter: "Starter", pro: "Pro", institution: "Institucija" };
 
 function PlanBadge({ plan }: { plan: string }) {
   const cls = plan === "institution" ? "bg-primary-300/20 text-primary-300" : plan === "pro" ? "bg-signal-400/20 text-signal-400" : "bg-ink-400/60 text-txt-4";
-  return <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", padding: "2px 8px" }} className={`inline-block font-semibold ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
+  return <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function SkeletonRows() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.7)" }}>
-      <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", width: 360, maxWidth: "92vw" }}>
-        <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid var(--color-border)" }}>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, color: "var(--color-txt-1)" }}>{title}</span>
-          <button onClick={onClose} style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer", fontSize: 18 }}>×</button>
-        </div>
-        <div className="p-5 space-y-4">{children}</div>
-      </div>
-    </div>
+    <>
+      {Array.from({ length: 8 }).map((_, i) => (
+        <tr key={i} className="border-t border-border">
+          {[48, 40, 20, 16, 32].map((w, j) => (
+            <td key={j} className="px-4 py-3"><Skeleton className={`h-4 w-${w}`} /></td>
+          ))}
+        </tr>
+      ))}
+    </>
   );
 }
 
-const iS = { background: "var(--color-ink-300)", border: "1px solid var(--color-border)", color: "var(--color-txt-1)", outline: "none" } as const;
-const iC = "w-full px-3 py-2 text-sm";
+const iS = "w-full px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300";
+const labelCls = "block font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 mb-1.5";
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>{label}</label>{children}</div>;
-}
-function Btns({ onCancel, onSave, saving }: { onCancel: () => void; onSave: () => void; saving: boolean }) {
-  return (
-    <div className="flex gap-2 justify-end pt-1">
-      <button onClick={onCancel} style={{ border: "1px solid var(--color-border)", background: "none", color: "var(--color-txt-3)", padding: "6px 14px", fontSize: 12, cursor: "pointer" }}>Odustani</button>
-      <button onClick={onSave} disabled={saving} style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "none", padding: "6px 14px", fontSize: 12, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1 }}>{saving ? "Čuvanje..." : "Sačuvaj"}</button>
-    </div>
-  );
+  return <div><label className={labelCls}>{label}</label>{children}</div>;
 }
 
 export default function AdminAssistantsPage() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [modal, setModal] = useState<ModalState>(null);
+  const [inlineForm, setInlineForm] = useState<InlineForm>(null);
   const [planForm, setPlanForm] = useState({ plan: "pro", planExpiresAt: "" });
   const [instForm, setInstForm] = useState<{ universityId: number | ""; facultyId: number | "" }>({ universityId: "", facultyId: "" });
 
@@ -78,116 +75,135 @@ export default function AdminAssistantsPage() {
 
   const planMutation = useMutation({
     mutationFn: (aId: number) => adminService.updateAssistantPlan(aId, planForm.plan, planForm.planExpiresAt || null),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setInlineForm(null); },
   });
 
   const instMutation = useMutation({
     mutationFn: (aId: number) => adminService.updateAssistantInstitution(aId, { universityId: instForm.universityId || null, facultyId: instForm.facultyId || null, departmentId: null, chairId: null }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setInlineForm(null); },
   });
 
   const assistants = data?.data ?? [];
 
   return (
-    <Layout>
-      <div className="p-6 space-y-5">
-        <div>
-          <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18, color: "var(--color-txt-1)" }}>Asistenti</h1>
-          <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)", marginTop: 2, letterSpacing: "0.06em" }}>Ukupno: {data?.total ?? "—"}</p>
-        </div>
+    <Layout wide>
+      <div className="space-y-6">
+        <PageHeader
+          icon={<Users size={18} />}
+          title="Asistenti"
+          subtitle={`Ukupno: ${data?.total ?? "—"} · Plan i institucionalna veza`}
+          action={inlineForm && <Button variant="secondary" icon={<X size={14} />} onClick={() => setInlineForm(null)}>Zatvori</Button>}
+        />
 
+        {/* Inline plan form */}
+        {inlineForm?.type === "plan" && (
+          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="★" title={`PLAN — ${inlineForm.a.firstName} ${inlineForm.a.lastName}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Field label="Plan">
+                <select className={iS} value={planForm.plan} onChange={(e) => setPlanForm({ ...planForm, plan: e.target.value })}>
+                  {PLANS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
+                </select>
+              </Field>
+              <Field label="Istice (opciono)">
+                <input type="date" className={iS} value={planForm.planExpiresAt} onChange={(e) => setPlanForm({ ...planForm, planExpiresAt: e.target.value })} />
+              </Field>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={() => setInlineForm(null)}>Odustani</Button>
+              <Button variant="primary" onClick={() => planMutation.mutate(inlineForm.a.id)} loading={planMutation.isPending}>Sacuvaj</Button>
+            </div>
+          </div>
+        )}
+
+        {/* Inline institution form */}
+        {inlineForm?.type === "inst" && (
+          <div className="border-2 border-signal-400/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="🏛" title={`INSTITUCIJA — ${inlineForm.a.firstName} ${inlineForm.a.lastName}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Field label="Univerzitet">
+                <select className={iS} value={instForm.universityId}
+                  onChange={(e) => setInstForm({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
+                  <option value="">— Bez veze —</option>
+                  {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+                </select>
+              </Field>
+              {instForm.universityId && (
+                <Field label="Fakultet">
+                  <select className={iS} value={instForm.facultyId}
+                    onChange={(e) => setInstForm({ ...instForm, facultyId: e.target.value ? Number(e.target.value) : "" })}>
+                    <option value="">— Bez fakulteta —</option>
+                    {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+                  </select>
+                </Field>
+              )}
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={() => setInlineForm(null)}>Odustani</Button>
+              <Button variant="primary" onClick={() => instMutation.mutate(inlineForm.a.id)} loading={instMutation.isPending}>Sacuvaj</Button>
+            </div>
+          </div>
+        )}
+
+        {/* Search */}
         <div className="flex items-center gap-3">
-          <input type="text" placeholder="Pretraga po imenu ili email-u..."
-            value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="px-3 py-2 text-sm" style={{ ...iS, width: 300 }} />
-          {isLoading && <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>Učitavanje...</span>}
+          <input
+            type="text"
+            placeholder="Pretraga po imenu ili email-u..."
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            className="px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+            style={{ width: 300 }}
+          />
         </div>
 
-        <div style={{ border: "1px solid var(--color-border)" }}>
-          <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                {["IME I PREZIME", "EMAIL", "PLAN", "STATUS", "AKCIJE"].map((h) => (
-                  <th key={h} className="px-4 py-2.5 text-left" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", color: "var(--color-txt-4)", fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {assistants.length === 0 && !isLoading ? (
-                <tr><td colSpan={5} className="px-4 py-8 text-center" style={{ color: "var(--color-txt-4)", fontSize: 13 }}>Nema asistenata</td></tr>
-              ) : assistants.map((a) => (
-                <tr key={a.id} style={{ borderTop: "1px solid var(--color-border)" }} className="hover:bg-ink-300/50 transition-colors">
-                  <td className="px-4 py-3" style={{ fontWeight: 600, color: "var(--color-txt-1)", fontSize: 13 }}>{a.firstName} {a.lastName}</td>
-                  <td className="px-4 py-3" style={{ color: "var(--color-txt-3)", fontFamily: "var(--font-mono)", fontSize: 11 }}>{a.email}</td>
-                  <td className="px-4 py-3"><PlanBadge plan={a.plan} /></td>
-                  <td className="px-4 py-3">
-                    {a.isActive
-                      ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-signal-400)" }}>Aktivan</span>
-                      : <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-warn)" }}>Neaktivan</span>}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-1.5">
-                      {[
-                        { label: "Plan", action: () => { setPlanForm({ plan: a.plan, planExpiresAt: "" }); setModal({ type: "plan", a }); } },
-                        { label: "Institucija", action: () => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setModal({ type: "inst", a }); } },
-                        { label: a.isActive ? "Deaktiviraj" : "Aktiviraj", action: () => activateMutation.mutate({ id: a.id, isActive: !a.isActive }), danger: a.isActive },
-                      ].map(({ label, action, danger }) => (
-                        <button key={label} onClick={action}
-                          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border)", color: danger ? "var(--color-warn)" : "var(--color-txt-2)", padding: "4px 10px", fontSize: 11, cursor: "pointer" }}
-                          onMouseEnter={e => (e.currentTarget.style.color = danger ? "var(--color-bad)" : "var(--color-txt-1)")}
-                          onMouseLeave={e => (e.currentTarget.style.color = danger ? "var(--color-warn)" : "var(--color-txt-2)")}>
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </td>
+        {/* Table */}
+        <section>
+          <SectionHeader num="01" title="LISTA ASISTENATA" />
+          <div className="border border-border">
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+              <thead>
+                <tr className="border-b border-border bg-ink-300">
+                  {["IME I PREZIME", "EMAIL", "PLAN", "STATUS", "AKCIJE"].map((h) => (
+                    <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>Stranica {page} od {data?.totalPages ?? 1}</span>
-          <Pagination page={page} totalPages={data?.totalPages ?? 1} onPage={setPage} />
-        </div>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <SkeletonRows />
+                ) : assistants.length === 0 ? (
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema asistenata</td></tr>
+                ) : assistants.map((a) => (
+                  <tr key={a.id} className="border-t border-border hover:bg-ink-300/50 transition-colors">
+                    <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
+                    <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
+                    <td className="px-4 py-3"><PlanBadge plan={a.plan} /></td>
+                    <td className="px-4 py-3">
+                      {a.isActive
+                        ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">Aktivan</span>
+                        : <span className="font-mono text-[9px] tracking-widest uppercase text-warn">Neaktivan</span>}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex gap-1.5 flex-wrap">
+                        <Button variant="outline-secondary" size="xs" onClick={() => { setPlanForm({ plan: a.plan, planExpiresAt: "" }); setInlineForm({ type: "plan", a }); }}>Plan</Button>
+                        <Button variant="outline-secondary" size="xs" onClick={() => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setInlineForm({ type: "inst", a }); }}>Institucija</Button>
+                        <Button variant={a.isActive ? "outline-danger" : "outline-success"} size="xs" onClick={() => activateMutation.mutate({ id: a.id, isActive: !a.isActive })}>
+                          {a.isActive ? "Deaktiviraj" : "Aktiviraj"}
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex items-center justify-between mt-3">
+            <span className="font-mono text-[10px] text-txt-4">Stranica {page} od {data?.totalPages ?? 1}</span>
+            <Pagination page={page} totalPages={data?.totalPages ?? 1} onPage={setPage} />
+          </div>
+        </section>
       </div>
-
-      {modal?.type === "plan" && (
-        <Modal title={`Plan — ${modal.a.firstName} ${modal.a.lastName}`} onClose={() => setModal(null)}>
-          <Field label="Plan">
-            <select className={iC} style={iS} value={planForm.plan} onChange={(e) => setPlanForm({ ...planForm, plan: e.target.value })}>
-              {PLANS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
-            </select>
-          </Field>
-          <Field label="Ističe (opciono)">
-            <input type="date" className={iC} style={iS} value={planForm.planExpiresAt} onChange={(e) => setPlanForm({ ...planForm, planExpiresAt: e.target.value })} />
-          </Field>
-          <Btns onCancel={() => setModal(null)} onSave={() => planMutation.mutate(modal.a.id)} saving={planMutation.isPending} />
-        </Modal>
-      )}
-
-      {modal?.type === "inst" && (
-        <Modal title={`Institucija — ${modal.a.firstName} ${modal.a.lastName}`} onClose={() => setModal(null)}>
-          <Field label="Univerzitet">
-            <select className={iC} style={iS} value={instForm.universityId}
-              onChange={(e) => setInstForm({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
-              <option value="">— Bez veze —</option>
-              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
-            </select>
-          </Field>
-          {instForm.universityId && (
-            <Field label="Fakultet">
-              <select className={iC} style={iS} value={instForm.facultyId}
-                onChange={(e) => setInstForm({ ...instForm, facultyId: e.target.value ? Number(e.target.value) : "" })}>
-                <option value="">— Bez fakulteta —</option>
-                {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
-              </select>
-            </Field>
-          )}
-          <Btns onCancel={() => setModal(null)} onSave={() => instMutation.mutate(modal.a.id)} saving={instMutation.isPending} />
-        </Modal>
-      )}
     </Layout>
   );
 }

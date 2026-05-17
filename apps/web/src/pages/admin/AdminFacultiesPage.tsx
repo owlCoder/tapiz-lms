@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { Book, Plus, X } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 
 interface University { id: number; name: string; shortName: string; }
@@ -13,52 +18,39 @@ function PlanBadge({ plan }: { plan: string }) {
   const cls = plan === "institution" ? "bg-primary-300/20 text-primary-300"
     : plan === "pro" ? "bg-signal-400/20 text-signal-400"
     : "bg-ink-400/60 text-txt-4";
-  return <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", padding: "2px 8px" }} className={`inline-block font-semibold ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
+  return <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>{PLAN_LABEL[plan] ?? plan}</span>;
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function SkeletonRows({ cols }: { cols: number }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.7)" }}>
-      <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", width: 380, maxWidth: "92vw" }}>
-        <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid var(--color-border)" }}>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, color: "var(--color-txt-1)" }}>{title}</span>
-          <button onClick={onClose} style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer", fontSize: 18 }}>×</button>
-        </div>
-        <div className="p-5 space-y-4">{children}</div>
-      </div>
-    </div>
+    <>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <tr key={i} className="border-t border-border">
+          {Array.from({ length: cols }).map((_, j) => (
+            <td key={j} className="px-4 py-3">
+              <Skeleton className={`h-4 ${j === 0 ? "w-48" : j === 1 ? "w-16" : "w-24"}`} />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </>
   );
 }
+
+const iS = "w-full px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300";
+const labelCls = "block font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 mb-1.5";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>{label}</label>
-      {children}
-    </div>
-  );
+  return <div><label className={labelCls}>{label}</label>{children}</div>;
 }
 
-const iS = { background: "var(--color-ink-300)", border: "1px solid var(--color-border)", color: "var(--color-txt-1)", outline: "none" } as const;
-const iC = "w-full px-3 py-2 text-sm";
-
-function Btns({ onCancel, onSave, saving }: { onCancel: () => void; onSave: () => void; saving: boolean }) {
-  return (
-    <div className="flex gap-2 justify-end pt-1">
-      <button onClick={onCancel} style={{ border: "1px solid var(--color-border)", background: "none", color: "var(--color-txt-3)", padding: "6px 14px", fontSize: 12, cursor: "pointer" }}>Odustani</button>
-      <button onClick={onSave} disabled={saving} style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "none", padding: "6px 14px", fontSize: 12, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1 }}>
-        {saving ? "Čuvanje..." : "Sačuvaj"}
-      </button>
-    </div>
-  );
-}
-
-type ModalState = { type: "create" } | { type: "license"; fac: Faculty } | null;
+type InlineForm = "create" | "license" | null;
 
 export default function AdminFacultiesPage() {
   const qc = useQueryClient();
   const [selectedUnivId, setSelectedUnivId] = useState<number | null>(null);
-  const [modal, setModal] = useState<ModalState>(null);
+  const [inlineForm, setInlineForm] = useState<InlineForm>(null);
+  const [licTarget, setLicTarget] = useState<Faculty | null>(null);
   const [createForm, setCreateForm] = useState({ name: "", shortName: "" });
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
 
@@ -75,12 +67,12 @@ export default function AdminFacultiesPage() {
 
   const createMutation = useMutation({
     mutationFn: () => adminService.createFaculty({ universityId: selectedUnivId!, name: createForm.name, shortName: createForm.shortName }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); setInlineForm(null); },
   });
 
   const licenseMutation = useMutation({
     mutationFn: (facId: number) => adminService.setFacultyLicense(facId, { plan: licForm.plan, licenseActive: licForm.licenseActive, licenseExpiresAt: licForm.licenseExpiresAt || null }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); setModal(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); setInlineForm(null); setLicTarget(null); },
   });
 
   const deleteMutation = useMutation({
@@ -88,106 +80,135 @@ export default function AdminFacultiesPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "faculties"] }),
   });
 
+  const closeForm = () => { setInlineForm(null); setLicTarget(null); };
+
+  const selectedUniv = universities.find((u) => u.id === selectedUnivId);
+
   return (
-    <Layout>
-      <div className="p-6 space-y-5">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18, color: "var(--color-txt-1)" }}>Fakulteti</h1>
-            {selectedUnivId && <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)", marginTop: 2, letterSpacing: "0.06em" }}>{faculties.length} fakulteta</p>}
+    <Layout wide>
+      <div className="space-y-6">
+        <PageHeader
+          icon={<Book size={18} />}
+          title="Fakulteti"
+          subtitle={selectedUnivId ? `${faculties.length} fakulteta · ${selectedUniv?.name ?? ""}` : "Odaberi univerzitet za prikaz fakulteta"}
+          action={
+            selectedUnivId && (
+              inlineForm === "create" ? (
+                <Button variant="secondary" icon={<X size={14} />} onClick={closeForm}>Zatvori</Button>
+              ) : (
+                <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setCreateForm({ name: "", shortName: "" }); setInlineForm("create"); }}>Novi fakultet</Button>
+              )
+            )
+          }
+        />
+
+        {/* University selector */}
+        <section>
+          <SectionHeader num="00" title="ODABIR UNIVERZITETA" />
+          <div className="border border-border bg-ink-200 px-4 py-3 flex items-center gap-4">
+            <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">Univerzitet</label>
+            <select
+              className="flex-1 max-w-xs px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+              value={selectedUnivId ?? ""}
+              onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setInlineForm(null); }}
+            >
+              <option value="">— Odaberi —</option>
+              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+            </select>
           </div>
-          {selectedUnivId && (
-            <button onClick={() => { setCreateForm({ name: "", shortName: "" }); setModal({ type: "create" }); }}
-              style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)", border: "none", padding: "8px 16px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
-              + Novi fakultet
-            </button>
-          )}
-        </div>
+        </section>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <label style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-txt-4)" }}>Univerzitet</label>
-          <select className="px-3 py-2 text-sm" style={{ ...iS, minWidth: 260 }}
-            value={selectedUnivId ?? ""}
-            onChange={(e) => setSelectedUnivId(e.target.value ? Number(e.target.value) : null)}>
-            <option value="">— Odaberi —</option>
-            {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
-          </select>
-        </div>
-
-        {selectedUnivId && (
-          <div style={{ border: "1px solid var(--color-border)" }}>
-            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-              <thead>
-                <tr style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                  {["NAZIV", "KRATKO", "PLAN", "LICENCA", "AKCIJE"].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left"
-                      style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.12em", color: "var(--color-txt-4)", fontWeight: 600 }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {isLoading ? (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center" style={{ color: "var(--color-txt-4)", fontSize: 13 }}>Učitavanje...</td></tr>
-                ) : faculties.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center" style={{ color: "var(--color-txt-4)", fontSize: 13 }}>Nema fakulteta</td></tr>
-                ) : faculties.map((f) => (
-                  <tr key={f.id} style={{ borderTop: "1px solid var(--color-border)" }} className="hover:bg-ink-300/50 transition-colors">
-                    <td className="px-4 py-3" style={{ fontWeight: 600, color: "var(--color-txt-1)", fontSize: 13 }}>{f.name}</td>
-                    <td className="px-4 py-3" style={{ color: "var(--color-txt-3)", fontFamily: "var(--font-mono)", fontSize: 11 }}>{f.shortName}</td>
-                    <td className="px-4 py-3"><PlanBadge plan={f.plan} /></td>
-                    <td className="px-4 py-3">
-                      {f.licenseActive
-                        ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-signal-400)" }}>Aktivna</span>
-                        : <span style={{ color: "var(--color-txt-4)", fontSize: 12 }}>—</span>}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex gap-1.5">
-                        {[
-                          { label: "Licenca", action: () => { setLicForm({ plan: f.plan, licenseActive: f.licenseActive ?? false, licenseExpiresAt: f.licenseExpiresAt?.slice(0, 10) ?? "" }); setModal({ type: "license", fac: f }); } },
-                          { label: "Obriši", action: () => { if (window.confirm(`Obrisati "${f.name}"?`)) deleteMutation.mutate(f.id); }, danger: true },
-                        ].map(({ label, action, danger }) => (
-                          <button key={label} onClick={action}
-                            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border)", color: danger ? "var(--color-warn)" : "var(--color-txt-2)", padding: "4px 10px", fontSize: 11, cursor: "pointer" }}
-                            onMouseEnter={e => (e.currentTarget.style.color = danger ? "var(--color-bad)" : "var(--color-txt-1)")}
-                            onMouseLeave={e => (e.currentTarget.style.color = danger ? "var(--color-warn)" : "var(--color-txt-2)")}>
-                            {label}
-                          </button>
-                        ))}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* Inline create form */}
+        {inlineForm === "create" && (
+          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="+" title="NOVI FAKULTET" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Field label="Naziv">
+                <input className={iS} value={createForm.name} onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })} placeholder="Npr. Fakultet tehnickih nauka" />
+              </Field>
+              <Field label="Kratko ime">
+                <input className={iS} value={createForm.shortName} onChange={(e) => setCreateForm({ ...createForm, shortName: e.target.value })} placeholder="Npr. FTN" />
+              </Field>
+            </div>
+            {createMutation.isError && <p className="text-warn text-xs font-mono">Greska pri kreiranju.</p>}
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" onClick={() => createMutation.mutate()} loading={createMutation.isPending}>Sacuvaj</Button>
+            </div>
           </div>
         )}
-      </div>
 
-      {modal?.type === "create" && (
-        <Modal title="Novi fakultet" onClose={() => setModal(null)}>
-          <Field label="Naziv"><input className={iC} style={iS} value={createForm.name} onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })} placeholder="Npr. Fakultet tehničkih nauka" /></Field>
-          <Field label="Kratko ime"><input className={iC} style={iS} value={createForm.shortName} onChange={(e) => setCreateForm({ ...createForm, shortName: e.target.value })} placeholder="Npr. FTN" /></Field>
-          <Btns onCancel={() => setModal(null)} onSave={() => createMutation.mutate()} saving={createMutation.isPending} />
-        </Modal>
-      )}
-
-      {modal?.type === "license" && (
-        <Modal title={`Licenca — ${modal.fac.shortName}`} onClose={() => setModal(null)}>
-          <Field label="Plan">
-            <select className={iC} style={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
-              {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
-            </select>
-          </Field>
-          <div className="flex items-center gap-3">
-            <input type="checkbox" id="licActive" checked={licForm.licenseActive} onChange={(e) => setLicForm({ ...licForm, licenseActive: e.target.checked })} className="accent-primary-300" />
-            <label htmlFor="licActive" style={{ fontSize: 13, color: "var(--color-txt-2)" }}>Licenca aktivna</label>
+        {/* Inline license form */}
+        {inlineForm === "license" && licTarget && (
+          <div className="border-2 border-signal-400/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="⚙" title={`LICENCA — ${licTarget.shortName}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Field label="Plan">
+                <select className={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
+                  {PLAN_OPTS.map((p) => <option key={p} value={p}>{PLAN_LABEL[p]}</option>)}
+                </select>
+              </Field>
+              <Field label="Licenca istice (opciono)">
+                <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
+              </Field>
+              <div className="flex items-center gap-3 pt-5">
+                <input type="checkbox" id="licActive" checked={licForm.licenseActive} onChange={(e) => setLicForm({ ...licForm, licenseActive: e.target.checked })} className="accent-primary-300 w-4 h-4" />
+                <label htmlFor="licActive" className="text-sm text-txt-2">Licenca aktivna</label>
+              </div>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" onClick={closeForm}>Odustani</Button>
+              <Button variant="primary" onClick={() => licenseMutation.mutate(licTarget.id)} loading={licenseMutation.isPending}>Sacuvaj</Button>
+            </div>
           </div>
-          <Field label="Ističe (opciono)">
-            <input type="date" className={iC} style={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
-          </Field>
-          <Btns onCancel={() => setModal(null)} onSave={() => licenseMutation.mutate(modal.fac.id)} saving={licenseMutation.isPending} />
-        </Modal>
-      )}
+        )}
+
+        {/* Table */}
+        {selectedUnivId && (
+          <section>
+            <SectionHeader num="01" title="LISTA FAKULTETA" />
+            <div className="border border-border">
+              <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+                <thead>
+                  <tr className="border-b border-border bg-ink-300">
+                    {["NAZIV", "KRATKO", "PLAN", "LICENCA", "AKCIJE"].map((h) => (
+                      <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {isLoading ? (
+                    <SkeletonRows cols={5} />
+                  ) : faculties.length === 0 ? (
+                    <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema fakulteta</td></tr>
+                  ) : faculties.map((f) => (
+                    <tr key={f.id} className="border-t border-border hover:bg-ink-300/50 transition-colors">
+                      <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{f.name}</td>
+                      <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{f.shortName}</td>
+                      <td className="px-4 py-3"><PlanBadge plan={f.plan} /></td>
+                      <td className="px-4 py-3">
+                        {f.licenseActive
+                          ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">Aktivna</span>
+                          : <span className="text-txt-4 text-xs">—</span>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex gap-1.5">
+                          <Button variant="outline-secondary" size="xs" onClick={() => {
+                            setLicForm({ plan: f.plan, licenseActive: f.licenseActive ?? false, licenseExpiresAt: f.licenseExpiresAt?.slice(0, 10) ?? "" });
+                            setLicTarget(f);
+                            setInlineForm("license");
+                          }}>Licenca</Button>
+                          <Button variant="outline-danger" size="xs" onClick={() => { if (window.confirm(`Obrisati "${f.name}"?`)) deleteMutation.mutate(f.id); }}>Obrisi</Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
     </Layout>
   );
 }
