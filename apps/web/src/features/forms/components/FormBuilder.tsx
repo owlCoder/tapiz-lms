@@ -142,7 +142,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
               value={closeAt}
               onChange={(e) => setCloseAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma nece prihvatati odgovore posle ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">Forma neće prihvatati odgovore posle ovog trenutka.</p>
           </div>
         </div>
       </div>

@@ -10,6 +10,7 @@ import { QuizList } from "../../../features/knowledge/components/theoretical/Qui
 import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
 import { SendNotificationModal } from "../../../features/notifications/SendNotificationModal";
 import { Button } from "../../../shared/components/ui/forms/Button";
+import { Bell } from "../../../shared/components/icons";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical";
 
@@ -116,10 +117,10 @@ export default function KnowledgePage() {
                   <Button
                     size="sm"
                     variant="secondary"
-                    icon={<Icon.Megaphone size={13} />}
+                    icon={<Bell size={13} />}
                     onClick={() => setShowNotif(true)}
                   >
-                    Pošalji obaveštenje
+                    Obaveštenja
                   </Button>
                 </div>
 

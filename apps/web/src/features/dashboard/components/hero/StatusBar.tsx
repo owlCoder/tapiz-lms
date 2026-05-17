@@ -23,7 +23,7 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
     { label: "UPTIME", value: health ? formatUptime(health.uptime) : "—" },
     { label: "API", value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
     { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
-    { label: "INFRASTRUKTURA", value: "? Operativno", cls: ok ? "text-good" : "text-warn" },
+    { label: "INFRASTRUKTURA", value: "Operativno", cls: ok ? "text-good" : "text-warn" },
   ];
 
   return (
@@ -47,8 +47,8 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
         onClick={onAdminOpen}
         className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
       >
-        <Gear size={11} />
-        <span>Admin</span>
+        <Gear size={12} />
+        <span>OPERATIVNI PANEL</span>
       </button>
     </div>
   );

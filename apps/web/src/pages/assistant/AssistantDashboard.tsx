@@ -15,7 +15,8 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { DashboardHero } from "../../features/dashboard/components/hero/DashboardHero";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { AdminDrawer } from "../../features/dashboard/components/admin/AdminDrawer";
-import { Plus, QrCode, FileText, Calendar, Info, Table } from "../../shared/components/icons";
+import { SendNotificationModal } from "../../features/notifications/SendNotificationModal";
+import { QrCode, FileText, Calendar, Info, Table, Bell } from "../../shared/components/icons";
 import type { AtRiskStudent } from "../../shared/types/StatsRow";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 import { Pagination } from "../../shared/components/shared/Pagination";
@@ -33,6 +34,7 @@ export default function AssistantDashboard() {
 
   const [now, setNow] = useState(new Date());
   const [adminOpen, setAdminOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [weeklyPage, setWeeklyPage] = useState(1);
   const [monthlyPage, setMonthlyPage] = useState(1);
   const PAGE_SIZE = 3;
@@ -85,8 +87,7 @@ export default function AssistantDashboard() {
 
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-  const quickActions = [
-    { label: "Nova sesija", to: "/assistant/sessions", icon: <Plus size={18} />, meta: `${weeklyTotalSessions} termina ove nedelje` },
+  const quickLinks = [
     { label: "QR prisustvo", to: "/assistant/qr", icon: <QrCode size={18} />, meta: "Pokrenite skeniranje" },
     { label: "Bodovne tabele", to: "/assistant/score-sheets", icon: <FileText size={18} />, meta: "Unos i verzije poena" },
     { label: "Kalendar", to: "/assistant/calendar", icon: <Calendar size={18} />, meta: "Pregled termina" },
@@ -103,7 +104,7 @@ export default function AssistantDashboard() {
     { label: "Studenti", value: String(totalStudents ?? "—"), cls: "" },
     { label: "Prisustvo", value: weeklyAvg !== null ? `${weeklyAvg}%` : "—", cls: "" },
     { label: "U riziku", value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
-    { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden sm:flex" },
+    { label: "Vreme", value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden lg:flex" },
   ];
 
   return (
@@ -129,7 +130,31 @@ export default function AssistantDashboard() {
             <section>
               <SectionHeader num="00" title="BRZE PREČICE" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
-                {quickActions.map((action) => (
+                {/* Notification tile — button */}
+                <button
+                  type="button"
+                  onClick={() => setNotifOpen(true)}
+                  className="group flex items-center gap-3.5 p-[18px_20px] bg-ink-200 relative hover:bg-ink-300 transition-colors text-left w-full"
+                >
+                  <span className="absolute left-0 top-0 bottom-0 w-0.75 bg-primary-300 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
+                    <Bell size={18} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display font-semibold text-sm text-txt-1">Obaveštenja</span>
+                    <span className="block mt-0.5 font-mono text-[10.5px] tracking-[.06em] uppercase text-txt-3 truncate">
+                      Slanje studentima
+                    </span>
+                  </span>
+                  <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </button>
+
+                {/* Link tiles */}
+                {quickLinks.map((action) => (
                   <Link
                     key={action.to}
                     to={action.to}
@@ -320,6 +345,10 @@ export default function AssistantDashboard() {
           onClose={() => setAdminOpen(false)}
           userId={user.sub ?? 0}
         />
+      )}
+
+      {notifOpen && (
+        <SendNotificationModal onClose={() => setNotifOpen(false)} />
       )}
     </>
   );

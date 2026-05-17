@@ -1,162 +1,191 @@
-// Bell icon with unread-count badge; opens a dropdown of student notifications.
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { Bell, CheckCircle, X } from "../../icons";
 
-function BellIcon() {
-  return <Bell size={18} />;
-}
-
-interface NotificationBellProps {
-  className?: string;
-}
-
-export function NotificationBell({ className = "" }: NotificationBellProps) {
+export function NotificationBell({ className = "" }: { className?: string }) {
   const { notifications, unreadCount, markAllRead, markOneRead } = useNotifications();
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [btnRect, setBtnRect] = useState<DOMRect | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    if (btnRef.current) setBtnRect(btnRef.current.getBoundingClientRect());
     const handler = (e: MouseEvent) => {
       if (
-        btnRef.current &&
-        !btnRef.current.contains(e.target as Node) &&
-        panelRef.current &&
-        !panelRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
+        btnRef.current && !btnRef.current.contains(e.target as Node) &&
+        panelRef.current && !panelRef.current.contains(e.target as Node)
+      ) setOpen(false);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
 
-  const handleOpen = () => setOpen((v) => !v);
-  const handleMarkAll = async () => await markAllRead();
-  const handleClose = () => setOpen(false);
-
   const formatTime = (iso: string) => {
-    const d = new Date(iso);
-    const now = new Date();
-    const diffMs = now.getTime() - d.getTime();
-    const diffMin = Math.floor(diffMs / 60000);
-    if (diffMin < 1) return "Upravo";
-    if (diffMin < 60) return `Pre ${diffMin} min`;
-    const diffH = Math.floor(diffMin / 60);
-    if (diffH < 24) return `Pre ${diffH}h`;
-    return d.toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
+    const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+    if (diff < 1) return "Upravo";
+    if (diff < 60) return `Pre ${diff} min`;
+    const h = Math.floor(diff / 60);
+    if (h < 24) return `Pre ${h}h`;
+    return new Date(iso).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
   };
 
-  const [btnRect, setBtnRect] = useState<DOMRect | null>(null);
-  useEffect(() => {
-    if (open && btnRef.current) setBtnRect(btnRef.current.getBoundingClientRect());
-  }, [open]);
+  const dotColor = (type: string, read: boolean) => {
+    if (read) return "var(--color-border-hi)";
+    if (type === "THRESHOLD_EXCEEDED") return "var(--color-warn)";
+    if (type === "INFO") return "var(--color-primary-300)";
+    return "var(--color-warn)";
+  };
+
+  const panelStyle = (() => {
+    if (!btnRect) return {};
+    const w = Math.min(340, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(btnRect.right - w, window.innerWidth - w - 8));
+    const gap = 6;
+    const top = window.innerHeight - btnRect.bottom - gap >= 200
+      ? btnRect.bottom + gap
+      : btnRect.top - gap - Math.min(400, window.innerHeight * 0.6);
+    return { top, left, width: w };
+  })();
 
   return (
     <>
       <button
         ref={btnRef}
-        onClick={handleOpen}
-        title="Notifikacije"
-        className={`relative flex items-center justify-center text-sm font-medium rounded-lg transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-300 ${
-          open ? "text-primary-700 bg-primary-50" : "text-gray-500 hover:text-primary-700 hover:bg-primary-50"
-        } ${className}`}
+        onClick={() => setOpen(v => !v)}
+        title="Obaveštenja"
+        className={`relative flex items-center justify-center transition-colors ${className}`}
+        style={{ color: open ? "var(--color-primary-300)" : "var(--color-txt-3)" }}
       >
-        <BellIcon />
+        <Bell size={18} />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-0.5">
+          <span
+            className="absolute font-mono font-bold flex items-center justify-center leading-none"
+            style={{
+              top: -5,
+              right: -6,
+              minWidth: 14,
+              height: 14,
+              fontSize: 9,
+              paddingInline: 3,
+              borderRadius: 99,
+              background: "var(--color-warn)",
+              color: "black",
+            }}
+          >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
-      {open && btnRect &&
-        createPortal(
+      {open && btnRect && createPortal(
+        <div
+          ref={panelRef}
+          className="fixed z-300 flex flex-col overflow-hidden"
+          style={{
+            ...panelStyle,
+            background: "var(--color-ink-200)",
+            border: "1px solid var(--color-border-hi)",
+            borderTop: "2px solid var(--color-primary-300)",
+            maxHeight: "min(400px, 60vh)",
+            animation: "var(--animate-scale-in)",
+          }}
+        >
+          {/* Header */}
           <div
-            ref={panelRef}
-            className="fixed z-50 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden"
-            style={(() => {
-              const panelWidth = Math.min(360, window.innerWidth - 16);
-              let left = btnRect.right - panelWidth;
-              left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
-
-              const gap = 4;
-              const spaceBelow = window.innerHeight - btnRect.bottom - gap;
-              const spaceAbove = btnRect.top - gap;
-              const minSpace = 220;
-
-              let top: number;
-              if (spaceBelow >= minSpace) {
-                top = btnRect.bottom + gap;
-              } else if (spaceAbove >= minSpace) {
-                top = btnRect.top - minSpace - gap;
-              } else {
-                top = btnRect.bottom + gap;
-              }
-
-              return { top, left, width: panelWidth };
-            })()}
+            className="flex items-center justify-between px-4 py-3 shrink-0"
+            style={{ borderBottom: "1px solid var(--color-border)" }}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-gray-900">Notifikacije</span>
-                {unreadCount > 0 && (
-                  <span className="text-xs bg-red-100 text-red-600 font-semibold px-2 py-0.5 rounded-full">
-                    {unreadCount} novo
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {unreadCount > 0 && (
-                  <button
-                    onClick={handleMarkAll}
-                    className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors"
-                  >
-                    Označi sve
-                  </button>
-                )}
-                <button
-                  onClick={handleClose}
-                  className="p-1 text-gray-400 hover:text-gray-600 rounded-lg transition-colors"
-                  aria-label="Zatvori"
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+                Obaveštenja
+              </span>
+              {unreadCount > 0 && (
+                <span
+                  className="text-[10px] font-mono font-bold px-1.5 py-0.5"
+                  style={{
+                    background: "rgba(255,165,0,0.12)",
+                    border: "1px solid rgba(255,165,0,0.3)",
+                    color: "var(--color-warn)",
+                  }}
                 >
-                  <X size={14} />
-                </button>
-              </div>
-            </div>
-
-            <div className="overflow-y-auto" style={{ maxHeight: "min(220px, 40vh)" }}>
-              {notifications.length === 0 ? (
-                <div className="py-10 text-center text-sm">
-                  <CheckCircle size={36} className="mx-auto text-primary-500 mb-2 opacity-40" />
-                  Nemate novih obaveštenja
-                </div>
-              ) : (
-                notifications.map((n) => (
-                  <div
-                    key={n.id}
-                    onClick={() => !n.isRead && markOneRead(n.id)}
-                    className={`px-4 py-3 cursor-pointer transition-colors ${!n.isRead ? "bg-amber-50" : ""}`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className={`mt-0.5 shrink-0 w-2 h-2 rounded-full ${!n.isRead ? (n.type === "THRESHOLD_EXCEEDED" ? "bg-red-500" : "bg-amber-500") : "bg-gray-200"}`} />
-                      <div className="flex-1 min-w-0">
-                        <p className={`text-sm leading-snug ${!n.isRead ? "text-gray-900" : "text-gray-500"}`}>
-                          {n.message}
-                        </p>
-                        <p className="text-xs text-gray-400 mt-1">{formatTime(n.createdAt)}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))
+                  {unreadCount} novo
+                </span>
               )}
             </div>
-          </div>,
-          document.body
-        )}
+            <div className="flex items-center gap-2">
+              {unreadCount > 0 && (
+                <button
+                  onClick={() => markAllRead()}
+                  className="text-[11px] font-medium transition-colors"
+                  style={{ color: "var(--color-primary-300)" }}
+                >
+                  Označi sve
+                </button>
+              )}
+              <button
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center w-6 h-6 transition-colors"
+                style={{ color: "var(--color-txt-4)" }}
+              >
+                <X size={13} />
+              </button>
+            </div>
+          </div>
+
+          {/* List */}
+          <div className="flex-1 overflow-y-auto">
+            {notifications.length === 0 ? (
+              <div className="py-10 flex flex-col items-center gap-2">
+                <CheckCircle size={28} style={{ color: "var(--color-txt-4)", opacity: 0.4 }} />
+                <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
+                  Nemate novih obaveštenja
+                </p>
+              </div>
+            ) : (
+              notifications.map(n => (
+                <div
+                  key={n.id}
+                  onClick={() => !n.isRead && markOneRead(n.id)}
+                  className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors"
+                  style={{
+                    background: !n.isRead ? "rgba(94,231,255,0.03)" : "transparent",
+                    borderBottom: "1px solid var(--color-border)",
+                  }}
+                >
+                  <span
+                    className="mt-1.5 shrink-0 rounded-full"
+                    style={{
+                      width: 6,
+                      height: 6,
+                      background: dotColor(n.type, n.isRead),
+                    }}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p
+                      className="text-xs leading-snug"
+                      style={{ color: n.isRead ? "var(--color-txt-4)" : "var(--color-txt-1)" }}
+                    >
+                      {n.message}
+                    </p>
+                    {n.subject && (
+                      <p className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                        {n.subject.name}
+                      </p>
+                    )}
+                    <p className="text-[10px] mt-1" style={{ color: "var(--color-txt-4)" }}>
+                      {formatTime(n.createdAt)}
+                    </p>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }

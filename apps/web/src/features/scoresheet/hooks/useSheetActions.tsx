@@ -83,7 +83,7 @@ export function useSheetActions(
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
-      title: "Brisanje reda", description: "Bice obrisan red i sve vrednosti.",
+      title: "Brisanje reda", description: "Biće obrisan red i sve vrednosti.",
       icon: <Trash size={18} className="text-red-600" />, danger: true,
       onConfirm: async () => {
         setConfirm(null);
