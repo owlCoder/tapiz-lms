@@ -244,7 +244,7 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
       if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
       const fm = fmResult.value;
       const token = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: fm.facultyId, facultyShortName: null, departmentId: null, chairId: null },
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: fm.facultyId, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );
@@ -257,7 +257,7 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
     if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
     const sa = saResult.value;
     const token = jwt.sign(
-      { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null },
+      { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
       JWT_SECRET,
       { expiresIn: "8h" },
     );

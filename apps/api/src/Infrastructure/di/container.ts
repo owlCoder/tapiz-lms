@@ -163,7 +163,7 @@ export function buildContainer(db: Db): AppRouters {
   const adminService = new di.AdminService(superAdminRepo, facultyManagerRepo, assistantRepo, studentRepo, universityRepo, facultyRepo, departmentRepo, chairRepo);
 
   // ── Application: faculty manager service ─────────────────────────────────────
-  const fmService = new di.FacultyManagerService(facultyManagerRepo, assistantRepo, studentRepo, departmentRepo, chairRepo);
+  const fmService = new di.FacultyManagerService(facultyManagerRepo, assistantRepo, studentRepo, departmentRepo, chairRepo, facultyRepo);
 
   // ── Application: other ──────────────────────────────────────────────────────
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);

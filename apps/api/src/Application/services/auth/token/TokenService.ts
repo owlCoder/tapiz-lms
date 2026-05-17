@@ -22,14 +22,7 @@ export class TokenService implements ITokenService {
     firstName: string,
     lastName: string,
     plan: import("../../../../Domain/types").PlanType = "pro",
-    institutionalContext?: {
-      universityId: number | null;
-      universityShortName: string | null;
-      facultyId: number | null;
-      facultyShortName: string | null;
-      departmentId: number | null;
-      chairId: number | null;
-    },
+    institutionalContext?: import("../../../../Domain/services/auth/token/ITokenService").InstitutionalContext,
   ): string {
     const payload = {
       sub: userId,
@@ -40,8 +33,10 @@ export class TokenService implements ITokenService {
       plan,
       universityId: institutionalContext?.universityId ?? null,
       universityShortName: institutionalContext?.universityShortName ?? null,
+      universityName: institutionalContext?.universityName ?? null,
       facultyId: institutionalContext?.facultyId ?? null,
       facultyShortName: institutionalContext?.facultyShortName ?? null,
+      facultyName: institutionalContext?.facultyName ?? null,
       departmentId: institutionalContext?.departmentId ?? null,
       chairId: institutionalContext?.chairId ?? null,
     };

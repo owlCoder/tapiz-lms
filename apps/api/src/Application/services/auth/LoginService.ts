@@ -13,7 +13,7 @@ import type { UniversityRepository } from "../../../Infrastructure/repositories/
 import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
 import type { SuperAdminRepository } from "../../../Infrastructure/repositories/SuperAdminRepository";
 import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
-import type { FacultyRepository as FacRepo } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { PlanType } from "../../../Domain/types";
 
@@ -40,14 +40,16 @@ export class LoginService implements ILoginService {
       : (assistant.plan ?? "pro");
 
     let univShortName: string | null = null;
+    let univName: string | null = null;
     if (assistant.universityId && this.universityRepo) {
       const r = await this.universityRepo.findById(assistant.universityId);
-      if (r.ok) univShortName = r.value?.shortName ?? null;
+      if (r.ok) { univShortName = r.value?.shortName ?? null; univName = r.value?.name ?? null; }
     }
     let facShortName: string | null = null;
+    let facName: string | null = null;
     if (assistant.facultyId && this.facultyRepo) {
       const r = await this.facultyRepo.findById(assistant.facultyId);
-      if (r.ok) facShortName = r.value?.shortName ?? null;
+      if (r.ok) { facShortName = r.value?.shortName ?? null; facName = r.value?.name ?? null; }
     }
 
     return this.tokenService.generateToken(
@@ -56,8 +58,10 @@ export class LoginService implements ILoginService {
       {
         universityId: assistant.universityId,
         universityShortName: univShortName,
+        universityName: univName,
         facultyId: assistant.facultyId,
         facultyShortName: facShortName,
+        facultyName: facName,
         departmentId: assistant.departmentId,
         chairId: assistant.chairId,
       },
@@ -157,7 +161,28 @@ export class LoginService implements ILoginService {
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
     }
 
-    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
+    let studUnivShortName: string | null = null;
+    let studUnivName: string | null = null;
+    let studFacShortName: string | null = null;
+    let studFacName: string | null = null;
+    if (student.universityId && this.universityRepo) {
+      const r = await this.universityRepo.findById(student.universityId);
+      if (r.ok) { studUnivShortName = r.value?.shortName ?? null; studUnivName = r.value?.name ?? null; }
+    }
+    if (student.facultyId && this.facultyRepo) {
+      const r = await this.facultyRepo.findById(student.facultyId);
+      if (r.ok) { studFacShortName = r.value?.shortName ?? null; studFacName = r.value?.name ?? null; }
+    }
+    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
+      universityId: student.universityId ?? null,
+      universityShortName: studUnivShortName,
+      universityName: studUnivName,
+      facultyId: student.facultyId ?? null,
+      facultyShortName: studFacShortName,
+      facultyName: studFacName,
+      departmentId: null,
+      chairId: null,
+    });
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
   }
 
@@ -182,7 +207,28 @@ export class LoginService implements ILoginService {
       if (!result.ok) return result;
       const student = result.value;
       if (!student || !student.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
+      let sv2UnivShortName: string | null = null;
+      let sv2UnivName: string | null = null;
+      let sv2FacShortName: string | null = null;
+      let sv2FacName: string | null = null;
+      if (student.universityId && this.universityRepo) {
+        const r = await this.universityRepo.findById(student.universityId);
+        if (r.ok) { sv2UnivShortName = r.value?.shortName ?? null; sv2UnivName = r.value?.name ?? null; }
+      }
+      if (student.facultyId && this.facultyRepo) {
+        const r = await this.facultyRepo.findById(student.facultyId);
+        if (r.ok) { sv2FacShortName = r.value?.shortName ?? null; sv2FacName = r.value?.name ?? null; }
+      }
+      const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
+        universityId: student.universityId ?? null,
+        universityShortName: sv2UnivShortName,
+        universityName: sv2UnivName,
+        facultyId: student.facultyId ?? null,
+        facultyShortName: sv2FacShortName,
+        facultyName: sv2FacName,
+        departmentId: null,
+        chairId: null,
+      });
       return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
     }
 
@@ -192,11 +238,11 @@ export class LoginService implements ILoginService {
       const sa = result.value;
       if (!sa || !sa.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
       const token = this.tokenService.generateToken(sa.id, sa.email, "assistant", sa.firstName, sa.lastName, "institution", {
-        universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null,
+        universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null,
       });
       // Rebuild sa super_admin role — TokenService prihvata samo assistant/student, overridujemo direktno
       const saToken = jwt.sign(
-        { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null },
+        { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );
@@ -210,12 +256,20 @@ export class LoginService implements ILoginService {
       const fm = result.value;
       if (!fm || !fm.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
       let facShortName: string | null = null;
+      let facName: string | null = null;
+      let univId: number | null = null;
+      let univShortName: string | null = null;
+      let univName: string | null = null;
       if (this.facultyRepo) {
         const fac = await this.facultyRepo.findById(fm.facultyId);
-        if (fac.ok) facShortName = fac.value?.shortName ?? null;
+        if (fac.ok) { facShortName = fac.value?.shortName ?? null; facName = fac.value?.name ?? null; univId = fac.value?.universityId ?? null; }
+        if (univId && this.universityRepo) {
+          const univ = await this.universityRepo.findById(univId);
+          if (univ.ok) { univShortName = univ.value?.shortName ?? null; univName = univ.value?.name ?? null; }
+        }
       }
       const fmToken = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: fm.facultyId, facultyShortName: facShortName, departmentId: null, chairId: null },
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );

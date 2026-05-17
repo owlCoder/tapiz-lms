@@ -4,6 +4,7 @@ import type { AssistantRepository } from "../../../Infrastructure/repositories/a
 import type { StudentBaseRepository } from "../../../Infrastructure/repositories/student/StudentBaseRepository";
 import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
 import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
+import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
@@ -17,6 +18,7 @@ export class FacultyManagerService {
     private readonly studentRepo: StudentBaseRepository,
     private readonly departmentRepo: DepartmentRepository,
     private readonly chairRepo: ChairRepository,
+    private readonly facultyRepo?: FacultyRepository,
   ) {}
 
   // ── Profile ─────────────────────────────────────────────────────────────────
@@ -110,7 +112,7 @@ export class FacultyManagerService {
     return result;
   }
 
-  async updateAssistant(id: number, facultyId: number, data: Partial<Pick<Assistant, "firstName" | "lastName" | "email">>): Promise<Result<void>> {
+  async updateAssistant(id: number, facultyId: number, data: Partial<Pick<Assistant, "firstName" | "lastName" | "email" | "departmentId" | "chairId">>): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(id);
     if (!result.ok) return result;
     if (result.value.facultyId !== facultyId) {
@@ -132,14 +134,21 @@ export class FacultyManagerService {
     return Ok(undefined);
   }
 
-  async createAssistant(facultyId: number, data: { firstName: string; lastName: string; email: string; chairId?: number; password: string }): Promise<Result<Assistant>> {
+  async createAssistant(facultyId: number, data: { firstName: string; lastName: string; email: string; departmentId?: number | null; chairId?: number | null; password: string }): Promise<Result<Assistant>> {
     const passwordHash = await bcrypt.hash(data.password, 12);
+    let universityId: number | null = null;
+    if (this.facultyRepo) {
+      const fac = await this.facultyRepo.findById(facultyId);
+      if (fac.ok) universityId = fac.value?.universityId ?? null;
+    }
     return this.assistantRepo.save({
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,
       passwordHash,
       facultyId,
+      universityId,
+      departmentId: data.departmentId ?? null,
       chairId: data.chairId ?? null,
       plan: "pro",
       isActive: true,
