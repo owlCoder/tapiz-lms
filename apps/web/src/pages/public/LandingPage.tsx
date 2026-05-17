@@ -7,6 +7,8 @@ import { Testimonials } from "../../features/landing/components/Testimonials";
 import { SecuritySection } from "../../features/landing/components/SecuritySection";
 import { FAQ } from "../../features/landing/components/FAQ";
 import { BackToTop } from "../../features/landing/components/BackToTop";
+import { PricingSection } from "../../features/landing/components/PricingSection";
+import { WorkflowSection } from "../../features/landing/components/WorkflowSection";
 
 export default function LandingPage() {
   return (
@@ -26,11 +28,13 @@ export default function LandingPage() {
       <LogoMarquee />
       <Features />
       <HowItWorks />
+      <WorkflowSection />
       <SecuritySection />
       <WhyTapiz />
       <RolesSection />
       <Testimonials />
       <FAQ />
+      <PricingSection />
       <CTA />
       <Footer />
       <BackToTop />
