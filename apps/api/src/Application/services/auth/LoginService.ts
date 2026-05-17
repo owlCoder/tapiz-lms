@@ -69,11 +69,12 @@ export class LoginService implements ILoginService {
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    // Provjeri super_admin
+    // Proveri super_admin
     if (this.superAdminRepo) {
       const saResult = await this.superAdminRepo.findByEmail(email);
-      if (saResult.ok && saResult.value && saResult.value.isActive) {
+      if (saResult.ok && saResult.value) {
         const sa = saResult.value;
+        if (!sa.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
         const match = await bcrypt.compare(password, sa.passwordHash);
         if (match) {
           if (!sa.totpSecret) {
@@ -88,11 +89,12 @@ export class LoginService implements ILoginService {
       }
     }
 
-    // Provjeri faculty_manager
+    // Proveri faculty_manager
     if (this.facultyManagerRepo) {
       const fmResult = await this.facultyManagerRepo.findByEmail(email);
-      if (fmResult.ok && fmResult.value && fmResult.value.isActive) {
+      if (fmResult.ok && fmResult.value) {
         const fm = fmResult.value;
+        if (!fm.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
         const match = await bcrypt.compare(password, fm.passwordHash);
         if (match) {
           if (!fm.totpSecret) {
@@ -115,7 +117,8 @@ export class LoginService implements ILoginService {
     if (!studentResult.ok) return studentResult;
 
     const assistant = assistantResult.value;
-    if (assistant && assistant.isActive) {
+    if (assistant) {
+      if (!assistant.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
       const match = await bcrypt.compare(password, assistant.passwordHash);
       if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
@@ -135,10 +138,11 @@ export class LoginService implements ILoginService {
     }
 
     const student = studentResult.value;
-    if (!student || !student.isActive) {
+    if (!student) {
       await bcrypt.compare(password, DUMMY_HASH);
       return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
+    if (!student.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const match = await bcrypt.compare(password, student.passwordHash);
     if (!match) return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);

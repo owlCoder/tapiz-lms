@@ -173,7 +173,7 @@ export function buildContainer(db: Db): AppRouters {
   startAttendanceFlushWorker();
 
   return {
-    auth:           di.createAuthRouter(authService, superAdminRepo, twoFactorService),
+    auth:           di.createAuthRouter(authService, superAdminRepo, twoFactorService, facultyManagerRepo),
     attendance:     di.createAttendanceRouter(attendanceService),
     assistant:      di.createAssistantRouter(assistantService),
     form:           di.createFormRouter(formService),

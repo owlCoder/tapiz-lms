@@ -6,12 +6,13 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
 import type { SuperAdminRepository } from "../../Infrastructure/repositories/SuperAdminRepository";
+import type { FacultyManagerRepository } from "../../Infrastructure/repositories/FacultyManagerRepository";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPayload = any;
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
-export function createAuthRouter(authService: IAuthService, superAdminRepo?: SuperAdminRepository, twoFactorService?: ITwoFactorService): Hono {
+export function createAuthRouter(authService: IAuthService, superAdminRepo?: SuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: FacultyManagerRepository): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -175,36 +176,50 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
 
   // Admin TOTP setup — uses tempToken from login (requiresTotpSetup flow)
   r.post("/admin/totp/init", async (c) => {
-    if (!superAdminRepo || !twoFactorService) return sendError(c, "Nije dostupno", 503);
+    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
     const authHeader = c.req.header("authorization");
     if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: any;
+    let payload: AnyPayload;
     try {
       payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
     } catch {
       return sendError(c, "Nevažeći ili istekao token", 401);
     }
-    if (!payload.temp || payload.role !== "super_admin") return sendError(c, "Nevažeći token", 403);
+    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
+      return sendError(c, "Nevažeći token", 403);
+    }
 
-    const saResult = await superAdminRepo.findById(payload.sub);
-    if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
+    let email: string;
+    if (payload.role === "faculty_manager") {
+      if (!facultyManagerRepo) return sendError(c, "Nije dostupno", 503);
+      const fmResult = await facultyManagerRepo.findById(payload.sub);
+      if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
+      email = fmResult.value.email;
+    } else {
+      if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
+      const saResult = await superAdminRepo.findById(payload.sub);
+      if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
+      email = saResult.value.email;
+    }
 
-    const result = await twoFactorService.initAdminTotpSetup(payload.sub, saResult.value.email);
+    const result = await twoFactorService.initAdminTotpSetup(payload.sub, email);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.post("/admin/totp/confirm", async (c) => {
-    if (!superAdminRepo || !twoFactorService) return sendError(c, "Nije dostupno", 503);
+    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
     const authHeader = c.req.header("authorization");
     if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: any;
+    let payload: AnyPayload;
     try {
       payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
     } catch {
       return sendError(c, "Nevažeći ili istekao token", 401);
     }
-    if (!payload.temp || payload.role !== "super_admin") return sendError(c, "Nevažeći token", 403);
+    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
+      return sendError(c, "Nevažeći token", 403);
+    }
 
     const { totpCode } = await c.req.json();
     if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
@@ -213,8 +228,22 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { hashedCodes, secret, plainCodes } = result.value;
 
-    await superAdminRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
+    if (payload.role === "faculty_manager") {
+      if (!facultyManagerRepo) return sendError(c, "Nije dostupno", 503);
+      await facultyManagerRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
+      const fmResult = await facultyManagerRepo.findById(payload.sub);
+      if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
+      const fm = fmResult.value;
+      const token = jwt.sign(
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: fm.facultyId, facultyShortName: null, departmentId: null, chairId: null },
+        JWT_SECRET,
+        { expiresIn: "8h" },
+      );
+      return c.json({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
+    }
 
+    if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
+    await superAdminRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
     const saResult = await superAdminRepo.findById(payload.sub);
     if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
     const sa = saResult.value;
