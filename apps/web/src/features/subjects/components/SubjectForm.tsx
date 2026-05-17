@@ -53,7 +53,7 @@ export function SubjectForm({
           <input className="input-field w-full" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
 
-        {/* Ostali atributi — 4 kolone na vecim ekranima */}
+        {/* Ostali atributi — 4 kolone na većim ekranima */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label className="label">Šifra predmeta</label>
@@ -94,7 +94,7 @@ export function SubjectForm({
             ) : (
               <div className="flex items-center gap-2 px-3 h-9.5 rounded-lg bg-gray-50 border border-gray-200">
                 <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
-                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguce menjati</span>
+                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguće menjati</span>
               </div>
             )}
           </div>

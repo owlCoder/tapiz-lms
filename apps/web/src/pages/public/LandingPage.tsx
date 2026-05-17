@@ -4,6 +4,9 @@ import { LogoMarquee } from "../../features/landing/components/LogoMarquee";
 import { HowItWorks } from "../../features/landing/components/HowItWorks";
 import { WhyTapiz } from "../../features/landing/components/WhyTapiz";
 import { Testimonials } from "../../features/landing/components/Testimonials";
+import { SecuritySection } from "../../features/landing/components/SecuritySection";
+import { FAQ } from "../../features/landing/components/FAQ";
+import { BackToTop } from "../../features/landing/components/BackToTop";
 
 export default function LandingPage() {
   return (
@@ -23,11 +26,14 @@ export default function LandingPage() {
       <LogoMarquee />
       <Features />
       <HowItWorks />
+      <SecuritySection />
       <WhyTapiz />
       <RolesSection />
       <Testimonials />
+      <FAQ />
       <CTA />
       <Footer />
+      <BackToTop />
     </div>
   );
 }

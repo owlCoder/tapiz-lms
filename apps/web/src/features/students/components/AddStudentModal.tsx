@@ -90,13 +90,13 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     if (!form.smer.trim()) return "Smer je obavezan.";
     const idx = parseInt(form.indexNumber);
     if (isNaN(idx) || idx < 1 || idx > 300)
-      return "Broj indeksa mora biti izmedu 1 i 300.";
+      return "Broj indeksa mora biti između 1 i 300.";
     const year = parseInt(form.enrollmentYear);
     if (isNaN(year) || year < 2012 || year > new Date().getFullYear())
-      return `Godina upisa mora biti izmedu 2012 i ${new Date().getFullYear()}.`;
+      return `Godina upisa mora biti između 2012 i ${new Date().getFullYear()}.`;
     if (form.grupa.trim()) {
       const g = parseInt(form.grupa);
-      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti izmedu 1 i 100.";
+      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
     }
     if (!form.email.endsWith("@uns.ac.rs"))
       return "Email mora završavati sa @uns.ac.rs.";
@@ -143,7 +143,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             Dodavanje studenta
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
-            Rucno kreiranje studentskog naloga
+            Ručno kreiranje studentskog naloga
           </p>
         </div>
       </div>
@@ -265,7 +265,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <p className="mt-1 text-[10px] text-gray-400 flex items-center gap-1">
               <Info size={10} />
               {emailManuallyEdited
-                ? "Email je rucno izmenjen"
+                ? "Email je ručno izmenjen"
                 : form.email
                   ? "Email je automatski generisan — možete ga izmeniti"
                   : "Popunite prezime, smer i broj indeksa za automatski email"}

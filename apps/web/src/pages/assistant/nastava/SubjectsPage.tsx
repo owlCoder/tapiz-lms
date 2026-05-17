@@ -102,7 +102,7 @@ export default function SubjectsPage() {
         });
       });
     } catch {
-      showToast("Greška pri cuvanju redosleda predmeta", false);
+      showToast("Greška pri čuvanju redosleda predmeta", false);
     }
   }, [qc, showToast]);
 
@@ -179,7 +179,7 @@ export default function SubjectsPage() {
       const updated = await subjectService.update(subject.id, { allowSelfEnrollment: enabled });
       qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((s) => s.id === subject.id ? updated.data : s));
       if (selectedSubject?.id === subject.id) setSelectedSubject(updated.data);
-      showToast(enabled ? "Samostalni upis omogucen" : "Samostalni upis onemogucen", true);
+      showToast(enabled ? "Samostalni upis omogućen" : "Samostalni upis onemogućen", true);
     } catch {
       showToast("Greška pri promeni podešavanja upisa", false);
     }
@@ -197,7 +197,7 @@ export default function SubjectsPage() {
 
       {confirmDeactivate && (
         <ConfirmDialog icon={<X className="text-red-800" size={20} />} title="Arhiviranje predmeta" danger
-          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> bice deaktiviran.</>}
+          description={<>Predmet <span className="font-medium">{confirmDeactivate.name}</span> biće deaktiviran.</>}
           confirmLabel="Potvrdi" loading={deactivateSubject.isPending}
           onConfirm={handleDeactivate} onCancel={() => setConfirmDeactivate(null)} />
       )}
@@ -229,7 +229,7 @@ export default function SubjectsPage() {
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
               <p>
-                Upravljajte predmetima — dodajte nove, uredujte podatke, menjajte redosled prevlacenjem i upravljajte
+                Upravljajte predmetima — dodajte nove, uređujte podatke, menjajte redosled prevlačenjem i upravljajte
                 upisom studenata. Kliknite na predmet za prikaz upisanih studenata i asistenata.
               </p>
             </div>

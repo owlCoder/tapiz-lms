@@ -147,7 +147,7 @@ export const SubjectCard = memo(function SubjectCard({
           {onToggleSelfEnrollment && (
             <Tooltip
               text={subject.allowSelfEnrollment
-                ? "Samostalni upis je omogucen — kliknite da onemogucite"
+                ? "Samostalni upis je omogućen — kliknite da onemogućite"
                 : "Kliknite da dozvolite studentima samostalni upis"}
             >
               <button

@@ -33,7 +33,7 @@ export default function AbsencesReportPage() {
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
             Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu
-            (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili rucnog unosa.
+            (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili ručnog unosa.
             Koristite filtere za preciznije pretraživanje.
           </p>
         </div>

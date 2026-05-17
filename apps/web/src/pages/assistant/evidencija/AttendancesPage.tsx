@@ -197,7 +197,7 @@ export default function AttendancesPage() {
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili rucno.
+            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili ručno.
             Možete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
           </p>
         </div>

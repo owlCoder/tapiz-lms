@@ -67,7 +67,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
             <Shield size={22} className="text-amber-600" />
           </div>
           <h1 className="text-xl font-bold text-gray-900">Recovery kod</h1>
-          <p className="text-gray-400 mt-1 text-sm">Unesite jedan od vaših recovery kodova koji ste sacuvali pri podešavanju 2FA.</p>
+          <p className="text-gray-400 mt-1 text-sm">Unesite jedan od vaših recovery kodova koji ste sačuvali pri podešavanju 2FA.</p>
         </div>
         {error && (
           <div className="mb-4 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700">

@@ -6,7 +6,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       step: "1",
       text: (
         <>
-          Student se registruje na <strong>/register</strong> stranici koristeci broj indeksa, smer i godinu upisa.
+          Student se registruje na <strong>/register</strong> stranici koristeći broj indeksa, smer i godinu upisa.
         </>
       ),
     },
@@ -14,7 +14,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       step: "2",
       text: (
         <>
-          Otvorite <strong>Predmeti ? {subjectName} ? Upis studenta</strong> i unesite studenta rucno.
+          Otvorite <strong>Predmeti ? {subjectName} ? Upis studenta</strong> i unesite studenta ručno.
         </>
       ),
     },

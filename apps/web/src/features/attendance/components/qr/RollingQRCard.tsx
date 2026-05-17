@@ -75,7 +75,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
-      setError("Greška pri rotaciji QR koda – pokušajte rucno.");
+      setError("Greška pri rotaciji QR koda – pokušajte ručno.");
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } finally {
       setRotating(false);
@@ -278,7 +278,7 @@ export const RollingQRCard = memo(function RollingQRCard({
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
                disabled:opacity-40 disabled:cursor-not-allowed"
-            title="Rucno osvježi QR kod"
+            title="Ručno osvježi QR kod"
             loading={rotating}
             icon={<ArrowRight size={16} />}
           >

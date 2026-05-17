@@ -83,7 +83,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       });
     } catch {
-      setError("Ovaj javni identifikator je vec zauzet. Izaberite drugi.");
+      setError("Ovaj javni identifikator je već zauzet. Izaberite drugi.");
     } finally { setSaving(false); }
   };
 
@@ -97,7 +97,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <h3 className="text-base font-semibold text-gray-900">
-            {initialForm ? "Uredivanje forme" : "Nova forma"}
+            {initialForm ? "Uređivanje forme" : "Nova forma"}
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
             Dodajte pitanja i podelite javni link

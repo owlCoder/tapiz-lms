@@ -84,7 +84,7 @@ export default function ScanPage() {
       rafRef.current = requestAnimationFrame(() => { void tick(); });
     } catch { void 0;
       setScanState("error");
-      setMessage("Nije moguce pristupiti kameri");
+      setMessage("Nije moguće pristupiti kameri");
     }
   };
 
@@ -105,7 +105,7 @@ export default function ScanPage() {
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
             Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na
-            terminu. Usmerite kameru prema kodu i sacekajte potvrdu.
+            terminu. Usmerite kameru prema kodu i sačekajte potvrdu.
           </p>
         </div>
 

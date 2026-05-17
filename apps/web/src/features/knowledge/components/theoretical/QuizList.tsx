@@ -472,7 +472,7 @@ function QuizInlineForm({
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Trajanje (min)</label>
           <input type="number" min={1} value={form.durationMinutes}
             onChange={e => setForm(f => ({ ...f, durationMinutes: e.target.value }))}
-            placeholder="neograniceno"
+            placeholder="neograničeno"
             className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
         </div>
         <div>
@@ -582,7 +582,7 @@ function QuizInlineForm({
                 className="w-16 px-2 py-1 text-xs outline-none"
                 style={inputStyle}
               />
-              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlacenje</Button>
+              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlačenje</Button>
               <Button size="xs" variant="ghost" icon={<Icon.Check size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: allQuestionsInBank.map(q => q.id) }))}>
                 Izaberi sve

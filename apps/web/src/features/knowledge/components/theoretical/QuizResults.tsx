@@ -40,7 +40,7 @@ function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose
 
       {data && !data.answers && (
         <p className="text-xs text-center py-4" style={{ color: "var(--color-txt-4)" }}>
-          Odgovori nisu sacuvani za ovaj pokušaj.
+          Odgovori nisu sačuvani za ovaj pokušaj.
         </p>
       )}
 

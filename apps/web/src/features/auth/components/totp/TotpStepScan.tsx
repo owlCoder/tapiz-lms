@@ -61,7 +61,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         </div>
       </div>
       <div className="text-sm">
-        <p className="text-gray-500 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod rucno u auth aplikaciju:</p>
+        <p className="text-gray-500 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod ručno u auth aplikaciju:</p>
         <div className="mt-3 p-3 bg-gray-50 rounded-xl flex items-center gap-2">
           <code className="flex-1 font-mono text-xs text-gray-700 break-all">{secret}</code>
           <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-gray-200 transition-colors" title="Kopiraj">
@@ -72,10 +72,10 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
             )}
           </button>
         </div>
-        <p className="text-xs text-emerald-600 pl-1 mt-2">U aplikaciji odaberite "Rucni unos" i unesite kod. Tip: Time-based (TOTP).</p>
+        <p className="text-xs text-emerald-600 pl-1 mt-2">U aplikaciji odaberite "Ručni unos" i unesite kod. Tip: Time-based (TOTP).</p>
       </div>
       <div className="flex gap-2 pt-1">
-        <Button variant="primary" className="w-1/2 sm:w-auto" icon={<ArrowRight size={16} />} onClick={onNext}>Sledeci korak</Button>
+        <Button variant="primary" className="w-1/2 sm:w-auto" icon={<ArrowRight size={16} />} onClick={onNext}>Sledeći korak</Button>
         <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
       </div>
     </div>
