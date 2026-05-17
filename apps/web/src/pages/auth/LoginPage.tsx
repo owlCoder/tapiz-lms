@@ -23,6 +23,7 @@ export default function LoginPage() {
   const [adminTempToken, setAdminTempToken]         = useState("");
   const [totpSetupData, setTotpSetupData]           = useState<{ otpauthUrl: string; secret: string; recoveryCodes: string[] } | null>(null);
   const [totpConfirmedCodes, setTotpConfirmedCodes] = useState<string[] | undefined>(undefined);
+  const [totpFinalAuth, setTotpFinalAuth]           = useState<{ token: string; role: string; firstName: string; lastName: string } | null>(null);
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -103,7 +104,7 @@ export default function LoginPage() {
     try {
       const res = await authService.adminConfirmTotpSetup(adminTempToken, code);
       setTotpConfirmedCodes(res.data.recoveryCodes);
-      // wizard će prikazati recovery step automatski
+      setTotpFinalAuth({ token: res.data.token, role: res.data.role, firstName: res.data.firstName, lastName: res.data.lastName });
     } catch {
       triggerShake("Pogrešan kod. Pokušajte ponovo.");
     } finally {
@@ -111,13 +112,14 @@ export default function LoginPage() {
     }
   };
 
-  const handleAdminTotpDone = async () => {
-    // Nakon setup-a odmah logujemo — ponovo pozovemo login da dobijemo pravi token
-    // (tempToken je već iskorišćen, korisnik mora da se prijavi ponovo sa 2FA)
-    setView("login");
-    setError("");
-    // Kratka poruka da je setup uspešan
-    setError("TOTP je uspešno podešen. Prijavite se ponovo.");
+  const handleAdminTotpDone = () => {
+    if (totpFinalAuth) {
+      login(totpFinalAuth.token, totpFinalAuth.role, totpFinalAuth.firstName, totpFinalAuth.lastName);
+      navigate(roleHome(totpFinalAuth.role), { replace: true });
+    } else {
+      setView("login");
+      setError("TOTP je uspešno podešen. Prijavite se ponovo.");
+    }
   };
 
   return (
