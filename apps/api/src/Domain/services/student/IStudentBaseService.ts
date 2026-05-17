@@ -1,5 +1,5 @@
-import type { Result } from "../../../core/Result";
-import type { PageQuery, PageResult } from "../../../core/pagination";
+﻿import type { Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Student } from "../../models/Student";
 
 export interface IStudentBaseService {

@@ -1,5 +1,5 @@
-import { Result } from "../../../core/Result";
-import { PageQuery, PageResult } from "../../../core/pagination";
+﻿import { Result } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Notification, NotificationType } from "../../models/Notification";
 import { Student } from "../../models/Student";
 import { Subject } from "../../models/Subject";
@@ -12,4 +12,5 @@ export interface INotificationBaseRepository {
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>>;
   create(student: Student, subject: Subject | undefined, type: NotificationType, message: string): Promise<Result<Notification>>;
   existsUnread(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>>;
+  createMany(studentIds: number[], subjectId: number | null, type: NotificationType, message: string): Promise<Result<number>>;
 }

@@ -1,6 +1,6 @@
-import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "../../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../../core/ErrorCode";
+﻿import bcrypt from "bcryptjs";
+import { Result, Err, Ok } from "../../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantSeedService } from "../../../../Domain/services/auth/seed/IAssistantSeedService";
 

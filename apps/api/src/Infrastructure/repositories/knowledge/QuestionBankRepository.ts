@@ -1,4 +1,4 @@
-import { eq, and, asc, count } from "drizzle-orm";
+﻿import { eq, and, asc, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionBanks, questions, questionOptions } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
@@ -12,8 +12,8 @@ import type {
   CreateQuestionDto,
   UpdateQuestionDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Ok, Err, type Result } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
 
 function rowToBank(row: typeof questionBanks.$inferSelect): QuestionBank {
   return Object.assign(new QuestionBank(), row);

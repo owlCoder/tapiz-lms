@@ -1,12 +1,12 @@
-import { eq, and } from "drizzle-orm";
+﻿import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { SubjectAssistant } from "../../../Domain/models/SubjectAssistant";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {

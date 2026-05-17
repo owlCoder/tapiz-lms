@@ -1,5 +1,5 @@
-import { IScoresheetVersionBaseService } from "../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";
-import { Result } from "../../core/Result";
+﻿import { IScoresheetVersionBaseService } from "../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";
+import { Result } from "../../shared/result";
 import { SheetVersion } from "../../Domain/models/SheetVersion";
 import { IScoresheetVersionService } from "../../Domain/services/facades/IScoresheetVersionService";
 

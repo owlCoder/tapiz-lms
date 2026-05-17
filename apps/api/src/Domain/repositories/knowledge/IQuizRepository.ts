@@ -1,4 +1,4 @@
-import type { Result } from "../../../core/Result";
+﻿import type { Result } from "../../../shared/result";
 import type { Quiz } from "../../models/Quiz";
 import type { QuizAttempt } from "../../models/QuizAttempt";
 import type {

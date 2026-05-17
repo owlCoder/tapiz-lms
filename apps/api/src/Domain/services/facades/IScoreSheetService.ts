@@ -1,10 +1,10 @@
-import { ICellService } from "../scoresheet/ICellService";
+﻿import { ICellService } from "../scoresheet/ICellService";
 import { IColumnService } from "../scoresheet/IColumnService";
 import { IRowService } from "../scoresheet/IRowService";
 import { ISheetService } from "../scoresheet/ISheetService";
 import { IEnrollmentService } from "../scoresheet/shared/IEnrollmentService";
 import { ITransferService } from "../scoresheet/transfer/ITransferService";
-import { Result } from "../../../core/Result";
+import { Result } from "../../../shared/result";
 import { StudentSheetView } from "../../dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../dto/scoresheet/SubjectWithSheets";
 

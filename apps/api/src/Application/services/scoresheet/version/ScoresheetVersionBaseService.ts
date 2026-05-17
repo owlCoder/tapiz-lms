@@ -1,6 +1,6 @@
-
-import { Result, Ok, Err } from "../../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../../core/ErrorCode";
+﻿
+import { Result, Ok, Err } from "../../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IScoresheetVersionBaseService } from "../../../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";
 import { SheetVersion } from "../../../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";

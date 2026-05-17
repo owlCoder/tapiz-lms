@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+﻿import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
 import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
 import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";

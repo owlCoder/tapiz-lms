@@ -1,13 +1,13 @@
-import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
+﻿import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
-import { PageQuery, PageResult } from "../../../core/pagination";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
   constructor(private readonly db: Db) {}

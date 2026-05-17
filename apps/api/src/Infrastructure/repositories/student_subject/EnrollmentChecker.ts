@@ -1,7 +1,7 @@
-import { sql } from "drizzle-orm";
+﻿import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Err, Ok, Result } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, Result } from "../../../shared/result";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 
 export class EnrollmentChecker implements IEnrollmentChecker {

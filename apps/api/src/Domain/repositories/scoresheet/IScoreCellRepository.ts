@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 
 export interface IScoreCellRepository {
   upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>>;

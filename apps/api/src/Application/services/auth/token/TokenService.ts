@@ -1,6 +1,6 @@
-import jwt from "jsonwebtoken";
-import { Result, Ok, Err } from "../../../../core/Result";
-import { StatusByCode, ErrorCode } from "../../../../core/ErrorCode";
+﻿import jwt from "jsonwebtoken";
+import { Result, Ok, Err } from "../../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { LoginResult } from "../../../../Domain/dto/auth/LoginResult";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";

@@ -1,4 +1,4 @@
-import { Result } from "../../core/Result";
+﻿import { Result } from "../../shared/result";
 import { AttendanceStats, AttendanceMatrix } from "../../Domain/dto/attendance/AttendanceStats";
 import { StudentStatsRow } from "../../Domain/dto/attendance/StudentStatsRow";
 import { ScanQRDto } from "../../Domain/dto/attendance/ScanQRDto";
@@ -7,7 +7,7 @@ import { Attendance } from "../../Domain/models/Attendance";
 import { IAttendanceBaseService } from "../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceStatisticsService } from "../../Domain/services/attendance/IAttendanceStatisticsService";
 import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
-import { PageQuery, PageResult } from "../../core/pagination";
+import { PageQuery, PageResult } from "../../shared/pagination";
 
 export class AttendanceServiceFacade implements IAttendanceService {
   constructor(

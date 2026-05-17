@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 
 export interface ILoginService {

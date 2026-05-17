@@ -1,5 +1,5 @@
-// src/Application/facades/AssistantService.ts
-import type { Result } from "../../core/Result";
+﻿// src/Application/facades/AssistantService.ts
+import type { Result } from "../../shared/result";
 import type { Assistant } from "../../Domain/models/Assistant";
 import type { AssistantProfileDto } from "../../Domain/dto/common/AssistantProfileDto";
 import type { IAssistantService } from "../../Domain/services/facades/IAssistantService";

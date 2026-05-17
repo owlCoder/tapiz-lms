@@ -19,6 +19,8 @@ export interface SubmissionDto {
   studentId: number;
   studentName: string;
   indexNumber: string;
+  smer: string;
+  enrollmentYear: number;
   score: number | null;
   comment: string | null;
   submittedAt: Date;

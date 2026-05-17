@@ -16,6 +16,7 @@ export interface TwoFaEntry {
   role: "assistant" | "student";
 }
 
+/** Resolved user identity stored in Valkey alongside the 2FA code. */
 export interface TwoFaIdentity {
   id: number;
   role: "assistant" | "student";
@@ -27,9 +28,3 @@ export type SessionType =
   | "Auditorne vežbe"
   | "Labaratorijske vežbe"
   | "Konsultacije";
-
-  /** Resolved user identity stored in Valkey alongside the 2FA code. */
-export interface TwoFaIdentity {
-  id: number;
-  role: "assistant" | "student";
-}

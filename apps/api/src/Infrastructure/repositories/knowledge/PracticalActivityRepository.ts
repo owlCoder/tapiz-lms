@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count } from "drizzle-orm";
+﻿import { eq, and, asc, desc, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   practicalActivities, activityAttachments, activitySubmissions, submissionFiles, students,
@@ -17,8 +17,8 @@ import type {
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Ok, Err, type Result } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
 
 function rowToActivity(row: typeof practicalActivities.$inferSelect): PracticalActivity {
   const a = Object.assign(new PracticalActivity(), row);
@@ -369,14 +369,16 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     try {
       const submRows = await this.db
         .select({
-          id:          activitySubmissions.id,
-          student_id:  activitySubmissions.student_id,
-          score:       activitySubmissions.score,
-          comment:     activitySubmissions.comment,
-          submittedAt: activitySubmissions.submittedAt,
-          firstName:   students.firstName,
-          lastName:    students.lastName,
-          indexNumber: students.indexNumber,
+          id:             activitySubmissions.id,
+          student_id:     activitySubmissions.student_id,
+          score:          activitySubmissions.score,
+          comment:        activitySubmissions.comment,
+          submittedAt:    activitySubmissions.submittedAt,
+          firstName:      students.firstName,
+          lastName:       students.lastName,
+          indexNumber:    students.indexNumber,
+          smer:           students.smer,
+          enrollmentYear: students.enrollmentYear,
         })
         .from(activitySubmissions)
         .innerJoin(students, eq(students.id, activitySubmissions.student_id))
@@ -397,13 +399,15 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       }
 
       return Ok(submRows.map(s => ({
-        id:          s.id,
-        studentId:   s.student_id,
-        studentName: `${s.firstName} ${s.lastName}`,
-        indexNumber: String(s.indexNumber),
-        score:       s.score,
-        comment:     s.comment,
-        submittedAt: s.submittedAt,
+        id:             s.id,
+        studentId:      s.student_id,
+        studentName:    `${s.firstName} ${s.lastName}`,
+        indexNumber:    String(s.indexNumber),
+        smer:           s.smer,
+        enrollmentYear: s.enrollmentYear,
+        score:          s.score,
+        comment:        s.comment,
+        submittedAt:    s.submittedAt,
         files:       (filesBySubmission.get(s.id) ?? []).map(f => ({
           id:         f.id,
           fileName:   f.fileName,

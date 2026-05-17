@@ -1,4 +1,4 @@
-import type { Result } from "../../../core/Result";
+﻿import type { Result } from "../../../shared/result";
 import type { MaterialAttachment } from "../../models/MaterialAttachment";
 import type { MaterialAttachmentDto } from "../../dto/materials/MaterialAttachmentDto";
 

@@ -1,12 +1,12 @@
-import { eq, desc, asc, inArray } from "drizzle-orm";
+﻿import { eq, desc, asc, inArray } from "drizzle-orm";
 import type { Db } from "../db/index";
-import { Result, Ok, Err } from "../../core/Result";
-import { ErrorCode, StatusByCode } from "../../core/ErrorCode";
+import { Result, Ok, Err } from "../../shared/result";
+import { ErrorCode, StatusByCode } from "../../shared/errorCode";
 import { SheetVersion } from "../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
-import { computePatch, applyPatch } from "../../helpers/scoresheet/JsonPatchHelper";
-import type { Operation } from "fast-json-patch";
 import { sheetVersions, assistants } from "../db/schema";
+import { computePatch, applyPatch } from "../utils/jsonPatch";
+import type { Operation } from "fast-json-patch";
 
 function rowToVersion(row: typeof sheetVersions.$inferSelect, assistant?: typeof assistants.$inferSelect): SheetVersion {
   const v = Object.assign(new SheetVersion(), row);

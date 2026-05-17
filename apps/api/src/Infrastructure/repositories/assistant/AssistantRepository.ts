@@ -1,10 +1,10 @@
-import { eq, asc } from "drizzle-orm";
+﻿import { eq, asc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {

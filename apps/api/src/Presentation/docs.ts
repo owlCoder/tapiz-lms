@@ -1,4 +1,4 @@
-// src/core/docs.ts
+// src/Presentation/docs.ts
 // Drop-in replacement — mount at GET / and GET /api/docs in app.ts
 
 function method(m: string): string {
@@ -156,7 +156,6 @@ pre{background:var(--bg1);border:1px solid var(--bd);padding:.8rem 1rem;font-siz
 function buildContent(): string {
   const parts: string[] = [];
 
-  // Overview
   parts.push(`
 <div id="ov">
   <div class="hero">
@@ -176,7 +175,6 @@ function buildContent(): string {
   <div class="info">All authenticated routes require <code>Authorization: Bearer &lt;token&gt;</code>. Obtain tokens from <code>POST /api/auth/login</code>, refresh via <code>POST /api/auth/refresh</code>.</div>
 </div>`);
 
-  // Health
   parts.push(`
 <div id="hlt" style="margin-top:2rem">
   <div class="section"><span class="section-label">Health</span></div>
@@ -188,7 +186,6 @@ function buildContent(): string {
   </div>
 </div>`);
 
-  // ── AUTH ──
   parts.push(section("auth", "Auth — /api/auth"));
   parts.push(ep("POST","/api/auth/register","Register new student","public","r-reg",
     `"smer":           "PR",        // required
@@ -213,7 +210,6 @@ function buildContent(): string {
   parts.push(ep("GET","/api/auth/2fa-status","Get auth user's 2FA enabled flag","any","r-2fas",null,null,[[200,'{ "enabled": true }']]));
   parts.push(ep("POST","/api/auth/toggle-2fa","Enable or disable 2FA for auth user","any","r-tog2fa",'"enabled": true',null,[[200,"2FA je uključena / isključena"],[400,"enabled mora biti boolean"]]));
   parts.push(ep("POST","/api/auth/refresh","Refresh JWT access token","any","r-ref",null,null,[[200,'{ "accessToken": "..." }']]));
-
   parts.push(ep("GET","/api/auth/assistant-profile","Get auth assistant's own profile","assistant","r-aprof",null,null,[[200,"AssistantProfile"]]));
   parts.push(ep("POST","/api/auth/change-password-assistant","Change assistant's own password","assistant","r-chpa",
     `"currentPassword": "...",
@@ -221,14 +217,12 @@ function buildContent(): string {
     null,[[200,"Lozinka je uspešno promenjena"],[400,"Sva polja su obavezna"],[401,"Pogrešna lozinka"]]));
   parts.push(ep("POST","/api/auth/deactivate-account","Deactivate assistant's own account","assistant","r-deaca",'"password": "..."',null,[[200,"Nalog je deaktiviran"]]));
   parts.push(ep("POST","/api/auth/reset-student-password","Generate new temporary password for a student","assistant","r-rstp",'"studentId": 7',null,[[200,"New temp password message"],[404,"Student nije pronađen"]]));
-
   parts.push(ep("GET","/api/auth/student-profile","Get auth student's own profile","student","r-sprof",null,null,[[200,"StudentProfile"]]));
   parts.push(ep("POST","/api/auth/change-password","Change student's own password","student","r-chps",
     `"currentPassword": "...",
 "newPassword":     "..."`,
     null,[[200,"Lozinka je uspešno promenjena"],[401,"Pogrešna lozinka"]]));
   parts.push(ep("POST","/api/auth/deactivate-student-account","Deactivate student's own account","student","r-deacs",'"password": "..."',null,[[200,"Nalog je deaktiviran"]]));
-
   parts.push(ep("POST","/api/auth/seed-assistant","Bootstrap first assistant account (one-time setup)","public","r-seed",
     `"email":     "admin@edu.rs",
 "password":  "...",
@@ -238,7 +232,6 @@ function buildContent(): string {
     null,[[201,"Asistent kreiran"],[403,"Pogrešan secretKey"]]));
   parts.push("</div>");
 
-  // ── SUBJECTS ──
   parts.push(section("sub","Subjects — /api/subjects"));
   parts.push(ep("GET","/api/subjects","List all subjects","any","s-all",null,null,[[200,"Subject[]"]]));
   parts.push(ep("GET","/api/subjects/my","List subjects owned by auth assistant","assistant","s-my",null,null,[[200,"Subject[]"]]));
@@ -265,7 +258,6 @@ function buildContent(): string {
   parts.push(ep("DELETE","/api/subjects/:id/assistants/:assistantId","Remove a co-assistant from a subject","assistant","s-rmast",null,[[":id","Subject ID",true],[":assistantId","Assistant ID",true]],[[200,"Asistent uklonjen"]]));
   parts.push("</div>");
 
-  // ── SESSIONS ──
   parts.push(section("ses","Sessions — /api/sessions",
     "Valid session types: <code>Predavanja</code> · <code>Računarske vežbe</code> · <code>Auditorne vežbe</code> · <code>Labaratorijske vežbe</code>"));
   parts.push(ep("GET","/api/sessions","List all sessions for a subject","assistant","se-all",null,[["subjectId","Subject ID",true]],[[200,"Session[]"]]));
@@ -280,7 +272,6 @@ function buildContent(): string {
   parts.push(ep("DELETE","/api/sessions/:id","Permanently delete a session and its attendances","assistant","se-del",null,[[":id","Session ID",true]],[[200,"Termin je uspešno obrisan"],[403,"Nije vlasnik subjekta"]]));
   parts.push("</div>");
 
-  // ── ATTENDANCE ──
   parts.push(section("att","Attendance — /api/attendance"));
   parts.push(ep("POST","/api/attendance/scan","Student scans QR code to record attendance","student","a-scan",
     `"sessionId": 5,
@@ -303,7 +294,6 @@ function buildContent(): string {
   parts.push(ep("DELETE","/api/attendance/:id","Delete a single attendance record","assistant","a-del",null,[[":id","Attendance ID",true],["subjectId","Subject ID",true]],[[200,"Prisustvo obrisano"],[404,"Nije pronađeno"]]));
   parts.push("</div>");
 
-  // ── SCORE SHEETS ──
   parts.push(section("sht","Score Sheets — /api/score-sheets",
     "Column types: <code>number</code> — plain numeric; <code>formula</code> — server-side computed (supports SUM, IF, col{N} references). Formula columns are highlighted in teal in the PDF export."));
   parts.push(ep("GET","/api/score-sheets","List all sheets for a subject","assistant","sh-ls",null,[["subjectId","Subject ID",true]],[[200,"ScoreSheet[]"]]));
@@ -352,7 +342,6 @@ function buildContent(): string {
   parts.push(ep("GET","/api/score-sheets/student/sheet/:sheetId","Student: read-only view of own row in a sheet","student","sh-srow",null,[[":sheetId","Sheet ID",true]],[[200,"StudentSheetView"],[403,"Student nije u ovoj tabeli"]]));
   parts.push("</div>");
 
-  // ── VERSIONS ──
   parts.push(section("ver","Sheet Versions — /api/versions",
     "Versions are full JSONB snapshots of a sheet's state. Stored newest-first. Use <code>enforce-limit</code> to prune old entries."));
   parts.push(ep("POST","/api/versions","Save a named snapshot of a sheet","assistant","v-crt",
@@ -367,7 +356,6 @@ function buildContent(): string {
   parts.push(ep("POST","/api/versions/enforce-limit","Trim old versions keeping only the N newest","assistant","v-lim",null,[["sheetId","Sheet ID",true],["maxVersions","Number to keep",true]],[[200,"Ograničenje primenjeno"]]));
   parts.push("</div>");
 
-  // ── STUDENTS ──
   parts.push(section("stu","Students — /api/students"));
   parts.push(ep("GET","/api/students","Paginated list of all students","assistant","st-all",null,[["page","Page number",false],["limit","Items per page (default 50)",false]],[[200,"{ data: Student[], total, page, limit }"]]));
   parts.push(ep("GET","/api/students/me","Student: get own full profile","student","st-me",null,null,[[200,"StudentProfile"]]));
@@ -381,12 +369,10 @@ function buildContent(): string {
     [[":id","Student ID",true]],[[200,"Student"],[404,"Student nije pronađen"]]));
   parts.push("</div>");
 
-  // ── ASSISTANTS ──
   parts.push(section("ast","Assistants — /api/assistants"));
   parts.push(ep("GET","/api/assistants","List all assistant accounts","assistant","as-all",null,null,[[200,"Assistant[]"]]));
   parts.push("</div>");
 
-  // ── NOTIFICATIONS ──
   parts.push(section("ntf","Notifications — /api/notifications",
     "Auto-generated on QR scan: <code>ABSENCE_WARNING</code> (≤ 2 absences remaining) and <code>THRESHOLD_EXCEEDED</code> (over limit). Only one unread notification per student / subject / type."));
   parts.push(ep("GET","/api/notifications","Student: paginated notification list","student","n-all",null,[["page","Page",false],["limit","Limit (default 50)",false]],[[200,"{ data: Notification[], total, unread }"]]));
@@ -395,14 +381,12 @@ function buildContent(): string {
   parts.push(ep("PATCH","/api/notifications/:id/read","Student: mark one notification as read","student","n-one",null,[[":id","Notification ID",true]],[[200,"Notifikacija pročitana"],[404,"Nije pronađena"]]));
   parts.push("</div>");
 
-  // ── REPORTS ──
   parts.push(section("rpt","Reports — /api/reports",
     "Cached in Valkey for 5 minutes per assistant. Aggregates attendance across all subjects the assistant owns."));
   parts.push(ep("GET","/api/reports/weekly","Attendance report — last 7 days","assistant","rp-w",null,null,[[200,'{ "period": "weekly", "reports": [...] }']]));
   parts.push(ep("GET","/api/reports/monthly","Attendance report — last 30 days","assistant","rp-m",null,null,[[200,'{ "period": "monthly", "reports": [...] }']]));
   parts.push("</div>");
 
-  // ── FORMS ──
   parts.push(section("frm","Forms — /api/forms"));
   parts.push(ep("GET","/api/forms","List all forms created by auth assistant","assistant","f-ls",null,null,[[200,"Form[]"]]));
   parts.push(ep("POST","/api/forms","Create a form with optional questions","assistant","f-crt",
@@ -435,7 +419,6 @@ function buildContent(): string {
     [[":token","Public share token",true]],[[201,"Odgovor je sačuvan"],[400,"Odgovori su obavezni"],[404,"Forma nije aktivna"]]));
   parts.push("</div>");
 
-  // ── MAINTENANCE ──
   parts.push(section("mnt","Maintenance — /api/maintenance",
     "State stored in Valkey. The activating assistant bypasses the maintenance gate. All other users are blocked until the window expires or is manually stopped."));
   parts.push(ep("GET","/api/maintenance/status","Poll current maintenance state","public","m-st",null,null,[[200,'{ "isActive": false, "expiresAt": null, "activatedBy": null }']]));
@@ -463,7 +446,7 @@ export const docsHtml = `<!DOCTYPE html>
 </nav>
 <div class="layout">
 <main class="main">
-${buildContent()}
+\${buildContent()}
 </main>
 </div>
 <script>

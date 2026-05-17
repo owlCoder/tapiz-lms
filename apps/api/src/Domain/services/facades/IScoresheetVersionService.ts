@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { SheetVersion } from "../../models/SheetVersion";
 
 export interface IScoresheetVersionService {

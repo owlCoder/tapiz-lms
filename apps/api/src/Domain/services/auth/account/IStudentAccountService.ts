@@ -1,4 +1,4 @@
-import { Result } from "../../../../core/Result";
+﻿import { Result } from "../../../../shared/result";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";

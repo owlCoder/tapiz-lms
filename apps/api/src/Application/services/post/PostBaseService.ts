@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../core/Result";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
+﻿import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Post } from "../../../Domain/models/Post";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
 import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";

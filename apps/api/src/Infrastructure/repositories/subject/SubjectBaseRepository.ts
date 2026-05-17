@@ -1,11 +1,11 @@
-import { eq, and, asc, or, sql } from "drizzle-orm";
+﻿import { eq, and, asc, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
   return Object.assign(new Assistant(), row);

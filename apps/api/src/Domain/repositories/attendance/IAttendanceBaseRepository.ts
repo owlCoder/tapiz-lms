@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { Attendance } from "../../models/Attendance";
 import { Session } from "../../models/Session";
 import { Student } from "../../models/Student";

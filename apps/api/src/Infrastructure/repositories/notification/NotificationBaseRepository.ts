@@ -1,13 +1,13 @@
-import { eq, and, asc, desc, sql } from "drizzle-orm";
+﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { notifications, subjects } from "../../db/schema";
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
 import { Student } from "../../../Domain/models/Student";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Result, Ok, Err } from "../../../core/Result";
-import { PageQuery, PageResult } from "../../../core/pagination";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 function rowToNotification(row: typeof notifications.$inferSelect, subjectRow?: typeof subjects.$inferSelect | null): Notification {
   const n = Object.assign(new Notification(), row) as Notification;
@@ -100,6 +100,17 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       return Ok(total > 0);
     } catch {
       return Err("Greška pri proveri notifikacija", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async createMany(studentIds: number[], subjectId: number | null, type: NotificationType, message: string): Promise<Result<number>> {
+    if (studentIds.length === 0) return Ok(0);
+    try {
+      const values = studentIds.map(sid => ({ student_id: sid, subject_id: subjectId, type, message }));
+      await this.db.insert(notifications).values(values);
+      return Ok(studentIds.length);
+    } catch {
+      return Err("Greška pri slanju obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { StudentSheetView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 

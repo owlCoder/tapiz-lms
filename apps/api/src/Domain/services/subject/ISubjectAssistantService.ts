@@ -1,4 +1,4 @@
-import { Result } from "../../../core/Result";
+﻿import { Result } from "../../../shared/result";
 import { Subject } from "../../models/Subject";
 import { SubjectAssistantDto } from "../../dto/subject/SubjectAssistantDto";
 

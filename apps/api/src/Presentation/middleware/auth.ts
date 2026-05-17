@@ -1,7 +1,7 @@
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
-import type { JwtPayload, UserRole } from "../../types";
+import type { JwtPayload, UserRole } from "../../Domain/types";
 
 // Extend Hono's context variable map so user is typed throughout the app
 declare module "hono" {
@@ -36,3 +36,4 @@ export const authorize = (...roles: UserRole[]) =>
     }
     await next();
   });
+

@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
+﻿import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   quizzes, quizQuestions, quizAttempts, attemptAnswers,
@@ -16,8 +16,8 @@ import type {
   StudentAttemptRowDto,
   AttemptAnswerResultDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode } from "../../../core/ErrorCode";
-import { Ok, Err, type Result } from "../../../core/Result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();

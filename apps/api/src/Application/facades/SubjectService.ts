@@ -1,13 +1,13 @@
-import { ISubjectAssistantService } from "../../Domain/services/subject/ISubjectAssistantService";
+﻿import { ISubjectAssistantService } from "../../Domain/services/subject/ISubjectAssistantService";
 import { ISubjectEnrollmentService } from "../../Domain/services/subject/ISubjectEnrollmentService";
 import { CreateSubjectDto } from "../../Domain/dto/subject/CreateSubjectDto";
 import { Subject } from "../../Domain/models/Subject";
 import { StudentSubject } from "../../Domain/models/StudentSubject";
 import { SubjectAssistantDto } from "../../Domain/dto/subject/SubjectAssistantDto";
-import { Result } from "../../core/Result";
+import { Result } from "../../shared/result";
 import { ISubjectService } from "../../Domain/services/facades/ISubjectService";
 import { ISubjectBaseService } from "../../Domain/services/subject/ISubjectBaseService";
-import { PageQuery, PageResult } from "../../core/pagination";
+import { PageQuery, PageResult } from "../../shared/pagination";
 import { Student } from "../../Domain/models/Student";
 
 export class SubjectServiceFacade implements ISubjectService {

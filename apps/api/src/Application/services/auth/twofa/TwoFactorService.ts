@@ -1,16 +1,16 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { StatusByCode, ErrorCode } from "../../../../core/ErrorCode";
-import { Result, Err, Ok } from "../../../../core/Result";
+import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { Result, Err, Ok } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
-import { generateCode } from "../../../../helpers/twofa/GenerateSixDigitCodeHelper";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { TwoFaEntry, TwoFaIdentity } from "../../../../types";
+import { TwoFaEntry, TwoFaIdentity } from "../../../../Domain/types";
+import { generateCode } from "../../../../Domain/utils/generateCode";
 
 const TWO_FA_TTL    = 15 * 60;   // 15 min — email OTP + TOTP identity window
 const TOTP_SETUP_TTL = 10 * 60;  // 10 min — TOTP setup confirmation window

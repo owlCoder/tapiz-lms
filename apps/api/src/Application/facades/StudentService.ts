@@ -1,8 +1,8 @@
-import { IStudentService } from "../../Domain/services/facades/IStudentService";
+﻿import { IStudentService } from "../../Domain/services/facades/IStudentService";
 import { IStudentBaseService } from "../../Domain/services/student/IStudentBaseService";
-import { Result } from "../../core/Result";
+import { Result } from "../../shared/result";
 import { Student } from "../../Domain/models/Student";
-import { PageQuery, PageResult } from "../../core/pagination";
+import { PageQuery, PageResult } from "../../shared/pagination";
 
 export class StudentServiceFacade implements IStudentService {
   constructor(private readonly baseService: IStudentBaseService) {}

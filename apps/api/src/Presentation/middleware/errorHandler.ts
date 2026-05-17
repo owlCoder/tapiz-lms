@@ -1,6 +1,6 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { AppError } from "../../errors/AppError";
+import { AppError } from "../../shared/errors";
 
 /** Global Hono error handler — registered via app.onError() */
 export function errorHandler(err: unknown, c: Context): Response {
