@@ -70,10 +70,10 @@ export default function AdminStudentsPage() {
         <PageHeader
           icon={<ActivityMenu size={18} />}
           title="Studenti"
-          subtitle={`Ukupno: ${data?.total ?? "—"} · Aktivacija i fakultet`}
+          subtitle={`Aktivacija i fakultet · ${data?.total ?? "—"} studenata`}
         />
 
-        <InfoBanner text="Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i resetovanja lozinke." />
+        <InfoBanner text="Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga." />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}

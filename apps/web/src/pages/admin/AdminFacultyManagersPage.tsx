@@ -86,8 +86,8 @@ export default function AdminFacultyManagersPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Clipboard size={18} />}
-          title="Faculty Menadžeri"
-          subtitle={`${managers.length} menadžera · Upravljanje pristupom po fakultetima`}
+          title="Odgovorna lica fakulteta"
+          subtitle={`Upravljanje pristupom po fakultetima · ${managers.length} odgovornih lica`}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
               {showCreate ? "Zatvori" : "Novi menadžer"}

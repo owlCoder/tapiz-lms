@@ -16,16 +16,16 @@ function pad(n: number) { return String(n).padStart(2, "0"); }
 function greeting(h: number) {
   if (h >= 6 && h < 12) return "Dobro jutro";
   if (h >= 12 && h < 20) return "Dobar dan";
-  return "Dobro vece";
+  return "Dobro veče";
 }
 
 const SECTIONS = [
-  { label: "Univerziteti", to: "/super-admin/universities", desc: "Licence i planovi", icon: <Layers size={18} />, accent: "bg-primary-300" },
-  { label: "Fakulteti",    to: "/super-admin/faculties",   desc: "Plan po fakultetu",  icon: <Book size={18} />,    accent: "bg-primary-300" },
-  { label: "Departmani",  to: "/super-admin/departments",  desc: "Hijerarhija",         icon: <Table size={18} />,   accent: "bg-primary-300" },
-  { label: "Asistenti",   to: "/super-admin/assistants",   desc: "Plan i institucija",  icon: <Users size={18} />,   accent: "bg-signal-400" },
-  { label: "Studenti",    to: "/super-admin/students",     desc: "Aktivacija i fakultet", icon: <ActivityMenu size={18} />, accent: "bg-signal-400" },
-  { label: "Menadzeri",   to: "/super-admin/managers",     desc: "Faculty manageri",    icon: <Clipboard size={18} />, accent: "bg-signal-400" },
+  { label: "Univerziteti", to: "/super-admin/universities", desc: "Upravljanje univerzitetima", icon: <Layers size={18} />, accent: "bg-primary-300" },
+  { label: "Fakulteti",    to: "/super-admin/faculties",   desc: "Upravljanje fakultetima",  icon: <Book size={18} />,    accent: "bg-primary-300" },
+  { label: "Departmani",  to: "/super-admin/departments",  desc: "Upravljanje departmanima i katedrama",         icon: <Table size={18} />,   accent: "bg-primary-300" },
+  { label: "Asistenti",   to: "/super-admin/assistants",   desc: "Upravljanje nastavnim osobljem",  icon: <Users size={18} />,   accent: "bg-signal-400" },
+  { label: "Studenti",    to: "/super-admin/students",     desc: "Upravljanje studentima", icon: <ActivityMenu size={18} />, accent: "bg-signal-400" },
+  { label: "Menadžeri",   to: "/super-admin/managers",     desc: "Odgovorna lica za fakultet",    icon: <Clipboard size={18} />, accent: "bg-signal-400" },
 ];
 
 function KpiCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -103,7 +103,7 @@ export default function AdminDashboardPage() {
               <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">SUPER ADMIN · TAPIZ LMS</span>
             </div>
             <p className="font-mono text-[11px] text-txt-4 mt-2">
-              Upravljate celim sistemom · puni pristup svim modulima
+              Upravljate informacionim sistemom · Korekcija i pregled podataka
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
               {isLoading ? (
                 <>
-                  {["Univerziteta", "Asistenata", "Studenata", "Menadzera"].map((label) => (
+                  {["Univerziteta", "Asistenata", "Studenata", "Menadžera"].map((label) => (
                     <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
                       <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
                       <Skeleton className="h-8 w-16 mt-1" />
@@ -140,7 +140,7 @@ export default function AdminDashboardPage() {
                   <KpiCard label="Univerziteta" value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} aktivnih` : undefined} />
                   <KpiCard label="Asistenata" value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub="registrovanih" />
                   <KpiCard label="Studenata" value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub="registrovanih" />
-                  <KpiCard label="Menadzera" value={String(managers.length)} sub="faculty manageri" />
+                  <KpiCard label="Menadžera" value={String(managers.length)} sub="faculty manageri" />
                 </>
               )}
             </div>

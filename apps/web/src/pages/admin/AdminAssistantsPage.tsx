@@ -72,10 +72,10 @@ export default function AdminAssistantsPage() {
         <PageHeader
           icon={<Users size={18} />}
           title="Asistenti"
-          subtitle={`Ukupno: ${data?.total ?? "—"} · Plan i institucionalna veza`}
+          subtitle={`Licencni plan i institucionalna veza · ${data?.total ?? "—"} član/ova nastavnog osoblja`}
         />
 
-        <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene plana, institucije i aktivacije naloga." />
+        <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene licencnog plana, institucije i aktivacije naloga." />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
