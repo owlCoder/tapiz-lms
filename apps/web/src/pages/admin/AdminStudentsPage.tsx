@@ -50,6 +50,16 @@ export default function AdminStudentsPage() {
     enabled: !!univId,
   });
 
+  const { data: allFaculties = [] } = useQuery<Faculty[]>({
+    queryKey: ["admin", "faculties-all"],
+    queryFn: async () => {
+      const univsRes = await adminService.getUniversities();
+      const univs: University[] = univsRes.data;
+      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
+      return results.flat();
+    },
+  });
+
   const activateMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => adminService.activateStudent(id, isActive),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "students"] }); setConfirmToggle(null); },
@@ -104,7 +114,7 @@ export default function AdminStudentsPage() {
                   <StudentTableRow
                     key={s.id} s={s}
                     isFacultyOpen={facultyTarget?.id === s.id}
-                    universities={universities} formFaculties={formFaculties}
+                    universities={universities} formFaculties={formFaculties} allFaculties={allFaculties}
                     univId={univId} facId={facId}
                     onUnivChange={(id) => { setUnivId(id); setFacId(""); }}
                     onFacChange={setFacId}

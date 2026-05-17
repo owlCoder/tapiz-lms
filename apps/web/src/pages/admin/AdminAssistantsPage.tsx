@@ -22,7 +22,6 @@ export default function AdminAssistantsPage() {
   const [filterUnivId, setFilterUnivId] = useState<number | null>(null);
   const [filterFacId, setFilterFacId] = useState<number | null>(null);
   const [activeRow, setActiveRow] = useState<ActiveRow>(null);
-  const [planForm, setPlanForm] = useState({ plan: "pro", planExpiresAt: "" });
   const [instForm, setInstForm] = useState<{ universityId: number | ""; facultyId: number | "" }>({ universityId: "", facultyId: "" });
   const [confirmToggle, setConfirmToggle] = useState<AssistantRow | null>(null);
 
@@ -49,14 +48,19 @@ export default function AdminAssistantsPage() {
     enabled: !!instForm.universityId,
   });
 
+  const { data: allFaculties = [] } = useQuery<Faculty[]>({
+    queryKey: ["admin", "faculties-all"],
+    queryFn: async () => {
+      const univsRes = await adminService.getUniversities();
+      const univs: University[] = univsRes.data;
+      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
+      return results.flat();
+    },
+  });
+
   const activateMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => adminService.activateAssistant(id, isActive),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setConfirmToggle(null); },
-  });
-
-  const planMutation = useMutation({
-    mutationFn: (aId: number) => adminService.updateAssistantPlan(aId, planForm.plan, planForm.planExpiresAt || null),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setActiveRow(null); },
   });
 
   const instMutation = useMutation({
@@ -72,10 +76,10 @@ export default function AdminAssistantsPage() {
         <PageHeader
           icon={<Users size={18} />}
           title="Asistenti"
-          subtitle={`Licencni plan i institucionalna veza · ${data?.total ?? "—"} član/ova nastavnog osoblja`}
+          subtitle={`Institucionalna veza i aktivacija · ${data?.total ?? "—"} član/ova nastavnog osoblja`}
         />
 
-        <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene licencnog plana, institucije i aktivacije naloga." />
+        <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta." />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -92,7 +96,7 @@ export default function AdminAssistantsPage() {
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead>
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME I PREZIME", "EMAIL", "PLAN", "STATUS", "AKCIJE"].map((h) => (
+                  {["IME I PREZIME", "EMAIL", "INSTITUCIJA", "STATUS", "AKCIJE"].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
@@ -103,16 +107,13 @@ export default function AdminAssistantsPage() {
                 ) : assistants.map((a) => (
                   <AssistantTableRow
                     key={a.id} a={a} activeRow={activeRow}
-                    planForm={planForm} onPlanFormChange={setPlanForm}
                     instForm={instForm} onInstFormChange={setInstForm}
                     universities={universities} instFaculties={instFaculties}
-                    onPlan={(a) => { setPlanForm({ plan: a.plan, planExpiresAt: "" }); setActiveRow({ type: "plan", a }); }}
+                    allFaculties={allFaculties} allUniversities={universities}
                     onInst={(a) => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setActiveRow({ type: "inst", a }); }}
                     onToggleActive={setConfirmToggle}
-                    onSavePlan={() => planMutation.mutate(a.id)}
                     onSaveInst={() => instMutation.mutate(a.id)}
                     onCancel={() => setActiveRow(null)}
-                    planPending={planMutation.isPending}
                     instPending={instMutation.isPending}
                   />
                 ))}

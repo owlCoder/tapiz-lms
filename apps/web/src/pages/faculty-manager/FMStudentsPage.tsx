@@ -1,65 +1,82 @@
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import { ActivityMenu, UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
+import { InfoBanner, SearchBar } from "../../features/admin/components/shared";
+import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/FMStudentTableRow";
+import { FMStudentSkeletonRows } from "../../features/facultyManager/components/FMSkeletonRows";
 
 export default function FMStudentsPage() {
   const qc = useQueryClient();
+  const [confirmToggle, setConfirmToggle] = useState<FMStudentRow | null>(null);
+  const [search, setSearch] = useState("");
 
-  const { data: students = [], isLoading } = useQuery({
+  const { data: students = [], isLoading } = useQuery<FMStudentRow[]>({
     queryKey: ["fm", "students"],
     queryFn: () => facultyManagerService.getStudents().then((r) => r.data),
   });
 
   const activateMutation = useMutation({
-    mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) =>
-      facultyManagerService.activateStudent(id, isActive),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["fm", "students"] }),
+    mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => facultyManagerService.activateStudent(id, isActive),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "students"] }); setConfirmToggle(null); },
   });
 
+  const filtered = search.trim()
+    ? students.filter((s) => `${s.firstName} ${s.lastName} ${s.email}`.toLowerCase().includes(search.trim().toLowerCase()))
+    : students;
+
   return (
-    <Layout>
-      <div className="p-6 space-y-4">
-        <h1 className="text-xl font-bold text-txt-1">Studenti fakulteta</h1>
+    <Layout wide>
+      <div className="space-y-5">
+        <PageHeader
+          icon={<ActivityMenu size={18} />}
+          title="Studenti fakulteta"
+          subtitle={`Pregled i aktivacija · ${students.length} studenata`}
+        />
 
-        {isLoading && <div className="text-sm text-txt-4">Učitavanje...</div>}
+        <InfoBanner text="Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga." />
 
-        <div className="overflow-x-auto rounded border border-border">
-          <table className="w-full text-sm">
-            <thead className="bg-ink-300 text-xs font-semibold uppercase text-txt-4">
-              <tr>
-                <th className="px-4 py-2 text-left">Ime i prezime</th>
-                <th className="px-4 py-2 text-left">Email</th>
-                <th className="px-4 py-2 text-left">Smer</th>
-                <th className="px-4 py-2 text-left">Status</th>
-                <th className="px-4 py-2 text-left">Akcije</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(students as any[]).map((s) => (
-                <tr key={s.id} className="border-t border-border hover:bg-ink-300">
-                  <td className="px-4 py-2 font-medium text-txt-1">{s.firstName} {s.lastName}</td>
-                  <td className="px-4 py-2 text-txt-3">{s.email}</td>
-                  <td className="px-4 py-2 text-txt-3">{s.smer}</td>
-                  <td className="px-4 py-2">
-                    {s.isActive ? <span className="text-xs text-green-400">Aktivan</span> : <span className="text-xs text-warn">Neaktivan</span>}
-                  </td>
-                  <td className="px-4 py-2">
-                    <button
-                      onClick={() => activateMutation.mutate({ id: s.id, isActive: !s.isActive })}
-                      className="rounded bg-ink-300 px-2 py-1 text-xs text-txt-2 hover:text-txt-1"
-                    >
-                      {s.isActive ? "Deaktiviraj" : "Aktiviraj"}
-                    </button>
-                  </td>
+        <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
+
+        <section>
+          <SectionHeader num="01" title="LISTA STUDENATA" />
+          <div className="border border-border">
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+              <thead>
+                <tr className="border-b border-border bg-ink-300">
+                  {["IME I PREZIME", "EMAIL", "SMER / INDEKS", "STATUS", "AKCIJE"].map((h) => (
+                    <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                  ))}
                 </tr>
-              ))}
-              {(students as any[]).length === 0 && !isLoading && (
-                <tr><td colSpan={5} className="px-4 py-6 text-center text-sm text-txt-4">Nema studenata</td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {isLoading ? <FMStudentSkeletonRows /> : filtered.length === 0 ? (
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema studenata</td></tr>
+                ) : filtered.map((s) => (
+                  <FMStudentTableRow key={s.id} s={s} onToggleActive={setConfirmToggle} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
+
+      {confirmToggle && (
+        <ConfirmDialog
+          title={confirmToggle.isActive !== false ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
+          description={confirmToggle.isActive !== false ? "Student neće moći da se prijavi na sistem." : "Student će ponovo moći da se prijavi na sistem."}
+          confirmLabel={confirmToggle.isActive !== false ? "Deaktiviraj" : "Aktiviraj"}
+          danger={confirmToggle.isActive !== false}
+          icon={confirmToggle.isActive !== false ? <UserMinus size={16} /> : <UserCheck size={16} />}
+          loading={activateMutation.isPending}
+          onConfirm={() => activateMutation.mutate({ id: confirmToggle.id, isActive: !(confirmToggle.isActive !== false) })}
+          onCancel={() => setConfirmToggle(null)}
+        />
+      )}
     </Layout>
   );
 }

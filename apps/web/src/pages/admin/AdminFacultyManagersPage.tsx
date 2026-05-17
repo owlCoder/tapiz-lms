@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -7,7 +7,7 @@ import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Clipboard, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/shared";
+import { InfoBanner, FilterBar, SearchBar } from "../../features/admin/components/shared";
 import { ManagerCreateForm, EMPTY_CREATE } from "../../features/admin/components/managers/ManagerCreateForm";
 import { ManagerTableRow, type FacultyManager } from "../../features/admin/components/managers/ManagerTableRow";
 import { ManagerSkeletonRows } from "../../features/admin/components/managers/ManagerSkeletonRows";
@@ -24,6 +24,9 @@ export default function AdminFacultyManagersPage() {
   const [editForm, setEditForm] = useState(EMPTY_EDIT);
   const [deleteTarget, setDeleteTarget] = useState<FacultyManager | null>(null);
   const [confirmToggle, setConfirmToggle] = useState<FacultyManager | null>(null);
+  const [filterUnivId, setFilterUnivId] = useState<number | null>(null);
+  const [filterFacId, setFilterFacId] = useState<number | null>(null);
+  const [search, setSearch] = useState("");
 
   const { data: managers = [], isLoading } = useQuery<FacultyManager[]>({
     queryKey: ["admin", "faculty-managers"],
@@ -39,6 +42,22 @@ export default function AdminFacultyManagersPage() {
     queryKey: ["admin", "faculties", createForm.universityId],
     queryFn: () => adminService.getFaculties(createForm.universityId as number).then((r) => r.data),
     enabled: !!createForm.universityId,
+  });
+
+  const { data: filterFaculties = [] } = useQuery<Faculty[]>({
+    queryKey: ["admin", "faculties", filterUnivId],
+    queryFn: () => adminService.getFaculties(filterUnivId as number).then((r) => r.data),
+    enabled: !!filterUnivId,
+  });
+
+  const { data: allFaculties = [] } = useQuery<Faculty[]>({
+    queryKey: ["admin", "faculties-all"],
+    queryFn: async () => {
+      const univsRes = await adminService.getUniversities();
+      const univs: University[] = univsRes.data;
+      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
+      return results.flat();
+    },
   });
 
   const createMutation = useMutation({
@@ -66,20 +85,28 @@ export default function AdminFacultyManagersPage() {
     setEditTarget(m);
   };
 
-  const allFaculties = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties-all"],
-    queryFn: async () => {
-      const univsRes = await adminService.getUniversities();
-      const univs: University[] = univsRes.data;
-      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
-      return results.flat();
-    },
-  });
-
   const facultyLabel = (facId: number) => {
-    const f = allFaculties.data?.find((x) => x.id === facId);
+    const f = allFaculties.find((x) => x.id === facId);
     return f ? f.shortName : `F${facId}`;
   };
+
+  const filtered = useMemo(() => {
+    let list = managers;
+    if (filterFacId) {
+      list = list.filter((m) => m.facultyId === filterFacId);
+    } else if (filterUnivId) {
+      const facIds = new Set(filterFaculties.map((f) => f.id));
+      list = list.filter((m) => facIds.has(m.facultyId));
+    }
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      list = list.filter((m) =>
+        `${m.firstName} ${m.lastName}`.toLowerCase().includes(q) ||
+        m.email.toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }, [managers, filterUnivId, filterFacId, filterFaculties, search]);
 
   return (
     <Layout wide>
@@ -108,26 +135,37 @@ export default function AdminFacultyManagersPage() {
           />
         )}
 
+        <FilterBar
+          universities={universities} faculties={filterFaculties}
+          universityId={filterUnivId} facultyId={filterFacId}
+          onUniversity={(id) => { setFilterUnivId(id); setFilterFacId(null); }}
+          onFaculty={(id) => setFilterFacId(id)}
+        />
+
+        <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
+
         <section>
           <SectionHeader num="01" title="LISTA MENADŽERA" />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead>
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME", "EMAIL", "FAKULTET", "STATUS", "AKCIJE"].map((h) => (
+                  {["IME", "EMAIL", "INSTITUCIJA", "STATUS", "AKCIJE"].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {isLoading ? <ManagerSkeletonRows /> : managers.length === 0 ? (
+                {isLoading ? <ManagerSkeletonRows /> : filtered.length === 0 ? (
                   <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema menadžera</td></tr>
-                ) : managers.map((m) => (
+                ) : filtered.map((m) => (
                   <ManagerTableRow
                     key={m.id} m={m}
                     isEditOpen={editTarget?.id === m.id}
                     editForm={editForm} onEditFormChange={setEditForm}
                     facultyLabel={facultyLabel}
+                    universities={universities}
+                    allFaculties={allFaculties}
                     onEdit={openEdit}
                     onToggleActive={setConfirmToggle}
                     onDelete={setDeleteTarget}

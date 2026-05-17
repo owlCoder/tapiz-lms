@@ -1,16 +1,28 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { Button } from "../../shared/components/ui/forms/Button";
+import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
+import { Table, Plus, Trash, Check, X } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
+import { InfoBanner } from "../../features/admin/components/shared";
+import { Field, iS } from "../../features/admin/components/shared";
 
 interface Department { id: number; name: string; shortName: string | null; }
 interface Chair { id: number; name: string; shortName: string | null; }
 
+const EMPTY_FORM = { name: "", shortName: "" };
+
 export default function FMDepartmentsPage() {
   const qc = useQueryClient();
   const [selectedDept, setSelectedDept] = useState<number | null>(null);
-  const [deptForm, setDeptForm] = useState<{ name: string; shortName: string } | null>(null);
-  const [chairForm, setChairForm] = useState<{ name: string; shortName: string } | null>(null);
+  const [showDeptCreate, setShowDeptCreate] = useState(false);
+  const [showChairCreate, setShowChairCreate] = useState(false);
+  const [deptForm, setDeptForm] = useState(EMPTY_FORM);
+  const [chairForm, setChairForm] = useState(EMPTY_FORM);
+  const [deleteTarget, setDeleteTarget] = useState<{ type: "dept" | "chair"; id: number; name: string } | null>(null);
 
   const { data: departments = [], isLoading } = useQuery<Department[]>({
     queryKey: ["fm", "departments"],
@@ -23,136 +35,191 @@ export default function FMDepartmentsPage() {
     enabled: selectedDept != null,
   });
 
+  const selectedDeptObj = departments.find((d) => d.id === selectedDept);
+
   const createDeptMutation = useMutation({
-    mutationFn: (data: { name: string; shortName?: string }) => facultyManagerService.createDepartment(data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "departments"] }); setDeptForm(null); },
+    mutationFn: () => facultyManagerService.createDepartment({ name: deptForm.name, shortName: deptForm.shortName || undefined }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "departments"] }); setShowDeptCreate(false); setDeptForm(EMPTY_FORM); },
   });
 
   const createChairMutation = useMutation({
-    mutationFn: (data: { departmentId: number; name: string; shortName?: string }) => facultyManagerService.createChair(data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] }); setChairForm(null); },
+    mutationFn: () => facultyManagerService.createChair({ departmentId: selectedDept!, name: chairForm.name, shortName: chairForm.shortName || undefined }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] }); setShowChairCreate(false); setChairForm(EMPTY_FORM); },
   });
 
   const deleteDeptMutation = useMutation({
     mutationFn: (id: number) => facultyManagerService.deleteDepartment(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["fm", "departments"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["fm", "departments"] });
+      if (selectedDept === deleteTarget?.id) setSelectedDept(null);
+      setDeleteTarget(null);
+    },
   });
 
   const deleteChairMutation = useMutation({
     mutationFn: (id: number) => facultyManagerService.deleteChair(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] }); setDeleteTarget(null); },
   });
 
+  const handleDelete = () => {
+    if (!deleteTarget) return;
+    if (deleteTarget.type === "dept") deleteDeptMutation.mutate(deleteTarget.id);
+    else deleteChairMutation.mutate(deleteTarget.id);
+  };
+
   return (
-    <Layout>
-      <div className="p-6 space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-bold text-txt-1">Departmani i katedre</h1>
-          <button
-            onClick={() => setDeptForm({ name: "", shortName: "" })}
-            className="rounded bg-primary-300 px-3 py-1.5 text-xs font-semibold text-ink-100"
-          >
-            + Novi departman
-          </button>
-        </div>
+    <Layout wide>
+      <div className="space-y-5">
+        <PageHeader
+          icon={<Table size={18} />}
+          title="Departmani i katedre"
+          subtitle="Organizaciona struktura fakulteta"
+          action={
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowDeptCreate((v) => !v); setShowChairCreate(false); }}>
+              {showDeptCreate ? "Zatvori" : "Novi departman"}
+            </Button>
+          }
+        />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <h2 className="text-sm font-semibold text-txt-2">Departmani</h2>
-            {isLoading && <div className="text-xs text-txt-4">Učitavanje...</div>}
-            {departments.map((d) => (
-              <div
-                key={d.id}
-                onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
-                className={`flex cursor-pointer items-center justify-between rounded border p-3 transition-colors ${selectedDept === d.id ? "border-primary-300 bg-ink-300" : "border-border bg-ink-200 hover:bg-ink-300"}`}
-              >
-                <div>
-                  <div className="text-sm font-medium text-txt-1">{d.name}</div>
-                  {d.shortName && <div className="text-xs text-txt-4">{d.shortName}</div>}
-                </div>
-                <button
-                  onClick={(e) => { e.stopPropagation(); if (window.confirm("Obrisati departman?")) deleteDeptMutation.mutate(d.id); }}
-                  className="text-xs text-warn hover:text-red-400"
-                >
-                  Obriši
-                </button>
-              </div>
-            ))}
-            {departments.length === 0 && !isLoading && <div className="text-xs text-txt-4">Nema departmana</div>}
+        <InfoBanner text="Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta." />
+
+        {showDeptCreate && (
+          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+            <SectionHeader num="+" title="NOVI DEPARTMAN" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Field label="Naziv">
+                <input className={iS} value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} />
+              </Field>
+              <Field label="Kratko ime (opciono)">
+                <input className={iS} value={deptForm.shortName} onChange={(e) => setDeptForm({ ...deptForm, shortName: e.target.value })} />
+              </Field>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowDeptCreate(false); setDeptForm(EMPTY_FORM); }}>Odustani</Button>
+              <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createDeptMutation.mutate()} loading={createDeptMutation.isPending}>Kreiraj</Button>
+            </div>
           </div>
+        )}
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-txt-2">
-                {selectedDept ? `Katedre` : "Odaberite departman"}
-              </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Departments */}
+          <section>
+            <SectionHeader num="01" title="DEPARTMANI" />
+            <div className="border border-border">
+              <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+                <thead>
+                  <tr className="border-b border-border bg-ink-300">
+                    {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
+                      <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {isLoading ? (
+                    <tr><td colSpan={3} className="px-4 py-6 text-center text-txt-4 text-sm font-mono">Učitavanje...</td></tr>
+                  ) : departments.length === 0 ? (
+                    <tr><td colSpan={3} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema departmana</td></tr>
+                  ) : departments.map((d) => (
+                    <tr
+                      key={d.id}
+                      onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
+                      className={`border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : "hover:bg-ink-300/50"}`}
+                    >
+                      <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{d.name}</td>
+                      <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{d.shortName ?? "—"}</td>
+                      <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                        <Button
+                          variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                          onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
+                          Obriši
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Chairs */}
+          <section>
+            <div className="flex items-center justify-between mb-2">
+              <SectionHeader
+                num="02"
+                title={selectedDeptObj ? `KATEDRE · ${selectedDeptObj.shortName ?? selectedDeptObj.name}` : "KATEDRE"}
+              />
               {selectedDept && (
-                <button
-                  onClick={() => setChairForm({ name: "", shortName: "" })}
-                  className="rounded bg-ink-300 px-2 py-1 text-xs text-txt-2 hover:text-txt-1"
-                >
-                  + Katedra
-                </button>
+                <Button variant="outline-secondary" size="xs" icon={<Plus size={12} />}
+                  onClick={() => { setShowChairCreate((v) => !v); setChairForm(EMPTY_FORM); }}>
+                  {showChairCreate ? "Zatvori" : "Nova katedra"}
+                </Button>
               )}
             </div>
-            {selectedDept && chairs.map((ch) => (
-              <div key={ch.id} className="flex items-center justify-between rounded border border-border bg-ink-200 p-3">
-                <div>
-                  <div className="text-sm font-medium text-txt-1">{ch.name}</div>
-                  {ch.shortName && <div className="text-xs text-txt-4">{ch.shortName}</div>}
+
+            {showChairCreate && selectedDept && (
+              <div className="border-2 border-signal-400/40 bg-ink-200 p-4 space-y-3 mb-3 animate-fade-in-up">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <Field label="Naziv">
+                    <input className={iS} value={chairForm.name} onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })} />
+                  </Field>
+                  <Field label="Kratko ime (opciono)">
+                    <input className={iS} value={chairForm.shortName} onChange={(e) => setChairForm({ ...chairForm, shortName: e.target.value })} />
+                  </Field>
                 </div>
-                <button
-                  onClick={() => { if (window.confirm("Obrisati katedru?")) deleteChairMutation.mutate(ch.id); }}
-                  className="text-xs text-warn hover:text-red-400"
-                >
-                  Obriši
-                </button>
+                <div className="flex gap-2 justify-end">
+                  <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowChairCreate(false); setChairForm(EMPTY_FORM); }}>Odustani</Button>
+                  <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createChairMutation.mutate()} loading={createChairMutation.isPending}>Kreiraj</Button>
+                </div>
               </div>
-            ))}
-            {selectedDept && chairs.length === 0 && <div className="text-xs text-txt-4">Nema katedri</div>}
-          </div>
+            )}
+
+            <div className="border border-border">
+              <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+                <thead>
+                  <tr className="border-b border-border bg-ink-300">
+                    {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
+                      <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {!selectedDept ? (
+                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">Odaberite departman</td></tr>
+                  ) : chairs.length === 0 ? (
+                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">Nema katedri</td></tr>
+                  ) : chairs.map((ch) => (
+                    <tr key={ch.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
+                      <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{ch.name}</td>
+                      <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName ?? "—"}</td>
+                      <td className="px-4 py-3">
+                        <Button
+                          variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                          onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
+                          Obriši
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
-
-        {deptForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-            <div className="w-80 rounded border border-border bg-ink-200 p-5 space-y-3">
-              <h3 className="text-sm font-bold text-txt-1">Novi departman</h3>
-              <div>
-                <label className="block text-xs text-txt-4 mb-1">Naziv</label>
-                <input className="w-full rounded border border-border bg-ink-300 px-2 py-1.5 text-sm text-txt-1" value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} />
-              </div>
-              <div>
-                <label className="block text-xs text-txt-4 mb-1">Kratko ime (opciono)</label>
-                <input className="w-full rounded border border-border bg-ink-300 px-2 py-1.5 text-sm text-txt-1" value={deptForm.shortName} onChange={(e) => setDeptForm({ ...deptForm, shortName: e.target.value })} />
-              </div>
-              <div className="flex gap-2 justify-end">
-                <button onClick={() => setDeptForm(null)} className="rounded border border-border px-3 py-1.5 text-xs text-txt-3">Odustani</button>
-                <button onClick={() => createDeptMutation.mutate({ name: deptForm.name, shortName: deptForm.shortName || undefined })} className="rounded bg-primary-300 px-3 py-1.5 text-xs font-semibold text-ink-100">Kreiraj</button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {chairForm && selectedDept && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-            <div className="w-80 rounded border border-border bg-ink-200 p-5 space-y-3">
-              <h3 className="text-sm font-bold text-txt-1">Nova katedra</h3>
-              <div>
-                <label className="block text-xs text-txt-4 mb-1">Naziv</label>
-                <input className="w-full rounded border border-border bg-ink-300 px-2 py-1.5 text-sm text-txt-1" value={chairForm.name} onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })} />
-              </div>
-              <div>
-                <label className="block text-xs text-txt-4 mb-1">Kratko ime (opciono)</label>
-                <input className="w-full rounded border border-border bg-ink-300 px-2 py-1.5 text-sm text-txt-1" value={chairForm.shortName} onChange={(e) => setChairForm({ ...chairForm, shortName: e.target.value })} />
-              </div>
-              <div className="flex gap-2 justify-end">
-                <button onClick={() => setChairForm(null)} className="rounded border border-border px-3 py-1.5 text-xs text-txt-3">Odustani</button>
-                <button onClick={() => createChairMutation.mutate({ departmentId: selectedDept, name: chairForm.name, shortName: chairForm.shortName || undefined })} className="rounded bg-primary-300 px-3 py-1.5 text-xs font-semibold text-ink-100">Kreiraj</button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
+
+      {deleteTarget && (
+        <ConfirmDialog
+          title={`Obrisati "${deleteTarget.name}"?`}
+          description={deleteTarget.type === "dept"
+            ? "Departman i sve povezane katedre će biti trajno obrisani."
+            : "Katedra će biti trajno obrisana. Ova akcija je nepovratna."}
+          confirmLabel="Obriši" danger
+          icon={<Trash size={16} />}
+          loading={deleteDeptMutation.isPending || deleteChairMutation.isPending}
+          onConfirm={handleDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
     </Layout>
   );
 }

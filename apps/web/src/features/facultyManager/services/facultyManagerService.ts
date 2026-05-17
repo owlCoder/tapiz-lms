@@ -1,6 +1,6 @@
 import apiClient from "../../../services/apiClient";
 
-const BASE = "/api/faculty-manager";
+const BASE = "/faculty-manager";
 
 export const facultyManagerService = {
   getProfile: () => apiClient.get(`${BASE}/me`),

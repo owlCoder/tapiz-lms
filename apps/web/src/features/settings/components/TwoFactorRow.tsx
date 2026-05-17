@@ -9,9 +9,11 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 
 type View = "row" | "totp-setup";
 
-export function TwoFactorRow() {
+export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorEnabled?: boolean; twoFactorMethod?: string | null }) {
   const { user } = useAuth();
   const isSuperAdmin = user?.role === "super_admin";
+  const isFacultyManager = user?.role === "faculty_manager";
+  const isAdminRole = isSuperAdmin || isFacultyManager;
 
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [method, setMethod] = useState<"email" | "totp">("email");
@@ -27,15 +29,15 @@ export function TwoFactorRow() {
   const [totpLoading, setTotpLoading] = useState(false);
 
   useEffect(() => {
-    if (isSuperAdmin) {
-      setEnabled(true);
-      setMethod("totp");
+    if (isAdminRole) {
+      setEnabled(twoFactorEnabled ?? false);
+      setMethod((twoFactorMethod as "email" | "totp") ?? "totp");
       return;
     }
     authService.get2FAStatus()
       .then((r) => { setEnabled(r.data.enabled); setMethod(r.data.method ?? "email"); })
       .catch(() => setEnabled(false));
-  }, [isSuperAdmin]);
+  }, [isAdminRole, twoFactorEnabled, twoFactorMethod]);
 
   // Toggle email OTP on/off
   const toggleEmailOTP = async () => {

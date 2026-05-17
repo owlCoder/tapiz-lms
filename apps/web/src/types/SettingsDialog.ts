@@ -17,6 +17,28 @@ export interface StudentProfile {
   createdAt: string;
 }
 
+export interface SuperAdminProfile {
+  email: string;
+  firstName: string;
+  lastName: string;
+  lastLoginAt: string | null;
+  createdAt: string | null;
+  twoFactorEnabled?: boolean;
+  twoFactorMethod?: string | null;
+}
+
+export interface FacultyManagerProfile {
+  email: string;
+  firstName: string;
+  lastName: string;
+  lastLoginAt: string | null;
+  createdAt: string;
+  twoFactorEnabled?: boolean;
+  twoFactorMethod?: string | null;
+  facultyShortName?: string | null;
+  universityShortName?: string | null;
+}
+
 export interface ProfileCardProps {
   initials: string;
   displayName: string;
@@ -26,4 +48,5 @@ export interface ProfileCardProps {
   createdAt: string | null;
   isActive: boolean;
   isAssistant: boolean;
+  showDates?: boolean;
 }

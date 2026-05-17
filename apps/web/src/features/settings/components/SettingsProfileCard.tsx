@@ -12,6 +12,7 @@ export function ProfileCard({
   lastLoginAt,
   createdAt,
   isAssistant,
+  showDates,
 }: ProfileCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -131,7 +132,7 @@ export function ProfileCard({
             className="mt-3 space-y-1.5 pt-2.5"
             style={{ borderTop: "1px solid var(--color-border)" }}
           >
-            {isAssistant && lastLoginAt !== undefined && (
+            {(isAssistant || showDates) && lastLoginAt !== undefined && (
               <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
                 <Clock size={11} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
                 Poslednji pristup:{" "}
