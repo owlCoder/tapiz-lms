@@ -101,7 +101,7 @@ export function DesktopSidebar({
                   className="text-[17px] font-bold tracking-[-0.02em]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Tapiz
+                  Tapiz LMS
                 </div>
                 <div className="kicker mt-px">v{APP_VERSION} · public</div>
               </div>
@@ -146,13 +146,24 @@ export function DesktopSidebar({
 
             return (
               <div key={group.key}>
-                {/* Group header button */}
+                {/* Group header — Link when collapsed, button when expanded */}
+                {collapsed ? (
+                  <Link
+                    to={group.items[0]?.to ?? "#"}
+                    title={group.label}
+                    className={`flex w-full items-center justify-center px-0 py-2.5 no-underline transition-[background,color] duration-100 ${
+                      hasActive
+                        ? "text-primary-300"
+                        : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+                    }`}
+                  >
+                    <span className="shrink-0">{group.icon}</span>
+                  </Link>
+                ) : (
                 <button
-                  onClick={() => !collapsed && toggleGroup(group.key)}
-                  title={collapsed ? group.label : undefined}
-                  className={`flex w-full cursor-pointer items-center border-none bg-transparent px-3.5 py-2.5 text-[13px] font-semibold transition-[background,color] duration-100 ${
-                    collapsed ? "justify-center px-0" : "gap-2.5"
-                  } ${
+                  onClick={() => toggleGroup(group.key)}
+                  title={undefined}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 border-none bg-transparent px-3.5 py-2.5 text-[13px] font-semibold transition-[background,color] duration-100 ${
                     hasActive
                       ? "text-primary-300"
                       : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
@@ -160,30 +171,29 @@ export function DesktopSidebar({
                 >
                   <span className="shrink-0">{group.icon}</span>
 
-                  {!collapsed && (
-                    <>
-                      <span className="flex-1 text-left tracking-[0.01em]">
-                        {group.label}
-                      </span>
-                      {/* Chevron */}
-                      <svg
-                        className={`h-3 w-3 shrink-0 transition-transform duration-150 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2.5}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </>
-                  )}
+                  <>
+                    <span className="flex-1 text-left tracking-[0.01em]">
+                      {group.label}
+                    </span>
+                    {/* Chevron */}
+                    <svg
+                      className={`h-3 w-3 shrink-0 transition-transform duration-150 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </>
                 </button>
+                )}
 
                 {/* Group items — grid trick for smooth height animation */}
                 {!collapsed && (
@@ -373,7 +383,7 @@ export function DesktopSidebar({
           className="shrink-0 px-2.5 pb-2 pt-1 text-center text-[8px] tracking-[0.2em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          {collapsed ? "TZ" : "TAPIZ · BUILD " + APP_VERSION}
+          {collapsed ? "TZ" : "TAPIZ LMS · BUILD " + APP_VERSION}
         </div>
       </aside>
     </>

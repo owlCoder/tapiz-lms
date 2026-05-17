@@ -28,7 +28,7 @@ export function Navbar() {
         {/* Brand */}
         <div className="flex items-center gap-2.5">
           <LogoMark size={32}  />
-          <span className="font-bold text-lg tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz</span>
+          <span className="font-bold text-lg tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
           <span className="hidden md:block text-[10px] font-semibold px-2 py-0.5 bg-[rgba(94,231,255,0.12)] text-primary-300 border border-[rgba(94,231,255,0.28)]">
             {APP_VERSION}
           </span>

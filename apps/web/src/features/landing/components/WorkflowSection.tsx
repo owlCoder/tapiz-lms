@@ -90,7 +90,7 @@ export function WorkflowSection() {
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            Od registracije do izvoza<br />— bez komplikacija.
+            Od registracije do izvoza<br />bez komplikacija.
           </h2>
           <p className="text-sm mt-3 max-w-md mx-auto" style={{ color: "var(--color-txt-3)" }}>
             Ceo akademski ciklus pokriven je u šest jasnih koraka — setup traje manje od minute.
@@ -113,20 +113,12 @@ export function WorkflowSection() {
                 (e.currentTarget as HTMLDivElement).style.background = "var(--color-ink-200)";
               }}
             >
-              {/* Step number + icon row */}
-              <div className="flex items-center gap-3">
-                <span
-                  className="font-mono text-[11px] font-black tracking-wider shrink-0"
-                  style={{ color: step.accent }}
-                >
-                  {step.num}
-                </span>
-                <div
-                  className="w-9 h-9 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: `${step.accent}18`, color: step.accent }}
-                >
-                  {step.icon}
-                </div>
+              {/* Icon */}
+              <div
+                className="w-9 h-9 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                style={{ background: `${step.accent}18`, color: step.accent }}
+              >
+                {step.icon}
               </div>
 
               <div>
