@@ -8,7 +8,7 @@ import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
-import { STUDENT_NAV, ASSISTANT_NAV } from "../../../config/navConfig";
+import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from "../../../config/navConfig";
 
 export default function Layout({
   children,
@@ -30,7 +30,11 @@ export default function Layout({
     () => localStorage.getItem("sidebar-collapsed") === "true"
   );
 
-  const navItems = user?.role === "assistant" ? ASSISTANT_NAV : STUDENT_NAV;
+  const navItems =
+    user?.role === "super_admin" ? SUPER_ADMIN_NAV :
+    user?.role === "faculty_manager" ? FACULTY_MANAGER_NAV :
+    user?.role === "assistant" ? ASSISTANT_NAV :
+    STUDENT_NAV;
   const isStudent = user?.role === "student";
 
   const handleLogout = () => {

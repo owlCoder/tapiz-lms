@@ -40,6 +40,21 @@ const FormsPage               = lazy(() => import("./pages/assistant/forme/Forms
 const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
 const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
 
+// Super Admin pages
+const AdminDashboardPage       = lazy(() => import("./pages/admin/AdminDashboardPage"));
+const AdminUniversitiesPage    = lazy(() => import("./pages/admin/AdminUniversitiesPage"));
+const AdminFacultiesPage       = lazy(() => import("./pages/admin/AdminFacultiesPage"));
+const AdminDepartmentsPage     = lazy(() => import("./pages/admin/AdminDepartmentsPage"));
+const AdminAssistantsPage      = lazy(() => import("./pages/admin/AdminAssistantsPage"));
+const AdminStudentsPage        = lazy(() => import("./pages/admin/AdminStudentsPage"));
+const AdminFacultyManagersPage = lazy(() => import("./pages/admin/AdminFacultyManagersPage"));
+
+// Faculty Manager pages
+const FMDashboardPage    = lazy(() => import("./pages/faculty-manager/FMDashboardPage"));
+const FMAssistantsPage   = lazy(() => import("./pages/faculty-manager/FMAssistantsPage"));
+const FMStudentsPage     = lazy(() => import("./pages/faculty-manager/FMStudentsPage"));
+const FMDepartmentsPage  = lazy(() => import("./pages/faculty-manager/FMDepartmentsPage"));
+
 function PageSkeleton() {
   return (
     <div className="min-h-screen bg-gray-50 p-6 space-y-4">
@@ -48,11 +63,18 @@ function PageSkeleton() {
   );
 }
 
+function roleHome(role: string | undefined): string {
+  if (role === "assistant") return "/assistant";
+  if (role === "super_admin") return "/super-admin";
+  if (role === "faculty_manager") return "/faculty-manager";
+  return "/dashboard";
+}
+
 function HomeRedirect() {
   const { user, isAuthenticated, isLoading } = useAuth();
   if (isLoading) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
+  return <Navigate to={roleHome(user?.role)} replace />;
 }
 
 // Redirects already-authenticated users away from public auth pages
@@ -60,7 +82,7 @@ function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated, isLoading } = useAuth();
   if (isLoading) return null;
   if (isAuthenticated) {
-    return <Navigate to={user?.role === "assistant" ? "/assistant" : "/dashboard"} replace />;
+    return <Navigate to={roleHome(user?.role)} replace />;
   }
   return <>{children}</>;
 }
@@ -110,6 +132,21 @@ export default function App() {
           <Route path="/assistant/posts"             element={<ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute>} />
           <Route path="/assistant/materials"         element={<ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute>} />
           <Route path="/assistant/knowledge"         element={<ProtectedRoute requiredRole="assistant"><KnowledgePage /></ProtectedRoute>} />
+
+          {/* Super Admin */}
+          <Route path="/super-admin"              element={<ProtectedRoute requiredRole="super_admin"><AdminDashboardPage /></ProtectedRoute>} />
+          <Route path="/super-admin/universities" element={<ProtectedRoute requiredRole="super_admin"><AdminUniversitiesPage /></ProtectedRoute>} />
+          <Route path="/super-admin/faculties"    element={<ProtectedRoute requiredRole="super_admin"><AdminFacultiesPage /></ProtectedRoute>} />
+          <Route path="/super-admin/departments"  element={<ProtectedRoute requiredRole="super_admin"><AdminDepartmentsPage /></ProtectedRoute>} />
+          <Route path="/super-admin/assistants"   element={<ProtectedRoute requiredRole="super_admin"><AdminAssistantsPage /></ProtectedRoute>} />
+          <Route path="/super-admin/students"     element={<ProtectedRoute requiredRole="super_admin"><AdminStudentsPage /></ProtectedRoute>} />
+          <Route path="/super-admin/managers"     element={<ProtectedRoute requiredRole="super_admin"><AdminFacultyManagersPage /></ProtectedRoute>} />
+
+          {/* Faculty Manager */}
+          <Route path="/faculty-manager"              element={<ProtectedRoute requiredRole="faculty_manager"><FMDashboardPage /></ProtectedRoute>} />
+          <Route path="/faculty-manager/assistants"   element={<ProtectedRoute requiredRole="faculty_manager"><FMAssistantsPage /></ProtectedRoute>} />
+          <Route path="/faculty-manager/students"     element={<ProtectedRoute requiredRole="faculty_manager"><FMStudentsPage /></ProtectedRoute>} />
+          <Route path="/faculty-manager/departments"  element={<ProtectedRoute requiredRole="faculty_manager"><FMDepartmentsPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
