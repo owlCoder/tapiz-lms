@@ -1,5 +1,7 @@
+import type { UserRole } from "./UserRole";
+
 export interface UserNavBarInfo {
-  role: "student" | "assistant";
+  role: UserRole;
   firstName?: string;
   lastName?: string;
 }

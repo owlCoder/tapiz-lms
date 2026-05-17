@@ -267,8 +267,14 @@ export function DesktopSidebar({
                     {user?.firstName} {user?.lastName}
                   </div>
                   <div className="kicker mt-0.5 text-primary-300">
-                    {user?.role === "assistant" ? "ASISTENT" : "STUDENT"}
+                    {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : "STUDENT"}
                   </div>
+                  {user?.facultyShortName && (
+                    <div className="kicker mt-0.5 text-txt-4">
+                      {user.facultyShortName}
+                      {user.universityShortName ? ` · ${user.universityShortName}` : ""}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-0.5">
@@ -289,6 +295,12 @@ export function DesktopSidebar({
               <div
                 className="grid h-7 w-7 place-items-center bg-primary-300 text-[11px] font-bold text-ink-100"
                 style={{ fontFamily: "var(--font-display)" }}
+                title={[
+                  `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
+                  user?.facultyShortName
+                    ? (user.universityShortName ? `${user.facultyShortName} · ${user.universityShortName}` : user.facultyShortName)
+                    : undefined,
+                ].filter(Boolean).join("\n")}
               >
                 {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
               </div>

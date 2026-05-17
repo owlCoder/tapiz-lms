@@ -1,4 +1,5 @@
 import { UserRole } from "../../types/UserRole";
+import type { PlanType } from "../../features/plan/planConfig";
 
 export interface AuthUser {
   token: string;
@@ -6,4 +7,11 @@ export interface AuthUser {
   firstName: string;
   lastName: string;
   sub?: number;
+  plan?: PlanType;
+  universityId?: number | null;
+  universityShortName?: string | null;
+  facultyId?: number | null;
+  facultyShortName?: string | null;
+  departmentId?: number | null;
+  chairId?: number | null;
 }

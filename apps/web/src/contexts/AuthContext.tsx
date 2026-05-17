@@ -11,6 +11,13 @@ interface JwtClaims {
   firstName: string;
   lastName: string;
   exp: number;
+  plan?: string;
+  universityId?: number | null;
+  universityShortName?: string | null;
+  facultyId?: number | null;
+  facultyShortName?: string | null;
+  departmentId?: number | null;
+  chairId?: number | null;
 }
 
 export interface AuthContextType {
@@ -46,7 +53,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = (token: string, role: string, firstName: string, lastName: string) => {
     const decoded = jwtDecode<JwtClaims>(token);
-    const authUser: AuthUser = { token, role: role as UserRole, firstName, lastName, sub: decoded.sub };
+    const authUser: AuthUser = {
+      token,
+      role: role as UserRole,
+      firstName,
+      lastName,
+      sub: decoded.sub,
+      plan: (decoded.plan as AuthUser["plan"]) ?? "pro",
+      universityId: decoded.universityId ?? null,
+      universityShortName: decoded.universityShortName ?? null,
+      facultyId: decoded.facultyId ?? null,
+      facultyShortName: decoded.facultyShortName ?? null,
+      departmentId: decoded.departmentId ?? null,
+      chairId: decoded.chairId ?? null,
+    };
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(authUser));
     setUser(authUser);
