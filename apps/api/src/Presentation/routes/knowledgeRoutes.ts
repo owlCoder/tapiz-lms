@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
 import type { IQuizService } from "../../Domain/services/facades/IQuizService";
@@ -34,7 +35,7 @@ export function createKnowledgeRouter(
   });
 
   // POST /knowledge/banks/subject/:subjectId
-  r.post("/banks/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
+  r.post("/banks/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 
@@ -141,7 +142,7 @@ export function createKnowledgeRouter(
   });
 
   // POST /knowledge/quizzes/subject/:subjectId
-  r.post("/quizzes/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
+  r.post("/quizzes/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 
@@ -264,7 +265,7 @@ export function createKnowledgeRouter(
   });
 
   // POST /knowledge/practical/subject/:subjectId
-  r.post("/practical/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
+  r.post("/practical/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("practical_activities"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 

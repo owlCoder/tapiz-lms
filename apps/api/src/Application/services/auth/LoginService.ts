@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Err, Ok } from "../../../shared/result";
@@ -7,6 +7,11 @@ import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAs
 import { ILoginService } from "../../../Domain/services/auth/ILoginService";
 import { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
+import type { PlanService } from "../plan/PlanService";
+import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
+import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+import type { Assistant } from "../../../Domain/models/Assistant";
+import type { PlanType } from "../../../Domain/types";
 
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 
@@ -16,7 +21,40 @@ export class LoginService implements ILoginService {
     private readonly assistantRepo: IAssistantRepository,
     private readonly twoFactorService: ITwoFactorService,
     private readonly tokenService: ITokenService,
+    private readonly planService?: PlanService,
+    private readonly universityRepo?: UniversityRepository,
+    private readonly facultyRepo?: FacultyRepository,
   ) {}
+
+  private async buildAssistantToken(assistant: Assistant): Promise<string> {
+    const effectivePlan: PlanType = this.planService
+      ? await this.planService.resolveEffectivePlan(assistant)
+      : (assistant.plan ?? "pro");
+
+    let univShortName: string | null = null;
+    if (assistant.universityId && this.universityRepo) {
+      const r = await this.universityRepo.findById(assistant.universityId);
+      if (r.ok) univShortName = r.value?.shortName ?? null;
+    }
+    let facShortName: string | null = null;
+    if (assistant.facultyId && this.facultyRepo) {
+      const r = await this.facultyRepo.findById(assistant.facultyId);
+      if (r.ok) facShortName = r.value?.shortName ?? null;
+    }
+
+    return this.tokenService.generateToken(
+      assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName,
+      effectivePlan,
+      {
+        universityId: assistant.universityId,
+        universityShortName: univShortName,
+        facultyId: assistant.facultyId,
+        facultyShortName: facShortName,
+        departmentId: assistant.departmentId,
+        chairId: assistant.chairId,
+      },
+    );
+  }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
     const [assistantResult, studentResult] = await Promise.all([
@@ -33,21 +71,16 @@ export class LoginService implements ILoginService {
 
       if (assistant.twoFactorEnabled) {
         const method = (assistant.twoFactorMethod as "email" | "totp") ?? "email";
-
-        // Only send email OTP when method is "email".
-        // For TOTP, the code comes from the authenticator app — nothing to send.
         if (method === "email") {
           await this.twoFactorService.sendCode(email, { id: assistant.id, role: "assistant" });
         } else {
-          // Store identity in Valkey so verify2FA can resolve it without re-querying DB
           await this.twoFactorService.storeIdentity(email, { id: assistant.id, role: "assistant" });
         }
-
         return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
       }
 
       await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-      const token = this.tokenService.generateToken(assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName);
+      const token = await this.buildAssistantToken(assistant);
       return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
     }
 
@@ -62,13 +95,11 @@ export class LoginService implements ILoginService {
 
     if (student.twoFactorEnabled) {
       const method = (student.twoFactorMethod as "email" | "totp") ?? "email";
-
       if (method === "email") {
         await this.twoFactorService.sendCode(email, { id: student.id, role: "student" });
       } else {
         await this.twoFactorService.storeIdentity(email, { id: student.id, role: "student" });
       }
-
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
     }
 
@@ -88,7 +119,7 @@ export class LoginService implements ILoginService {
       const assistant = result.value;
       if (!assistant || !assistant.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
       await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-      const token = this.tokenService.generateToken(assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName);
+      const token = await this.buildAssistantToken(assistant);
       return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
     }
 
@@ -110,7 +141,7 @@ export class LoginService implements ILoginService {
       if (!result.ok) return result;
       const assistant = result.value;
       if (!assistant || !assistant.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = this.tokenService.generateToken(assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName);
+      const token = await this.buildAssistantToken(assistant);
       return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
     }
     const result = await this.studentRepo.findByIdFull(userId);

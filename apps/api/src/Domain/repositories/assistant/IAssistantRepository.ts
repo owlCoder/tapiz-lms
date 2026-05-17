@@ -12,4 +12,5 @@ export interface IAssistantRepository {
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
   deactivate(id: number): Promise<Result<void>>;
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
+  updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>>;
 }

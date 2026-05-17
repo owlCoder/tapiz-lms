@@ -95,6 +95,15 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
+  async updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
+    try {
+      await this.db.update(assistants).set(data).where(eq(assistants.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju institucionalne veze", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
     try {
       const rows = await this.db

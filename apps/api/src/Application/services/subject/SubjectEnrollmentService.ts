@@ -58,15 +58,30 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   async getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> {
     const studentResult = await this.studentRepo.findById(studentId);
     if (!studentResult.ok) return studentResult;
-    return this.subjectEnrollmentRepo.findBrowsableSubjects(studentId, studentResult.value.smer);
+    const student = studentResult.value;
+    return this.subjectEnrollmentRepo.findBrowsableSubjects(studentId, student.smer, student.facultyId ?? undefined);
   }
 
   async selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [studentResult, subjectResult] = await Promise.all([
+      this.studentRepo.findById(studentId),
+      this.subjectBaseRepo.findById(subjectId),
+    ]);
+    if (!studentResult.ok) return studentResult;
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!subjectResult.value.isActive) return Err("Predmet nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
     if (!subjectResult.value.allowSelfEnrollment) return Err("Samostalni upis nije dozvoljen za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    const student = studentResult.value;
+    const subject = subjectResult.value;
+    if (student.facultyId != null) {
+      const subjectAssistantFacultyId = (subject.assistant as any)?.facultyId ?? null;
+      if (subjectAssistantFacultyId != null && subjectAssistantFacultyId !== student.facultyId) {
+        return Err("Ne možete se upisati na predmete drugog fakulteta", StatusByCode[ErrorCode.FORBIDDEN]);
+      }
+    }
+
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
     addEnrolledStudent(studentId, subjectId).catch(() => {});

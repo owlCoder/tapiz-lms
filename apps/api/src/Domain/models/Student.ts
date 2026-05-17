@@ -17,6 +17,8 @@ export class Student {
   totpSecret!: string | null;
   totpRecoveryCodes!: string | null;
   createdAt!: Date;
+  universityId!: number | null;
+  facultyId!: number | null;
   attendances?: Attendance[];
   studentSubjects?: StudentSubject[];
 }

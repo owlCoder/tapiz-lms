@@ -116,6 +116,18 @@ export { ReportBaseService }            from "../../Application/services/report/
 export { SessionBaseService as SessionService } from "../../Application/services/session/SessionBaseService";
 export { ScoresheetVersionBaseService } from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
 
+// ── Infrastructure: institution repositories ─────────────────────────────────
+export { UniversityRepository }               from "../repositories/institution/UniversityRepository";
+export { FacultyRepository }                  from "../repositories/institution/FacultyRepository";
+export { DepartmentRepository }               from "../repositories/institution/DepartmentRepository";
+export { ChairRepository }                    from "../repositories/institution/ChairRepository";
+
+// ── Application: institution ──────────────────────────────────────────────────
+export { InstitutionService }                 from "../../Application/services/institution/InstitutionService";
+
+// ── Application: plan ─────────────────────────────────────────────────────────
+export { PlanService }                        from "../../Application/services/plan/PlanService";
+
 // ── Presentation: router factories ───────────────────────────────────────────
 export { createAuthRouter }             from "../../Presentation/routes/authRoutes";
 export { createAttendanceRouter }       from "../../Presentation/routes/attendanceRoutes";
@@ -133,3 +145,4 @@ export { createMaintenanceRouter }      from "../../Presentation/routes/maintena
 export { createPostRouter }             from "../../Presentation/routes/postRoutes";
 export { createMaterialRouter }         from "../../Presentation/routes/materialRoutes";
 export { createKnowledgeRouter }        from "../../Presentation/routes/knowledgeRoutes";
+export { createInstitutionRouter }      from "../../Presentation/routes/institutionRoutes";

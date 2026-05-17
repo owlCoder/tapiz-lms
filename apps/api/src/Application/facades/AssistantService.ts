@@ -14,4 +14,8 @@ export class AssistantServiceFacade implements IAssistantService {
   async getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
     return this.baseService.getProfile(id);
   }
+
+  async updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
+    return this.baseService.updateInstitution(id, data);
+  }
 }

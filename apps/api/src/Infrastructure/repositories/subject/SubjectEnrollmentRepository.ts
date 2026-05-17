@@ -1,6 +1,6 @@
 ﻿import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { subjects, students, studentSubjects } from "../../db/schema";
+import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
@@ -105,10 +105,30 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
     }
   }
 
-  async findBrowsableSubjects(studentId: number, studentSmer: string): Promise<Result<Subject[]>> {
+  async findBrowsableSubjects(studentId: number, studentSmer: string, facultyId?: number): Promise<Result<Subject[]>> {
     try {
       const enrolled = this.db.select({ id: studentSubjects.subject_id }).from(studentSubjects)
         .where(eq(studentSubjects.student_id, studentId));
+
+      if (facultyId != null) {
+        // Filter po asistentima koji su vezani za isti fakultet
+        const facultyAssistants = this.db
+          .select({ id: assistants.id })
+          .from(assistants)
+          .where(eq(assistants.facultyId, facultyId));
+
+        const rows = await this.db.select().from(subjects)
+          .where(and(
+            eq(subjects.isActive, true),
+            eq(subjects.allowSelfEnrollment, true),
+            not(inArray(subjects.id, enrolled)),
+            inArray(subjects.assistant_id, facultyAssistants),
+          ))
+          .orderBy(asc(subjects.name));
+        return Ok(rows.map(r => Object.assign(new Subject(), r)));
+      }
+
+      // Staro ponašanje za studente bez fakulteta
       const rows = await this.db.select().from(subjects)
         .where(and(
           eq(subjects.isActive, true),

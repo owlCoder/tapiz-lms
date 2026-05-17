@@ -1,11 +1,49 @@
-export type UserRole = "student" | "assistant";
+export type UserRole = "student" | "assistant" | "faculty_manager" | "super_admin";
+
+export type PlanType = "starter" | "pro" | "institution";
+
+export interface PlanLimits {
+  maxSubjects: number;
+  features: string[];
+}
+
+export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
+  starter: {
+    maxSubjects: 2,
+    features: ["qr_attendance", "score_sheets", "pdf_export", "two_fa"],
+  },
+  pro: {
+    maxSubjects: Infinity,
+    features: [
+      "qr_attendance", "score_sheets", "pdf_export", "two_fa",
+      "analytics", "quizzes", "practical_activities", "forms",
+      "absence_reports", "csv_export", "notifications", "posts", "materials",
+    ],
+  },
+  institution: {
+    maxSubjects: Infinity,
+    features: ["*"],
+  },
+};
+
+export type FeatureKey =
+  | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
+  | "analytics" | "quizzes" | "practical_activities" | "forms"
+  | "absence_reports" | "csv_export" | "notifications" | "posts" | "materials";
 
 export interface JwtPayload {
   sub: number;
   email: string;
   role: UserRole;
+  plan: PlanType;
   firstName: string;
   lastName: string;
+  universityId: number | null;
+  universityShortName: string | null;
+  facultyId: number | null;
+  facultyShortName: string | null;
+  departmentId: number | null;
+  chairId: number | null;
   iat?: number;
   exp?: number;
 }

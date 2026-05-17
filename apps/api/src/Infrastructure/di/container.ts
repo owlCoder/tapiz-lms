@@ -20,11 +20,21 @@ export interface AppRouters {
   health: Hono;
   maintenance: Hono;
   knowledge: Hono;
+  institution: Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
   // ── Infrastructure: external adapters ───────────────────────────────────────
   const emailService = new di.HttpEmailService();
+
+  // ── Infrastructure: institution repositories (must be first — used by auth) ─────
+  const universityRepo     = new di.UniversityRepository(db);
+  const facultyRepo        = new di.FacultyRepository(db);
+  const departmentRepo     = new di.DepartmentRepository(db);
+  const chairRepo          = new di.ChairRepository(db);
+
+  // ── Application: plan (must be before auth) ──────────────────────────────────
+  const planService = new di.PlanService(universityRepo, facultyRepo);
 
   // ── Infrastructure: repositories ────────────────────────────────────────────
   const assistantRepo         = new di.AssistantRepository(db);
@@ -57,7 +67,7 @@ export function buildContainer(db: Db): AppRouters {
   const twoFactorService        = new di.TwoFactorService(studentRepo, assistantRepo, emailService);
   const studentAccountService   = new di.StudentAccountService(studentRepo, emailService);
   const assistantAccountService = new di.AssistantAccountService(assistantRepo, emailService);
-  const loginService            = new di.LoginService(studentRepo, assistantRepo, twoFactorService, tokenService);
+  const loginService            = new di.LoginService(studentRepo, assistantRepo, twoFactorService, tokenService, planService, universityRepo, facultyRepo);
   const seedService             = new di.AssistantSeedService(assistantRepo);
   const authService = new di.AuthServiceFacade(
     studentAccountService, assistantAccountService,
@@ -142,6 +152,9 @@ export function buildContainer(db: Db): AppRouters {
   const materialAttachSvc      = new di.MaterialAttachmentService(materialRepo, materialAttachmentRepo, fileStorageService);
   const materialService        = new di.MaterialServiceFacade(materialBaseService, materialAttachSvc);
 
+  // ── Application: institution ─────────────────────────────────────────────────
+  const institutionService = new di.InstitutionService(universityRepo, facultyRepo, departmentRepo, chairRepo);
+
   // ── Application: other ──────────────────────────────────────────────────────
   const reportService       = new di.ReportBaseService(subjectAssistantRepo, attendanceQueryRepo);
   const sheetVersionService = new di.ScoresheetVersionBaseService(sheetVersionRepo);
@@ -166,5 +179,6 @@ export function buildContainer(db: Db): AppRouters {
     health:         di.createHealthRouter(),
     maintenance:    di.createMaintenanceRouter(maintenanceService),
     knowledge:      di.createKnowledgeRouter(quizService, practicalService),
+    institution:    di.createInstitutionRouter(institutionService),
   };
 }

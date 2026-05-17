@@ -1,0 +1,120 @@
+import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
+import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
+import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
+import type { University } from "../../../Domain/models/University";
+import type { Faculty } from "../../../Domain/models/Faculty";
+import type { Department } from "../../../Domain/models/Department";
+import type { Chair } from "../../../Domain/models/Chair";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+
+export class InstitutionService {
+  constructor(
+    private readonly universityRepo: UniversityRepository,
+    private readonly facultyRepo: FacultyRepository,
+    private readonly departmentRepo: DepartmentRepository,
+    private readonly chairRepo: ChairRepository,
+  ) {}
+
+  // ── Universities ────────────────────────────────────────────────────────────
+
+  async getAllUniversities(): Promise<Result<University[]>> {
+    return this.universityRepo.findAll();
+  }
+
+  async getUniversityById(id: number): Promise<Result<University | null>> {
+    return this.universityRepo.findById(id);
+  }
+
+  async createUniversity(data: Omit<University, "id" | "createdAt">): Promise<Result<University>> {
+    return this.universityRepo.create(data);
+  }
+
+  async updateUniversity(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
+    return this.universityRepo.update(id, data);
+  }
+
+  async deleteUniversity(id: number): Promise<Result<void>> {
+    return this.universityRepo.delete(id);
+  }
+
+  async setUniversityLicense(id: number, plan: University["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<University>> {
+    return this.universityRepo.update(id, {
+      plan,
+      licenseActive,
+      licenseExpiresAt,
+      licenseUpdatedAt: new Date(),
+    });
+  }
+
+  // ── Faculties ───────────────────────────────────────────────────────────────
+
+  async getFacultiesByUniversity(universityId: number): Promise<Result<Faculty[]>> {
+    return this.facultyRepo.findByUniversity(universityId);
+  }
+
+  async getFacultyById(id: number): Promise<Result<Faculty | null>> {
+    return this.facultyRepo.findById(id);
+  }
+
+  async createFaculty(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>> {
+    const univResult = await this.universityRepo.findById(data.universityId);
+    if (!univResult.ok) return univResult;
+    if (!univResult.value) return Err("Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    return this.facultyRepo.create(data);
+  }
+
+  async updateFaculty(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
+    return this.facultyRepo.update(id, data);
+  }
+
+  async deleteFaculty(id: number): Promise<Result<void>> {
+    return this.facultyRepo.delete(id);
+  }
+
+  async setFacultyLicense(id: number, plan: Faculty["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<Faculty>> {
+    return this.facultyRepo.update(id, {
+      plan,
+      licenseActive,
+      licenseExpiresAt,
+      licenseUpdatedAt: new Date(),
+    });
+  }
+
+  // ── Departments ─────────────────────────────────────────────────────────────
+
+  async getDepartmentsByFaculty(facultyId: number): Promise<Result<Department[]>> {
+    return this.departmentRepo.findByFaculty(facultyId);
+  }
+
+  async createDepartment(data: Omit<Department, "id" | "createdAt">): Promise<Result<Department>> {
+    return this.departmentRepo.create(data);
+  }
+
+  async updateDepartment(id: number, data: Partial<Omit<Department, "id" | "createdAt">>): Promise<Result<Department>> {
+    return this.departmentRepo.update(id, data);
+  }
+
+  async deleteDepartment(id: number): Promise<Result<void>> {
+    return this.departmentRepo.delete(id);
+  }
+
+  // ── Chairs ──────────────────────────────────────────────────────────────────
+
+  async getChairsByDepartment(departmentId: number): Promise<Result<Chair[]>> {
+    return this.chairRepo.findByDepartment(departmentId);
+  }
+
+  async createChair(data: Omit<Chair, "id" | "createdAt">): Promise<Result<Chair>> {
+    return this.chairRepo.create(data);
+  }
+
+  async updateChair(id: number, data: Partial<Omit<Chair, "id" | "createdAt">>): Promise<Result<Chair>> {
+    return this.chairRepo.update(id, data);
+  }
+
+  async deleteChair(id: number): Promise<Result<void>> {
+    return this.chairRepo.delete(id);
+  }
+}

@@ -15,8 +15,36 @@ export class TokenService implements ITokenService {
     private readonly assistantRepo: IAssistantRepository,
   ) {}
 
-  generateToken(userId: number, email: string, role: "assistant" | "student", firstName: string, lastName: string): string {
-    const payload = { sub: userId, email, role, firstName, lastName };
+  generateToken(
+    userId: number,
+    email: string,
+    role: "assistant" | "student",
+    firstName: string,
+    lastName: string,
+    plan: import("../../../../Domain/types").PlanType = "pro",
+    institutionalContext?: {
+      universityId: number | null;
+      universityShortName: string | null;
+      facultyId: number | null;
+      facultyShortName: string | null;
+      departmentId: number | null;
+      chairId: number | null;
+    },
+  ): string {
+    const payload = {
+      sub: userId,
+      email,
+      role,
+      firstName,
+      lastName,
+      plan,
+      universityId: institutionalContext?.universityId ?? null,
+      universityShortName: institutionalContext?.universityShortName ?? null,
+      facultyId: institutionalContext?.facultyId ?? null,
+      facultyShortName: institutionalContext?.facultyShortName ?? null,
+      departmentId: institutionalContext?.departmentId ?? null,
+      chairId: institutionalContext?.chairId ?? null,
+    };
     return jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
   }
 

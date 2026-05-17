@@ -87,6 +87,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         id: students.id, smer: students.smer, indexNumber: students.indexNumber,
         enrollmentYear: students.enrollmentYear, lastName: students.lastName,
         firstName: students.firstName, email: students.email, grupa: students.grupa,
+        universityId: students.universityId, facultyId: students.facultyId,
       }).from(students).where(eq(students.id, id)).limit(1);
       if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok(rowToStudent(rows[0] as any));
