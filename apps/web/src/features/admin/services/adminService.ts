@@ -9,7 +9,7 @@ export const adminService = {
   getUniversity: (id: number) => apiClient.get(`${BASE}/universities/${id}`),
   createUniversity: (data: { name: string; shortName: string; city?: string | null }) =>
     apiClient.post(`${BASE}/universities`, data),
-  updateUniversity: (id: number, data: { name?: string; shortName?: string; city?: string | null }) =>
+  updateUniversity: (id: number, data: { name?: string; shortName?: string; city?: string | null; plan?: string; licenseActive?: boolean; licenseExpiresAt?: string | null }) =>
     apiClient.patch(`${BASE}/universities/${id}`, data),
   deleteUniversity: (id: number) => apiClient.delete(`${BASE}/universities/${id}`),
   getFaculties: (universityId: number) => apiClient.get(`${BASE}/faculties?universityId=${universityId}`),
@@ -18,20 +18,32 @@ export const adminService = {
   getDepartmentsByFaculty: (facId: number) => apiClient.get(`${INST}/admin/faculties/${facId}/departments`),
   createDepartment: (data: { facultyId: number; name: string; shortName?: string }) =>
     apiClient.post(`${INST}/admin/departments`, data),
-  deleteDepartment: (id: number) => apiClient.delete(`${INST}/admin/departments/${id}`),
+  updateDepartment: (id: number, data: { name: string; shortName?: string }) =>
+    apiClient.patch(`${INST}/admin/departments/${id}`, data),
+  archiveDepartment: (id: number, isActive: boolean) =>
+    apiClient.patch(`${INST}/admin/departments/${id}/archive`, { isActive }),
   getChairsByDepartment: (deptId: number) => apiClient.get(`${INST}/admin/departments/${deptId}/chairs`),
   createChair: (data: { departmentId: number; name: string; shortName?: string }) =>
     apiClient.post(`${INST}/admin/chairs`, data),
-  deleteChair: (id: number) => apiClient.delete(`${INST}/admin/chairs/${id}`),
+  updateChair: (id: number, data: { name: string; shortName?: string }) =>
+    apiClient.patch(`${INST}/admin/chairs/${id}`, data),
+  archiveChair: (id: number, isActive: boolean) =>
+    apiClient.patch(`${INST}/admin/chairs/${id}/archive`, { isActive }),
 
   // Faculty CRUD
   createFaculty: (data: object) => apiClient.post(`${INST}/admin/faculties`, data),
+  updateFaculty: (id: number, data: { name: string; shortName: string }) =>
+    apiClient.patch(`${INST}/admin/faculties/${id}`, data),
   deleteFaculty: (id: number) => apiClient.delete(`${INST}/admin/faculties/${id}`),
   setFacultyLicense: (id: number, data: object) => apiClient.patch(`${INST}/admin/faculties/${id}/license`, data),
 
   // ── Assistants ────────────────────────────────────────────────────────────
-  getAssistants: (page = 1, limit = 25, search = "") =>
-    apiClient.get(`${BASE}/assistants?page=${page}&limit=${limit}&search=${encodeURIComponent(search)}`),
+  getAssistants: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null) => {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit), search });
+    if (universityId) params.set("universityId", String(universityId));
+    if (facultyId) params.set("facultyId", String(facultyId));
+    return apiClient.get(`${BASE}/assistants?${params}`);
+  },
   getAssistant: (id: number) => apiClient.get(`${BASE}/assistants/${id}`),
   updateAssistantPlan: (id: number, plan: string, planExpiresAt?: string | null) =>
     apiClient.patch(`${BASE}/assistants/${id}/plan`, { plan, planExpiresAt }),
@@ -41,8 +53,13 @@ export const adminService = {
     apiClient.patch(`${BASE}/assistants/${id}/activate`, { isActive }),
 
   // ── Students ──────────────────────────────────────────────────────────────
-  getStudents: (page = 1, limit = 25, search = "") =>
-    apiClient.get(`${BASE}/students?page=${page}&limit=${limit}&search=${encodeURIComponent(search)}`),
+  getStudents: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null, departmentId?: number | null) => {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit), search });
+    if (universityId) params.set("universityId", String(universityId));
+    if (facultyId) params.set("facultyId", String(facultyId));
+    if (departmentId) params.set("departmentId", String(departmentId));
+    return apiClient.get(`${BASE}/students?${params}`);
+  },
   activateStudent: (id: number, isActive: boolean) =>
     apiClient.patch(`${BASE}/students/${id}/activate`, { isActive }),
   updateStudentFaculty: (id: number, universityId: number | null, facultyId: number | null) =>

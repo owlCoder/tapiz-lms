@@ -30,7 +30,7 @@ export const SUPER_ADMIN_NAV: NavEntry[] = [
   { kind: "item", item: { label: "Fakulteti",    to: "/super-admin/faculties",    icon: Icons.book } },
   { kind: "item", item: { label: "Departmani",   to: "/super-admin/departments",  icon: Icons.table } },
   { kind: "item", item: { label: "Asistenti",    to: "/super-admin/assistants",   icon: Icons.users } },
-  { kind: "item", item: { label: "Studenti",     to: "/super-admin/students",     icon: Icons.activity } },
+  { kind: "item", item: { label: "Studenti",     to: "/super-admin/students",     icon: Icons.checkSquare } },
   { kind: "item", item: { label: "Menadžeri",    to: "/super-admin/managers",     icon: Icons.clipboard } },
 ];
 
