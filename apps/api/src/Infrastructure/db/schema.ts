@@ -206,17 +206,30 @@ export const formResponses = pgTable("form_responses", {
   ip: varchar("ip", { length: 45 }),
 });
 
-// ── Notifications ─────────────────────────────────────────────────────────────────
+// ── Notifications (broadcast model) ───────────────────────────────────────────────
+// One row per send action; recipients are tracked separately in notification_reads.
 export const notifications = pgTable("notifications", {
   id: serial("id").primaryKey(),
-  student_id: integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
   subject_id: integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").references(() => assistants.id, { onDelete: "set null" }),
   type: varchar("type", { length: 50 }).notNull().default("ABSENCE_WARNING"),
   message: text("message").notNull(),
-  isRead: boolean("isRead").notNull().default(false),
+  // null = broadcast to all enrolled; non-null = targeted to one student
+  target_student_id: integer("target_student_id").references(() => students.id, { onDelete: "cascade" }),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  index("idx_notifications_student_read").on(t.student_id, t.isRead, t.createdAt),
+  index("idx_notif_subject").on(t.subject_id, t.createdAt),
+]);
+
+// Tracks which students have read which broadcast notifications.
+// A student is a "recipient" (enrolled or targeted). Absence of a row = unread.
+export const notificationReads = pgTable("notification_reads", {
+  notification_id: integer("notification_id").notNull().references(() => notifications.id, { onDelete: "cascade" }),
+  student_id: integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+  readAt: timestamp("readAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("uq_notif_read").on(t.notification_id, t.student_id),
+  index("idx_notif_read_student").on(t.student_id),
 ]);
 
 // ── SheetVersions ──────────────────────────────────────────────────────────────────
@@ -553,6 +566,7 @@ export type FormRow = typeof forms.$inferSelect;
 export type FormQuestionRow = typeof formQuestions.$inferSelect;
 export type FormResponseRow = typeof formResponses.$inferSelect;
 export type NotificationRow = typeof notifications.$inferSelect;
+export type NotificationReadRow = typeof notificationReads.$inferSelect;
 export type SheetVersionRow     = typeof sheetVersions.$inferSelect;
 export type PostRow             = typeof posts.$inferSelect;
 export type PostAttachmentRow   = typeof postAttachments.$inferSelect;

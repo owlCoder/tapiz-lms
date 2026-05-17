@@ -111,3 +111,42 @@ CREATE TABLE IF NOT EXISTS faculty_managers (
   is_active BOOLEAN DEFAULT TRUE,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- ══════════════════════════════════════════════════════════════
+-- ETAPA 8 — Notifications refactor: broadcast model
+-- Zamenjuje fan-out (N kopija) jednim zapisom + tabela čitanja
+-- ══════════════════════════════════════════════════════════════
+
+-- Migrate existing data before dropping columns
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_name='notifications' AND column_name='student_id'
+  ) THEN
+    ALTER TABLE notifications
+      ADD COLUMN IF NOT EXISTS assistant_id INTEGER REFERENCES assistants(id) ON DELETE SET NULL,
+      ADD COLUMN IF NOT EXISTS target_student_id INTEGER REFERENCES students(id) ON DELETE CASCADE;
+
+    UPDATE notifications SET target_student_id = student_id WHERE target_student_id IS NULL;
+
+    ALTER TABLE notifications DROP COLUMN IF EXISTS student_id;
+    ALTER TABLE notifications DROP COLUMN IF EXISTS "isRead";
+  END IF;
+END $$;
+
+ALTER TABLE notifications
+  ADD COLUMN IF NOT EXISTS assistant_id INTEGER REFERENCES assistants(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS target_student_id INTEGER REFERENCES students(id) ON DELETE CASCADE;
+
+ALTER TABLE notifications DROP COLUMN IF EXISTS "isRead";
+
+CREATE TABLE IF NOT EXISTS notification_reads (
+  notification_id INTEGER NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+  student_id      INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  "readAt"        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (notification_id, student_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_notif_read_student ON notification_reads (student_id);
+CREATE INDEX IF NOT EXISTS idx_notif_subject ON notifications (subject_id, "createdAt" DESC);

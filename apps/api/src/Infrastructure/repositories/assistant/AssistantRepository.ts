@@ -1,4 +1,5 @@
-﻿import { eq, asc } from "drizzle-orm";
+﻿import { eq, asc, ilike, or, sql } from "drizzle-orm";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
@@ -92,6 +93,44 @@ export class AssistantRepository implements IAssistantRepository {
       return Ok(undefined);
     } catch {
       return Err("Greška pri deaktivaciji asistenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllPaged(query: PageQuery, search?: string): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>> {
+    try {
+      const searchFilter = search
+        ? or(
+            ilike(assistants.firstName, `%${search}%`),
+            ilike(assistants.lastName, `%${search}%`),
+            ilike(assistants.email, `%${search}%`),
+          )
+        : undefined;
+
+      const [{ total }] = await this.db
+        .select({ total: sql<number>`count(*)::int` })
+        .from(assistants)
+        .where(searchFilter);
+
+      const rows = await this.db
+        .select({
+          id: assistants.id,
+          firstName: assistants.firstName,
+          lastName: assistants.lastName,
+          email: assistants.email,
+          isActive: assistants.isActive,
+          plan: assistants.plan,
+          facultyId: assistants.facultyId,
+          universityId: assistants.universityId,
+        })
+        .from(assistants)
+        .where(searchFilter)
+        .orderBy(asc(assistants.lastName))
+        .limit(query.limit)
+        .offset((query.page - 1) * query.limit);
+
+      return Ok({ data: rows as any[], total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
+    } catch {
+      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

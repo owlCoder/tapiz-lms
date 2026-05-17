@@ -10,6 +10,7 @@ import type { ChairRepository } from "../../../Infrastructure/repositories/insti
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
+import { PageQuery } from "../../../shared/pagination";
 
 export class AdminService {
   constructor(
@@ -67,6 +68,10 @@ export class AdminService {
 
   // ── Assistants ──────────────────────────────────────────────────────────────
 
+  async getAllAssistantsPaged(query: PageQuery, search?: string) {
+    return this.assistantRepo.findAllPaged(query, search);
+  }
+
   async getAssistantById(id: number) {
     return this.assistantRepo.findById(id);
   }
@@ -105,6 +110,10 @@ export class AdminService {
   }
 
   // ── Students ────────────────────────────────────────────────────────────────
+
+  async getAllStudentsPaged(query: PageQuery, search?: string) {
+    return this.studentRepo.findAllPaged(query, search);
+  }
 
   async activateStudent(id: number, isActive: boolean): Promise<Result<void>> {
     return this.studentRepo.setActive(id, isActive);

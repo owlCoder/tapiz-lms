@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import { intParam, parsePageQuery } from "../middleware/params";
 import type { AdminService } from "../../Application/services/admin/AdminService";
 import type { InstitutionService } from "../../Application/services/institution/InstitutionService";
 
@@ -68,6 +68,14 @@ export function createAdminRouter(adminService: AdminService, institutionService
 
   // ── Assistants ──────────────────────────────────────────────────────────────
 
+  r.get("/assistants", async (c) => {
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const search = c.req.query("search");
+    const result = await adminService.getAllAssistantsPaged(query, search);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.get("/assistants/:id", async (c) => {
     const id = intParam(c.req.param("id"));
     const result = await adminService.getAssistantById(id);
@@ -109,6 +117,14 @@ export function createAdminRouter(adminService: AdminService, institutionService
   });
 
   // ── Students ────────────────────────────────────────────────────────────────
+
+  r.get("/students", async (c) => {
+    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
+    const search = c.req.query("search");
+    const result = await adminService.getAllStudentsPaged(query, search);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
 
   r.patch("/students/:id/activate", async (c) => {
     const id = intParam(c.req.param("id"));
