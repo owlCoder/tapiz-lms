@@ -5,6 +5,7 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
+import type { SuperAdminRepository } from "../../../../Infrastructure/repositories/SuperAdminRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
@@ -36,6 +37,7 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
+    private readonly superAdminRepo?: SuperAdminRepository,
   ) {}
 
   // ── Email OTP send ────────────────────────────────────────────────────────
@@ -121,6 +123,12 @@ export class TwoFactorService implements ITwoFactorService {
       if (!r.ok || !r.value) return "no_secret";
       totpSecret = r.value.totpSecret;
       totpRecoveryCodes = r.value.totpRecoveryCodes;
+    } else if (identity.role === "super_admin" as string) {
+      if (!this.superAdminRepo) return "no_secret";
+      const r = await this.superAdminRepo.findById(identity.id);
+      if (!r.ok || !r.value) return "no_secret";
+      totpSecret = r.value.totpSecret ?? null;
+      totpRecoveryCodes = r.value.totpRecoveryCodes ?? null;
     } else {
       const r = await this.studentRepo.findByIdFull(identity.id);
       if (!r.ok || !r.value) return "no_secret";
@@ -151,6 +159,8 @@ export class TwoFactorService implements ITwoFactorService {
               r.value.totpRecoveryCodes = JSON.stringify(hashed);
               await this.assistantRepo.update(r.value).catch(() => {});
             }
+          } else if (identity.role === "super_admin" as string && this.superAdminRepo) {
+            await this.superAdminRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
           } else {
             const r = await this.studentRepo.findByIdFull(identity.id);
             if (r.ok && r.value) {
@@ -168,6 +178,16 @@ export class TwoFactorService implements ITwoFactorService {
 
   // Fallback when Valkey entry is gone (expired TTL) — look up user by email
   private async _verifyTotpOrRecoveryFromDB(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
+    // Check super_admin first
+    if (this.superAdminRepo) {
+      const saResult = await this.superAdminRepo.findByEmail(email).catch(() => null);
+      if (saResult?.ok && saResult.value) {
+        const sa = saResult.value;
+        const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as any }, code);
+        if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as any });
+      }
+    }
+
     const [aResult, sResult] = await Promise.all([
       this.assistantRepo.findByEmail(email).catch(() => null),
       this.studentRepo.findByEmail(email).catch(() => null),
@@ -238,6 +258,34 @@ export class TwoFactorService implements ITwoFactorService {
       JSON.stringify({ secret: base32, plainCodes }),
     );
     return Ok({ otpauthUrl, secret: base32, recoveryCodes: plainCodes });
+  }
+
+  async initAdminTotpSetup(userId: number, email: string): Promise<Result<TotpSetupResult>> {
+    const { otpauthUrl, base32 } = await generateTOTPSetup(email, "Tapiz");
+    const plainCodes = Array.from({ length: RECOVERY_CODE_COUNT }, () =>
+      crypto.randomBytes(5).toString("hex").toUpperCase()
+    );
+    await getValkeyClient().setex(
+      `totp-setup:super_admin:${userId}`,
+      TOTP_SETUP_TTL,
+      JSON.stringify({ secret: base32, plainCodes }),
+    );
+    return Ok({ otpauthUrl, secret: base32, recoveryCodes: plainCodes });
+  }
+
+  async confirmAdminTotpSetup(userId: number, totpCode: string): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>> {
+    const raw = await getValkeyClient().get(`totp-setup:super_admin:${userId}`);
+    if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+    const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
+    const totp = await getTOTP(secret);
+    const delta = totp.validate({ token: totpCode, window: 1 });
+    if (delta === null)
+      return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+    const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
+    await getValkeyClient().del(`totp-setup:super_admin:${userId}`);
+    return Ok({ hashedCodes, secret, plainCodes });
   }
 
   async confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>> {

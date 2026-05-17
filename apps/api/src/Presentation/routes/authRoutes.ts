@@ -1,10 +1,17 @@
 import { Hono } from "hono";
 import type { IAuthService } from "../../Domain/services/facades/IAuthService";
 import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import jwt from "jsonwebtoken";
+import type { SuperAdminRepository } from "../../Infrastructure/repositories/SuperAdminRepository";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyPayload = any;
 
-export function createAuthRouter(authService: IAuthService): Hono {
+const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
+
+export function createAuthRouter(authService: IAuthService, superAdminRepo?: SuperAdminRepository, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -164,6 +171,59 @@ export function createAuthRouter(authService: IAuthService): Hono {
     const result = await svc.confirmPasswordReset(token, newPassword);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno resetovana" });
+  });
+
+  // Admin TOTP setup — uses tempToken from login (requiresTotpSetup flow)
+  r.post("/admin/totp/init", async (c) => {
+    if (!superAdminRepo || !twoFactorService) return sendError(c, "Nije dostupno", 503);
+    const authHeader = c.req.header("authorization");
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    let payload: any;
+    try {
+      payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
+    } catch {
+      return sendError(c, "Nevažeći ili istekao token", 401);
+    }
+    if (!payload.temp || payload.role !== "super_admin") return sendError(c, "Nevažeći token", 403);
+
+    const saResult = await superAdminRepo.findById(payload.sub);
+    if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
+
+    const result = await twoFactorService.initAdminTotpSetup(payload.sub, saResult.value.email);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/admin/totp/confirm", async (c) => {
+    if (!superAdminRepo || !twoFactorService) return sendError(c, "Nije dostupno", 503);
+    const authHeader = c.req.header("authorization");
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    let payload: any;
+    try {
+      payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
+    } catch {
+      return sendError(c, "Nevažeći ili istekao token", 401);
+    }
+    if (!payload.temp || payload.role !== "super_admin") return sendError(c, "Nevažeći token", 403);
+
+    const { totpCode } = await c.req.json();
+    if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
+
+    const result = await twoFactorService.confirmAdminTotpSetup(payload.sub, totpCode);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const { hashedCodes, secret, plainCodes } = result.value;
+
+    await superAdminRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
+
+    const saResult = await superAdminRepo.findById(payload.sub);
+    if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
+    const sa = saResult.value;
+    const token = jwt.sign(
+      { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null },
+      JWT_SECRET,
+      { expiresIn: "8h" },
+    );
+    return c.json({ token, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, recoveryCodes: plainCodes });
   });
 
   return r;

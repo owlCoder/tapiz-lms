@@ -37,6 +37,7 @@ export class SubjectServiceFacade implements ISubjectService {
   getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> { return this.enrollmentService.getAvailableStudents(subjectId, query, filters); }
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentService.getBrowsableSubjects(studentId); }
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.enrollStudent(assistantId, subjectId, studentId); }
+  enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> { return this.enrollmentService.enrollStudentsBulk(assistantId, subjectId, studentIds); }
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentService.unenrollStudent(assistantId, subjectId, studentId); }
   selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentService.selfEnrollStudent(studentId, subjectId); }
   selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentService.selfUnenrollStudent(studentId, subjectId); }

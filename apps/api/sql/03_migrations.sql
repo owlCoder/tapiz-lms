@@ -153,3 +153,8 @@ CREATE TABLE IF NOT EXISTS notification_reads (
 
 CREATE INDEX IF NOT EXISTS idx_notif_read_student ON notification_reads (student_id);
 CREATE INDEX IF NOT EXISTS idx_notif_subject ON notifications (subject_id, "createdAt" DESC);
+
+-- ══════════════════════════════════════════════════════════════
+-- Performance — forms.createdAt index
+-- ══════════════════════════════════════════════════════════════
+CREATE INDEX IF NOT EXISTS idx_forms_created_at ON forms ("createdAt" DESC);

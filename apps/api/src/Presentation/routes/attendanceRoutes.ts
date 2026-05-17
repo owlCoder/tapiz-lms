@@ -101,20 +101,14 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
 
     const subjectId = parseInt(String(body.subjectId));
     const sessionId = parseInt(String(body.sessionId));
+    const ids = studentIds.map((id: unknown) => parseInt(String(id)));
 
-    const results = await Promise.allSettled(
-      studentIds.map((id: unknown) =>
-        attendanceService.manualAdd(subjectId, parseInt(String(id)), sessionId),
-      ),
-    );
+    const result = await attendanceService.manualBulkAdd(subjectId, ids, sessionId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
 
-    const added = results
-      .filter((r) => r.status === "fulfilled" && r.value.ok)
-      .map((r) => (r as PromiseFulfilledResult<{ ok: true; value: unknown }>).value.value);
-
-    const failed = results.length - added.length;
+    const { added, duplicates } = result.value;
     return c.json(
-      { added, failed, message: `Dodato ${added.length} prisustva${failed > 0 ? `, ${failed} neuspešno` : ""}` },
+      { added, duplicates, message: `Dodato ${added.length} prisustva${duplicates.length > 0 ? `, ${duplicates.length} već evidentirano` : ""}` },
       201,
     );
   });

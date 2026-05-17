@@ -1,4 +1,4 @@
-﻿import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
+﻿import { eq, and, or, asc, ilike, count, not, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -153,6 +153,23 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
       }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async enrollStudentsBulk(studentIds: number[], subjectId: number): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> {
+    try {
+      const existing = await this.db
+        .select({ student_id: studentSubjects.student_id })
+        .from(studentSubjects)
+        .where(and(eq(studentSubjects.subject_id, subjectId), inArray(studentSubjects.student_id, studentIds)));
+      const duplicates = new Set(existing.map(r => r.student_id));
+      const toInsert = studentIds.filter(id => !duplicates.has(id));
+      if (toInsert.length > 0) {
+        await this.db.insert(studentSubjects).values(toInsert.map(id => ({ student_id: id, subject_id: subjectId })));
+      }
+      return Ok({ enrolled: toInsert, duplicates: [...duplicates] });
+    } catch {
+      return Err("Greška pri grupnom upisu studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

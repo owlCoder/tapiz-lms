@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
+﻿import { eq, and, asc, desc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
@@ -119,6 +119,23 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
       return Ok(total);
     } catch {
       return Err("Greška pri brojanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async saveBulk(studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[] }>> {
+    try {
+      const existing = await this.db
+        .select({ student_id: attendances.student_id })
+        .from(attendances)
+        .where(and(eq(attendances.session_id, sessionId), inArray(attendances.student_id, studentIds)));
+      const duplicates = new Set(existing.map(r => r.student_id));
+      const toInsert = studentIds.filter(id => !duplicates.has(id));
+      if (toInsert.length > 0) {
+        await this.db.insert(attendances).values(toInsert.map(id => ({ student_id: id, session_id: sessionId })));
+      }
+      return Ok({ added: toInsert, duplicates: [...duplicates] });
+    } catch {
+      return Err("Greška pri grupnom čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

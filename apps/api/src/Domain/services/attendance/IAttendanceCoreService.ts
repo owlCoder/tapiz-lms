@@ -8,5 +8,6 @@ export interface IAttendanceBaseService {
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>>;
   getAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;
   manualAdd(subjectId: number, studentId: number, sessionId: number): Promise<Result<Attendance>>;
+  manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>>;
   manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>>;
 }

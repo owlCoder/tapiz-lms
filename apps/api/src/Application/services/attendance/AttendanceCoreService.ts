@@ -174,6 +174,17 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return this.attendanceBaseRepo.save(studentResult.value, session);
   }
 
+  async manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> {
+    const sessionResult = await this.sessionRepo.findById(sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    const session = sessionResult.value;
+    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (session.subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+    const result = await this.attendanceBaseRepo.saveBulk(studentIds, sessionId);
+    if (!result.ok) return result;
+    return Ok({ ...result.value, invalidStudents: [] });
+  }
+
   async manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>> {
     const attendanceResult = await this.attendanceBaseRepo.findById(attendanceId);
     if (!attendanceResult.ok) return attendanceResult;

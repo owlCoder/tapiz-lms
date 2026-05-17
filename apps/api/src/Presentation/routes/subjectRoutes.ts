@@ -115,12 +115,11 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     if (!Array.isArray(studentIds) || studentIds.length === 0)
       return sendError(c, "studentIds mora biti neprazan niz", 400);
     const subjectId = intParam(c.req.param("id"));
-    const results = await Promise.allSettled(
-      studentIds.map((id: number) => svc.enrollStudent(c.get("user").sub, subjectId, id)),
-    );
-    const enrolled = results.filter((r) => r.status === "fulfilled" && (r as PromiseFulfilledResult<{ ok: boolean }>).value.ok).length;
-    const failed = results.length - enrolled;
-    return c.json({ message: `Upisano ${enrolled} studenata${failed > 0 ? `, ${failed} neuspešno` : ""}`, enrolled, failed });
+    const ids = (studentIds as unknown[]).map(id => parseInt(String(id)));
+    const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const { enrolled, duplicates } = result.value;
+    return c.json({ message: `Upisano ${enrolled.length} studenata${duplicates.length > 0 ? `, ${duplicates.length} već upisano` : ""}`, enrolled: enrolled.length, duplicates: duplicates.length });
   });
 
   r.delete("/:id/enroll/:studentId", authenticate, authorize("assistant"), async (c) => {

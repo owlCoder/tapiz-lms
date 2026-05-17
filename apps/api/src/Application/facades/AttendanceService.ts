@@ -39,6 +39,10 @@ export class AttendanceServiceFacade implements IAttendanceService {
     return this.coreService.manualAdd(subjectId, studentId, sessionId);
   }
 
+  manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> {
+    return this.coreService.manualBulkAdd(subjectId, studentIds, sessionId);
+  }
+
   manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>> {
     return this.coreService.manualDelete(attendanceId, subjectId);
   }

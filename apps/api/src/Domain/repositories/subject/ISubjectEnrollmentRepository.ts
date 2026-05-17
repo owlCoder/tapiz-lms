@@ -11,5 +11,6 @@ export interface ISubjectEnrollmentRepository {
   findAvailableStudentsPaged( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>>;
   findBrowsableSubjects(studentId: number, studentSmer: string, facultyId?: number): Promise<Result<Subject[]>>;
   enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>>;
+  enrollStudentsBulk(studentIds: number[], subjectId: number): Promise<Result<{ enrolled: number[]; duplicates: number[] }>>;
   unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
 }

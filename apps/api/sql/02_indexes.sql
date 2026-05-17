@@ -167,6 +167,9 @@ CREATE INDEX idx_sheet_versions_sheet
 -- FormBaseService lists forms by assistant
 CREATE INDEX idx_forms_assistant
   ON forms (assistant_id);
+-- listAll() orders by createdAt DESC — covering index avoids filesort
+CREATE INDEX idx_forms_created_at
+  ON forms ("createdAt" DESC);
 -- (publicToken UNIQUE constraint already creates an index)
 
 -- ── form_questions ───────────────────────────────────────────

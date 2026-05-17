@@ -10,6 +10,7 @@ export interface ISubjectEnrollmentService {
   getAvailableStudents( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>>;
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>>;
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
+  enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>>;
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
   selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
   selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;

@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
+﻿import { eq, and, asc, desc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses } from "../../db/schema";
 import { Result, Ok, Err } from "../../../shared/result";
@@ -15,18 +15,19 @@ export class FormBaseRepository implements IFormBaseRepository {
 
   async listAll(): Promise<Result<FormSummaryDto[]>> {
     try {
-      const formRows = await this.db.select().from(forms).orderBy(desc(forms.createdAt));
-      const result: FormSummaryDto[] = await Promise.all(formRows.map(async (form) => {
-        const [{ count: responseCount }] = await this.db.select({ count: sql<number>`count(*)::int` })
-          .from(formResponses).where(eq(formResponses.formId, form.id));
-        return {
-          id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
-          publicToken: form.publicToken, isActive: form.isActive,
-          openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt,
-          responses: responseCount,
-        };
-      }));
-      return Ok(result);
+      const rows = await this.db
+        .select({
+          id: forms.id, assistantId: forms.assistantId, title: forms.title,
+          description: forms.description, publicToken: forms.publicToken,
+          isActive: forms.isActive, openAt: forms.openAt, closeAt: forms.closeAt,
+          createdAt: forms.createdAt,
+          responses: sql<number>`count(${formResponses.id})::int`,
+        })
+        .from(forms)
+        .leftJoin(formResponses, eq(formResponses.formId, forms.id))
+        .groupBy(forms.id)
+        .orderBy(desc(forms.createdAt));
+      return Ok(rows.map(r => ({ ...r, assistantId: r.assistantId! })));
     } catch {
       return Err("Greška pri učitavanju formi", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -34,28 +35,31 @@ export class FormBaseRepository implements IFormBaseRepository {
 
   async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
     try {
-      const [form] = await this.db.insert(forms).values({
-        title: dto.title,
-        description: dto.description ?? null,
-        publicToken: token(),
-        assistantId,
-        openAt: dto.openAt ? new Date(dto.openAt) : null,
-        closeAt: dto.closeAt ? new Date(dto.closeAt) : null,
-      }).returning();
+      const result = await this.db.transaction(async (tx) => {
+        const [form] = await tx.insert(forms).values({
+          title: dto.title,
+          description: dto.description ?? null,
+          publicToken: token(),
+          assistantId,
+          openAt: dto.openAt ? new Date(dto.openAt) : null,
+          closeAt: dto.closeAt ? new Date(dto.closeAt) : null,
+        }).returning();
 
-      if (dto.questions && dto.questions.length > 0) {
-        await this.db.insert(formQuestions).values(
-          dto.questions.map((q, idx) => ({
-            formId: form.id,
-            label: q.label,
-            type: q.type ?? "text",
-            required: q.required ?? false,
-            options: q.options ?? [],
-            position: idx,
-          })),
-        );
-      }
-      return Ok({ id: form.id, publicToken: form.publicToken });
+        if (dto.questions && dto.questions.length > 0) {
+          await tx.insert(formQuestions).values(
+            dto.questions.map((q, idx) => ({
+              formId: form.id,
+              label: q.label,
+              type: q.type ?? "text",
+              required: q.required ?? false,
+              options: q.options ?? [],
+              position: idx,
+            })),
+          );
+        }
+        return { id: form.id, publicToken: form.publicToken };
+      });
+      return Ok(result);
     } catch {
       return Err("Greška pri kreiranju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -108,42 +112,43 @@ export class FormBaseRepository implements IFormBaseRepository {
           const removedIds = [...existingIds].filter(id => !newIds.has(id));
 
           if (removedIds.length > 0) {
+            const removedSet = new Set(removedIds.map(String));
             const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
-            for (const resp of responses) {
+            const toUpdate = responses.filter(r => Object.keys(r.answers as any).some(k => removedSet.has(k)));
+            await Promise.all(toUpdate.map(resp => {
               const answers = { ...(resp.answers as any) };
-              let changed = false;
-              for (const id of removedIds) {
-                if (answers[id.toString()] !== undefined) { delete answers[id.toString()]; changed = true; }
-              }
-              if (changed) await tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
-            }
-            for (const id of removedIds) await tx.delete(formQuestions).where(eq(formQuestions.id, id));
+              for (const key of removedSet) delete answers[key];
+              return tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
+            }));
+            await tx.delete(formQuestions).where(inArray(formQuestions.id, removedIds));
           }
 
-          for (const existingQ of existingQs) {
-            const match = newQs.find(nq => nq.id === existingQ.id);
-            if (match) {
-              await tx.update(formQuestions).set({
-                label: match.label,
-                type: match.type ?? existingQ.type,
-                required: match.required ?? existingQ.required,
-                options: match.options ?? existingQ.options,
-                position: match.position ?? existingQ.position,
-              }).where(eq(formQuestions.id, existingQ.id));
-            }
-          }
+          const newQsMap = new Map(newQs.filter(q => q.id !== undefined).map(q => [q.id as number, q]));
+          await Promise.all(
+            existingQs
+              .filter(exQ => newQsMap.has(exQ.id))
+              .map(existingQ => {
+                const match = newQsMap.get(existingQ.id)!;
+                return tx.update(formQuestions).set({
+                  label: match.label,
+                  type: match.type ?? existingQ.type,
+                  required: match.required ?? existingQ.required,
+                  options: match.options ?? existingQ.options,
+                  position: match.position ?? existingQ.position,
+                }).where(eq(formQuestions.id, existingQ.id));
+              }),
+          );
 
-          for (const newQ of newQs) {
-            if (newQ.id === undefined) {
-              await tx.insert(formQuestions).values({
-                formId,
-                label: newQ.label,
-                type: newQ.type ?? "text",
-                required: newQ.required ?? false,
-                options: newQ.options ?? [],
-                position: newQ.position ?? 0,
-              });
-            }
+          const insertQs = newQs.filter(q => q.id === undefined);
+          if (insertQs.length > 0) {
+            await tx.insert(formQuestions).values(insertQs.map(q => ({
+              formId,
+              label: q.label,
+              type: q.type ?? "text",
+              required: q.required ?? false,
+              options: q.options ?? [],
+              position: q.position ?? 0,
+            })));
           }
         }
       });
