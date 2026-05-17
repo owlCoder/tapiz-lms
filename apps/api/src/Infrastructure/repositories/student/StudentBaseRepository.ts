@@ -152,4 +152,33 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async setActive(id: number, isActive: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ isActive }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju statusa studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ universityId, facultyId } as any).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri promeni fakulteta studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    try {
+      const rows = await this.db.select(PUBLIC_COLS).from(students)
+        .where(and(eq((students as any).facultyId, facultyId), eq(students.isActive, true)))
+        .orderBy(asc(students.lastName), asc(students.firstName));
+      return Ok(rows.map(rowToStudent));
+    } catch {
+      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

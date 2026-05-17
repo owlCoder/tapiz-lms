@@ -13,4 +13,5 @@ export interface IAssistantRepository {
   deactivate(id: number): Promise<Result<void>>;
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
   updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>>;
+  findByFaculty(facultyId: number): Promise<Result<Pick<import("../../models/Assistant").Assistant, "id" | "firstName" | "lastName" | "email">[]>>;
 }

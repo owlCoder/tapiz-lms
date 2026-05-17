@@ -51,13 +51,13 @@ export interface JwtPayload {
 export interface TwoFaEntry {
   code: string;
   id: number;
-  role: "assistant" | "student";
+  role: "assistant" | "student" | "super_admin" | "faculty_manager";
 }
 
 /** Resolved user identity stored in Valkey alongside the 2FA code. */
 export interface TwoFaIdentity {
   id: number;
-  role: "assistant" | "student";
+  role: "assistant" | "student" | "super_admin" | "faculty_manager";
 }
 
 export type SessionType =

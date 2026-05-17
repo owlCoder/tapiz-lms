@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Err, Ok } from "../../../shared/result";
@@ -10,8 +11,13 @@ import { ITokenService } from "../../../Domain/services/auth/token/ITokenService
 import type { PlanService } from "../plan/PlanService";
 import type { UniversityRepository } from "../../../Infrastructure/repositories/institution/UniversityRepository";
 import type { FacultyRepository } from "../../../Infrastructure/repositories/institution/FacultyRepository";
+import type { SuperAdminRepository } from "../../../Infrastructure/repositories/SuperAdminRepository";
+import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
+import type { FacultyRepository as FacRepo } from "../../../Infrastructure/repositories/institution/FacultyRepository";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { PlanType } from "../../../Domain/types";
+
+const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 
@@ -24,6 +30,8 @@ export class LoginService implements ILoginService {
     private readonly planService?: PlanService,
     private readonly universityRepo?: UniversityRepository,
     private readonly facultyRepo?: FacultyRepository,
+    private readonly superAdminRepo?: SuperAdminRepository,
+    private readonly facultyManagerRepo?: FacultyManagerRepository,
   ) {}
 
   private async buildAssistantToken(assistant: Assistant): Promise<string> {
@@ -56,7 +64,49 @@ export class LoginService implements ILoginService {
     );
   }
 
+  private buildAdminTempToken(id: number, role: "super_admin" | "faculty_manager"): string {
+    return jwt.sign({ sub: id, role, temp: true }, JWT_SECRET, { expiresIn: "10m" });
+  }
+
   async login(email: string, password: string): Promise<Result<LoginResult>> {
+    // Provjeri super_admin
+    if (this.superAdminRepo) {
+      const saResult = await this.superAdminRepo.findByEmail(email);
+      if (saResult.ok && saResult.value && saResult.value.isActive) {
+        const sa = saResult.value;
+        const match = await bcrypt.compare(password, sa.passwordHash);
+        if (match) {
+          if (!sa.totpSecret) {
+            const tempToken = this.buildAdminTempToken(sa.id, "super_admin");
+            return Ok({ requiresTotpSetup: true, tempToken, role: "super_admin", email, firstName: sa.firstName, lastName: sa.lastName });
+          }
+          await this.superAdminRepo.updateLastLogin(sa.id, new Date());
+          await this.twoFactorService.storeIdentity(email, { id: sa.id, role: "super_admin" as any });
+          return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
+        }
+        return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      }
+    }
+
+    // Provjeri faculty_manager
+    if (this.facultyManagerRepo) {
+      const fmResult = await this.facultyManagerRepo.findByEmail(email);
+      if (fmResult.ok && fmResult.value && fmResult.value.isActive) {
+        const fm = fmResult.value;
+        const match = await bcrypt.compare(password, fm.passwordHash);
+        if (match) {
+          if (!fm.totpSecret) {
+            const tempToken = this.buildAdminTempToken(fm.id, "faculty_manager");
+            return Ok({ requiresTotpSetup: true, tempToken, role: "faculty_manager", email, firstName: fm.firstName, lastName: fm.lastName });
+          }
+          await this.facultyManagerRepo.updateLastLogin(fm.id, new Date());
+          await this.twoFactorService.storeIdentity(email, { id: fm.id, role: "faculty_manager" as any });
+          return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
+        }
+        return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      }
+    }
+
     const [assistantResult, studentResult] = await Promise.all([
       this.assistantRepo.findByEmail(email),
       this.studentRepo.findByEmail(email),
@@ -130,6 +180,42 @@ export class LoginService implements ILoginService {
       if (!student || !student.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
       const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
       return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
+    }
+
+    if (identity?.role === "super_admin" && this.superAdminRepo) {
+      const result = await this.superAdminRepo.findById(identity.id);
+      if (!result.ok) return result;
+      const sa = result.value;
+      if (!sa || !sa.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      const token = this.tokenService.generateToken(sa.id, sa.email, "assistant", sa.firstName, sa.lastName, "institution", {
+        universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null,
+      });
+      // Rebuild sa super_admin role — TokenService prihvata samo assistant/student, overridujemo direktno
+      const saToken = jwt.sign(
+        { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: null, facultyShortName: null, departmentId: null, chairId: null },
+        JWT_SECRET,
+        { expiresIn: "8h" },
+      );
+      void token;
+      return Ok({ token: saToken, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName });
+    }
+
+    if (identity?.role === "faculty_manager" && this.facultyManagerRepo) {
+      const result = await this.facultyManagerRepo.findById(identity.id);
+      if (!result.ok) return result;
+      const fm = result.value;
+      if (!fm || !fm.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      let facShortName: string | null = null;
+      if (this.facultyRepo) {
+        const fac = await this.facultyRepo.findById(fm.facultyId);
+        if (fac.ok) facShortName = fac.value?.shortName ?? null;
+      }
+      const fmToken = jwt.sign(
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, facultyId: fm.facultyId, facultyShortName: facShortName, departmentId: null, chairId: null },
+        JWT_SECRET,
+        { expiresIn: "8h" },
+      );
+      return Ok({ token: fmToken, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName });
     }
 
     return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);

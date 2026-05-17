@@ -116,6 +116,16 @@ export { ReportBaseService }            from "../../Application/services/report/
 export { SessionBaseService as SessionService } from "../../Application/services/session/SessionBaseService";
 export { ScoresheetVersionBaseService } from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
 
+// ── Infrastructure: super admin / faculty manager repositories ────────────────
+export { SuperAdminRepository }               from "../repositories/SuperAdminRepository";
+export { FacultyManagerRepository }           from "../repositories/FacultyManagerRepository";
+
+// ── Application: admin ────────────────────────────────────────────────────────
+export { AdminService }                       from "../../Application/services/admin/AdminService";
+
+// ── Application: faculty manager service ─────────────────────────────────────
+export { FacultyManagerService }              from "../../Application/services/facultyManager/FacultyManagerService";
+
 // ── Infrastructure: institution repositories ─────────────────────────────────
 export { UniversityRepository }               from "../repositories/institution/UniversityRepository";
 export { FacultyRepository }                  from "../repositories/institution/FacultyRepository";
@@ -146,3 +156,5 @@ export { createPostRouter }             from "../../Presentation/routes/postRout
 export { createMaterialRouter }         from "../../Presentation/routes/materialRoutes";
 export { createKnowledgeRouter }        from "../../Presentation/routes/knowledgeRoutes";
 export { createInstitutionRouter }      from "../../Presentation/routes/institutionRoutes";
+export { createAdminRouter }            from "../../Presentation/routes/adminRoutes";
+export { createFacultyManagerRouter }   from "../../Presentation/routes/facultyManagerRoutes";

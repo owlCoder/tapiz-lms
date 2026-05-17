@@ -450,6 +450,39 @@ export const submissionFiles = pgTable("submission_files", {
   index("idx_submission_files_submission").on(t.submission_id),
 ]);
 
+// ── Super Admins ────────────────────────────────────────────────────────────
+export const superAdmins = pgTable("super_admins", {
+  id:                serial("id").primaryKey(),
+  email:             text("email").notNull().unique(),
+  passwordHash:      text("password_hash").notNull(),
+  firstName:         text("first_name").notNull(),
+  lastName:          text("last_name").notNull(),
+  twoFactorEnabled:  boolean("two_factor_enabled").default(true),
+  twoFactorMethod:   text("two_factor_method").default("totp"),
+  totpSecret:        text("totp_secret"),
+  totpRecoveryCodes: text("totp_recovery_codes"),
+  lastLoginAt:       timestamp("last_login_at", { withTimezone: true }),
+  isActive:          boolean("is_active").default(true),
+  createdAt:         timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
+// ── Faculty Managers ─────────────────────────────────────────────────────────
+export const facultyManagers = pgTable("faculty_managers", {
+  id:                serial("id").primaryKey(),
+  facultyId:         integer("faculty_id").notNull(),
+  email:             text("email").notNull().unique(),
+  passwordHash:      text("password_hash").notNull(),
+  firstName:         text("first_name").notNull(),
+  lastName:          text("last_name").notNull(),
+  twoFactorEnabled:  boolean("two_factor_enabled").default(true),
+  twoFactorMethod:   text("two_factor_method").default("totp"),
+  totpSecret:        text("totp_secret"),
+  totpRecoveryCodes: text("totp_recovery_codes"),
+  lastLoginAt:       timestamp("last_login_at", { withTimezone: true }),
+  isActive:          boolean("is_active").default(true),
+  createdAt:         timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
 // ── Universities ────────────────────────────────────────────────────────────
 export const universities = pgTable("universities", {
   id:               serial("id").primaryKey(),
@@ -534,6 +567,8 @@ export type PracticalActivityRow    = typeof practicalActivities.$inferSelect;
 export type ActivityAttachmentRow   = typeof activityAttachments.$inferSelect;
 export type ActivitySubmissionRow   = typeof activitySubmissions.$inferSelect;
 export type SubmissionFileRow       = typeof submissionFiles.$inferSelect;
+export type SuperAdminRow           = typeof superAdmins.$inferSelect;
+export type FacultyManagerRow       = typeof facultyManagers.$inferSelect;
 export type UniversityRow           = typeof universities.$inferSelect;
 export type FacultyRow              = typeof faculties.$inferSelect;
 export type DepartmentRow           = typeof departments.$inferSelect;

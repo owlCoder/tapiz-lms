@@ -12,4 +12,7 @@ export interface IStudentBaseRepository {
   save(student: Partial<Student>): Promise<Result<Student>>;
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
+  setActive(id: number, isActive: boolean): Promise<Result<void>>;
+  updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>>;
+  findByFaculty(facultyId: number): Promise<Result<Student[]>>;
 }

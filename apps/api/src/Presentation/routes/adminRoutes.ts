@@ -1,0 +1,155 @@
+import { Hono } from "hono";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { intParam } from "../middleware/params";
+import type { AdminService } from "../../Application/services/admin/AdminService";
+import type { InstitutionService } from "../../Application/services/institution/InstitutionService";
+
+export function createAdminRouter(adminService: AdminService, institutionService: InstitutionService): Hono {
+  const r = new Hono();
+
+  r.use("*", authenticate);
+  r.use("*", authorize("super_admin"));
+
+  // ── Faculty Managers ────────────────────────────────────────────────────────
+
+  r.get("/faculty-managers", async (c) => {
+    const result = await adminService.getAllFacultyManagers();
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/faculties/:facId/managers", async (c) => {
+    const facId = intParam(c.req.param("facId"));
+    const result = await adminService.getFacultyManagersByFaculty(facId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/faculty-managers", async (c) => {
+    const body = await c.req.json();
+    if (!body.facultyId || !body.email || !body.firstName || !body.lastName || !body.password) {
+      return sendError(c, "Sva polja su obavezna", 400);
+    }
+    const result = await adminService.createFacultyManager({
+      facultyId: body.facultyId,
+      email: body.email,
+      firstName: body.firstName,
+      lastName: body.lastName,
+      password: body.password,
+    });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const { passwordHash: _, ...safe } = result.value;
+    return c.json(safe, 201);
+  });
+
+  r.patch("/faculty-managers/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.updateFacultyManager(id, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Menadžer ažuriran" });
+  });
+
+  r.patch("/faculty-managers/:id/activate", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.updateFacultyManager(id, { isActive: body.isActive });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Status menadžera ažuriran" });
+  });
+
+  r.delete("/faculty-managers/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const result = await adminService.deleteFacultyManager(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Menadžer obrisan" });
+  });
+
+  // ── Assistants ──────────────────────────────────────────────────────────────
+
+  r.get("/assistants/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const result = await adminService.getAssistantById(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.patch("/assistants/:id/plan", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.updateAssistantPlan(
+      id,
+      body.plan,
+      body.planExpiresAt ? new Date(body.planExpiresAt) : null,
+    );
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Plan ažuriran" });
+  });
+
+  r.patch("/assistants/:id/institution", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.updateAssistantInstitution(id, {
+      universityId: body.universityId ?? null,
+      facultyId: body.facultyId ?? null,
+      departmentId: body.departmentId ?? null,
+      chairId: body.chairId ?? null,
+    });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Institucionalna veza ažurirana" });
+  });
+
+  r.patch("/assistants/:id/activate", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.activateAssistant(id, body.isActive);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Status asistenta ažuriran" });
+  });
+
+  // ── Students ────────────────────────────────────────────────────────────────
+
+  r.patch("/students/:id/activate", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.activateStudent(id, body.isActive);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Status studenta ažuriran" });
+  });
+
+  r.patch("/students/:id/faculty", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const body = await c.req.json();
+    const result = await adminService.updateStudentFaculty(id, body.universityId ?? null, body.facultyId ?? null);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Fakultet studenta promenjen. Prethodni podaci su obrisani." });
+  });
+
+  // ── Institutions ────────────────────────────────────────────────────────────
+
+  r.get("/universities", async (c) => {
+    const result = await institutionService.getAllUniversities();
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/universities/:id", async (c) => {
+    const id = intParam(c.req.param("id"));
+    const result = await institutionService.getUniversityById(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/faculties", async (c) => {
+    const univId = c.req.query("universityId");
+    if (univId) {
+      const result = await institutionService.getFacultiesByUniversity(parseInt(univId));
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value);
+    }
+    return sendError(c, "universityId je obavezan", 400);
+  });
+
+  return r;
+}

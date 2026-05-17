@@ -95,6 +95,19 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
+  async findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
+    try {
+      const rows = await this.db
+        .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email })
+        .from(assistants)
+        .where(eq(assistants.facultyId, facultyId))
+        .orderBy(asc(assistants.lastName));
+      return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
     try {
       await this.db.update(assistants).set(data).where(eq(assistants.id, id));

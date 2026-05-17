@@ -1,0 +1,174 @@
+import bcrypt from "bcryptjs";
+import type { FacultyManagerRepository } from "../../../Infrastructure/repositories/FacultyManagerRepository";
+import type { AssistantRepository } from "../../../Infrastructure/repositories/assistant/AssistantRepository";
+import type { StudentBaseRepository } from "../../../Infrastructure/repositories/student/StudentBaseRepository";
+import type { DepartmentRepository } from "../../../Infrastructure/repositories/institution/DepartmentRepository";
+import type { ChairRepository } from "../../../Infrastructure/repositories/institution/ChairRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import type { Assistant } from "../../../Domain/models/Assistant";
+import type { Department } from "../../../Domain/models/Department";
+import type { Chair } from "../../../Domain/models/Chair";
+
+export class FacultyManagerService {
+  constructor(
+    private readonly fmRepo: FacultyManagerRepository,
+    private readonly assistantRepo: AssistantRepository,
+    private readonly studentRepo: StudentBaseRepository,
+    private readonly departmentRepo: DepartmentRepository,
+    private readonly chairRepo: ChairRepository,
+  ) {}
+
+  // ── Profile ─────────────────────────────────────────────────────────────────
+
+  async getProfile(managerId: number) {
+    return this.fmRepo.findById(managerId);
+  }
+
+  // ── Departments ─────────────────────────────────────────────────────────────
+
+  async getDepartments(facultyId: number): Promise<Result<Department[]>> {
+    return this.departmentRepo.findByFaculty(facultyId);
+  }
+
+  async createDepartment(facultyId: number, name: string, shortName?: string): Promise<Result<Department>> {
+    return this.departmentRepo.create({ facultyId, name, shortName: shortName ?? null, isActive: true });
+  }
+
+  async updateDepartment(id: number, facultyId: number, data: { name?: string; shortName?: string }): Promise<Result<Department>> {
+    const dept = await this.departmentRepo.findById(id);
+    if (!dept.ok) return dept;
+    if (!dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Departman nije pronađen ili ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.departmentRepo.update(id, data);
+  }
+
+  async deleteDepartment(id: number, facultyId: number): Promise<Result<void>> {
+    const dept = await this.departmentRepo.findById(id);
+    if (!dept.ok) return dept;
+    if (!dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Departman nije pronađen ili ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.departmentRepo.delete(id);
+  }
+
+  // ── Chairs ──────────────────────────────────────────────────────────────────
+
+  async getChairs(departmentId: number, facultyId: number): Promise<Result<Chair[]>> {
+    const dept = await this.departmentRepo.findById(departmentId);
+    if (!dept.ok) return dept;
+    if (!dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Departman ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.chairRepo.findByDepartment(departmentId);
+  }
+
+  async createChair(departmentId: number, facultyId: number, name: string, shortName?: string): Promise<Result<Chair>> {
+    const dept = await this.departmentRepo.findById(departmentId);
+    if (!dept.ok) return dept;
+    if (!dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Departman ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.chairRepo.create({ departmentId, name, shortName: shortName ?? null, isActive: true });
+  }
+
+  async updateChair(id: number, facultyId: number, data: { name?: string; shortName?: string }): Promise<Result<Chair>> {
+    const chair = await this.chairRepo.findById(id);
+    if (!chair.ok) return chair;
+    if (!chair.value) return Err("Katedra nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    const dept = await this.departmentRepo.findById(chair.value.departmentId);
+    if (!dept.ok || !dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Katedra ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.chairRepo.update(id, data);
+  }
+
+  async deleteChair(id: number, facultyId: number): Promise<Result<void>> {
+    const chair = await this.chairRepo.findById(id);
+    if (!chair.ok) return chair;
+    if (!chair.value) return Err("Katedra nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    const dept = await this.departmentRepo.findById(chair.value.departmentId);
+    if (!dept.ok || !dept.value || dept.value.facultyId !== facultyId) {
+      return Err("Katedra ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.chairRepo.delete(id);
+  }
+
+  // ── Assistants ──────────────────────────────────────────────────────────────
+
+  async getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
+    return this.assistantRepo.findByFaculty(facultyId);
+  }
+
+  async getAssistantById(id: number, facultyId: number): Promise<Result<Assistant>> {
+    const result = await this.assistantRepo.findById(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Asistent ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return result;
+  }
+
+  async updateAssistant(id: number, facultyId: number, data: Partial<Pick<Assistant, "firstName" | "lastName" | "email">>): Promise<Result<void>> {
+    const result = await this.assistantRepo.findById(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Asistent ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    const updated = { ...result.value, ...data };
+    await this.assistantRepo.update(updated as Assistant);
+    return Ok(undefined);
+  }
+
+  async activateAssistant(id: number, facultyId: number, isActive: boolean): Promise<Result<void>> {
+    const result = await this.assistantRepo.findById(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Asistent ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    const updated = { ...result.value, isActive };
+    await this.assistantRepo.update(updated as Assistant);
+    return Ok(undefined);
+  }
+
+  async createAssistant(facultyId: number, data: { firstName: string; lastName: string; email: string; chairId?: number; password: string }): Promise<Result<Assistant>> {
+    const passwordHash = await bcrypt.hash(data.password, 12);
+    return this.assistantRepo.save({
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      passwordHash,
+      facultyId,
+      chairId: data.chairId ?? null,
+      plan: "pro",
+      isActive: true,
+      twoFactorEnabled: false,
+      twoFactorMethod: "email",
+    } as any);
+  }
+
+  // ── Students ────────────────────────────────────────────────────────────────
+
+  async getStudents(facultyId: number) {
+    return this.studentRepo.findByFaculty(facultyId);
+  }
+
+  async getStudentById(id: number, facultyId: number) {
+    const result = await this.studentRepo.findByIdFull(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return result;
+  }
+
+  async activateStudent(id: number, facultyId: number, isActive: boolean): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.studentRepo.setActive(id, isActive);
+  }
+}
