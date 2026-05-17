@@ -10,13 +10,13 @@ export function createInstitutionRouter(institutionService: InstitutionService):
 
   // ── Public browse (za registraciju / profil) ────────────────────────────────
 
-  r.get("/universities", authenticate, async (c) => {
+  r.get("/universities", async (c) => {
     const result = await svc.getAllUniversities();
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
-  r.get("/universities/:univId/faculties", authenticate, async (c) => {
+  r.get("/universities/:univId/faculties", async (c) => {
     const univId = intParam(c.req.param("univId"));
     const result = await svc.getFacultiesByUniversity(univId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

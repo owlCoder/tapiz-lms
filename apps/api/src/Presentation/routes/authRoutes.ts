@@ -116,8 +116,8 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
   });
 
   r.patch("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
-    const { firstName, lastName, email } = await c.req.json();
-    const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName, lastName, email });
+    const { firstName, lastName, email, universityId, facultyId } = await c.req.json();
+    const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName, lastName, email, universityId: universityId ?? undefined, facultyId: facultyId ?? undefined });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
   });
@@ -137,9 +137,9 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: Sup
   });
 
   r.patch("/student-profile", authenticate, authorize("student"), async (c) => {
-    const { firstName, lastName, grupa } = await c.req.json();
+    const { firstName, lastName, grupa, universityId, facultyId } = await c.req.json();
     const grupaVal = grupa !== undefined ? (grupa === null ? null : parseInt(String(grupa), 10)) : undefined;
-    const result = await svc.updateStudentProfile(c.get("user").sub, { firstName, lastName, grupa: grupaVal });
+    const result = await svc.updateStudentProfile(c.get("user").sub, { firstName, lastName, grupa: grupaVal, universityId: universityId ?? undefined, facultyId: facultyId ?? undefined });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
   });

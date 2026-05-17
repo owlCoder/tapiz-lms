@@ -19,7 +19,7 @@ export class StudentAccountService implements IStudentAccountService {
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa } = dto;
+    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
     if (!email.endsWith("@uns.ac.rs"))
       return Err("Email mora završavati sa @uns.ac.rs", StatusByCode[ErrorCode.VALIDATION]);
     if (indexNumber < 1 || indexNumber > 300)
@@ -45,6 +45,8 @@ export class StudentAccountService implements IStudentAccountService {
     const saveResult = await this.studentRepo.save({
       smer: smer || "PR", indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
       grupa: grupa ?? null,
+      universityId: universityId ?? null,
+      facultyId: facultyId ?? null,
     });
     if (!saveResult.ok) return saveResult;
     return Ok(undefined);
@@ -82,7 +84,7 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, grupa: s.grupa, createdAt: s.createdAt });
   }
 
-  async updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null }): Promise<Result<void>> {
+  async updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;
     const student = result.value;
@@ -93,6 +95,8 @@ export class StudentAccountService implements IStudentAccountService {
         return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
       student.grupa = dto.grupa;
     }
+    if (dto.universityId !== undefined) student.universityId = dto.universityId;
+    if (dto.facultyId !== undefined) student.facultyId = dto.facultyId;
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);

@@ -37,7 +37,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(result.value);
   }
 
-  async updateProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string }): Promise<Result<void>> {
+  async updateProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;
     const assistant = result.value;
@@ -50,6 +50,8 @@ export class AssistantAccountService implements IAssistantAccountService {
         return Err("Email je već u upotrebi", StatusByCode[ErrorCode.CONFLICT]);
       assistant.email = dto.email.trim();
     }
+    if (dto.universityId !== undefined) assistant.universityId = dto.universityId;
+    if (dto.facultyId !== undefined) assistant.facultyId = dto.facultyId;
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
