@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, count } from "drizzle-orm";
+﻿import { eq, and, asc, desc, count, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   practicalActivities, activityAttachments, activitySubmissions, submissionFiles, students,
@@ -387,12 +387,13 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
       const submIds = submRows.map(s => s.id);
       const allFiles = submIds.length > 0
-        ? await this.db.select().from(submissionFiles).orderBy(asc(submissionFiles.uploadedAt))
+        ? await this.db.select().from(submissionFiles)
+            .where(inArray(submissionFiles.submission_id, submIds))
+            .orderBy(asc(submissionFiles.uploadedAt))
         : [];
 
       const filesBySubmission = new Map<number, typeof allFiles>();
       for (const f of allFiles) {
-        if (!submIds.includes(f.submission_id)) continue;
         const list = filesBySubmission.get(f.submission_id) ?? [];
         list.push(f);
         filesBySubmission.set(f.submission_id, list);

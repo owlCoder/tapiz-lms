@@ -307,14 +307,21 @@ export class QuizRepository implements IQuizRepository {
 
       if (questionOrder.length === 0) return Ok([]);
 
-      const allQ = await this.db.select().from(questions).orderBy(asc(questions.position));
-      const orderedQ = questionOrder.map(id => allQ.find(q => q.id === id)).filter(Boolean) as typeof allQ;
+      const [qRows, optRows] = await Promise.all([
+        this.db.select().from(questions)
+          .where(inArray(questions.id, questionOrder))
+          .orderBy(asc(questions.position)),
+        this.db.select().from(questionOptions)
+          .where(inArray(questionOptions.question_id, questionOrder))
+          .orderBy(asc(questionOptions.position)),
+      ]);
 
-      const allOpts = await this.db.select().from(questionOptions).orderBy(asc(questionOptions.position));
+      const qMap = new Map(qRows.map(q => [q.id, q]));
+      const orderedQ = questionOrder.map(id => qMap.get(id)).filter(Boolean) as typeof qRows;
 
       return Ok(orderedQ.map(q => {
         const optOrder = optionOrders[q.id] ?? [];
-        const opts = allOpts.filter(o => o.question_id === q.id);
+        const opts = optRows.filter(o => o.question_id === q.id);
         const orderedOpts = optOrder.length > 0
           ? optOrder.map(oid => opts.find(o => o.id === oid)).filter(Boolean) as typeof opts
           : opts;
@@ -365,15 +372,25 @@ export class QuizRepository implements IQuizRepository {
         .from(attemptAnswers)
         .where(eq(attemptAnswers.attempt_id, attemptId));
 
-      const questionIds = answers.map(a => a.question_id);
+      const questionIds = [...new Set(answers.map(a => a.question_id))];
       if (questionIds.length === 0) return Ok([]);
 
-      const allQ = await this.db.select().from(questions);
-      const allOpts = await this.db.select().from(questionOptions);
+      const [qRows, optRows] = await Promise.all([
+        this.db.select().from(questions).where(inArray(questions.id, questionIds)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+      ]);
+
+      const qMap = new Map(qRows.map(q => [q.id, q]));
+      const optsByQ = new Map<number, typeof optRows>();
+      for (const o of optRows) {
+        const list = optsByQ.get(o.question_id) ?? [];
+        list.push(o);
+        optsByQ.set(o.question_id, list);
+      }
 
       return Ok(answers.map(a => {
-        const q = allQ.find(q => q.id === a.question_id)!;
-        const opts = allOpts.filter(o => o.question_id === a.question_id);
+        const q = qMap.get(a.question_id)!;
+        const opts = optsByQ.get(a.question_id) ?? [];
         const selected = (a.selectedOptions as number[]) ?? [];
         const correctIds = opts.filter(o => o.is_correct).map(o => o.id);
 

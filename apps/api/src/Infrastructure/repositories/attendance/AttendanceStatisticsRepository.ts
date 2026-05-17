@@ -12,39 +12,35 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
 
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
-      const totalStudents = await this.db.execute(
-        sql`SELECT COUNT(*) FROM student_subjects WHERE subject_id = ${subjectId}`,
-      );
-      const totalSessions = await this.db.execute(
-        sql`SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId}`,
-      );
-      const totalAttendances = await this.db.execute(
-        sql`SELECT COUNT(a.id) FROM attendances a INNER JOIN sessions s ON a.session_id = s.id WHERE s.subject_id = ${subjectId}`,
-      );
-      const perSession = await this.db.execute(
-        sql`SELECT s.id AS "sessionId", s."sessionNumber", s."sessionType", COUNT(a.id) AS count
-            FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
-            WHERE s.subject_id = ${subjectId}
-            GROUP BY s.id, s."sessionNumber", s."sessionType"
-            ORDER BY s."sessionNumber" ASC`,
-      );
-      const perStudent = await this.db.execute(
-        sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
-                   COALESCE(COUNT(a.id),0)::text AS count
-            FROM student_subjects ss
-            JOIN students st ON st.id = ss.student_id
-            LEFT JOIN sessions s ON s.subject_id = ss.subject_id
-            LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
-            WHERE ss.subject_id = ${subjectId}
-            GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-            ORDER BY st."indexNumber" ASC`,
-      );
+      const [totalStudents, totalSessions, totalAttendances, perSession, perStudent] = await Promise.all([
+        this.db.execute(sql`SELECT COUNT(*)::int AS count FROM student_subjects WHERE subject_id = ${subjectId}`),
+        this.db.execute(sql`SELECT COUNT(*)::int AS count FROM sessions WHERE subject_id = ${subjectId}`),
+        this.db.execute(sql`SELECT COUNT(a.id)::int AS count FROM attendances a INNER JOIN sessions s ON a.session_id = s.id WHERE s.subject_id = ${subjectId}`),
+        this.db.execute(
+          sql`SELECT s.id AS "sessionId", s."sessionNumber", s."sessionType", COUNT(a.id)::int AS count
+              FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
+              WHERE s.subject_id = ${subjectId}
+              GROUP BY s.id, s."sessionNumber", s."sessionType"
+              ORDER BY s."sessionNumber" ASC`,
+        ),
+        this.db.execute(
+          sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
+                     COALESCE(COUNT(a.id),0)::text AS count
+              FROM student_subjects ss
+              JOIN students st ON st.id = ss.student_id
+              LEFT JOIN sessions s ON s.subject_id = ss.subject_id
+              LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+              WHERE ss.subject_id = ${subjectId}
+              GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+              ORDER BY st."indexNumber" ASC`,
+        ),
+      ]);
       return Ok({
-        totalStudents: parseInt((totalStudents.rows[0] as any)?.count ?? "0"),
-        totalSessions: parseInt((totalSessions.rows[0] as any)?.count ?? "0"),
-        totalAttendances: parseInt((totalAttendances.rows[0] as any)?.count ?? "0"),
-        perSession: perSession.rows as unknown as AttendanceStats["perSession"],
-        perStudent: perStudent.rows as unknown as AttendanceStats["perStudent"],
+        totalStudents:    (totalStudents.rows[0] as any)?.count ?? 0,
+        totalSessions:    (totalSessions.rows[0] as any)?.count ?? 0,
+        totalAttendances: (totalAttendances.rows[0] as any)?.count ?? 0,
+        perSession:  perSession.rows  as unknown as AttendanceStats["perSession"],
+        perStudent:  perStudent.rows  as unknown as AttendanceStats["perStudent"],
       });
     } catch {
       return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);

@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, count } from "drizzle-orm";
+﻿import { eq, and, asc, count, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionBanks, questions, questionOptions } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
@@ -278,13 +278,17 @@ export class QuestionBankRepository implements IQuestionBankRepository {
   async findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>> {
     if (ids.length === 0) return Ok([]);
     try {
-      const allQ = await this.db.select().from(questions).orderBy(asc(questions.position));
-      const filtered = allQ.filter(q => ids.includes(q.id));
+      const [filtered, allOpts] = await Promise.all([
+        this.db.select().from(questions)
+          .where(inArray(questions.id, ids))
+          .orderBy(asc(questions.position)),
+        this.db.select().from(questionOptions)
+          .where(inArray(questionOptions.question_id, ids))
+          .orderBy(asc(questionOptions.position)),
+      ]);
 
-      const allOpts = await this.db.select().from(questionOptions).orderBy(asc(questionOptions.position));
       const optsByQ = new Map<number, typeof allOpts>();
       for (const o of allOpts) {
-        if (!ids.includes(o.question_id)) continue;
         const list = optsByQ.get(o.question_id) ?? [];
         list.push(o);
         optsByQ.set(o.question_id, list);
