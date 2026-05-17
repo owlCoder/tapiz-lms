@@ -41,13 +41,21 @@ export function NotificationBell({ className = "" }: { className?: string }) {
 
   const panelStyle = (() => {
     if (!btnRect) return {};
-    const w = Math.min(340, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(btnRect.right - w, window.innerWidth - w - 8));
+    const w = Math.min(320, window.innerWidth - 16);
     const gap = 6;
-    const top = window.innerHeight - btnRect.bottom - gap >= 200
-      ? btnRect.bottom + gap
-      : btnRect.top - gap - Math.min(400, window.innerHeight * 0.6);
-    return { top, left, width: w };
+
+    // Horizontal: right-align panel to button, clamp inside viewport
+    const left = Math.max(8, Math.min(btnRect.right - w, window.innerWidth - w - 8));
+
+    // Vertical: open below if button is in top half, otherwise open above
+    const btnMidY = (btnRect.top + btnRect.bottom) / 2;
+    if (btnMidY < window.innerHeight / 2) {
+      // button near top → open downward
+      return { top: btnRect.bottom + gap, left, width: w };
+    } else {
+      // button near bottom → open upward
+      return { bottom: window.innerHeight - btnRect.top + gap, left, width: w };
+    }
   })();
 
   return (

@@ -105,25 +105,38 @@ export default function QuizAttemptPage() {
     });
   };
 
+  if (error) {
+    const isAttemptsExceeded = error.includes("sve pokušaje");
+    return (
+      <div className="fixed inset-0 flex items-center justify-center p-4" style={{ background: "var(--color-ink-100)" }}>
+        <div
+          className="max-w-sm w-full p-6 text-center space-y-4"
+          style={{
+            background: "var(--color-ink-200)",
+            border: "1px solid var(--color-border-hi)",
+            borderTop: `2px solid ${isAttemptsExceeded ? "var(--color-primary-300)" : "var(--color-warn)"}`,
+          }}
+        >
+          {isAttemptsExceeded
+            ? <Icon.CheckSquare size={28} style={{ color: "var(--color-primary-300)", margin: "0 auto" }} />
+            : <Icon.Alert size={28} style={{ color: "var(--color-warn)", margin: "0 auto" }} />
+          }
+          <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+            {isAttemptsExceeded ? "Iskorišćeni su svi pokušaji" : "Greška"}
+          </p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{error}</p>
+          <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Nazad</Button>
+        </div>
+      </div>
+    );
+  }
+
   if (phase === "loading" || startMutation.isPending) {
     return (
       <div className="fixed inset-0 flex items-center justify-center" style={{ background: "var(--color-ink-100)" }}>
         <div className="text-center space-y-3">
           <Spinner />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Učitavanje kviza...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center p-4" style={{ background: "var(--color-ink-100)" }}>
-        <div className="max-w-sm w-full p-6 text-center space-y-4"
-          style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-warn)" }}>
-          <Icon.Alert size={28} style={{ color: "var(--color-warn)", margin: "0 auto" }} />
-          <p className="text-sm" style={{ color: "var(--color-txt-2)" }}>{error}</p>
-          <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Nazad</Button>
         </div>
       </div>
     );
