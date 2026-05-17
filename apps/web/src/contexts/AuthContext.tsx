@@ -14,8 +14,10 @@ interface JwtClaims {
   plan?: string;
   universityId?: number | null;
   universityShortName?: string | null;
+  universityName?: string | null;
   facultyId?: number | null;
   facultyShortName?: string | null;
+  facultyName?: string | null;
   departmentId?: number | null;
   chairId?: number | null;
 }
@@ -62,8 +64,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       plan: (decoded.plan as AuthUser["plan"]) ?? "pro",
       universityId: decoded.universityId ?? null,
       universityShortName: decoded.universityShortName ?? null,
+      universityName: decoded.universityName ?? null,
       facultyId: decoded.facultyId ?? null,
       facultyShortName: decoded.facultyShortName ?? null,
+      facultyName: decoded.facultyName ?? null,
       departmentId: decoded.departmentId ?? null,
       chairId: decoded.chairId ?? null,
     };

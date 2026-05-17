@@ -10,8 +10,10 @@ export interface AuthUser {
   plan?: PlanType;
   universityId?: number | null;
   universityShortName?: string | null;
+  universityName?: string | null;
   facultyId?: number | null;
   facultyShortName?: string | null;
+  facultyName?: string | null;
   departmentId?: number | null;
   chairId?: number | null;
 }

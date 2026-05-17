@@ -35,7 +35,7 @@ export const SUPER_ADMIN_NAV: NavEntry[] = [
 ];
 
 export const FACULTY_MANAGER_NAV: NavEntry[] = [
-  { kind: "item", item: { label: "Dashboard",  to: "/faculty-manager",             icon: Icons.home } },
+  { kind: "item", item: { label: "Početna",    to: "/faculty-manager",             icon: Icons.home } },
   { kind: "item", item: { label: "Asistenti",  to: "/faculty-manager/assistants",  icon: Icons.users } },
   { kind: "item", item: { label: "Studenti",   to: "/faculty-manager/students",    icon: Icons.activity } },
   { kind: "item", item: { label: "Departmani", to: "/faculty-manager/departments", icon: Icons.calendar } },

@@ -269,10 +269,10 @@ export function DesktopSidebar({
                   <div className="kicker mt-0.5 text-primary-300">
                     {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : user?.role === "super_admin" ? "SUPER ADMIN" : "STUDENT"}
                   </div>
-                  {user?.facultyShortName && (
-                    <div className="kicker mt-0.5 text-txt-4">
-                      {user.facultyShortName}
-                      {user.universityShortName ? ` · ${user.universityShortName}` : ""}
+                  {(user?.facultyName || user?.facultyShortName) && (
+                    <div className="kicker mt-0.5 text-txt-4" title={[user.facultyName, user.universityName].filter(Boolean).join(" · ") || undefined}>
+                      {user.facultyName ?? user.facultyShortName}
+                      {(user.universityName || user.universityShortName) ? ` · ${user.universityName ?? user.universityShortName}` : ""}
                     </div>
                   )}
                 </div>
@@ -297,8 +297,8 @@ export function DesktopSidebar({
                 style={{ fontFamily: "var(--font-display)" }}
                 title={[
                   `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
-                  user?.facultyShortName
-                    ? (user.universityShortName ? `${user.facultyShortName} · ${user.universityShortName}` : user.facultyShortName)
+                  (user?.facultyName || user?.facultyShortName)
+                    ? [user.facultyName ?? user.facultyShortName, user.universityName ?? user.universityShortName].filter(Boolean).join(" · ")
                     : undefined,
                 ].filter(Boolean).join("\n")}
               >

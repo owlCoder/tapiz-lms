@@ -113,8 +113,14 @@ export const MobileDrawerMenu = ({
                     {user?.firstName} {user?.lastName}
                   </p>
                   <span className="inline-flex items-center font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-primary-300 text-primary-300">
-                    {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+                    {user?.role === "assistant" ? "Nastavno osoblje" : user?.role === "faculty_manager" ? "Menadžer" : user?.role === "super_admin" ? "Super Admin" : "Student"}
                   </span>
+                  {(user?.facultyName || user?.facultyShortName) && (
+                    <p className="text-xs text-txt-3 mt-0.5">
+                      {user.facultyName ?? user.facultyShortName}
+                      {(user.universityName || user.universityShortName) ? ` · ${user.universityName ?? user.universityShortName}` : ""}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -162,7 +168,7 @@ export const MobileDrawerMenu = ({
                       {theme === "dark" ? "Svetla" : "Tamna"}
                     </span>
                   </button>
-                  {onGuideClick && user?.role === "assistant" && (
+                  {onGuideClick && (user?.role === "assistant" || user?.role === "faculty_manager") && (
                     <button
                       onClick={() => { setShowMoreSheet(false); onGuideClick(); }}
                       className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"

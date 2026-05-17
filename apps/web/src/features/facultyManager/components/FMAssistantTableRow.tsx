@@ -2,6 +2,7 @@ import { Edit, UserCheck, UserMinus } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../admin/components/shared";
 import { FMAssistantEditFormCell, type FMAssistantEditForm } from "./FMAssistantEditFormCell";
+import type { FMDeptOption, FMChairOption } from "./FMAssistantCreateForm";
 
 export interface FMAssistantRow {
   id: number;
@@ -9,6 +10,8 @@ export interface FMAssistantRow {
   lastName: string;
   email: string;
   isActive?: boolean;
+  departmentId?: number | null;
+  chairId?: number | null;
 }
 
 interface Props {
@@ -21,9 +24,12 @@ interface Props {
   onSaveEdit: () => void;
   onCancelEdit: () => void;
   editPending: boolean;
+  departments: FMDeptOption[];
+  editChairs: FMChairOption[];
+  editChairsLoading?: boolean;
 }
 
-export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange, onEdit, onToggleActive, onSaveEdit, onCancelEdit, editPending }: Props) {
+export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange, onEdit, onToggleActive, onSaveEdit, onCancelEdit, editPending, departments, editChairs, editChairsLoading }: Props) {
   const active = a.isActive !== false;
   return (
     <>
@@ -45,7 +51,7 @@ export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange,
       </tr>
       {isEditOpen && (
         <tr className="border-t border-primary-300/30">
-          <FMAssistantEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
+          <FMAssistantEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} departments={departments} chairs={editChairs} chairsLoading={editChairsLoading} />
         </tr>
       )}
     </>

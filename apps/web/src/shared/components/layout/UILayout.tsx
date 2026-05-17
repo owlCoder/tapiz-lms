@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from "../../../config/navConfig";
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
+import { FMGuide } from "../../../features/onboarding/components/FMGuide";
 
 export default function Layout({
   children,
@@ -38,6 +39,7 @@ export default function Layout({
     STUDENT_NAV;
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
+  const isFacultyManager = user?.role === "faculty_manager";
 
   const handleLogout = () => {
     logout();
@@ -101,7 +103,7 @@ export default function Layout({
           collapsed={sidebarCollapsed}
           isStudent={isStudent}
           showSettings={showSettings}
-          showOnboarding={!isSuperAdmin && showOnboarding}
+          showOnboarding={!isSuperAdmin && !isFacultyManager && showOnboarding}
           onToggleCollapse={() => setSidebarCollapsed((v) => {
             localStorage.setItem("sidebar-collapsed", String(!v));
             return !v;
@@ -113,6 +115,7 @@ export default function Layout({
           onLogout={handleLogout}
         />
         {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+        {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
 
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
