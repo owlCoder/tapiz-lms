@@ -5,16 +5,12 @@ import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFac
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
-import type { ISuperAdminRepository } from "../../Domain/repositories/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "../../Domain/repositories/IFacultyManagerRepository";
-import type { IFacultyRepository } from "../../Domain/repositories/institution/IFacultyRepository";
-import type { IUniversityRepository } from "../../Domain/repositories/institution/IUniversityRepository";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPayload = any;
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
-export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: IFacultyManagerRepository, facultyRepo?: IFacultyRepository, universityRepo?: IUniversityRepository): Hono {
+export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -155,12 +151,9 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISu
   });
 
   r.get("/admin-profile", authenticate, authorize("super_admin"), async (c) => {
-    if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
-    const result = await superAdminRepo.findById(c.get("user").sub);
+    const result = await svc.getAdminProfile(c.get("user").sub, "super_admin");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (!result.value) return sendError(c, "Admin nije pronađen", 404);
-    const { passwordHash: _, totpSecret: __, totpRecoveryCodes: ___, ...safe } = result.value;
-    return c.json(safe);
+    return c.json(result.value);
   });
 
   r.post("/request-password-reset", async (c) => {
@@ -193,20 +186,7 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISu
       return sendError(c, "Nevažeći token", 403);
     }
 
-    let email: string;
-    if (payload.role === "faculty_manager") {
-      if (!facultyManagerRepo) return sendError(c, "Nije dostupno", 503);
-      const fmResult = await facultyManagerRepo.findById(payload.sub);
-      if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
-      email = fmResult.value.email;
-    } else {
-      if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
-      const saResult = await superAdminRepo.findById(payload.sub);
-      if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
-      email = saResult.value.email;
-    }
-
-    const result = await twoFactorService.initAdminTotpSetup(payload.sub, email);
+    const result = await svc.initAdminTotpSetup(payload.sub, payload.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -228,59 +208,10 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISu
     const { totpCode } = await c.req.json();
     if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
 
-    const result = await twoFactorService.confirmAdminTotpSetup(payload.sub, totpCode);
+    const result = await svc.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const { hashedCodes, secret, plainCodes } = result.value;
-
-    if (payload.role === "faculty_manager") {
-      if (!facultyManagerRepo) return sendError(c, "Nije dostupno", 503);
-      await facultyManagerRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
-      const fmResult = await facultyManagerRepo.findById(payload.sub);
-      if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
-      const fm = fmResult.value;
-      let fmPlan = "starter";
-      let facShortName: string | null = null, facName: string | null = null;
-      let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
-      if (facultyRepo) {
-        const fac = await facultyRepo.findById(fm.facultyId);
-        if (fac.ok && fac.value) {
-          facShortName = fac.value.shortName ?? null;
-          facName = fac.value.name ?? null;
-          univId = fac.value.universityId ?? null;
-          if (fac.value.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
-            fmPlan = fac.value.plan ?? "starter";
-          }
-        }
-        if (univId && universityRepo) {
-          const univ = await universityRepo.findById(univId);
-          if (univ.ok && univ.value) {
-            univShortName = univ.value.shortName ?? null;
-            univName = univ.value.name ?? null;
-            if (fmPlan === "starter" && univ.value.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
-              fmPlan = univ.value.plan ?? "starter";
-            }
-          }
-        }
-      }
-      const token = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
-        JWT_SECRET,
-        { expiresIn: "8h" },
-      );
-      return c.json({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
-    }
-
-    if (!superAdminRepo) return sendError(c, "Nije dostupno", 503);
-    await superAdminRepo.updateTotp(payload.sub, secret, JSON.stringify(hashedCodes));
-    const saResult = await superAdminRepo.findById(payload.sub);
-    if (!saResult.ok || !saResult.value) return sendError(c, "Admin nije pronađen", 404);
-    const sa = saResult.value;
-    const token = jwt.sign(
-      { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
-      JWT_SECRET,
-      { expiresIn: "8h" },
-    );
-    return c.json({ token, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, recoveryCodes: plainCodes });
+    const { token, role, firstName, lastName, recoveryCodes } = result.value;
+    return c.json({ token, role, firstName, lastName, recoveryCodes });
   });
 
   return r;

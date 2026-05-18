@@ -10,8 +10,9 @@ import { Result, Ok, Err } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
+import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 
-export class FacultyManagerService {
+export class FacultyManagerService implements IFacultyManagerService {
   constructor(
     private readonly fmRepo: IFacultyManagerRepository,
     private readonly assistantRepo: IAssistantRepository,

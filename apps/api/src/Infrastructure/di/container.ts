@@ -75,6 +75,7 @@ export function buildContainer(db: Db): AppRouters {
   const authService = new di.AuthServiceFacade(
     studentAccountService, assistantAccountService,
     loginService, twoFactorService,
+    superAdminRepo, facultyManagerRepo, facultyRepo, universityRepo,
   );
 
   // ── Application: assistant ──────────────────────────────────────────────────
@@ -172,7 +173,7 @@ export function buildContainer(db: Db): AppRouters {
   startAttendanceFlushWorker();
 
   return {
-    auth:           di.createAuthRouter(authService, superAdminRepo, twoFactorService, facultyManagerRepo, facultyRepo, universityRepo),
+    auth:           di.createAuthRouter(authService, twoFactorService),
     attendance:     di.createAttendanceRouter(attendanceService),
     assistant:      di.createAssistantRouter(assistantService),
     form:           di.createFormRouter(formService),

@@ -1,9 +1,9 @@
 import { Hono } from "hono";
-import { MaintenanceService } from "../../Application/services/maintenance/MaintenanceService";
+import type { IMaintenanceService } from "../../Domain/services/maintenance/IMaintenanceService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 
-export function createMaintenanceRouter(maintenanceService: MaintenanceService): Hono {
+export function createMaintenanceRouter(maintenanceService: IMaintenanceService): Hono {
   const r = new Hono();
 
   // GET /api/maintenance/status — public, polled by all clients

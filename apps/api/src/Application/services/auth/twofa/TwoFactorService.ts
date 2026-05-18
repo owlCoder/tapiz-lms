@@ -169,6 +169,8 @@ export class TwoFactorService implements ITwoFactorService {
             }
           } else if (identity.role === "super_admin" as string && this.superAdminRepo) {
             await this.superAdminRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
+          } else if (identity.role === "faculty_manager" as string && this.facultyManagerRepo) {
+            await this.facultyManagerRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
           } else {
             const r = await this.studentRepo.findByIdFull(identity.id);
             if (r.ok && r.value) {

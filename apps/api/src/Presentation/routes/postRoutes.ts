@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { IPostService } from "../../Domain/services/facades/IPostService";
 import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
 
@@ -51,7 +52,7 @@ export function createPostRouter(postService: IPostService): Hono {
   });
 
   // ── POST /subject/:subjectId — create post (assistant only) ─────────────────
-  r.post("/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
+  r.post("/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("posts"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 

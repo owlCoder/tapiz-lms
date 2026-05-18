@@ -3,9 +3,9 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, parsePageQuery } from "../middleware/params";
 import type { IAdminService } from "../../Domain/services/admin/IAdminService";
-import type { InstitutionService } from "../../Application/services/institution/InstitutionService";
+import type { IInstitutionService } from "../../Domain/services/institution/IInstitutionService";
 
-export function createAdminRouter(adminService: IAdminService, institutionService: InstitutionService): Hono {
+export function createAdminRouter(adminService: IAdminService, institutionService: IInstitutionService): Hono {
   const r = new Hono();
 
   r.use("*", authenticate);

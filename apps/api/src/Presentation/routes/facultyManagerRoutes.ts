@@ -2,9 +2,9 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
-import type { FacultyManagerService } from "../../Application/services/facultyManager/FacultyManagerService";
+import type { IFacultyManagerService } from "../../Domain/services/facultyManager/IFacultyManagerService";
 
-export function createFacultyManagerRouter(fmService: FacultyManagerService): Hono {
+export function createFacultyManagerRouter(fmService: IFacultyManagerService): Hono {
   const r = new Hono();
 
   r.use("*", authenticate);

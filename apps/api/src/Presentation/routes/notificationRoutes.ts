@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, parsePageQuery } from "../middleware/params";
 
@@ -35,7 +36,7 @@ export function createNotificationRouter(notificationService: INotificationBaseS
   });
 
   // POST /api/notifications/send — assistant sends notification to subject (or single student)
-  r.post("/send", authenticate, authorize("assistant"), async (c) => {
+  r.post("/send", authenticate, authorize("assistant"), requireFeature("notifications"), async (c) => {
     const body = await c.req.json<{ subjectId: number; message: string; targetStudentId?: number }>();
     if (!body.subjectId || !body.message?.trim()) {
       return sendError(c, "subjectId i message su obavezni", 400);

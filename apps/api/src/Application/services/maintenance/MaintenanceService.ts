@@ -1,13 +1,9 @@
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import type { IMaintenanceService, MaintenanceState } from "../../../Domain/services/maintenance/IMaintenanceService";
 
 const KEY = "maintenance:state";
 
-export interface MaintenanceState {
-  expiresAt: number;   // epoch ms
-  activatedBy: number; // assistant user id
-}
-
-export class MaintenanceService {
+export class MaintenanceService implements IMaintenanceService {
   private redis() {
     return getValkeyClient();
   }

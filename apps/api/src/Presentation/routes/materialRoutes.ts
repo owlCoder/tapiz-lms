@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { IMaterialService } from "../../Domain/services/facades/IMaterialService";
 import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
 
@@ -52,7 +53,7 @@ export function createMaterialRouter(materialService: IMaterialService): Hono {
   });
 
   // ── POST /subject/:subjectId — kreiraj materijal (asistent) ───────────────
-  r.post("/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
+  r.post("/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("materials"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 

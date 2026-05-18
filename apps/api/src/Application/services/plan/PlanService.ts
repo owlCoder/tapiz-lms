@@ -2,13 +2,14 @@ import type { Assistant } from "../../../Domain/models/Assistant";
 import { PLAN_LIMITS, type FeatureKey, type PlanType } from "../../../Domain/types";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IPlanService } from "../../../Domain/services/plan/IPlanService";
 
 function isExpired(expiresAt: Date | null | undefined): boolean {
   if (!expiresAt) return false;
   return expiresAt < new Date();
 }
 
-export class PlanService {
+export class PlanService implements IPlanService {
   constructor(
     private readonly universityRepo: IUniversityRepository,
     private readonly facultyRepo: IFacultyRepository,

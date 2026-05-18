@@ -238,16 +238,11 @@ export class LoginService implements ILoginService {
       if (!result.ok) return result;
       const sa = result.value;
       if (!sa || !sa.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = this.tokenService.generateToken(sa.id, sa.email, "assistant", sa.firstName, sa.lastName, "institution", {
-        universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null,
-      });
-      // Rebuild sa super_admin role — TokenService prihvata samo assistant/student, overridujemo direktno
       const saToken = jwt.sign(
         { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );
-      void token;
       return Ok({ token: saToken, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName });
     }
 

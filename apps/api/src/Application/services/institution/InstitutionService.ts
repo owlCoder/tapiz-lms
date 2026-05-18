@@ -8,8 +8,9 @@ import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
+import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 
-export class InstitutionService {
+export class InstitutionService implements IInstitutionService {
   constructor(
     private readonly universityRepo: IUniversityRepository,
     private readonly facultyRepo: IFacultyRepository,

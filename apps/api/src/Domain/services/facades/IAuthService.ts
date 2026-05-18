@@ -6,6 +6,22 @@ import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import type { TotpSetupResult, TwoFactorMethod } from "../auth/twofa/ITwoFactorService";
 
+export interface AdminProfileDto {
+  id: number;
+  email: string;
+  firstName: string;
+  lastName: string;
+  [key: string]: unknown;
+}
+
+export interface AdminTotpConfirmResult {
+  token: string;
+  role: "super_admin" | "faculty_manager";
+  firstName: string;
+  lastName: string;
+  recoveryCodes: string[];
+}
+
 export interface IAuthService {
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>>;
   resetStudentPassword(studentId: number): Promise<Result<string>>;
@@ -30,4 +46,8 @@ export interface IAuthService {
 
   requestPasswordReset(email: string): Promise<Result<void>>;
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
+
+  getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>>;
+  initAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<TotpSetupResult>>;
+  confirmAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager", totpCode: string): Promise<Result<AdminTotpConfirmResult>>;
 }
