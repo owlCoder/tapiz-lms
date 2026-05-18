@@ -60,7 +60,7 @@ export function Hero() {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <div className="max-w-2xl flex flex-col items-start text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 animate-fade-up"
+          <div className="beam-card relative overflow-hidden inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 animate-fade-up"
             style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 24%, transparent)" }}>
             <span className="px-2 py-0.5 text-[9px] font-bold"
               style={{ background: "color-mix(in srgb, var(--color-signal-400) 18%, transparent)", color: "var(--color-signal-400)" }}>

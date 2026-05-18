@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import React from "react";
 
 interface Feature {
   icon: ReactNode;
@@ -287,7 +288,7 @@ const TABS: { id: string; label: string; accent: string; icon: React.ReactNode; 
 function FeatureCard({ f, i }: { f: Feature; i: number }) {
   return (
     <div
-      className="group p-6 cursor-default transition-all duration-300 hover:-translate-y-1.5"
+      className="beam-card group relative overflow-hidden p-6 cursor-default transition-all duration-300 hover:-translate-y-1.5"
       style={{
         background: "var(--color-ink-200)",
         border: "1px solid var(--color-border)",
@@ -297,7 +298,7 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLDivElement;
         el.style.borderColor = `${f.accent}50`;
-        el.style.boxShadow = `0 20px 40px -12px ${f.accent}15`;
+        el.style.boxShadow = `0 20px 40px -12px ${f.accent}18`;
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget as HTMLDivElement;
@@ -305,6 +306,9 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
         el.style.boxShadow = "";
       }}
     >
+      {/* Top accent line */}
+      <div className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: `linear-gradient(90deg, transparent, ${f.accent}, transparent)` }} />
       <div
         className="w-10 h-10 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
         style={{ background: `${f.accent}20`, color: f.accent }}

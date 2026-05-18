@@ -62,6 +62,7 @@ export function FAQ() {
             return (
               <div
                 key={i}
+                className="beam-card relative overflow-hidden"
                 style={{
                   background: isOpen ? "var(--color-ink-300)" : "var(--color-ink-200)",
                   border: `1px solid ${isOpen ? "rgba(83,74,183,0.35)" : "var(--color-border)"}`,
