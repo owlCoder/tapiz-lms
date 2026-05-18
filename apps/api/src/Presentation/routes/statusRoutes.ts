@@ -21,7 +21,7 @@ async function probeDb(): Promise<{ ok: boolean; latency: number | null; status:
   try {
     await db.execute(sql`SELECT 1`);
     const latency = Date.now() - start;
-    return { ok: true, latency, status: latency > 500 ? "degraded" : "operational" };
+    return { ok: true, latency, status: latency > 2000 ? "degraded" : "operational" };
   } catch {
     return { ok: false, latency: null, status: "outage" };
   }
