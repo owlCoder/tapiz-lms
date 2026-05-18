@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Navbar, Hero, Features, CTA, Footer } from "../../features/landing/components";
-import { FAQ } from "../../features/landing/components/FAQ";
-import { BackToTop } from "../../features/landing/components/BackToTop";
-import { PricingSection } from "../../features/landing/components/PricingSection";
-import { BentoSection } from "../../features/landing/components/BentoSection";
-import { WhyTapiz } from "../../features/landing/components/WhyTapiz";
+import { FAQ } from "../../features/landing/components/sections/FAQ";
+import { BackToTop } from "../../features/landing/components/footer/BackToTop";
+import { PricingSection } from "../../features/landing/components/sections/PricingSection";
+import { BentoSection } from "../../features/landing/components/sections/BentoSection";
+import { WhyTapiz } from "../../features/landing/components/sections/WhyTapiz";
 
 /* Scroll-triggered fade-in wrapper */
 export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {

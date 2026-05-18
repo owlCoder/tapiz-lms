@@ -8,10 +8,10 @@ import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Users, Plus, UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { InfoBanner, SearchBar } from "../../features/admin/components/shared";
-import { FMAssistantCreateForm, EMPTY_FM_ASSISTANT_CREATE, type FMDeptOption, type FMChairOption } from "../../features/facultyManager/components/FMAssistantCreateForm";
-import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager/components/FMAssistantTableRow";
-import { FMAssistantSkeletonRows } from "../../features/facultyManager/components/FMSkeletonRows";
-import { EMPTY_FM_ASSISTANT_EDIT, type FMAssistantEditForm } from "../../features/facultyManager/components/FMAssistantEditFormCell";
+import { FMAssistantCreateForm, EMPTY_FM_ASSISTANT_CREATE, type FMDeptOption, type FMChairOption } from "../../features/facultyManager/components/assistants/FMAssistantCreateForm";
+import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager/components/assistants/FMAssistantTableRow";
+import { FMAssistantSkeletonRows } from "../../features/facultyManager/components/assistants/FMAssistantSkeletonRows";
+import { EMPTY_FM_ASSISTANT_EDIT, type FMAssistantEditForm } from "../../features/facultyManager/components/assistants/FMAssistantEditFormCell";
 
 export default function FMAssistantsPage() {
   const qc = useQueryClient();

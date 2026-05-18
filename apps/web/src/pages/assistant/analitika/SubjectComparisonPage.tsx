@@ -9,7 +9,8 @@ import { Compare, BarChart, Alert, Info, Activity } from "../../../shared/compon
 import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
 import { SubjectPicker } from "../../../features/analytics/components/comparison/SubjectPicker";
 import { SubjectSummaryCard } from "../../../features/analytics/components/comparison/SubjectSummaryCard";
-import { TrendCompareChart, DistCompareChart } from "../../../features/analytics/components/comparison/CompareCharts";
+import { TrendCompareChart } from "../../../features/analytics/components/comparison/TrendCompareChart";
+import { DistCompareChart } from "../../../features/analytics/components/comparison/DistCompareChart";
 import { AtRiskList } from "../../../features/analytics/components/comparison/AtRiskList";
 import type { Subject } from "../../../shared/models/Subject";
 import { DirectComparison } from "../../../features/analytics/components/comparison/DirectComparation";

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { ArrowRight } from "./LandingIcons";
+import { useAuth } from "../../../../features/auth/hooks/useAuth";
+import { ArrowRight } from "../icons/LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
 
 export function Hero() {

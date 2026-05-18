@@ -1,6 +1,6 @@
-import { X, Check } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { Field, iS } from "../../admin/components/shared";
+import { X, Check } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Field, iS } from "../../../admin/components/shared";
 import type { FMDeptOption, FMChairOption } from "./FMAssistantCreateForm";
 
 export interface FMAssistantEditForm { firstName: string; lastName: string; email: string; departmentId: string; chairId: string; }

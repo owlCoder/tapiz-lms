@@ -7,8 +7,8 @@ import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { InfoBanner, SearchBar } from "../../features/admin/components/shared";
-import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/FMStudentTableRow";
-import { FMStudentSkeletonRows } from "../../features/facultyManager/components/FMSkeletonRows";
+import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/students/FMStudentTableRow";
+import { FMStudentSkeletonRows } from "../../features/facultyManager/components/students/FMStudentSkeletonRows";
 
 export default function FMStudentsPage() {
   const qc = useQueryClient();

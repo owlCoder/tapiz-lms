@@ -1,28 +1,14 @@
-// Tab content for AttendanceModal: renders the correct student list for the active tab.
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { AttendanceDonutChart } from "./AttendanceDonutChart";
-import { PresentStudentRow, AbsentStudentRow } from "./AttendanceStudentRow";
-
+import { PresentStudentRow } from "./PresentStudentRow";
+import { AbsentStudentRow } from "./AbsentStudentRow";
 import type { Attendance } from "../../../../shared/models/Attendance";
+import type { AttendanceStudent, AllRow } from "./types";
+
+export type { AttendanceStudent, AllRow };
 
 type AttendanceTab = "svi" | "prisutni" | "odsutni";
-
-export interface AttendanceStudent {
-  id: number;
-  firstName: string;
-  lastName: string;
-  indexNumber: number;
-  smer: string;
-  enrollmentYear: number;
-}
-
-export interface AllRow {
-  kind: "prisutan" | "odsutan";
-  key: number;
-  student: AttendanceStudent;
-  time: string | null;
-}
 
 interface Props {
   tab: AttendanceTab;
@@ -94,7 +80,6 @@ export function AttendanceTabContent({
     );
   }
 
-  // tab === "odsutni"
   if (filteredAbsent.length === 0) {
     if (search) return <NoStudentsState message={`Nema rezultata za "${search}".`} />;
     return <AllPresentState message="Svi studenti su prisutni!" />;

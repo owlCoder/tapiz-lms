@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
-import { Step0, Step1Institution, Step1, Step2 } from "../../features/auth/components/RegisterSteps";
+import { Step0 } from "../../features/auth/components/register/Step0";
+import { Step1Institution } from "../../features/auth/components/register/Step1Institution";
+import { Step1 } from "../../features/auth/components/register/Step1";
+import { Step2 } from "../../features/auth/components/register/Step2";
 import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
 

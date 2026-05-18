@@ -1,6 +1,6 @@
-import { UserCheck, UserMinus } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { StatusBadge } from "../../admin/components/shared";
+import { UserCheck, UserMinus } from "../../../../shared/components/icons";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import { StatusBadge } from "../../../admin/components/shared";
 
 export interface FMStudentRow {
   id: number;

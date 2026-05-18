@@ -1,5 +1,5 @@
-export { Navbar } from "./Navbar";
-export { Hero } from "./Hero";
-export { Features } from "./Features";
-export { CTA } from "./CTA";
-export { Footer } from "./Footer";
+export { Navbar } from "./navbar/Navbar";
+export { Hero } from "./hero/Hero";
+export { Features } from "./sections/Features";
+export { CTA } from "./sections/CTA";
+export { Footer } from "./footer/Footer";

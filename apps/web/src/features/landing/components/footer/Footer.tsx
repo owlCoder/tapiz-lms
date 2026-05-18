@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../shared/components/icons";
+import { LogoMark } from "../../../../shared/components/icons";
 
 /* ─── Legal dialog ───────────────────────────────────────── */
 function LegalDialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {

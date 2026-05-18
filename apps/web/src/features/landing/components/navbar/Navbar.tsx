@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { LogoMark } from "../../../shared/components/icons";
-import { useTheme } from "../../../shared/hooks/useTheme";
+import { useAuth } from "../../../../features/auth/hooks/useAuth";
+import { LogoMark } from "../../../../shared/components/icons";
+import { useTheme } from "../../../../shared/hooks/useTheme";
 
 const PRODUCT_ITEMS = [
   {
