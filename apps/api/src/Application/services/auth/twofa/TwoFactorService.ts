@@ -20,13 +20,11 @@ const RECOVERY_CODE_COUNT = 8;
 const BCRYPT_ROUNDS = 10;
 
 async function getTOTP(secret: string): Promise<{ validate: (opts: { token: string; window: number }) => number | null }> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const OTPAuth = await import("otpauth") as any;
   return new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secret), digits: 6, period: 30 });
 }
 
 async function generateTOTPSetup(email: string, appName: string): Promise<{ otpauthUrl: string; base32: string }> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const OTPAuth = await import("otpauth") as any;
   const secret = new OTPAuth.Secret({ size: 20 });
   const totp = new OTPAuth.TOTP({ issuer: appName, label: email, algorithm: "SHA1", digits: 6, period: 30, secret });

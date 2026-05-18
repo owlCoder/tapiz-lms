@@ -1,5 +1,4 @@
-﻿import { eq, and } from "drizzle-orm";
-import type { Db } from "../../db/index";
+﻿import type { Db } from "../../db/index";
 import { scoreCells } from "../../db/schema";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { Result, Ok, Err } from "../../../shared/result";

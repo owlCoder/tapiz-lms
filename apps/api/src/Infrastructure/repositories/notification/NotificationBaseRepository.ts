@@ -1,6 +1,6 @@
 import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { notifications, notificationReads, subjects, studentSubjects } from "../../db/schema";
+import { notifications, notificationReads, subjects } from "../../db/schema";
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";

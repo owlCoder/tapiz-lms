@@ -5,7 +5,6 @@ import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFac
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPayload = any;
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";

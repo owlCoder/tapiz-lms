@@ -1,4 +1,4 @@
-﻿import { eq, asc, sql } from "drizzle-orm";
+﻿import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";

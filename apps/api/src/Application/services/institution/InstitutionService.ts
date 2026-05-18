@@ -7,7 +7,7 @@ import type { Faculty } from "../../../Domain/models/Faculty";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Err } from "../../../shared/result";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 
 export class InstitutionService implements IInstitutionService {

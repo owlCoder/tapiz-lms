@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, doublePrecision,
+  pgTable, serial, varchar, integer, boolean, doublePrecision,
   jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { assistants } from "./auth.schema";

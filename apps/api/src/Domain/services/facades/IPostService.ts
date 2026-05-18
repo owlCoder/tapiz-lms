@@ -2,9 +2,7 @@
 import type { Post } from "../../models/Post";
 import type { PostAttachment } from "../../models/PostAttachment";
 import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
-import type { PostSummaryDto } from "../../dto/posts/PostSummaryDto";
 import type { PostPage } from "../../repositories/post/IPostRepository";
-import type { PostAttachmentDto } from "../../dto/posts/PostAttachmentDto";
 import type { CreatePostDto } from "../../dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../dto/posts/UpdatePostDto";
 

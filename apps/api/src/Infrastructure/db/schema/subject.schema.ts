@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, timestamp, smallint,
+  pgTable, serial, varchar, integer, boolean, timestamp,
   index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { assistants, students } from "./auth.schema";

@@ -1,7 +1,7 @@
 ﻿import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
-import { AttendanceStats, AttendanceMatrix, AttendanceMatrixRow } from "../../../Domain/dto/attendance/AttendanceStats";
+import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
