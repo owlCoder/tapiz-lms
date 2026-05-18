@@ -1,5 +1,5 @@
 ﻿import apiClient from "../../../services/apiClient";
-import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto } from "../models/QuestionBank";
+import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto,
 } from "../models/Quiz";
@@ -43,6 +43,9 @@ export const bankService = {
 
   deleteQuestion: (bankId: number, questionId: number) =>
     apiClient.delete<{ message: string }>(`/knowledge/banks/${bankId}/questions/${questionId}`),
+
+  drawRandom: (bankId: number, count: number) =>
+    apiClient.get<QuestionDrawDto[]>(`/knowledge/banks/${bankId}/random?count=${count}`),
 };
 
 // ── Quizzes ────────────────────────────────────────────────────────────────────

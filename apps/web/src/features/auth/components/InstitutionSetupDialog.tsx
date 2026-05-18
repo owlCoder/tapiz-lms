@@ -118,7 +118,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] tracking-[.1em] uppercase text-txt-3 mb-1.5">Fakultet</label>
+              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">Fakultet</label>
               <SelectWrap>
                 <select
                   className={sS}

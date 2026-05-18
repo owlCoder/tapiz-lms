@@ -8,14 +8,16 @@ import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQuerie
 import { QuestionBankList } from "../../../features/knowledge/components/theoretical/QuestionBankList";
 import { QuizList } from "../../../features/knowledge/components/theoretical/QuizList";
 import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
+import { ExamDrawView } from "../../../features/knowledge/components/theoretical/ExamDrawView";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
-type KnowledgeTab = "banks" | "quizzes" | "practical";
+type KnowledgeTab = "banks" | "quizzes" | "practical" | "oral";
 
 const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
-  { id: "banks", label: "Banka pitanja", icon: <Icon.Book size={14} /> },
-  { id: "quizzes", label: "Kvizovi", icon: <Icon.CheckSquare size={14} /> },
-  { id: "practical", label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
+  { id: "banks",    label: "Banka pitanja",    icon: <Icon.Book size={14} /> },
+  { id: "quizzes",  label: "Kvizovi",           icon: <Icon.CheckSquare size={14} /> },
+  { id: "practical",label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
+  { id: "oral",     label: "Usmeni ispit",       icon: <Icon.GraduationCap size={14} /> },
 ];
 
 export default function KnowledgePage() {
@@ -37,11 +39,17 @@ export default function KnowledgePage() {
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
-          <PageHeader
-            title="Provera znanja"
-            subtitle="Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata"
-            icon={<Icon.CheckSquare size={20} />}
-          />
+          <>
+            <PageHeader
+              title="Provera znanja"
+              subtitle="Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata"
+              icon={<Icon.CheckSquare size={20} />}
+            />
+            <div className="-mt-3 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+              <Icon.Info size={14} className="shrink-0 mt-0.5" />
+              <p>Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Za usmene odbrane koristite tab <strong>Usmeni ispit</strong> za nasumično izvlačenje pitanja.</p>
+            </div>
+          </>
         )}
 
         {/* Subject tabs */}
@@ -56,42 +64,37 @@ export default function KnowledgePage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-col gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-                Izaberite predmet
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {subjects.map(s => {
-                  const active = resolvedId === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSelectedId(s.id)}
-                      className="flex flex-col items-start px-3 py-2 text-left transition-colors"
-                      style={{
-                        background: active ? "rgba(94,231,255,0.08)" : "var(--color-ink-300)",
-                        border: active ? "1px solid var(--color-primary-300)" : "1px solid var(--color-border-hi)",
-                        borderTop: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                      }}
-                    >
-                      <span className="text-xs font-semibold" style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-2)" }}>
-                        {s.name}
-                      </span>
-                      <span className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-                        {s.academicYear}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap gap-2">
+              {subjects.map(s => {
+                const active = resolvedId === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSelectedId(s.id)}
+                    className="flex flex-col items-start px-3 py-2 text-left transition-colors"
+                    style={{
+                      background: active ? "rgba(94,231,255,0.08)" : "var(--color-ink-300)",
+                      border: active ? "1px solid var(--color-primary-300)" : "1px solid var(--color-border-hi)",
+                      borderTop: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
+                    }}
+                  >
+                    <span className="text-xs font-semibold" style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-2)" }}>
+                      {s.name}
+                    </span>
+                    <span className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                      {s.academicYear}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {isLoading && <SkeletonKnowledgeList />}
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (
@@ -99,10 +102,9 @@ export default function KnowledgePage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
-                          active ? "bg-white shadow-sm" : "hover:text-gray-700"
+                        className={`flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                          active ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
                         }`}
-                        style={{ color: active ? "var(--color-txt-1)" : "var(--color-txt-3)" }}
                       >
                         {tab.icon}
                         {tab.label}
@@ -115,6 +117,7 @@ export default function KnowledgePage() {
                   {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
                   {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
                   {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
+                  {activeTab === "oral"      && <ExamDrawView subjectId={resolvedId} />}
                 </div>
               </div>
             )}

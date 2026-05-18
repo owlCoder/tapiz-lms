@@ -33,3 +33,10 @@ export interface QuestionBankSummaryDto {
 export interface QuestionBankDetailDto extends QuestionBankSummaryDto {
   questions: QuestionDetailDto[];
 }
+
+export interface QuestionDrawDto {
+  id: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+}

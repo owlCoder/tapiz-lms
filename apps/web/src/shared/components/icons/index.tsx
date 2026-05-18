@@ -12,6 +12,7 @@ export {
   QrCode,
   Layers,
   FileUpload,
+  GraduationCap,
 } from "./NavigationIcons";
 
 export {
