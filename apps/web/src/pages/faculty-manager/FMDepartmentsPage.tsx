@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Table, Plus, Trash, Check, X } from "../../shared/components/icons";
+import { Grid, Plus, Trash, Check, X } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { InfoBanner } from "../../features/admin/components/shared";
 import { Field, iS } from "../../features/admin/components/shared";
@@ -71,7 +71,7 @@ export default function FMDepartmentsPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<Table size={18} />}
+          icon={<Grid size={18} />}
           title="Departmani i katedre"
           subtitle="Organizaciona struktura fakulteta"
           action={

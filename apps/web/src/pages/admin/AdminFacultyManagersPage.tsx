@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Clipboard, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
+import { CheckSquare, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner, FilterBar, SearchBar } from "../../features/admin/components/shared";
 import { ManagerCreateForm, EMPTY_CREATE } from "../../features/admin/components/managers/ManagerCreateForm";
@@ -112,7 +112,7 @@ export default function AdminFacultyManagersPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<Clipboard size={18} />}
+          icon={<CheckSquare size={18} />}
           title="Odgovorna lica fakulteta"
           subtitle={`Upravljanje pristupom po fakultetima · ${managers.length} odgovornih lica`}
           action={

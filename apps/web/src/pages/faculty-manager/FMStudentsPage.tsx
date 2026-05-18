@@ -4,7 +4,7 @@ import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { ActivityMenu, UserCheck, UserMinus } from "../../shared/components/icons";
+import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { InfoBanner, SearchBar } from "../../features/admin/components/shared";
 import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/FMStudentTableRow";
@@ -33,7 +33,7 @@ export default function FMStudentsPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<ActivityMenu size={18} />}
+          icon={<UserCheck size={18} />}
           title="Studenti fakulteta"
           subtitle={`Pregled i aktivacija · ${students.length} studenata`}
         />

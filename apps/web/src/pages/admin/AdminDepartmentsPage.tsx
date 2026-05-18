@@ -6,7 +6,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Table, Plus, Ban, RefreshCw } from "../../shared/components/icons";
+import { Grid, Plus, Ban, RefreshCw } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner } from "../../features/admin/components/shared";
 import { NameForm } from "../../features/admin/components/departments/NameForm";
@@ -99,7 +99,7 @@ export default function AdminDepartmentsPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<Table size={18} />}
+          icon={<Grid size={18} />}
           title="Departmani i katedre"
           subtitle="Hijerarhija organizacionih jedinica"
         />

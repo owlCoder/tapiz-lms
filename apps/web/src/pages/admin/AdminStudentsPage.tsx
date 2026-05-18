@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { ActivityMenu, UserCheck, UserMinus } from "../../shared/components/icons";
+import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner, FilterBar, SearchBar } from "../../features/admin/components/shared";
 import { StudentTableRow, type StudentRow } from "../../features/admin/components/students/StudentTableRow";
@@ -78,7 +78,7 @@ export default function AdminStudentsPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<ActivityMenu size={18} />}
+          icon={<UserCheck size={18} />}
           title="Studenti"
           subtitle={`Aktivacija i fakultet · ${data?.total ?? "—"} studenata`}
         />

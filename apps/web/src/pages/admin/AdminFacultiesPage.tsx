@@ -5,7 +5,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Book, Plus, Trash } from "../../shared/components/icons";
+import { Clipboard, Plus, Trash } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner } from "../../features/admin/components/shared";
 import { FacultyCreateForm } from "../../features/admin/components/faculties/FacultyCreateForm";
@@ -66,7 +66,7 @@ export default function AdminFacultiesPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<Book size={18} />}
+          icon={<Clipboard size={18} />}
           title="Fakulteti"
           subtitle={selectedUnivId ? `${faculties.length} fakulteta · ${selectedUniv?.name ?? ""}` : "Odaberi univerzitet za prikaz fakulteta"}
           action={
