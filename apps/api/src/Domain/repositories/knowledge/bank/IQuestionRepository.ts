@@ -1,10 +1,10 @@
-import type { Result } from "../../../shared/result";
+import type { Result } from "../../../../shared/result";
 import type {
   QuestionDetailDto,
   QuestionDrawDto,
   CreateQuestionDto,
   UpdateQuestionDto,
-} from "../../dto/knowledge/QuestionBankDto";
+} from "../../../dto/knowledge/QuestionBankDto";
 
 export interface IQuestionRepository {
   addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;

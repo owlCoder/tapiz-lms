@@ -1,9 +1,9 @@
-import type { Result } from "../../../shared/result";
-import type { PracticalActivity } from "../../models/PracticalActivity";
+import type { Result } from "../../../../shared/result";
+import type { PracticalActivity } from "../../../models/PracticalActivity";
 import type {
   CreatePracticalActivityDto,
   UpdatePracticalActivityDto,
-} from "../../dto/knowledge/PracticalActivityDto";
+} from "../../../dto/knowledge/PracticalActivityDto";
 
 export interface IPracticalActivityWriteRepository {
   create(assistantId: number, subjectId: number, dto: CreatePracticalActivityDto): Promise<Result<PracticalActivity>>;

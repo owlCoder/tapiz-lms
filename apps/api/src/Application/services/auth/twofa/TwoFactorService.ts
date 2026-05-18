@@ -5,8 +5,8 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import type { ISuperAdminRepository } from "../../../../Domain/repositories/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "../../../../Domain/repositories/IFacultyManagerRepository";
+import type { ISuperAdminRepository } from "../../../../Domain/repositories/admin/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../../../Domain/repositories/admin/IFacultyManagerRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";

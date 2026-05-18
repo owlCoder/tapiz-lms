@@ -7,7 +7,7 @@ import { PracticalActivity } from "../../../Domain/models/PracticalActivity";
 import { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
 import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
 import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
-import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/IPracticalActivityRepository";
+import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,

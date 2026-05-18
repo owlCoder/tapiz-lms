@@ -1,11 +1,11 @@
-import type { Result } from "../../../shared/result";
-import type { ActivitySubmission } from "../../models/ActivitySubmission";
-import type { SubmissionFile } from "../../models/SubmissionFile";
+import type { Result } from "../../../../shared/result";
+import type { ActivitySubmission } from "../../../models/ActivitySubmission";
+import type { SubmissionFile } from "../../../models/SubmissionFile";
 import type {
   SubmissionDto,
   MySubmissionDto,
   GradeSubmissionDto,
-} from "../../dto/knowledge/PracticalActivityDto";
+} from "../../../dto/knowledge/PracticalActivityDto";
 
 export interface IActivitySubmissionRepository {
   findOrCreateSubmission(activityId: number, studentId: number): Promise<Result<ActivitySubmission>>;

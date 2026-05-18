@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import type { IFacultyManagerRepository } from "../../../Domain/repositories/IFacultyManagerRepository";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";

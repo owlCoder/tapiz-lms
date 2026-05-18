@@ -1,5 +1,5 @@
-import type { Result } from "../../shared/result";
-import type { SuperAdmin } from "../models/SuperAdmin";
+import type { Result } from "../../../shared/result";
+import type { SuperAdmin } from "../../models/SuperAdmin";
 
 export interface ISuperAdminRepository {
   findByEmail(email: string): Promise<Result<SuperAdmin | null>>;

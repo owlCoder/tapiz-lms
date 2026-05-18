@@ -6,7 +6,7 @@ import {
 } from "../../db/schema";
 import { Quiz } from "../../../Domain/models/Quiz";
 import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
-import type { IQuizRepository } from "../../../Domain/repositories/knowledge/IQuizRepository";
+import type { IQuizRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizRepository";
 import type {
   QuizSummaryDto,
   QuizDetailDto,

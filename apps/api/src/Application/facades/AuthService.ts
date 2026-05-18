@@ -12,8 +12,8 @@ import { ErrorCode, StatusByCode } from "../../shared/errorCode";
 import type { IAssistantAccountService } from "../../Domain/services/auth/account/IAssistantAccountService";
 import type { IStudentAccountService } from "../../Domain/services/auth/account/IStudentAccountService";
 import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
-import type { ISuperAdminRepository } from "../../Domain/repositories/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "../../Domain/repositories/IFacultyManagerRepository";
+import type { ISuperAdminRepository } from "../../Domain/repositories/admin/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IFacultyRepository } from "../../Domain/repositories/institution/IFacultyRepository";
 import type { IUniversityRepository } from "../../Domain/repositories/institution/IUniversityRepository";
 

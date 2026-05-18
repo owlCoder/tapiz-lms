@@ -2,7 +2,7 @@
 import type { Db } from "../../db/index";
 import { questionBanks, questions, questionOptions } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
-import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/IQuestionBankRepository";
+import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankRepository";
 import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,

@@ -1,10 +1,10 @@
-import type { Result } from "../../../shared/result";
-import type { QuizAttempt } from "../../models/QuizAttempt";
+import type { Result } from "../../../../shared/result";
+import type { QuizAttempt } from "../../../models/QuizAttempt";
 import type {
   AttemptQuestionDto,
   StudentAttemptRowDto,
   AttemptAnswerResultDto,
-} from "../../dto/knowledge/QuizDto";
+} from "../../../dto/knowledge/QuizDto";
 
 export interface IQuizAttemptRepository {
   countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
