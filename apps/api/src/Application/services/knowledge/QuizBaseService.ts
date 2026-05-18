@@ -12,7 +12,7 @@ import type {
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type {
-  QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto,
+  QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 
@@ -55,6 +55,11 @@ export class QuizBaseService {
     if (!result.ok) return result;
     if (!result.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     return Ok(undefined);
+  }
+
+  async drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
+    if (count < 1 || count > 100) return Err("Broj pitanja mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
+    return this.bankRepo.drawRandom(bankId, count);
   }
 
   // ── Questions ──────────────────────────────────────────────────────────────────

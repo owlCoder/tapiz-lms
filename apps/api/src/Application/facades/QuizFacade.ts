@@ -5,6 +5,7 @@ import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,
   QuestionDetailDto,
+  QuestionDrawDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
   CreateQuestionDto,
@@ -44,6 +45,10 @@ export class QuizFacade implements IQuizService {
 
   deleteBank(assistantId: number, bankId: number): Promise<Result<void>> {
     return this.svc.deleteBank(assistantId, bankId);
+  }
+
+  drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
+    return this.svc.drawRandomQuestions(bankId, count);
   }
 
   addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {

@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, count, inArray } from "drizzle-orm";
+﻿import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionBanks, questions, questionOptions } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
@@ -7,6 +7,7 @@ import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,
   QuestionDetailDto,
+  QuestionDrawDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
   CreateQuestionDto,
@@ -272,6 +273,26 @@ export class QuestionBankRepository implements IQuestionBankRepository {
       return Ok((result.rowCount ?? 0) > 0);
     } catch {
       return Err("Greška pri brisanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async drawRandom(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
+    try {
+      const drawn = await this.db
+        .select({ id: questions.id, text: questions.text, type: questions.type, points: questions.points })
+        .from(questions)
+        .where(eq(questions.bank_id, bankId))
+        .orderBy(sql`RANDOM()`)
+        .limit(count);
+
+      return Ok(drawn.map(q => ({
+        id:     q.id,
+        text:   q.text,
+        type:   q.type as "single" | "multiple" | "truefalse",
+        points: q.points,
+      })));
+    } catch {
+      return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

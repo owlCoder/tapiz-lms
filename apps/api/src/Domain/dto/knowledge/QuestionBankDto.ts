@@ -57,3 +57,10 @@ export interface UpdateQuestionDto {
   explanation?: string;
   options?: { text: string; is_correct: boolean }[];
 }
+
+export interface QuestionDrawDto {
+  id: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+}

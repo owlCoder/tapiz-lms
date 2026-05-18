@@ -34,6 +34,17 @@ export function createKnowledgeRouter(
     return c.json(result.value);
   });
 
+  // GET /knowledge/banks/:bankId/random?count=N
+  r.get("/banks/:bankId/random", authenticate, authorize("assistant"), async (c) => {
+    const bankId = intParam(c.req.param("bankId"));
+    if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
+    const count = parseInt(c.req.query("count") ?? "10", 10);
+    if (isNaN(count) || count < 1 || count > 100) return sendError(c, "count mora biti između 1 i 100", 400);
+    const result = await quizService.drawRandomQuestions(bankId, count);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   // POST /knowledge/banks/subject/:subjectId
   r.post("/banks/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));

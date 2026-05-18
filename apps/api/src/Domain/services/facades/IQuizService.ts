@@ -5,6 +5,7 @@ import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,
   QuestionDetailDto,
+  QuestionDrawDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
   CreateQuestionDto,
@@ -28,6 +29,7 @@ export interface IQuizService {
   createBank(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;
   updateBank(assistantId: number, bankId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;
   deleteBank(assistantId: number, bankId: number): Promise<Result<void>>;
+  drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
 
   // Questions
   addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;

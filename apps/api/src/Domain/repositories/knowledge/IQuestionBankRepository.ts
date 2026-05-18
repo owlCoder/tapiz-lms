@@ -6,6 +6,7 @@ import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,
   QuestionDetailDto,
+  QuestionDrawDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
   CreateQuestionDto,
@@ -24,4 +25,5 @@ export interface IQuestionBankRepository {
   updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
   deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>>;
   findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
+  drawRandom(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
 }
