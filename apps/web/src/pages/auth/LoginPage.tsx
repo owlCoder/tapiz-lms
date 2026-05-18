@@ -71,7 +71,7 @@ export default function LoginPage() {
       const axiosErr = err as AxiosError;
       if (axiosErr.response) {
         const status = axiosErr.response.status;
-        if (status === 401) triggerShake("Pogrešno korisnicko ime ili lozinka.");
+        if (status === 401) triggerShake("Pogrešno korisničko ime ili lozinka.");
         else if (status === 403) triggerShake("Nalog je deaktiviran. Kontaktirajte administratora.");
         else if (status === 429) triggerShake("Previše pokušaja. Pokušajte kasnije.");
         else triggerShake("Greška pri prijavi. Pokušajte ponovo.");
@@ -131,8 +131,7 @@ export default function LoginPage() {
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
               <LogoMark bgClassName="fill-primary-700/80" size={50} />
             </div>
-            <p className="text-sm font-semibold text-gray-900">Tapiz</p>
-            <p className="text-xs text-gray-400">Fakultet tehnickih nauka, UNS</p>
+            <p className="text-sm font-semibold text-gray-900">Tapiz LMS</p>
           </div>
         )}
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>

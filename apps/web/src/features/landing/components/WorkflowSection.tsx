@@ -97,47 +97,42 @@ export function WorkflowSection() {
           </p>
         </div>
 
-        {/* Grid 3×2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px"
-          style={{ border: "1px solid var(--color-border)", background: "var(--color-border)" }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {STEPS.map((step) => (
             <div
               key={step.num}
-              className="group relative p-7 flex flex-col gap-4 transition-all duration-200"
-              style={{ background: "var(--color-ink-200)" }}
+              className="group p-6 cursor-default transition-all duration-300 hover:-translate-y-1.5"
+              style={{
+                background: "var(--color-ink-200)",
+                border: "1px solid var(--color-border)",
+                transitionProperty: "transform, border-color, box-shadow",
+              }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.background = "var(--color-ink-300)";
+                const el = e.currentTarget as HTMLDivElement;
+                el.style.borderColor = `${step.accent}50`;
+                el.style.boxShadow = `0 20px 40px -12px ${step.accent}15`;
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLDivElement).style.background = "var(--color-ink-200)";
+                const el = e.currentTarget as HTMLDivElement;
+                el.style.borderColor = "";
+                el.style.boxShadow = "";
               }}
             >
-              {/* Icon */}
               <div
-                className="w-9 h-9 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                style={{ background: `${step.accent}18`, color: step.accent }}
+                className="w-10 h-10 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+                style={{ background: `${step.accent}20`, color: step.accent }}
               >
                 {step.icon}
               </div>
-
-              <div>
-                <h3
-                  className="text-base font-bold mb-1.5 tracking-tight"
-                  style={{ color: "var(--color-txt-1)" }}
-                >
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
-                  {step.body}
-                </p>
-              </div>
-
-              {/* Accent bottom line on hover */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5 transition-opacity duration-200 opacity-0 group-hover:opacity-100"
-                style={{ background: `linear-gradient(90deg, ${step.accent}80, transparent)` }}
-              />
+              <span className="text-[10px] font-bold tracking-wider block mb-1.5 opacity-80" style={{ color: step.accent }}>
+                KORAK {step.num}
+              </span>
+              <h3 className="text-base font-bold mb-2 tracking-tight" style={{ color: "var(--color-txt-1)" }}>
+                {step.title}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
+                {step.body}
+              </p>
             </div>
           ))}
         </div>

@@ -93,7 +93,7 @@ export default function RegisterPage() {
           Dobrodošli!
         </h2>
         <p style={{ fontSize: 13, color: "var(--color-txt-2)", marginBottom: 24 }}>
-          Uspešno ste se registrovali. Za trenutak cete biti preusmereni na prijavu.
+          Uspešno ste se registrovali. Za trenutak ćete biti preusmereni na prijavu.
         </p>
         <div style={{ height: 2, background: "var(--color-ink-400)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "var(--color-primary-300)", animation: "progress-fill 2.8s linear both" }} />
@@ -116,10 +116,10 @@ export default function RegisterPage() {
       >
          {/* Brand */}
               <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-                <LogoMark size={50} className="bg-primary-900" />
+                <LogoMark size={50} className="bg-primary-900 text-white" />
                 <div>
                   <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
-                    Tapiz
+                    Tapiz LMS
                   </div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
                     RELEASE · v{APP_VERSION}
@@ -151,7 +151,7 @@ export default function RegisterPage() {
           </h1>
 
           <p className="mb-8 max-w-95 text-[13px] leading-[1.6] text-txt-2">
-            Pristup samo za studente sa UNS akademskom adresom.
+            Pristup za studente sa akademskom email adresom.
             Verifikacija u 3 koraka.
           </p>
 
@@ -232,7 +232,7 @@ export default function RegisterPage() {
             className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            PRIJAVITE SE ?
+            PRIJAVITE SE 
           </Link>
         </div>
 
@@ -414,7 +414,7 @@ export default function RegisterPage() {
               className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              Vec imate nalog?{" "}
+              Već imate nalog?{" "}
               <Link
                 to="/login"
                 className="border-b border-primary-300 pb-px text-primary-300"

@@ -34,7 +34,25 @@ export function Navbar() {
           </span>
         </div>
 
-        {/* Nav links */}
+        {/* Center nav links */}
+        <nav className="hidden md:flex items-center gap-1">
+          {[
+            { label: "Funkcionalnosti", href: "#features" },
+            { label: "Planovi", href: "#pricing" },
+            { label: "FAQ", href: "#faq" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="px-3 py-1.5 text-sm transition-colors duration-150 hover:text-primary-300"
+              style={{ color: "var(--color-txt-3)" }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Right actions */}
         <nav className="flex items-center gap-2">
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

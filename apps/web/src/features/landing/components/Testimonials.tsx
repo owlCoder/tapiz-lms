@@ -29,22 +29,29 @@ export function Testimonials() {
           {REVIEWS.map((r, i) => (
             <div
               key={i}
-              className="p-7 transition-all duration-200"
+              className="relative p-7 transition-all duration-200"
               style={{
                 background: "var(--color-ink-200)",
                 border: "1px solid var(--color-border)",
               }}
             >
-              <div className="flex gap-1 mb-4" style={{ color: "#BA7517" }}>
+              <div className="absolute top-0 left-0 bottom-0 w-0.5" style={{ background: "#BA751740" }} />
+              <div className="flex gap-0.5 mb-4" style={{ color: "#BA7517" }}>
                 {Array.from({ length: r.stars }).map((_, si) => <Star key={si} />)}
               </div>
-              <p className="text-[15px] leading-relaxed italic mb-5"
+              <p className="text-[14px] leading-relaxed mb-5"
                 style={{ color: "var(--color-txt-2)" }}>
                 &ldquo;{r.text}&rdquo;
               </p>
-              <div>
-                <div className="text-sm font-bold" style={{ color: "var(--color-txt-1)" }}>{r.name}</div>
-                <div className="text-xs mt-0.5" style={{ color: "var(--color-txt-3)" }}>{r.role}</div>
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 flex items-center justify-center text-xs font-black shrink-0"
+                  style={{ background: "#BA751718", color: "#BA7517" }}>
+                  {r.name.charAt(0)}
+                </div>
+                <div>
+                  <div className="text-sm font-bold" style={{ color: "var(--color-txt-1)" }}>{r.name}</div>
+                  <div className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-3)" }}>{r.role}</div>
+                </div>
               </div>
             </div>
           ))}

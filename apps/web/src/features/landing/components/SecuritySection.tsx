@@ -179,6 +179,15 @@ export function SecuritySection() {
               </p>
             </div>
           ))}
+          {/* Placeholder za simetričan grid (7 kartica → 1 prazna) */}
+          <div
+            className="p-6 flex items-center justify-center"
+            style={{ background: "var(--color-ink-200)", border: "1px dashed var(--color-border)" }}
+          >
+            <span className="text-[11px] tracking-widest font-mono" style={{ color: "var(--color-txt-4)" }}>
+              VIŠE USKORO
+            </span>
+          </div>
         </div>
 
         {/* Trust bar */}

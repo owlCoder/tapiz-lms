@@ -41,16 +41,17 @@ export default function LoginForm({
           <div>
             <p className="font-semibold">Testno okruženje</p>
             <p className="text-primary-700 text-xs mt-0.5">
-              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne uticu na produkciono okruženje.
+              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne utiču na produkciono okruženje.
             </p>
             <p className="text-primary-700 text-xs mt-2">
-              Ako ste ovde greškom, predite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz informacionog sistema</a>.
+              Ako ste ovde greškom, pređite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
             </p>
 
             <br />
-            <h3 className="font-medium">Test login</h3>
-            email: <span className="font-mono">assistant@example.com</span><br />
-            lozinka: <span className="font-mono">123456</span>
+            <h3 className="font-medium">Test nalozi</h3>
+            <p className="text-xs mt-1"><span className="font-semibold">Asistent:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
+            <p className="text-xs mt-1"><span className="font-semibold">Fakultetski menadžer:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
+            <p className="text-xs mt-1"><span className="font-semibold">Admin:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span></p>
           </div>
         </div>
       )}

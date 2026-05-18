@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
       <LoginLeftPanel />
 
       {/* Right panel */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12" style={{ background: "var(--color-ink-100)" }}>
         <div
           className="w-full max-w-90"
           style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
@@ -48,7 +48,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h2 className="text-xl font-bold text-gray-900">Proverite email</h2>
               <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
-                Ukoliko nalog postoji, poslacemo vam link za resetovanje lozinke na{" "}
+                Ukoliko nalog postoji, poslaćemo vam link za resetovanje lozinke na{" "}
                 <span className="font-medium text-gray-700">{email}</span>.
               </p>
               <Link
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
                   Zaboravili ste lozinku?
                 </h1>
                 <p className="text-gray-400 mt-1 text-sm">
-                  Unesite vaš email i poslacemo vam link za resetovanje.
+                  Unesite vaš email i poslaćemo vam link za resetovanje.
                 </p>
               </div>
 

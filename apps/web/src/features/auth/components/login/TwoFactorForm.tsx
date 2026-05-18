@@ -63,8 +63,8 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
             className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 mb-4 transition-colors">
             <ArrowLeft size={14} /> Nazad na verifikaciju
           </button>
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-amber-50 mb-3">
-            <Shield size={22} className="text-amber-600" />
+          <div className="mb-3">
+            <Shield size={28} className="text-amber-500" />
           </div>
           <h1 className="text-xl font-bold text-gray-900">Recovery kod</h1>
           <p className="text-gray-400 mt-1 text-sm">Unesite jedan od vaših recovery kodova koji ste sačuvali pri podešavanju 2FA.</p>
@@ -93,10 +93,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
     <div className="w-full max-w-sm mx-auto" style={{ animation: "fadeInUp 0.35s ease both" }}>
       <div className="mb-8">
         <div className="relative inline-flex mb-2 -ml-1">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-primary-600 bg-primary-50">
-            <Shield size={24} />
-          </div>
-          <span className="absolute inset-0 rounded-2xl animate-ping opacity-20" style={{ background: "hsl(var(--primary-400))", animationDuration: "2s" }} />
+          <Shield size={28} className="text-primary-600" />
         </div>
         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dvofaktorska verifikacija</h1>
         <p className="text-gray-400 mt-1.5 text-sm leading-relaxed">

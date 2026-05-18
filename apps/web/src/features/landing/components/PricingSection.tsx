@@ -25,7 +25,7 @@ export function PricingSection() {
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            Transparentne cene.<br />Bez iznenađenja.
+            Planovi.<br />Bez iznenađenja.
           </h2>
           <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
             Tapiz je besplatan tokom beta faze. Svi planovi uključuju sigurnost, podršku i redovne nadogradnje.

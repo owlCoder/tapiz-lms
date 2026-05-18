@@ -1,130 +1,92 @@
-// WhyTapiz.tsx – comparison table section, fully responsive
-
-const ROWS: [string, boolean, boolean | "partial", boolean | "partial"][] = [
-  ["QR prisustvo u realnom vremenu",   true, false,     "partial"],
-  ["Bodovne tabele s auto-formulama",  true, false,     "partial"],
-  ["Napredna analitika i trendovi",    true, false,     false],
-  ["Dvofaktorska autentikacija",       true, false,     true],
-  ["CSV / PDF export",                 true, false,     true],
-  ["Verzionisanje bodova",             true, false,     false],
-  ["Mobilna aplikacija",               true, false,     "partial"],
+const ROWS: [string, string, boolean, boolean | "partial", boolean | "partial"][] = [
+  ["QR prisustvo u realnom vremenu",  "Niko u regionu nema rolling QR vezan za studenta",       true, false,     "partial"],
+  ["Bodovne tabele sa auto-formulama","Automatski zbir, prag, CSV/PDF export jednim klikom",    true, false,     "partial"],
+  ["Napredna analitika i trendovi",   "Dashboard po predmetu, grupi i studentu",                true, false,     false],
+  ["Dvofaktorska autentikacija",      "TOTP + recovery kodovi, bez eksternih servisa",          true, false,     true],
+  ["Verzionisanje bodova",            "Ko je, kada i šta promenio — uvek vidljivo",             true, false,     false],
+  ["Mobilna aplikacija",              "QR skeniranje direktno iz pretraživača, bez instalacije",true, false,     "partial"],
 ];
 
-const COLS = ["Tapiz", "Stare metode", "Kompetitori"] as const;
+const COLS = ["Tapiz", "Stare metode", "Ostali"] as const;
 
-function Cell({ v, compact }: { v: boolean | "partial"; compact?: boolean }) {
-  if (v === true)      return <span className={`text-[#1D9E75] ${compact ? "text-base" : "text-lg"}`}>✓</span>;
-  if (v === "partial") return <span className={`text-[#BA7517] font-bold ${compact ? "text-xs" : "text-sm"}`}>~</span>;
-  return <span className={`${compact ? "text-base" : "text-lg"}`} style={{ color: "var(--color-txt-4)" }}>✗</span>;
+function Dot({ v }: { v: boolean | "partial" }) {
+  if (v === true)      return <span className="text-[#1D9E75] text-base font-black">✓</span>;
+  if (v === "partial") return <span className="text-[#BA7517] text-xs font-bold">~</span>;
+  return <span style={{ color: "var(--color-txt-4)" }} className="text-base">✗</span>;
 }
 
 export function WhyTapiz() {
   return (
-    <section style={{ background: "var(--color-ink-100)" }} className="pb-16 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto">
+    <section style={{ background: "var(--color-ink-100)" }} className="py-20 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto">
 
-        {/* Header */}
-        <div className="text-center mb-12">
-          <span className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
-            style={{ color: "#1D9E75", background: "rgba(29,158,117,0.1)", border: "1px solid rgba(29,158,117,0.25)" }}>
-            POREĐENJE
-          </span>
-          <h2 className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
-            style={{ color: "var(--color-txt-1)" }}>
+        <div className="mb-12">
+          <div className="kicker text-primary-300 mb-3">// poređenje</div>
+          <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-bold tracking-[-0.03em] leading-tight text-txt-1">
             Zašto baš Tapiz?
           </h2>
-          <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
-            Pogledajte kako se Tapiz poredi sa tradicionalnim metodama i konkurencijom.
+          <p className="text-sm mt-3 max-w-md" style={{ color: "var(--color-txt-3)" }}>
+            Tapiz radi stvari koje drugi sistemi ne rade — ili rade polovično.
           </p>
         </div>
 
-        {/* ── Desktop table (md+) ── */}
+        {/* Desktop */}
         <div className="hidden md:block overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
-          {/* Header row */}
-          <div className="grid grid-cols-[2fr_1fr_1fr_1fr]" style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
-            <div className="py-4 px-5" />
+          {/* Header */}
+          <div className="grid grid-cols-[1fr_180px_1fr_1fr_1fr]" style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
+            <div className="py-3 px-5 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)" }}>Funkcionalnost</div>
+            <div className="py-3 px-4 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)", borderLeft: "1px solid var(--color-border)" }}>Prednost</div>
             {COLS.map((label, i) => (
-              <div key={label}
-                className="py-4 px-4 text-center font-bold text-sm"
+              <div key={label} className="py-3 px-4 text-center text-[11px] font-mono uppercase tracking-wider font-bold"
                 style={{
-                  color: i === 0 ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                  background: i === 0 ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "transparent",
+                  color: i === 0 ? "var(--color-primary-300)" : "var(--color-txt-4)",
+                  background: i === 0 ? "color-mix(in srgb, var(--color-primary-300) 6%, transparent)" : "transparent",
                   borderLeft: "1px solid var(--color-border)",
                 }}>
                 {label}
               </div>
             ))}
           </div>
-
-          {/* Data rows */}
-          {ROWS.map(([label, tapiz, old, comp], ri) => (
-            <div key={ri}
-              className="grid grid-cols-[2fr_1fr_1fr_1fr]"
-              style={{
-                borderBottom: ri < ROWS.length - 1 ? "1px solid var(--color-border)" : "none",
-                background: ri % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
-              }}>
-              <div className="py-3.5 px-5 text-sm font-medium" style={{ color: "var(--color-txt-2)" }}>{label}</div>
+          {ROWS.map(([label, edge, tapiz, old, comp], ri) => (
+            <div key={ri} className="grid grid-cols-[1fr_180px_1fr_1fr_1fr]"
+              style={{ borderBottom: ri < ROWS.length - 1 ? "1px solid var(--color-border)" : "none", background: ri % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)" }}>
+              <div className="py-3.5 px-5">
+                <div className="text-sm font-medium" style={{ color: "var(--color-txt-2)" }}>{label}</div>
+              </div>
+              <div className="py-3.5 px-4 text-xs leading-snug" style={{ color: "var(--color-txt-4)", borderLeft: "1px solid var(--color-border)" }}>{edge}</div>
               {([tapiz, old, comp] as (boolean | "partial")[]).map((v, ci) => (
-                <div key={ci}
-                  className="text-center py-3.5 px-4"
-                  style={{
-                    borderLeft: "1px solid var(--color-border)",
-                    background: ci === 0 ? "color-mix(in srgb, var(--color-primary-300) 5%, transparent)" : "transparent",
-                  }}>
-                  <Cell v={v} />
+                <div key={ci} className="text-center py-3.5 px-4 flex items-center justify-center"
+                  style={{ borderLeft: "1px solid var(--color-border)", background: ci === 0 ? "color-mix(in srgb, var(--color-primary-300) 4%, transparent)" : "transparent" }}>
+                  <Dot v={v} />
                 </div>
               ))}
             </div>
           ))}
         </div>
 
-        {/* ── Mobile layout (< md) ── */}
-        <div className="md:hidden space-y-1">
-          {/* Column header chips */}
-          <div className="grid grid-cols-3 gap-2 mb-5">
-            {COLS.map((label, i) => (
-              <div key={label}
-                className="py-2 px-1 text-center text-[11px] font-bold leading-tight"
-                style={{
-                  color: i === 0 ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                  background: i === 0 ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-300)",
-                  border: `1px solid ${i === 0 ? "color-mix(in srgb, var(--color-primary-300) 30%, transparent)" : "var(--color-border)"}`,
-                }}>
-                {label}
+        {/* Mobile */}
+        <div className="md:hidden space-y-3">
+          {ROWS.map(([label, edge, tapiz, old, comp], ri) => (
+            <div key={ri} className="p-4" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+              <div className="text-sm font-semibold mb-1" style={{ color: "var(--color-txt-1)" }}>{label}</div>
+              <div className="text-[11px] mb-3" style={{ color: "var(--color-txt-4)" }}>{edge}</div>
+              <div className="grid grid-cols-3 gap-2">
+                {COLS.map((col, ci) => (
+                  <div key={ci} className="flex flex-col items-center gap-1 py-2"
+                    style={{ background: ci === 0 ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-300)" }}>
+                    <Dot v={[tapiz, old, comp][ci] as boolean | "partial"} />
+                    <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>{col}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
 
-          {/* Feature rows */}
-          <div className="overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
-            {ROWS.map(([label, tapiz, old, comp], ri) => (
-              <div key={ri}
-                className="px-4 py-3.5"
-                style={{
-                  borderBottom: ri < ROWS.length - 1 ? "1px solid var(--color-border)" : "none",
-                  background: ri % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
-                }}>
-                <p className="text-[13px] font-medium mb-2.5 leading-snug" style={{ color: "var(--color-txt-2)" }}>{label}</p>
-                <div className="grid grid-cols-3 gap-2">
-                  {([tapiz, old, comp] as (boolean | "partial")[]).map((v, ci) => (
-                    <div key={ci}
-                      className="flex justify-center items-center h-8"
-                      style={{ background: ci === 0 ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-300)" }}>
-                      <Cell v={v} compact />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Legend */}
-          <div className="flex items-center justify-center gap-5 pt-4 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
-            <span className="flex items-center gap-1.5"><span className="text-[#1D9E75]">✓</span> Da</span>
-            <span className="flex items-center gap-1.5"><span className="text-[#BA7517] font-bold">~</span> Delimično</span>
-            <span className="flex items-center gap-1.5" style={{ color: "var(--color-txt-4)" }}>✗ Ne</span>
-          </div>
+        <div className="flex items-center gap-6 mt-6 text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>
+          <span className="flex items-center gap-1.5"><span className="text-[#1D9E75]">✓</span> Da</span>
+          <span className="flex items-center gap-1.5"><span className="text-[#BA7517] font-bold">~</span> Delimično</span>
+          <span className="flex items-center gap-1.5">✗ Ne</span>
         </div>
 
       </div>
