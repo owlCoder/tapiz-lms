@@ -1,6 +1,6 @@
 // Form to initiate account deactivation with a confirmation step.
 import { useState, useRef, useEffect } from "react";
-import apiClient from "../../../services/apiClient";
+import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { ErrBanner } from "./SettingsSection";
 import { X, Alert, Ban } from "../../../shared/components/icons";
@@ -28,8 +28,11 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
     setDeactLoading(true);
     setDeactErr(null);
     try {
-      const endpoint = isAssistant ? "/auth/deactivate-account" : "/auth/deactivate-student-account";
-      await apiClient.post(endpoint, { password: deactPw });
+      if (isAssistant) {
+        await authService.deactivateAccount(deactPw);
+      } else {
+        await authService.deactivateStudentAccount(deactPw);
+      }
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       window.location.href = "/login";

@@ -6,12 +6,12 @@ import { Column } from "../../../shared/models/Column";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../services/scoreSheetService";
+import { excelService } from "../services/excelService";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 
-const PDF_API   = import.meta.env.VITE_PDF_API_URL   ?? "https://evident-pdf-api.vercel.app";
-const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
+const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
 
 interface Confirm {
   title: string;
@@ -167,19 +167,14 @@ export function useSheetActions(
     if (!sheet) return;
     setExportingExcel(true);
     try {
-      const r = await fetch(`${EXCEL_API}/api/excel/score-sheet`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await excelService.exportScoreSheet(
+        {
           sheetName: sheet.name, subjectName: sheet.name, academicYear: sheet.academicYear,
           columns: sheet.columns.filter((c) => !c.isHidden).map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, isHidden: c.isHidden })),
           rows: sheet.rows.map((r) => ({ studentName: r.studentName, indexNumber: r.indexNumber, computedCells: r.computedCells })),
-        }),
-      });
-      if (!r.ok) throw new Error();
-      const url = URL.createObjectURL(await r.blob());
-      const a = document.createElement("a"); a.href = url; a.download = `${sheet.name}_${sheet.academicYear}.xlsx`; a.click();
-      URL.revokeObjectURL(url);
+        },
+        `${sheet.name}_${sheet.academicYear}.xlsx`,
+      );
       showToast("Excel sa podacima kreiran", true);
     } catch { showToast("Proverite vezu sa Evident XLSX API servisom", false); }
     finally { setExportingExcel(false); }

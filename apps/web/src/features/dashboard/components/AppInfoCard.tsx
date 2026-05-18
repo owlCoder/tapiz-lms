@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../../shared/components/icons";
+import { statusService, StatusData } from "../services/statusService";
 
 declare const __APP_VERSION__: string;
 const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.5.18";
 
 type ServiceStatus = "operational" | "degraded" | "outage";
-
-interface ServiceRow { name: string; status: ServiceStatus; latency: number | null; }
-interface StatusData { updated_at: string; services: ServiceRow[]; }
 
 const STATUS_CFG: Record<ServiceStatus, { label: string; color: string; dot: string }> = {
   operational: { label: "Radi",        color: "text-good", dot: "bg-good" },
@@ -46,11 +44,7 @@ export function AppInfoCard() {
   const [status, setStatus] = useState<StatusData | null>(null);
 
   useEffect(() => {
-    const base = import.meta.env.VITE_API_URL ?? "";
-    fetch(`${base}/status`)
-      .then(r => r.ok ? r.json() as Promise<StatusData> : Promise.reject())
-      .then(setStatus)
-      .catch(() => {});
+    statusService.getStatus().then(setStatus).catch(() => {});
   }, []);
 
   const visibleServices = status?.services.filter(s => VISIBLE.includes(s.name)) ?? [];
