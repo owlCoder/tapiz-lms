@@ -85,18 +85,6 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     return c.json(result.value);
   });
 
-  r.patch("/assistants/:id/plan", async (c) => {
-    const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
-    const result = await adminService.updateAssistantPlan(
-      id,
-      body.plan,
-      body.planExpiresAt ? new Date(body.planExpiresAt) : null,
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Plan ažuriran" });
-  });
-
   r.patch("/assistants/:id/institution", async (c) => {
     const id = intParam(c.req.param("id"));
     const body = await c.req.json();

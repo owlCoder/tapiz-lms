@@ -17,9 +17,8 @@ export interface IAdminService {
   updateFacultyManager(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>>;
   deleteFacultyManager(id: number): Promise<Result<void>>;
 
-  getAllAssistantsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>>;
+  getAllAssistantsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>>;
   getAssistantById(id: number): Promise<Result<Assistant>>;
-  updateAssistantPlan(id: number, plan: string, planExpiresAt: Date | null): Promise<Result<void>>;
   updateAssistantInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>>;
   activateAssistant(id: number, isActive: boolean): Promise<Result<void>>;
 

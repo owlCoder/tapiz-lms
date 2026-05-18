@@ -158,3 +158,12 @@ CREATE INDEX IF NOT EXISTS idx_notif_subject ON notifications (subject_id, "crea
 -- Performance — forms.createdAt index
 -- ══════════════════════════════════════════════════════════════
 CREATE INDEX IF NOT EXISTS idx_forms_created_at ON forms ("createdAt" DESC);
+
+-- ══════════════════════════════════════════════════════════════
+-- Uklanjanje nekorišćenih plan kolona sa assistants
+-- Plan se uvek čita iz faculty/university licence (PlanService)
+-- ══════════════════════════════════════════════════════════════
+ALTER TABLE assistants
+  DROP COLUMN IF EXISTS plan,
+  DROP COLUMN IF EXISTS "planExpiresAt",
+  DROP COLUMN IF EXISTS "planUpdatedAt";

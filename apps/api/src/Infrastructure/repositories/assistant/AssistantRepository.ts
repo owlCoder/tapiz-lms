@@ -96,7 +96,7 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>> {
+  async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>> {
     try {
       const conditions: any[] = [];
       if (universityId) conditions.push(eq(assistants.universityId, universityId));
@@ -120,7 +120,6 @@ export class AssistantRepository implements IAssistantRepository {
           lastName: assistants.lastName,
           email: assistants.email,
           isActive: assistants.isActive,
-          plan: assistants.plan,
           facultyId: assistants.facultyId,
           universityId: assistants.universityId,
         })

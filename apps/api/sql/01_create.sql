@@ -104,10 +104,6 @@ CREATE TABLE assistants (
   "totpRecoveryCodes"   TEXT,
   "lastLoginAt"         TIMESTAMPTZ            DEFAULT NULL,
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  -- Plan system
-  plan                  TEXT          NOT NULL DEFAULT 'pro',
-  "planExpiresAt"       TIMESTAMPTZ,
-  "planUpdatedAt"       TIMESTAMPTZ,
   -- Institutional affiliation (nullable)
   "universityId"        INTEGER                REFERENCES universities(id),
   "facultyId"           INTEGER                REFERENCES faculties(id),

@@ -7,7 +7,7 @@ export interface IAssistantRepository {
   findByEmail(email: string): Promise<Result<Assistant | null>>;
   findById(id: number): Promise<Result<Assistant>>;
   findAll(): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>>;
-  findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "plan" | "facultyId" | "universityId">>>>;
+  findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>>;
   save(assistant: Partial<Assistant>): Promise<Result<Assistant>>;
   update(assistant: Assistant): Promise<Result<Assistant>>;
   updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>>;

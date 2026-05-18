@@ -17,10 +17,6 @@ export const assistants = pgTable("assistants", {
   totpSecret: text("totpSecret"),
   totpRecoveryCodes: text("totpRecoveryCodes"),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-  // Plan sistem (Etapa 1)
-  plan: text("plan").notNull().default("pro"),
-  planExpiresAt: timestamp("planExpiresAt", { withTimezone: true }),
-  planUpdatedAt: timestamp("planUpdatedAt", { withTimezone: true }),
   // Institucionalna pripadnost (Etapa 4 — FK se dodaju po kreiranju tabela)
   universityId: integer("universityId"),
   facultyId: integer("facultyId"),

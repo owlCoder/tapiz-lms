@@ -69,22 +69,6 @@ export class AdminService implements IAdminService {
     return this.assistantRepo.findById(id);
   }
 
-  async updateAssistantPlan(id: number, plan: string, planExpiresAt: Date | null): Promise<Result<void>> {
-    try {
-      const result = await this.assistantRepo.findById(id);
-      if (!result.ok) return result;
-      const assistant = result.value;
-      if (!assistant) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      (assistant as any).plan = plan;
-      (assistant as any).planExpiresAt = planExpiresAt;
-      (assistant as any).planUpdatedAt = new Date();
-      await this.assistantRepo.update(assistant);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju plana", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
   async updateAssistantInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
     return this.assistantRepo.updateInstitution(id, data);
   }

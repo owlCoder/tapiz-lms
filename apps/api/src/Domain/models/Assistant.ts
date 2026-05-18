@@ -1,5 +1,3 @@
-import type { PlanType } from "../types";
-
 export class Assistant {
   id!: number;
   email!: string;
@@ -13,9 +11,6 @@ export class Assistant {
   totpSecret!: string | null;
   totpRecoveryCodes!: string | null;
   createdAt!: Date;
-  plan!: PlanType;
-  planExpiresAt!: Date | null;
-  planUpdatedAt!: Date | null;
   universityId!: number | null;
   facultyId!: number | null;
   departmentId!: number | null;
