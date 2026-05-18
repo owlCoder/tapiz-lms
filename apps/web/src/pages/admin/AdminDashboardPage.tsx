@@ -104,13 +104,12 @@ export default function AdminDashboardPage() {
           </p>
         </section>
 
-        <StatusBar />
-
         <div className="py-7 flex flex-col gap-7">
 
-          {/* 00 · Sistemski parametri */}
+          {/* 00 · Status sistema */}
           <section>
-            <SectionHeader num="00" title="SISTEMSKI PARAMETRI" />
+            <SectionHeader num="00" title="STATUS SISTEMA" />
+            <StatusBar />
             <MaintenanceCard userId={user?.sub ?? 0} />
           </section>
 

@@ -36,7 +36,7 @@ export function DashboardHero({
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
-    <section className="grid gap-7 pb-7 pt-2 border-b border-border grid-cols-1 lg:grid-cols-2">
+    <section className="grid gap-7 pb-7 pt-2 grid-cols-1 lg:grid-cols-2">
       <div>
         <div className="font-mono text-[10.5px] tracking-[.18em] uppercase text-txt-3 flex items-center gap-3 mb-3.5">
           <span className="w-2 h-2 bg-signal-400 tz-pulse shrink-0" />

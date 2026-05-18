@@ -73,7 +73,7 @@ export default function FMDashboardPage() {
       <div className="flex flex-col gap-0">
 
         {/* Hero */}
-        <section className="grid gap-7 pb-7 pt-2 border-b border-border grid-cols-1 lg:grid-cols-2">
+        <section className="grid gap-7 pb-7 pt-2 grid-cols-1 lg:grid-cols-2">
           <div>
             <div className="font-mono text-[10.5px] tracking-[.18em] uppercase text-txt-3 flex items-center gap-3 mb-3.5">
               <span className="w-2 h-2 bg-primary-300 shrink-0" />

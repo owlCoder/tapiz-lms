@@ -22,7 +22,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
   const remS = Math.floor((remaining % 60_000) / 1000);
 
   return (
-    <div className={`flex flex-wrap items-center gap-0 border-b border-t border-border bg-ink-100 text-[11px] font-mono ${isActive ? "border-l-[3px] border-l-warn" : ""}`}>
+    <div className={`flex flex-wrap items-center gap-0 border-b border-t border-border bg-ink-100 text-[11px] font-mono mt-2 ${isActive ? "border-l-[3px] border-l-warn" : ""}`}>
       {/* Status label */}
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border shrink-0">
         <div className={`w-7 h-7 shrink-0 flex items-center justify-center border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-border-hi bg-ink-300 text-primary-300"}`}>

@@ -27,7 +27,7 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-0 border-b border-border bg-ink-100 text-[11px] font-mono">
+    <div className="flex flex-wrap items-center gap-0 border-y border-border bg-ink-100 text-[11px] font-mono">
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border">
         <span className={`w-1.5 h-1.5 shrink-0 ${ok ? "bg-good tz-pulse" : "bg-warn"}`} />
         <span className={`tracking-[.06em] font-medium ${ok ? "text-good" : "text-warn"}`}>

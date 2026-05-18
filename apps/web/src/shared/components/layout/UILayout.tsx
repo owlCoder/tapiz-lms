@@ -44,9 +44,8 @@ export default function Layout({
   const isAssistant = user?.role === "assistant";
   const needsInstitutionSetup =
     (isAssistant || isStudent) &&
-    !user?.universityId &&
+    (!user?.universityId || !user?.facultyId) &&
     localStorage.getItem(INSTITUTION_SETUP_KEY) !== "true";
-  const [institutionDismissed, setInstitutionDismissed] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -123,8 +122,8 @@ export default function Layout({
         />
         {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
         {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-        {needsInstitutionSetup && !institutionDismissed && (
-          <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => setInstitutionDismissed(true)} />
+        {needsInstitutionSetup && (
+          <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
         )}
 
         {/* Main content */}
