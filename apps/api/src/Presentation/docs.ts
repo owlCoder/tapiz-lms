@@ -252,7 +252,7 @@ function buildContent(): string {
   parts.push("</div>");
 
   parts.push(section("ses","Sessions — /api/sessions",
-    "Valid session types: <code>Predavanja</code> · <code>Računarske vežbe</code> · <code>Auditorne vežbe</code> · <code>Labaratorijske vežbe</code>"));
+    "Valid session types: <code>Predavanja</code> · <code>Računarske vežbe</code> · <code>Auditorne vežbe</code> · <code>Laboratorijske vežbe</code>"));
   parts.push(ep("GET","/api/sessions","List all sessions for a subject","assistant","se-all",null,[["subjectId","Subject ID",true]],[[200,"Session[]"]]));
   parts.push(ep("GET","/api/sessions/active","Get the currently active (open QR) session","assistant","se-act",null,[["subjectId","Subject ID",true]],[[200,"Session | null"]]));
   parts.push(ep("POST","/api/sessions/generate","Create a session and generate its QR code","assistant","se-gen",

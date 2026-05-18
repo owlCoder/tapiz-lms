@@ -6,6 +6,7 @@ import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { ISuperAdminRepository } from "../../../../Domain/repositories/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../../../Domain/repositories/IFacultyManagerRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
@@ -38,6 +39,7 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
     private readonly superAdminRepo?: ISuperAdminRepository,
+    private readonly facultyManagerRepo?: IFacultyManagerRepository,
   ) {}
 
   // ── Email OTP send ────────────────────────────────────────────────────────
@@ -129,6 +131,12 @@ export class TwoFactorService implements ITwoFactorService {
       if (!r.ok || !r.value) return "no_secret";
       totpSecret = r.value.totpSecret ?? null;
       totpRecoveryCodes = r.value.totpRecoveryCodes ?? null;
+    } else if (identity.role === "faculty_manager" as string) {
+      if (!this.facultyManagerRepo) return "no_secret";
+      const r = await this.facultyManagerRepo.findById(identity.id);
+      if (!r.ok || !r.value) return "no_secret";
+      totpSecret = r.value.totpSecret ?? null;
+      totpRecoveryCodes = r.value.totpRecoveryCodes ?? null;
     } else {
       const r = await this.studentRepo.findByIdFull(identity.id);
       if (!r.ok || !r.value) return "no_secret";
@@ -185,6 +193,16 @@ export class TwoFactorService implements ITwoFactorService {
         const sa = saResult.value;
         const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as any }, code);
         if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as any });
+      }
+    }
+
+    // Check faculty_manager
+    if (this.facultyManagerRepo) {
+      const fmResult = await this.facultyManagerRepo.findByEmail(email).catch(() => null);
+      if (fmResult?.ok && fmResult.value) {
+        const fm = fmResult.value;
+        const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as any }, code);
+        if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as any });
       }
     }
 

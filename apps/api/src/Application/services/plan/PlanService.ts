@@ -15,19 +15,19 @@ export class PlanService {
   ) {}
 
   async resolveEffectivePlan(assistant: Assistant): Promise<PlanType> {
-    if (assistant.universityId) {
-      const result = await this.universityRepo.findById(assistant.universityId);
-      if (result.ok && result.value?.licenseActive && !isExpired(result.value.licenseExpiresAt)) {
-        return result.value.plan as PlanType;
-      }
-    }
     if (assistant.facultyId) {
       const result = await this.facultyRepo.findById(assistant.facultyId);
       if (result.ok && result.value?.licenseActive && !isExpired(result.value.licenseExpiresAt)) {
         return result.value.plan as PlanType;
       }
     }
-    return assistant.plan;
+    if (assistant.universityId) {
+      const result = await this.universityRepo.findById(assistant.universityId);
+      if (result.ok && result.value?.licenseActive && !isExpired(result.value.licenseExpiresAt)) {
+        return result.value.plan as PlanType;
+      }
+    }
+    return "starter";
   }
 
   hasFeature(plan: PlanType, feature: FeatureKey): boolean {

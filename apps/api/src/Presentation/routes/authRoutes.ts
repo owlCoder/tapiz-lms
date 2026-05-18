@@ -7,12 +7,14 @@ import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
 import type { ISuperAdminRepository } from "../../Domain/repositories/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../Domain/repositories/IFacultyManagerRepository";
+import type { IFacultyRepository } from "../../Domain/repositories/institution/IFacultyRepository";
+import type { IUniversityRepository } from "../../Domain/repositories/institution/IUniversityRepository";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPayload = any;
 
 const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
-export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: IFacultyManagerRepository): Hono {
+export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISuperAdminRepository, twoFactorService?: ITwoFactorService, facultyManagerRepo?: IFacultyManagerRepository, facultyRepo?: IFacultyRepository, universityRepo?: IUniversityRepository): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -236,8 +238,32 @@ export function createAuthRouter(authService: IAuthService, superAdminRepo?: ISu
       const fmResult = await facultyManagerRepo.findById(payload.sub);
       if (!fmResult.ok || !fmResult.value) return sendError(c, "Menadžer nije pronađen", 404);
       const fm = fmResult.value;
+      let fmPlan = "starter";
+      let facShortName: string | null = null, facName: string | null = null;
+      let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
+      if (facultyRepo) {
+        const fac = await facultyRepo.findById(fm.facultyId);
+        if (fac.ok && fac.value) {
+          facShortName = fac.value.shortName ?? null;
+          facName = fac.value.name ?? null;
+          univId = fac.value.universityId ?? null;
+          if (fac.value.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
+            fmPlan = fac.value.plan ?? "starter";
+          }
+        }
+        if (univId && universityRepo) {
+          const univ = await universityRepo.findById(univId);
+          if (univ.ok && univ.value) {
+            univShortName = univ.value.shortName ?? null;
+            univName = univ.value.name ?? null;
+            if (fmPlan === "starter" && univ.value.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
+              fmPlan = univ.value.plan ?? "starter";
+            }
+          }
+        }
+      }
       const token = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: fm.facultyId, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );

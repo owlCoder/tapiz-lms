@@ -9,7 +9,7 @@ const VALID_SESSION_TYPES: SessionType[] = [
   "Predavanja",
   "Računarske vežbe",
   "Auditorne vežbe",
-  "Labaratorijske vežbe",
+  "Laboratorijske vežbe",
   "Konsultacije",
 ];
 

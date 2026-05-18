@@ -38,7 +38,7 @@ export class LoginService implements ILoginService {
   private async buildAssistantToken(assistant: Assistant): Promise<string> {
     const effectivePlan: PlanType = this.planService
       ? await this.planService.resolveEffectivePlan(assistant)
-      : (assistant.plan ?? "pro");
+      : "starter";
 
     let univShortName: string | null = null;
     let univName: string | null = null;
@@ -261,16 +261,32 @@ export class LoginService implements ILoginService {
       let univId: number | null = null;
       let univShortName: string | null = null;
       let univName: string | null = null;
+      let fmPlan: string = "starter";
       if (this.facultyRepo) {
         const fac = await this.facultyRepo.findById(fm.facultyId);
-        if (fac.ok) { facShortName = fac.value?.shortName ?? null; facName = fac.value?.name ?? null; univId = fac.value?.universityId ?? null; }
+        if (fac.ok) {
+          facShortName = fac.value?.shortName ?? null;
+          facName = fac.value?.name ?? null;
+          univId = fac.value?.universityId ?? null;
+          if (fac.value?.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
+            fmPlan = fac.value.plan ?? "starter";
+          }
+        }
         if (univId && this.universityRepo) {
           const univ = await this.universityRepo.findById(univId);
-          if (univ.ok) { univShortName = univ.value?.shortName ?? null; univName = univ.value?.name ?? null; }
+          if (univ.ok) {
+            univShortName = univ.value?.shortName ?? null;
+            univName = univ.value?.name ?? null;
+            if (!fmPlan || fmPlan === "starter") {
+              if (univ.value?.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
+                fmPlan = univ.value.plan ?? "starter";
+              }
+            }
+          }
         }
       }
       const fmToken = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: "institution", universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
         JWT_SECRET,
         { expiresIn: "8h" },
       );

@@ -24,7 +24,7 @@ import { attendances } from "../../../Infrastructure/db/schema";
 import { eq, count } from "drizzle-orm";
 
 const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
-const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Labaratorijske vežbe", "Konsultacije"];
+const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Laboratorijske vežbe", "Konsultacije"];
 const qrImageKey = (sessionId: number) => `session:qr:${sessionId}`;
 
 export class SessionBaseService implements ISessionBaseService {
