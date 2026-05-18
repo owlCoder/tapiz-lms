@@ -1,0 +1,78 @@
+import {
+  pgTable, serial, varchar, integer, boolean, text, timestamp, smallint,
+} from "drizzle-orm/pg-core";
+
+export const assistants = pgTable("assistants", {
+  id:                serial("id").primaryKey(),
+  email:             varchar("email", { length: 150 }).notNull().unique(),
+  passwordHash:      text("passwordHash").notNull(),
+  firstName:         varchar("firstName", { length: 100 }).notNull(),
+  lastName:          varchar("lastName", { length: 100 }).notNull(),
+  isActive:          boolean("isActive").notNull().default(true),
+  lastLoginAt:       timestamp("lastLoginAt", { withTimezone: true }),
+  twoFactorEnabled:  boolean("twoFactorEnabled").notNull().default(false),
+  twoFactorMethod:   varchar("twoFactorMethod", { length: 10 }).notNull().default("email"),
+  totpSecret:        text("totpSecret"),
+  totpRecoveryCodes: text("totpRecoveryCodes"),
+  createdAt:         timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  universityId:      integer("universityId"),
+  facultyId:         integer("facultyId"),
+  departmentId:      integer("departmentId"),
+  chairId:           integer("chairId"),
+});
+
+export const students = pgTable("students", {
+  id:                serial("id").primaryKey(),
+  smer:              varchar("smer", { length: 10 }).notNull().default("PR"),
+  indexNumber:       integer("indexNumber").notNull().unique(),
+  enrollmentYear:    integer("enrollmentYear").notNull(),
+  lastName:          varchar("lastName", { length: 100 }).notNull(),
+  firstName:         varchar("firstName", { length: 100 }).notNull(),
+  email:             varchar("email", { length: 150 }).notNull().unique(),
+  passwordHash:      text("passwordHash").notNull(),
+  grupa:             smallint("grupa"),
+  isActive:          boolean("isActive").notNull().default(true),
+  twoFactorEnabled:  boolean("twoFactorEnabled").notNull().default(false),
+  twoFactorMethod:   varchar("twoFactorMethod", { length: 10 }).notNull().default("email"),
+  totpSecret:        text("totpSecret"),
+  totpRecoveryCodes: text("totpRecoveryCodes"),
+  createdAt:         timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  universityId:      integer("universityId"),
+  facultyId:         integer("facultyId"),
+});
+
+export const superAdmins = pgTable("super_admins", {
+  id:                serial("id").primaryKey(),
+  email:             text("email").notNull().unique(),
+  passwordHash:      text("password_hash").notNull(),
+  firstName:         text("first_name").notNull(),
+  lastName:          text("last_name").notNull(),
+  twoFactorEnabled:  boolean("two_factor_enabled").default(true),
+  twoFactorMethod:   text("two_factor_method").default("totp"),
+  totpSecret:        text("totp_secret"),
+  totpRecoveryCodes: text("totp_recovery_codes"),
+  lastLoginAt:       timestamp("last_login_at", { withTimezone: true }),
+  isActive:          boolean("is_active").default(true),
+  createdAt:         timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
+export const facultyManagers = pgTable("faculty_managers", {
+  id:                serial("id").primaryKey(),
+  facultyId:         integer("faculty_id").notNull(),
+  email:             text("email").notNull().unique(),
+  passwordHash:      text("password_hash").notNull(),
+  firstName:         text("first_name").notNull(),
+  lastName:          text("last_name").notNull(),
+  twoFactorEnabled:  boolean("two_factor_enabled").default(true),
+  twoFactorMethod:   text("two_factor_method").default("totp"),
+  totpSecret:        text("totp_secret"),
+  totpRecoveryCodes: text("totp_recovery_codes"),
+  lastLoginAt:       timestamp("last_login_at", { withTimezone: true }),
+  isActive:          boolean("is_active").default(true),
+  createdAt:         timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
+export type AssistantRow     = typeof assistants.$inferSelect;
+export type StudentRow       = typeof students.$inferSelect;
+export type SuperAdminRow    = typeof superAdmins.$inferSelect;
+export type FacultyManagerRow = typeof facultyManagers.$inferSelect;

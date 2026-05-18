@@ -2,14 +2,19 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
-import type { IQuizRepository } from "../../../Domain/repositories/knowledge/IQuizRepository";
-import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/IQuestionBankRepository";
+import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/IQuizReadRepository";
+import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/IQuizWriteRepository";
+import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/IQuizAttemptRepository";
+import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/IQuestionBankReadRepository";
+import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/IQuestionBankWriteRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/IQuestionRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
+  AttemptAnswerResultDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
@@ -18,8 +23,12 @@ import type {
 
 export class QuizBaseService {
   constructor(
-    private readonly quizRepo: IQuizRepository,
-    private readonly bankRepo: IQuestionBankRepository,
+    private readonly quizReadRepo: IQuizReadRepository,
+    private readonly quizWriteRepo: IQuizWriteRepository,
+    private readonly quizAttemptRepo: IQuizAttemptRepository,
+    private readonly bankReadRepo: IQuestionBankReadRepository,
+    private readonly bankWriteRepo: IQuestionBankWriteRepository,
+    private readonly questionRepo: IQuestionRepository,
     private readonly scoreColumnRepo: IScoreColumnRepository,
     private readonly scoreRowRepo: IScoreRowRepository,
     private readonly scoreCellRepo: IScoreCellRepository,
@@ -28,11 +37,11 @@ export class QuizBaseService {
   // ── Banks ──────────────────────────────────────────────────────────────────────
 
   getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>> {
-    return this.bankRepo.findBySubject(subjectId);
+    return this.bankReadRepo.findBySubject(subjectId);
   }
 
   async getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>> {
-    const result = await this.bankRepo.findById(bankId);
+    const result = await this.bankReadRepo.findById(bankId);
     if (!result.ok) return result;
     if (!result.value) return Err("Banka pitanja nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok(result.value);
@@ -40,18 +49,18 @@ export class QuizBaseService {
 
   async createBank(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>> {
     if (!dto.name?.trim()) return Err("Naziv banke je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    return this.bankRepo.create(assistantId, subjectId, { name: dto.name.trim() });
+    return this.bankWriteRepo.create(assistantId, subjectId, { name: dto.name.trim() });
   }
 
   async updateBank(assistantId: number, bankId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>> {
-    const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.bankRepo.update(bankId, assistantId, dto);
+    return this.bankWriteRepo.update(bankId, assistantId, dto);
   }
 
   async deleteBank(assistantId: number, bankId: number): Promise<Result<void>> {
-    const result = await this.bankRepo.delete(bankId, assistantId);
+    const result = await this.bankWriteRepo.delete(bankId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     return Ok(undefined);
@@ -59,13 +68,13 @@ export class QuizBaseService {
 
   async drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
     if (count < 1 || count > 100) return Err("Broj pitanja mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
-    return this.bankRepo.drawRandom(bankId, count);
+    return this.questionRepo.drawRandom(bankId, count);
   }
 
   // ── Questions ──────────────────────────────────────────────────────────────────
 
   async addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {
-    const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
@@ -73,11 +82,11 @@ export class QuizBaseService {
     if (!dto.options || dto.options.length < 2) return Err("Pitanje mora imati najmanje 2 opcije", StatusByCode[ErrorCode.VALIDATION]);
     if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
 
-    return this.bankRepo.addQuestion(bankId, dto);
+    return this.questionRepo.addQuestion(bankId, dto);
   }
 
   async updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
-    const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
@@ -86,15 +95,15 @@ export class QuizBaseService {
       if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
     }
 
-    return this.bankRepo.updateQuestion(questionId, bankId, dto);
+    return this.questionRepo.updateQuestion(questionId, bankId, dto);
   }
 
   async deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>> {
-    const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const result = await this.bankRepo.deleteQuestion(questionId, bankId);
+    const result = await this.questionRepo.deleteQuestion(questionId, bankId);
     if (!result.ok) return result;
     if (!result.value) return Err("Pitanje nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok(undefined);
@@ -103,11 +112,11 @@ export class QuizBaseService {
   // ── Quizzes ────────────────────────────────────────────────────────────────────
 
   getQuizzes(subjectId: number, assistantId?: number): Promise<Result<QuizSummaryDto[]>> {
-    return this.quizRepo.findBySubject(subjectId, assistantId);
+    return this.quizReadRepo.findBySubject(subjectId, assistantId);
   }
 
   async getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> {
-    const result = await this.quizRepo.findById(quizId);
+    const result = await this.quizReadRepo.findById(quizId);
     if (!result.ok) return result;
     if (!result.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok(result.value);
@@ -118,18 +127,18 @@ export class QuizBaseService {
     if (!dto.opensAt) return Err("Datum otvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
     if (!dto.closesAt) return Err("Datum zatvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
     if (!dto.questionIds || dto.questionIds.length === 0) return Err("Kviz mora imati najmanje jedno pitanje", StatusByCode[ErrorCode.VALIDATION]);
-    return this.quizRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
+    return this.quizWriteRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
   }
 
   async updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
-    const ownerResult = await this.quizRepo.isOwner(quizId, assistantId);
+    const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.quizRepo.update(quizId, assistantId, dto);
+    return this.quizWriteRepo.update(quizId, assistantId, dto);
   }
 
   async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
-    const result = await this.quizRepo.delete(quizId, assistantId);
+    const result = await this.quizWriteRepo.delete(quizId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     return Ok(undefined);
@@ -138,25 +147,24 @@ export class QuizBaseService {
   // ── Student: attempts ──────────────────────────────────────────────────────────
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
-    const quizResult = await this.quizRepo.findById(quizId);
+    const quizResult = await this.quizReadRepo.findById(quizId);
     if (!quizResult.ok) return quizResult;
     if (!quizResult.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const quiz = quizResult.value;
-    const now = new Date();
 
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    await this.quizRepo.autoSubmitExpiredAttempts(quizId, studentId);
+    await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
 
-    const countResult = await this.quizRepo.countAttempts(quizId, studentId);
+    const countResult = await this.quizAttemptRepo.countAttempts(quizId, studentId);
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const questionIdsResult = await this.quizRepo.getQuizQuestionIds(quizId);
+    const questionIdsResult = await this.quizReadRepo.getQuizQuestionIds(quizId);
     if (!questionIdsResult.ok) return questionIdsResult;
 
-    const bankResult = await this.bankRepo.findQuestionsByIds(questionIdsResult.value);
+    const bankResult = await this.questionRepo.findQuestionsByIds(questionIdsResult.value);
     if (!bankResult.ok) return bankResult;
 
     const allQuestions = bankResult.value;
@@ -171,11 +179,11 @@ export class QuizBaseService {
         : q.options.map(o => o.id);
     }
 
-    const attemptResult = await this.quizRepo.createAttempt(quizId, studentId, questionOrder, optionOrders);
+    const attemptResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders);
     if (!attemptResult.ok) return attemptResult;
     const attempt = attemptResult.value;
 
-    const questionsResult = await this.quizRepo.findAttemptQuestions(attempt.id);
+    const questionsResult = await this.quizAttemptRepo.findAttemptQuestions(attempt.id);
     if (!questionsResult.ok) return questionsResult;
 
     const expiresAt = quiz.durationMinutes
@@ -194,7 +202,7 @@ export class QuizBaseService {
   }
 
   async submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
-    const attemptResult = await this.quizRepo.findAttempt(attemptId);
+    const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
@@ -202,16 +210,15 @@ export class QuizBaseService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
-    const questionIds = attempt.questionOrder;
-    const bankResult = await this.bankRepo.findQuestionsByIds(questionIds);
+    const bankResult = await this.questionRepo.findQuestionsByIds(attempt.questionOrder);
     if (!bankResult.ok) return bankResult;
 
     let totalScore = 0;
     let maxScore = 0;
     const answers: { questionId: number; selectedOptions: number[] }[] = [];
 
-    const quizResult2 = await this.quizRepo.findById(attempt.quiz_id);
-    const quiz = quizResult2.ok ? quizResult2.value : null;
+    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
+    const quiz = quizResult.ok ? quizResult.value : null;
     const penaltyFactor = quiz?.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
 
     for (const q of bankResult.value) {
@@ -243,7 +250,7 @@ export class QuizBaseService {
 
     totalScore = Math.max(0, totalScore);
 
-    const submitResult = await this.quizRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
+    const submitResult = await this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
     if (!submitResult.ok) return submitResult;
 
     // Write score to score sheet column if configured
@@ -269,7 +276,7 @@ export class QuizBaseService {
   }
 
   async getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> {
-    const attemptResult = await this.quizRepo.findAttempt(attemptId);
+    const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
@@ -277,16 +284,16 @@ export class QuizBaseService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
 
-    const quizResult = await this.quizRepo.findById(attempt.quiz_id);
+    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value!;
 
     const showAnswers = quiz.showResultsAfter === "submission" ||
       (quiz.showResultsAfter === "closing" && quiz.status === "closed");
 
-    let detailedAnswers = undefined;
+    let detailedAnswers: AttemptAnswerResultDto[] | undefined;
     if (showAnswers) {
-      const answersResult = await this.quizRepo.findAttemptAnswers(attemptId);
+      const answersResult = await this.quizAttemptRepo.findAttemptAnswers(attemptId);
       if (answersResult.ok) detailedAnswers = answersResult.value;
     }
 
@@ -303,10 +310,10 @@ export class QuizBaseService {
   }
 
   async getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> {
-    const attemptsResult = await this.quizRepo.findStudentAttempts(quizId, studentId);
+    const attemptsResult = await this.quizAttemptRepo.findStudentAttempts(quizId, studentId);
     if (!attemptsResult.ok) return attemptsResult;
 
-    const quizResult = await this.quizRepo.findById(quizId);
+    const quizResult = await this.quizReadRepo.findById(quizId);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value!;
     const showAnswers = quiz.showResultsAfter === "submission" ||
@@ -314,9 +321,9 @@ export class QuizBaseService {
 
     const submitted = attemptsResult.value.filter(a => a.submittedAt);
 
-    let answersMap = new Map<number, any[]>();
+    let answersMap = new Map<number, AttemptAnswerResultDto[]>();
     if (showAnswers && submitted.length > 0) {
-      const batchResult = await this.quizRepo.findAttemptAnswersBatch(submitted.map(a => a.id));
+      const batchResult = await this.quizAttemptRepo.findAttemptAnswersBatch(submitted.map(a => a.id));
       if (batchResult.ok) answersMap = batchResult.value;
     }
 
@@ -331,17 +338,17 @@ export class QuizBaseService {
   }
 
   async getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>> {
-    const attemptResult = await this.quizRepo.findAttempt(attemptId);
+    const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const attempt = attemptResult.value;
-    const ownerResult = await this.quizRepo.isOwner(attempt.quiz_id, assistantId);
+    const ownerResult = await this.quizReadRepo.isOwner(attempt.quiz_id, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
 
-    const answersResult = await this.quizRepo.findAttemptAnswers(attemptId);
+    const answersResult = await this.quizAttemptRepo.findAttemptAnswers(attemptId);
     return Ok({
       attemptId,
       score:      attempt.score ?? 0,
@@ -353,15 +360,15 @@ export class QuizBaseService {
   }
 
   async getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>> {
-    const ownerResult = await this.quizRepo.isOwner(quizId, assistantId);
+    const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const quizResult = await this.quizRepo.findById(quizId);
+    const quizResult = await this.quizReadRepo.findById(quizId);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value!;
 
-    const submissionsResult = await this.quizRepo.findSubmissions(quizId);
+    const submissionsResult = await this.quizAttemptRepo.findSubmissions(quizId);
     if (!submissionsResult.ok) return submissionsResult;
 
     const subs = submissionsResult.value.filter(s => s.submittedAt !== null);
@@ -384,7 +391,7 @@ export class QuizBaseService {
   }
 
   private async _calcMaxScore(quizId: number): Promise<number> {
-    const attemptsResult = await this.quizRepo.findSubmissions(quizId);
+    const attemptsResult = await this.quizAttemptRepo.findSubmissions(quizId);
     if (!attemptsResult.ok || attemptsResult.value.length === 0) return 0;
     const submitted = attemptsResult.value.find(s => s.maxScore !== null);
     return submitted?.maxScore ?? 0;

@@ -1,0 +1,165 @@
+import {
+  pgTable, serial, varchar, integer, boolean, text, doublePrecision,
+  smallint, jsonb, timestamp, index, uniqueIndex,
+} from "drizzle-orm/pg-core";
+import { assistants, students } from "./auth.schema";
+import { subjects } from "./subject.schema";
+
+export const questionBanks = pgTable("question_banks", {
+  id:           serial("id").primaryKey(),
+  name:         varchar("name", { length: 200 }).notNull(),
+  subject_id:   integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:    timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:    timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_question_banks_subject").on(t.subject_id),
+  index("idx_question_banks_assistant").on(t.assistant_id),
+]);
+
+export const questions = pgTable("questions", {
+  id:          serial("id").primaryKey(),
+  bank_id:     integer("bank_id").notNull().references(() => questionBanks.id, { onDelete: "cascade" }),
+  text:        text("text").notNull(),
+  type:        varchar("type", { length: 20 }).notNull().default("single"),
+  points:      doublePrecision("points").notNull().default(1),
+  explanation: text("explanation"),
+  position:    integer("position").notNull().default(0),
+  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_questions_bank").on(t.bank_id),
+]);
+
+export const questionOptions = pgTable("question_options", {
+  id:          serial("id").primaryKey(),
+  question_id: integer("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
+  text:        varchar("text", { length: 500 }).notNull(),
+  is_correct:  boolean("is_correct").notNull().default(false),
+  position:    integer("position").notNull().default(0),
+}, (t) => [
+  index("idx_question_options_question").on(t.question_id),
+]);
+
+export const quizzes = pgTable("quizzes", {
+  id:               serial("id").primaryKey(),
+  title:            varchar("title", { length: 300 }).notNull(),
+  subject_id:       integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id:     integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  opensAt:          timestamp("opensAt", { withTimezone: true }),
+  closesAt:         timestamp("closesAt", { withTimezone: true }),
+  durationMinutes:  integer("durationMinutes"),
+  maxAttempts:      smallint("maxAttempts").notNull().default(1),
+  shuffleQuestions: boolean("shuffleQuestions").notNull().default(false),
+  shuffleOptions:   boolean("shuffleOptions").notNull().default(false),
+  showResultsAfter: varchar("showResultsAfter", { length: 20 }).notNull().default("submission"),
+  scoreColumnId:    integer("scoreColumnId"),
+  penaltyPercent:   doublePrecision("penaltyPercent"),
+  createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_quizzes_subject").on(t.subject_id),
+  index("idx_quizzes_opens_closes").on(t.subject_id, t.opensAt, t.closesAt),
+]);
+
+export const quizQuestions = pgTable("quiz_questions", {
+  id:          serial("id").primaryKey(),
+  quiz_id:     integer("quiz_id").notNull().references(() => quizzes.id, { onDelete: "cascade" }),
+  question_id: integer("question_id").notNull().references(() => questions.id, { onDelete: "restrict" }),
+  position:    integer("position").notNull().default(0),
+}, (t) => [
+  index("idx_quiz_questions_quiz").on(t.quiz_id),
+  uniqueIndex("idx_quiz_questions_unique").on(t.quiz_id, t.question_id),
+]);
+
+export const quizAttempts = pgTable("quiz_attempts", {
+  id:            serial("id").primaryKey(),
+  quiz_id:       integer("quiz_id").notNull().references(() => quizzes.id, { onDelete: "cascade" }),
+  student_id:    integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+  questionOrder: jsonb("questionOrder").notNull().default([]),
+  optionOrders:  jsonb("optionOrders").notNull().default({}),
+  startedAt:     timestamp("startedAt", { withTimezone: true }).notNull().defaultNow(),
+  submittedAt:   timestamp("submittedAt", { withTimezone: true }),
+  score:         doublePrecision("score"),
+  maxScore:      doublePrecision("maxScore"),
+}, (t) => [
+  index("idx_quiz_attempts_quiz_student").on(t.quiz_id, t.student_id),
+  index("idx_quiz_attempts_student").on(t.student_id),
+]);
+
+export const attemptAnswers = pgTable("attempt_answers", {
+  id:              serial("id").primaryKey(),
+  attempt_id:      integer("attempt_id").notNull().references(() => quizAttempts.id, { onDelete: "cascade" }),
+  question_id:     integer("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
+  selectedOptions: jsonb("selectedOptions").notNull().default([]),
+}, (t) => [
+  index("idx_attempt_answers_attempt").on(t.attempt_id),
+  uniqueIndex("idx_attempt_answers_unique").on(t.attempt_id, t.question_id),
+]);
+
+export const practicalActivities = pgTable("practical_activities", {
+  id:               serial("id").primaryKey(),
+  subject_id:       integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id:     integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  title:            varchar("title", { length: 300 }).notNull(),
+  activityType:     varchar("activityType", { length: 100 }).notNull().default("kolokvijum"),
+  description:      text("description").notNull().default(""),
+  visibleFrom:      timestamp("visibleFrom", { withTimezone: true }),
+  uploadsOpenAt:    timestamp("uploadsOpenAt", { withTimezone: true }),
+  uploadsCloseAt:   timestamp("uploadsCloseAt", { withTimezone: true }),
+  allowedMimeTypes: jsonb("allowedMimeTypes").notNull().default([]),
+  maxFileSizeMb:    smallint("maxFileSizeMb").notNull().default(10),
+  scoreColumnId:    integer("scoreColumnId"),
+  createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_practical_activities_subject").on(t.subject_id),
+]);
+
+export const activityAttachments = pgTable("activity_attachments", {
+  id:          serial("id").primaryKey(),
+  activity_id: integer("activity_id").notNull().references(() => practicalActivities.id, { onDelete: "cascade" }),
+  fileId:      varchar("fileId", { length: 512 }).notNull(),
+  fileName:    varchar("fileName", { length: 300 }).notNull(),
+  mimeType:    varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
+  size:        integer("size").notNull().default(0),
+  uploadedAt:  timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_activity_attachments_activity").on(t.activity_id),
+]);
+
+export const activitySubmissions = pgTable("activity_submissions", {
+  id:          serial("id").primaryKey(),
+  activity_id: integer("activity_id").notNull().references(() => practicalActivities.id, { onDelete: "cascade" }),
+  student_id:  integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+  score:       doublePrecision("score"),
+  comment:     text("comment"),
+  submittedAt: timestamp("submittedAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_activity_submissions_activity").on(t.activity_id),
+  uniqueIndex("idx_activity_submissions_unique").on(t.activity_id, t.student_id),
+]);
+
+export const submissionFiles = pgTable("submission_files", {
+  id:            serial("id").primaryKey(),
+  submission_id: integer("submission_id").notNull().references(() => activitySubmissions.id, { onDelete: "cascade" }),
+  fileId:        varchar("fileId", { length: 512 }).notNull(),
+  fileName:      varchar("fileName", { length: 300 }).notNull(),
+  mimeType:      varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
+  size:          integer("size").notNull().default(0),
+  uploadedAt:    timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_submission_files_submission").on(t.submission_id),
+]);
+
+export type QuestionBankRow       = typeof questionBanks.$inferSelect;
+export type QuestionRow           = typeof questions.$inferSelect;
+export type QuestionOptionRow     = typeof questionOptions.$inferSelect;
+export type QuizRow               = typeof quizzes.$inferSelect;
+export type QuizQuestionRow       = typeof quizQuestions.$inferSelect;
+export type QuizAttemptRow        = typeof quizAttempts.$inferSelect;
+export type AttemptAnswerRow      = typeof attemptAnswers.$inferSelect;
+export type PracticalActivityRow  = typeof practicalActivities.$inferSelect;
+export type ActivityAttachmentRow = typeof activityAttachments.$inferSelect;
+export type ActivitySubmissionRow = typeof activitySubmissions.$inferSelect;
+export type SubmissionFileRow     = typeof submissionFiles.$inferSelect;

@@ -144,7 +144,7 @@ export function buildContainer(db: Db): AppRouters {
   const questionBankRepo       = new di.QuestionBankRepository(db);
   const quizRepo               = new di.QuizRepository(db);
   const practicalRepo          = new di.PracticalActivityRepository(db);
-  const quizBaseService        = new di.QuizBaseService(quizRepo, questionBankRepo, columnRepo, rowRepo, cellRepo);
+  const quizBaseService        = new di.QuizBaseService(quizRepo, quizRepo, quizRepo, questionBankRepo, questionBankRepo, questionBankRepo, columnRepo, rowRepo, cellRepo);
   const practicalBaseService   = new di.PracticalActivityBaseService(practicalRepo, fileStorageService);
   const quizService            = new di.QuizFacade(quizBaseService);
   const practicalService       = new di.PracticalActivityFacade(practicalBaseService);

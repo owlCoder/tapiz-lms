@@ -1,29 +1,12 @@
-﻿import type { Result } from "../../../shared/result";
-import type { QuestionBank } from "../../models/QuestionBank";
-import type { Question } from "../../models/Question";
-import type { QuestionOption } from "../../models/QuestionOption";
-import type {
-  QuestionBankSummaryDto,
-  QuestionBankDetailDto,
-  QuestionDetailDto,
-  QuestionDrawDto,
-  CreateQuestionBankDto,
-  UpdateQuestionBankDto,
-  CreateQuestionDto,
-  UpdateQuestionDto,
-} from "../../dto/knowledge/QuestionBankDto";
+import type { IQuestionBankReadRepository } from "./IQuestionBankReadRepository";
+import type { IQuestionBankWriteRepository } from "./IQuestionBankWriteRepository";
+import type { IQuestionRepository } from "./IQuestionRepository";
 
-export interface IQuestionBankRepository {
-  findBySubject(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>>;
-  findById(id: number): Promise<Result<QuestionBankDetailDto | null>>;
-  create(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;
-  update(id: number, assistantId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;
-  delete(id: number, assistantId: number): Promise<Result<boolean>>;
-  isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
+export type { IQuestionBankReadRepository } from "./IQuestionBankReadRepository";
+export type { IQuestionBankWriteRepository } from "./IQuestionBankWriteRepository";
+export type { IQuestionRepository } from "./IQuestionRepository";
 
-  addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;
-  updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
-  deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>>;
-  findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
-  drawRandom(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
-}
+export interface IQuestionBankRepository
+  extends IQuestionBankReadRepository,
+    IQuestionBankWriteRepository,
+    IQuestionRepository {}

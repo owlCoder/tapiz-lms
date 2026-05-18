@@ -70,12 +70,12 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         ? await this.db
             .select()
             .from(questionOptions)
+            .where(inArray(questionOptions.question_id, questionIds))
             .orderBy(asc(questionOptions.position))
         : [];
 
       const optsByQuestion = new Map<number, typeof allOptions>();
       for (const opt of allOptions) {
-        if (!questionIds.includes(opt.question_id)) continue;
         const list = optsByQuestion.get(opt.question_id) ?? [];
         list.push(opt);
         optsByQuestion.set(opt.question_id, list);
@@ -96,17 +96,12 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         })),
       }));
 
-      const [{ questionCount }] = await this.db
-        .select({ questionCount: count(questions.id) })
-        .from(questions)
-        .where(eq(questions.bank_id, id));
-
       return Ok({
         id:            bank.id,
         name:          bank.name,
         subject_id:    bank.subject_id,
         assistant_id:  bank.assistant_id,
-        questionCount,
+        questionCount: questionRows.length,
         createdAt:     bank.createdAt,
         updatedAt:     bank.updatedAt,
         questions:     builtQuestions,
