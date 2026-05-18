@@ -41,4 +41,6 @@ export const Icons = {
   userMinus:   <Icon.UserMinus size={18} />,
   fileText:    <Icon.FileText size={18} />,
   megaphone:   <Icon.Megaphone size={18} />,
+  grid:        <Icon.Grid size={18} />,
+  userCheck:   <Icon.UserCheck size={18} />,
 };

@@ -10,7 +10,7 @@ function formatUptime(sec: number) {
 }
 
 interface StatusBarProps {
-  onAdminOpen: () => void;
+  onAdminOpen?: () => void;
 }
 
 export function StatusBar({ onAdminOpen }: StatusBarProps) {
@@ -43,13 +43,15 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
           </div>
         ))}
       </div>
-      <button
-        onClick={onAdminOpen}
-        className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
-      >
-        <Gear size={12} />
-        <span>OPERATIVNI PANEL</span>
-      </button>
+      {onAdminOpen && (
+        <button
+          onClick={onAdminOpen}
+          className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
+        >
+          <Gear size={12} />
+          <span>OPERATIVNI PANEL</span>
+        </button>
+      )}
     </div>
   );
 }

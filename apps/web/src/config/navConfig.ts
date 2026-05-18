@@ -27,18 +27,18 @@ export const STUDENT_NAV: NavEntry[] = [
 export const SUPER_ADMIN_NAV: NavEntry[] = [
   { kind: "item", item: { label: "Početna",    to: "/super-admin",              icon: Icons.home } },
   { kind: "item", item: { label: "Univerziteti", to: "/super-admin/universities", icon: Icons.layers } },
-  { kind: "item", item: { label: "Fakulteti",    to: "/super-admin/faculties",    icon: Icons.book } },
-  { kind: "item", item: { label: "Departmani",   to: "/super-admin/departments",  icon: Icons.table } },
+  { kind: "item", item: { label: "Fakulteti",    to: "/super-admin/faculties",    icon: Icons.clipboard } },
+  { kind: "item", item: { label: "Departmani",   to: "/super-admin/departments",  icon: Icons.grid } },
   { kind: "item", item: { label: "Asistenti",    to: "/super-admin/assistants",   icon: Icons.users } },
-  { kind: "item", item: { label: "Studenti",     to: "/super-admin/students",     icon: Icons.checkSquare } },
-  { kind: "item", item: { label: "Menadžeri",    to: "/super-admin/managers",     icon: Icons.clipboard } },
+  { kind: "item", item: { label: "Studenti",     to: "/super-admin/students",     icon: Icons.userCheck } },
+  { kind: "item", item: { label: "Menadžeri",    to: "/super-admin/managers",     icon: Icons.checkSquare } },
 ];
 
 export const FACULTY_MANAGER_NAV: NavEntry[] = [
   { kind: "item", item: { label: "Početna",    to: "/faculty-manager",             icon: Icons.home } },
   { kind: "item", item: { label: "Asistenti",  to: "/faculty-manager/assistants",  icon: Icons.users } },
-  { kind: "item", item: { label: "Studenti",   to: "/faculty-manager/students",    icon: Icons.activity } },
-  { kind: "item", item: { label: "Departmani", to: "/faculty-manager/departments", icon: Icons.calendar } },
+  { kind: "item", item: { label: "Studenti",   to: "/faculty-manager/students",    icon: Icons.userCheck } },
+  { kind: "item", item: { label: "Departmani", to: "/faculty-manager/departments", icon: Icons.grid } },
 ];
 
 export const ASSISTANT_NAV: NavEntry[] = [

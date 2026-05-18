@@ -6,7 +6,9 @@ import { useAuth } from "../../features/auth/hooks/useAuth";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
-import { Users, ActivityMenu, Table } from "../../shared/components/icons";
+import { Users, Grid, UserCheck } from "../../shared/components/icons";
+import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
+import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 
 const DAY_SR = ["NED", "PON", "UTO", "SRE", "CET", "PET", "SUB"];
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -17,9 +19,9 @@ function greeting(h: number) {
 }
 
 const SECTIONS = [
-  { label: "Asistenti",  to: "/faculty-manager/assistants",  desc: "Nastavno osoblje fakulteta",      icon: <Users size={18} />,       accent: "bg-primary-300" },
-  { label: "Studenti",   to: "/faculty-manager/students",    desc: "Studenti upisani na fakultet",    icon: <ActivityMenu size={18} />, accent: "bg-primary-300" },
-  { label: "Departmani", to: "/faculty-manager/departments", desc: "Departmani i katedre fakulteta",  icon: <Table size={18} />,        accent: "bg-signal-400" },
+  { label: "Asistenti",  to: "/faculty-manager/assistants",  desc: "Nastavno osoblje fakulteta",      icon: <Users size={18} />,     accent: "bg-primary-300" },
+  { label: "Studenti",   to: "/faculty-manager/students",    desc: "Studenti upisani na fakultet",    icon: <UserCheck size={18} />, accent: "bg-primary-300" },
+  { label: "Departmani", to: "/faculty-manager/departments", desc: "Departmani i katedre fakulteta",  icon: <Grid size={18} />,      accent: "bg-signal-400" },
 ];
 
 function KpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
@@ -110,7 +112,15 @@ export default function FMDashboardPage() {
           </div>
         </section>
 
+        <StatusBar />
+
         <div className="py-7 flex flex-col gap-7">
+
+          {/* 00 · Plan status */}
+          <section>
+            <SectionHeader num="00" title="STATUS LICENCE" />
+            <PlanStatusCard />
+          </section>
 
           {/* KPI section */}
           <section>
@@ -120,8 +130,8 @@ export default function FMDashboardPage() {
                 <>
                   {[
                     { label: "Asistenata", icon: <Users size={14} /> },
-                    { label: "Studenata",  icon: <ActivityMenu size={14} /> },
-                    { label: "Departmana", icon: <Table size={14} /> },
+                    { label: "Studenata",  icon: <UserCheck size={14} /> },
+                    { label: "Departmana", icon: <Grid size={14} /> },
                   ].map(({ label, icon }) => (
                     <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 mb-0.5">
@@ -135,8 +145,8 @@ export default function FMDashboardPage() {
               ) : (
                 <>
                   <KpiCard label="Asistenata" value={String(assistants.length)} sub="nastavno osoblje" icon={<Users size={14} />} />
-                  <KpiCard label="Studenata" value={String(students.length)} sub="upisani studenti" icon={<ActivityMenu size={14} />} />
-                  <KpiCard label="Departmana" value={String(departments.length)} sub="org. jedinice" icon={<Table size={14} />} />
+                  <KpiCard label="Studenata" value={String(students.length)} sub="upisani studenti" icon={<UserCheck size={14} />} />
+                  <KpiCard label="Departmana" value={String(departments.length)} sub="org. jedinice" icon={<Grid size={14} />} />
                 </>
               )}
             </div>

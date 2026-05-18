@@ -14,7 +14,7 @@ import { SubjectRow } from "../../features/dashboard/components/SubjectRow";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { DashboardHero } from "../../features/dashboard/components/hero/DashboardHero";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
-import { AdminDrawer } from "../../features/dashboard/components/admin/AdminDrawer";
+import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { SendNotificationModal } from "../../features/notifications/SendNotificationModal";
 import { QrCode, FileText, Calendar, Info, Table, Bell } from "../../shared/components/icons";
 import type { AtRiskStudent } from "../../shared/types/StatsRow";
@@ -33,7 +33,6 @@ export default function AssistantDashboard() {
   const { data: profile } = useAssistantProfile();
 
   const [now, setNow] = useState(new Date());
-  const [adminOpen, setAdminOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [weeklyPage, setWeeklyPage] = useState(1);
   const [monthlyPage, setMonthlyPage] = useState(1);
@@ -122,13 +121,19 @@ export default function AssistantDashboard() {
             pillData={pillData}
           />
 
-          <StatusBar onAdminOpen={() => setAdminOpen(true)} />
+          <StatusBar />
 
           <div className="py-7 flex flex-col gap-7">
 
-            {/* 00 · Quick actions */}
+            {/* 00 · Plan status */}
             <section>
-              <SectionHeader num="00" title="BRZE PREČICE" />
+              <SectionHeader num="00" title="STATUS LICENCE" />
+              <PlanStatusCard />
+            </section>
+
+            {/* 01 · Quick actions */}
+            <section>
+              <SectionHeader num="01" title="BRZE PREČICE" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 {/* Notification tile — button */}
                 <button
@@ -178,9 +183,9 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 01 · KPI cards */}
+            {/* 02 · KPI cards */}
             <section>
-              <SectionHeader num="01" title="KLJUČNI POKAZATELJI" />
+              <SectionHeader num="02" title="KLJUČNI POKAZATELJI" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 <DashboardKpiCard
                   label="REGISTROVANI STUDENTI"
@@ -215,9 +220,9 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 02 · Attendance chart + subjects by attendance */}
+            {/* 03 · Attendance chart + subjects by attendance */}
             <section>
-              <SectionHeader num="02" title="PRISUSTVO I PREDMETI" />
+              <SectionHeader num="03" title="PRISUSTVO I PREDMETI" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
                 <AttendanceChart reports={weeklyReports} />
 
@@ -273,9 +278,9 @@ export default function AssistantDashboard() {
               </div>
             </section>
 
-            {/* 03 · Monthly subject overview + At-risk students */}
+            {/* 04 · Monthly subject overview + At-risk students */}
             <section>
-              <SectionHeader num="03" title="MESEČNI PREGLED I STUDENTI U RIZIKU" />
+              <SectionHeader num="04" title="MESEČNI PREGLED I STUDENTI U RIZIKU" />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
 
                 <div className="bg-ink-200 flex flex-col">
@@ -338,14 +343,6 @@ export default function AssistantDashboard() {
           </div>
         </div>
       </Layout>
-
-      {user && (
-        <AdminDrawer
-          open={adminOpen}
-          onClose={() => setAdminOpen(false)}
-          userId={user.sub ?? 0}
-        />
-      )}
 
       {notifOpen && (
         <SendNotificationModal onClose={() => setNotifOpen(false)} />
