@@ -15,8 +15,8 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
   const isFacultyManager = user?.role === "faculty_manager";
   const isAdminRole = isSuperAdmin || isFacultyManager;
 
-  const [enabled, setEnabled] = useState<boolean | null>(null);
-  const [method, setMethod] = useState<"email" | "totp">("email");
+  const [enabled, setEnabled] = useState<boolean | null>(isAdminRole ? (twoFactorEnabled ?? false) : null);
+  const [method, setMethod] = useState<"email" | "totp">(isAdminRole ? ((twoFactorMethod as "email" | "totp") ?? "totp") : "email");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>("row");
@@ -29,15 +29,11 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
   const [totpLoading, setTotpLoading] = useState(false);
 
   useEffect(() => {
-    if (isAdminRole) {
-      setEnabled(twoFactorEnabled ?? false);
-      setMethod((twoFactorMethod as "email" | "totp") ?? "totp");
-      return;
-    }
+    if (isAdminRole) return;
     authService.get2FAStatus()
       .then((r) => { setEnabled(r.data.enabled); setMethod(r.data.method ?? "email"); })
       .catch(() => setEnabled(false));
-  }, [isAdminRole, twoFactorEnabled, twoFactorMethod]);
+  }, [isAdminRole]);
 
   // Toggle email OTP on/off
   const toggleEmailOTP = async () => {

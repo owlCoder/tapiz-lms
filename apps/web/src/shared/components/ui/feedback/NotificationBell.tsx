@@ -3,6 +3,15 @@ import { createPortal } from "react-dom";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { Bell, CheckCircle, X } from "../../icons";
 
+function formatTime(iso: string) {
+  const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (diff < 1) return "Upravo";
+  if (diff < 60) return `Pre ${diff} min`;
+  const h = Math.floor(diff / 60);
+  if (h < 24) return `Pre ${h}h`;
+  return new Date(iso).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
+}
+
 export function NotificationBell({ className = "" }: { className?: string }) {
   const { notifications, unreadCount, markAllRead, markOneRead } = useNotifications();
   const [open, setOpen] = useState(false);
@@ -22,15 +31,6 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
-
-  const formatTime = (iso: string) => {
-    const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
-    if (diff < 1) return "Upravo";
-    if (diff < 60) return `Pre ${diff} min`;
-    const h = Math.floor(diff / 60);
-    if (h < 24) return `Pre ${h}h`;
-    return new Date(iso).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
-  };
 
   const dotColor = (type: string, read: boolean) => {
     if (read) return "var(--color-border-hi)";

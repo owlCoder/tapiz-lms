@@ -80,14 +80,17 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
     authService.getUniversities().then((r) => setUniversities(r.data)).catch(() => {});
   }, []);
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (!form.universityId) { setFaculties([]); return; }
+    setFaculties([]);
+    if (!form.universityId) return;
     setLoadingFac(true);
     authService.getFacultiesByUniversity(Number(form.universityId))
       .then((r) => setFaculties(r.data))
       .catch(() => setFaculties([]))
       .finally(() => setLoadingFac(false));
   }, [form.universityId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const inputCls = "w-full border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100 appearance-none";
 

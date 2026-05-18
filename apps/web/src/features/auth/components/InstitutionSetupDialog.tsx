@@ -40,15 +40,18 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
     authService.getUniversities().then((r) => setUniversities(r.data)).catch(() => {});
   }, []);
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (!univId) { setFaculties([]); setFacId(""); return; }
+    setFaculties([]);
+    setFacId("");
+    if (!univId) return;
     setLoadingFac(true);
     authService.getFacultiesByUniversity(Number(univId))
       .then((r) => setFaculties(r.data))
       .catch(() => setFaculties([]))
       .finally(() => setLoadingFac(false));
-    setFacId("");
   }, [univId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const handleSave = async () => {
     if (!univId || !facId) { setError("Izaberite univerzitet i fakultet."); return; }

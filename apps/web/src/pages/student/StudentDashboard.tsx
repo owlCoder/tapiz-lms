@@ -1,5 +1,5 @@
 // pages/student/StudentDashboard.tsx
-import React, { useState, useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -29,6 +29,25 @@ import { StudentPracticalView } from "../../features/knowledge/components/practi
 import type { MyAttendance } from "../../shared/models/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
+
+const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
+
+function pad(n: number) { return String(n).padStart(2, "0"); }
+
+function greeting(h: number) {
+  if (h >= 6 && h < 12) return "Dobro jutro";
+  if (h >= 12 && h < 20) return "Dobar dan";
+  return "Dobro veče";
+}
+
+function SectionHeader({ number, title }: { number: string; title: string }) {
+  return (
+    <div className="flex items-baseline gap-3 mb-3 px-0.5">
+      <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">{number}</span>
+      <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">{title}</span>
+    </div>
+  );
+}
 
 // --- Per-type pre-computed data bag -------------------------------------------
 interface PerTypeData {
@@ -238,7 +257,7 @@ export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
-  const [now] = useState(new Date());
+  const now = useMemo(() => new Date(), []);
 
   const { data: profile } = useStudentMe();
   const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
@@ -297,13 +316,6 @@ export default function StudentDashboard() {
     setActiveTab(null);
   };
 
-  function pad(n: number) { return String(n).padStart(2, "0"); }
-  const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
-  function greeting(h: number) {
-    if (h >= 6 && h < 12) return "Dobro jutro";
-    if (h >= 12 && h < 20) return "Dobar dan";
-    return "Dobro veče";
-  }
   const dayName = DAY_SR[now.getDay()];
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
@@ -351,19 +363,13 @@ export default function StudentDashboard() {
 
           {/* 00 · Upis na predmete */}
           <section>
-            <div className="flex items-baseline gap-3 mb-3 px-0.5">
-              <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">00</span>
-              <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">UPIS NA PREDMETE</span>
-            </div>
+            <SectionHeader number="00" title="UPIS NA PREDMETE" />
             <SelfEnrollmentPanel />
           </section>
 
           {/* 01 · Predmet */}
           <section>
-            <div className="flex items-baseline gap-3 mb-3 px-0.5">
-              <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">01</span>
-              <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PREDMET</span>
-            </div>
+            <SectionHeader number="01" title="PREDMET" />
             <SectionBlock icon={<Book size={16} />} title="IZBOR PREDMETA">
               <div className="px-4.5 py-3.5">
                 <SubjectSelector
@@ -407,10 +413,7 @@ export default function StudentDashboard() {
           {/* 02 · Objave */}
           {subjectId && (
             <section>
-              <div className="flex items-baseline gap-3 mb-3 px-0.5">
-                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">02</span>
-                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">OBJAVE</span>
-              </div>
+              <SectionHeader number="02" title="OBJAVE" />
               <SectionBlock icon={<Clipboard size={16} />} title="OBJAVE" delay={80}>
                 <div className="p-4.5">
                   <PostList subjectId={subjectId} isAssistant={false} />
@@ -422,10 +425,7 @@ export default function StudentDashboard() {
           {/* 03 · Materijali */}
           {subjectId && (
             <section>
-              <div className="flex items-baseline gap-3 mb-3 px-0.5">
-                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">03</span>
-                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">MATERIJALI</span>
-              </div>
+              <SectionHeader number="03" title="MATERIJALI" />
               <SectionBlock icon={<Layers size={16} />} title="MATERIJALI" delay={100}>
                 <div className="p-4.5">
                   <StudentMaterialView subjectId={subjectId} />
@@ -437,10 +437,7 @@ export default function StudentDashboard() {
           {/* 04 · Kvizovi */}
           {subjectId && (
             <section>
-              <div className="flex items-baseline gap-3 mb-3 px-0.5">
-                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">04</span>
-                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">KVIZOVI</span>
-              </div>
+              <SectionHeader number="04" title="KVIZOVI" />
               <SectionBlock icon={<CheckSquare size={16} />} title="KVIZOVI" delay={110}>
                 <div className="p-4.5">
                   <StudentQuizView subjectId={subjectId} />
@@ -452,10 +449,7 @@ export default function StudentDashboard() {
           {/* 05 · Praktične aktivnosti */}
           {subjectId && (
             <section>
-              <div className="flex items-baseline gap-3 mb-3 px-0.5">
-                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">05</span>
-                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PRAKTIČNE AKTIVNOSTI</span>
-              </div>
+              <SectionHeader number="05" title="PRAKTIČNE AKTIVNOSTI" />
               <SectionBlock icon={<FileUpload size={16} />} title="PRAKTIČNE AKTIVNOSTI" delay={120}>
                 <div className="p-4.5">
                   <StudentPracticalView subjectId={subjectId} />
@@ -467,10 +461,7 @@ export default function StudentDashboard() {
           {/* 06 · Prisustvo po tipu nastave */}
           {!loading && subjectId && (
             <section>
-              <div className="flex items-baseline gap-3 mb-3 px-0.5">
-                <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">06</span>
-                <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">PRISUSTVO PO TIPU NASTAVE</span>
-              </div>
+              <SectionHeader number="06" title="PRISUSTVO PO TIPU NASTAVE" />
               {perTypeDataList.length === 0 ? (
                 <div className="border border-border bg-ink-200 px-4 py-8 text-center">
                   <p className="font-mono text-[11px] text-txt-4 tracking-widest">
