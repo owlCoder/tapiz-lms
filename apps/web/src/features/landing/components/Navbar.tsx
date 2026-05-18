@@ -7,10 +7,10 @@ import { useTheme } from "../../../shared/hooks/useTheme";
 const PRODUCT_ITEMS = [
   {
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
         <polyline points="14,16 16,18 20,13" />
       </svg>
     ),
@@ -20,8 +20,8 @@ const PRODUCT_ITEMS = [
   },
   {
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" fill="none" />
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
         <path d="M3 9h18M3 14h18M9 9v9M15 9v9" strokeWidth="1.3" />
       </svg>
     ),
@@ -31,7 +31,7 @@ const PRODUCT_ITEMS = [
   },
   {
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 3v18h18" /><path d="M7 16l4-5 4 3 5-6" />
       </svg>
     ),
@@ -41,7 +41,7 @@ const PRODUCT_ITEMS = [
   },
   {
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
         <path d="M9 12l2 2 4-4" />
       </svg>
@@ -96,6 +96,26 @@ function CloseIcon() {
   );
 }
 
+// Nav icons
+function PricingIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" />
+    </svg>
+  );
+}
+
+function FaqIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function Navbar() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
@@ -118,12 +138,13 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", fn);
   }, []);
 
-  // close mobile on scroll
   useEffect(() => {
     if (mobileOpen) {
-      const fn = () => setMobileOpen(false);
-      window.addEventListener("scroll", fn, { once: true });
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
     }
+    return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
   return (
@@ -135,7 +156,7 @@ export function Navbar() {
           : { borderBottom: "1px solid transparent" }
         }
       >
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -205,8 +226,12 @@ export function Navbar() {
               </div>
             </div>
 
-            {[{ label: "Planovi", href: "#pricing" }, { label: "FAQ", href: "#faq" }].map((item) => (
-              <a key={item.href} href={item.href} className="px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
+            {[
+              { label: "Planovi", href: "#pricing", icon: <PricingIcon /> },
+              { label: "FAQ", href: "#faq", icon: <FaqIcon /> },
+            ].map((item) => (
+              <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
+                <span className="opacity-60">{item.icon}</span>
                 {item.label}
               </a>
             ))}
@@ -248,24 +273,44 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Meni"
             >
-              {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+              <span
+                style={{
+                  display: "inline-block",
+                  transition: "transform 0.25s ease, opacity 0.2s ease",
+                  transform: mobileOpen ? "rotate(90deg)" : "rotate(0deg)",
+                }}
+              >
+                {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile backdrop */}
       <div
-        className="md:hidden fixed inset-0 z-40 transition-all duration-300"
-        style={{ pointerEvents: mobileOpen ? "auto" : "none", background: mobileOpen ? "rgba(0,0,0,0.5)" : "transparent" }}
+        className="md:hidden fixed inset-0 z-40"
+        style={{
+          pointerEvents: mobileOpen ? "auto" : "none",
+          background: "rgba(0,0,0,0.55)",
+          backdropFilter: "blur(2px)",
+          opacity: mobileOpen ? 1 : 0,
+          transition: "opacity 0.3s ease",
+        }}
         onClick={() => setMobileOpen(false)}
       />
+
+      {/* Mobile drawer — slides down from navbar */}
       <div
-        className="md:hidden fixed top-14 left-0 right-0 z-50 overflow-hidden transition-all duration-300"
+        className="md:hidden fixed top-14 left-0 right-0 z-50"
         style={{
-          maxHeight: mobileOpen ? "100vh" : "0",
           background: "var(--color-ink-200)",
-          borderBottom: mobileOpen ? "1px solid var(--color-border)" : "none",
+          borderBottom: "1px solid var(--color-border)",
+          boxShadow: "0 20px 40px -8px rgba(0,0,0,0.5)",
+          transform: mobileOpen ? "translateY(0)" : "translateY(-8px)",
+          opacity: mobileOpen ? 1 : 0,
+          pointerEvents: mobileOpen ? "auto" : "none",
+          transition: "transform 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease",
         }}
       >
         <div className="px-4 py-4 flex flex-col gap-1">
@@ -276,18 +321,29 @@ export function Navbar() {
               key={item.label}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5"
-              style={{ color: "var(--color-txt-2)", borderRadius: 0 }}
+              className="flex items-center gap-3 px-3 py-2.5 transition-colors"
+              style={{ color: "var(--color-txt-2)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
             >
-              <span style={{ color: "var(--color-primary-300)", opacity: 0.7 }}>{item.icon}</span>
+              <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}>{item.icon}</span>
               <span className="text-sm font-medium">{item.label}</span>
             </a>
           ))}
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
           <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>NAVIGACIJA</div>
-          {[{ label: "Planovi", href: "#pricing" }, { label: "FAQ", href: "#faq" }].map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="px-3 py-2.5 text-sm" style={{ color: "var(--color-txt-2)" }}>
+          {[
+            { label: "Planovi", href: "#pricing", icon: <PricingIcon /> },
+            { label: "FAQ", href: "#faq", icon: <FaqIcon /> },
+          ].map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
+              style={{ color: "var(--color-txt-2)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+            >
+              <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}>{item.icon}</span>
               {item.label}
             </a>
           ))}
@@ -295,7 +351,7 @@ export function Navbar() {
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
           {!isLoading && !isAuthenticated && (
-            <div className="flex flex-col gap-2 pt-1">
+            <div className="flex flex-col gap-2 pt-1 pb-2">
               <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-2.5 text-sm font-medium transition-colors"
                 style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border)" }}>
                 Prijava
@@ -307,7 +363,7 @@ export function Navbar() {
           )}
 
           {!isLoading && isAuthenticated && (
-            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1">
+            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1 mb-2">
               Dashboard →
             </Link>
           )}

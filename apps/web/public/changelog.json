@@ -1,18 +1,33 @@
 [
   {
+    "version": "26.5.18",
+    "date": "2026-05-18",
+    "tag": "release",
+    "changes": [
+      { "type": "new",      "text": "Sekcija 'O aplikaciji' u podešavanjima — verzija platforme, status sistema i linkovi" },
+      { "type": "improved", "text": "Mobilni meni otvara se sa glatkijom animacijom i zaključava skrolovanje" },
+      { "type": "improved", "text": "Navigacija — ikonice pored svih linkova u zaglavlju i dnu stranice" },
+      { "type": "improved", "text": "Cenovnik sada dolazi pre sekcije sa čestim pitanjima" },
+      { "type": "improved", "text": "Hero sekcija — mockup se animira i lebdi pri skrolovanju" },
+      { "type": "fix",      "text": "Dugačak naziv predmeta u tabelama više se ne prelama u dve linije" },
+      { "type": "fix",      "text": "Stranica se više ne može horizontalno pomerati na mobilnim uređajima" }
+    ]
+  },
+  {
     "version": "26.5.16",
     "date": "2026-05-16",
     "tag": "release",
     "changes": [
-      { "type": "new", "text": "Landing page redizajn — unkey-inspirisan stil sa Bento sekcijom i tab vizualima" },
-      { "type": "new", "text": "Navbar dropdown meni za Proizvod sa hover animacijom i mobilni meni" },
-      { "type": "new", "text": "Status stranica sa prikazom zdravlja sistema i incidenata" },
-      { "type": "new", "text": "Changelog stranica sa istorijom izmena iz changelog.json" },
-      { "type": "new", "text": "Legal dijalozi — Politika privatnosti i Uslovi korišćenja" },
-      { "type": "improved", "text": "Features sekcija pretvorena u tabove sa live mockup panelima" },
-      { "type": "improved", "text": "CTA i Footer imaju istu pozadinu za vizuelni kontinuitet" },
-      { "type": "improved", "text": "Scroll fade-in animacije na svim sekcijama" },
-      { "type": "fix", "text": "Srpski dijakritici ispravljeni u svim auth stranicama" }
+      { "type": "new",      "text": "Potpuno redizajnirana početna stranica — moderniji izgled, brže učitavanje" },
+      { "type": "new",      "text": "Padajući meni Proizvod sa kratkim opisima svake funkcionalnosti" },
+      { "type": "new",      "text": "Status stranica — pregled zdravlja svih servisa i istorija incidenata" },
+      { "type": "new",      "text": "Changelog stranica dostupna svim korisnicima na /changelog" },
+      { "type": "new",      "text": "Dijalozi sa Politikom privatnosti i Uslovima korišćenja" },
+      { "type": "new",      "text": "Mobilni meni sa svim linkovima i akcijama" },
+      { "type": "improved", "text": "Sekcija Funkcionalnosti organizovana u tabove: Asistenti, Studenti, Bezbednost" },
+      { "type": "improved", "text": "Zaglavlje i podnožje stranice vizuelno su objedinjeni" },
+      { "type": "improved", "text": "Sekcije se postepeno prikazuju pri skrolovanju" },
+      { "type": "fix",      "text": "Srpska slova (č, ć, š, ž, đ) ispravno prikazana na svim stranicama za prijavu" }
     ]
   },
   {
@@ -20,12 +35,11 @@
     "date": "2026-05-10",
     "tag": "release",
     "changes": [
-      { "type": "new", "text": "Beam sweep animacija na karticama (CSS-only, bez eksternih biblioteka)" },
-      { "type": "new", "text": "BentoSection sa animiranim bar chartom i counter-om" },
-      { "type": "new", "text": "Integracije sekcija — REST API, webhooks, SSO/LDAP, mobilna app" },
-      { "type": "improved", "text": "Sve kartice ujednačene: identičan padding, veličina ikone i hover efekat" },
-      { "type": "improved", "text": "LogoMarquee proširen na 12 institucija sa mono fontom" },
-      { "type": "fix", "text": "Tapiz LMS naziv primenjen konzistentno na svim stranicama" }
+      { "type": "new",      "text": "Animirane kartice funkcionalnosti na početnoj stranici" },
+      { "type": "new",      "text": "Prikaz ključnih statistika platforme u realnom vremenu" },
+      { "type": "improved", "text": "Sve kartice imaju ujednačen izgled i odziv na hover" },
+      { "type": "improved", "text": "Naziv platforme standardizovan na 'Tapiz LMS' na svim stranicama" },
+      { "type": "fix",      "text": "Logo platforme prikazuje ispravnu boju na svetloj i tamnoj temi" }
     ]
   },
   {
@@ -33,11 +47,13 @@
     "date": "2026-05-04",
     "tag": "release",
     "changes": [
-      { "type": "new", "text": "Provera znanja — kvizovi i banke pitanja za studente" },
-      { "type": "new", "text": "Praktični zadaci — upload i pregled studentskih radova" },
-      { "type": "new", "text": "Sistem objava sa OneDrive integracijom" },
-      { "type": "improved", "text": "Super admin stranice — ConfirmDialog, archive/restore za dept/chair" },
-      { "type": "fix", "text": "is_correct polje više nije vidljivo studentu u quiz odgovorima" }
+      { "type": "new",      "text": "Provera znanja — kvizovi sa višestrukim izborom, tačno/netačno i otvorenim odgovorima" },
+      { "type": "new",      "text": "Banke pitanja — kreiranje i ponovna upotreba pitanja po predmetu" },
+      { "type": "new",      "text": "Praktični zadaci — upload studentskih radova i pregled od strane asistenta" },
+      { "type": "new",      "text": "Sistem objava sa podrškom za fajlove iz OneDrive-a" },
+      { "type": "improved", "text": "Administracija — potvrda pre svakog trajnog brisanja podataka" },
+      { "type": "improved", "text": "Arhiviranje i vraćanje odeljenja i katedri bez gubitka podataka" },
+      { "type": "fix",      "text": "Studenti ne mogu videti tačne odgovore pre predaje kviza" }
     ]
   },
   {
@@ -45,11 +61,23 @@
     "date": "2026-04-22",
     "tag": "release",
     "changes": [
-      { "type": "new", "text": "Dvofaktorska autentikacija (TOTP) za sve korisnike" },
-      { "type": "new", "text": "Recovery kodovi za pristup bez autentifikator aplikacije" },
-      { "type": "new", "text": "Upravljanje aktivnim sesijama — pregled uređaja i odjava" },
-      { "type": "improved", "text": "QR refresh smanjen na 30 sekundi za bolju bezbednost" },
-      { "type": "fix", "text": "Shake animacija na pogrešnom 2FA kodu ispravljena" }
+      { "type": "new",      "text": "Dvofaktorska autentikacija (TOTP) — podrška za Google Authenticator i slične aplikacije" },
+      { "type": "new",      "text": "Rezervni kodovi za pristup nalogu bez autentifikator aplikacije" },
+      { "type": "new",      "text": "Pregled aktivnih sesija — vidite s kojih uređaja je nalog prijavljen i možete ih odjaviti" },
+      { "type": "improved", "text": "QR kod za evidenciju osvežava se svakih 30 sekundi umesto svakog minuta" },
+      { "type": "fix",      "text": "Vizuelna povratna informacija pri unosu pogrešnog dvofaktorskog koda" }
+    ]
+  },
+  {
+    "version": "26.4.15",
+    "date": "2026-04-15",
+    "tag": "release",
+    "changes": [
+      { "type": "new",      "text": "Poređenje sesija — prikaz prisustva dva termina istog predmeta jednim pogledom" },
+      { "type": "new",      "text": "Poređenje predmeta — grafički prikaz prisustva i bodova za više predmeta" },
+      { "type": "new",      "text": "Stranica trenda studenta — napredak kroz ceo semestar na jednom mestu" },
+      { "type": "improved", "text": "Izveštaji o izostancima dostupni i u PDF formatu" },
+      { "type": "fix",      "text": "Filteri na listama studenata pamte izabrane vrednosti pri povratku na stranicu" }
     ]
   },
   {
@@ -58,10 +86,10 @@
     "tag": "beta",
     "changes": [
       { "type": "new", "text": "Inicijalno lansiranje Tapiz LMS beta platforme" },
-      { "type": "new", "text": "QR evidencija prisustva sa rolling kodom" },
-      { "type": "new", "text": "Bodovne tabele sa auto-formulama i CSV exportom" },
+      { "type": "new", "text": "QR evidencija prisustva sa vremenski ograničenim kodom" },
+      { "type": "new", "text": "Bodovne tabele sa automatskim zbirom i CSV exportom" },
       { "type": "new", "text": "Analitika prisustva po predmetu i studentu" },
-      { "type": "new", "text": "Višeulogovna arhitektura — student, asistent, menadžer, admin" }
+      { "type": "new", "text": "Četiri korisničke uloge — student, asistent, menadžer, administrator" }
     ]
   }
 ]

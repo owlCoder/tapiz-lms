@@ -29,7 +29,7 @@ export function FadeIn({ children, delay = 0, className = "" }: { children: Reac
 
 export default function LandingPage() {
   return (
-    <div className="landing-shell min-h-screen">
+    <div className="landing-shell min-h-screen overflow-x-hidden">
       <style>{`
         html { scroll-behavior: smooth; }
 
@@ -132,11 +132,11 @@ export default function LandingPage() {
       </FadeIn>
 
       <FadeIn delay={0}>
-        <FAQ />
+        <PricingSection />
       </FadeIn>
 
       <FadeIn delay={0}>
-        <PricingSection />
+        <FAQ />
       </FadeIn>
 
       <CTA />

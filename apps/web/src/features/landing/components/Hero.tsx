@@ -1,38 +1,13 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { ArrowRight, AppleIcon, GooglePlayIcon } from "./LandingIcons";
+import { ArrowRight } from "./LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
-
-function AppStoreButton({ store }: { store: "apple" | "google" }) {
-  const isApple = store === "apple";
-
-  return (
-    <a
-      href="#"
-      aria-label={isApple ? "Download on App Store" : "Get on Google Play"}
-      className="group inline-flex items-center gap-3 px-4 py-2.5 transition-all duration-200"
-      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-    >
-      <span className="transition-colors duration-150" style={{ color: "var(--color-txt-3)" }}>
-        {isApple ? <AppleIcon /> : <GooglePlayIcon />}
-      </span>
-      <div className="text-left">
-        <div className="text-[9px] leading-none mb-0.5" style={{ color: "var(--color-txt-4)" }}>
-          {isApple ? "Download on the" : "Get it on"}
-        </div>
-        <div className="text-[13px] font-semibold leading-none transition-colors duration-150" style={{ color: "var(--color-txt-2)" }}>
-          {isApple ? "App Store" : "Google Play"}
-        </div>
-      </div>
-    </a>
-  );
-}
 
 export function Hero() {
   const { user, isAuthenticated, isLoading } = useAuth();
 
   return (
-    <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-28 pb-16 px-6 md:px-8">
+    <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-28 pb-16 px-4 sm:px-6 md:px-8">
       <div className="absolute inset-0 pointer-events-none bg-ink-000" />
       <div
         className="absolute inset-0 pointer-events-none bg-grid opacity-75"
@@ -45,7 +20,7 @@ export function Hero() {
       <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
 
       <div
-        className="absolute -right-20 -bottom-9 hidden lg:block w-[58vw] max-w-195 pointer-events-none"
+        className="absolute -right-20 -bottom-9 hidden lg:block w-[58vw] max-w-195 pointer-events-none animate-float"
         style={{
           transform: "perspective(1200px) rotateY(-8deg) rotateX(2deg)",
           maskImage: "linear-gradient(to left, transparent 0%, black 18%), linear-gradient(to top, transparent 0%, black 12%)",
@@ -99,12 +74,7 @@ export function Hero() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-8 animate-fade-up [animation-delay:320ms]">
-            <AppStoreButton store="apple" />
-            <AppStoreButton store="google" />
-          </div>
-
-          <div className="flex flex-wrap gap-4 animate-fade-up [animation-delay:380ms]">
+          <div className="flex flex-wrap gap-4 mt-2 animate-fade-up [animation-delay:320ms]">
             {["QR skeniranje", "Bodovne tabele", "2FA sigurnost", "Analitika"].map((chip) => (
               <span key={chip} className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -115,7 +85,7 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mt-10 lg:hidden w-full max-w-xl animate-fade-up animate-delay-200">
+          <div className="mt-10 lg:hidden w-full max-w-xl animate-fade-up animate-delay-200 animate-float">
             <DashboardMockup />
           </div>
         </div>

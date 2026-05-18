@@ -31,7 +31,7 @@ export function WhyTapiz() {
         </div>
 
         {/* Desktop */}
-        <div className="hidden md:block overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
+        <div className="hidden md:block overflow-x-auto" style={{ border: "1px solid var(--color-border)" }}>
           {/* Header */}
           <div className="grid grid-cols-[1fr_180px_1fr_1fr_1fr]" style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
             <div className="py-3 px-5 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)" }}>Funkcionalnost</div>

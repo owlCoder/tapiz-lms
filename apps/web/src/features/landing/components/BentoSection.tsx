@@ -75,7 +75,7 @@ function CardBodovi({ inView }: { inView: boolean }) {
     <div className="flex flex-col h-full font-mono text-[11px]">
       <div className="text-[10px] font-bold tracking-widest mb-3" style={{ color: "var(--color-txt-4)" }}>BODOVNE TABELE</div>
       <div className="flex flex-col gap-0 overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
-        <div className="grid grid-cols-3 px-2 py-1.5" style={{ background: "var(--color-ink-400)", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="grid px-2 py-1.5" style={{ gridTemplateColumns: "2fr 1fr 1.1fr", background: "var(--color-ink-400)", borderBottom: "1px solid var(--color-border)" }}>
           <span style={{ color: "var(--color-txt-4)" }}>predmet</span>
           <span style={{ color: "var(--color-txt-4)" }}>bodovi</span>
           <span style={{ color: "var(--color-txt-4)" }}>status</span>
@@ -83,15 +83,16 @@ function CardBodovi({ inView }: { inView: boolean }) {
         {rows.map((r, i) => (
           <div
             key={i}
-            className="grid grid-cols-3 px-2 py-1.5 transition-all duration-500"
+            className="grid px-2 py-1.5 transition-all duration-500"
             style={{
+              gridTemplateColumns: "2fr 1fr 1.1fr",
               borderBottom: i < rows.length - 1 ? "1px solid var(--color-border)" : "none",
               background: "var(--color-ink-300)",
               opacity: inView ? 1 : 0,
               transitionDelay: `${i * 60}ms`,
             }}
           >
-            <span style={{ color: "var(--color-txt-2)" }}>{r.predmet}</span>
+            <span className="truncate pr-1" style={{ color: "var(--color-txt-2)" }}>{r.predmet}</span>
             <span style={{ color: "var(--color-txt-1)" }}>{r.bodovi}</span>
             <span className="font-bold" style={{ color: r.accent }}>{r.status}</span>
           </div>
@@ -228,7 +229,7 @@ export function BentoSection() {
           {CARDS.map((card, i) => (
             <div
               key={i}
-              className="beam-card group relative overflow-hidden flex flex-col transition-colors duration-200"
+              className="beam-card group relative overflow-hidden flex flex-col transition-colors duration-200 min-w-0"
               style={{ background: "var(--color-ink-200)" }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "var(--color-ink-200)")}
