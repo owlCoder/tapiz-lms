@@ -65,6 +65,15 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json(result.value);
   });
 
+  r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
+    const { answers } = await c.req.json();
+    if (!answers || typeof answers !== "object") return sendError(c, "Odgovori su obavezni", 400);
+    const result = await svc.updateResponse(intParam(c.req.param("responseId")), c.get("user").sub, answers);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
+    return c.json({ message: "Odgovor ažuriran" });
+  });
+
   r.delete("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
     const result = await svc.deleteResponse(intParam(c.req.param("responseId")), c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

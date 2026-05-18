@@ -18,4 +18,8 @@ export class FormResponseService implements IFormResponseService {
   async deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> {
     return this.formResponseRepo.deleteResponse(responseId, assistantId);
   }
+
+  async updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> {
+    return this.formResponseRepo.updateResponse(responseId, assistantId, answers);
+  }
 }

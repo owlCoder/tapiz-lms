@@ -51,6 +51,22 @@ export class FormResponseRepository implements IFormResponseRepository {
     }
   }
 
+  async updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ responseId: formResponses.id })
+        .from(formResponses)
+        .innerJoin(forms, eq(formResponses.formId, forms.id))
+        .where(and(eq(formResponses.id, responseId), eq(forms.assistantId, assistantId)))
+        .limit(1);
+      if (!rows[0]) return Ok(false);
+      await this.db.update(formResponses).set({ answers }).where(eq(formResponses.id, responseId));
+      return Ok(true);
+    } catch {
+      return Err("Greška pri izmeni odgovora", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
     try {
       const formRows = await this.db.select().from(forms)

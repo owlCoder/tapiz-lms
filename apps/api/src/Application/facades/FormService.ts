@@ -51,6 +51,10 @@ export class FormServiceFacade implements IFormService {
     return this.responseService.deleteResponse(responseId, assistantId);
   }
 
+  async updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> {
+    return this.responseService.updateResponse(responseId, assistantId, answers);
+  }
+
   // Public methods
   async findPublicByToken(token: string): Promise<Result<FormDetailDto | null>> {
     return this.publicService.findPublicByToken(token);
