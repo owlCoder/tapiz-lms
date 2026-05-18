@@ -38,7 +38,9 @@ const SubjectComparisonPage   = lazy(() => import("./pages/assistant/analitika/S
 const FormsPage               = lazy(() => import("./pages/assistant/forme/FormsPage"));
 
 const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
-const LandingPage    = lazy(() => import("./pages/public/LandingPage"));
+const LandingPage      = lazy(() => import("./pages/public/LandingPage"));
+const StatusPage       = lazy(() => import("./pages/public/StatusPage"));
+const ChangelogPage    = lazy(() => import("./pages/public/ChangelogPage"));
 
 // Super Admin pages
 const AdminDashboardPage       = lazy(() => import("./pages/admin/AdminDashboardPage"));
@@ -107,6 +109,8 @@ export default function App() {
           <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />
           <Route path="/reset-password"  element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
+          <Route path="/status"    element={<StatusPage />} />
+          <Route path="/changelog" element={<ChangelogPage />} />
 
           <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
           <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />

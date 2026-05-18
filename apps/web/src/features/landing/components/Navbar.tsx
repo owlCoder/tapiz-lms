@@ -4,19 +4,13 @@ import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../shared/components/icons";
 import { useTheme } from "../../../shared/hooks/useTheme";
 
-declare const __APP_VERSION__: string;
-const APP_VERSION = __APP_VERSION__;
-
 const PRODUCT_ITEMS = [
   {
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" />
-        <rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" />
-        <rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" />
-        <rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
         <polyline points="14,16 16,18 20,13" />
       </svg>
     ),
@@ -58,50 +52,9 @@ const PRODUCT_ITEMS = [
   },
 ];
 
-function ProductDropdown({ open }: { open: boolean }) {
-  return (
-    <div
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 overflow-hidden transition-all duration-200"
-      style={{
-        background: "var(--color-ink-200)",
-        border: "1px solid var(--color-border)",
-        boxShadow: "0 16px 48px -8px rgba(0,0,0,0.4)",
-        opacity: open ? 1 : 0,
-        transform: `translateX(-50%) translateY(${open ? 0 : -8}px)`,
-        pointerEvents: open ? "auto" : "none",
-      }}
-    >
-      {/* Top accent line */}
-      <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, var(--color-primary-300), transparent)" }} />
-      <div className="p-2">
-        {PRODUCT_ITEMS.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            className="flex items-start gap-3 px-3 py-2.5 transition-colors duration-150 group"
-            style={{ color: "var(--color-txt-2)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-          >
-            <span className="mt-0.5 shrink-0 text-primary-300 opacity-70 group-hover:opacity-100 transition-opacity">{item.icon}</span>
-            <div>
-              <div className="text-sm font-semibold leading-none mb-1" style={{ color: "var(--color-txt-1)" }}>{item.label}</div>
-              <div className="text-[11px]" style={{ color: "var(--color-txt-4)" }}>{item.desc}</div>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div className="px-5 py-3 flex items-center justify-between" style={{ borderTop: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-        <span className="text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>v{APP_VERSION} · BETA</span>
-        <a href="#pricing" className="text-[11px] font-semibold" style={{ color: "var(--color-primary-300)" }}>Pogledaj planove →</a>
-      </div>
-    </div>
-  );
-}
-
 function ChevronIcon({ open }: { open: boolean }) {
   return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
       style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>
       <polyline points="6 9 12 15 18 9" />
     </svg>
@@ -127,11 +80,28 @@ function MoonIcon() {
   );
 }
 
+function MenuIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
 export function Navbar() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -142,105 +112,207 @@ export function Navbar() {
 
   useEffect(() => {
     const fn = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setProductOpen(false);
-      }
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setProductOpen(false);
     };
     document.addEventListener("mousedown", fn);
     return () => document.removeEventListener("mousedown", fn);
   }, []);
 
+  // close mobile on scroll
+  useEffect(() => {
+    if (mobileOpen) {
+      const fn = () => setMobileOpen(false);
+      window.addEventListener("scroll", fn, { once: true });
+    }
+  }, [mobileOpen]);
+
   return (
-    <header
-      className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={scrolled
-        ? { background: "color-mix(in srgb, var(--color-ink-200) 85%, transparent)", borderBottom: "1px solid var(--color-border)", backdropFilter: "blur(12px)" }
-        : { borderBottom: "1px solid transparent" }
-      }
-    >
-      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+    <>
+      <header
+        className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        style={scrolled
+          ? { background: "color-mix(in srgb, var(--color-ink-200) 88%, transparent)", borderBottom: "1px solid var(--color-border)", backdropFilter: "blur(12px)" }
+          : { borderBottom: "1px solid transparent" }
+        }
+      >
+        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
 
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <LogoMark size={28} className="bg-primary-900 text-white" />
-          <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
-        </Link>
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <LogoMark size={28} className="bg-primary-900 text-white" />
+            <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
+          </Link>
 
-        {/* Center nav */}
-        <nav className="hidden md:flex items-center gap-0.5">
+          {/* Center nav — desktop */}
+          <nav className="hidden md:flex items-center gap-0.5">
+            {/* Proizvod hover dropdown */}
+            <div
+              className="relative"
+              ref={dropdownRef}
+              onMouseEnter={() => setProductOpen(true)}
+              onMouseLeave={() => setProductOpen(false)}
+            >
+              <button
+                className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150"
+                style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
+              >
+                Proizvod <ChevronIcon open={productOpen} />
+              </button>
 
-          {/* Proizvod dropdown */}
-          <div className="relative" ref={dropdownRef}>
+              {/* Dropdown panel */}
+              <div
+                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72"
+                style={{ pointerEvents: productOpen ? "auto" : "none" }}
+              >
+                <div
+                  className="overflow-hidden transition-all duration-200 origin-top"
+                  style={{
+                    background: "var(--color-ink-200)",
+                    border: "1px solid var(--color-border)",
+                    boxShadow: "0 16px 48px -8px rgba(0,0,0,0.45)",
+                    opacity: productOpen ? 1 : 0,
+                    transform: productOpen ? "scaleY(1) translateY(0)" : "scaleY(0.92) translateY(-6px)",
+                    transition: "opacity 0.18s ease, transform 0.18s ease",
+                  }}
+                >
+                  <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, var(--color-primary-300), transparent)" }} />
+                  <div className="p-2">
+                    {PRODUCT_ITEMS.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setProductOpen(false)}
+                        className="flex items-start gap-3 px-3 py-2.5 group"
+                        style={{ color: "var(--color-txt-2)", transition: "background 0.12s" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                      >
+                        <span className="mt-0.5 shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" style={{ color: "var(--color-primary-300)" }}>{item.icon}</span>
+                        <div>
+                          <div className="text-sm font-semibold leading-none mb-1" style={{ color: "var(--color-txt-1)" }}>{item.label}</div>
+                          <div className="text-[11px]" style={{ color: "var(--color-txt-4)" }}>{item.desc}</div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                  <div className="px-5 py-2.5 flex items-center justify-between" style={{ borderTop: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
+                    <span className="flex items-center gap-1.5 text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />BETA
+                    </span>
+                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>Pogledaj planove →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {[{ label: "Planovi", href: "#pricing" }, { label: "FAQ", href: "#faq" }].map((item) => (
+              <a key={item.href} href={item.href} className="px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right — desktop */}
+          <div className="flex items-center gap-2">
             <button
-              onClick={() => setProductOpen((v) => !v)}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 rounded-none"
-              style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: productOpen ? "var(--color-ink-300)" : "transparent" }}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="p-2 transition-colors duration-150"
+              style={{ color: "var(--color-txt-4)", background: "transparent", border: "none", cursor: "pointer" }}
             >
-              Proizvod <ChevronIcon open={productOpen} />
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
-            <ProductDropdown open={productOpen} />
-          </div>
 
-          {[
-            { label: "Planovi", href: "#pricing" },
-            { label: "FAQ", href: "#faq" },
-          ].map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1"
-              style={{ color: "var(--color-txt-3)" }}
+            {!isLoading && !isAuthenticated && (
+              <>
+                <Link to="/login" className="hidden md:flex items-center px-3.5 py-1.5 text-sm transition-all duration-150"
+                  style={{ color: "var(--color-txt-3)", border: "1px solid var(--color-border)" }}
+                  onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border-hi)"; el.style.color = "var(--color-txt-1)"; }}
+                  onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border)"; el.style.color = "var(--color-txt-3)"; }}
+                >
+                  Prijava
+                </Link>
+                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">Registracija</Link>
+              </>
+            )}
+
+            {!isLoading && isAuthenticated && (
+              <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
+                Dashboard →
+              </Link>
+            )}
+
+            {/* Mobile hamburger */}
+            <button
+              className="md:hidden p-2 transition-colors"
+              style={{ color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Meni"
             >
+              {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile drawer */}
+      <div
+        className="md:hidden fixed inset-0 z-40 transition-all duration-300"
+        style={{ pointerEvents: mobileOpen ? "auto" : "none", background: mobileOpen ? "rgba(0,0,0,0.5)" : "transparent" }}
+        onClick={() => setMobileOpen(false)}
+      />
+      <div
+        className="md:hidden fixed top-14 left-0 right-0 z-50 overflow-hidden transition-all duration-300"
+        style={{
+          maxHeight: mobileOpen ? "100vh" : "0",
+          background: "var(--color-ink-200)",
+          borderBottom: mobileOpen ? "1px solid var(--color-border)" : "none",
+        }}
+      >
+        <div className="px-4 py-4 flex flex-col gap-1">
+          {/* Product items */}
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>PROIZVOD</div>
+          {PRODUCT_ITEMS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5"
+              style={{ color: "var(--color-txt-2)", borderRadius: 0 }}
+            >
+              <span style={{ color: "var(--color-primary-300)", opacity: 0.7 }}>{item.icon}</span>
+              <span className="text-sm font-medium">{item.label}</span>
+            </a>
+          ))}
+
+          <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>NAVIGACIJA</div>
+          {[{ label: "Planovi", href: "#pricing" }, { label: "FAQ", href: "#faq" }].map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="px-3 py-2.5 text-sm" style={{ color: "var(--color-txt-2)" }}>
               {item.label}
             </a>
           ))}
-        </nav>
 
-        {/* Right actions */}
-        <div className="flex items-center gap-2">
-
-          {/* Theme toggle */}
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            title={theme === "dark" ? "Svetla tema" : "Tamna tema"}
-            className="p-2 transition-colors duration-150 hover:text-txt-1"
-            style={{ color: "var(--color-txt-4)", background: "transparent", border: "none", cursor: "pointer" }}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-
-          {/* Version badge */}
-          <span className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono"
-            style={{ color: "var(--color-primary-300)", background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)" }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />
-            BETA · v{APP_VERSION}
-          </span>
+          <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
           {!isLoading && !isAuthenticated && (
-            <>
-              <Link to="/login" className="hidden md:flex items-center px-3.5 py-1.5 text-sm transition-colors duration-150"
-                style={{ color: "var(--color-txt-3)", border: "1px solid var(--color-border)" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border-hi)"; (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)"; (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"; }}
-              >
+            <div className="flex flex-col gap-2 pt-1">
+              <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-2.5 text-sm font-medium transition-colors"
+                style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border)" }}>
                 Prijava
               </Link>
-              <Link to="/register" className="btn-primary text-sm px-4 py-1.5">
+              <Link to="/register" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5">
                 Registracija
               </Link>
-            </>
+            </div>
           )}
 
           {!isLoading && isAuthenticated && (
-            <Link
-              to={user?.role === "assistant" ? "/assistant" : "/dashboard"}
-              className="btn-primary text-sm px-4 py-1.5"
-            >
+            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1">
               Dashboard →
             </Link>
           )}
         </div>
       </div>
-    </header>
+    </>
   );
 }

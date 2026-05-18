@@ -1,246 +1,67 @@
 [
   {
-    "version": "v26.5.15",
-    "date": "15. maj 2026.",
-    "badge": "Najnovije",
+    "version": "26.5.16",
+    "date": "2026-05-16",
+    "tag": "release",
     "changes": [
-      "<strong>Objave – dodavanje fajlova pri kreiranju</strong> – Fajlove sada možete priložiti odmah prilikom kreiranja objave, bez potrebe da je naknadno izmenjujete.",
-      "<strong>Redizajn kartica objava</strong> – Kartice objava su vizuelno usklađene sa ostatkom interfejsa: responzivni grid fajlova, bolje poravnanje dugmadi i konzistentni akcenti boja.",
-      "<strong>Ikonica za Objave</strong> – Nova ikonica (clipboard) koja je konzistentna u meniju, zaglavlju stranice i svim ostalim mestima gde se pojavljuje.",
-      "<strong>Redosled stavki u meniju</strong> – Brojevi stavki u navigacionom meniju sada uvek idu sekvencijalno (01, 02, 03…) bez preskakanja.",
-      "<strong>Ispravke dugmadi</strong> – Dugmad u dijalozima i formama sada imaju konzistentne ikonice; ghost varijanta dugmeta ispravno nasljeđuje veličinu."
+      { "type": "new", "text": "Landing page redizajn — unkey-inspirisan stil sa Bento sekcijom i tab vizualima" },
+      { "type": "new", "text": "Navbar dropdown meni za Proizvod sa hover animacijom i mobilni meni" },
+      { "type": "new", "text": "Status stranica sa prikazom zdravlja sistema i incidenata" },
+      { "type": "new", "text": "Changelog stranica sa istorijom izmena iz changelog.json" },
+      { "type": "new", "text": "Legal dijalozi — Politika privatnosti i Uslovi korišćenja" },
+      { "type": "improved", "text": "Features sekcija pretvorena u tabove sa live mockup panelima" },
+      { "type": "improved", "text": "CTA i Footer imaju istu pozadinu za vizuelni kontinuitet" },
+      { "type": "improved", "text": "Scroll fade-in animacije na svim sekcijama" },
+      { "type": "fix", "text": "Srpski dijakritici ispravljeni u svim auth stranicama" }
     ]
   },
   {
-    "version": "v5.6.12",
-    "date": "6. maj 2026.",
-    "badge": "Najnovije",
+    "version": "26.5.10",
+    "date": "2026-05-10",
+    "tag": "release",
     "changes": [
-      "<strong>Zakazivanje otvaranja/zatvaranja formi</strong> – Sada možete unapred odrediti period tokom kojeg će forma biti dostupna za popunjavanje, idealno za rokove prijava i ograničene vremenske okvire.",
-      "<strong>Tooltips (objašnjenja)</strong> – Dodati su informativni alati koji prikazuju dodatne informacije kada pređete mišem preko elemenata, čime je olakšano snalaženje.",
-      "<strong>Sopstveni upis na predmet (self enrollment)</strong> – Studenti se sada mogu samostalno upisivati na predmete, ukoliko je to asistent omogućio u podešavanjima.",
-      "<strong>Sekcija „Kako radi”</strong> – Na početnoj stranici dodat pregledan vodič koji objašnjava osnovne funkcionalnosti Tapiz sistema.",
-      "<strong>Unapređeno poređenje verzija</strong> – Prikaz razlika (diff) u istoriji izmena sada je vizuelno jasniji i pregledniji.",
-      "<strong>Poboljšanja interfejsa</strong> – Redizajnirane kartice predmeta, podela u navigacionom meniju, SVG ikonice i opšta dorada izgleda (layout) na svim stranicama.",
-      "<strong>Ispravke curenja baze podataka</strong> – Rešeni problemi sa konekcijama koji su povremeno usporavali aplikaciju.",
-      "<strong>Ispravka greške pri izgradnji (build error)</strong> – Stabilnije prevođenje aplikacije.",
-      "<strong>Brojna vizuelna doterivanja</strong> – Doterani su obrasci, dugmad i razmaci za još glađi rad na svim uređajima."
+      { "type": "new", "text": "Beam sweep animacija na karticama (CSS-only, bez eksternih biblioteka)" },
+      { "type": "new", "text": "BentoSection sa animiranim bar chartom i counter-om" },
+      { "type": "new", "text": "Integracije sekcija — REST API, webhooks, SSO/LDAP, mobilna app" },
+      { "type": "improved", "text": "Sve kartice ujednačene: identičan padding, veličina ikone i hover efekat" },
+      { "type": "improved", "text": "LogoMarquee proširen na 12 institucija sa mono fontom" },
+      { "type": "fix", "text": "Tapiz LMS naziv primenjen konzistentno na svim stranicama" }
     ]
   },
   {
-    "version": "v5.2.9",
-    "date": "4. maj 2026.",
-    "badge": null,
+    "version": "26.5.4",
+    "date": "2026-05-04",
+    "tag": "release",
     "changes": [
-      "<strong>Landing page</strong> – Sada je dostupna početna stranica sa pregledom funkcionalnosti koje Tapiz nudi.",
-      "<strong>Ispravke grešaka</strong> – Navigacioni meni je sada konzistentan na različitim uređajima.",
-      "<strong>Ispravke istoriji izmena</strong> – Istorija verzija sada automatski čuva istoriju izmena nad tabelama."
+      { "type": "new", "text": "Provera znanja — kvizovi i banke pitanja za studente" },
+      { "type": "new", "text": "Praktični zadaci — upload i pregled studentskih radova" },
+      { "type": "new", "text": "Sistem objava sa OneDrive integracijom" },
+      { "type": "improved", "text": "Super admin stranice — ConfirmDialog, archive/restore za dept/chair" },
+      { "type": "fix", "text": "is_correct polje više nije vidljivo studentu u quiz odgovorima" }
     ]
   },
   {
-    "version": "v5.2.2",
-    "date": "1. maj 2026.",
-    "badge": null,
+    "version": "26.4.22",
+    "date": "2026-04-22",
+    "tag": "release",
     "changes": [
-      "<strong>Proizvoljni redosled predmeta</strong> – Sada možete sami odrediti redosled predmeta na listi. Jednostavno prevucite predmet na željeno mesto – novi raspored se odmah čuva.",
-      "<strong>Predmeti po akademskim godinama</strong> – Svaki predmet sada pripada određenoj akademskoj godini (npr. 2024/2025). Isti naziv i kod mogu postojati u različitim godinama, bez preklapanja.",
-      "<strong>Unapređena dvofaktorska autentifikacija</strong> – Pored slanja koda na email, sada možete koristiti i aplikacije kao što su Google Authenticator ili Authy. Recovery kodovi se čuvaju na još bezbedniji način.",
-      "<strong>Munjevito skeniranje prisustva</strong> – Kada više studenata istovremeno skenira QR kod, sistem privremeno kešira podatke i upisuje ih u bazu u serijama. Rezultat: skeniranje radi trenutno, čak i pri velikom opterećenju."
+      { "type": "new", "text": "Dvofaktorska autentikacija (TOTP) za sve korisnike" },
+      { "type": "new", "text": "Recovery kodovi za pristup bez autentifikator aplikacije" },
+      { "type": "new", "text": "Upravljanje aktivnim sesijama — pregled uređaja i odjava" },
+      { "type": "improved", "text": "QR refresh smanjen na 30 sekundi za bolju bezbednost" },
+      { "type": "fix", "text": "Shake animacija na pogrešnom 2FA kodu ispravljena" }
     ]
   },
   {
-    "version": "v5.1.1",
-    "date": "28. april 2026.",
-    "badge": null,
+    "version": "26.4.10",
+    "date": "2026-04-10",
+    "tag": "beta",
     "changes": [
-      "<strong>Vodič za nove asistente</strong> – Pri prvoj prijavi na sistem, automatski se otvara vodič koji vas provodi kroz kreiranje predmeta, upis studenata i pokretanje prvog termina. Vodič je dostupan u svakom trenutku putem dugmeta <em>Vodič</em> u meniju.",
-      "<strong>Komparacija predmeta – brža i preglednija</strong> – Stranica za poređenje dva predmeta sada brže učitava podatke i prikazuje rezultate u jasnijem rasporedu.",
-      "<strong>Pregled studenta – stabilniji prikaz po predmetima</strong> – Otklonjena su manja vizuelna poskakivanja pri učitavanju prisustva po predmetima."
-    ]
-  },
-  {
-    "version": "v5.0.3",
-    "date": "26. april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Moderni izbornik tema</strong> – Dodata opcija „Sistemska tema\" koja automatski prati podešavanja vašeg uređaja (svetlo/tamno). Izgled teme sada je pregledniji sa minijaturama koje prikazuju sidebar i sadržaj.",
-      "<strong>Redizajn liste formi</strong> – Forme se sada prikazuju u responzivnoj mreži (1 kolona na mobilnom, 3 kolone na desktopu), što olakšava pregled i upravljanje.",
-      "<strong>Kreiranje forme direktno ispod zaglavlja</strong> – Nova forma se otvara inline (bez odlaska na posebnu stranicu), a dugme za zatvaranje menja se u „Zatvori\". Uređivanje forme i dalje koristi poseban prikaz.",
-      "<strong>Poboljšan modal sa opcionim X dugmetom</strong> – Komponenta <code>BaseModal</code> sada podržava prop <code>xShown</code> za kontrolu prikaza ikone za zatvaranje.",
-      "<strong>Unapređenje panela za prisustvo po terminima</strong> – Dodat skeleton loader tokom učitavanja (umesto prethodnog spinnera) i bolji raspored filtera na mobilnim uređajima (datum i termin u istom redu kao dve kolone).",
-      "<strong>Grafikon trenda odziva smanjen na desktopu</strong> – Visina smanjena sa 128px na 96px za veće ekrane radi boljeg uklapanja u prikaz.",
-      "<strong>Ispravka ikone za odjavu u skupijenom sidebaru</strong> – Dugme za odjavu sada se nalazi ispod avatar korisnika, a ne pored njega.",
-      "<strong>Poboljšana tamna tema</strong> – Sitne korekcije kontrasta i boja za bolju čitljivost."
-    ]
-  },
-  {
-    "version": "v4.0.1",
-    "date": "19. april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Filtriranje statistika po tipu termina</strong> – Na stranici <em>Statistike i izveštaji</em> sada možete odabrati željeni tip termina (Predavanja, Vežbe, Laboratorije) i svi grafikoni, tabele i KPI kartice će se automatski prilagoditi.",
-      "<strong>Isti filter u Izveštajima (nedeljni/mesečni)</strong> – Izveštaji o predmetima takođe podržavaju filtriranje po tipu termina, što vam omogućava precizniji uvid u odziv po vrstama nastave.",
-      "<strong>Tip termina prikazan u PDF izveštajima</strong> – Prilikom izvoza evidencije prisustva, dodata je kolona „Tip termina\" radi bolje preglednosti.",
-      "<strong>Pametnije poravnanje kolona u PDF tabelama</strong> – Poslednja kolona sada se automatski širi da popuni preostali prostor, čineći PDF izveštaje preglednijim.",
-      "<strong>Redizajn izbornika za termin (dva odvojena selektora)</strong> – Prvo birate tip termina, a zatim broj termina – jednostavnije i jasnije.",
-      "<strong>Ispravke grešaka pri filtriranju statistika</strong> – Rešen problem sa nestajanjem podataka kada se izabere tip termina koji nema nijedan termin.",
-      "<strong>Unapređenje performansi</strong> – Smanjeno je ponovno renderovanje grafikona prilikom promene filtera."
-    ]
-  },
-  {
-    "version": "v3.1.1",
-    "date": "15. april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Znatno brži rad aplikacije</strong> – Ceo sistem u pozadini je unapređen tako da se stranice učitavaju i do 60% brže. Promene i prikaz podataka sada su gotovo trenutni.",
-      "<strong>Pametnije učitavanje podataka</strong> – Statistike i izveštaji se unapred pripremaju dok koristite aplikaciju, tako da nema nepotrebnog čekanja.",
-      "<strong>Manje opterećenje vašeg uređaja</strong> – Optimizacijom koda smanjili smo količinu podataka koja se prenosi, što znači brži rad čak i na sporijoj internet vezi.",
-      "<strong>Jednostavnije održavanje</strong> – Iako to ne vidite direktno, promene u pozadini omogućavaju nam da nove funkcije donosimo brže i pouzdanije."
-    ]
-  },
-  {
-    "version": "v2.5",
-    "date": "april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Potpuno reorganizovane statistike i izveštaji</strong> – Sve što vas zanima o uspehu i prisustvu sada je na jednom mestu. Stranica je podeljena na jasne tabove: <em>Aktuelna distribucija</em>, <em>Detalji prisustva</em> i <em>Izveštaji</em>.",
-      "<strong>Novi grafikoni</strong> – Dodati su kumulativni prikaz napretka i grafik skokova odsustva, kako biste lakše pratili trendove.",
-      "<strong>Tab „Najuspešniji\"</strong> – Sada izdvojen radi preglednosti, tako da brzo možete videti ko prednjači.",
-      "<strong>Detaljniji izveštaji o predmetima</strong> – Unutar svakog predmeta sada imate dva nova taba: <em>Pregled</em> (ključne brojke i trendovi) i <em>Rizični studenti</em> (spisak studenata koji su blizu ili prešli dozvoljeni broj izostanaka).",
-      "<strong>Ispravljena logika za oznaku „Rizik\"</strong> – Studenti koji su između graničnog i dozvoljenog broja izostanaka sada konačno dobijaju ispravnu oznaku.",
-      "<strong>Timer na QR karticama više ne nestaje</strong> – Prilikom prelaska na drugu stranicu, odbrojavanje se ne resetuje – uvek vidite tačno preostalo vreme.",
-      "<strong>Opšte poboljšanje stabilnosti</strong> – Uklonjeni su sitni bagovi i ubrzani pojedini delovi aplikacije."
-    ]
-  },
-  {
-    "version": "v2.0",
-    "date": "april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Munjevito učitavanje podataka</strong> – Aplikacija sada pamti već učitane podatke, tako da se pri ponovnom otvaranju iste stranice podaci prikazuju trenutno. Učitavanje je i do 3 puta brže.",
-      "<strong>Trenutna evidencija bodova</strong> – Svaka promena u bodovnoj tabeli (dodavanje, izmena, brisanje) odmah se odražava na ekranu – nema osvežavanja stranice.",
-      "<strong>Pretraga bez usporavanja</strong> – Kada kucate u polje za pretragu, tabela se prilagođava bez trzanja. Za vreme kucanja prikaz je blago prigušen, ali interfejs ostaje potpuno odzivan.",
-      "<strong>Predviđanje vaših klikova</strong> – Ako zadržite miša preko kartice predmeta, aplikacija će unapred pripremiti spisak studenata – kada kliknete, sve je već spremno.",
-      "<strong>Notifikacije bez kašnjenja</strong> – Broj nepročitanih obaveštenja ažurira se sam od sebe, bez potrebe za ručnim osvežavanjem.",
-      "<strong>Sveže brojke u izveštajima</strong> – Nakon svake izmene prisustva, statistike se automatski osvežavaju – više nećete videti stare podatke."
-    ]
-  },
-  {
-    "version": "v1.9.0",
-    "date": "april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Redizajniran panel za prisustvo po terminima</strong> – Pregledniji prikaz sa odvojenim tabovima i mogućnošću pretrage studenata.",
-      "<strong>Grupno evidentiranje prisustva</strong> – Jednim klikom možete dodati prisustvo svim odsutnim studentima u okviru izabranog termina.",
-      "<strong>Brisanje prisustva direktno iz panela</strong> – Više nije potrebno otvaranje dodatnih dijaloga za brisanje.",
-      "<strong>Filtriranje tabele prisustva</strong> – Možete prikazati evidenciju samo za određeni dan ili samo za određeni broj termina.",
-      "<strong>Spinneri pri učitavanju</strong> – Jasnije povratne informacije dok se podaci dodaju ili brišu."
-    ]
-  },
-  {
-    "version": "v1.8.2",
-    "date": "april 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Izvoz odgovora iz formi u PDF i Excel</strong> – Sada možete preuzeti sve prikupljene odgovore kao PDF dokument ili Excel tabelu.",
-      "<strong>Pouzdanije slanje emailova</strong> – Poboljšana isporuka 2FA kodova i notifikacija.",
-      "<strong>Ispravan prikaz odgovora u modalnom prozoru</strong> – Višestruki izbori i formatirani tekst sada se pravilno prikazuju."
-    ]
-  },
-  {
-    "version": "v1.7.0",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Provera upisa pri skeniranju QR koda</strong> – Student koji nije upisan na predmet ne može da evidentira prisustvo skeniranjem.",
-      "<strong>Zaštita od nepotrebnih notifikacija</strong> – Obaveštenja o izostancima više se ne šalju studentima koji nisu upisani na predmet.",
-      "<strong>Sortiranje tabele bodova</strong> – Redovi se sada sortiraju po broju indeksa (npr. PR 55/2020) i godini upisa.",
-      "<strong>Eksport prati sortiranje</strong> – Kada izvezete tabelu u PDF ili Excel, redosled redova biće isti kao na ekranu.",
-      "<strong>Ujednačen izgled zaglavlja kolona</strong> – Popravljeni padding i hover efekat."
-    ]
-  },
-  {
-    "version": "v1.6.5",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Uslovna logika u formama</strong> – Pitanja se sada mogu dinamički prikazivati ili skrivati u zavisnosti od prethodnih odgovora.",
-      "<strong>Unapređeni izveštaji o prisustvu</strong> – Dodat pregled po danima i mogućnost filtriranja po grupama.",
-      "<strong>Brže i stabilnije skeniranje QR koda</strong> – Poboljšano prepoznavanje na svim uređajima.",
-      "<strong>Eksport odgovora u Excel</strong> – Pored PDF formata, sada dostupan i XLSX.",
-      "<strong>Brže učitavanje dugih lista</strong> – Optimizovane tabele bodova i liste studenata.",
-      "<strong>Ispravke tamne teme</strong> – Bolji kontrast i prikaz na mobilnim uređajima."
-    ]
-  },
-  {
-    "version": "v1.6.0",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Dvofaktorska autentifikacija</strong> – Dodatni sloj zaštite pri prijavi – možete ga uključiti u podešavanjima.",
-      "<strong>Kreiranje prilagođenih formi</strong> – Novi alat za pravljenje upitnika i prikupljanje odgovora.",
-      "<strong>Javni linkovi za forme</strong> – Forme možete deliti putem linka koji ne zahteva prijavu.",
-      "<strong>Pregled odgovora</strong> – Svi prikupljeni podaci prikazuju se u tabeli, a možete ih i izvesti.",
-      "<strong>Ujednačen prikaz indeksa</strong> – Indeksi studenata sada izgledaju isto na svim mestima u aplikaciji."
-    ]
-  },
-  {
-    "version": "v1.5.0",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Poboljšan rad na mobilnim uređajima</strong> – Podešavanja i meni prilagođeni za manje ekrane.",
-      "<strong>Tamna tema – poboljšanja</strong> – Bolji kontrast i čitljivost.",
-      "<strong>Glatke animacije</strong> – Prelazi pri otvaranju dijaloga i menija su sada fluidniji.",
-      "Ispravke prikaza notifikacija i sortiranja termina."
-    ]
-  },
-  {
-    "version": "v1.4.0",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Redizajn dijaloga za podešavanja</strong> – Preglednija navigacija i jasniji raspored opcija.",
-      "<strong>Pregled profila za studente</strong> – Sada možete videti sve podatke svog profila na jednom mestu.",
-      "<strong>Deaktivacija naloga</strong> – Ukoliko želite, možete trajno deaktivirati svoj nalog.",
-      "Ujednačen stil svih dugmadi u aplikaciji."
-    ]
-  },
-  {
-    "version": "v1.3.0",
-    "date": "mart 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Tabele bodova</strong> – Dinamičke tabele za evidentiranje bodova po kolokvijumima, projektima i aktivnostima.",
-      "<strong>Izvoz tabela u PDF</strong> – Uz sažetak i statistiku.",
-      "<strong>Upravljanje asistentima</strong> – Mogućnost dodavanja i uklanjanja asistenata na predmetu.",
-      "<strong>Pregled notifikacija</strong> – Sva obaveštenja i nepročitane poruke na jednom mestu.",
-      "<strong>Paginacija i pretraga</strong> – Lakše snalaženje u dugim listama studenata i termina."
-    ]
-  },
-  {
-    "version": "v1.2.0",
-    "date": "februar 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>QR kod skeniranje</strong> – Brza evidencija prisustva jednostavnim skeniranjem.",
-      "<strong>Studentski interfejs</strong> – Pregled prisustva po predmetima sa vizuelnim grafikonima.",
-      "<strong>Statistike</strong> – Grafikoni prisustva, distribucije i trendova.",
-      "<strong>Tamna tema</strong> – Podrška za svetli i tamni prikaz.",
-      "Filteri po datumu i tipu sesije na stranici prisustava."
-    ]
-  },
-  {
-    "version": "v1.1.0",
-    "date": "januar 2026.",
-    "badge": null,
-    "changes": [
-      "<strong>Prva stabilna verzija</strong> – Zvanično pokretanje aplikacije Tapiz.",
-      "<strong>Prijava i registracija</strong> – Podrška za studente i asistente.",
-      "<strong>Upravljanje predmetima</strong> – Kreiranje, uređivanje i arhiviranje.",
-      "<strong>Evidencija prisustva</strong> – Termini i praćenje prisustva.",
-      "<strong>Izveštaji</strong> – Izvoz izveštaja o prisustvu u PDF.",
-      "<strong>Responsivan dizajn</strong> – Prilagođen prikaz na računarima, tabletima i telefonima."
+      { "type": "new", "text": "Inicijalno lansiranje Tapiz LMS beta platforme" },
+      { "type": "new", "text": "QR evidencija prisustva sa rolling kodom" },
+      { "type": "new", "text": "Bodovne tabele sa auto-formulama i CSV exportom" },
+      { "type": "new", "text": "Analitika prisustva po predmetu i studentu" },
+      { "type": "new", "text": "Višeulogovna arhitektura — student, asistent, menadžer, admin" }
     ]
   }
 ]

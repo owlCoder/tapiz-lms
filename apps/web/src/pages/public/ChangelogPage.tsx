@@ -1,0 +1,151 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { LogoMark } from "../../shared/components/icons";
+
+interface ChangeEntry {
+  type: "new" | "improved" | "fix";
+  text: string;
+}
+
+interface Release {
+  version: string;
+  date: string;
+  tag: string;
+  changes: ChangeEntry[];
+}
+
+const TYPE_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
+  new:      { label: "NOVO",       color: "#1D9E75", bg: "rgba(29,158,117,0.12)" },
+  improved: { label: "POBOLJŠANO", color: "#378ADD", bg: "rgba(55,138,221,0.12)" },
+  fix:      { label: "ISPRAVKA",   color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
+};
+
+const TAG_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
+  release: { label: "RELEASE", color: "var(--color-primary-300)", bg: "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" },
+  beta:    { label: "BETA",    color: "#BA7517",                  bg: "rgba(186,117,23,0.12)" },
+  hotfix:  { label: "HOTFIX",  color: "#D4537E",                  bg: "rgba(212,83,126,0.12)" },
+};
+
+function TypeBadge({ type }: { type: string }) {
+  const c = TYPE_CONFIG[type] ?? TYPE_CONFIG.new;
+  return (
+    <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-black tracking-widest shrink-0"
+      style={{ color: c.color, background: c.bg, border: `1px solid ${c.color}30` }}>
+      {c.label}
+    </span>
+  );
+}
+
+function TagBadge({ tag }: { tag: string }) {
+  const c = TAG_CONFIG[tag] ?? TAG_CONFIG.release;
+  return (
+    <span className="px-2 py-0.5 text-[10px] font-bold tracking-widest font-mono"
+      style={{ color: c.color, background: c.bg, border: `1px solid ${c.color}30` }}>
+      {c.label}
+    </span>
+  );
+}
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("sr-Latn-RS", { year: "numeric", month: "long", day: "numeric" });
+}
+
+export default function ChangelogPage() {
+  const [releases, setReleases] = useState<Release[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/changelog.json")
+      .then(r => r.json())
+      .then(data => { setReleases(data); setLoading(false); })
+      .catch(() => setLoading(false));
+  }, []);
+
+  return (
+    <div className="min-h-screen" style={{ background: "var(--color-ink-100)" }}>
+      {/* Nav */}
+      <header className="border-b" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
+        <div className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <LogoMark size={24} className="bg-primary-900 text-white" />
+            <span className="font-display font-bold text-sm" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
+            <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>/changelog</span>
+          </Link>
+          <Link to="/" className="text-sm transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-3)" }}>← Nazad</Link>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-6 py-12">
+
+        {/* Header */}
+        <div className="mb-12">
+          <div className="kicker text-primary-300 mb-3">// istorija izmena</div>
+          <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] leading-tight text-txt-1 mb-3">
+            Changelog
+          </h1>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
+            Sve promene, poboljšanja i ispravke — hronološkim redom.
+          </p>
+        </div>
+
+        {loading && (
+          <div className="flex flex-col gap-4">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="p-6 animate-pulse" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", height: 140 }} />
+            ))}
+          </div>
+        )}
+
+        {!loading && releases.length === 0 && (
+          <div className="text-center py-20 font-mono text-sm" style={{ color: "var(--color-txt-4)" }}>
+            Changelog nije dostupan.
+          </div>
+        )}
+
+        {/* Releases timeline */}
+        <div className="relative">
+          {/* Vertical line */}
+          <div className="absolute left-[7px] top-2 bottom-2 w-px hidden sm:block" style={{ background: "var(--color-border)" }} />
+
+          <div className="flex flex-col gap-10">
+            {releases.map((release, ri) => (
+              <div key={ri} className="sm:pl-10 relative">
+                {/* Timeline dot */}
+                <div className="hidden sm:block absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full"
+                  style={{ background: ri === 0 ? "var(--color-primary-300)" : "var(--color-ink-400)", border: "2px solid var(--color-border)", zIndex: 1 }} />
+
+                {/* Release card */}
+                <div style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-200)" }}>
+                  {/* Card header */}
+                  <div className="flex items-center justify-between px-5 py-4 gap-4 flex-wrap"
+                    style={{ borderBottom: "1px solid var(--color-border)", background: ri === 0 ? "color-mix(in srgb, var(--color-primary-300) 4%, var(--color-ink-200))" : "var(--color-ink-300)" }}>
+                    <div className="flex items-center gap-3">
+                      <span className="font-display font-black text-base" style={{ color: "var(--color-txt-1)" }}>
+                        v{release.version}
+                      </span>
+                      <TagBadge tag={release.tag} />
+                    </div>
+                    <span className="text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>
+                      {formatDate(release.date)}
+                    </span>
+                  </div>
+
+                  {/* Changes */}
+                  <div className="p-5 flex flex-col gap-2.5">
+                    {release.changes.map((change, ci) => (
+                      <div key={ci} className="flex items-start gap-3">
+                        <TypeBadge type={change.type} />
+                        <span className="text-sm leading-snug" style={{ color: "var(--color-txt-2)" }}>{change.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
