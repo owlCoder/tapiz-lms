@@ -39,6 +39,15 @@ export function FormResponsesView({ form, onBack }: Props) {
       .finally(() => setLoading(false));
   }, [form.id]);
 
+  const handleUpdateResponse = async (responseId: number, answers: Record<string, string | string[]>) => {
+    await formService.updateResponse(form.id, responseId, answers);
+    setData(prev => prev ? {
+      ...prev,
+      responses: prev.responses.map(r => r.id === responseId ? { ...r, answers } : r),
+    } : prev);
+    showToast("Odgovor izmjenjen", true);
+  };
+
   const handleDeleteResponse = async (responseId: number) => {
     try {
       await formService.deleteResponse(form.id, responseId);
@@ -97,9 +106,11 @@ export function FormResponsesView({ form, onBack }: Props) {
           response={responses[detailIdx]}
           questions={questions}
           index={detailIdx}
+          isOwner={isOwner}
           onClose={() => setDetailIdx(null)}
           onPrev={detailIdx > 0 ? () => setDetailIdx(i => i! - 1) : null}
           onNext={detailIdx < responses.length - 1 ? () => setDetailIdx(i => i! + 1) : null}
+          onSave={isOwner ? handleUpdateResponse : undefined}
         />
       )}
 
