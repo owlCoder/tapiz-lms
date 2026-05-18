@@ -16,6 +16,7 @@ import { useStudentSessions } from "../../features/attendance/hooks/useSessionQu
 import { useStudentMe } from "../../features/students/hooks/useStudentQueries";
 import { useEnrolledSubjects } from "../../features/subjects/hooks/useSubjectQueries";
 import { Alert, Check, Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
+import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
 import { TypeBadge } from "../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -515,6 +516,12 @@ export default function StudentDashboard() {
               )}
             </section>
           )}
+
+          {/* 07 · O aplikaciji */}
+          <section>
+            <SectionHeader number="07" title="O APLIKACIJI" />
+            <AppInfoCard />
+          </section>
 
         </div>
       </div>

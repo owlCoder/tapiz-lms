@@ -83,7 +83,7 @@ export function AboutSection() {
       <p className="text-center text-[11px] text-gray-400 leading-relaxed">
         © {new Date().getFullYear()} Tapiz Labs · Sva prava zadržana<br />
         Koristite platformu u skladu sa{" "}
-        <Link to="/changelog" className="underline hover:text-primary-600 transition-colors">uslovima korišćenja</Link>.
+        <Link to="/status" className="underline hover:text-primary-600 transition-colors">uslovima korišćenja</Link>.
       </p>
     </div>
   );

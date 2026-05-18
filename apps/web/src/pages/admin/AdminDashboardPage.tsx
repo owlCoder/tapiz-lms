@@ -8,6 +8,7 @@ import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { adminService } from "../../features/admin/services/adminService";
 import { MaintenanceCard } from "../../features/dashboard/components/admin/MaintenanceCard";
 import { Layers, Clipboard, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
+import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 
 interface University { id: number; name: string; isActive: boolean | null; }
@@ -148,6 +149,7 @@ export default function AdminDashboardPage() {
           {/* Module quick nav */}
           <section>
             <SectionHeader num="02" title="MODULI" />
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-border bg-border gap-px">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
@@ -171,6 +173,12 @@ export default function AdminDashboardPage() {
                 </Link>
               ))}
             </div>
+          </section>
+
+          {/* 03 · O aplikaciji */}
+          <section>
+            <SectionHeader num="03" title="O APLIKACIJI" />
+            <AppInfoCard />
           </section>
 
         </div>

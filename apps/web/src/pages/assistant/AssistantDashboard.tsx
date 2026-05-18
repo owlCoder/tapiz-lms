@@ -17,6 +17,7 @@ import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { SendNotificationModal } from "../../features/notifications/SendNotificationModal";
 import { QrCode, FileText, Calendar, Info, Table, Bell } from "../../shared/components/icons";
+import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
 import type { AtRiskStudent } from "../../shared/types/StatsRow";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 import { Pagination } from "../../shared/components/shared/Pagination";
@@ -337,6 +338,12 @@ export default function AssistantDashboard() {
                   <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
                 </div>
               </div>
+            </section>
+
+            {/* 05 · O aplikaciji */}
+            <section>
+              <SectionHeader num="05" title="O APLIKACIJI" />
+              <AppInfoCard />
             </section>
 
           </div>
