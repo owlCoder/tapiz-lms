@@ -8,7 +8,7 @@ import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { atomicScan, hasPendingOrCommitted, flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
+import { atomicScan, hasPendingOrCommitted, flushForSession, pendingCountForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
 import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
@@ -30,8 +30,9 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     // --- Happy path: two Valkey round-trips total (GET session cache, then Lua).
     //     The GET gives us subjectId so Lua can check enrollment atomically.
     //     Both calls hit the same single-node Valkey — ~0.5ms each at 500 concurrent. ---
+    //     Hoisted so the cold path below can re-use it without a second Valkey call.
+    let cachedSession = await getSessionScanCache(dto.sessionId).catch(() => null);
     try {
-      const cachedSession = await getSessionScanCache(dto.sessionId);
       if (cachedSession) {
         const result = await atomicScan({
           entry,
@@ -45,22 +46,23 @@ export class AttendanceBaseService implements IAttendanceBaseService {
           return this._handleAtomicResult(result, dto.sessionId, cachedSession.sessionNumber);
         }
         // session key expired between GET and Lua eval (very rare) — fall through
+        cachedSession = null;
       }
     } catch { /* Valkey unavailable — fall through to full DB path */ }
 
     // --- Cold path: session cache miss or Valkey down.
     //     Happens only on first scan after server restart or Valkey eviction. ---
+    //     Re-use cachedSession from the happy-path GET above — no second Valkey call needed.
     let sessionNumber: number;
     let subjectId: number | undefined;
 
-    const cachedSession2 = await getSessionScanCache(dto.sessionId);
-    if (cachedSession2) {
-      if (cachedSession2.token !== dto.token)
+    if (cachedSession) {
+      if (cachedSession.token !== dto.token)
         return Err("Neispravan QR kod", StatusByCode[ErrorCode.VALIDATION]);
-      if (nowSeconds > cachedSession2.expiresAtUnix)
+      if (nowSeconds > cachedSession.expiresAtUnix)
         return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
-      sessionNumber = cachedSession2.sessionNumber;
-      subjectId = cachedSession2.subjectId;
+      sessionNumber = cachedSession.sessionNumber;
+      subjectId = cachedSession.subjectId;
     } else {
       const sessionResult = await this.sessionRepo.findById(dto.sessionId);
       if (!sessionResult.ok) return sessionResult;
@@ -135,7 +137,9 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       case "not_enrolled":return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
       case "duplicate":   return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
       case "ok":
-        flushForSession(sessionId).catch(() => {});
+        pendingCountForSession(sessionId).then((n) => {
+          if (n >= FLUSH_THRESHOLD) flushForSession(sessionId).catch(() => {});
+        }).catch(() => {});
         return Ok({
           message: "Prisustvo je uspešno evidentirano!",
           sessionNumber,

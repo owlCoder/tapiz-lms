@@ -133,10 +133,11 @@ export class SessionBaseService implements ISessionBaseService {
     const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
     if (!sessionsResult.ok) return sessionsResult;
 
-    const results: QRGenerateResult[] = [];
-    for (const session of sessionsResult.value) {
+    const activeSessions = sessionsResult.value.filter(s =>
+      Math.floor((new Date(s.qrExpiresAt).getTime() - Date.now()) / 1000) > 0,
+    );
+    const results = await Promise.all(activeSessions.map(async (session) => {
       const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
-      if (secondsLeft <= 0) continue;
       const cached = await getValkeyClient().get(qrImageKey(session.id)).catch(() => null);
       let qrDataUrl: string;
       if (cached) {
@@ -146,8 +147,8 @@ export class SessionBaseService implements ISessionBaseService {
         qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
         await getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {});
       }
-      results.push({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
-    }
+      return { sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft };
+    }));
     return Ok(results);
   }
 

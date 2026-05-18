@@ -4,6 +4,7 @@ import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
 
 export const FLUSH_INTERVAL_MS = parseInt(process.env.ATTENDANCE_FLUSH_INTERVAL_MS ?? "300000");
+export const FLUSH_THRESHOLD = parseInt(process.env.ATTENDANCE_FLUSH_THRESHOLD ?? "50");
 const SESSION_BUFFER_TTL_S = 1800;
 const DEDUP_TTL_S = 6 * 3600;
 
@@ -179,6 +180,14 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   }
 
   return { flushed, skipped };
+}
+
+export async function pendingCountForSession(sessionId: number): Promise<number> {
+  try {
+    return await getValkeyClient().scard(sessionPendingSetKey(sessionId));
+  } catch {
+    return 0;
+  }
 }
 
 export async function flushAll(): Promise<void> {
