@@ -157,3 +157,4 @@ export { createKnowledgeRouter }        from "../../Presentation/routes/knowledg
 export { createInstitutionRouter }      from "../../Presentation/routes/institutionRoutes";
 export { createAdminRouter }            from "../../Presentation/routes/adminRoutes";
 export { createFacultyManagerRouter }   from "../../Presentation/routes/facultyManagerRoutes";
+export { createStatusRouter }           from "../../Presentation/routes/statusRoutes";

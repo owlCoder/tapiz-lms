@@ -28,6 +28,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/api/versions",      routers.versionHistory);
   app.route("/api/health",        routers.health);
   app.route("/api/maintenance",   routers.maintenance);
+  app.route("/api/status",        routers.status);
 
   app.get("/",          (c) => c.html(docsHtml));
   app.get("/api/docs",  (c) => c.html(docsHtml));

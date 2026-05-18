@@ -23,6 +23,7 @@ export interface AppRouters {
   institution: Hono;
   admin: Hono;
   facultyManager: Hono;
+  status: Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -192,5 +193,6 @@ export function buildContainer(db: Db): AppRouters {
     institution:    di.createInstitutionRouter(institutionService),
     admin:          di.createAdminRouter(adminService, institutionService),
     facultyManager: di.createFacultyManagerRouter(fmService),
+    status:         di.createStatusRouter(),
   };
 }

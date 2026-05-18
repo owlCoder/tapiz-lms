@@ -8,3 +8,4 @@ export * from "./notification.schema";
 export * from "./post.schema";
 export * from "./material.schema";
 export * from "./knowledge.schema";
+export * from "./status.schema";
