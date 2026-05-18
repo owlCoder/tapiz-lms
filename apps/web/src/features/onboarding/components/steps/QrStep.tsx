@@ -18,7 +18,7 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
       </div>
 
       <div className="rounded-xl border border-gray-100 p-4">
-        <p className="text-xs font-semibold text-gray-700 mb-2">Sledeci koraci</p>
+        <p className="text-xs font-semibold text-gray-700 mb-2">Sledeći koraci</p>
         <ul className="space-y-2 text-xs text-gray-600">
           <li className="flex items-start gap-2">
             <QrCode size={13} className="text-primary-500 mt-0.5 shrink-0" />
@@ -26,7 +26,7 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
           </li>
           <li className="flex items-start gap-2">
             <Users size={13} className="text-primary-500 mt-0.5 shrink-0" />
-            Upisite studente na predmet putem <strong>Predmeti ? Upis</strong>.
+            Upišite studente na predmet putem <strong>Predmeti → Upis</strong>.
           </li>
           <li className="flex items-start gap-2">
             <Activity size={13} className="text-primary-500 mt-0.5 shrink-0" />
@@ -44,7 +44,7 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
           Prikaz QR
         </button>
         <button onClick={onFinish} className="btn-secondary text-sm gap-2">
-          <X size={16} /> Zatvorite vodic
+          <X size={16} /> Zatvorite vodič
         </button>
       </div>
     </div>

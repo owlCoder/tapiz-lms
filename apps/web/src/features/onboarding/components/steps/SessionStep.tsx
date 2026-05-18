@@ -16,7 +16,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
     setLoading(true);
     setError("");
     try {
-      const res = await sessionService.generate(subjectId, 1, "Racunarske vežbe");
+      const res = await sessionService.generate(subjectId, 1, "Računarske vežbe");
       onNext(res.data.sessionId);
     } catch (e: unknown) {
       const ax = e as import("axios").AxiosError<{ message?: string }>;
@@ -30,8 +30,8 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
     <div className="space-y-4">
       <div className="rounded-xl bg-amber-100 border border-amber-100 p-4">
         <p className="text-xs text-amber-800 leading-relaxed">
-          Kreiracemo <strong>Termin #1</strong> za predmet <strong>{subjectName}</strong> sa tipom
-          &ldquo;Racunarske vežbe&rdquo;. Više termina možete dodati naknadno u meniju{" "}
+          Kreiraćemo <strong>Termin #1</strong> za predmet <strong>{subjectName}</strong> sa tipom
+          &ldquo;Računarske vežbe&rdquo;. Više termina možete dodati naknadno u meniju{" "}
           <strong>Termini</strong>.
         </p>
       </div>
@@ -40,7 +40,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
         {[
           { label: "Predmet", value: subjectName },
           { label: "Broj termina", value: "1" },
-          { label: "Tip termina", value: "Racunarske vežbe" },
+          { label: "Tip termina", value: "Računarske vežbe" },
         ].map(({ label, value }) => (
           <div key={label} className="flex justify-between items-center px-4 py-3 border-b-0">
             <span className="text-xs text-gray-600">{label}</span>
@@ -62,7 +62,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
             Kreiranje...
           </>
         ) : (
-          <>Kreiranje termina <ChevronRight size={16} /></>
+          <>Kreiraj termin <ChevronRight size={16} /></>
         )}
       </button>
     </div>

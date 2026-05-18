@@ -114,7 +114,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
                 onClick={finish}
                 className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
               >
-                Preskocite vodic
+                Preskočite vodič
               </button>
             )}
           </div>

@@ -254,10 +254,10 @@ export function DesktopSidebar({
         <div className="shrink-0 border-t border-border p-2.5">
           {/* User row */}
           {!collapsed && (
-            <div className="mb-1.5 flex items-center justify-between gap-2 px-1 py-2">
-              <div className="flex min-w-0 items-center gap-2">
+            <div className="mb-1.5 flex items-stretch justify-between gap-2 px-1 py-2">
+              <div className="flex min-w-0 items-stretch gap-2">
                 <div
-                  className="grid h-7 w-7 shrink-0 place-items-center bg-primary-300 text-[11px] font-bold text-ink-100"
+                  className="grid h-7 w-7 shrink-0 my-auto place-items-center bg-primary-300 text-[11px] font-bold text-ink-100"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {(user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "")}
@@ -269,21 +269,20 @@ export function DesktopSidebar({
                   <div className="mt-0.5 inline-flex items-center font-mono text-[9px] tracking-[.14em] uppercase px-1.5 py-px border border-primary-300/60 text-primary-300">
                     {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : user?.role === "super_admin" ? "SUPER ADMIN" : "STUDENT"}
                   </div>
-                  {(user?.facultyName || user?.facultyShortName) && (
-                    <div className="mt-1 space-y-0.5">
-                      <div className="kicker truncate text-txt-3" title={user.facultyName ?? user.facultyShortName ?? undefined}>
-                        {user.facultyName ?? user.facultyShortName}
-                      </div>
-                      {(user.universityName || user.universityShortName) && (
-                        <div className="kicker truncate text-txt-4" title={user.universityName ?? user.universityShortName ?? undefined}>
-                          {user.universityName ?? user.universityShortName}
-                        </div>
-                      )}
+                  {(user?.facultyName || user?.facultyShortName || user?.universityName || user?.universityShortName) && (
+                    <div
+                      className="mt-1 inline-flex items-center font-mono text-[9px] tracking-[.14em] uppercase px-1.5 py-px border border-signal-400/50 text-signal-400 truncate max-w-full"
+                      title={[user.facultyName, user.universityName].filter(Boolean).join(" · ") || undefined}
+                    >
+                      {[
+                        user.facultyShortName ?? user.facultyName,
+                        user.universityShortName ?? user.universityName,
+                      ].filter(Boolean).join(" · ")}
                     </div>
                   )}
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-0.5">
+              <div className="flex shrink-0 my-auto items-center gap-0.5">
                 {isStudent && <NotificationBell className="px-1.5 py-1" />}
                 <button
                   onClick={onLogout}

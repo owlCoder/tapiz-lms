@@ -39,17 +39,17 @@ export default function KnowledgePage() {
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
-          <>
+          <div className="flex flex-col gap-3">
             <PageHeader
               title="Provera znanja"
               subtitle="Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata"
               icon={<Icon.CheckSquare size={20} />}
             />
-            <div className="-mt-3 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Icon.Info size={14} className="shrink-0 mt-0.5" />
               <p>Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Za usmene odbrane koristite tab <strong>Usmeni ispit</strong> za nasumično izvlačenje pitanja.</p>
             </div>
-          </>
+          </div>
         )}
 
         {/* Subject tabs */}

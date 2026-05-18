@@ -27,17 +27,17 @@ export default function PostsPage() {
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
-          <>
+          <div className="flex flex-col gap-3">
             <PageHeader
               title="Objave"
               subtitle="Obaveštenja i informacije za studente po predmetima"
               icon={<Icon.Clipboard size={20} />}
             />
-            <div className="-mt-3 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Icon.Info size={14} className="shrink-0 mt-0.5" />
               <p>Kreirajte objave i obaveštenja za studente upisane na predmet. Objave mogu sadržati tekst i fajlove koji se čuvaju u cloud skladištu.</p>
             </div>
-          </>
+          </div>
         )}
 
         {/* Subject tabs */}

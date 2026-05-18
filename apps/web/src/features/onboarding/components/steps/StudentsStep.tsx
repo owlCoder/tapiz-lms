@@ -14,7 +14,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       step: "2",
       text: (
         <>
-          Otvorite <strong>Predmeti ? {subjectName} ? Upis studenta</strong> i unesite studenta ručno.
+          Otvorite <strong>Predmeti → {subjectName} → Upis studenta</strong> i unesite studenta ručno.
         </>
       ),
     },
@@ -22,7 +22,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       step: "3",
       text: (
         <>
-          Za pregled i upravljanje svim nalozima koristite <strong>Studenti ? Pregled</strong>.
+          Za pregled i upravljanje svim nalozima koristite <strong>Studenti → Pregled</strong>.
         </>
       ),
     },
@@ -48,7 +48,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
         </div>
         <div className="p-3 rounded-xl bg-primary-50 border border-primary-100">
           <p className="text-xs font-semibold text-gray-700 mb-0.5">Upis na predmet</p>
-          <p className="text-[10px] text-gray-500">Predmeti ? Upis</p>
+          <p className="text-[10px] text-gray-500">Predmeti → Upis</p>
         </div>
       </div>
 

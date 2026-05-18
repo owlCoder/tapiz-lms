@@ -13,7 +13,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
       <div className="rounded-xl bg-primary-50 border border-primary-100 p-5">
         <p className="text-sm text-primary-800 leading-relaxed">
           Tapiz je platforma za evidenciju i analitiku prisustva studenata.
-          Ovaj vodic provodi vas kroz osnovna podešavanja za prvi predmet.
+          Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         onClick={onNext}
         className="btn-primary w-full flex items-center justify-center gap-2"
       >
-        Pokrenite Tapiz vodic<ChevronRight size={16} />
+        Pokrenite Tapiz vodič <ChevronRight size={16} />
       </button>
     </div>
   );

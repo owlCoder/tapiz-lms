@@ -35,7 +35,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
           <CheckCircle size={16} className="text-emerald-600 mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-emerald-800">Predmet vec postoji</p>
+            <p className="text-sm font-semibold text-emerald-800">Predmet već postoji</p>
             <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> — možete nastaviti sa njim ili kreirati novi.</p>
           </div>
         </div>
