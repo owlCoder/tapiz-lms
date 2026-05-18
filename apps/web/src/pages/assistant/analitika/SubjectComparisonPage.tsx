@@ -14,6 +14,7 @@ import { AtRiskList } from "../../../features/analytics/components/comparison/At
 import type { Subject } from "../../../shared/models/Subject";
 import { DirectComparison } from "../../../features/analytics/components/comparison/DirectComparation";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
+import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function SubjectComparisonPage() {
   const { data: subjects = [] } = useMySubjects();
@@ -150,6 +151,7 @@ export default function SubjectComparisonPage() {
 
   return (
     <Layout wide>
+      <PlanGate feature="analytics">
       <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-1" />}
@@ -254,6 +256,7 @@ export default function SubjectComparisonPage() {
 
         {renderComparison()}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

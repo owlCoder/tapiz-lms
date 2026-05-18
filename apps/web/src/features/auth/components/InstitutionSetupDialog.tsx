@@ -106,7 +106,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
 
           <div className="space-y-3">
             <div>
-              <label className="block font-mono text-[10px] tracking-[.1em] uppercase text-txt-3 mb-1.5">Univerzitet</label>
+              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">Univerzitet</label>
               <SelectWrap>
                 <select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
                   <option value="">— Izaberite univerzitet —</option>

@@ -117,7 +117,6 @@ export default function AssistantDashboard() {
             activeSubjCount={activeSubjCount}
             weeklyTotalSessions={weeklyTotalSessions}
             uniqueAtRiskCount={uniqueAtRisk.length}
-            weeklyAvg={weeklyAvg}
             pillData={pillData}
           />
 

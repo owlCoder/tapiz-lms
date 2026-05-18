@@ -8,6 +8,7 @@ import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQuerie
 import { QuestionBankList } from "../../../features/knowledge/components/theoretical/QuestionBankList";
 import { QuizList } from "../../../features/knowledge/components/theoretical/QuizList";
 import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
+import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical";
 
@@ -31,6 +32,7 @@ export default function KnowledgePage() {
 
   return (
     <Layout wide>
+      <PlanGate feature="quizzes">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
           <SkeletonPageHeader />
@@ -120,6 +122,7 @@ export default function KnowledgePage() {
           </>
         )}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

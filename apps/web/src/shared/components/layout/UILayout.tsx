@@ -1,5 +1,5 @@
 // Main app shell — sidebar on desktop, drawer on mobile.
-import { ReactNode, useState, useEffect, useCallback, useRef } from "react";
+import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
@@ -12,6 +12,8 @@ import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 import { FMGuide } from "../../../features/onboarding/components/FMGuide";
 import { InstitutionSetupDialog, INSTITUTION_SETUP_KEY } from "../../../features/auth/components/InstitutionSetupDialog";
+import { usePlan } from "../../../features/plan/usePlan";
+import type { NavEntry } from "../../../types/NavItem";
 
 export default function Layout({
   children,
@@ -21,6 +23,7 @@ export default function Layout({
   wide?: boolean;
 }) {
   const { user, logout } = useAuth();
+  const { hasFeature } = usePlan();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -33,11 +36,28 @@ export default function Layout({
     () => localStorage.getItem("sidebar-collapsed") === "true"
   );
 
-  const navItems =
+  const rawNavItems: NavEntry[] =
     user?.role === "super_admin" ? SUPER_ADMIN_NAV :
     user?.role === "faculty_manager" ? FACULTY_MANAGER_NAV :
     user?.role === "assistant" ? ASSISTANT_NAV :
     STUDENT_NAV;
+
+  const navItems = useMemo((): NavEntry[] => {
+    if (user?.role !== "assistant") return rawNavItems;
+    return rawNavItems.flatMap((entry): NavEntry[] => {
+      if (entry.kind === "item") {
+        if (entry.item.requiredFeature && !hasFeature(entry.item.requiredFeature)) return [];
+        return [entry];
+      }
+      if (entry.group.requiredFeature && !hasFeature(entry.group.requiredFeature)) return [];
+      const filteredItems = entry.group.items.filter(
+        (item) => !item.requiredFeature || hasFeature(item.requiredFeature),
+      );
+      if (filteredItems.length === 0) return [];
+      return [{ kind: "group", group: { ...entry.group, items: filteredItems } }];
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.role, user?.plan]);
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";

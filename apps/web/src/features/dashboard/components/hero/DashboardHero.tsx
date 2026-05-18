@@ -20,7 +20,6 @@ interface DashboardHeroProps {
   activeSubjCount: number | null;
   weeklyTotalSessions: number;
   uniqueAtRiskCount: number;
-  weeklyAvg: number | null;
   pillData: PillItem[];
 }
 

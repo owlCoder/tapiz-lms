@@ -1,5 +1,6 @@
 // Assistant analytics page — attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
+import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
@@ -127,6 +128,7 @@ export default function AnalyticsPage() {
 
   return (
     <Layout wide>
+      <PlanGate feature="analytics">
       <div className="space-y-5">
 
         <PageHeader
@@ -221,6 +223,7 @@ export default function AnalyticsPage() {
 
         {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

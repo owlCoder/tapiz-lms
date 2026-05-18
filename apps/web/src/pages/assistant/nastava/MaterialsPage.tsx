@@ -6,6 +6,7 @@ import { SkeletonPageHeader, SkeletonMaterialList } from "../../../shared/compon
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function MaterialsPage() {
   const { data: rawSubjects = [], isLoading } = useMySubjects();
@@ -21,6 +22,7 @@ export default function MaterialsPage() {
 
   return (
     <Layout wide>
+      <PlanGate feature="materials">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
           <SkeletonPageHeader />
@@ -78,6 +80,7 @@ export default function MaterialsPage() {
         {/* Material list */}
         {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

@@ -3,10 +3,12 @@ import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { ReportsTab } from "../../../features/analytics/components/report/ReportsTab";
 import { FileText, Info } from "../../../shared/components/icons";
+import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function ReportsPage() {
   return (
     <Layout wide>
+      <PlanGate feature="analytics">
       <div className="space-y-5">
         <PageHeader
           icon={<FileText size={18} className="text-primary-600 mt-1" />}
@@ -24,6 +26,7 @@ export default function ReportsPage() {
 
         <ReportsTab />
       </div>
+      </PlanGate>
     </Layout>
   );
 }

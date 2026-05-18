@@ -1,6 +1,7 @@
 // Assistant page for creating, sharing, and viewing responses to survey forms.
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { PlanGate } from "../../../features/plan/PlanGate";
 import { useForms } from "../../../features/forms/hooks/useFormQueries";
 import { qk } from "../../../shared/queryKeys";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
@@ -73,7 +74,9 @@ export default function FormsPage() {
   if (view === "responses" && selectedForm) {
     return (
       <Layout wide>
-        <FormResponsesView form={selectedForm} onBack={backToList} />
+        <PlanGate feature="forms">
+          <FormResponsesView form={selectedForm} onBack={backToList} />
+        </PlanGate>
       </Layout>
     );
   }
@@ -81,6 +84,7 @@ export default function FormsPage() {
   // Main list/edit view
   return (
     <Layout wide>
+      <PlanGate feature="forms">
       <div className="space-y-4">
         {loading ? (
           <SkeletonPageHeader />
@@ -175,6 +179,7 @@ export default function FormsPage() {
           />
         )}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

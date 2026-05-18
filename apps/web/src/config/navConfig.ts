@@ -63,9 +63,9 @@ export const ASSISTANT_NAV: NavEntry[] = [
         { label: "Predmeti",       to: "/assistant/subjects",    icon: Icons.book },
         { label: "Termini",        to: "/assistant/sessions",    icon: Icons.calendar },
         { label: "Tabele",         to: "/assistant/score-sheets",icon: Icons.table },
-        { label: "Objave",         to: "/assistant/posts",       icon: Icons.clipboard },
-        { label: "Materijali",     to: "/assistant/materials",   icon: Icons.layers },
-        { label: "Provera znanja", to: "/assistant/knowledge",   icon: Icons.checkSquare },
+        { label: "Objave",         to: "/assistant/posts",       icon: Icons.clipboard,    requiredFeature: "posts" },
+        { label: "Materijali",     to: "/assistant/materials",   icon: Icons.layers,       requiredFeature: "materials" },
+        { label: "Provera znanja", to: "/assistant/knowledge",   icon: Icons.checkSquare,  requiredFeature: "quizzes" },
       ],
     },
   },
@@ -88,6 +88,7 @@ export const ASSISTANT_NAV: NavEntry[] = [
     kind: "group",
     group: {
       key: "analitika", label: "Analitika", icon: SectionIcons.analitika,
+      requiredFeature: "analytics",
       items: [
         { label: "Analitika",   to: "/assistant/analytics",         icon: Icons.barChart },
         { label: "Izveštaji",   to: "/assistant/reports",           icon: Icons.report },
@@ -100,6 +101,7 @@ export const ASSISTANT_NAV: NavEntry[] = [
     kind: "group",
     group: {
       key: "forme", label: "Forme", icon: SectionIcons.forme,
+      requiredFeature: "forms",
       items: [
         { label: "Forme", to: "/assistant/forms", icon: Icons.formIcon },
       ],
