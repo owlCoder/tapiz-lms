@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
-import "./i18n/config";
 import App from "./App";
 // latin only (covers sr-Latn + en); cyrillic for sr-Cyrl
 import "@fontsource/ibm-plex-sans/latin-400.css";

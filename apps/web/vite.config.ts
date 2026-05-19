@@ -13,7 +13,7 @@ export default defineConfig({
     react(),
     visualizer({
       filename: "dist/stats.html",
-      open: true,
+      open: false,
       gzipSize: true,
     }),
   ],
@@ -44,11 +44,7 @@ export default defineConfig({
           if (id.includes("i18next") || id.includes("react-i18next"))
             return "vendor-i18n";
           if (id.includes("@dnd-kit")) return "vendor-dnd";
-          if (
-            id.includes("@tanstack/react-query") ||
-            id.includes("@tanstack/react-virtual")
-          )
-            return "vendor-tanstack";
+          if (id.includes("@tanstack")) return "vendor-tanstack";
 
           return "vendor-other";
         },

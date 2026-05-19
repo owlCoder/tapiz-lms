@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import i18n from '../i18n/config'
 
 export type Language = 'sr' | 'sr-Cyrl' | 'en'
@@ -14,12 +14,27 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(
     () => (localStorage.getItem('ev-lang') as Language) ?? 'sr'
   )
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    // i18n/config already fired loadLocale(initialLang); wait for it to land
+    const onLangChanged = () => setReady(true)
+    if (i18n.isInitialized && i18n.hasResourceBundle(language, 'translation')) {
+      setReady(true)
+    } else {
+      i18n.on('languageChanged', onLangChanged)
+    }
+    return () => { i18n.off('languageChanged', onLangChanged) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function setLanguage(lang: Language) {
     localStorage.setItem('ev-lang', lang)
     setLanguageState(lang)
     i18n.changeLanguage(lang)
   }
+
+  if (!ready) return null
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
