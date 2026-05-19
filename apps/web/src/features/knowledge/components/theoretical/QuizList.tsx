@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { quizService, bankService } from "../../services/knowledgeService";
@@ -21,12 +22,6 @@ const STATUS_COLORS = {
   draft:  "var(--color-txt-4)",
   open:   "var(--color-good)",
   closed: "var(--color-warn)",
-};
-
-const STATUS_LABELS = {
-  draft:  "Nacrt",
-  open:   "Otvoren",
-  closed: "Zatvoren",
 };
 
 function formatDate(d: string | null) {
@@ -125,6 +120,7 @@ function formFromDetail(d: QuizDetailDto, titlePrefix = ""): QuizFormState {
 }
 
 export function QuizList({ subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const [formMode, setFormMode] = useState<FormMode | null>(null);
   const [editingQuiz, setEditingQuiz] = useState<QuizDetailDto | null>(null);
@@ -194,7 +190,7 @@ export function QuizList({ subjectId }: Props) {
     return (
       <div className="space-y-4">
         <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setViewResultsId(null)}>
-          Svi kvizovi
+          {t("quiz.allQuizzes")}
         </Button>
         {quiz && <QuizResults quizId={viewResultsId} quizTitle={quiz.title} />}
       </div>
@@ -205,11 +201,11 @@ export function QuizList({ subjectId }: Props) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
-          Kvizovi ({quizzes.length})
+          {t("quiz.allQuizzes")} ({quizzes.length})
         </h3>
         {!formMode && (
           <Button icon={<Icon.Plus size={15} />} onClick={openCreate}>
-            Novi kviz
+            {t("quiz.new")}
           </Button>
         )}
       </div>
@@ -233,7 +229,7 @@ export function QuizList({ subjectId }: Props) {
       {quizzes.length === 0 && !formMode ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.CheckSquare size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema kvizova za ovaj predmet.</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("quiz.emptyAssistant")}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -255,13 +251,13 @@ export function QuizList({ subjectId }: Props) {
                         background: `${STATUS_COLORS[quiz.status]}14`,
                       }}
                     >
-                      {STATUS_LABELS[quiz.status]}
+                      {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
-                    <span>{quiz.questionCount} pitanja</span>
-                    <span>maks. {quiz.maxAttempts} pokušaja</span>
-                    {quiz.durationMinutes && <span>{quiz.durationMinutes} min</span>}
+                    <span>{t("quiz.questions", { count: quiz.questionCount })}</span>
+                    <span>{t("quiz.maxAttempts", { count: quiz.maxAttempts })}</span>
+                    {quiz.durationMinutes && <span>{t("quiz.duration", { minutes: quiz.durationMinutes })}</span>}
                     <span>Od: {formatDate(quiz.opensAt)}</span>
                     <span>Do: {formatDate(quiz.closesAt)}</span>
                   </div>
@@ -272,7 +268,7 @@ export function QuizList({ subjectId }: Props) {
                     variant="info"
                     icon={<Icon.BarChart size={12} />}
                     onClick={() => setViewResultsId(quiz.id)}
-                    title="Rezultati"
+                    title={t("quiz.results")}
                   />
                   <Button
                     size="xs"
@@ -280,7 +276,7 @@ export function QuizList({ subjectId }: Props) {
                     icon={<Icon.Edit size={12} />}
                     loading={loadingEditId === quiz.id}
                     onClick={() => openEdit(quiz)}
-                    title="Izmeni"
+                    title={t("quiz.edit")}
                   />
                   <Button
                     size="xs"
@@ -288,14 +284,14 @@ export function QuizList({ subjectId }: Props) {
                     icon={<Icon.Copy size={12} />}
                     loading={loadingDupId === quiz.id}
                     onClick={() => openDuplicate(quiz)}
-                    title="Duplikat"
+                    title={t("quiz.duplicate")}
                   />
                   <Button
                     size="xs"
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(quiz)}
-                    title="Obriši"
+                    title={t("quiz.delete")}
                   />
                 </div>
               </div>
@@ -306,9 +302,9 @@ export function QuizList({ subjectId }: Props) {
 
       {confirmDelete && (
         <ConfirmDialog
-          title={`Obrisati kviz?`}
-          description={`"${confirmDelete.title}" će biti trajno obrisan.`}
-          confirmLabel="Obriši"
+          title={t("quiz.deleteTitle")}
+          description={t("quiz.deleteDesc", { name: confirmDelete.title })}
+          confirmLabel={t("quiz.delete")}
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -327,6 +323,7 @@ interface NewScoreColumnFormProps {
 }
 
 function NewScoreColumnForm({ sheets, onCreated, onCancel }: NewScoreColumnFormProps) {
+  const { t } = useTranslation("knowledge");
   const [sheetId, setSheetId] = useState<number | null>(sheets[0]?.id ?? null);
   const [name, setName] = useState("");
   const [max, setMax] = useState("");
@@ -367,7 +364,7 @@ function NewScoreColumnForm({ sheets, onCreated, onCancel }: NewScoreColumnFormP
           autoFocus
           value={name}
           onChange={e => setName(e.target.value)}
-          placeholder="Naziv kolone"
+          placeholder={t("quiz.columnName")}
           className="flex-1 px-2 py-1 text-xs outline-none"
           style={INPUT_STYLE}
         />
@@ -376,15 +373,15 @@ function NewScoreColumnForm({ sheets, onCreated, onCancel }: NewScoreColumnFormP
           min={0}
           value={max}
           onChange={e => setMax(e.target.value)}
-          placeholder="Maks."
+          placeholder={t("quiz.columnMax")}
           className="w-20 px-2 py-1 text-xs outline-none"
           style={INPUT_STYLE}
         />
         <Button size="xs" icon={<Icon.Check size={11} />} disabled={!name.trim() || !sheetId} loading={creating} onClick={handleCreate}>
-          Kreiraj
+          {t("quiz.createColumn")}
         </Button>
         <Button size="xs" variant="ghost" icon={<Icon.X size={11} />} onClick={onCancel}>
-          Odustani
+          {t("quiz.cancel")}
         </Button>
       </div>
     </div>
@@ -403,6 +400,7 @@ function QuizInlineForm({
   onCreated: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation("knowledge");
   const [selectedBankId, setSelectedBankId] = useState<number | null>(banks[0]?.id ?? null);
   const [showNewColForm, setShowNewColForm] = useState(false);
 
@@ -477,7 +475,7 @@ function QuizInlineForm({
   const canSubmit = form.title.trim() && form.opensAt && form.closesAt && (mode === "edit" || form.selectedQuestionIds.length > 0);
   const isPending = createMutation.isPending || updateMutation.isPending;
 
-  const titleLabel = mode === "edit" ? "Izmeni kviz" : mode === "duplicate" ? "Duplikat kviza" : "Novi kviz";
+  const titleLabel = mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
 
   return (
     <div
@@ -495,28 +493,28 @@ function QuizInlineForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>Naziv kviza</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.titleLabel")}</label>
         <input
           autoFocus
           value={form.title}
           onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none"
           style={INPUT_STYLE}
-          placeholder="Kolokvijum 1 — teorijski deo"
+          placeholder={t("quiz.titlePlaceholder")}
         />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            Otvara se <span style={{ color: "var(--color-danger)" }}>*</span>
+            {t("quiz.opensAt")} <span style={{ color: "var(--color-danger)" }}>*</span>
           </label>
           <input type="datetime-local" value={form.opensAt} onChange={e => setForm(f => ({ ...f, opensAt: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={{ ...INPUT_STYLE, borderColor: !form.opensAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            Zatvara se <span style={{ color: "var(--color-danger)" }}>*</span>
+            {t("quiz.closesAt")} <span style={{ color: "var(--color-danger)" }}>*</span>
           </label>
           <input type="datetime-local" value={form.closesAt} onChange={e => setForm(f => ({ ...f, closesAt: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={{ ...INPUT_STYLE, borderColor: !form.closesAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
@@ -525,21 +523,21 @@ function QuizInlineForm({
 
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>Trajanje (min)</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.durationLabel")}</label>
           <input type="number" min={1} value={form.durationMinutes}
             onChange={e => setForm(f => ({ ...f, durationMinutes: e.target.value }))}
-            placeholder="neograničeno"
+            placeholder={t("quiz.durationPlaceholder")}
             className="w-full px-3 py-2 text-sm outline-none" style={INPUT_STYLE} />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>Maks. pokušaja</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.maxAttemptsLabel")}</label>
           <input type="number" min={1} value={form.maxAttempts}
             onChange={e => setForm(f => ({ ...f, maxAttempts: e.target.value }))}
             className="w-full px-3 py-2 text-sm outline-none" style={INPUT_STYLE} />
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            Kazna za pogrešan <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
+            {t("quiz.penaltyLabel")} <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
           </label>
           <input
             type="number"
@@ -548,7 +546,7 @@ function QuizInlineForm({
             step={5}
             value={form.penaltyPercent}
             onChange={e => setForm(f => ({ ...f, penaltyPercent: e.target.value }))}
-            placeholder="0 = bez kazne"
+            placeholder={t("quiz.penaltyPlaceholder")}
             className="w-full px-3 py-2 text-sm outline-none"
             style={INPUT_STYLE}
           />
@@ -557,19 +555,19 @@ function QuizInlineForm({
 
       <div className="flex gap-4">
         <Checkbox
-          label="Meša pitanja"
+          label={t("quiz.shuffleQuestions")}
           checked={form.shuffleQuestions}
           onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))}
         />
         <Checkbox
-          label="Meša opcije"
+          label={t("quiz.shuffleOptions")}
           checked={form.shuffleOptions}
           onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))}
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>Rezultati vidljivi</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.resultsVisible")}</label>
         <div className="flex gap-2">
           {(["submission", "closing"] as const).map(v => (
             <button
@@ -583,7 +581,7 @@ function QuizInlineForm({
                 color: form.showResultsAfter === v ? "var(--color-primary-300)" : "var(--color-txt-3)",
               }}
             >
-              {v === "submission" ? "Odmah po predaji" : "Kad se kviz zatvori"}
+              {v === "submission" ? t("quiz.afterSubmission") : t("quiz.afterClosing")}
             </button>
           ))}
         </div>
@@ -591,10 +589,10 @@ function QuizInlineForm({
 
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={LABEL_STYLE}>
-          Pitanja iz banke{" "}
+          {t("quiz.bankQuestions")}{" "}
           {mode === "edit" && (
             <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>
-              ({form.selectedQuestionIds.length} izabrano — izmenite po potrebi)
+              {t("quiz.editedSelected", { count: form.selectedQuestionIds.length })}
             </span>
           )}
         </label>
@@ -621,7 +619,7 @@ function QuizInlineForm({
 
         {banks.length === 0 && (
           <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            Nema banki pitanja. Najpre kreirajte banku pitanja.
+            {t("quiz.noBanks")}
           </p>
         )}
 
@@ -638,14 +636,14 @@ function QuizInlineForm({
                 className="w-16 px-2 py-1 text-xs outline-none"
                 style={INPUT_STYLE}
               />
-              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>Random izvlačenje</Button>
+              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>{t("quiz.randomDraw")}</Button>
               <Button size="xs" variant="ghost" icon={<Icon.Check size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: allQuestionsInBank.map(q => q.id) }))}>
-                Izaberi sve
+                {t("quiz.selectAll")}
               </Button>
               <Button size="xs" variant="ghost" icon={<Icon.X size={11} />}
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
-                Poništi
+                {t("quiz.clearAll")}
               </Button>
             </div>
             <div className="space-y-1 max-h-48 overflow-y-auto">
@@ -670,7 +668,7 @@ function QuizInlineForm({
               })}
             </div>
             <p className="text-xs mt-1" style={{ color: "var(--color-txt-4)" }}>
-              {form.selectedQuestionIds.length} / {allQuestionsInBank.length} pitanja izabrana
+              {t("quiz.selectedCount", { selected: form.selectedQuestionIds.length, total: allQuestionsInBank.length })}
             </p>
           </>
         )}
@@ -679,16 +677,16 @@ function QuizInlineForm({
       {/* Score column picker */}
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-          Upisivanje u tabelu poena <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(opciono)</span>
+          {t("quiz.scoreColumn")} <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>{t("quiz.scoreColumnOptional")}</span>
         </label>
         {sheets.length === 0 ? (
-          <p className="text-xs py-2" style={{ color: "var(--color-txt-4)" }}>Nema tabela poena za ovaj predmet.</p>
+          <p className="text-xs py-2" style={{ color: "var(--color-txt-4)" }}>{t("quiz.noSheets")}</p>
         ) : (
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {/* None option */}
             <RadioButton
               name="scoreCol"
-              label="Ne upisuj"
+              label={t("quiz.noScoreColumn")}
               checked={form.scoreColumnId === null}
               onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }}
               size="sm"
@@ -717,7 +715,7 @@ function QuizInlineForm({
                 style={{ color: "var(--color-primary-300)" }}
                 onClick={() => setShowNewColForm(true)}
               >
-                <Icon.Plus size={11} /> Nova kolona u tabeli
+                <Icon.Plus size={11} /> {t("quiz.newColumn")}
               </button>
             ) : (
               <NewScoreColumnForm
@@ -738,10 +736,10 @@ function QuizInlineForm({
           loading={isPending}
           onClick={() => mode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
         >
-          {mode === "edit" ? "Sačuvaj izmene" : "Kreiraj kviz"}
+          {mode === "edit" ? t("quiz.saveChanges") : t("quiz.createQuiz")}
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
-          Odustani
+          {t("quiz.cancel")}
         </Button>
       </div>
     </div>

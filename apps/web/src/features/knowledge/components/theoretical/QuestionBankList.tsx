@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function QuestionBankList({ subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [openWithForm, setOpenWithForm] = useState(false);
@@ -54,7 +56,7 @@ export function QuestionBankList({ subjectId }: Props) {
     return (
       <div className="space-y-4">
         <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setSelectedBankId(null)}>
-          Sve banke
+          {t("banks.allBanks")}
         </Button>
         {bank && <QuestionBankDetail bankId={selectedBankId} bankName={bank.name} subjectId={subjectId} autoOpenForm={openWithForm} />}
       </div>
@@ -65,11 +67,11 @@ export function QuestionBankList({ subjectId }: Props) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
-          Banke pitanja ({banks.length})
+          {t("banks.title", { count: banks.length })}
         </h3>
         {!showCreate && (
           <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
-            Nova banka
+            {t("banks.new")}
           </Button>
         )}
       </div>
@@ -86,10 +88,10 @@ export function QuestionBankList({ subjectId }: Props) {
             >
               <Icon.Book size={14} style={{ color: "var(--color-primary-300)" }} />
             </div>
-            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Nova banka pitanja</p>
+            <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("banks.formTitle")}</p>
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Naziv</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.nameLabel")}</label>
             <input
               autoFocus
               value={newName}
@@ -100,7 +102,7 @@ export function QuestionBankList({ subjectId }: Props) {
                 border: "1px solid var(--color-border-hi)",
                 color: "var(--color-txt-1)",
               }}
-              placeholder="npr. Banka pitanja za kol. 1"
+              placeholder={t("banks.namePlaceholder")}
               onKeyDown={e => e.key === "Enter" && newName.trim() && createMutation.mutate()}
             />
           </div>
@@ -112,10 +114,10 @@ export function QuestionBankList({ subjectId }: Props) {
               loading={createMutation.isPending}
               onClick={() => createMutation.mutate()}
             >
-              Kreiraj banku
+              {t("banks.create")}
             </Button>
             <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={() => { setShowCreate(false); setNewName(""); }}>
-              Odustani
+              {t("banks.cancel")}
             </Button>
           </div>
         </div>
@@ -124,7 +126,7 @@ export function QuestionBankList({ subjectId }: Props) {
       {banks.length === 0 && !showCreate ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.Book size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema banki pitanja.</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("banks.empty")}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -148,7 +150,7 @@ export function QuestionBankList({ subjectId }: Props) {
               >
                 <p className="text-sm font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>{bank.name}</p>
                 <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-                  {bank.questionCount} {bank.questionCount === 1 ? "pitanje" : "pitanja"}
+                  {t("banks.questions_other", { count: bank.questionCount })}
                 </p>
               </button>
 
@@ -159,7 +161,7 @@ export function QuestionBankList({ subjectId }: Props) {
                   icon={<Icon.Plus size={12} />}
                   onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
                 >
-                  Novo pitanje
+                  {t("banks.newQuestion")}
                 </Button>
               </div>
             </div>
