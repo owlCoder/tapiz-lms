@@ -41,35 +41,35 @@ export function Hero() {
             style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 24%, transparent)" }}>
             <span className="px-2 py-0.5 text-[9px] font-bold"
               style={{ background: "color-mix(in srgb, var(--color-signal-400) 18%, transparent)", color: "var(--color-signal-400)" }}>
-              {t("landing.hero.badge")}
+              {t("hero.badge")}
             </span>
-            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>{t("landing.hero.subtitle")}</span>
+            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>{t("hero.subtitle")}</span>
           </div>
 
           <h1 className="text-[clamp(2.5rem,6vw,5.8rem)] font-black leading-[0.96] mb-5 animate-fade-up [animation-delay:80ms] tracking-normal"
             style={{ color: "var(--color-txt-1)" }}>
-            {t("landing.hero.headline").split(" ")[0]}<br />
-            <span className="text-primary-300">{t("landing.hero.headline").split(" ").slice(1).join(" ")}</span>
+            {t("hero.headline").split(" ")[0]}<br />
+            <span className="text-primary-300">{t("hero.headline").split(" ").slice(1).join(" ")}</span>
           </h1>
 
           <p className="text-base md:text-lg leading-relaxed max-w-xl mb-8 animate-fade-up [animation-delay:160ms]"
             style={{ color: "var(--color-txt-3)" }}>
-            {t("landing.hero.description")}
+            {t("hero.description")}
           </p>
 
           <div className="flex flex-wrap gap-2.5 mb-6 animate-fade-up [animation-delay:240ms]">
             {!isLoading && (
               isAuthenticated ? (
                 <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary gap-2 text-sm">
-                  {t("landing.hero.goToDashboard")} <ArrowRight size={14} />
+                  {t("hero.goToDashboard")} <ArrowRight size={14} />
                 </Link>
               ) : (
                 <>
                   <Link to="/register" className="btn-primary gap-2 text-sm">
-                    {t("landing.hero.createAccount")} <ArrowRight size={14} />
+                    {t("hero.createAccount")} <ArrowRight size={14} />
                   </Link>
                   <Link to="/login" className="btn-secondary gap-2 text-sm">
-                    {t("landing.hero.haveAccount")}
+                    {t("hero.haveAccount")}
                   </Link>
                 </>
               )
@@ -77,7 +77,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-4 mt-2 animate-fade-up [animation-delay:320ms]">
-            {[t("landing.hero.chips.qr"), t("landing.hero.chips.scoresheets"), t("landing.hero.chips.security"), t("landing.hero.chips.analytics")].map((chip) => (
+            {[t("hero.chips.qr"), t("hero.chips.scoresheets"), t("hero.chips.security"), t("hero.chips.analytics")].map((chip) => (
               <span key={chip} className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
                   <path d="M2 6l3 3 5-5" stroke="var(--color-primary-300)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

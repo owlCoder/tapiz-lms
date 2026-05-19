@@ -1,4 +1,5 @@
 import { Compare } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface DirectComparisonProps {
   avgA: number;
@@ -20,23 +21,12 @@ interface DirectComparisonProps {
 }
 
 export function DirectComparison({
-  avgA,
-  avgB,
-  enrolledA,
-  enrolledB,
-  sessionsA,
-  sessionsB,
-  atRiskA,
-  atRiskB,
-  threshA,
-  threshB,
-  nameA,
-  nameB,
-  totalAttendancesA,
-  totalAttendancesB,
-  totalAbsencesA,
-  totalAbsencesB,
+  avgA, avgB, enrolledA, enrolledB, sessionsA, sessionsB,
+  atRiskA, atRiskB, threshA, threshB, nameA, nameB,
+  totalAttendancesA, totalAttendancesB, totalAbsencesA, totalAbsencesB,
 }: DirectComparisonProps) {
+  const { t } = useNamespace('analytics');
+
   const shortNameA = nameA.length > 15 ? nameA.slice(0, 15) + "…" : nameA;
   const shortNameB = nameB.length > 15 ? nameB.slice(0, 15) + "…" : nameB;
 
@@ -44,69 +34,22 @@ export function DirectComparison({
     if (valA === valB) return { labelA: "", labelB: "" };
     const aIsBetter = higherIsBetter ? valA > valB : valA < valB;
     if (aIsBetter) {
-      return { labelA: higherIsBetter ? "Više" : "Manje", labelB: higherIsBetter ? "Manje" : "Više" };
+      return { labelA: higherIsBetter ? t("compare.more") : t("compare.less"), labelB: higherIsBetter ? t("compare.less") : t("compare.more") };
     } else {
-      return { labelA: higherIsBetter ? "Manje" : "Više", labelB: higherIsBetter ? "Više" : "Manje" };
+      return { labelA: higherIsBetter ? t("compare.less") : t("compare.more"), labelB: higherIsBetter ? t("compare.more") : t("compare.less") };
     }
   };
 
   const metrics = [
-    {
-      key: "attendance",
-      label: "Prosecno prisustvo",
-      unit: "%",
-      valueA: avgA,
-      valueB: avgB,
-      higherIsBetter: true,
-      danger: false,
-    },
-    {
-      key: "enrolled",
-      label: "Upisanih studenata",
-      unit: "",
-      valueA: enrolledA,
-      valueB: enrolledB,
-      higherIsBetter: true,
-      danger: false,
-    },
-    {
-      key: "sessions",
-      label: "Održanih termina",
-      unit: "",
-      valueA: sessionsA,
-      valueB: sessionsB,
-      higherIsBetter: true,
-      danger: false,
-    },
-    {
-      key: "atrisk",
-      label: "At-risk studenti",
-      unit: "",
-      valueA: atRiskA,
-      valueB: atRiskB,
-      higherIsBetter: false,
-      danger: true,
-      subtitle: `prag ${threshA} / ${threshB}`,
-    },
-    {
-      key: "total_att",
-      label: "Ukupno prisustava",
-      unit: "",
-      valueA: totalAttendancesA,
-      valueB: totalAttendancesB,
-      higherIsBetter: true,
-      danger: false,
-    },
-    {
-      key: "avg_abs",
-      label: "Prosecno izostanaka",
-      unit: "",
-      valueA: totalAbsencesA,
-      valueB: totalAbsencesB,
-      higherIsBetter: false,
-      danger: true,
-    },
+    { key: "attendance", label: t("compare.avgAttendance"), unit: "%", valueA: avgA, valueB: avgB, higherIsBetter: true, danger: false },
+    { key: "enrolled", label: t("compare.enrolledStudents"), unit: "", valueA: enrolledA, valueB: enrolledB, higherIsBetter: true, danger: false },
+    { key: "sessions", label: t("compare.heldSessions"), unit: "", valueA: sessionsA, valueB: sessionsB, higherIsBetter: true, danger: false },
+    { key: "atrisk", label: t("compare.atRiskStudents"), unit: "", valueA: atRiskA, valueB: atRiskB, higherIsBetter: false, danger: true, subtitle: t("compare.thresholds", { a: threshA, b: threshB }) },
+    { key: "total_att", label: t("compare.totalPresences"), unit: "", valueA: totalAttendancesA, valueB: totalAttendancesB, higherIsBetter: true, danger: false },
+    { key: "avg_abs", label: t("compare.avgAbsences"), unit: "", valueA: totalAbsencesA, valueB: totalAbsencesB, higherIsBetter: false, danger: true },
   ];
+
+  const moreLabel = t("compare.more");
 
   return (
     <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
@@ -115,70 +58,49 @@ export function DirectComparison({
           <Compare size={18} className="text-primary-600" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">Direktno poredenje</h3>
-          <p className="text-xs text-primary-600 mt-0.5">Uporedni pregled kljucnih pokazatelja</p>
+          <h3 className="text-base font-semibold text-gray-900">{t("compare.title")}</h3>
+          <p className="text-xs text-primary-600 mt-0.5">{t("compare.subtitle")}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {metrics.map((metric) => {
-          const { labelA, labelB } = getComparisonLabels(
-            metric.valueA,
-            metric.valueB,
-            metric.higherIsBetter
-          );
+          const { labelA, labelB } = getComparisonLabels(metric.valueA, metric.valueB, metric.higherIsBetter);
 
           return (
-            <div
-              key={metric.key}
-              className="rounded-xl border border-primary-100 bg-white p-3 transition-all hover:shadow-sm"
-            >
-              {/* Single metric label at the top */}
+            <div key={metric.key} className="rounded-xl border border-primary-100 bg-white p-3 transition-all hover:shadow-sm">
               <div className="text-center mb-2">
-                <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                  {metric.label}
-                </div>
-                {metric.subtitle && (
-                  <div className="text-[10px] text-gray-400 mt-0.5">
-                    {metric.subtitle}
-                  </div>
-                )}
+                <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide">{metric.label}</div>
+                {metric.subtitle && <div className="text-[10px] text-gray-400 mt-0.5">{metric.subtitle}</div>}
               </div>
 
               <div className="flex items-stretch gap-2">
-                {/* Left side: Subject A */}
                 <div className="flex-1 text-center pr-2">
-                  <div className="text-[10px] text-gray-400 truncate" title={nameA}>
-                    {shortNameA}
-                  </div>
+                  <div className="text-[10px] text-gray-400 truncate" title={nameA}>{shortNameA}</div>
                   <div className={`text-base font-bold ${metric.danger ? "text-red-600" : "text-gray-900"} mt-1`}>
                     {metric.valueA}{metric.unit}
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelA && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === "Više" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelA === moreLabel ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelA}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* VS separator */}
                 <div className="flex items-center justify-center text-xs text-gray-400 font-mono bg-primary-50 px-1 rounded self-center">
-                  VS
+                  {t("compare.vs")}
                 </div>
 
-                {/* Right side: Subject B */}
                 <div className="flex-1 text-center pl-2">
-                  <div className="text-[10px] text-gray-400 truncate" title={nameB}>
-                    {shortNameB}
-                  </div>
+                  <div className="text-[10px] text-gray-400 truncate" title={nameB}>{shortNameB}</div>
                   <div className={`text-base font-bold ${metric.danger ? "text-red-600" : "text-gray-900"} mt-1`}>
                     {metric.valueB}{metric.unit}
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelB && (
-                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === "Više" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full ${labelB === moreLabel ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
                         {labelB}
                       </span>
                     )}
@@ -188,7 +110,7 @@ export function DirectComparison({
 
               {metric.valueA === metric.valueB && (
                 <div className="text-center text-[10px] text-gray-400 pt-2 mt-1 border-t border-primary-200">
-                  izjednaceno
+                  {t("compare.equal")}
                 </div>
               )}
             </div>

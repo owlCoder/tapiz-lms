@@ -67,7 +67,7 @@ export default function RegisterPage() {
       setSuccess(true); setTimeout(() => navigate("/login"), 2800);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? t("auth.register.error")); setLoading(false);
+      setError(ax.response?.data?.message ?? t("register.error")); setLoading(false);
     }
   };
 
@@ -94,12 +94,12 @@ export default function RegisterPage() {
         }}>
           <CheckCircle size={28} />
         </div>
-        <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 8 }}>{t("auth.register.accountCreated")}</div>
+        <div className="kicker" style={{ color: "var(--color-primary-300)", marginBottom: 8 }}>{t("register.accountCreated")}</div>
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 8px", color: "var(--color-txt-1)" }}>
-          {t("auth.register.welcome")}
+          {t("register.welcome")}
         </h2>
         <p style={{ fontSize: 13, color: "var(--color-txt-2)", marginBottom: 24 }}>
-          {t("auth.register.successMessage")}
+          {t("register.successMessage")}
         </p>
         <div style={{ height: 2, background: "var(--color-ink-400)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "var(--color-primary-300)", animation: "progress-fill 2.8s linear both" }} />
@@ -142,21 +142,21 @@ export default function RegisterPage() {
           }}
         >
           <div className="kicker mb-5 text-primary-300">
-            {t("auth.register.stepIndicator", { current: step + 1, total: STEPS.length })}
+            {t("register.stepIndicator", { current: step + 1, total: STEPS.length })}
           </div>
 
           <h1
             className="mb-3.5 text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-txt-1"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            {t("auth.register.headline").split(".")[0]}.<br />
+            {t("register.headline").split(".")[0]}.<br />
             <span className="text-primary-300">
-              {t("auth.register.headline").split(".").slice(1).join(".").trim()}
+              {t("register.headline").split(".").slice(1).join(".").trim()}
             </span>
           </h1>
 
           <p className="mb-8 max-w-95 text-[13px] leading-[1.6] text-txt-2">
-            {t("auth.register.subheadline", { steps: STEPS.length - 1 })}
+            {t("register.subheadline", { steps: STEPS.length - 1 })}
           </p>
 
           {/* Steps */}
@@ -200,14 +200,14 @@ export default function RegisterPage() {
                             : "font-normal text-txt-3"
                         }`}
                     >
-                      {[t("auth.register.steps.study"), t("auth.register.steps.institution"), t("auth.register.steps.personal"), t("auth.register.steps.security")][i]}
+                      {[t("register.steps.study"), t("register.steps.institution"), t("register.steps.personal"), t("register.steps.security")][i]}
                     </div>
 
                     <div
                       className="mt-0.5 text-[10px] text-txt-4"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      {[t("auth.register.stepDescriptions.study"), t("auth.register.stepDescriptions.institution"), t("auth.register.stepDescriptions.personal"), t("auth.register.stepDescriptions.security")][i]}
+                      {[t("register.stepDescriptions.study"), t("register.stepDescriptions.institution"), t("register.stepDescriptions.personal"), t("register.stepDescriptions.security")][i]}
                     </div>
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export default function RegisterPage() {
             className="text-[10px] tracking-[0.15em] text-txt-4"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            {t("auth.register.copyright")}
+            {t("register.copyright")}
           </span>
 
           <Link
@@ -236,7 +236,7 @@ export default function RegisterPage() {
             className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            {t("auth.register.signIn")}
+            {t("register.signIn")}
           </Link>
         </div>
 
@@ -286,7 +286,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="kicker mt-1">
-              {t("auth.register.mobileTitle")}
+              {t("register.mobileTitle")}
             </div>
           </div>
 
@@ -306,27 +306,27 @@ export default function RegisterPage() {
               </div>
 
               <div className="kicker mb-1.5 text-primary-300">
-                {t("auth.register.stepHeader", { current: pad(step + 1), total: pad(STEPS.length) })}
+                {t("register.stepHeader", { current: pad(step + 1), total: pad(STEPS.length) })}
               </div>
 
               <h1
                 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-txt-1"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                {step === 0 && t("auth.register.steps.study")}
-                {step === 1 && t("auth.register.steps.institution")}
-                {step === 2 && t("auth.register.steps.personal")}
-                {step === 3 && t("auth.register.steps.security")}
+                {step === 0 && t("register.steps.study")}
+                {step === 1 && t("register.steps.institution")}
+                {step === 2 && t("register.steps.personal")}
+                {step === 3 && t("register.steps.security")}
               </h1>
 
               <p
                 className="mt-1.5 text-[11px] text-txt-3"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                {step === 0 && t("auth.register.stepDescriptions.study")}
-                {step === 1 && t("auth.register.stepDescriptions.institution")}
-                {step === 2 && t("auth.register.stepDescriptions.personal")}
-                {step === 3 && t("auth.register.stepDescriptions.security")}
+                {step === 0 && t("register.stepDescriptions.study")}
+                {step === 1 && t("register.stepDescriptions.institution")}
+                {step === 2 && t("register.stepDescriptions.personal")}
+                {step === 3 && t("register.stepDescriptions.security")}
               </p>
             </div>
 
@@ -384,7 +384,7 @@ export default function RegisterPage() {
                   size="lg"
                   icon={<ArrowLeft size={14} />}
                 >
-                  {t("auth.register.back")}
+                  {t("register.back")}
                 </Button>
               )}
 
@@ -396,7 +396,7 @@ export default function RegisterPage() {
                   iconRight={<ArrowRight size={14} />}
                   className="ml-auto"
                 >
-                  {t("auth.register.next")}
+                  {t("register.next")}
                 </Button>
               ) : (
                 <Button
@@ -407,7 +407,7 @@ export default function RegisterPage() {
                   icon={<Check size={14} />}
                   className="ml-auto"
                 >
-                  {loading ? t("auth.register.creating") : t("auth.register.create")}
+                  {loading ? t("register.creating") : t("register.create")}
                 </Button>
               )}
             </div>
@@ -416,12 +416,12 @@ export default function RegisterPage() {
               className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              {t("auth.register.alreadyHaveAccount")}{" "}
+              {t("register.alreadyHaveAccount")}{" "}
               <Link
                 to="/login"
                 className="border-b border-primary-300 pb-px text-primary-300"
               >
-                {t("auth.register.signInLink")}
+                {t("register.signInLink")}
               </Link>
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function RegisterPage() {
           className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          <span>{t("auth.register.formId")}</span>
+          <span>{t("register.formId")}</span>
           <span>ENCRYPTED · TLS 1.3</span>
         </div>
       </div>

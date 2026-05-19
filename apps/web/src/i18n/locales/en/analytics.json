@@ -90,6 +90,31 @@
     "absShort": "pres.",
     "remaining": "{{count}} more allowed"
   },
+  "comparePage": {
+    "title": "Subject Comparison",
+    "subtitle": "Compare attendance analytics between two subjects",
+    "info": "Compare attendance, trends, and at-risk students between two subjects. Useful for identifying differences in class participation.",
+    "selectTitle": "Select subjects",
+    "selectSubtitle": "Choose two subjects for detailed comparison",
+    "selectBoth": "Select both subjects to view the comparison",
+    "conclusionTitle": "Comparison conclusion",
+    "distTitle": "Attendance distribution",
+    "distSubtitle": "Number of students by attendance rate (grouped by 20%)",
+    "trendTitle": "Attendance trend",
+    "trendSubtitle": "Percentage present per session",
+    "atRiskSubtitle": "Students who exceeded the absence threshold",
+    "avgBetterA": "{{name}} has better average attendance ({{a}}% / {{b}}%).",
+    "avgBetterB": "{{name}} has better average attendance ({{b}}% / {{a}}%).",
+    "avgEqual": "Both subjects have equal average attendance.",
+    "riskFewerA": "{{name}} has fewer at-risk students ({{a}} / {{b}}).",
+    "riskFewerB": "{{name}} has fewer at-risk students ({{b}} / {{a}}).",
+    "riskEqual": "Both subjects have the same number of at-risk students."
+  },
+  "reportsPage": {
+    "title": "Periodic Reports",
+    "subtitle": "Weekly and monthly attendance overview and at-risk students across all subjects",
+    "info": "Generate weekly or monthly reports for all subjects — subjects with students near or over the absence threshold are automatically highlighted."
+  },
   "compare": {
     "subjectA": "Subject A",
     "subjectB": "Subject B",

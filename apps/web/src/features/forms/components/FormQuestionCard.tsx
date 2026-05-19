@@ -24,10 +24,10 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
   const { t } = useNamespace('forms');
 
   const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
-    { value: "text",     label: t("forms.questionTypes.short")    },
-    { value: "textarea", label: t("forms.questionTypes.long")     },
-    { value: "number",   label: t("forms.questionTypes.number")   },
-    { value: "select",   label: t("forms.questionTypes.dropdown") },
+    { value: "text",     label: t("questionTypes.short")    },
+    { value: "textarea", label: t("questionTypes.long")     },
+    { value: "number",   label: t("questionTypes.number")   },
+    { value: "select",   label: t("questionTypes.dropdown") },
   ];
 
   return (
@@ -35,12 +35,12 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
       <div className="flex items-start gap-3">
         <div className="flex flex-col items-center gap-1 pt-1 shrink-0">
           <button onClick={() => onMove(-1)} disabled={index === 0}
-            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("forms.question.moveUp")}>
+            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("question.moveUp")}>
             <Icon.ChevronUp size={14} />
           </button>
           <span className="text-xs text-gray-300 font-mono">{index + 1}</span>
           <button onClick={() => onMove(1)} disabled={index === total - 1}
-            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("forms.question.moveDown")}>
+            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("question.moveDown")}>
             <Icon.ChevronDown size={14} />
           </button>
         </div>
@@ -49,7 +49,7 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
           <div className="flex gap-2 flex-wrap">
             <input
               className="input-field flex-1 min-w-0"
-              placeholder={t("forms.question.placeholder", { index: index + 1 })}
+              placeholder={t("question.placeholder", { index: index + 1 })}
               value={question.label}
               onChange={(e) => onUpdate({ label: e.target.value })}
             />
@@ -63,11 +63,11 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
 
           {needsOptions(question.type) && (
             <div className="pl-1 space-y-2">
-              <p className="text-xs font-medium text-gray-500">{t("forms.question.options")}</p>
+              <p className="text-xs font-medium text-gray-500">{t("question.options")}</p>
               {(question.options ?? []).map((opt, oIdx) => (
                 <div key={oIdx} className="flex gap-2">
                   <input className="input-field flex-1 text-sm py-1.5"
-                    placeholder={t("forms.question.optionPlaceholder", { index: oIdx + 1 })}
+                    placeholder={t("question.optionPlaceholder", { index: oIdx + 1 })}
                     value={opt} onChange={(e) => onUpdateOption(oIdx, e.target.value)} />
                   <button onClick={() => onRemoveOption(oIdx)} className="text-gray-300 hover:text-red-400 transition-colors">
                     <Icon.X size={14} />
@@ -75,16 +75,16 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
                 </div>
               ))}
               <button onClick={onAddOption} className="flex items-center gap-1.5 text-xs text-primary-600 hover:text-primary-800 transition-colors">
-                <Icon.Plus size={12} /> {t("forms.question.addOption")}
+                <Icon.Plus size={12} /> {t("question.addOption")}
               </button>
             </div>
           )}
 
-          <Checkbox label={t("forms.question.required")} checked={question.required}
+          <Checkbox label={t("question.required")} checked={question.required}
             onChange={(e) => onUpdate({ required: e.target.checked })} size="sm" />
         </div>
 
-        <button onClick={onRemove} className="text-gray-300 hover:text-red-400 transition-colors shrink-0 mt-1" title={t("forms.question.remove")}>
+        <button onClick={onRemove} className="text-gray-300 hover:text-red-400 transition-colors shrink-0 mt-1" title={t("question.remove")}>
           <Icon.Trash size={15} />
         </button>
       </div>

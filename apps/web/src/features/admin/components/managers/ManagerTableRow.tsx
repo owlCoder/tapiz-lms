@@ -52,14 +52,14 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
   );
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>{t("adminShared.actions.edit")}</Button>
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>{t("shared.actions.edit")}</Button>
       <Button
         variant={m.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={m.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(m)}>
-        {m.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
+        {m.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
-      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>{t("adminShared.actions.delete")}</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>{t("shared.actions.delete")}</Button>
     </div>
   );
   return (

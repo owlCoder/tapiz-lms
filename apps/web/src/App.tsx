@@ -6,56 +6,67 @@ import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import { useMaintenance } from "./features/dashboard/hooks/useMaintenance";
 import MaintenancePage from "./pages/public/MaintenancePage";
 import { SkeletonBanner } from "./shared/components/ui/skeleton/CardSkeletons";
+import { ensureNamespace, type Namespace } from "./i18n/config";
 
-const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
-const RegisterPage       = lazy(() => import("./pages/auth/RegisterPage"));
-const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPasswordPage"));
-const ResetPasswordPage  = lazy(() => import("./pages/auth/ResetPasswordPage"));
+// Preloads i18n namespace(s) alongside the JS chunk so the page renders with translations immediately
+function lazyWithNs<T extends React.ComponentType<unknown>>(
+  importFn: () => Promise<{ default: T }>,
+  namespaces: Namespace[]
+) {
+  return lazy(() =>
+    Promise.all([importFn(), ...namespaces.map(ns => ensureNamespace(ns))]).then(([mod]) => mod)
+  );
+}
 
-const StudentDashboard    = lazy(() => import("./pages/student/StudentDashboard"));
-const ScanPage            = lazy(() => import("./pages/student/evidencija/ScanPage"));
-const GradesPage          = lazy(() => import("./pages/student/nastava/GradesPage"));
-const StudentCalendarPage = lazy(() => import("./pages/student/nastava/StudentCalendarPage"));
-const QuizAttemptPage     = lazy(() => import("./pages/student/QuizAttemptPage"));
+const LoginPage          = lazyWithNs(() => import("./pages/auth/LoginPage"), ['auth']);
+const RegisterPage       = lazyWithNs(() => import("./pages/auth/RegisterPage"), ['auth']);
+const ForgotPasswordPage = lazyWithNs(() => import("./pages/auth/ForgotPasswordPage"), ['auth']);
+const ResetPasswordPage  = lazyWithNs(() => import("./pages/auth/ResetPasswordPage"), ['auth']);
 
-const AssistantDashboard      = lazy(() => import("./pages/assistant/AssistantDashboard"));
-const StudentsPage            = lazy(() => import("./pages/assistant/studenti/StudentsPage"));
-const StudentTrendPage        = lazy(() => import("./pages/assistant/studenti/StudentTrendPage"));
-const SubjectsPage            = lazy(() => import("./pages/assistant/nastava/SubjectsPage"));
-const SessionsPage            = lazy(() => import("./pages/assistant/nastava/SessionsPage"));
-const ScoreSheetsPage         = lazy(() => import("./pages/assistant/nastava/ScoreSheetsPage"));
-const PostsPage               = lazy(() => import("./pages/assistant/nastava/PostsPage"));
-const MaterialsPage           = lazy(() => import("./pages/assistant/nastava/MaterialsPage"));
-const KnowledgePage           = lazy(() => import("./pages/assistant/nastava/KnowledgePage"));
-const AttendancesPage         = lazy(() => import("./pages/assistant/evidencija/AttendancesPage"));
-const AbsencesReportPage      = lazy(() => import("./pages/assistant/evidencija/AbsencesReportPage"));
-const CalendarPage            = lazy(() => import("./pages/assistant/evidencija/CalendarPage"));
-const SessionComparisonPage   = lazy(() => import("./pages/assistant/evidencija/SessionComparisonPage"));
-const QRPage                  = lazy(() => import("./pages/assistant/evidencija/QRPage"));
-const AnalyticsPage           = lazy(() => import("./pages/assistant/analitika/AnalyticsPage"));
-const ReportsPage             = lazy(() => import("./pages/assistant/analitika/ReportsPage"));
-const SubjectComparisonPage   = lazy(() => import("./pages/assistant/analitika/SubjectComparisonPage"));
-const FormsPage               = lazy(() => import("./pages/assistant/forme/FormsPage"));
+const StudentDashboard    = lazyWithNs(() => import("./pages/student/StudentDashboard"), ['dashboard', 'subjects']);
+const ScanPage            = lazyWithNs(() => import("./pages/student/evidencija/ScanPage"), ['misc']);
+const GradesPage          = lazyWithNs(() => import("./pages/student/nastava/GradesPage"), ['subjects']);
+const StudentCalendarPage = lazyWithNs(() => import("./pages/student/nastava/StudentCalendarPage"), ['calendar']);
+const QuizAttemptPage     = lazyWithNs(() => import("./pages/student/QuizAttemptPage"), ['knowledge']);
 
-const PublicFormPage   = lazy(() => import("./pages/public/PublicFormPage"));
-const LandingPage      = lazy(() => import("./pages/public/LandingPage"));
-const StatusPage       = lazy(() => import("./pages/public/StatusPage"));
-const ChangelogPage    = lazy(() => import("./pages/public/ChangelogPage"));
+const AssistantDashboard      = lazyWithNs(() => import("./pages/assistant/AssistantDashboard"), ['dashboard']);
+const StudentsPage            = lazyWithNs(() => import("./pages/assistant/studenti/StudentsPage"), ['subjects']);
+const StudentTrendPage        = lazyWithNs(() => import("./pages/assistant/studenti/StudentTrendPage"), ['analytics']);
+const SubjectsPage            = lazyWithNs(() => import("./pages/assistant/nastava/SubjectsPage"), ['subjects']);
+const SessionsPage            = lazyWithNs(() => import("./pages/assistant/nastava/SessionsPage"), ['attendance']);
+const ScoreSheetsPage         = lazyWithNs(() => import("./pages/assistant/nastava/ScoreSheetsPage"), ['scoresheet']);
+const PostsPage               = lazyWithNs(() => import("./pages/assistant/nastava/PostsPage"), ['subjects']);
+const MaterialsPage           = lazyWithNs(() => import("./pages/assistant/nastava/MaterialsPage"), ['subjects']);
+const KnowledgePage           = lazyWithNs(() => import("./pages/assistant/nastava/KnowledgePage"), ['knowledge']);
+const AttendancesPage         = lazyWithNs(() => import("./pages/assistant/evidencija/AttendancesPage"), ['attendance']);
+const AbsencesReportPage      = lazyWithNs(() => import("./pages/assistant/evidencija/AbsencesReportPage"), ['attendance', 'analytics']);
+const CalendarPage            = lazyWithNs(() => import("./pages/assistant/evidencija/CalendarPage"), ['calendar']);
+const SessionComparisonPage   = lazyWithNs(() => import("./pages/assistant/evidencija/SessionComparisonPage"), ['attendance', 'analytics']);
+const QRPage                  = lazyWithNs(() => import("./pages/assistant/evidencija/QRPage"), ['attendance']);
+const AnalyticsPage           = lazyWithNs(() => import("./pages/assistant/analitika/AnalyticsPage"), ['analytics']);
+const ReportsPage             = lazyWithNs(() => import("./pages/assistant/analitika/ReportsPage"), ['analytics']);
+const SubjectComparisonPage   = lazyWithNs(() => import("./pages/assistant/analitika/SubjectComparisonPage"), ['analytics']);
+const FormsPage               = lazyWithNs(() => import("./pages/assistant/forme/FormsPage"), ['forms']);
+
+const PublicFormPage   = lazyWithNs(() => import("./pages/public/PublicFormPage"), ['forms']);
+const LandingPage      = lazyWithNs(() => import("./pages/public/LandingPage"), ['landing']);
+const StatusPage       = lazyWithNs(() => import("./pages/public/StatusPage"), ['misc']);
+const ChangelogPage    = lazyWithNs(() => import("./pages/public/ChangelogPage"), ['misc']);
 
 // Super Admin pages
-const AdminDashboardPage       = lazy(() => import("./pages/admin/AdminDashboardPage"));
-const AdminUniversitiesPage    = lazy(() => import("./pages/admin/AdminUniversitiesPage"));
-const AdminFacultiesPage       = lazy(() => import("./pages/admin/AdminFacultiesPage"));
-const AdminDepartmentsPage     = lazy(() => import("./pages/admin/AdminDepartmentsPage"));
-const AdminAssistantsPage      = lazy(() => import("./pages/admin/AdminAssistantsPage"));
-const AdminStudentsPage        = lazy(() => import("./pages/admin/AdminStudentsPage"));
-const AdminFacultyManagersPage = lazy(() => import("./pages/admin/AdminFacultyManagersPage"));
+const AdminDashboardPage       = lazyWithNs(() => import("./pages/admin/AdminDashboardPage"), ['dashboard', 'admin']);
+const AdminUniversitiesPage    = lazyWithNs(() => import("./pages/admin/AdminUniversitiesPage"), ['admin']);
+const AdminFacultiesPage       = lazyWithNs(() => import("./pages/admin/AdminFacultiesPage"), ['admin']);
+const AdminDepartmentsPage     = lazyWithNs(() => import("./pages/admin/AdminDepartmentsPage"), ['admin']);
+const AdminAssistantsPage      = lazyWithNs(() => import("./pages/admin/AdminAssistantsPage"), ['admin']);
+const AdminStudentsPage        = lazyWithNs(() => import("./pages/admin/AdminStudentsPage"), ['admin']);
+const AdminFacultyManagersPage = lazyWithNs(() => import("./pages/admin/AdminFacultyManagersPage"), ['admin']);
 
 // Faculty Manager pages
-const FMDashboardPage    = lazy(() => import("./pages/faculty-manager/FMDashboardPage"));
-const FMAssistantsPage   = lazy(() => import("./pages/faculty-manager/FMAssistantsPage"));
-const FMStudentsPage     = lazy(() => import("./pages/faculty-manager/FMStudentsPage"));
-const FMDepartmentsPage  = lazy(() => import("./pages/faculty-manager/FMDepartmentsPage"));
+const FMDashboardPage    = lazyWithNs(() => import("./pages/faculty-manager/FMDashboardPage"), ['dashboard']);
+const FMAssistantsPage   = lazyWithNs(() => import("./pages/faculty-manager/FMAssistantsPage"), ['admin']);
+const FMStudentsPage     = lazyWithNs(() => import("./pages/faculty-manager/FMStudentsPage"), ['admin']);
+const FMDepartmentsPage  = lazyWithNs(() => import("./pages/faculty-manager/FMDepartmentsPage"), ['admin']);
 
 function PageSkeleton() {
   return (

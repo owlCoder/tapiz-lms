@@ -14,7 +14,7 @@ export function AllPresentState({ message, sub, className = "py-8" }: Props) {
       <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
         <CheckCircle size={18} className="text-gray-500" />
       </div>
-      <p className="text-sm font-medium text-gray-700">{message ?? t("attendanceShared.allPresent")}</p>
+      <p className="text-sm font-medium text-gray-700">{message ?? t("shared.allPresent")}</p>
       {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
     </div>
   );

@@ -16,18 +16,18 @@ export function FacultyLicenseFormCell({ form, onChange, onSave, onCancel, isPen
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-signal-400/40">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Field label={t("adminShared.fields.plan")}>
+        <Field label={t("shared.fields.plan")}>
           <select className={iS} value={form.plan} onChange={(e) => onChange({ ...form, plan: e.target.value })}>
             {PLAN_OPTS.map((p) => <option key={p} value={p}>{t(`adminShared.plans.${p}`)}</option>)}
           </select>
         </Field>
-        <Field label={t("adminShared.fields.licenseExpires")}>
+        <Field label={t("shared.fields.licenseExpires")}>
           <input type="date" className={iS} value={form.licenseExpiresAt} onChange={(e) => onChange({ ...form, licenseExpiresAt: e.target.value })} />
         </Field>
         <div className="flex items-center gap-3 pt-5">
           <input type="checkbox" id="licActiveFac" checked={form.licenseActive}
             onChange={(e) => onChange({ ...form, licenseActive: e.target.checked })} className="accent-primary-300 w-4 h-4" />
-          <label htmlFor="licActiveFac" className="text-sm text-txt-2">{t("adminShared.fields.licenseActive")}</label>
+          <label htmlFor="licActiveFac" className="text-sm text-txt-2">{t("shared.fields.licenseActive")}</label>
         </div>
       </div>
       <div className="flex gap-2 justify-end mt-4">

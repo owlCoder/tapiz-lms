@@ -21,19 +21,21 @@ import { TypeFilterBar } from "../../../features/attendance/components/sessions/
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
-
-const INNER_TABS = [
-  { key: "overview" as AnalyticsTab, label: "Pregled", icon: Eye },
-  { key: "rang" as AnalyticsTab, label: "Rang lista", icon: Trophy },
-  { key: "detalji" as AnalyticsTab, label: "Tabela", icon: Table },
-];
+import { useNamespace } from "../../../i18n/useNamespace";
 
 export default function AnalyticsPage() {
+  const { t } = useNamespace('analytics');
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<AnalyticsTab>("overview");
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
   const { exporting, printing, handleExportPdf, handlePrintPdf } = usePdfActions();
+
+  const INNER_TABS = [
+    { key: "overview" as AnalyticsTab, label: t("tabs.overview"), icon: Eye },
+    { key: "rang" as AnalyticsTab, label: t("tabs.ranking"), icon: Trophy },
+    { key: "detalji" as AnalyticsTab, label: t("tabs.table"), icon: Table },
+  ];
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setSessionTypeFilter(null); }, [subjectId]);
@@ -133,8 +135,8 @@ export default function AnalyticsPage() {
 
         <PageHeader
           icon={<BarChart size={18} className="text-primary-600 mt-1" />}
-          title="Analitika prisustva"
-          subtitle="Detaljna analiza prisustva i statistike studenata po predmetu"
+          title={t("page.title")}
+          subtitle={t("page.subtitle")}
           action={
             <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
               <SubjectSelector
@@ -147,10 +149,10 @@ export default function AnalyticsPage() {
               {statsRaw && selectedSubject && (
                 <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
                   <Button variant="secondary" onClick={() => handleExportPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={exporting} icon={<Download size={14} />} className="whitespace-nowrap">
-                    {exporting ? "Generisanje..." : "Izvoz u PDF"}
+                    {exporting ? t("common.generating") : t("common.exportPdf")}
                   </Button>
                   <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
-                    {printing ? "Priprema..." : "Štampanje"}
+                    {printing ? t("common.preparing") : t("common.print")}
                   </Button>
                 </div>
               )}
@@ -160,16 +162,13 @@ export default function AnalyticsPage() {
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Pregled prisustva za izabrani predmet — grafici po terminima, rang lista studenata po redovnosti i tabela
-            izostanaka. Koristite filtere za prikaz odredenih tipova nastave ili izvoz podataka u PDF.
-          </p>
+          <p>{t("page.info")}</p>
         </div>
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">
             <BarChart size={40} className="mx-auto mb-3 opacity-30" />
-            Odaberite predmet da vidite analitiku
+            {t("page.empty")}
           </div>
         )}
 
@@ -217,7 +216,7 @@ export default function AnalyticsPage() {
 
         {subjectId && !loading && !stats && sessionTypeFilter && (
           <div className="card text-center py-12 text-gray-400">
-            Nema podataka za izabrani tip termina.
+            {t("page.emptyType")}
           </div>
         )}
 

@@ -16,12 +16,12 @@ export function PlanFormCell({ form, onChange, onSave, onCancel, isPending }: Pr
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-primary-300/40">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label={t("adminShared.fields.plan")}>
+        <Field label={t("shared.fields.plan")}>
           <select className={iS} value={form.plan} onChange={(e) => onChange({ ...form, plan: e.target.value })}>
             {PLAN_OPTS.map((p) => <option key={p} value={p}>{t(`adminShared.plans.${p}`)}</option>)}
           </select>
         </Field>
-        <Field label={t("adminShared.fields.planExpires")}>
+        <Field label={t("shared.fields.planExpires")}>
           <input type="date" className={iS} value={form.planExpiresAt} onChange={(e) => onChange({ ...form, planExpiresAt: e.target.value })} />
         </Field>
       </div>

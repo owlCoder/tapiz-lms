@@ -23,8 +23,8 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
           <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mx-auto">
             <Calendar size={18} className="text-gray-400" />
           </div>
-          <p className="text-sm text-gray-400">{t("calendarShared.noDateSelected")}</p>
-          <p className="text-xs text-gray-300">{t("calendarShared.clickDate")}</p>
+          <p className="text-sm text-gray-400">{t("shared.noDateSelected")}</p>
+          <p className="text-xs text-gray-300">{t("shared.clickDate")}</p>
         </div>
       </div>
     );
@@ -50,7 +50,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
                     </p>
                   )}
                   <p className="text-sm font-semibold text-gray-900">
-                    {t("calendarShared.sessionNumber", { number: session.sessionNumber })}
+                    {t("shared.sessionNumber", { number: session.sessionNumber })}
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
                     {new Date(session.createdAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
@@ -60,7 +60,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
               </div>
               {showAttendance && (
                 <span className={`inline-block text-xs font-medium px-2.5 py-0.5 rounded-md ${attended ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>
-                  {attended ? t("calendarShared.attendanceRecorded") : t("calendarShared.noAttendance")}
+                  {attended ? t("shared.attendanceRecorded") : t("shared.noAttendance")}
                 </span>
               )}
             </div>

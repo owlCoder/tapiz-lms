@@ -52,10 +52,10 @@ export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm,
           <div className="mb-3 opacity-30 flex justify-center">
             <FormIcon size={44} />
           </div>
-          <p className="text-sm font-medium">{t("forms.empty")}</p>
-          <p className="text-xs mt-1 mb-4">{t("forms.emptyHint")}</p>
+          <p className="text-sm font-medium">{t("empty")}</p>
+          <p className="text-xs mt-1 mb-4">{t("emptyHint")}</p>
           <Button variant="primary" icon={<Plus size={14} />} onClick={onNewForm}>
-            {t("forms.createForm")}
+            {t("createForm")}
           </Button>
         </div>
       ) : (

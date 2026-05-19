@@ -17,19 +17,19 @@ export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHisto
   return (
     <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-row sm:flex-wrap sm:gap-2 sm:w-auto">
       <Button variant="secondary" onClick={onExcelExport} loading={exportingExcel} icon={<Table size={14} />} className="w-full sm:w-auto">
-        {exportingExcel ? t("common.generating") : t("scoresheet.exportExcel")}
+        {exportingExcel ? t("common.generating") : t("exportExcel")}
       </Button>
       <Button variant="secondary" onClick={onPdfExport} loading={exportingPdf} icon={<Pdf size={14} />} className="w-full sm:w-auto">
-        {exportingPdf ? t("common.generating") : t("scoresheet.exportPdf")}
+        {exportingPdf ? t("common.generating") : t("exportPdf")}
       </Button>
-      <Tooltip text={t("scoresheet.transferTooltip")} position="bottom">
+      <Tooltip text={t("transferTooltip")} position="bottom">
         <Button variant="secondary" onClick={onTransfer} icon={<Repeat size={14} />} className="w-full sm:w-auto disabled">
-          {t("scoresheet.transferPoints")}
+          {t("transferPoints")}
         </Button>
       </Tooltip>
-      <Tooltip text={t("scoresheet.historyTooltip")} position="bottom">
+      <Tooltip text={t("historyTooltip")} position="bottom">
         <Button variant="secondary" onClick={onHistory} icon={<History size={14} />} className="w-full sm:w-auto">
-          {t("scoresheet.changeLog")}
+          {t("changeLog")}
         </Button>
       </Tooltip>
     </div>

@@ -19,7 +19,7 @@ export default function ForgotPasswordPage() {
   const handleSubmit = async () => {
     if (!captchaPassed) return;
     if (!email.trim()) {
-      setError(t("auth.forgotPassword.errors.emptyEmail"));
+      setError(t("forgotPassword.errors.emptyEmail"));
       return;
     }
     setLoading(true);
@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
       await authService.requestPasswordReset(email.trim().toLowerCase());
       setSuccess(true);
     } catch {
-      setError(t("auth.forgotPassword.errors.sendError"));
+      setError(t("forgotPassword.errors.sendError"));
     } finally {
       setLoading(false);
     }
@@ -49,9 +49,9 @@ export default function ForgotPasswordPage() {
               <div className="inline-flex items-center justify-center rounded-full mb-4">
                 <CheckCircle size={48} className="text-green-700" />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{t("auth.forgotPassword.success.title")}</h2>
+              <h2 className="text-xl font-bold text-gray-900">{t("forgotPassword.success.title")}</h2>
               <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
-                {t("auth.forgotPassword.success.message", { email })}
+                {t("forgotPassword.success.message", { email })}
               </p>
               <Link
                 to="/login"
@@ -70,10 +70,10 @@ export default function ForgotPasswordPage() {
                   <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
                 <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
-                  {t("auth.forgotPassword.headline")}
+                  {t("forgotPassword.headline")}
                 </h1>
                 <p className="text-gray-400 mt-1 text-sm">
-                  {t("auth.forgotPassword.description")}
+                  {t("forgotPassword.description")}
                 </p>
               </div>
 
@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
                 )}
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-                  <p className="pb-1">{t("auth.forgotPassword.emailLabel")}</p>
+                  <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
                       <Mail size={16} />
@@ -123,7 +123,7 @@ export default function ForgotPasswordPage() {
                     iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                     disabled={!captchaPassed}
                   >
-                    {loading ? t("auth.forgotPassword.sending") : t("auth.forgotPassword.submit")}
+                    {loading ? t("forgotPassword.sending") : t("forgotPassword.submit")}
                   </Button>
                 </div>
               </div>

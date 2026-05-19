@@ -1,4 +1,26 @@
 {
+  "statusBar": {
+    "uptime": "UPTIME",
+    "api": "API",
+    "database": "БАЗА",
+    "infrastructure": "ИНФРАСТРУКТУРА",
+    "operational": "Оперативно",
+    "allOk": "Сви системи раде исправно",
+    "issues": "Присутни проблеми",
+    "unavailable": "Сервер није доступан",
+    "adminPanel": "ОПЕРАТИВНИ ПАНЕЛ"
+  },
+  "atRiskCard": {
+    "title": "Studenti u riziku",
+    "avgAttendance": "Prosek prisustva: {{pct}}%",
+    "monthlyData": "Mesečni podaci",
+    "students": "studenata",
+    "allSubjects": "Svi predmeti",
+    "emptyForSubject": "Nema studenata u riziku za ovaj predmet",
+    "empty": "Nema studenata u riziku",
+    "allInNorm": "Svi studenti su u okviru praga prisustva",
+    "remaining": "još {{count}} dozvoljeno"
+  },
   "greetings": {
     "morning": "Dobro jutro",
     "afternoon": "Dobar dan",

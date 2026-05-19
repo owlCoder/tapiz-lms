@@ -1,8 +1,9 @@
-﻿// KPI card row for the analytics page.
+// KPI card row for the analytics page.
 import { KpiCard } from "./cards/KpiCard";
 import type { AttendanceStats } from "../../../shared/models/AttendanceStats";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { pct } from "../../../utils/math";
+import { useNamespace } from "../../../i18n/useNamespace";
 
 interface Props {
   stats: AttendanceStats;
@@ -12,6 +13,8 @@ interface Props {
 }
 
 export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThreshold }: Props) {
+  const { t } = useNamespace('analytics');
+
   const avgAttendance =
     stats.totalSessions > 0 && stats.perStudent.length > 0
       ? pct(
@@ -35,21 +38,21 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <KpiCard
-        label="Upisanih studenata"
+        label={t("kpi.enrolledStudents")}
         value={enrolledValue}
         color="text-primary-700"
         delay={0}
       />
       <KpiCard
-        label="Termina održano"
+        label={t("kpi.sessionCount")}
         value={stats.totalSessions}
         color="text-sky-600"
         delay={80}
       />
       <KpiCard
-        label="Prosečno prisustvo"
+        label={t("kpi.avgAttendance")}
         value={`${avgAttendance}%`}
-        sub={`${stats.totalAttendances} ukupno`}
+        sub={`${stats.totalAttendances} ${t("kpi.total")}`}
         color={
           avgAttendance >=
           (stats.totalSessions > 0
@@ -61,9 +64,9 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
         delay={160}
       />
       <KpiCard
-        label={`U normi (≤${absenceThreshold} izost.)`}
+        label={t("kpi.inNorm", { threshold: absenceThreshold })}
         value={passing}
-        sub={`od ${stats.perStudent.length} studenata`}
+        sub={t("kpi.outOf", { count: stats.perStudent.length })}
         color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"}
         delay={240}
       />

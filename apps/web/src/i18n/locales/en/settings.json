@@ -22,6 +22,35 @@
     "deactivate": "Deactivate account",
     "deactivateDesc": "Permanently disables access. Data remains saved."
   },
+  "profile": {
+    "title": "Edit account data",
+    "descAssistant": "Update your first name, last name or email address.",
+    "descStudent": "Update your first name, last name or group number.",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Enter first name",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Enter last name",
+    "email": "Email",
+    "emailPlaceholder": "Enter email",
+    "group": "Group (optional)",
+    "groupPlaceholder": "e.g. 1",
+    "save": "Save changes",
+    "errors": {
+      "nameRequired": "First name and last name are required",
+      "groupRange": "Group number must be between 1 and 100",
+      "updateError": "Error updating data"
+    }
+  },
+  "deactivation": {
+    "title": "Deactivate account",
+    "description": "This action is permanent and cannot be undone. Enter your current password to confirm deactivation.",
+    "currentPassword": "Current password",
+    "confirm": "Deactivate account",
+    "errors": {
+      "passwordRequired": "Enter password to confirm",
+      "deactivateError": "Error deactivating account"
+    }
+  },
   "password": {
     "title": "Change password",
     "description": "Enter your current password and choose a new one.",

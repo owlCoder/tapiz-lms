@@ -4,7 +4,8 @@ import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { SInput } from "./shared/SInput";
 import { ErrBanner } from "./shared/ErrBanner";
-import {  X, Check, LockIcon } from "../../../shared/components/icons";
+import { X, Check, LockIcon } from "../../../shared/components/icons";
+import { useNamespace } from "../../../i18n/useNamespace";
 
 interface PasswordFormProps {
   onBack: () => void;
@@ -12,6 +13,7 @@ interface PasswordFormProps {
 }
 
 export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
+  const { t } = useNamespace('settings');
   const [pwCurrent, setPwCurrent] = useState("");
   const [pwNew, setPwNew] = useState("");
   const [pwConfirm, setPwConfirm] = useState("");
@@ -24,8 +26,8 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
 
   const handlePasswordSave = async () => {
     setPwError(null);
-    if (pwNew.length < 6) { setPwError("Nova lozinka mora imati najmanje 6 karaktera"); return; }
-    if (pwNew !== pwConfirm) { setPwError("Lozinke se ne poklapaju"); return; }
+    if (pwNew.length < 6) { setPwError(t("password.errors.minLength")); return; }
+    if (pwNew !== pwConfirm) { setPwError(t("password.errors.noMatch")); return; }
     setPwLoading(true);
     try {
       if (isAssistant) await authService.changePasswordAssistant(pwCurrent, pwNew);
@@ -33,7 +35,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       onBack();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setPwError(ax.response?.data?.message ?? "Greška pri promeni lozinke");
+      setPwError(ax.response?.data?.message ?? t("password.errors.changeError"));
     } finally { setPwLoading(false); }
   };
 
@@ -49,25 +51,25 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
         </div>
         <div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>
-            Promena lozinke
+            {t("password.title")}
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-            Unesite trenutnu lozinku i izaberite novu. Preporucuje se kombinacija velikih i malih slova, brojeva i simbola.
+            {t("password.description")}
           </div>
         </div>
       </div>
 
       <div className="space-y-3">
-        <SInput label="Trenutna lozinka" type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="••••••••" disabled={pwLoading} />
-        <SInput label="Nova lozinka" type="password" value={pwNew} onChange={setPwNew} placeholder="Minimum 6 karaktera" disabled={pwLoading} />
-        <SInput label="Potvrdi novu lozinku" type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="••••••••" disabled={pwLoading} />
+        <SInput label={t("password.currentPassword")} type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="••••••••" disabled={pwLoading} />
+        <SInput label={t("password.newPassword")} type="password" value={pwNew} onChange={setPwNew} placeholder={t("password.minChars")} disabled={pwLoading} />
+        <SInput label={t("password.confirmPassword")} type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="••••••••" disabled={pwLoading} />
         {pwError && <ErrBanner msg={pwError} />}
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>
-            Odustani
+            {t("common.cancel")}
           </Button>
           <Button variant="primary" fullWidth loading={pwLoading} icon={<Check size={14} />} onClick={handlePasswordSave}>
-            Promena lozinke
+            {t("password.title")}
           </Button>
         </div>
       </div>

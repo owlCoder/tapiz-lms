@@ -17,21 +17,21 @@ function Dot({ v }: { v: boolean | "partial" }) {
 
 export function WhyTapiz() {
   const { t } = useNamespace('landing');
-  const rows = t("landing.whyTapiz.rows", { returnObjects: true }) as Array<{ label: string; note: string }>;
+  const rows = t("whyTapiz.rows", { returnObjects: true }) as Array<{ label: string; note: string }>;
   const COLS_KEYS = ["tapiz", "old", "others"] as const;
-  const COLS = COLS_KEYS.map(k => t(`landing.whyTapiz.columns.${k}`));
+  const COLS = COLS_KEYS.map(k => t(`whyTapiz.columns.${k}`));
 
   return (
     <section style={{ background: "var(--color-ink-100)" }} className="py-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
 
         <div className="mb-12">
-          <div className="kicker text-primary-300 mb-3">{t("landing.whyTapiz.kicker")}</div>
+          <div className="kicker text-primary-300 mb-3">{t("whyTapiz.kicker")}</div>
           <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-bold tracking-[-0.03em] leading-tight text-txt-1">
-            {t("landing.whyTapiz.headline")}
+            {t("whyTapiz.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-md" style={{ color: "var(--color-txt-3)" }}>
-            {t("landing.whyTapiz.description")}
+            {t("whyTapiz.description")}
           </p>
         </div>
 
@@ -39,8 +39,8 @@ export function WhyTapiz() {
         <div className="hidden md:block overflow-x-auto" style={{ border: "1px solid var(--color-border)" }}>
           {/* Header */}
           <div className="grid grid-cols-[1fr_180px_1fr_1fr_1fr]" style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
-            <div className="py-3 px-5 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)" }}>{t("landing.whyTapiz.columns.tapiz", "Feature")}</div>
-            <div className="py-3 px-4 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)", borderLeft: "1px solid var(--color-border)" }}>{t("landing.whyTapiz.columns.old", "Advantage")}</div>
+            <div className="py-3 px-5 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)" }}>{t("whyTapiz.columns.tapiz", "Feature")}</div>
+            <div className="py-3 px-4 text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-txt-4)", borderLeft: "1px solid var(--color-border)" }}>{t("whyTapiz.columns.old", "Advantage")}</div>
             {COLS.map((label, i) => (
               <div key={i} className="py-3 px-4 text-center text-[11px] font-mono uppercase tracking-wider font-bold"
                 style={{
@@ -95,9 +95,9 @@ export function WhyTapiz() {
         </div>
 
         <div className="flex items-center gap-6 mt-6 text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>
-          <span className="flex items-center gap-1.5"><span className="text-[#1D9E75]">✓</span> {t("landing.whyTapiz.legend.yes")}</span>
-          <span className="flex items-center gap-1.5"><span className="text-[#BA7517] font-bold">~</span> {t("landing.whyTapiz.legend.partial")}</span>
-          <span className="flex items-center gap-1.5">✗ {t("landing.whyTapiz.legend.no")}</span>
+          <span className="flex items-center gap-1.5"><span className="text-[#1D9E75]">✓</span> {t("whyTapiz.legend.yes")}</span>
+          <span className="flex items-center gap-1.5"><span className="text-[#BA7517] font-bold">~</span> {t("whyTapiz.legend.partial")}</span>
+          <span className="flex items-center gap-1.5">✗ {t("whyTapiz.legend.no")}</span>
         </div>
 
       </div>

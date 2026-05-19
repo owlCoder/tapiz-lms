@@ -47,13 +47,13 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
       <Button variant={isFacultyOpen ? "primary" : "outline-secondary"} size="xs" icon={<Book size={12} />} onClick={() => isFacultyOpen ? onCancelFaculty() : onFaculty(s)}>
-        {t("adminShared.actions.faculty")}
+        {t("shared.actions.faculty")}
       </Button>
       <Button
         variant={s.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={s.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(s)}>
-        {s.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
+        {s.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
     </div>
   );

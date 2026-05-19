@@ -1,4 +1,15 @@
 {
+  "statusBar": {
+    "uptime": "UPTIME",
+    "api": "API",
+    "database": "DATABASE",
+    "infrastructure": "INFRASTRUCTURE",
+    "operational": "Operational",
+    "allOk": "All systems operational",
+    "issues": "Issues detected",
+    "unavailable": "Server unavailable",
+    "adminPanel": "ADMIN PANEL"
+  },
   "greetings": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",
@@ -54,6 +65,17 @@
       "noAttendance": "No recorded attendance for this session type.",
       "noSessions": "No sessions for this subject."
     }
+  },
+  "atRiskCard": {
+    "title": "At-risk students",
+    "avgAttendance": "Avg attendance: {{pct}}%",
+    "monthlyData": "Monthly data",
+    "students": "students",
+    "allSubjects": "All subjects",
+    "emptyForSubject": "No at-risk students for this subject",
+    "empty": "No at-risk students",
+    "allInNorm": "All students are within the attendance threshold",
+    "remaining": "{{count}} more allowed"
   },
   "assistant": {
     "kpi": {

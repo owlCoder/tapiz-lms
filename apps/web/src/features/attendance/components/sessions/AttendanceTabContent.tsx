@@ -36,7 +36,7 @@ export function AttendanceTabContent({
 }: Props) {
   const { t } = useNamespace('attendance');
   const showChart = !search && presentCount + absentCount > 0;
-  const noResultsMsg = search ? t("attendanceShared.noResults", { search }) : t("attendanceShared.noAttendanceForSession");
+  const noResultsMsg = search ? t("shared.noResults", { search }) : t("shared.noAttendanceForSession");
 
   if (tab === "svi") {
     if (filteredAll.length === 0) return <NoStudentsState message={noResultsMsg} />;
@@ -80,8 +80,8 @@ export function AttendanceTabContent({
   }
 
   if (filteredAbsent.length === 0) {
-    if (search) return <NoStudentsState message={t("attendanceShared.noResults", { search })} />;
-    return <AllPresentState message={t("attendanceShared.allPresentExcl")} />;
+    if (search) return <NoStudentsState message={t("shared.noResults", { search })} />;
+    return <AllPresentState message={t("shared.allPresentExcl")} />;
   }
   return (
     <>

@@ -67,13 +67,13 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
       <Button variant={isInstOpen ? "primary" : "outline-secondary"} size="xs" icon={<Users size={12} />} onClick={() => isInstOpen ? onCancel() : onInst(a)}>
-        {t("adminShared.actions.institution")}
+        {t("shared.actions.institution")}
       </Button>
       <Button
         variant={a.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={a.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(a)}>
-        {a.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
+        {a.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
     </div>
   );

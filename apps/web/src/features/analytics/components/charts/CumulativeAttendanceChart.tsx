@@ -4,11 +4,12 @@ import { getPrimary, getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { Info } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 Chart.register(...registerables);
 
-
 export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
+  const { t } = useNamespace('analytics');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
 
@@ -20,7 +21,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
       return;
     }
 
-    const sessions = stats.perSession.map((s) => `Termin ${s.sessionNumber}`);
+    const sessions = stats.perSession.map((s) => t("charts.cumulative.session", { number: s.sessionNumber }));
     const cumulative = stats.perSession.reduce<number[]>((acc, s, idx) => {
       acc.push((idx === 0 ? 0 : acc[idx - 1]) + Number(s.count));
       return acc;
@@ -33,7 +34,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
       data: {
         labels: sessions,
         datasets: [{
-          label: "Kumulativno prisustvo",
+          label: t("charts.cumulative.dataset"),
           data: cumulative,
           borderColor: p700,
           backgroundColor: p700 + "22",
@@ -47,12 +48,12 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          tooltip: { callbacks: { label: (ctx) => `Ukupno prisustava: ${ctx.raw}` } },
+          tooltip: { callbacks: { label: (ctx) => t("charts.cumulative.tooltip", { count: ctx.raw as number }) } },
           legend: { position: "top", labels: { color: getCssVar("--color-txt-3"), font: { size: 12 } } },
         },
         scales: {
           y: {
-            title: { display: true, text: "Broj evidentiranih prisustava", color: getCssVar("--color-txt-3") },
+            title: { display: true, text: t("charts.cumulative.yAxis"), color: getCssVar("--color-txt-3") },
             beginAtZero: true,
             grid: { color: getCssVar("--color-border") },
             border: { color: getCssVar("--color-txt-3") },
@@ -68,7 +69,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-    // Re-build whenever the actual session data changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats.perSession]);
 
   if (stats.perSession.length === 0)
@@ -77,10 +78,10 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
         <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
           <Info size={18} className="text-gray-500" />
         </div>
-        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
+        <p className="text-xs text-gray-400 mt-0.5">{t("charts.cumulative.noData")}</p>
       </div>
     );
-    
+
   return <div className="w-full h-full">
     <canvas ref={canvasRef} className="w-full h-full" />
   </div>;

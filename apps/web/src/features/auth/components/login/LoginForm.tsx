@@ -31,8 +31,8 @@ export default function LoginForm({
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("auth.login.welcomeBack", "Welcome back")}</h1>
-        <p className="text-gray-400 mt-1 text-sm">{t("auth.login.enterCredentials", "Enter your login details")}</p>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("login.welcomeBack", "Welcome back")}</h1>
+        <p className="text-gray-400 mt-1 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 
       {import.meta.env.VITE_DEV_ENV === "true" && (
@@ -42,16 +42,16 @@ export default function LoginForm({
         >
           <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
           <div>
-            <p className="font-semibold">{t("auth.login.devEnv", "Test environment")}</p>
+            <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
             <p className="text-primary-700 text-xs mt-0.5">
-              {t("auth.login.devEnvDesc", "This is a development version. Data is not real.")}
+              {t("login.devEnvDesc", "This is a development version. Data is not real.")}
             </p>
             <p className="text-primary-700 text-xs mt-2">
-              {t("auth.login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
+              {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
             </p>
 
             <br />
-            <h3 className="font-medium">{t("auth.login.testAccounts", "Test accounts")}</h3>
+            <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>
             <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
             <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
             <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span></p>
@@ -74,7 +74,7 @@ export default function LoginForm({
         )}
 
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-          <p className="pb-1">{t("auth.forgotPassword.emailLabel")}</p>
+          <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
               <Mail />
@@ -93,7 +93,7 @@ export default function LoginForm({
         </div>
 
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-          <p className="pb-1">{t("auth.resetPassword.newPassword", "Password")}</p>
+          <p className="pb-1">{t("resetPassword.newPassword", "Password")}</p>
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
               <LockIcon />
@@ -129,7 +129,7 @@ export default function LoginForm({
             icon={<LockIcon size={15} />}
             iconRight={!loading ? <ArrowRight size={15} /> : undefined}
           >
-            {loading ? t("auth.login.loggingIn", "Signing in...") : t("auth.login.submit", "Sign in")}
+            {loading ? t("login.loggingIn", "Signing in...") : t("login.submit", "Sign in")}
           </Button>
         </div>
       </div>
@@ -138,9 +138,9 @@ export default function LoginForm({
         className="mt-6 text-center text-sm text-gray-400"
         style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}
       >
-        {t("auth.register.alreadyHaveAccount", "Don't have an account?")}{" "}
+        {t("register.alreadyHaveAccount", "Don't have an account?")}{" "}
         <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
-          {t("auth.register.signInLink", "Sign up")}
+          {t("register.signInLink", "Sign up")}
         </Link>
       </p>
 
@@ -149,7 +149,7 @@ export default function LoginForm({
         style={{ animation: "var(--animate-fade-in)", animationDelay: "460ms" }}
       >
         <Link to="/forgot-password" className="font-medium text-gray-500 hover:text-primary-700 transition-colors">
-          {t("auth.forgotPassword.headline")}
+          {t("forgotPassword.headline")}
         </Link>
       </p>
     </>

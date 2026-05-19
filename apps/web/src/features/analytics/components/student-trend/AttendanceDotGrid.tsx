@@ -1,4 +1,6 @@
 // Dot grid showing per-session attendance status, grouped by session type.
+import { useNamespace } from "../../../../i18n/useNamespace";
+
 interface DotEntry {
   sessionId: number;
   sessionNumber: number;
@@ -10,12 +12,13 @@ interface Props {
 }
 
 export function AttendanceDotGrid({ sessionsByType }: Props) {
+  const { t } = useNamespace('analytics');
   const sessionTypes = Object.keys(sessionsByType).sort();
   if (sessionTypes.length === 0) return null;
 
   return (
     <div className="mb-4">
-      <div className="kicker text-txt-3 mb-2">Prisustvo po terminima</div>
+      <div className="kicker text-txt-3 mb-2">{t("dotGrid.kicker")}</div>
       <div className="space-y-3">
         {sessionTypes.map((type) => {
           const dots = sessionsByType[type];
@@ -32,7 +35,7 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
               <div className="flex flex-wrap gap-1">
                 {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
                   <div key={sessionId}
-                    title={`${type} termin ${sessionNumber}: ${wasPresent ? "Prisutan" : "Odsutan"}`}
+                    title={t("dotGrid.title", { type, number: sessionNumber, status: wasPresent ? t("dotGrid.present") : t("dotGrid.absent") })}
                     className={`w-6 h-6 font-(--font-mono) text-[10px] flex items-center justify-center cursor-default border ${
                       wasPresent
                         ? "bg-signal-400/10 text-signal-400 border-signal-400/30"

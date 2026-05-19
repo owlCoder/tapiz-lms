@@ -74,21 +74,21 @@ export default function LoginPage() {
       const axiosErr = err as AxiosError;
       if (axiosErr.response) {
         const status = axiosErr.response.status;
-        if (status === 401) triggerShake(t("auth.login.errors.wrongCredentials"));
-        else if (status === 403) triggerShake(t("auth.login.errors.accountDeactivated"));
-        else if (status === 429) triggerShake(t("auth.login.errors.tooManyAttempts"));
-        else triggerShake(t("auth.login.errors.loginError"));
+        if (status === 401) triggerShake(t("login.errors.wrongCredentials"));
+        else if (status === 403) triggerShake(t("login.errors.accountDeactivated"));
+        else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
+        else triggerShake(t("login.errors.loginError"));
       } else if (axiosErr.request) {
-        triggerShake(t("auth.login.errors.serverError"));
+        triggerShake(t("login.errors.serverError"));
       } else {
-        triggerShake(t("auth.login.errors.genericError"));
+        triggerShake(t("login.errors.genericError"));
       }
       setLoading(false);
     }
   };
 
   const handle2FASubmit = async (code: string) => {
-    if (code.length < 6) { triggerShake(t("auth.login.errors.enterCode")); return; }
+    if (code.length < 6) { triggerShake(t("login.errors.enterCode")); return; }
     setLoading(true);
     setError("");
     try {
@@ -96,7 +96,7 @@ export default function LoginPage() {
       login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(roleHome(res.data.role!), { replace: true });
     } catch {
-      triggerShake(t("auth.login.errors.wrongCode"));
+      triggerShake(t("login.errors.wrongCode"));
       setLoading(false);
     }
   };
@@ -109,7 +109,7 @@ export default function LoginPage() {
       setTotpConfirmedCodes(res.data.recoveryCodes);
       setTotpFinalAuth({ token: res.data.token, role: res.data.role, firstName: res.data.firstName, lastName: res.data.lastName });
     } catch {
-      triggerShake(t("auth.login.errors.wrongCodeRetry"));
+      triggerShake(t("login.errors.wrongCodeRetry"));
     } finally {
       setLoading(false);
     }
@@ -121,7 +121,7 @@ export default function LoginPage() {
       navigate(roleHome(totpFinalAuth.role), { replace: true });
     } else {
       setView("login");
-      setError(t("auth.login.errors.totpSetupSuccess"));
+      setError(t("login.errors.totpSetupSuccess"));
     }
   };
 

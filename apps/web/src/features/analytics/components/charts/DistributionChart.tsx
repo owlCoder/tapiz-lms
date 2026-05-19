@@ -4,18 +4,19 @@ import { pct } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
 import { BarChart } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
+  const { t } = useNamespace('analytics');
   const { rows, totalSessions } = matrix;
 
-  // No data state
   if (rows.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
         <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
           <BarChart size={18} className="text-gray-500" />
         </div>
-        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za raspodelu</p>
+        <p className="text-xs text-gray-400 mt-0.5">{t("charts.distribution.noData")}</p>
       </div>
     );
   }
@@ -34,12 +35,12 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
     <Bar
       data={{
         labels,
-        datasets: [{ label: "Studenti", data: buckets, backgroundColor: p700, borderRadius: 6 }],
+        datasets: [{ label: t("charts.distribution.dataset"), data: buckets, backgroundColor: p700, borderRadius: 6 }],
       }}
       options={{
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} studenata` } } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ` ${t("charts.distribution.tooltip", { count: ctx.parsed.y })}` } } },
         scales: {
           y: {
             beginAtZero: true,

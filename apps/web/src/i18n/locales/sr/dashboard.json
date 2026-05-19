@@ -1,4 +1,15 @@
 {
+  "statusBar": {
+    "uptime": "UPTIME",
+    "api": "API",
+    "database": "BAZA",
+    "infrastructure": "INFRASTRUKTURA",
+    "operational": "Operativno",
+    "allOk": "Svi sistemi rade ispravno",
+    "issues": "Prisutni problemi",
+    "unavailable": "Server nije dostupan",
+    "adminPanel": "OPERATIVNI PANEL"
+  },
   "greetings": {
     "morning": "Dobro jutro",
     "afternoon": "Dobar dan",
@@ -54,6 +65,17 @@
       "noAttendance": "Nemate evidentiranih prisustva za ovaj tip nastave.",
       "noSessions": "Nema termina za ovaj predmet."
     }
+  },
+  "atRiskCard": {
+    "title": "Studenti u riziku",
+    "avgAttendance": "Prosek prisustva: {{pct}}%",
+    "monthlyData": "Mesečni podaci",
+    "students": "studenata",
+    "allSubjects": "Svi predmeti",
+    "emptyForSubject": "Nema studenata u riziku za ovaj predmet",
+    "empty": "Nema studenata u riziku",
+    "allInNorm": "Svi studenti su u okviru praga prisustva",
+    "remaining": "još {{count}} dozvoljeno"
   },
   "assistant": {
     "kpi": {

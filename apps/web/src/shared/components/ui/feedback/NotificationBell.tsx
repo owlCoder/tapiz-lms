@@ -65,7 +65,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
       <button
         ref={btnRef}
         onClick={() => setOpen(v => !v)}
-        title={t("notifications.bell.title")}
+        title={t("bell.title")}
         className={`relative flex items-center justify-center transition-colors ${className}`}
         style={{ color: open ? "var(--color-primary-300)" : "var(--color-txt-3)" }}
       >
@@ -110,7 +110,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           >
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-                {t("notifications.bell.title")}
+                {t("bell.title")}
               </span>
               {unreadCount > 0 && (
                 <span
@@ -121,7 +121,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                     color: "var(--color-warn)",
                   }}
                 >
-                  {unreadCount} {t("notifications.bell.new")}
+                  {unreadCount} {t("bell.new")}
                 </span>
               )}
             </div>
@@ -132,7 +132,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                   className="text-[11px] font-medium transition-colors"
                   style={{ color: "var(--color-primary-300)" }}
                 >
-                  {t("notifications.bell.markAll")}
+                  {t("bell.markAll")}
                 </button>
               )}
               <button
@@ -151,7 +151,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               <div className="py-10 flex flex-col items-center gap-2">
                 <CheckCircle size={28} style={{ color: "var(--color-txt-4)", opacity: 0.4 }} />
                 <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
-                  {t("notifications.bell.empty")}
+                  {t("bell.empty")}
                 </p>
               </div>
             ) : (

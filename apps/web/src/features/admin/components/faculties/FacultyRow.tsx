@@ -36,14 +36,14 @@ export function FacultyRow({ f, activeRow, nameForm, onNameFormChange, licForm, 
   const isActive = isEditOpen || isLicenseOpen;
 
   const licenseCell = f.licenseActive
-    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("adminShared.status.licenseActive")}</span>
+    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("shared.status.licenseActive")}</span>
     : <span className="text-txt-4 text-xs">—</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancel() : onEdit(f)}>{t("adminShared.actions.edit")}</Button>
-      <Button variant={isLicenseOpen ? "primary" : "outline-secondary"} size="xs" icon={<Gear size={12} />} onClick={() => isLicenseOpen ? onCancel() : onLicense(f)}>{t("adminShared.actions.license")}</Button>
-      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(f)}>{t("adminShared.actions.delete")}</Button>
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancel() : onEdit(f)}>{t("shared.actions.edit")}</Button>
+      <Button variant={isLicenseOpen ? "primary" : "outline-secondary"} size="xs" icon={<Gear size={12} />} onClick={() => isLicenseOpen ? onCancel() : onLicense(f)}>{t("shared.actions.license")}</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(f)}>{t("shared.actions.delete")}</Button>
     </div>
   );
   return (

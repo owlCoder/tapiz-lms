@@ -17,18 +17,18 @@ export function FormResponsesHeaderActions({ onCopyLink, onExportExcel, onExport
   return (
     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:flex-wrap sm:gap-2">
       <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
-        {t("forms.back")}
+        {t("back")}
       </Button>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
-        {t("forms.copyLink")}
+        {t("copyLink")}
       </Button>
       {hasResponses && (
         <>
           <Button variant="secondary" icon={<Icon.Table size={14} />} onClick={onExportExcel} loading={exportingExcel}>
-            {t("forms.exportExcel")}
+            {t("exportExcel")}
           </Button>
           <Button variant="secondary" icon={<Icon.Download size={14} />} onClick={onExportPdf} loading={exportingPdf}>
-            {t("forms.exportPdf")}
+            {t("exportPdf")}
           </Button>
         </>
       )}

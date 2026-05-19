@@ -105,6 +105,7 @@ i18n.use(initReactI18next).init({
   lng: initialLang,
   fallbackLng: 'sr',
   defaultNS: 'common',
+  fallbackNS: 'common',
   ns: ['common'],
   interpolation: { escapeValue: false },
   react: { useSuspense: false },

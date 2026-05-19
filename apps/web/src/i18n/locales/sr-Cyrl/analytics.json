@@ -90,6 +90,31 @@
     "absShort": "pris.",
     "remaining": "još {{count}} dozvoljeno"
   },
+  "comparePage": {
+    "title": "Komparacija predmeta",
+    "subtitle": "Poređenje analitike prisustva između dva predmeta",
+    "info": "Uporedite prisustvo, trend i rizične studente između dva predmeta. Korisno za otkrivanje razlika u pohađanju nastave.",
+    "selectTitle": "Odaberite predmete",
+    "selectSubtitle": "Izaberite dva predmeta za detaljno poređenje",
+    "selectBoth": "Odaberite oba predmeta da biste videli poređenje",
+    "conclusionTitle": "Zaključak poređenja",
+    "distTitle": "Distribucija prisustva",
+    "distSubtitle": "Broj studenata po procentu prisustva (grupisano po 20%)",
+    "trendTitle": "Trend prisustva",
+    "trendSubtitle": "Procenat prisutnih po terminu",
+    "atRiskSubtitle": "Studenti sa prekoračenjem praga izostanaka",
+    "avgBetterA": "{{name}} ima bolje prosečno prisustvo ({{a}}% / {{b}}%).",
+    "avgBetterB": "{{name}} ima bolje prosečno prisustvo ({{b}}% / {{a}}%).",
+    "avgEqual": "Oba predmeta imaju jednako prosečno prisustvo.",
+    "riskFewerA": "{{name}} ima manje rizičnih studenata ({{a}} / {{b}}).",
+    "riskFewerB": "{{name}} ima manje rizičnih studenata ({{b}} / {{a}}).",
+    "riskEqual": "Oba predmeta imaju jednak broj rizičnih studenata."
+  },
+  "reportsPage": {
+    "title": "Periodični izveštaji",
+    "subtitle": "Nedeljni i mesečni pregled prisustva i rizičnih studenata po svim predmetima",
+    "info": "Generišite nedeljni ili mesečni izveštaj za sve predmete — automatski su istaknuti predmeti sa studentima koji su na ivici dozvoljenog broja izostanaka ili su ga prekoračili."
+  },
   "compare": {
     "subjectA": "Predmet A",
     "subjectB": "Predmet B",

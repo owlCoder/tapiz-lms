@@ -12,6 +12,7 @@ import { getPrimaryColor } from "../../../../utils/attendance";
 import { SectionTitle } from "../../../../shared/components/shared/SectionTitle";
 import { SessionType } from "../../../../constants/SessionTypes";
 import { EmptyState } from "../../../../shared/components/shared/EmptyState";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -19,7 +20,7 @@ type Tab = "overview" | "students";
 
 function TrendMini({ report }: { report: SubjectReport }) {
   if (report.sessionAttendance.length === 0) {
-    return <p className="text-xs text-gray-400 text-center py-4">Nema termina u ovom periodu.</p>;
+    return <p className="text-xs text-gray-400 text-center py-4"></p>;
   }
   const data = {
     labels: report.sessionAttendance.map((s) => `T${s.sessionNumber}`),
@@ -54,14 +55,11 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
   onToggle: () => void;
   activeSessionType: SessionType | null;
 }) {
+  const { t } = useNamespace('analytics');
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const { theme } = useTheme();
 
-  // When a session type filter is active, re-derive KPIs from the filtered
-  // sessionAttendance (already pre-filtered by ReportsTab before being passed in).
-  // studentsAtRisk from the backend are always full-subject totals, so we
-  // recalculate them scoped to the filtered session count.
-  const filteredSessions = report.sessionAttendance; // already filtered by parent
+  const filteredSessions = report.sessionAttendance;
   const filteredSessionCount = filteredSessions.length;
 
   const derivedAvgPct = useMemo(() => {
@@ -70,11 +68,8 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
     return Math.round(total / filteredSessionCount);
   }, [activeSessionType, filteredSessions, filteredSessionCount, report.avgAttendancePct]);
 
-  // Re-scope at-risk students against filtered session count
   const scopedAtRisk = useMemo(() => {
     if (!activeSessionType) return report.studentsAtRisk;
-    // attended per student in filtered sessions is not available in the report DTO,
-    // so we recalculate remainingAllowed based on the filtered session count ratio.
     return report.studentsAtRisk.map((s) => {
       const ratio = report.totalSessions > 0 ? filteredSessionCount / report.totalSessions : 1;
       const scopedAttended = Math.round(s.attended * ratio);
@@ -83,13 +78,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
       const attendancePct = filteredSessionCount > 0
         ? Math.round((scopedAttended / filteredSessionCount) * 100)
         : 0;
-      return {
-        ...s,
-        attended: scopedAttended,
-        totalSessions: filteredSessionCount,
-        attendancePct,
-        remainingAllowed,
-      };
+      return { ...s, attended: scopedAttended, totalSessions: filteredSessionCount, attendancePct, remainingAllowed };
     }).filter((s) => s.remainingAllowed <= 2);
   }, [activeSessionType, report.studentsAtRisk, report.totalSessions, report.absenceThreshold, filteredSessionCount]);
 
@@ -129,12 +118,12 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
               <p className={`text-base font-bold ${derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600"}`}>
                 {derivedAvgPct}%
               </p>
-              <p className="text-xs text-gray-400">prosek</p>
+              <p className="text-xs text-gray-400">{t("reportCard.avg")}</p>
             </div>
             {atRiskCount > 0 && (
               <div>
                 <p className="text-base font-bold text-red-500">{atRiskCount}</p>
-                <p className="text-xs text-gray-400">na ivici</p>
+                <p className="text-xs text-gray-400">{t("reportCard.edge")}</p>
               </div>
             )}
           </div>
@@ -147,19 +136,17 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
           <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
             <button
               onClick={() => setActiveTab("overview")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "overview" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "overview" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
             >
               <Eye size={14} />
-              Pregled
+              {t("reportCard.tabOverview")}
             </button>
             <button
               onClick={() => setActiveTab("students")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "students" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === "students" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
             >
               <Users size={14} />
-              Rizicni studenti
+              {t("reportCard.tabAtRisk")}
               {atRiskCount > 0 && (
                 <span className="ml-1 px-1.5 py-0.5 bg-red-100 text-red-600 rounded-full text-xs font-bold leading-none">
                   {atRiskCount}
@@ -181,10 +168,10 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
             <div className="space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { label: "Prosecno prisustvo", value: `${derivedAvgPct}%`, color: derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600" },
-                  { label: "Na ivici praga", value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
-                  { label: "Prekoracili prag", value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
-                  { label: "Ukupno upisanih", value: report.enrolledCount, color: "text-primary-700" },
+                  { label: t("reportCard.kpiAvg"), value: `${derivedAvgPct}%`, color: derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600" },
+                  { label: t("reportCard.kpiEdge"), value: nearLimit, color: nearLimit > 0 ? "text-amber-600" : "text-gray-400" },
+                  { label: t("reportCard.kpiExceeded"), value: thresholdExceeded, color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400" },
+                  { label: t("reportCard.kpiTotal"), value: report.enrolledCount, color: "text-primary-700" },
                 ].map((kpi) => (
                   <div key={kpi.label} className="rounded-xl p-5 shadow-sm border transition-colors text-center">
                     <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
@@ -195,28 +182,25 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
 
               {filteredSessions.length > 0 ? (
                 <div>
-                  <SectionTitle>Trend odziva po terminu</SectionTitle>
-                  <p className="text-xs text-primary-600 mb-4">Preko = 50% odziva - zelena oznaka, ispod 50% žuta oznaka</p>
+                  <SectionTitle>{t("reportCard.trendTitle")}</SectionTitle>
+                  <p className="text-xs text-primary-600 mb-4">{t("reportCard.trendDesc")}</p>
                   <TrendMini report={report} />
                 </div>
-              )
-                :
-                <>
-                  <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za odabrani  predmet" />
-                </>
-              }
+              ) : (
+                <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("reportCard.noData")} />
+              )}
 
               {lowestFiltered.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">Termini sa najnižim odzivom</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-2">{t("reportCard.lowestSessions")}</p>
                   <div className="flex flex-wrap gap-2">
                     {lowestFiltered.map((s) => (
                       <div key={s.sessionNumber + (s.sessionType ?? "")} className="flex items-center gap-2 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
-                        <span className="text-xs font-bold text-red-600">T{s.sessionNumber}</span>
+                        <span className="text-xs font-bold text-red-600">{t("reportCard.sessionLabel", { number: s.sessionNumber })}</span>
                         {!activeSessionType && s.sessionType && (
                           <span className="text-xs text-red-300">{s.sessionType}</span>
                         )}
-                        <span className="text-xs text-red-400">{s.count} od {report.enrolledCount} ({s.pct}%)</span>
+                        <span className="text-xs text-red-400">{t("reportCard.sessionCount", { count: s.count, total: report.enrolledCount, pct: s.pct })}</span>
                       </div>
                     ))}
                   </div>
@@ -230,16 +214,16 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
               {scopedAtRisk.length > 0 ? (
                 <div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-                    Studenti na ivici praga ili prekoracili
-                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">— skopovano na „{activeSessionType}"</span>}
+                    {t("reportCard.atRiskTitle")}
+                    {activeSessionType && <span className="ml-1 font-normal normal-case text-gray-400">{t("reportCard.scopedNote", { type: activeSessionType })}</span>}
                   </p>
                   <div className="rounded-xl border border-gray-100 overflow-hidden">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="bg-gray-50 border-b border-gray-100">
-                          <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Student</th>
-                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Prisustvo</th>
-                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
+                          <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">{t("reportCard.colStudent")}</th>
+                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">{t("reportCard.colAttendance")}</th>
+                          <th className="text-center px-3 py-2.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">{t("reportCard.colStatus")}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-primary-50">
@@ -259,11 +243,11 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                               <td className="px-3 py-2.5 text-center">
                                 {exceeded ? (
                                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
-                                    <Info size={10} />Prekoracio
+                                    <Info size={10} />{t("reportCard.exceeded")}
                                   </span>
                                 ) : (
                                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">
-                                    <Alert size={10} />Još {remaining} dozvoljeno
+                                    <Alert size={10} />{t("reportCard.remaining", { count: remaining })}
                                   </span>
                                 )}
                               </td>
@@ -278,8 +262,8 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                 <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
                   <Check size={16} />
                   {activeSessionType
-                    ? `Niko nije na ivici praga za „${activeSessionType}".`
-                    : "Svi studenti su na pozitivnom putu — niko nije na ivici praga."}
+                    ? t("reportCard.allOkType", { type: activeSessionType })
+                    : t("reportCard.allOkAll")}
                 </div>
               )}
             </>

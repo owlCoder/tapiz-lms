@@ -12,6 +12,7 @@ import { SortKey, SortDir } from "../../../../shared/types/StatsRow";
 import { StudentSearchInput } from "./StudentSearchInput";
 import { StudentTableHeader } from "./StudentTableHeader";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 const PAGE_SIZE = 20;
 
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, filteredStats }: Props) {
+  const { t } = useNamespace('analytics');
   const [sortKey, setSortKey] = useState<SortKey>("index");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [search, setSearch] = useState("");
@@ -102,7 +104,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
               {pagedRows.length === 0 && (
                 <tr>
                   <td colSpan={6}>
-                    <NoStudentsState message="Nema rezultata za uneti filter." className="py-6" />
+                    <NoStudentsState message={t("table.noResults")} className="py-6" />
                   </td>
                 </tr>
               )}

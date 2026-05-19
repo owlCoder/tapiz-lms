@@ -16,10 +16,10 @@ export function FacultyEditFormCell({ form, onChange, onSave, onCancel, isPendin
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-primary-300/40">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label={t("adminShared.fields.name")}>
+        <Field label={t("shared.fields.name")}>
           <input className={iS} value={form.name} onChange={(e) => onChange({ ...form, name: e.target.value })} />
         </Field>
-        <Field label={t("adminShared.fields.shortName")}>
+        <Field label={t("shared.fields.shortName")}>
           <input className={iS} value={form.shortName} onChange={(e) => onChange({ ...form, shortName: e.target.value })} />
         </Field>
       </div>

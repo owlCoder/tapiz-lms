@@ -90,9 +90,9 @@ export default function AssistantDashboard() {
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
   const quickLinks = [
-    { label: t("dashboard.assistant.shortcuts.qr"), to: "/assistant/qr", icon: <QrCode size={18} />, meta: t("dashboard.assistant.shortcuts.qrMeta") },
-    { label: t("dashboard.assistant.shortcuts.scoresheets"), to: "/assistant/score-sheets", icon: <FileText size={18} />, meta: t("dashboard.assistant.shortcuts.scoresheetsMeta") },
-    { label: t("dashboard.assistant.shortcuts.calendar"), to: "/assistant/calendar", icon: <Calendar size={18} />, meta: t("dashboard.assistant.shortcuts.calendarMeta") },
+    { label: t("assistant.shortcuts.qr"), to: "/assistant/qr", icon: <QrCode size={18} />, meta: t("assistant.shortcuts.qrMeta") },
+    { label: t("assistant.shortcuts.scoresheets"), to: "/assistant/score-sheets", icon: <FileText size={18} />, meta: t("assistant.shortcuts.scoresheetsMeta") },
+    { label: t("assistant.shortcuts.calendar"), to: "/assistant/calendar", icon: <Calendar size={18} />, meta: t("assistant.shortcuts.calendarMeta") },
   ];
 
   const kpiSparks = {
@@ -103,10 +103,10 @@ export default function AssistantDashboard() {
   };
 
   const pillData = [
-    { label: t("dashboard.assistant.kpi.registeredStudents"), value: String(totalStudents ?? "—"), cls: "" },
-    { label: t("dashboard.assistant.shortcuts.attendance", "Attendance"), value: weeklyAvg !== null ? `${weeklyAvg}%` : "—", cls: "" },
-    { label: t("dashboard.assistant.shortcuts.atRisk"), value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
-    { label: t("dashboard.assistant.shortcuts.time"), value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden lg:flex" },
+    { label: t("assistant.kpi.registeredStudents"), value: String(totalStudents ?? "—"), cls: "" },
+    { label: t("assistant.shortcuts.attendance", "Attendance"), value: weeklyAvg !== null ? `${weeklyAvg}%` : "—", cls: "" },
+    { label: t("assistant.shortcuts.atRisk"), value: String(uniqueAtRisk.length), cls: uniqueAtRisk.length > 0 ? "text-warn" : "" },
+    { label: t("assistant.shortcuts.time"), value: <span className="font-mono">{timeStr}</span>, cls: "text-primary-300 hidden lg:flex" },
   ];
 
   return (
@@ -129,13 +129,13 @@ export default function AssistantDashboard() {
 
             {/* 00 · Plan status */}
             <section>
-              <SectionHeader num="00" title={t("dashboard.assistant.sections.licenseStatus")} />
+              <SectionHeader num="00" title={t("assistant.sections.licenseStatus")} />
               <PlanStatusCard />
             </section>
 
             {/* 01 · Quick actions */}
             <section>
-              <SectionHeader num="01" title={t("dashboard.assistant.sections.shortcuts")} />
+              <SectionHeader num="01" title={t("assistant.sections.shortcuts")} />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 {/* Notification tile — button */}
                 <button
@@ -148,9 +148,9 @@ export default function AssistantDashboard() {
                     <Bell size={18} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display font-semibold text-sm text-txt-1">{t("dashboard.assistant.shortcuts.notifications")}</span>
+                    <span className="block font-display font-semibold text-sm text-txt-1">{t("assistant.shortcuts.notifications")}</span>
                     <span className="block mt-0.5 font-mono text-[10.5px] tracking-[.06em] uppercase text-txt-3 truncate">
-                      {t("dashboard.assistant.shortcuts.notificationsMeta")}
+                      {t("assistant.shortcuts.notificationsMeta")}
                     </span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
@@ -187,34 +187,34 @@ export default function AssistantDashboard() {
 
             {/* 02 · KPI cards */}
             <section>
-              <SectionHeader num="02" title={t("dashboard.assistant.sections.kpi")} />
+              <SectionHeader num="02" title={t("assistant.sections.kpi")} />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
                 <DashboardKpiCard
-                  label={t("dashboard.assistant.kpi.registeredStudents")}
+                  label={t("assistant.kpi.registeredStudents")}
                   value={String(totalStudents ?? "—")}
-                  sub={activeSubjCount !== null ? t("dashboard.assistant.kpi.onSubjects", { count: activeSubjCount }) : undefined}
+                  sub={activeSubjCount !== null ? t("assistant.kpi.onSubjects", { count: activeSubjCount }) : undefined}
                   spark={kpiSparks.students}
                   color="text-txt-1"
                 />
                 <DashboardKpiCard
-                  label={t("dashboard.assistant.kpi.activeSubjects")}
+                  label={t("assistant.kpi.activeSubjects")}
                   value={String(activeSubjCount ?? "—")}
-                  sub={inactiveSubjCount > 0 ? t("dashboard.assistant.kpi.inactive", { count: inactiveSubjCount }) : t("dashboard.assistant.kpi.allActive")}
+                  sub={inactiveSubjCount > 0 ? t("assistant.kpi.inactive", { count: inactiveSubjCount }) : t("assistant.kpi.allActive")}
                   spark={kpiSparks.subjects.length > 1 ? kpiSparks.subjects : [0, activeSubjCount ?? 0]}
                   color="text-txt-1"
                 />
                 <DashboardKpiCard
-                  label={t("dashboard.assistant.kpi.avgAttendance")}
+                  label={t("assistant.kpi.avgAttendance")}
                   value={weeklyAvg !== null ? `${weeklyAvg}%` : "—"}
-                  sub={t("dashboard.assistant.kpi.weeklyAvg")}
+                  sub={t("assistant.kpi.weeklyAvg")}
                   spark={kpiSparks.attend.length > 1 ? kpiSparks.attend : [0, weeklyAvg ?? 0]}
                   color={weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1"}
                   trend={weeklyAvg !== null ? { dir: weeklyAvg >= 65 ? "up" : "down", val: `${weeklyAvg}%` } : undefined}
                 />
                 <DashboardKpiCard
-                  label={t("dashboard.assistant.kpi.riskStudents")}
+                  label={t("assistant.kpi.riskStudents")}
                   value={String(uniqueAtRisk.length)}
-                  sub={monthlyAvg !== null ? t("dashboard.assistant.kpi.monthlyAvg", { pct: monthlyAvg }) : undefined}
+                  sub={monthlyAvg !== null ? t("assistant.kpi.monthlyAvg", { pct: monthlyAvg }) : undefined}
                   spark={kpiSparks.risk.length > 1 ? kpiSparks.risk : [0, uniqueAtRisk.length]}
                   color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
                   trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: "—" }}
@@ -224,7 +224,7 @@ export default function AssistantDashboard() {
 
             {/* 03 · Attendance chart + subjects by attendance */}
             <section>
-              <SectionHeader num="03" title={t("dashboard.assistant.sections.attendanceSubjects")} />
+              <SectionHeader num="03" title={t("assistant.sections.attendanceSubjects")} />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
                 <AttendanceChart reports={weeklyReports} />
 
@@ -234,21 +234,21 @@ export default function AssistantDashboard() {
                       <Table size={16} />
                     </div>
                     <div>
-                      <div className="font-display text-sm font-semibold text-txt-1">{t("dashboard.assistant.charts.subjectsByAttendance")}</div>
-                      <div className="kicker mt-0.5 text-txt-3">{t("dashboard.assistant.charts.weeklyReport")}</div>
+                      <div className="font-display text-sm font-semibold text-txt-1">{t("assistant.charts.subjectsByAttendance")}</div>
+                      <div className="kicker mt-0.5 text-txt-3">{t("assistant.charts.weeklyReport")}</div>
                     </div>
                   </div>
                   {subjectsSorted.length === 0 ? (
                     <div className="px-4.5 py-3.5">
-                      <EmptyState icon={<Info size={24} />} message={t("dashboard.assistant.charts.noSubjectData")} />
+                      <EmptyState icon={<Info size={24} />} message={t("assistant.charts.noSubjectData")} />
                     </div>
                   ) : (
                     <>
                       <div className="grid border-b border-border px-4.5" style={{ gridTemplateColumns: "1fr 90px 60px" }}>
                         {[
-                          { label: t("dashboard.assistant.charts.subjectCol"), align: "" },
-                          { label: t("dashboard.assistant.charts.sessionsCol"), align: "text-right" },
-                          { label: t("dashboard.assistant.charts.avgCol"), align: "text-right" },
+                          { label: t("assistant.charts.subjectCol"), align: "" },
+                          { label: t("assistant.charts.sessionsCol"), align: "text-right" },
+                          { label: t("assistant.charts.avgCol"), align: "text-right" },
                         ].map(({ label, align }) => (
                           <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
                         ))}
@@ -282,7 +282,7 @@ export default function AssistantDashboard() {
 
             {/* 04 · Monthly subject overview + At-risk students */}
             <section>
-              <SectionHeader num="04" title={t("dashboard.assistant.sections.monthly")} />
+              <SectionHeader num="04" title={t("assistant.sections.monthly")} />
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-border bg-border gap-px">
 
                 <div className="bg-ink-200 flex flex-col">
@@ -291,21 +291,21 @@ export default function AssistantDashboard() {
                       <Table size={16} />
                     </div>
                     <div>
-                      <div className="font-display text-sm font-semibold text-txt-1">{t("dashboard.assistant.charts.monthlyHeadline")}</div>
-                      <div className="kicker mt-0.5 text-txt-3">{t("dashboard.assistant.charts.monthlyKicker")}</div>
+                      <div className="font-display text-sm font-semibold text-txt-1">{t("assistant.charts.monthlyHeadline")}</div>
+                      <div className="kicker mt-0.5 text-txt-3">{t("assistant.charts.monthlyKicker")}</div>
                     </div>
                   </div>
                   {monthlyReports.length === 0 ? (
                     <div className="px-4.5 py-3.5">
-                      <EmptyState icon={<Info size={24} />} message={t("dashboard.assistant.charts.noMonthly")} />
+                      <EmptyState icon={<Info size={24} />} message={t("assistant.charts.noMonthly")} />
                     </div>
                   ) : (
                     <>
                       <div className="grid border-b border-border px-4.5" style={{ gridTemplateColumns: "1fr 90px 60px" }}>
                         {[
-                          { label: t("dashboard.assistant.charts.subjectCol"), align: "" },
-                          { label: t("dashboard.assistant.charts.sessionsCol"), align: "text-right" },
-                          { label: t("dashboard.assistant.charts.avgCol"), align: "text-right" },
+                          { label: t("assistant.charts.subjectCol"), align: "" },
+                          { label: t("assistant.charts.sessionsCol"), align: "text-right" },
+                          { label: t("assistant.charts.avgCol"), align: "text-right" },
                         ].map(({ label, align }) => (
                           <div key={label} className={`kicker text-txt-4 py-2 ${align}`}>{label}</div>
                         ))}
@@ -344,7 +344,7 @@ export default function AssistantDashboard() {
 
             {/* 05 · O aplikaciji */}
             <section>
-              <SectionHeader num="05" title={t("dashboard.assistant.sections.about")} />
+              <SectionHeader num="05" title={t("assistant.sections.about")} />
               <AppInfoCard />
             </section>
 

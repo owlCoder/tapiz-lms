@@ -4,7 +4,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 export function FAQ() {
   const { t } = useNamespace('landing');
   const [open, setOpen] = useState<number | null>(null);
-  const items = t("landing.faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
+  const items = t("faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
 
   return (
     <section id="faq" style={{ background: "var(--color-ink-100)" }} className="pb-16 px-4 sm:px-6">
@@ -15,16 +15,16 @@ export function FAQ() {
             className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
             style={{ color: "#534AB7", background: "rgba(83,74,183,0.1)", border: "1px solid rgba(83,74,183,0.25)" }}
           >
-            {t("landing.faq.badge")}
+            {t("faq.badge")}
           </span>
           <h2
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            {t("landing.faq.headline")}
+            {t("faq.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
-            {t("landing.faq.description")}
+            {t("faq.description")}
           </p>
         </div>
 

@@ -21,18 +21,18 @@ export function InstitutionFormCell({ universities, faculties, form, onChange, o
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-signal-400/40">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label={t("adminShared.fields.university")}>
+        <Field label={t("shared.fields.university")}>
           <select className={iS} value={form.universityId}
             onChange={(e) => onChange({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
-            <option value="">{t("adminShared.options.noLink")}</option>
+            <option value="">{t("shared.options.noLink")}</option>
             {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
           </select>
         </Field>
         {form.universityId && (
-          <Field label={t("adminShared.fields.faculty")}>
+          <Field label={t("shared.fields.faculty")}>
             <select className={iS} value={form.facultyId}
               onChange={(e) => onChange({ ...form, facultyId: e.target.value ? Number(e.target.value) : "" })}>
-              <option value="">{t("adminShared.options.noFaculty")}</option>
+              <option value="">{t("shared.options.noFaculty")}</option>
               {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
             </select>
           </Field>

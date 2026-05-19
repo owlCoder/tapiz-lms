@@ -13,10 +13,10 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
   return (
     <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.resetPassword.newPassword")}</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("resetPassword.newPassword")}</label>
         <div className="relative">
           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
-          <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder={t("auth.resetPassword.minChars", "Min. 6 characters")} value={form.password} onChange={e => set("password", e.target.value)} autoFocus autoComplete="new-password" />
+          <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder={t("resetPassword.minChars", "Min. 6 characters")} value={form.password} onChange={e => set("password", e.target.value)} autoFocus autoComplete="new-password" />
           <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
             {showPw ? <EyeOff /> : <Eye />}
           </button>
@@ -33,12 +33,12 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
         )}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.resetPassword.confirmPassword")}</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("resetPassword.confirmPassword")}</label>
         <div className="relative">
           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"><LockIcon /></span>
           <input type={showConfirm ? "text" : "password"}
             className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-red-300" : form.confirmPassword && form.password === form.confirmPassword ? "border-emerald-400" : ""}`}
-            placeholder={t("auth.register.fields.repeatPassword", "Repeat password")} value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />
+            placeholder={t("register.fields.repeatPassword", "Repeat password")} value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />
           <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" tabIndex={-1}>
             {showConfirm ? <EyeOff /> : <Eye />}
           </button>

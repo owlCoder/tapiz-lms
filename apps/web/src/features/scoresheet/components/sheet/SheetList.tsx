@@ -43,7 +43,7 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet,
           </button>
         </div>
       ))}
-      <Button variant="primary" onClick={onNewSheet}><Plus size={14} />{t("scoresheet.newSheet")}</Button>
+      <Button variant="primary" onClick={onNewSheet}><Plus size={14} />{t("newSheet")}</Button>
     </div>
   );
 }

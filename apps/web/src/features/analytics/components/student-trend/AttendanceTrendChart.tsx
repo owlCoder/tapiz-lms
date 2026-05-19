@@ -2,6 +2,7 @@
 import { Bar } from "react-chartjs-2";
 import { Info } from "../../../../shared/components/icons";
 import { getCssVar } from "../../../../utils/theme";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Bucket {
   label: string;
@@ -16,27 +17,28 @@ interface Props {
 }
 
 export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
+  const { t } = useNamespace('analytics');
   if (buckets.length <= 1) return null;
 
   return (
     <div>
       <div className="flex items-center gap-1 mb-2">
         <p className="text-xs text-gray-600">
-          Trend prisustva (grupe od 4 termina{activeType ? ` · ${activeType}` : ""})
+          {t("subjectAttendance.trendLabel", { type: activeType ? t("subjectAttendance.trendType", { type: activeType }) : "" })}
         </p>
         <div className="relative group">
           <Info size={12} className="text-gray-400 cursor-help" />
           <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10" style={{ background: "var(--color-ink-400)", color: "var(--color-txt-1)", border: "1px solid var(--color-border-hi)" }}>
             {activeType
-              ? `Prikazuje prisustvo za "${activeType}" u grupama od 4 uzastopne sesije`
-              : "Prikazuje ukupno prisustvo u grupama od 4 uzastopne sesije (bez obzira na tip)"}
+              ? t("subjectAttendance.trendTooltipType", { type: activeType })
+              : t("subjectAttendance.trendTooltipAll")}
           </div>
         </div>
       </div>
       <Bar
         data={{
           labels: buckets.map((b) => b.label),
-          datasets: [{ label: "Prisutan", data: buckets.map((b) => b.present), backgroundColor: barColor, borderRadius: 4 }],
+          datasets: [{ label: t("subjectAttendance.present"), data: buckets.map((b) => b.present), backgroundColor: barColor, borderRadius: 4 }],
         }}
         options={{
           responsive: true,

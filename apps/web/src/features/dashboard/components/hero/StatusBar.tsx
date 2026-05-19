@@ -1,5 +1,6 @@
 import { Gear } from "../../../../shared/components/icons";
 import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 function formatUptime(sec: number) {
   const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600);
@@ -14,16 +15,17 @@ interface StatusBarProps {
 }
 
 export function StatusBar({ onAdminOpen }: StatusBarProps) {
+  const { t } = useNamespace('dashboard');
   const { data: health, isError } = useHealthQuery();
 
   const ok = !isError && health?.status === "healthy";
   const dbOk = health?.database.status === "connected";
 
   const pills = [
-    { label: "UPTIME", value: health ? formatUptime(health.uptime) : "—" },
-    { label: "API", value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
-    { label: "BAZA", value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
-    { label: "INFRASTRUKTURA", value: "Operativno", cls: ok ? "text-good" : "text-warn" },
+    { label: t("statusBar.uptime"), value: health ? formatUptime(health.uptime) : "—" },
+    { label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
+    { label: t("statusBar.database"), value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
+    { label: t("statusBar.infrastructure"), value: t("statusBar.operational"), cls: ok ? "text-good" : "text-warn" },
   ];
 
   return (
@@ -31,7 +33,7 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border">
         <span className={`w-1.5 h-1.5 shrink-0 ${ok ? "bg-good tz-pulse" : "bg-warn"}`} />
         <span className={`tracking-[.06em] font-medium ${ok ? "text-good" : "text-warn"}`}>
-          {isError || !health ? "Server nije dostupan" : ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
+          {isError || !health ? t("statusBar.unavailable") : ok ? t("statusBar.allOk") : t("statusBar.issues")}
         </span>
       </div>
       <div className="flex-1" />
@@ -49,7 +51,7 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
           className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
         >
           <Gear size={12} />
-          <span>OPERATIVNI PANEL</span>
+          <span>{t("statusBar.adminPanel")}</span>
         </button>
       )}
     </div>

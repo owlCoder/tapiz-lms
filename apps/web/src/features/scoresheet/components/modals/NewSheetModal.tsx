@@ -17,21 +17,21 @@ export function NewSheetModal({ onClose, onCreate }: {
   };
 
   return (
-    <BaseModal isOpen onClose={onClose} title={t("scoresheet.modal.title")} subtitle={t("scoresheet.modal.subtitle")} icon={<Plus size={18} className="text-primary-600" />}>
+    <BaseModal isOpen onClose={onClose} title={t("modal.title")} subtitle={t("modal.subtitle")} icon={<Plus size={18} className="text-primary-600" />}>
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("scoresheet.modal.nameLabel")}</label>
-          <input className="input-field" placeholder={t("scoresheet.modal.namePlaceholder")} value={name}
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("modal.nameLabel")}</label>
+          <input className="input-field" placeholder={t("modal.namePlaceholder")} value={name}
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleCreate()} />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("scoresheet.modal.yearLabel")}</label>
-          <input className="input-field" placeholder={t("scoresheet.modal.yearPlaceholder")} value={year}
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("modal.yearLabel")}</label>
+          <input className="input-field" placeholder={t("modal.yearPlaceholder")} value={year}
             onChange={(e) => setYear(e.target.value)} />
         </div>
         <div className="flex gap-2 pt-2">
           <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={handleCreate} icon={<Plus size={14} />}>
-            {t("scoresheet.modal.create")}
+            {t("modal.create")}
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
             {t("common.cancel")}

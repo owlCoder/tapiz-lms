@@ -23,10 +23,10 @@ export function CalendarHeader({
   const { t } = useNamespace('calendar');
 
   const sessionLabel = loading
-    ? t("calendarShared.loading")
+    ? t("shared.loading")
     : sessionCount === 0
-      ? t("calendarShared.noSessions")
-      : `${sessionCount} ${sessionCount === 1 ? t("calendarShared.session") : t("calendarShared.sessions")}`;
+      ? t("shared.noSessions")
+      : `${sessionCount} ${sessionCount === 1 ? t("shared.session") : t("shared.sessions")}`;
 
   return (
     <div className="px-4 pt-4 pb-3 border-b border-gray-200">
@@ -41,7 +41,7 @@ export function CalendarHeader({
               onClick={onGoToday}
               className="text-xs font-medium text-primary-600 hover:text-primary-700 px-2 py-1 rounded-lg hover:bg-primary-50 transition-colors mr-1"
             >
-              {t("calendarShared.today")}
+              {t("shared.today")}
             </button>
           )}
           <button onClick={onPrev} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700">
@@ -71,11 +71,11 @@ export function CalendarHeader({
         <div className="flex items-center gap-4 mt-2">
           <span className="flex items-center gap-1.5 text-xs text-gray-500">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            {t("calendarShared.present")}
+            {t("shared.present")}
           </span>
           <span className="flex items-center gap-1.5 text-xs text-gray-500">
             <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-            {t("calendarShared.absent")}
+            {t("shared.absent")}
           </span>
         </div>
       )}

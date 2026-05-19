@@ -3,6 +3,7 @@ import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
 import { Alert } from "../../../../shared/components/icons";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 const AT_RISK_PAGE_SIZE = 6;
 
@@ -15,63 +16,46 @@ export function AtRiskCard({
   monthlyAvg: number | null;
   subjectOptions: { id: number; name: string; academicYear?: string }[];
 }) {
+  const { t } = useNamespace('dashboard');
   const [filterSubject, setFilterSubject] = useState<number | "all">("all");
   const [page, setPage] = useState(0);
 
   const filtered = useMemo(() => {
     if (filterSubject === "all") return students;
-
-    const selectedName = subjectOptions.find(
-      (x) => x.id === filterSubject,
-    )?.name;
-
+    const selectedName = subjectOptions.find((x) => x.id === filterSubject)?.name;
     if (!selectedName) return [];
-
     return students.filter((s) => s.subjectName === selectedName);
   }, [students, filterSubject, subjectOptions]);
 
   const totalPages = Math.ceil(filtered.length / AT_RISK_PAGE_SIZE);
+  const paginatedStudents = filtered.slice(page * AT_RISK_PAGE_SIZE, (page + 1) * AT_RISK_PAGE_SIZE);
 
-  const paginatedStudents = filtered.slice(
-    page * AT_RISK_PAGE_SIZE,
-    (page + 1) * AT_RISK_PAGE_SIZE,
-  );
-
-  // Reset page when filter changes – deferred to avoid lint error
   useEffect(() => {
     const timer = setTimeout(() => setPage(0), 0);
-
     return () => clearTimeout(timer);
   }, [filterSubject]);
 
   return (
-    <div
-      className="animate-fade-in-up flex flex-col border border-border bg-ink-200"
-      style={{ animationDelay: "160ms" }}
-    >
-      {/* Header */}
+    <div className="animate-fade-in-up flex flex-col border border-border bg-ink-200" style={{ animationDelay: "160ms" }}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-[18px] py-[14px]">
         <div className="flex items-center gap-[10px]">
           <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
             <Alert size={16} />
           </div>
-
           <div>
             <div className="font-display text-sm font-semibold text-txt-1">
-              Studenti u riziku
+              {t("atRiskCard.title")}
             </div>
-
             <div className="kicker mt-0.5 text-txt-3">
               {monthlyAvg !== null
-                ? `Prosek prisustva: ${monthlyAvg}%`
-                : "Mesecni podaci"}
+                ? t("atRiskCard.avgAttendance", { pct: monthlyAvg })
+                : t("atRiskCard.monthlyData")}
             </div>
           </div>
         </div>
-
         {students.length > 0 && (
           <span className="whitespace-nowrap bg-primary-300 px-[10px] py-[3px] font-mono text-[11px] font-semibold text-black">
-            {students.length} studenata
+            {students.length} {t("atRiskCard.students")}
           </span>
         )}
       </div>
@@ -80,17 +64,10 @@ export function AtRiskCard({
         {subjectOptions.length > 1 && (
           <select
             value={filterSubject}
-            onChange={(e) =>
-              setFilterSubject(
-                e.target.value === "all"
-                  ? "all"
-                  : Number(e.target.value),
-              )
-            }
+            onChange={(e) => setFilterSubject(e.target.value === "all" ? "all" : Number(e.target.value))}
             className="w-full px-2 py-1 font-mono text-[11px] sm:w-auto"
           >
-            <option value="all">Svi predmeti</option>
-
+            <option value="all">{t("atRiskCard.allSubjects")}</option>
             {subjectOptions.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}{s.academicYear ? ` ${s.academicYear}` : ""}
@@ -101,18 +78,12 @@ export function AtRiskCard({
 
         {filtered.length === 0 ? (
           <AllPresentState
-            message={
-              filterSubject !== "all"
-                ? "Nema studenata u riziku za ovaj predmet"
-                : "Nema studenata u riziku"
-            }
-            sub="Svi studenti su u okviru praga prisustva"
+            message={filterSubject !== "all" ? t("atRiskCard.emptyForSubject") : t("atRiskCard.empty")}
+            sub={t("atRiskCard.allInNorm")}
           />
         ) : (
           <>
-            <div
-              className="grid bg-border grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-            >
+            <div className="grid bg-border grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {paginatedStudents.map((s, i) => (
                 <div
                   key={`${s.studentId}-${s.subjectName}`}
@@ -122,32 +93,21 @@ export function AtRiskCard({
                   <div className="truncate text-xs font-semibold text-txt-1">
                     {s.firstName} {s.lastName}
                   </div>
-
-                  <div className="truncate font-mono text-[9px] text-txt-4">
-                    {s.subjectName}
-                  </div>
-
+                  <div className="truncate font-mono text-[9px] text-txt-4">{s.subjectName}</div>
                   <div className="mt-0.5 flex items-baseline justify-between">
                     <span className="font-mono text-[10px] text-txt-3">
                       {s.attended}/{s.totalSessions} term.
                     </span>
-
                     <span className="font-mono text-[13px] font-bold text-warn">
                       {Math.round(s.attendancePct)}%
                     </span>
                   </div>
-
                   <div className="font-mono text-[9px] text-primary-300">
-                    još{" "}
-                    {s.remainingAllowed < 0
-                      ? 0
-                      : s.remainingAllowed}{" "}
-                    dozvoljeno
+                    {t("atRiskCard.remaining", { count: s.remainingAllowed < 0 ? 0 : s.remainingAllowed })}
                   </div>
                 </div>
               ))}
             </div>
-
             {totalPages > 1 && (
               <div className="mt-auto border-t border-border pt-3">
                 <Pagination

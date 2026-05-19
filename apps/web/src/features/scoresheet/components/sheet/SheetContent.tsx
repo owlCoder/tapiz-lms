@@ -69,9 +69,9 @@ export function SheetContent({ sheet, visibleCols, savingCell, layout, columnAct
               }`}
             >
               {tab === "grid" ? (
-                <div className="flex"><Table className="mr-1" />{t("scoresheet.sheetTab")}</div>
+                <div className="flex"><Table className="mr-1" />{t("sheetTab")}</div>
               ) : (
-                <div className="flex"><BarChart className="mr-1" />{t("scoresheet.statsTab")}</div>
+                <div className="flex"><BarChart className="mr-1" />{t("statsTab")}</div>
               )}
             </button>
           ))}

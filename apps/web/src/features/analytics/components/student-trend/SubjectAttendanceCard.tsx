@@ -14,8 +14,8 @@ import type { Subject } from "../../../../shared/models/Subject";
 import type { Session } from "../../../../shared/models/Session";
 import { AttendanceDotGrid } from "./AttendanceDotGrid";
 import { AttendanceTrendChart } from "./AttendanceTrendChart";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
-// -- Type filter pill bar ------------------------------------------------------
 interface TypeTabsProps {
   available: SessionType[];
   active: SessionType | null;
@@ -23,19 +23,20 @@ interface TypeTabsProps {
 }
 
 function TypeTabs({ available, active, onChange }: TypeTabsProps) {
+  const { t } = useNamespace('analytics');
   if (available.length < 2) return null;
   return (
     <div className="flex flex-wrap gap-1 mb-4">
       <button onClick={() => onChange(null)}
         className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${active === null ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
-        SVE
+        {t("subjectAttendance.all")}
       </button>
-      {ALL_SESSION_TYPES.filter((t) => available.includes(t)).map((t) => {
-        const isActive = active === t;
+      {ALL_SESSION_TYPES.filter((tp) => available.includes(tp)).map((tp) => {
+        const isActive = active === tp;
         return (
-          <button key={t} onClick={() => onChange(isActive ? null : t)}
+          <button key={tp} onClick={() => onChange(isActive ? null : tp)}
             className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${isActive ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
-            {t.toUpperCase()}
+            {tp.toUpperCase()}
           </button>
         );
       })}
@@ -43,7 +44,6 @@ function TypeTabs({ available, active, onChange }: TypeTabsProps) {
   );
 }
 
-// -- Main card -----------------------------------------------------------------
 interface SubjectAttendanceCardProps {
   subject: Subject;
   stats: AttendanceStats;
@@ -53,6 +53,7 @@ interface SubjectAttendanceCardProps {
 }
 
 function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: SubjectAttendanceCardProps) {
+  const { t } = useNamespace('analytics');
   const indexNumber = String(student.indexNumber);
   const row = getStudentRow(stats, indexNumber);
   const matrixRow = getStudentMatrix(matrix, indexNumber);
@@ -61,7 +62,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
   const availableTypes = useMemo<SessionType[]>(() => {
     const set = new Set(sessions.map((s) => s.sessionType as SessionType));
-    return ALL_SESSION_TYPES.filter((t) => set.has(t));
+    return ALL_SESSION_TYPES.filter((tp) => set.has(tp));
   }, [sessions]);
 
   const filteredSessions = useMemo(
@@ -111,7 +112,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
         <div>
           <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
           <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
-          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> Student nije upisan ili nema podataka</div>
+          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> {t("subjectAttendance.noData")}</div>
         </div>
       </div>
     );
@@ -119,7 +120,6 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
   return (
     <div className="border border-border bg-ink-200 flex flex-col animate-fade-in-up">
-      {/* Header */}
       <div className="border-b border-border px-4.5 py-3.5 flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
@@ -127,7 +127,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           </div>
           <div className="min-w-0">
             <div className="font-display text-sm font-semibold text-txt-1 truncate">{subject.name}</div>
-            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} · Prag: {subject.absenceThreshold}</div>
+            <div className="kicker mt-0.5 text-txt-4">{subject.academicYear} · {t("subjectAttendance.threshold", { count: subject.absenceThreshold })}</div>
           </div>
         </div>
         <div className="text-right shrink-0">
@@ -138,21 +138,19 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
       </div>
 
       <div className="p-4 flex flex-col gap-3">
-        {/* Progress bar */}
         <div className="h-1 bg-ink-400 overflow-hidden">
           <div className={`h-full transition-all duration-500 ${atRisk ? "bg-warn" : "bg-signal-400"}`}
             style={{ width: `${pctVal}%` }} />
         </div>
 
-        {/* Risk badge */}
         <div>
           {atRisk ? (
             <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
-              <Alert size={10} /> U riziku: {overallAbsences} izostanaka (dozvoljeno {subject.absenceThreshold})
+              <Alert size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
-              <CheckCircle size={10} /> U normi: {overallAbsences} izostanaka
+              <CheckCircle size={10} /> {t("subjectAttendance.inNorm", { absences: overallAbsences })}
             </span>
           )}
         </div>
@@ -165,13 +163,13 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   );
 }
 
-// -- Data fetcher wrapper ------------------------------------------------------
 interface SubjectDataFetcherProps {
   subject: Subject;
   student: Student;
 }
 
 export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps) {
+  const { t } = useNamespace('analytics');
   const { data: stats, isLoading: statsLoading, isError: statsError } = useAttendanceStats(subject.id);
   const { data: matrix, isLoading: matrixLoading, isError: matrixError } = useAttendanceMatrix(subject.id);
   const { data: sessions = [] } = useSessions(subject.id);
@@ -194,7 +192,7 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
         <div>
           <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
           <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
-          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> Podaci nisu dostupni</div>
+          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> {t("subjectAttendance.noData")}</div>
         </div>
       </div>
     );

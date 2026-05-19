@@ -3,14 +3,16 @@ import { Line } from "react-chartjs-2";
 import { resolveTotalStudents } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "../../../../shared/components/icons"; // Make sure the import path matches your project
+import { Info } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function TrendChart({ stats }: { stats: AttendanceStats }) {
+  const { t } = useNamespace('analytics');
   const p700 = getPrimary(700);
   const p400 = getPrimary(400);
 
   const enrolled = resolveTotalStudents(stats.totalStudents);
-  const labels = stats.perSession.map((s) => `T${s.sessionNumber}`);
+  const labels = stats.perSession.map((s) => t("charts.trend.session", { number: s.sessionNumber }));
   const counts = stats.perSession.map((s) => parseInt(s.count));
 
   const runningAvg = counts.map((_, i) => {
@@ -25,7 +27,7 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
     labels,
     datasets: [
       {
-        label: "Prisutnih studenata",
+        label: t("charts.trend.dataset"),
         data: counts,
         borderColor: p700,
         backgroundColor: p700 + "22",
@@ -35,7 +37,7 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
         pointBackgroundColor: p700,
       },
       {
-        label: "Pokretni prosek",
+        label: t("charts.trend.movingAvg"),
         data: runningAvg,
         borderColor: p400,
         backgroundColor: "transparent",
@@ -46,23 +48,22 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
     ],
   };
 
-  // No data state
- if (stats.perSession.length === 0)
-  return (
-    <div className="flex flex-col items-center justify-center h-full text-center">
-      <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-        <Info size={18} className="text-gray-500" />
+  if (stats.perSession.length === 0)
+    return (
+      <div className="flex flex-col items-center justify-center h-full text-center">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
+          <Info size={18} className="text-gray-500" />
+        </div>
+        <p className="text-xs text-gray-400 mt-0.5">{t("charts.trend.noData")}</p>
       </div>
-      <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za prisustva</p>
-    </div>
-  );
+    );
 
   return (
     <Line
       data={data}
       options={{
         responsive: true,
-         maintainAspectRatio: false,
+        maintainAspectRatio: false,
         plugins: {
           legend: {
             position: "bottom",
@@ -78,11 +79,11 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
         scales: {
           y: {
             beginAtZero: true,
-            // cap at enrolled+1 only when we have a valid enrolled count
             max: enrolled > 0 ? enrolled + 1 : undefined,
             ticks: { stepSize: 1, color: getCssVar("--color-txt-3") },
             grid: { color: getCssVar("--color-border") },
             border: { color: getCssVar("--color-txt-3") },
+            title: { display: true, text: t("charts.trend.yAxis"), color: getCssVar("--color-txt-3") },
           },
           x: {
             grid: { color: getCssVar("--color-border") },

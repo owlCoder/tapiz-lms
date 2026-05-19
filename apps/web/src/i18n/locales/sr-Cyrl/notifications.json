@@ -23,6 +23,8 @@
     "successMessage": "Primljeno: {{count}} {{label}}",
     "cancel": "Odustani",
     "send": "Pošalji",
-    "close": "Zatvori"
+    "close": "Zatvori",
+    "studentLabel_one": "student",
+    "studentLabel_other": "studenata"
   }
 }

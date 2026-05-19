@@ -22,6 +22,35 @@
     "deactivate": "Deaktiviranje naloga",
     "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
   },
+  "profile": {
+    "title": "Izmena podataka naloga",
+    "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
+    "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",
+    "firstName": "Ime",
+    "firstNamePlaceholder": "Unesite ime",
+    "lastName": "Prezime",
+    "lastNamePlaceholder": "Unesite prezime",
+    "email": "Email",
+    "emailPlaceholder": "Unesite email",
+    "group": "Grupa (opciono)",
+    "groupPlaceholder": "npr. 1",
+    "save": "Sačuvaj izmene",
+    "errors": {
+      "nameRequired": "Ime i prezime su obavezni",
+      "groupRange": "Broj grupe mora biti između 1 i 100",
+      "updateError": "Greška pri ažuriranju podataka"
+    }
+  },
+  "deactivation": {
+    "title": "Deaktivacija naloga",
+    "description": "Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.",
+    "currentPassword": "Trenutna lozinka",
+    "confirm": "Deaktiviraj nalog",
+    "errors": {
+      "passwordRequired": "Unesite lozinku za potvrdu",
+      "deactivateError": "Greška pri deaktivaciji"
+    }
+  },
   "password": {
     "title": "Promena lozinke",
     "description": "Unesite trenutnu lozinku i izaberite novu.",

@@ -15,7 +15,7 @@ export function PricingSection() {
 
   const translatedPlans = PLANS.map((plan) => {
     const key = plan.type as "starter" | "pro" | "institution";
-    const pt = t(`landing.pricing.plans.${key}`, { returnObjects: true }) as {
+    const pt = t(`pricing.plans.${key}`, { returnObjects: true }) as {
       name: string; price: string; period?: string; badge?: string; description: string; features: string[]; cta: string;
     };
     return { ...plan, name: pt.name, price: pt.price, period: pt.period, badge: pt.badge, desc: pt.description, features: pt.features, cta: pt.cta };
@@ -30,16 +30,16 @@ export function PricingSection() {
             className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
             style={{ color: "#534AB7", background: "rgba(83,74,183,0.1)", border: "1px solid rgba(83,74,183,0.25)" }}
           >
-            {t("landing.pricing.badge")}
+            {t("pricing.badge")}
           </span>
           <h2
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            {t("landing.pricing.headline")}
+            {t("pricing.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
-            {t("landing.pricing.description")}
+            {t("pricing.description")}
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export function PricingSection() {
         </div>
 
         <p className="text-center text-xs mt-8" style={{ color: "var(--color-txt-4)" }}>
-          {t("landing.pricing.footer")}
+          {t("pricing.footer")}
         </p>
       </div>
     </section>

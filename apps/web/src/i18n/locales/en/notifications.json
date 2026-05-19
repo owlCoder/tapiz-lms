@@ -23,6 +23,8 @@
     "successMessage": "Received: {{count}} {{label}}",
     "cancel": "Cancel",
     "send": "Send",
-    "close": "Close"
+    "close": "Close",
+    "studentLabel_one": "student",
+    "studentLabel_other": "students"
   }
 }

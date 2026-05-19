@@ -206,38 +206,38 @@ export function Features() {
   const TABS = [
     {
       ...TAB_META[0],
-      label: t("landing.features.tabs.assistants"),
-      headline: t("landing.features.assistants.headline"),
-      sub: t("landing.features.assistants.description"),
+      label: t("features.tabs.assistants"),
+      headline: t("features.assistants.headline"),
+      sub: t("features.assistants.description"),
       features: [
-        { label: t("landing.navbar.features.qrAttendance"), title: t("features.assistants.qr.title", "Scanning in 2 seconds"), body: t("features.assistants.qr.body", "Rolling QR code that refreshes every 30s."), accent: "#378ADD" },
-        { label: t("landing.navbar.features.scoresheets"), title: t("features.assistants.scores.title", "Direct entry, auto-scoring"), body: t("features.assistants.scores.body", "Auto sum, threshold and CSV/PDF export."), accent: "#BA7517" },
-        { label: t("landing.navbar.features.analytics"), title: t("features.assistants.analytics.title", "Real-time trends"), body: t("features.assistants.analytics.body", "Dashboard per subject, group and student."), accent: "#1D9E75" },
-        { label: t("landing.navbar.features.qrAttendance", "CALENDAR"), title: t("features.assistants.calendar.title", "Session overview"), body: t("features.assistants.calendar.body", "Plan sessions, students always know the next one."), accent: "#534AB7" },
+        { label: t("navbar.features.qrAttendance"), title: t("features.assistants.qr.title", "Scanning in 2 seconds"), body: t("features.assistants.qr.body", "Rolling QR code that refreshes every 30s."), accent: "#378ADD" },
+        { label: t("navbar.features.scoresheets"), title: t("features.assistants.scores.title", "Direct entry, auto-scoring"), body: t("features.assistants.scores.body", "Auto sum, threshold and CSV/PDF export."), accent: "#BA7517" },
+        { label: t("navbar.features.analytics"), title: t("features.assistants.analytics.title", "Real-time trends"), body: t("features.assistants.analytics.body", "Dashboard per subject, group and student."), accent: "#1D9E75" },
+        { label: t("navbar.features.qrAttendance", "CALENDAR"), title: t("features.assistants.calendar.title", "Session overview"), body: t("features.assistants.calendar.body", "Plan sessions, students always know the next one."), accent: "#534AB7" },
       ],
     },
     {
       ...TAB_META[1],
-      label: t("landing.features.tabs.students"),
-      headline: t("landing.features.students.headline"),
-      sub: t("landing.features.students.description"),
+      label: t("features.tabs.students"),
+      headline: t("features.students.headline"),
+      sub: t("features.students.description"),
       features: [
-        { label: t("landing.navbar.features.qrAttendance"), title: t("features.students.qr.title", "Attendance in 2 seconds"), body: t("features.students.qr.body", "Open Tapiz, point camera — confirmed instantly."), accent: "#378ADD" },
-        { label: t("landing.navbar.features.scoresheets"), title: t("features.students.results.title", "Scores and attendance live"), body: t("features.students.results.body", "See results as soon as entered."), accent: "#1D9E75" },
-        { label: t("landing.navbar.features.analytics", "CALENDAR"), title: t("features.students.calendar.title", "Session schedule"), body: t("features.students.calendar.body", "All upcoming sessions in one place."), accent: "#534AB7" },
-        { label: t("landing.navbar.features.analytics", "NOTIFICATIONS"), title: t("features.students.notif.title", "Session notifications"), body: t("features.students.notif.body", "Alerts about new sessions and scores."), accent: "#D4537E" },
+        { label: t("navbar.features.qrAttendance"), title: t("features.students.qr.title", "Attendance in 2 seconds"), body: t("features.students.qr.body", "Open Tapiz, point camera — confirmed instantly."), accent: "#378ADD" },
+        { label: t("navbar.features.scoresheets"), title: t("features.students.results.title", "Scores and attendance live"), body: t("features.students.results.body", "See results as soon as entered."), accent: "#1D9E75" },
+        { label: t("navbar.features.analytics", "CALENDAR"), title: t("features.students.calendar.title", "Session schedule"), body: t("features.students.calendar.body", "All upcoming sessions in one place."), accent: "#534AB7" },
+        { label: t("navbar.features.analytics", "NOTIFICATIONS"), title: t("features.students.notif.title", "Session notifications"), body: t("features.students.notif.body", "Alerts about new sessions and scores."), accent: "#D4537E" },
       ],
     },
     {
       ...TAB_META[2],
-      label: t("landing.features.tabs.security"),
-      headline: t("landing.features.security.headline"),
-      sub: t("landing.features.security.description"),
+      label: t("features.tabs.security"),
+      headline: t("features.security.headline"),
+      sub: t("features.security.description"),
       features: [
         { label: "2FA", title: t("features.security.twofa.title", "Two-factor authentication"), body: t("features.security.twofa.body", "TOTP via Google Authenticator."), accent: "#534AB7" },
         { label: "ROLLING QR", title: t("features.security.qr.title", "QR that can't be misused"), body: t("features.security.qr.body", "30s refresh, bound to student and session."), accent: "#378ADD" },
         { label: "AUDIT LOG", title: t("features.security.audit.title", "Action transparency"), body: t("features.security.audit.body", "Who, when and what changed — always visible."), accent: "#1D9E75" },
-        { label: t("landing.navbar.features.security", "PRIVACY"), title: t("features.security.privacy.title", "Roles and permissions"), body: t("features.security.privacy.body", "Strict separation — assistants see only their students."), accent: "#D4537E" },
+        { label: t("navbar.features.security", "PRIVACY"), title: t("features.security.privacy.title", "Roles and permissions"), body: t("features.security.privacy.body", "Strict separation — assistants see only their students."), accent: "#D4537E" },
       ],
     },
   ];
@@ -250,12 +250,12 @@ export function Features() {
 
         {/* Header */}
         <div className="mb-14">
-          <div className="kicker text-primary-300 mb-3">{t("landing.features.kicker")}</div>
+          <div className="kicker text-primary-300 mb-3">{t("features.kicker")}</div>
           <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-bold tracking-[-0.03em] leading-tight text-txt-1 max-w-lg">
-            {t("landing.features.headline")}
+            {t("features.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-md" style={{ color: "var(--color-txt-3)" }}>
-            {t("landing.features.description")}
+            {t("features.description")}
           </p>
         </div>
 

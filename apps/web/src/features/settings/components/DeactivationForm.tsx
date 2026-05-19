@@ -4,6 +4,7 @@ import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { ErrBanner } from "./shared/ErrBanner";
 import { X, Alert, Ban } from "../../../shared/components/icons";
+import { useNamespace } from "../../../i18n/useNamespace";
 
 interface DeactivationFormProps {
   onBack: () => void;
@@ -11,6 +12,7 @@ interface DeactivationFormProps {
 }
 
 export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps) {
+  const { t } = useNamespace('settings');
   const [deactPw, setDeactPw] = useState("");
   const [deactErr, setDeactErr] = useState<string | null>(null);
   const [deactLoading, setDeactLoading] = useState(false);
@@ -22,7 +24,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
   const handleDeactivate = async () => {
     if (!deactPw) {
-      setDeactErr("Unesite lozinku za potvrdu");
+      setDeactErr(t("deactivation.errors.passwordRequired"));
       return;
     }
     setDeactLoading(true);
@@ -38,7 +40,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       window.location.href = "/login";
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setDeactErr(ax.response?.data?.message ?? "Greška pri deaktivaciji");
+      setDeactErr(ax.response?.data?.message ?? t("deactivation.errors.deactivateError"));
     } finally {
       setDeactLoading(false);
     }
@@ -56,10 +58,10 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
         </div>
         <div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-warn)", marginBottom: 2 }}>
-            Deaktivacija naloga
+            {t("deactivation.title")}
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-            Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.
+            {t("deactivation.description")}
           </div>
         </div>
       </div>
@@ -67,7 +69,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       <div className="space-y-3">
         <div>
           <label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>
-            Trenutna lozinka
+            {t("deactivation.currentPassword")}
           </label>
           <input
             ref={inputRef}
@@ -86,10 +88,10 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>
-            Odustani
+            {t("common.cancel")}
           </Button>
           <Button variant="danger" fullWidth loading={deactLoading} icon={<Alert size={14} />} onClick={handleDeactivate}>
-            Deaktiviraj nalog
+            {t("deactivation.confirm")}
           </Button>
         </div>
       </div>

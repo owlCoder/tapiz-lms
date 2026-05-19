@@ -153,10 +153,10 @@ export function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const PRODUCT_ITEMS = [
-    { icon: PRODUCT_ICONS[0], label: t("landing.navbar.features.qrAttendance"), desc: t("landing.navbar.features.qrAttendanceDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[1], label: t("landing.navbar.features.scoresheets"), desc: t("landing.navbar.features.scoresheetsDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[2], label: t("landing.navbar.features.analytics"), desc: t("landing.navbar.features.analyticsDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[3], label: t("landing.navbar.features.security"), desc: t("landing.navbar.features.securityDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[0], label: t("navbar.features.qrAttendance"), desc: t("navbar.features.qrAttendanceDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[1], label: t("navbar.features.scoresheets"), desc: t("navbar.features.scoresheetsDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[2], label: t("navbar.features.analytics"), desc: t("navbar.features.analyticsDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[3], label: t("navbar.features.security"), desc: t("navbar.features.securityDesc"), href: "#features" },
   ];
 
   useEffect(() => {
@@ -212,7 +212,7 @@ export function Navbar() {
                 className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150"
                 style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
               >
-                {t("landing.navbar.product")} <ChevronIcon open={productOpen} />
+                {t("navbar.product")} <ChevronIcon open={productOpen} />
               </button>
 
               <div
@@ -254,15 +254,15 @@ export function Navbar() {
                     <span className="flex items-center gap-1.5 text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>
                       <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />{t("common.beta")}
                     </span>
-                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>{t("landing.navbar.viewPlans")}</a>
+                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>{t("navbar.viewPlans")}</a>
                   </div>
                 </div>
               </div>
             </div>
 
             {[
-              { label: t("landing.navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
-              { label: t("landing.navbar.faq"), href: "#faq", icon: <FaqIcon /> },
+              { label: t("navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
+              { label: t("navbar.faq"), href: "#faq", icon: <FaqIcon /> },
             ].map((item) => (
               <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
                 <span className="opacity-60">{item.icon}</span>
@@ -290,15 +290,15 @@ export function Navbar() {
                   onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border-hi)"; el.style.color = "var(--color-txt-1)"; }}
                   onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border)"; el.style.color = "var(--color-txt-3)"; }}
                 >
-                  {t("landing.navbar.login")}
+                  {t("navbar.login")}
                 </Link>
-                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">{t("landing.navbar.register")}</Link>
+                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">{t("navbar.register")}</Link>
               </>
             )}
 
             {!isLoading && isAuthenticated && (
               <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
-                {t("landing.navbar.dashboard")}
+                {t("navbar.dashboard")}
               </Link>
             )}
 
@@ -307,7 +307,7 @@ export function Navbar() {
               className="md:hidden p-2 transition-colors"
               style={{ color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label={t("landing.navbar.menu")}
+              aria-label={t("navbar.menu")}
             >
               <span
                 style={{
@@ -350,7 +350,7 @@ export function Navbar() {
         }}
       >
         <div className="px-4 py-4 flex flex-col gap-1">
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("landing.navbar.sections.product")}</div>
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("navbar.sections.product")}</div>
           {PRODUCT_ITEMS.map((item) => (
             <a
               key={item.label}
@@ -367,10 +367,10 @@ export function Navbar() {
           ))}
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("landing.navbar.sections.navigation")}</div>
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("navbar.sections.navigation")}</div>
           {[
-            { label: t("landing.navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
-            { label: t("landing.navbar.faq"), href: "#faq", icon: <FaqIcon /> },
+            { label: t("navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
+            { label: t("navbar.faq"), href: "#faq", icon: <FaqIcon /> },
           ].map((item) => (
             <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
               className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
@@ -397,17 +397,17 @@ export function Navbar() {
             <div className="flex flex-col gap-2 pt-1 pb-2">
               <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-2.5 text-sm font-medium transition-colors"
                 style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border)" }}>
-                {t("landing.navbar.login")}
+                {t("navbar.login")}
               </Link>
               <Link to="/register" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5">
-                {t("landing.navbar.register")}
+                {t("navbar.register")}
               </Link>
             </div>
           )}
 
           {!isLoading && isAuthenticated && (
             <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1 mb-2">
-              {t("landing.navbar.dashboard")}
+              {t("navbar.dashboard")}
             </Link>
           )}
         </div>

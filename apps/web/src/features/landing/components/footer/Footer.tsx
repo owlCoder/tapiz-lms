@@ -18,7 +18,7 @@ function LegalDialog({ title, onClose, children }: { title: string; onClose: () 
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div>
-            <div className="text-[10px] font-mono font-bold tracking-widest mb-0.5" style={{ color: "var(--color-primary-300)" }}>{t("landing.footer.legalPrefix")}</div>
+            <div className="text-[10px] font-mono font-bold tracking-widest mb-0.5" style={{ color: "var(--color-primary-300)" }}>{t("footer.legalPrefix")}</div>
             <h2 className="font-display font-bold text-lg text-txt-1">{title}</h2>
           </div>
           <button onClick={onClose} className="p-2 transition-colors" style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer" }}
@@ -43,10 +43,10 @@ function LegalDialog({ title, onClose, children }: { title: string; onClose: () 
 
 function PrivacyPolicy({ onClose }: { onClose: () => void }) {
   const { t } = useNamespace('landing');
-  const sections = t("landing.footer.privacySections", { returnObjects: true }) as Array<{ title: string; text: string }>;
+  const sections = t("footer.privacySections", { returnObjects: true }) as Array<{ title: string; text: string }>;
   return (
-    <LegalDialog title={t("landing.footer.privacyTitle")} onClose={onClose}>
-      <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("landing.footer.lastUpdated")}</p>
+    <LegalDialog title={t("footer.privacyTitle")} onClose={onClose}>
+      <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("footer.lastUpdated")}</p>
       {sections.map((s, i) => (
         <React.Fragment key={i}>
           <h3 className="font-bold text-txt-1">{s.title}</h3>
@@ -59,10 +59,10 @@ function PrivacyPolicy({ onClose }: { onClose: () => void }) {
 
 function TermsOfService({ onClose }: { onClose: () => void }) {
   const { t } = useNamespace('landing');
-  const sections = t("landing.footer.termsSections", { returnObjects: true }) as Array<{ title: string; text: string }>;
+  const sections = t("footer.termsSections", { returnObjects: true }) as Array<{ title: string; text: string }>;
   return (
-    <LegalDialog title={t("landing.footer.termsTitle")} onClose={onClose}>
-      <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("landing.footer.lastUpdated")}</p>
+    <LegalDialog title={t("footer.termsTitle")} onClose={onClose}>
+      <p className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("footer.lastUpdated")}</p>
       {sections.map((s, i) => (
         <React.Fragment key={i}>
           <h3 className="font-bold text-txt-1">{s.title}</h3>
@@ -90,26 +90,26 @@ export function Footer() {
 
   const NAV = [
     {
-      heading: t("landing.footer.columns.product"),
+      heading: t("footer.columns.product"),
       links: [
-        { label: t("landing.footer.links.features"), href: "#features", icon: <FooterIcon d={<><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><polyline points="14,16 16,18 20,13" stroke="currentColor" strokeWidth="1.8"/></> } /> },
-        { label: t("landing.footer.links.pricing"), href: "#pricing", icon: <FooterIcon d={<><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="M2 10h20" stroke="currentColor" strokeWidth="1.8"/></>} /> },
-        { label: t("landing.footer.links.faq"), href: "#faq", icon: <FooterIcon d={<><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none"/></>} /> },
+        { label: t("footer.links.features"), href: "#features", icon: <FooterIcon d={<><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/><polyline points="14,16 16,18 20,13" stroke="currentColor" strokeWidth="1.8"/></> } /> },
+        { label: t("footer.links.pricing"), href: "#pricing", icon: <FooterIcon d={<><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="M2 10h20" stroke="currentColor" strokeWidth="1.8"/></>} /> },
+        { label: t("footer.links.faq"), href: "#faq", icon: <FooterIcon d={<><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none"/></>} /> },
       ],
     },
     {
-      heading: t("landing.footer.columns.access"),
+      heading: t("footer.columns.access"),
       links: [
-        { label: t("landing.footer.links.login"), to: "/login", icon: <FooterIcon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" /> },
-        { label: t("landing.footer.links.register"), to: "/register", icon: <FooterIcon d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6" /> },
-        { label: t("landing.footer.links.forgotPassword"), to: "/forgot-password", icon: <FooterIcon d="M15 7h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3M7 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3M10 10h4M10 14h4" /> },
+        { label: t("footer.links.login"), to: "/login", icon: <FooterIcon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" /> },
+        { label: t("footer.links.register"), to: "/register", icon: <FooterIcon d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6" /> },
+        { label: t("footer.links.forgotPassword"), to: "/forgot-password", icon: <FooterIcon d="M15 7h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3M7 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3M10 10h4M10 14h4" /> },
       ],
     },
     {
-      heading: t("landing.footer.columns.system"),
+      heading: t("footer.columns.system"),
       links: [
-        { label: t("landing.footer.links.statusPage"), to: "/status", icon: <FooterIcon d={<><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="currentColor" strokeWidth="1.8"/></>} /> },
-        { label: t("landing.footer.links.changelog"), to: "/changelog", icon: <FooterIcon d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /> },
+        { label: t("footer.links.statusPage"), to: "/status", icon: <FooterIcon d={<><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="currentColor" strokeWidth="1.8"/></>} /> },
+        { label: t("footer.links.changelog"), to: "/changelog", icon: <FooterIcon d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /> },
       ],
     },
   ];
@@ -129,12 +129,12 @@ export function Footer() {
               <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
             </div>
             <p className="text-xs leading-relaxed" style={{ color: "var(--color-txt-4)", fontFamily: "var(--font-mono)" }}>
-              {t("landing.footer.tagline")}
+              {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 mt-5">
               <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />
               <Link to="/status" className="text-[10px] font-mono tracking-widest transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-4)" }}>
-                {t("landing.footer.status")}
+                {t("footer.status")}
               </Link>
             </div>
           </div>
@@ -178,12 +178,12 @@ export function Footer() {
               <button onClick={() => setShowPrivacy(true)}
                 className="text-[11px] transition-colors hover:text-primary-300"
                 style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer" }}>
-                {t("landing.footer.privacy")}
+                {t("footer.privacy")}
               </button>
               <button onClick={() => setShowTerms(true)}
                 className="text-[11px] transition-colors hover:text-primary-300"
                 style={{ color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer" }}>
-                {t("landing.footer.terms")}
+                {t("footer.terms")}
               </button>
               <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>{t("common.encrypted")}</span>
             </div>

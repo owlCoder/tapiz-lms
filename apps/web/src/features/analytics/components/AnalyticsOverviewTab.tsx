@@ -5,6 +5,7 @@ import { CumulativeAttendanceChart } from "./charts/CumulativeAttendanceChart";
 import { AbsenceSpikesChart } from "./charts/AbsenceSpikesChart";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { Alert, Compare, Grid, History } from "../../../shared/components/icons";
+import { useNamespace } from "../../../i18n/useNamespace";
 
 interface Props {
   stats: AttendanceStats;
@@ -13,8 +14,8 @@ interface Props {
 }
 
 export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props) {
-  // Fixed height for all chart containers (adjust as needed)
-  const chartHeight = "h-80"; // 320px
+  const { t } = useNamespace('analytics');
+  const chartHeight = "h-80";
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }} className="space-y-5">
@@ -25,8 +26,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Compare size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">Trend prisustva po terminu</h3>
-              <p className="text-xs text-primary-600 mt-0.5">Trend ukupnog broja evidentiranih prisustva po terminima</p>
+              <h3 className="text-base font-semibold text-gray-900">{t("charts.trend.title")}</h3>
+              <p className="text-xs text-primary-600 mt-0.5">{t("charts.trend.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -39,8 +40,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Grid size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">Distribucija prisustva studenata</h3>
-              <p className="text-xs text-primary-600 mt-0.5">Broj studenata po procentu prisustva u normi ={absenceThreshold} izostanaka</p>
+              <h3 className="text-base font-semibold text-gray-900">{t("charts.distribution.title")}</h3>
+              <p className="text-xs text-primary-600 mt-0.5">{t("charts.distribution.subtitle", { threshold: absenceThreshold })}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -55,8 +56,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <History size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">Kumulativni napredak prisustva</h3>
-              <p className="text-xs text-primary-600 mt-0.5">Ukupno evidentiranih prisustava kroz termine</p>
+              <h3 className="text-base font-semibold text-gray-900">{t("charts.cumulative.title")}</h3>
+              <p className="text-xs text-primary-600 mt-0.5">{t("charts.cumulative.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -69,10 +70,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Alert size={18} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">Neuobicajeni trend odsustva</h3>
-              <p className="text-xs text-primary-600 mt-0.5">
-                Termini sa neuobicajeno visokim odsustvom (crveni stubici &gt; 20%)
-              </p>
+              <h3 className="text-base font-semibold text-gray-900">{t("charts.absenceSpikes.title")}</h3>
+              <p className="text-xs text-primary-600 mt-0.5">{t("charts.absenceSpikes.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>

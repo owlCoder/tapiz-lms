@@ -181,27 +181,27 @@ export function BentoSection() {
 
   const CARDS = [
     {
-      title: t("landing.bento.attendance.title"),
+      title: t("bento.attendance.title"),
       accent: "#378ADD",
-      sub: t("landing.bento.attendance.description"),
+      sub: t("bento.attendance.description"),
       content: <CardQR inView={inView} />,
     },
     {
-      title: t("landing.bento.scores.title"),
+      title: t("bento.scores.title"),
       accent: "#BA7517",
-      sub: t("landing.bento.scores.description"),
+      sub: t("bento.scores.description"),
       content: <CardBodovi inView={inView} />,
     },
     {
-      title: t("landing.bento.qrSecurity.title"),
+      title: t("bento.qrSecurity.title"),
       accent: "#534AB7",
-      sub: t("landing.bento.qrSecurity.description"),
+      sub: t("bento.qrSecurity.description"),
       content: <CardQRVisual inView={inView} />,
     },
     {
-      title: t("landing.bento.analytics.title"),
+      title: t("bento.analytics.title"),
       accent: "#1D9E75",
-      sub: t("landing.bento.analytics.description"),
+      sub: t("bento.analytics.description"),
       content: <CardAnalitika inView={inView} />,
     },
   ];
@@ -213,14 +213,14 @@ export function BentoSection() {
         {/* Header — unkey left-aligned style */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 items-end">
           <div>
-            <div className="kicker text-primary-300 mb-4">{t("landing.bento.kicker")}</div>
+            <div className="kicker text-primary-300 mb-4">{t("bento.kicker")}</div>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold tracking-[-0.04em] leading-[1.02] text-txt-1">
-              <span className="shimmer-text">{t("landing.bento.headline")}</span>
+              <span className="shimmer-text">{t("bento.headline")}</span>
             </h2>
           </div>
           <div>
             <p className="text-base leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
-              {t("landing.bento.description")}
+              {t("bento.description")}
             </p>
           </div>
         </div>

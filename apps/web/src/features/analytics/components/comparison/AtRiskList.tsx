@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -12,6 +13,7 @@ export interface AtRiskListProps {
 }
 
 export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
+  const { t } = useNamespace('analytics');
   const [page, setPage] = useState(1);
 
   const allAtRisk = stats.perStudent
@@ -22,13 +24,12 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
   const paginatedStudents = allAtRisk.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
 
-  // Dynamic colors based on theme (using Tailwind classes)
   const borderColorClass = colorTheme === "primary" ? "border-primary-200" : "border-amber-200";
   const bgColorClass = colorTheme === "primary" ? "bg-primary-50/5" : "bg-amber-50/5";
   const textColorClass = colorTheme === "primary" ? "text-primary-600" : "text-amber-600";
 
   if (totalItems === 0) {
-    return <AllPresentState message="Svi studenti su u normi" sub="Nijedan student nije prekoracio prag izostanaka" />;
+    return <AllPresentState message={t("atRisk.allOk")} sub={t("atRisk.allOkSub")} />;
   }
 
   return (
@@ -55,12 +56,12 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
               </p>
               <div className="flex justify-between items-baseline">
                 <span className="text-[11px] text-gray-600">
-                  {student.count}/{stats.totalSessions} term.
+                  {student.count}/{stats.totalSessions} {t("atRisk.absShort")}
                 </span>
                 <span className="text-sm font-bold text-red-600">{attendancePct}%</span>
               </div>
               <p className={`text-[9px] ${textColorClass}`}>
-                još {remainingAllowed < 0 ? 0 : remainingAllowed} dozvoljeno
+                {t("atRisk.remaining", { count: remainingAllowed < 0 ? 0 : remainingAllowed })}
               </p>
             </div>
           );

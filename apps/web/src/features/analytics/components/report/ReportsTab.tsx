@@ -7,10 +7,12 @@ import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "../../../../services/reportService";
 import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "../../../../shared/components/icons";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 type Period = "weekly" | "monthly";
 
 export function ReportsTab() {
+  const { t } = useNamespace('analytics');
   const [period, setPeriod] = useState<Period>("weekly");
   const [reports, setReports] = useState<SubjectReport[]>([]);
   const [loading, setLoading] = useState(false);
@@ -51,7 +53,6 @@ export function ReportsTab() {
     });
   };
 
-  // Collect all session types that appear across all reports
   const availableSessionTypes = useMemo(() => {
     const types = new Set<SessionType>();
     reports.forEach((r) =>
@@ -62,16 +63,13 @@ export function ReportsTab() {
     return types;
   }, [reports]);
 
-  // Filter reports and their sessionAttendance by the selected session type
   const filteredReports = useMemo(() => {
     if (!sessionTypeFilter) return reports;
     return reports
       .map((r) => ({
         ...r,
-        sessionAttendance: r.sessionAttendance.filter(
-          (s) => s.sessionType === sessionTypeFilter
-        ),
-        lowestSessions: r.lowestSessions, // keep as-is; filtered display handled in card
+        sessionAttendance: r.sessionAttendance.filter((s) => s.sessionType === sessionTypeFilter),
+        lowestSessions: r.lowestSessions,
       }))
       .filter((r) => r.sessionAttendance.length > 0);
   }, [reports, sessionTypeFilter]);
@@ -82,11 +80,11 @@ export function ReportsTab() {
     return (
       <div className="card text-center py-16 text-gray-400">
         <FileText size={44} className="mx-auto mb-3 opacity-30" />
-        <p className="font-medium">Kliknite "Generisanje izveštaja" da vidite analizu</p>
-        <p className="text-sm mt-1">Nedeljni — poslednjih 7 dana · Mesecni — poslednjih 30 dana</p>
+        <p className="font-medium">{t("reports.hint")}</p>
+        <p className="text-sm mt-1">{t("reports.hintSub")}</p>
         <div className="mt-6">
           <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
-            Generisanje izveštaja
+            {t("reports.generate")}
           </Button>
         </div>
       </div>
@@ -122,45 +120,37 @@ export function ReportsTab() {
             <button
               key={p}
               onClick={() => handlePeriodChange(p)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
-                }`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
             >
               {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
-              {p === "weekly" ? "Nedeljni" : "Mesecni"}
+              {p === "weekly" ? t("reports.weekly") : t("reports.monthly")}
             </button>
           ))}
         </div>
         <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? "Učitavanje..." : "Osvežavanje izveštaja"}
+          {loading ? t("reports.loading") : t("reports.refresh")}
         </Button>
       </div>
 
-      {/* Session type filter – only shown when there are multiple types */}
       {availableSessionTypes.size > 1 && (
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="text-xs text-gray-400 font-medium shrink-0">Tip termina:</span>
+          <span className="text-xs text-gray-400 font-medium shrink-0">{t("reports.sessionType")}</span>
           <button
             onClick={() => setSessionTypeFilter(null)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              sessionTypeFilter === null
-                ? "bg-gray-900 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-            }`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${sessionTypeFilter === null ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
           >
-            Svi vidovi
+            {t("reports.allTypes")}
           </button>
-          {ALL_SESSION_TYPES.filter((t) => availableSessionTypes.has(t)).map((t) => {
-            const isActive = sessionTypeFilter === t;
+          {ALL_SESSION_TYPES.filter((tt) => availableSessionTypes.has(tt)).map((tt) => {
+            const isActive = sessionTypeFilter === tt;
             const cls = isActive
-              ? TYPE_ACTIVE_COLORS[t] ?? "bg-gray-200 text-gray-800 ring-1 ring-gray-400"
-              : (TYPE_COLORS[t] ?? "bg-gray-100 text-gray-600") + " opacity-70 hover:opacity-100";
+              ? TYPE_ACTIVE_COLORS[tt] ?? "bg-gray-200 text-gray-800 ring-1 ring-gray-400"
+              : (TYPE_COLORS[tt] ?? "bg-gray-100 text-gray-600") + " opacity-70 hover:opacity-100";
             return (
-              <button
-                key={t}
-                onClick={() => setSessionTypeFilter(isActive ? null : t)}
+              <button key={tt} onClick={() => setSessionTypeFilter(isActive ? null : tt)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${cls}`}
               >
-                {t}
+                {tt}
               </button>
             );
           })}
@@ -168,13 +158,13 @@ export function ReportsTab() {
       )}
 
       {totalAtRisk > 0 && (
-        <div className="flex items-start gap-3 px-4 py-3.5 bg-primary-100 border border-primary-700  rounded-2xl">
+        <div className="flex items-start gap-3 px-4 py-3.5 bg-primary-100 border border-primary-700 rounded-2xl">
           <Alert size={18} className="shrink-0 mt-0.5 text-primary-600" />
           <div>
             <p className="text-sm font-semibold text-primary-800">
-              {totalAtRisk} {totalAtRisk === 1 ? "student je" : "studenata je"} na ivici praga ili prekoracilo dozvoljeni broj izostanaka!
+              {t("reports.atRiskAlert", { count: totalAtRisk })}
             </p>
-            <p className="text-xs text-primary-600 mt-0.5">Predmeti sa rizicnim studentima su automatski prikazani ispod.</p>
+            <p className="text-xs text-primary-600 mt-0.5">{t("reports.atRiskSub")}</p>
           </div>
         </div>
       )}
@@ -183,8 +173,8 @@ export function ReportsTab() {
         <div className="card text-center py-12 text-gray-400">
           <p>
             {sessionTypeFilter
-              ? `Nema podataka za tip termina „${sessionTypeFilter}".`
-              : "Nemate predmeta za ovaj period."}
+              ? t("reports.emptyType", { type: sessionTypeFilter })
+              : t("reports.emptyPeriod")}
           </p>
         </div>
       ) : (
@@ -192,7 +182,7 @@ export function ReportsTab() {
           <div className="flex items-center justify-between">
             {sessionTypeFilter && (
               <span className="text-xs text-gray-400">
-                {filteredReports.length} {filteredReports.length === 1 ? "predmet" : "predmeta"} za „{sessionTypeFilter}"
+                {t("reports.countType", { count: filteredReports.length, type: sessionTypeFilter })}
               </span>
             )}
             <button
@@ -201,7 +191,7 @@ export function ReportsTab() {
               }
               className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors ml-auto"
             >
-              {expandedIds.size === filteredReports.length ? "Skupi sve" : "Proširi sve"}
+              {expandedIds.size === filteredReports.length ? t("reports.collapseAll") : t("reports.expandAll")}
             </button>
           </div>
           {filteredReports.map((r) => (

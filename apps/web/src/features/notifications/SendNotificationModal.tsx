@@ -5,6 +5,7 @@ import { useSubjectStudents, useMySubjects } from "../subjects/hooks/useSubjectQ
 import { notificationService } from "../../services/notificationService";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Bell, X, Check, Search, CheckCircle } from "../../shared/components/icons";
+import { useNamespace } from "../../i18n/useNamespace";
 
 interface Props {
   subjectId?: number;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function SendNotificationModal({ subjectId: initialSubjectId, subjectName: initialSubjectName, onClose }: Props) {
+  const { t } = useNamespace('notifications');
   const { data: mySubjects = [] } = useMySubjects();
   const activeSubjects = mySubjects.filter(s => s.isActive !== false);
 
@@ -71,25 +73,16 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
         }}
         onClick={e => e.stopPropagation()}
       >
-        {/* ── Header ── */}
-        <div
-          className="flex items-center justify-between px-6 py-4 shrink-0"
-          style={{ borderBottom: "1px solid var(--color-border)" }}
-        >
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div className="flex items-center gap-3">
-            <div
-              className="flex items-center justify-center w-9 h-9 shrink-0"
-              style={{
-                background: "rgba(94,231,255,0.08)",
-                border: "1px solid rgba(94,231,255,0.15)",
-                color: "var(--color-primary-300)",
-              }}
-            >
+            <div className="flex items-center justify-center w-9 h-9 shrink-0"
+              style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)", color: "var(--color-primary-300)" }}>
               <Bell size={16} />
             </div>
             <div>
               <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-                Slanje obaveštenja
+                {t("modal.title")}
               </p>
               {resolvedSubjectName && (
                 <p className="text-[11px] mt-0.5 font-mono" style={{ color: "var(--color-txt-4)" }}>
@@ -98,43 +91,32 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
               )}
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="flex items-center justify-center w-7 h-7 transition-colors"
-            style={{ color: "var(--color-txt-4)" }}
-          >
+          <button onClick={onClose} className="flex items-center justify-center w-7 h-7 transition-colors" style={{ color: "var(--color-txt-4)" }}>
             <X size={15} />
           </button>
         </div>
 
-        {/* ── Body ── */}
+        {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
-
-          {/* Success state */}
           {sent !== null ? (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               <CheckCircle size={36} style={{ color: "var(--color-good)" }} />
               <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-                Obaveštenje poslato
+                {t("modal.successTitle")}
               </p>
               <p className="text-xs" style={{ color: "var(--color-txt-3)" }}>
-                Primljeno:{" "}
-                <span className="font-mono font-bold" style={{ color: "var(--color-good)" }}>
-                  {sent}
-                </span>{" "}
-                {sent === 1 ? "student" : "studenata"}
+                {t("modal.successMessage", { count: sent, label: t("modal.studentLabel", { count: sent }) })}
               </p>
             </div>
           ) : (
             <>
-              {/* Subject picker — only when not pre-selected */}
               {!initialSubjectId && (
                 <div className="flex flex-col gap-2">
                   <p className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--color-txt-4)" }}>
-                    Predmet
+                    {t("modal.subjectLabel")}
                   </p>
                   {activeSubjects.length === 0 ? (
-                    <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema aktivnih predmeta.</p>
+                    <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("modal.noSubjects")}</p>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {activeSubjects.map(s => {
@@ -152,10 +134,7 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                             }}
                           >
                             <span className="text-xs">{s.name}</span>
-                            <span
-                              className="text-[10px] font-mono mt-0.5"
-                              style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-4)", opacity: 0.8 }}
-                            >
+                            <span className="text-[10px] font-mono mt-0.5" style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-4)", opacity: 0.8 }}>
                               {s.academicYear}
                             </span>
                           </button>
@@ -166,11 +145,10 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                 </div>
               )}
 
-              {/* Recipients — only after subject chosen */}
               {subjectId && (
                 <div className="flex flex-col gap-2">
                   <p className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--color-txt-4)" }}>
-                    Primalac
+                    {t("modal.recipientLabel")}
                   </p>
                   <div className="flex gap-1.5">
                     {(["all", "single"] as const).map(m => {
@@ -187,7 +165,7 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                             color: active ? "var(--color-primary-300)" : "var(--color-txt-3)",
                           }}
                         >
-                          {m === "all" ? "Svi upisani studenti" : "Pojedinačno"}
+                          {m === "all" ? t("modal.allStudents") : t("modal.individual")}
                         </button>
                       );
                     })}
@@ -195,21 +173,15 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                 </div>
               )}
 
-              {/* Student picker */}
               {subjectId && mode === "single" && (
                 <div className="flex flex-col gap-2">
-                  <div
-                    className="flex items-center gap-2 px-3 py-2"
-                    style={{
-                      background: "var(--color-ink-300)",
-                      border: "1px solid var(--color-border-hi)",
-                    }}
-                  >
+                  <div className="flex items-center gap-2 px-3 py-2"
+                    style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
                     <Search size={13} style={{ color: "var(--color-txt-4)", flexShrink: 0 }} />
                     <input
                       className="flex-1 bg-transparent text-sm outline-none"
                       style={{ color: "var(--color-txt-1)" }}
-                      placeholder="Pretraži studente..."
+                      placeholder={t("modal.searchStudents")}
                       value={search}
                       onChange={e => setSearch(e.target.value)}
                       autoFocus
@@ -218,11 +190,11 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                   <div className="flex flex-col gap-px overflow-y-auto" style={{ maxHeight: 168 }}>
                     {studentsLoading ? (
                       <p className="text-xs text-center py-4" style={{ color: "var(--color-txt-4)" }}>
-                        Učitavanje...
+                        {t("modal.loadingStudents")}
                       </p>
                     ) : filteredStudents.length === 0 ? (
                       <p className="text-xs text-center py-4" style={{ color: "var(--color-txt-4)" }}>
-                        Nema studenata.
+                        {t("modal.noStudents")}
                       </p>
                     ) : filteredStudents.map(ss => {
                       const sel = selectedStudentId === ss.student.id;
@@ -238,23 +210,12 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                             color: "var(--color-txt-1)",
                           }}
                         >
-                          <span
-                            className="w-3.5 h-3.5 shrink-0 flex items-center justify-center"
-                            style={{
-                              background: sel ? "var(--color-primary-300)" : "transparent",
-                              border: `1px solid ${sel ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                              borderRadius: "50%",
-                            }}
-                          >
+                          <span className="w-3.5 h-3.5 shrink-0 flex items-center justify-center"
+                            style={{ background: sel ? "var(--color-primary-300)" : "transparent", border: `1px solid ${sel ? "var(--color-primary-300)" : "var(--color-border-hi)"}`, borderRadius: "50%" }}>
                             {sel && <Check size={8} style={{ color: "black" }} />}
                           </span>
-                          <span className="flex-1">
-                            {ss.student.lastName} {ss.student.firstName}
-                          </span>
-                          <span
-                            className="font-mono text-[10px] shrink-0"
-                            style={{ color: "var(--color-txt-4)" }}
-                          >
+                          <span className="flex-1">{ss.student.lastName} {ss.student.firstName}</span>
+                          <span className="font-mono text-[10px] shrink-0" style={{ color: "var(--color-txt-4)" }}>
                             {ss.student.smer} {ss.student.indexNumber}/{ss.student.enrollmentYear}
                           </span>
                         </button>
@@ -264,10 +225,9 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                 </div>
               )}
 
-              {/* Message */}
               <div className="flex flex-col gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--color-txt-4)" }}>
-                  Poruka
+                  {t("modal.messageLabel")}
                 </p>
                 <textarea
                   rows={4}
@@ -279,53 +239,35 @@ export function SendNotificationModal({ subjectId: initialSubjectId, subjectName
                     border: `1px solid ${message.length > 500 ? "var(--color-warn)" : "var(--color-border-hi)"}`,
                     color: "var(--color-txt-1)",
                   }}
-                  placeholder="Tekst obaveštenja..."
+                  placeholder={t("modal.messagePlaceholder")}
                 />
-                <p
-                  className="text-[10px] text-right"
-                  style={{ color: message.length > 500 ? "var(--color-warn)" : "var(--color-txt-4)" }}
-                >
-                  {message.length} / 500
+                <p className="text-[10px] text-right" style={{ color: message.length > 500 ? "var(--color-warn)" : "var(--color-txt-4)" }}>
+                  {t("modal.charCount", { count: message.length })}
                 </p>
               </div>
 
               {sendMutation.isError && (
                 <p className="text-xs" style={{ color: "var(--color-warn)" }}>
-                  Greška pri slanju. Pokušajte ponovo.
+                  {t("modal.sendError")}
                 </p>
               )}
             </>
           )}
         </div>
 
-        {/* ── Footer ── */}
-        <div
-          className="flex items-center justify-end gap-2 px-6 py-4 shrink-0"
-          style={{ borderTop: "1px solid var(--color-border)" }}
-        >
+        {/* Footer */}
+        <div className="flex items-center justify-end gap-2 px-6 py-4 shrink-0" style={{ borderTop: "1px solid var(--color-border)" }}>
           {sent !== null ? (
             <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={onClose}>
-              Zatvori
+              {t("modal.close")}
             </Button>
           ) : (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<X size={13} />}
-                onClick={onClose}
-                disabled={sendMutation.isPending}
-              >
-                Odustani
+              <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onClose} disabled={sendMutation.isPending}>
+                {t("modal.cancel")}
               </Button>
-              <Button
-                size="sm"
-                icon={<Bell size={13} />}
-                disabled={!canSend}
-                loading={sendMutation.isPending}
-                onClick={() => sendMutation.mutate()}
-              >
-                Pošalji
+              <Button size="sm" icon={<Bell size={13} />} disabled={!canSend} loading={sendMutation.isPending} onClick={() => sendMutation.mutate()}>
+                {t("modal.send")}
               </Button>
             </>
           )}

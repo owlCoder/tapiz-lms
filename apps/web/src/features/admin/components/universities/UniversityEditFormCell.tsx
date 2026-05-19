@@ -16,13 +16,13 @@ export function UniversityEditFormCell({ form, onChange, onSave, onCancel, isPen
   return (
     <td colSpan={6} className="px-5 py-4 bg-ink-200 border-t border-primary-300/40">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Field label={t("adminShared.fields.name")}>
+        <Field label={t("shared.fields.name")}>
           <input className={iS} value={form.name} onChange={(e) => onChange({ ...form, name: e.target.value })} />
         </Field>
-        <Field label={t("adminShared.fields.shortName")}>
+        <Field label={t("shared.fields.shortName")}>
           <input className={iS} value={form.shortName} onChange={(e) => onChange({ ...form, shortName: e.target.value })} />
         </Field>
-        <Field label={t("adminShared.fields.city")}>
+        <Field label={t("shared.fields.city")}>
           <input className={iS} value={form.city} onChange={(e) => onChange({ ...form, city: e.target.value })} />
         </Field>
       </div>

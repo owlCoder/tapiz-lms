@@ -64,13 +64,13 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="mb-6">
           <button onClick={() => { setMode("otp"); onErrorClear(); setRecoveryCode(""); }}
             className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 mb-4 transition-colors">
-            <ArrowLeft size={14} /> {t("auth.login.twoFactor.recovery.backToVerify")}
+            <ArrowLeft size={14} /> {t("login.twoFactor.recovery.backToVerify")}
           </button>
           <div className="mb-3">
             <Shield size={28} className="text-amber-500" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">{t("auth.login.twoFactor.recovery.title")}</h1>
-          <p className="text-gray-400 mt-1 text-sm">{t("auth.login.twoFactor.recovery.description")}</p>
+          <h1 className="text-xl font-bold text-gray-900">{t("login.twoFactor.recovery.title")}</h1>
+          <p className="text-gray-400 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
         </div>
         {error && (
           <div className="mb-4 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700">
@@ -78,7 +78,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           </div>
         )}
         <div className="mb-4">
-          <label className="text-sm font-medium text-gray-700 mb-2 block">{t("auth.login.twoFactor.recovery.label")}</label>
+          <label className="text-sm font-medium text-gray-700 mb-2 block">{t("login.twoFactor.recovery.label")}</label>
           <input autoFocus className="input-field font-mono tracking-widest text-center text-lg"
             placeholder="A3F2C1B4E7" value={recoveryCode} maxLength={10}
             onChange={(e) => { onErrorClear(); setRecoveryCode(e.target.value.toUpperCase()); }}
@@ -86,7 +86,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         </div>
         <Button variant="primary" fullWidth size="lg" onClick={() => onSubmit(recoveryCode)}
           loading={loading} disabled={!recoveryCode.trim()} icon={<Check size={15} />}>
-          {t("auth.login.twoFactor.recovery.confirm")}
+          {t("login.twoFactor.recovery.confirm")}
         </Button>
       </div>
     );
@@ -98,15 +98,15 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="relative inline-flex mb-2 -ml-1">
           <Shield size={28} className="text-primary-600" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("auth.login.twoFactor.title")}</h1>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("login.twoFactor.title")}</h1>
         <p className="text-gray-400 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
-            <>{t("auth.login.twoFactor.totpDesc")}{" "}
+            <>{t("login.twoFactor.totpDesc")}{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
           ) : (
-            <>{t("auth.login.twoFactor.emailDesc")}{" "}
+            <>{t("login.twoFactor.emailDesc")}{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
-              . {t("auth.login.twoFactor.validFor")}.</>
+              . {t("login.twoFactor.validFor")}.</>
           )}
         </p>
       </div>
@@ -118,7 +118,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           </div>
         )}
         <div className="mb-2">
-          <p className="text-sm font-medium text-gray-700 mb-3">{t("auth.login.twoFactor.enterCode")}</p>
+          <p className="text-sm font-medium text-gray-700 mb-3">{t("login.twoFactor.enterCode")}</p>
           <div className="flex gap-2.5 justify-between">
             {digits.map((digit, i) => (
               <div key={i} className="relative flex-1">
@@ -143,30 +143,30 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <div className="mt-3 h-1 w-full rounded-full overflow-hidden bg-primary-500">
             <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-800" style={{ width: `${progress}%` }} />
           </div>
-          <p className="text-[11px] text-gray-400 mt-1.5 text-right">{filled}/6 {t("auth.login.twoFactor.digits")}</p>
+          <p className="text-[11px] text-gray-400 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
         </div>
 
         <div className="mt-5 space-y-3">
           <Button variant="primary" fullWidth size="lg" onClick={() => onSubmit(digits.join(""))} loading={loading} icon={<Check size={15} />}>
-            {loading ? t("auth.login.twoFactor.verifying") : t("auth.login.twoFactor.confirmCode")}
+            {loading ? t("login.twoFactor.verifying") : t("login.twoFactor.confirmCode")}
           </Button>
           <button type="button" onClick={onBack} className="w-full flex items-center justify-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 transition-colors py-2 rounded-lg hover:bg-gray-50">
-            <ArrowLeft size={14} /> {t("auth.login.twoFactor.backToLogin")}
+            <ArrowLeft size={14} /> {t("login.twoFactor.backToLogin")}
           </button>
         </div>
       </div>
 
       <div className="mt-6 text-xs text-center text-gray-400 leading-relaxed">
         {method === "totp" ? (
-          <p>{t("auth.login.twoFactor.noAppAccess")}{" "}
+          <p>{t("login.twoFactor.noAppAccess")}{" "}
             <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-600 hover:underline font-medium">
-              {t("auth.login.twoFactor.useRecovery")}
+              {t("login.twoFactor.useRecovery")}
             </button>
           </p>
         ) : (
-          <p>{t("auth.login.twoFactor.codeNotArrived")}{" "}
-            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">{t("auth.login.twoFactor.resend")}</button>{" "}
-            {t("auth.login.twoFactor.contactAdmin")}
+          <p>{t("login.twoFactor.codeNotArrived")}{" "}
+            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">{t("login.twoFactor.resend")}</button>{" "}
+            {t("login.twoFactor.contactAdmin")}
           </p>
         )}
       </div>
