@@ -9,52 +9,48 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(version),
   },
-  plugins: [react(),
-     visualizer({
+  plugins: [
+    react(),
+    visualizer({
       filename: "dist/stats.html",
       open: true,
       gzipSize: true,
-    })
+    }),
   ],
   build: {
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules")) {
-            // React core
-            if (id.includes("react") && !id.includes("react-dom") && !id.includes("react-router")) {
-              return "vendor-react-core";
-            }
-            // React DOM
-            if (id.includes("react-dom")) {
-              return "vendor-react-dom";
-            }
-            // React Router
-            if (id.includes("react-router")) {
-              return "vendor-router";
-            }
-            // Tiptap editor (likely large)
-            if (id.includes("@tiptap")) {
-              return "vendor-tiptap";
-            }
-            // Chart.js
-            if (id.includes("chart.js") || id.includes("react-chartjs-2")) {
-              return "vendor-charts";
-            }
-            // QR and utils
-            if (id.includes("jsqr") || id.includes("qrcode-generator")) {
-              return "vendor-qr";
-            }
-            // i18n
-            if (id.includes("i18next") || id.includes("react-i18next")) {
-              return "vendor-i18n";
-            }
-            // DnD kit
-            if (id.includes("@dnd-kit")) {
-              return "vendor-dnd";
-            }
-            return "vendor-other";
-          }
+          if (!id.includes("node_modules")) return;
+
+          if (id.includes("@fontsource")) return "vendor-fonts";
+
+          if (id.includes("react-dom")) return "vendor-react-dom";
+          if (
+            id.includes("/react/") ||
+            id.includes("/react-is/") ||
+            id.includes("/scheduler/")
+          )
+            return "vendor-react-core";
+
+          if (id.includes("react-router")) return "vendor-router";
+          if (id.includes("@tiptap") || id.includes("prosemirror"))
+            return "vendor-tiptap";
+          if (id.includes("chart.js") || id.includes("react-chartjs-2"))
+            return "vendor-charts";
+          if (id.includes("jsqr") || id.includes("qrcode-generator"))
+            return "vendor-qr";
+          if (id.includes("i18next") || id.includes("react-i18next"))
+            return "vendor-i18n";
+          if (id.includes("@dnd-kit")) return "vendor-dnd";
+          if (
+            id.includes("@tanstack/react-query") ||
+            id.includes("@tanstack/react-virtual")
+          )
+            return "vendor-tanstack";
+
+          return "vendor-other";
         },
       },
     },
