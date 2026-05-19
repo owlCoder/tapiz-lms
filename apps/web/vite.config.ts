@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "fs";
-import { visualizer } from "rollup-plugin-visualizer";
+// import { visualizer } from "rollup-plugin-visualizer";
 
 const { version } = JSON.parse(readFileSync("./package.json", "utf-8"));
 
@@ -11,11 +11,11 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    visualizer({
-      filename: "dist/stats.html",
-      open: false,
-      gzipSize: true,
-    }),
+    // visualizer({
+    //   filename: "dist/stats.html",
+    //   open: false,
+    //   gzipSize: true,
+    // }),
   ],
   build: {
     sourcemap: false,
