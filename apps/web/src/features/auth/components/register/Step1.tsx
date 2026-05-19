@@ -1,26 +1,28 @@
+import { useTranslation } from "react-i18next";
 import { Info, Mail, User } from "../../../../shared/components/icons";
 import { type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper } from "./FieldWrapper";
 
 export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: string, v: string) => void; setEmail?: (v: string) => void }) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">Prezime</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.register.fields.lastName", "Last name")}</label>
           <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Prezimic" value={form.lastName} onChange={e => set("lastName", e.target.value)} autoFocus />
           </FieldWrapper>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">Ime</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.register.fields.firstName", "First name")}</label>
           <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Ana" value={form.firstName} onChange={e => set("firstName", e.target.value)} />
           </FieldWrapper>
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">Email adresa</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.forgotPassword.emailLabel")}</label>
         <FieldWrapper icon={<Mail />}>
           <input
             type="email"
@@ -33,7 +35,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         </FieldWrapper>
         <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
           <Info size={11} />
-          {form.email ? "Email je automatski generisan — možete ga izmeniti" : "Koristite UNS institucionalnu adresu (@uns.ac.rs)"}
+          {form.email ? t("auth.register.fields.emailAuto", "Email is auto-generated — you can edit it") : t("auth.register.fields.emailHint", "Use UNS institutional address (@uns.ac.rs)")}
         </p>
       </div>
     </div>

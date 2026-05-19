@@ -368,7 +368,7 @@ export function DesktopSidebar({
             <button
               onClick={onToggleCollapse}
               title={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-              className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
+              className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-1 hover:text-primary-300"
             >
               <svg
                 className={`h-3.5 w-3.5 transition-transform duration-200 ease-in-out ${

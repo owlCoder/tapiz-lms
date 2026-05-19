@@ -1,38 +1,10 @@
 import { useState } from "react";
-
-const ITEMS = [
-  {
-    q: "Da li je Tapiz besplatan?",
-    a: "Tapiz je trenutno potpuno besplatan za sve korisnike tokom beta faze. Cilj nam je da platforma ostane dostupna svim obrazovnim institucijama bez skrivenih troškova.",
-  },
-  {
-    q: "Kako funkcioniše QR skeniranje prisustva?",
-    a: "Asistent pokrene sesiju i sistem generiše rolling QR kod koji se osvežava svakih 30 sekundi. Student otvori aplikaciju, usmeri kameru i prisustvo je evidentirano za manje od 2 sekunde. Svaki QR je jedinstven i ne može se zloupotrebiti.",
-  },
-  {
-    q: "Mogu li studenti lažirati prisustvo?",
-    a: "Ne. QR kod se menja svakih 30 sekundi, vezan je za konkretan termin i može se koristiti samo jednom po studentu. Asistent može i ručno poništiti kod u bilo kom trenutku.",
-  },
-  {
-    q: "Gde se čuvaju podaci?",
-    a: "Svi podaci se čuvaju na sigurnim serverima sa redovnim backup-om. Podaci su dostupni isključivo ovlašćenim korisnicima i ne dele se sa trećim stranama.",
-  },
-  {
-    q: "Da li Tapiz radi na mobilnim uređajima?",
-    a: "Da. Tapiz je optimizovan za sve ekrane — desktop, tablet i mobilni telefon. Studenti mogu skenirati QR direktno iz mobilnog pretraživača, bez instalacije aplikacije.",
-  },
-  {
-    q: "Kako se uvode studenti u sistem?",
-    a: "Student se registruje na /register stranici koristeći broj indeksa, smer i godinu upisa. Asistent može i ručno kreirati nalog ili uvesti studente kroz upis na predmet.",
-  },
-  {
-    q: "Mogu li eksportovati podatke?",
-    a: "Da. Prisustva i bodovne tabele možete eksportovati u PDF i CSV format u bilo kom trenutku. Export je dostupan po predmetu, sesiji ili celom semestru.",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export function FAQ() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState<number | null>(null);
+  const items = t("landing.faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
 
   return (
     <section id="faq" style={{ background: "var(--color-ink-100)" }} className="pb-16 px-4 sm:px-6">
@@ -43,21 +15,21 @@ export function FAQ() {
             className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
             style={{ color: "#534AB7", background: "rgba(83,74,183,0.1)", border: "1px solid rgba(83,74,183,0.25)" }}
           >
-            FAQ
+            {t("landing.faq.badge")}
           </span>
           <h2
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            Često postavljana pitanja
+            {t("landing.faq.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
-            Sve što treba da znate pre nego što počnete.
+            {t("landing.faq.description")}
           </p>
         </div>
 
         <div className="space-y-2">
-          {ITEMS.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             return (
               <div
@@ -77,7 +49,7 @@ export function FAQ() {
                     className="text-sm font-semibold leading-snug"
                     style={{ color: isOpen ? "#534AB7" : "var(--color-txt-1)", transition: "color 0.2s" }}
                   >
-                    {item.q}
+                    {item.question}
                   </span>
                   <span
                     className="shrink-0 flex items-center justify-center w-6 h-6 transition-transform duration-300"
@@ -101,7 +73,7 @@ export function FAQ() {
                   }}
                 >
                   <p className="px-5 pb-4 text-sm leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
-                    {item.a}
+                    {item.answer}
                   </p>
                 </div>
               </div>

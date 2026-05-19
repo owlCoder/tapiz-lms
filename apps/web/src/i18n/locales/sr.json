@@ -353,6 +353,37 @@
   },
   "auth": {
     "login": {
+      "welcomeBack": "Dobrodošli nazad",
+      "enterCredentials": "Unesite vaše podatke za prijavu",
+      "devEnv": "Testno okruženje",
+      "devEnvDesc": "Ovo je razvojna verzija aplikacije. Podaci nisu stvarni.",
+      "devEnvLink": "Ako ste ovde greškom, pređite na produkcionu verziju",
+      "testAccounts": "Test nalozi",
+      "loggingIn": "Prijavljivanje...",
+      "submit": "Prijava",
+      "twoFactor": {
+        "title": "Dvofaktorska verifikacija",
+        "totpDesc": "Otvorite vašu autentifikator aplikaciju i unesite 6-cifreni kod za",
+        "emailDesc": "Kod smo poslali na",
+        "validFor": "Važi 15 minuta",
+        "enterCode": "Unesite 6-cifreni kod",
+        "digits": "cifara",
+        "verifying": "Proveravanje...",
+        "confirmCode": "Potvrda koda",
+        "backToLogin": "Nazad na prijavu",
+        "noAppAccess": "Nema pristupa aplikaciji?",
+        "useRecovery": "Koristite recovery kod",
+        "codeNotArrived": "Nije stigao kod?",
+        "resend": "Pošaljite ponovo",
+        "contactAdmin": "ili kontaktirajte administratora.",
+        "recovery": {
+          "backToVerify": "Nazad na verifikaciju",
+          "title": "Recovery kod",
+          "description": "Unesite jedan od vaših recovery kodova koji ste sačuvali pri podešavanju 2FA.",
+          "label": "Recovery kod",
+          "confirm": "Potvrdi recovery kod"
+        }
+      },
       "errors": {
         "wrongCredentials": "Pogrešno korisničko ime ili lozinka.",
         "accountDeactivated": "Nalog je deaktiviran. Kontaktirajte administratora.",
@@ -397,7 +428,19 @@
       "alreadyHaveAccount": "Već imate nalog?",
       "signInLink": "Prijavite se",
       "formId": "FORM_ID · REGISTRACIJA",
-      "error": "Greška pri registraciji"
+      "error": "Greška pri registraciji",
+      "fields": {
+        "major": "Smer",
+        "indexNumber": "Broj indeksa",
+        "enrollmentYear": "Godina upisa",
+        "groupNumber": "Broj grupe",
+        "optional": "opciono",
+        "lastName": "Prezime",
+        "firstName": "Ime",
+        "emailAuto": "Email je automatski generisan — možete ga izmeniti",
+        "emailHint": "Koristite UNS institucionalnu adresu (@uns.ac.rs)",
+        "repeatPassword": "Ponovite lozinku"
+      }
     },
     "forgotPassword": {
       "headline": "Zaboravili ste lozinku?",

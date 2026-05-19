@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const [totpConfirmedCodes, setTotpConfirmedCodes] = useState<string[] | undefined>(undefined);
   const [totpFinalAuth, setTotpFinalAuth]           = useState<{ token: string; role: string; firstName: string; lastName: string } | null>(null);
 
+  const { t } = useTranslation();
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -71,21 +73,21 @@ export default function LoginPage() {
       const axiosErr = err as AxiosError;
       if (axiosErr.response) {
         const status = axiosErr.response.status;
-        if (status === 401) triggerShake("Pogrešno korisničko ime ili lozinka.");
-        else if (status === 403) triggerShake("Nalog je deaktiviran. Kontaktirajte administratora.");
-        else if (status === 429) triggerShake("Previše pokušaja. Pokušajte kasnije.");
-        else triggerShake("Greška pri prijavi. Pokušajte ponovo.");
+        if (status === 401) triggerShake(t("auth.login.errors.wrongCredentials"));
+        else if (status === 403) triggerShake(t("auth.login.errors.accountDeactivated"));
+        else if (status === 429) triggerShake(t("auth.login.errors.tooManyAttempts"));
+        else triggerShake(t("auth.login.errors.loginError"));
       } else if (axiosErr.request) {
-        triggerShake("Server ne odgovara. Proverite internet konekciju.");
+        triggerShake(t("auth.login.errors.serverError"));
       } else {
-        triggerShake("Došlo je do greške. Pokušajte ponovo.");
+        triggerShake(t("auth.login.errors.genericError"));
       }
       setLoading(false);
     }
   };
 
   const handle2FASubmit = async (code: string) => {
-    if (code.length < 6) { triggerShake("Unesite kod"); return; }
+    if (code.length < 6) { triggerShake(t("auth.login.errors.enterCode")); return; }
     setLoading(true);
     setError("");
     try {
@@ -93,7 +95,7 @@ export default function LoginPage() {
       login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
       navigate(roleHome(res.data.role!), { replace: true });
     } catch {
-      triggerShake("Pogrešan ili istekao kod");
+      triggerShake(t("auth.login.errors.wrongCode"));
       setLoading(false);
     }
   };
@@ -106,7 +108,7 @@ export default function LoginPage() {
       setTotpConfirmedCodes(res.data.recoveryCodes);
       setTotpFinalAuth({ token: res.data.token, role: res.data.role, firstName: res.data.firstName, lastName: res.data.lastName });
     } catch {
-      triggerShake("Pogrešan kod. Pokušajte ponovo.");
+      triggerShake(t("auth.login.errors.wrongCodeRetry"));
     } finally {
       setLoading(false);
     }
@@ -118,7 +120,7 @@ export default function LoginPage() {
       navigate(roleHome(totpFinalAuth.role), { replace: true });
     } else {
       setView("login");
-      setError("TOTP je uspešno podešen. Prijavite se ponovo.");
+      setError(t("auth.login.errors.totpSetupSuccess"));
     }
   };
 

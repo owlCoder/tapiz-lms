@@ -353,6 +353,37 @@
   },
   "auth": {
     "login": {
+      "welcomeBack": "Welcome back",
+      "enterCredentials": "Enter your login details",
+      "devEnv": "Test environment",
+      "devEnvDesc": "This is a development version. Data is not real.",
+      "devEnvLink": "If you are here by mistake, go to the production version",
+      "testAccounts": "Test accounts",
+      "loggingIn": "Signing in...",
+      "submit": "Sign in",
+      "twoFactor": {
+        "title": "Two-factor verification",
+        "totpDesc": "Open your authenticator app and enter the 6-digit code for",
+        "emailDesc": "We sent the code to",
+        "validFor": "Valid for 15 minutes",
+        "enterCode": "Enter 6-digit code",
+        "digits": "digits",
+        "verifying": "Verifying...",
+        "confirmCode": "Confirm code",
+        "backToLogin": "Back to sign in",
+        "noAppAccess": "No app access?",
+        "useRecovery": "Use recovery code",
+        "codeNotArrived": "Didn't receive code?",
+        "resend": "Resend",
+        "contactAdmin": "or contact administrator.",
+        "recovery": {
+          "backToVerify": "Back to verification",
+          "title": "Recovery code",
+          "description": "Enter one of your recovery codes saved during 2FA setup.",
+          "label": "Recovery code",
+          "confirm": "Confirm recovery code"
+        }
+      },
       "errors": {
         "wrongCredentials": "Incorrect username or password.",
         "accountDeactivated": "Account is deactivated. Contact administrator.",
@@ -397,7 +428,19 @@
       "alreadyHaveAccount": "Already have an account?",
       "signInLink": "Sign in",
       "formId": "FORM_ID · REGISTRATION",
-      "error": "Registration error"
+      "error": "Registration error",
+      "fields": {
+        "major": "Major",
+        "indexNumber": "Student ID",
+        "enrollmentYear": "Enrollment year",
+        "groupNumber": "Group number",
+        "optional": "optional",
+        "lastName": "Last name",
+        "firstName": "First name",
+        "emailAuto": "Email is auto-generated — you can edit it",
+        "emailHint": "Use UNS institutional address (@uns.ac.rs)",
+        "repeatPassword": "Repeat password"
+      }
     },
     "forgotPassword": {
       "headline": "Forgot your password?",

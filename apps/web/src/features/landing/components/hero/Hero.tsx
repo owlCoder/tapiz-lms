@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { ArrowRight } from "../icons/LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
 
 export function Hero() {
+  const { t } = useTranslation();
   const { user, isAuthenticated, isLoading } = useAuth();
 
   return (
@@ -39,35 +41,35 @@ export function Hero() {
             style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 24%, transparent)" }}>
             <span className="px-2 py-0.5 text-[9px] font-bold"
               style={{ background: "color-mix(in srgb, var(--color-signal-400) 18%, transparent)", color: "var(--color-signal-400)" }}>
-              NOVO
+              {t("landing.hero.badge")}
             </span>
-            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>Analitika i tabele · napredne statistike</span>
+            <span className="text-[11px]" style={{ color: "var(--color-txt-3)" }}>{t("landing.hero.subtitle")}</span>
           </div>
 
           <h1 className="text-[clamp(2.5rem,6vw,5.8rem)] font-black leading-[0.96] mb-5 animate-fade-up [animation-delay:80ms] tracking-normal"
             style={{ color: "var(--color-txt-1)" }}>
-            Digitalna<br />
-            <span className="text-primary-300">akademska evidencija</span>
+            {t("landing.hero.headline").split(" ")[0]}<br />
+            <span className="text-primary-300">{t("landing.hero.headline").split(" ").slice(1).join(" ")}</span>
           </h1>
 
           <p className="text-base md:text-lg leading-relaxed max-w-xl mb-8 animate-fade-up [animation-delay:160ms]"
             style={{ color: "var(--color-txt-3)" }}>
-            QR prisustvo, bodovne tabele, izostanci, kalendar i analitika u jednom radnom prostoru za asistente i studente.
+            {t("landing.hero.description")}
           </p>
 
           <div className="flex flex-wrap gap-2.5 mb-6 animate-fade-up [animation-delay:240ms]">
             {!isLoading && (
               isAuthenticated ? (
                 <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary gap-2 text-sm">
-                  Prelazak na dashboard <ArrowRight size={14} />
+                  {t("landing.hero.goToDashboard")} <ArrowRight size={14} />
                 </Link>
               ) : (
                 <>
                   <Link to="/register" className="btn-primary gap-2 text-sm">
-                    Kreirajte nalog <ArrowRight size={14} />
+                    {t("landing.hero.createAccount")} <ArrowRight size={14} />
                   </Link>
                   <Link to="/login" className="btn-secondary gap-2 text-sm">
-                    Imam nalog
+                    {t("landing.hero.haveAccount")}
                   </Link>
                 </>
               )
@@ -75,7 +77,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-4 mt-2 animate-fade-up [animation-delay:320ms]">
-            {["QR skeniranje", "Bodovne tabele", "2FA sigurnost", "Analitika"].map((chip) => (
+            {[t("landing.hero.chips.qr"), t("landing.hero.chips.scoresheets"), t("landing.hero.chips.security"), t("landing.hero.chips.analytics")].map((chip) => (
               <span key={chip} className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
                   <path d="M2 6l3 3 5-5" stroke="var(--color-primary-300)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

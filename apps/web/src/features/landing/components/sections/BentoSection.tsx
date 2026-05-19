@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -175,31 +176,32 @@ function CardAnalitika({ inView }: { inView: boolean }) {
 }
 
 export function BentoSection() {
+  const { t } = useTranslation();
   const { ref: sectionRef, inView } = useInView(0.1);
 
   const CARDS = [
     {
-      title: "Evidencija prisustva",
+      title: t("landing.bento.attendance.title"),
       accent: "#378ADD",
-      sub: "Brže. Student skenira QR i za 2 sekunde je evidentiran. Vidite ko je prisutan, ko kasni, ko nije.",
+      sub: t("landing.bento.attendance.description"),
       content: <CardQR inView={inView} />,
     },
     {
-      title: "Bodovne tabele",
+      title: t("landing.bento.scores.title"),
       accent: "#BA7517",
-      sub: "Preciznije. Direktan unos, automatski zbir, prag za prolaz i CSV/PDF export jednim klikom.",
+      sub: t("landing.bento.scores.description"),
       content: <CardBodovi inView={inView} />,
     },
     {
-      title: "Rolling QR zaštita",
+      title: t("landing.bento.qrSecurity.title"),
       accent: "#534AB7",
-      sub: "Sigurnije. QR koji se ne može kopirati ni zloupotrebiti — osvežava se svakih 30 sekundi.",
+      sub: t("landing.bento.qrSecurity.description"),
       content: <CardQRVisual inView={inView} />,
     },
     {
-      title: "Analitika prisustva",
+      title: t("landing.bento.analytics.title"),
       accent: "#1D9E75",
-      sub: "Vidljivije. Trendovi prisustva, bodovne distribucije i napredak svakog studenta — odmah.",
+      sub: t("landing.bento.analytics.description"),
       content: <CardAnalitika inView={inView} />,
     },
   ];
@@ -211,15 +213,14 @@ export function BentoSection() {
         {/* Header — unkey left-aligned style */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 items-end">
           <div>
-            <div className="kicker text-primary-300 mb-4">// kako radi</div>
+            <div className="kicker text-primary-300 mb-4">{t("landing.bento.kicker")}</div>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold tracking-[-0.04em] leading-[1.02] text-txt-1">
-              Digitalizujte evidenciju<br />
-              <span className="shimmer-text">jednim klikom.</span>
+              <span className="shimmer-text">{t("landing.bento.headline")}</span>
             </h2>
           </div>
           <div>
             <p className="text-base leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
-              Prestanite da skupljate papire i unosite podatke ručno. Tapiz automatizuje evidenciju prisustva i bodova — od asistenta do dekanata.
+              {t("landing.bento.description")}
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 // pages/student/StudentDashboard.tsx
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -35,12 +36,6 @@ const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-function greeting(h: number) {
-  if (h >= 6 && h < 12) return "Dobro jutro";
-  if (h >= 12 && h < 20) return "Dobar dan";
-  return "Dobro veče";
-}
-
 function SectionHeader({ number, title }: { number: string; title: string }) {
   return (
     <div className="flex items-baseline gap-3 mb-3 px-0.5">
@@ -68,13 +63,14 @@ interface PerTypeData {
 interface ThresholdBadgeProps { meetsRequirement: boolean; remainingAbsences: number; }
 
 function ThresholdBadge({ meetsRequirement, remainingAbsences }: ThresholdBadgeProps) {
+  const { t } = useTranslation();
   return meetsRequirement ? (
     <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-good/30 bg-good/10 text-good shrink-0">
-      <Check size={10} />Uslov ispunjen
+      <Check size={10} />{t("dashboard.student.kpi.requirementMet")}
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
-      <Alert size={10} />{remainingAbsences > 0 ? `Još ${remainingAbsences} dozvoljenih` : "Prekoracen prag!"}
+      <Alert size={10} />{remainingAbsences > 0 ? t("dashboard.student.kpi.remainingAbsences", { count: remainingAbsences }) : t("dashboard.student.kpi.thresholdExceeded")}
     </span>
   );
 }
@@ -86,6 +82,7 @@ interface SessionTypePanelProps {
 }
 
 function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
+  const { t } = useTranslation();
   const {
     attendances, totalSessions, attended, pct, missing,
     remainingAbsences, meetsRequirement, streak, doughnutData,
@@ -99,10 +96,10 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
   );
 
   const statCards = [
-    { label: "STOPA PRISUSTVA", value: `${pct}%`,  sub: `${attended}/${totalSessions} termina`, color: "text-primary-400" },
-    { label: "PRISUTAN",        value: attended,    sub: "termina",                              color: "text-good" },
-    { label: "IZOSTAO",         value: missing,     sub: "termina",                              color: "text-warn" },
-    { label: "STREAK",          value: streak,      sub: "uzastopnih",                           color: "text-signal-400" },
+    { label: t("dashboard.student.kpi.attendanceRate"), value: `${pct}%`,  sub: `${attended}/${totalSessions} ${t("dashboard.student.kpi.sessions")}`, color: "text-primary-400" },
+    { label: t("dashboard.student.kpi.present"),        value: attended,    sub: t("dashboard.student.kpi.sessions"),                              color: "text-good" },
+    { label: t("dashboard.student.kpi.absent"),         value: missing,     sub: t("dashboard.student.kpi.sessions"),                              color: "text-warn" },
+    { label: t("dashboard.student.kpi.streak"),         value: streak,      sub: t("dashboard.student.kpi.consecutive"),                           color: "text-signal-400" },
   ];
 
   return (
@@ -130,7 +127,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
           style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
         >
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">PRISUSTVO</span>
+            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("dashboard.student.attendance.attendanceCard")}</span>
             <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
           </div>
           <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
@@ -138,7 +135,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
               <RadialProgress pct={pct} size={120} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-xl font-bold font-mono text-txt-1">{pct}%</span>
-                <span className="font-mono text-[10px] text-txt-4">prisustvo</span>
+                <span className="font-mono text-[10px] text-txt-4">{t("dashboard.student.attendance.attendanceCard")}</span>
               </div>
             </div>
             <div className="flex-1 w-full space-y-3">
@@ -155,9 +152,9 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
                 />
               </div>
               <div className="flex justify-between font-mono text-[10px] text-txt-4">
-                <span>0 izost.</span>
-                <span className="text-warn">{absenceThreshold} izost. (prag)</span>
-                <span>{totalSessions} termina</span>
+                <span>{t("dashboard.student.attendance.absent0")}</span>
+                <span className="text-warn">{t("dashboard.student.attendance.threshold", { count: absenceThreshold })}</span>
+                <span>{totalSessions} {t("dashboard.student.kpi.sessions")}</span>
               </div>
             </div>
           </div>
@@ -169,7 +166,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
           style={{ animation: "var(--animate-fade-in)", animationDelay: "100ms" }}
         >
           <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">PRISUTAN / IZOSTAO</span>
+            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("dashboard.student.attendance.presentAbsent")}</span>
           </div>
           <div className="flex-1 p-4 flex flex-col items-center justify-center">
             <div className="w-40 h-40 sm:w-44 sm:h-44">
@@ -198,7 +195,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
         style={{ animation: "var(--animate-fade-in-up)", animationDelay: "140ms" }}
       >
         <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest text-txt-3">EVIDENTIRANI TERMINI</span>
+          <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("dashboard.student.attendance.recordedSessions")}</span>
           {attended > 0 && (
             <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
               {attended}
@@ -208,7 +205,7 @@ function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
         <div className="p-4">
           {dotEntries.length === 0 ? (
             <p className="text-sm text-center py-4 text-txt-4">
-              Nemate evidentiranih prisustva za ovaj tip nastave.
+              {t("dashboard.student.attendance.noAttendance")}
             </p>
           ) : (
             <div className="flex flex-wrap gap-1">
@@ -255,6 +252,7 @@ function SectionBlock({ icon, title, children, delay = 0 }: {
 
 // --- Main dashboard ------------------------------------------------------------
 export default function StudentDashboard() {
+  const { t } = useTranslation();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
@@ -333,7 +331,7 @@ export default function StudentDashboard() {
             </div>
             <h1 className="font-display font-semibold leading-[1.02] tracking-tight"
               style={{ fontSize: "clamp(32px, 5vw, 56px)" }}>
-              {greeting(now.getHours())},{" "}
+              {now.getHours() >= 6 && now.getHours() < 12 ? t("dashboard.greetings.morning") : now.getHours() < 20 ? t("dashboard.greetings.afternoon") : t("dashboard.greetings.evening")},{" "}
               <span className="text-primary-300 relative inline-block px-0.5 isolate">
                 {profile?.firstName ?? "studente"}
                 <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
@@ -343,18 +341,18 @@ export default function StudentDashboard() {
           </div>
           <div className="border border-border bg-ink-200 self-end flex">
             <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
-              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">UPIS NA PREDMETE</div>
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{t("dashboard.student.blocks.enrollment")}</div>
               <div className="font-mono font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
                 {enrolledSubjects.length}
               </div>
             </div>
             <div className="p-3.5 px-4 border-r border-border flex-1 flex flex-col">
-              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">PRISUSTVO</div>
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{t("dashboard.student.blocks.attendance")}</div>
               <div className="font-mono font-semibold text-[22px] mt-1.5 leading-none text-primary-300">
                 {overallAttendancePct !== null ? `${overallAttendancePct}%` : "—"}
               </div>
               {subjectId && (
-                <div className="font-mono text-[9px] text-txt-4 mt-0.5">za izabrani predmet</div>
+                <div className="font-mono text-[9px] text-txt-4 mt-0.5">{t("dashboard.student.blocks.forSubject")}</div>
               )}
             </div>
           </div>
@@ -364,14 +362,14 @@ export default function StudentDashboard() {
 
           {/* 00 · Upis na predmete */}
           <section>
-            <SectionHeader number="00" title="UPIS NA PREDMETE" />
+            <SectionHeader number="00" title={t("dashboard.student.sections.enrollment")} />
             <SelfEnrollmentPanel />
           </section>
 
           {/* 01 · Predmet */}
           <section>
-            <SectionHeader number="01" title="PREDMET" />
-            <SectionBlock icon={<Book size={16} />} title="IZBOR PREDMETA">
+            <SectionHeader number="01" title={t("dashboard.student.sections.subject")} />
+            <SectionBlock icon={<Book size={16} />} title={t("dashboard.student.blocks.subjectSelection")}>
               <div className="px-4.5 py-3.5">
                 <SubjectSelector
                   value={subjectId}
@@ -414,8 +412,8 @@ export default function StudentDashboard() {
           {/* 02 · Objave */}
           {subjectId && (
             <section>
-              <SectionHeader number="02" title="OBJAVE" />
-              <SectionBlock icon={<Clipboard size={16} />} title="OBJAVE" delay={80}>
+              <SectionHeader number="02" title={t("dashboard.student.sections.announcements")} />
+              <SectionBlock icon={<Clipboard size={16} />} title={t("dashboard.student.blocks.announcements")} delay={80}>
                 <div className="p-4.5">
                   <PostList subjectId={subjectId} isAssistant={false} />
                 </div>
@@ -426,8 +424,8 @@ export default function StudentDashboard() {
           {/* 03 · Materijali */}
           {subjectId && (
             <section>
-              <SectionHeader number="03" title="MATERIJALI" />
-              <SectionBlock icon={<Layers size={16} />} title="MATERIJALI" delay={100}>
+              <SectionHeader number="03" title={t("dashboard.student.sections.materials")} />
+              <SectionBlock icon={<Layers size={16} />} title={t("dashboard.student.blocks.materials")} delay={100}>
                 <div className="p-4.5">
                   <StudentMaterialView subjectId={subjectId} />
                 </div>
@@ -438,8 +436,8 @@ export default function StudentDashboard() {
           {/* 04 · Kvizovi */}
           {subjectId && (
             <section>
-              <SectionHeader number="04" title="KVIZOVI" />
-              <SectionBlock icon={<CheckSquare size={16} />} title="KVIZOVI" delay={110}>
+              <SectionHeader number="04" title={t("dashboard.student.sections.quizzes")} />
+              <SectionBlock icon={<CheckSquare size={16} />} title={t("dashboard.student.blocks.quizzes")} delay={110}>
                 <div className="p-4.5">
                   <StudentQuizView subjectId={subjectId} />
                 </div>
@@ -450,8 +448,8 @@ export default function StudentDashboard() {
           {/* 05 · Praktične aktivnosti */}
           {subjectId && (
             <section>
-              <SectionHeader number="05" title="PRAKTIČNE AKTIVNOSTI" />
-              <SectionBlock icon={<FileUpload size={16} />} title="PRAKTIČNE AKTIVNOSTI" delay={120}>
+              <SectionHeader number="05" title={t("dashboard.student.sections.practical")} />
+              <SectionBlock icon={<FileUpload size={16} />} title={t("dashboard.student.blocks.practical")} delay={120}>
                 <div className="p-4.5">
                   <StudentPracticalView subjectId={subjectId} />
                 </div>
@@ -462,11 +460,11 @@ export default function StudentDashboard() {
           {/* 06 · Prisustvo po tipu nastave */}
           {!loading && subjectId && (
             <section>
-              <SectionHeader number="06" title="PRISUSTVO PO TIPU NASTAVE" />
+              <SectionHeader number="06" title={t("dashboard.student.sections.attendanceByType")} />
               {perTypeDataList.length === 0 ? (
                 <div className="border border-border bg-ink-200 px-4 py-8 text-center">
                   <p className="font-mono text-[11px] text-txt-4 tracking-widest">
-                    Nema termina za ovaj predmet.
+                    {t("dashboard.student.attendance.noSessions")}
                   </p>
                 </div>
               ) : (
@@ -519,7 +517,7 @@ export default function StudentDashboard() {
 
           {/* 07 · O aplikaciji */}
           <section>
-            <SectionHeader number="07" title="O APLIKACIJI" />
+            <SectionHeader number="07" title={t("dashboard.student.sections.about")} />
             <AppInfoCard />
           </section>
 

@@ -2,6 +2,7 @@
 // Reads ?token= from URL, shows a new-password form, and calls confirmPasswordReset.
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
@@ -9,6 +10,7 @@ import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel"
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
 export default function ResetPasswordPage() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") ?? "";
 
@@ -21,16 +23,16 @@ export default function ResetPasswordPage() {
   const [error, setError] = useState("");
 
   const handleSubmit = async () => {
-    if (!token) { setError("Token za resetovanje nije pronaden u URL-u."); return; }
-    if (newPassword.length < 6) { setError("Lozinka mora imati najmanje 6 karaktera."); return; }
-    if (newPassword !== confirmPassword) { setError("Lozinke se ne poklapaju."); return; }
+    if (!token) { setError(t("auth.resetPassword.errors.noToken")); return; }
+    if (newPassword.length < 6) { setError(t("auth.resetPassword.errors.minLength")); return; }
+    if (newPassword !== confirmPassword) { setError(t("auth.resetPassword.errors.noMatch")); return; }
     setLoading(true);
     setError("");
     try {
       await authService.confirmPasswordReset(token, newPassword);
       setSuccess(true);
     } catch {
-      setError("Link je istekao ili je neispravan. Zatražite novi link za resetovanje.");
+      setError(t("auth.resetPassword.errors.invalidLink"));
     } finally {
       setLoading(false);
     }
@@ -52,15 +54,15 @@ export default function ResetPasswordPage() {
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-100 mb-4">
                 <CheckCircle size={28} className="text-green-600" />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">Lozinka promenjena!</h2>
+              <h2 className="text-xl font-bold text-gray-900">{t("auth.resetPassword.success.title")}</h2>
               <p className="text-gray-400 text-sm mt-2">
-                Vaša lozinka je uspešno resetovana. Sada se možete prijaviti sa novom lozinkom.
+                {t("auth.resetPassword.success.message")}
               </p>
               <Link
                 to="/login"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
               >
-                <ArrowLeft size={14} /> Idi na prijavu
+                <ArrowLeft size={14} /> {t("auth.resetPassword.success.goToLogin")}
               </Link>
             </div>
           ) : noToken ? (
@@ -68,25 +70,25 @@ export default function ResetPasswordPage() {
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-100 mb-4">
                 <Alert size={28} className="text-red-500" />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">Neispravan link</h2>
+              <h2 className="text-xl font-bold text-gray-900">{t("auth.resetPassword.invalidLink.title")}</h2>
               <p className="text-gray-400 text-sm mt-2">
-                Link za resetovanje lozinke je neispravan ili je istekao.
+                {t("auth.resetPassword.invalidLink.message")}
               </p>
               <Link
                 to="/forgot-password"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
               >
-                Zatražite novi link <ArrowRight size={14} />
+                {t("auth.resetPassword.invalidLink.requestNew")} <ArrowRight size={14} />
               </Link>
             </div>
           ) : (
             <>
               <div className="mb-8">
                 <Link to="/login" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-primary-700 transition-colors mb-4">
-                  <ArrowLeft size={14} /> Nazad na prijavu
+                  <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
-                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Nova lozinka</h1>
-                <p className="text-gray-400 mt-1 text-sm">Unesite i potvrdite vašu novu lozinku.</p>
+                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("auth.resetPassword.headline")}</h1>
+                <p className="text-gray-400 mt-1 text-sm">{t("auth.resetPassword.description")}</p>
               </div>
 
               <div className="space-y-4">
@@ -102,7 +104,7 @@ export default function ResetPasswordPage() {
 
                 {/* New password */}
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-                  <p className="pb-1">Nova lozinka</p>
+                  <p className="pb-1">{t("auth.resetPassword.newPassword")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
                       <LockIcon />
@@ -129,7 +131,7 @@ export default function ResetPasswordPage() {
 
                 {/* Confirm password */}
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-                  <p className="pb-1">Potvrdi lozinku</p>
+                  <p className="pb-1">{t("auth.resetPassword.confirmPassword")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
                       <LockIcon />
@@ -153,10 +155,10 @@ export default function ResetPasswordPage() {
                     </button>
                   </div>
                   {confirmPassword && newPassword !== confirmPassword && (
-                    <p className="text-xs text-red-500 mt-1">Lozinke se ne poklapaju</p>
+                    <p className="text-xs text-red-500 mt-1">{t("auth.resetPassword.noMatch")}</p>
                   )}
                   {confirmPassword && newPassword === confirmPassword && (
-                    <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><CheckCircle size={12} /> Lozinke se poklapaju</p>
+                    <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><CheckCircle size={12} /> {t("auth.resetPassword.match")}</p>
                   )}
                 </div>
 
@@ -170,7 +172,7 @@ export default function ResetPasswordPage() {
                     icon={<LockIcon size={15} />}
                     iconRight={!loading ? <ArrowRight size={15} /> : undefined}
                   >
-                    {loading ? "Čuvanje..." : "Sačuvaj novu lozinku"}
+                    {loading ? t("auth.resetPassword.saving") : t("auth.resetPassword.submit")}
                   </Button>
                 </div>
               </div>

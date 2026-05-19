@@ -1,6 +1,7 @@
 // components/auth/LoginForm.tsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -19,6 +20,7 @@ export default function LoginForm({
   onSubmit,
   onErrorClear,
 }: LoginFormProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -28,8 +30,8 @@ export default function LoginForm({
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dobrodošli nazad</h1>
-        <p className="text-gray-400 mt-1 text-sm">Unesite vaše podatke za prijavu</p>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("auth.login.welcomeBack", "Welcome back")}</h1>
+        <p className="text-gray-400 mt-1 text-sm">{t("auth.login.enterCredentials", "Enter your login details")}</p>
       </div>
 
       {import.meta.env.VITE_DEV_ENV === "true" && (
@@ -39,19 +41,19 @@ export default function LoginForm({
         >
           <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
           <div>
-            <p className="font-semibold">Testno okruženje</p>
+            <p className="font-semibold">{t("auth.login.devEnv", "Test environment")}</p>
             <p className="text-primary-700 text-xs mt-0.5">
-              Ovo je razvojna verzija aplikacije. Podaci nisu stvarni i sve izmene ne utiču na produkciono okruženje.
+              {t("auth.login.devEnvDesc", "This is a development version. Data is not real.")}
             </p>
             <p className="text-primary-700 text-xs mt-2">
-              Ako ste ovde greškom, pređite na produkcionu verziju <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
+              {t("auth.login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
             </p>
 
             <br />
-            <h3 className="font-medium">Test nalozi</h3>
-            <p className="text-xs mt-1"><span className="font-semibold">Asistent:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
-            <p className="text-xs mt-1"><span className="font-semibold">Fakultetski menadžer:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
-            <p className="text-xs mt-1"><span className="font-semibold">Admin:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span></p>
+            <h3 className="font-medium">{t("auth.login.testAccounts", "Test accounts")}</h3>
+            <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
+            <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
+            <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span></p>
           </div>
         </div>
       )}
@@ -71,7 +73,7 @@ export default function LoginForm({
         )}
 
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
-          <p className="pb-1">Email adresa</p>
+          <p className="pb-1">{t("auth.forgotPassword.emailLabel")}</p>
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
               <Mail />
@@ -90,7 +92,7 @@ export default function LoginForm({
         </div>
 
         <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-          <p className="pb-1">Lozinka</p>
+          <p className="pb-1">{t("auth.resetPassword.newPassword", "Password")}</p>
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
               <LockIcon />
@@ -126,7 +128,7 @@ export default function LoginForm({
             icon={<LockIcon size={15} />}
             iconRight={!loading ? <ArrowRight size={15} /> : undefined}
           >
-            {loading ? "Prijavljivanje..." : "Prijava"}
+            {loading ? t("auth.login.loggingIn", "Signing in...") : t("auth.login.submit", "Sign in")}
           </Button>
         </div>
       </div>
@@ -135,9 +137,9 @@ export default function LoginForm({
         className="mt-6 text-center text-sm text-gray-400"
         style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}
       >
-        Nemate nalog?{" "}
+        {t("auth.register.alreadyHaveAccount", "Don't have an account?")}{" "}
         <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
-          Registrujte se
+          {t("auth.register.signInLink", "Sign up")}
         </Link>
       </p>
 
@@ -146,7 +148,7 @@ export default function LoginForm({
         style={{ animation: "var(--animate-fade-in)", animationDelay: "460ms" }}
       >
         <Link to="/forgot-password" className="font-medium text-gray-500 hover:text-primary-700 transition-colors">
-          Zaboravili ste lozinku?
+          {t("auth.forgotPassword.headline")}
         </Link>
       </p>
     </>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 /* ─── Mockup visuals per tab ─────────────────────────────── */
 
@@ -156,10 +157,9 @@ function MockupBezbednost() {
 
 /* ─── Tab data ────────────────────────────────────────────── */
 
-const TABS = [
+const TAB_META = [
   {
     id: "asistent",
-    label: "Asistenti",
     accent: "#378ADD",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -169,19 +169,11 @@ const TABS = [
         <polyline points="14,16 16,18 20,13" />
       </svg>
     ),
-    headline: "Upravljajte predmetima bez frke.",
-    sub: "QR evidencija, bodovne tabele i analitika — sve na jednom mestu. Setup traje manje od minute.",
     mockup: <MockupAsistent />,
-    features: [
-      { label: "QR PRISUSTVO", title: "Skeniranje za 2 sekunde", body: "Rolling QR kod koji se osvežava svakih 30s. Studenti skeniraju, evidencija je gotova.", accent: "#378ADD" },
-      { label: "BODOVNE TABELE", title: "Direktan unos, auto-scoring", body: "Automatski zbir, prag za prolaz i CSV/PDF export jednim klikom.", accent: "#BA7517" },
-      { label: "ANALITIKA", title: "Trendovi u realnom vremenu", body: "Dashboard po predmetu, grupi i studentu — uvek ažuran.", accent: "#1D9E75" },
-      { label: "KALENDAR", title: "Pregled svih sesija", body: "Planirajte termine, studenti uvek znaju kada je sledeća sesija.", accent: "#534AB7" },
-    ],
+    featureAccents: ["#378ADD", "#BA7517", "#1D9E75", "#534AB7"],
   },
   {
     id: "student",
-    label: "Studenti",
     accent: "#1D9E75",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -190,19 +182,11 @@ const TABS = [
         <path d="M9 7h6M9 10h4" />
       </svg>
     ),
-    headline: "Pratite sopstveni napredak.",
-    sub: "Sve evidencije i rezultati uvek dostupni, uvek tačni — s bilo kog uređaja bez instalacije.",
     mockup: <MockupStudent />,
-    features: [
-      { label: "QR SKENIRANJE", title: "Prisustvo za 2 sekunde", body: "Otvorite Tapiz, uperite kameru — prisustvo je potvrđeno odmah.", accent: "#378ADD" },
-      { label: "LIČNI REZULTATI", title: "Bodovi i prisustvo uživo", body: "Vidite rezultate čim asistent ih unese. Bez čekanja, bez zastarelih podataka.", accent: "#1D9E75" },
-      { label: "KALENDAR", title: "Raspored sesija i rokova", body: "Sve nadolazeće sesije i rokovi konzultacija na jednom mestu.", accent: "#534AB7" },
-      { label: "NOTIFIKACIJE", title: "Obaveštenja o terminima", body: "Upozorenja o novim sesijama i unetim bodovima direktno na uređaj.", accent: "#D4537E" },
-    ],
+    featureAccents: ["#378ADD", "#1D9E75", "#534AB7", "#D4537E"],
   },
   {
     id: "bezbednost",
-    label: "Sigurno",
     accent: "#534AB7",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -210,20 +194,54 @@ const TABS = [
         <path d="M9 12l2 2 4-4" />
       </svg>
     ),
-    headline: "Sigurnost na prvom mestu.",
-    sub: "Tapiz je dizajniran sa bezbednošću u osnovi — od autentikacije do zaštite podataka studenata.",
     mockup: <MockupBezbednost />,
-    features: [
-      { label: "2FA ZAŠTITA", title: "Dvofaktorska autentikacija", body: "TOTP putem Google Authenticator-a. Recovery kodovi uvek dostupni.", accent: "#534AB7" },
-      { label: "ROLLING QR", title: "QR koji se ne može zloupotrebiti", body: "30s refresh, vezan za studenta i termin — kopiranje ne funkcioniše.", accent: "#378ADD" },
-      { label: "AUDIT LOG", title: "Transparentnost akcija", body: "Ko je, kada i šta promenio — uvek vidljivo, integritet zagarantovan.", accent: "#1D9E75" },
-      { label: "PRIVATNOST", title: "Uloge i dozvole", body: "Striktno razdvajanje — asistenti vide samo svoje studente.", accent: "#D4537E" },
-    ],
+    featureAccents: ["#534AB7", "#378ADD", "#1D9E75", "#D4537E"],
   },
 ];
 
 export function Features() {
+  const { t } = useTranslation();
   const [active, setActive] = useState(0);
+
+  const TABS = [
+    {
+      ...TAB_META[0],
+      label: t("landing.features.tabs.assistants"),
+      headline: t("landing.features.assistants.headline"),
+      sub: t("landing.features.assistants.description"),
+      features: [
+        { label: t("landing.navbar.features.qrAttendance"), title: t("features.assistants.qr.title", "Scanning in 2 seconds"), body: t("features.assistants.qr.body", "Rolling QR code that refreshes every 30s."), accent: "#378ADD" },
+        { label: t("landing.navbar.features.scoresheets"), title: t("features.assistants.scores.title", "Direct entry, auto-scoring"), body: t("features.assistants.scores.body", "Auto sum, threshold and CSV/PDF export."), accent: "#BA7517" },
+        { label: t("landing.navbar.features.analytics"), title: t("features.assistants.analytics.title", "Real-time trends"), body: t("features.assistants.analytics.body", "Dashboard per subject, group and student."), accent: "#1D9E75" },
+        { label: t("landing.navbar.features.qrAttendance", "CALENDAR"), title: t("features.assistants.calendar.title", "Session overview"), body: t("features.assistants.calendar.body", "Plan sessions, students always know the next one."), accent: "#534AB7" },
+      ],
+    },
+    {
+      ...TAB_META[1],
+      label: t("landing.features.tabs.students"),
+      headline: t("landing.features.students.headline"),
+      sub: t("landing.features.students.description"),
+      features: [
+        { label: t("landing.navbar.features.qrAttendance"), title: t("features.students.qr.title", "Attendance in 2 seconds"), body: t("features.students.qr.body", "Open Tapiz, point camera — confirmed instantly."), accent: "#378ADD" },
+        { label: t("landing.navbar.features.scoresheets"), title: t("features.students.results.title", "Scores and attendance live"), body: t("features.students.results.body", "See results as soon as entered."), accent: "#1D9E75" },
+        { label: t("landing.navbar.features.analytics", "CALENDAR"), title: t("features.students.calendar.title", "Session schedule"), body: t("features.students.calendar.body", "All upcoming sessions in one place."), accent: "#534AB7" },
+        { label: t("landing.navbar.features.analytics", "NOTIFICATIONS"), title: t("features.students.notif.title", "Session notifications"), body: t("features.students.notif.body", "Alerts about new sessions and scores."), accent: "#D4537E" },
+      ],
+    },
+    {
+      ...TAB_META[2],
+      label: t("landing.features.tabs.security"),
+      headline: t("landing.features.security.headline"),
+      sub: t("landing.features.security.description"),
+      features: [
+        { label: "2FA", title: t("features.security.twofa.title", "Two-factor authentication"), body: t("features.security.twofa.body", "TOTP via Google Authenticator."), accent: "#534AB7" },
+        { label: "ROLLING QR", title: t("features.security.qr.title", "QR that can't be misused"), body: t("features.security.qr.body", "30s refresh, bound to student and session."), accent: "#378ADD" },
+        { label: "AUDIT LOG", title: t("features.security.audit.title", "Action transparency"), body: t("features.security.audit.body", "Who, when and what changed — always visible."), accent: "#1D9E75" },
+        { label: t("landing.navbar.features.security", "PRIVACY"), title: t("features.security.privacy.title", "Roles and permissions"), body: t("features.security.privacy.body", "Strict separation — assistants see only their students."), accent: "#D4537E" },
+      ],
+    },
+  ];
+
   const tab = TABS[active];
 
   return (
@@ -232,34 +250,34 @@ export function Features() {
 
         {/* Header */}
         <div className="mb-14">
-          <div className="kicker text-primary-300 mb-3">// funkcionalnosti</div>
+          <div className="kicker text-primary-300 mb-3">{t("landing.features.kicker")}</div>
           <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-bold tracking-[-0.03em] leading-tight text-txt-1 max-w-lg">
-            Sve što vam treba,<br />na jednom mestu.
+            {t("landing.features.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-md" style={{ color: "var(--color-txt-3)" }}>
-            Tapiz pokriva kompletan akademski ciklus — od evidencije do analize.
+            {t("landing.features.description")}
           </p>
         </div>
 
         {/* Tab bar */}
         <div className="flex mb-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
-          {TABS.map((t, i) => (
+          {TABS.map((tabItem, i) => (
             <button
-              key={t.id}
+              key={tabItem.id}
               onClick={() => setActive(i)}
               className="relative flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors duration-150"
               style={{
                 color: active === i ? "var(--color-txt-1)" : "var(--color-txt-4)",
                 background: "transparent",
                 border: "none",
-                borderBottom: active === i ? `2px solid ${t.accent}` : "2px solid transparent",
+                borderBottom: active === i ? `2px solid ${tabItem.accent}` : "2px solid transparent",
                 marginBottom: -1,
                 cursor: "pointer",
                 fontFamily: "var(--font-display)",
               }}
             >
-              <span style={{ color: active === i ? t.accent : "var(--color-txt-4)", transition: "color 0.15s" }}>{t.icon}</span>
-              {t.label}
+              <span style={{ color: active === i ? tabItem.accent : "var(--color-txt-4)", transition: "color 0.15s" }}>{tabItem.icon}</span>
+              {tabItem.label}
             </button>
           ))}
         </div>

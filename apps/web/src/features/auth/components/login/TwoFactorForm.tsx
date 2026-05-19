@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Check, Alert, ArrowLeft, Shield } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -16,6 +17,7 @@ interface TwoFactorFormProps {
 }
 
 export default function TwoFactorForm({ email, method = "email", loading, error, shake, onSubmit, onBack, onErrorClear }: TwoFactorFormProps) {
+  const { t } = useTranslation();
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const [mode, setMode] = useState<TwoFaMode>("otp");
   const [recoveryCode, setRecoveryCode] = useState("");
@@ -61,13 +63,13 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="mb-6">
           <button onClick={() => { setMode("otp"); onErrorClear(); setRecoveryCode(""); }}
             className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 mb-4 transition-colors">
-            <ArrowLeft size={14} /> Nazad na verifikaciju
+            <ArrowLeft size={14} /> {t("auth.login.twoFactor.recovery.backToVerify")}
           </button>
           <div className="mb-3">
             <Shield size={28} className="text-amber-500" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">Recovery kod</h1>
-          <p className="text-gray-400 mt-1 text-sm">Unesite jedan od vaših recovery kodova koji ste sačuvali pri podešavanju 2FA.</p>
+          <h1 className="text-xl font-bold text-gray-900">{t("auth.login.twoFactor.recovery.title")}</h1>
+          <p className="text-gray-400 mt-1 text-sm">{t("auth.login.twoFactor.recovery.description")}</p>
         </div>
         {error && (
           <div className="mb-4 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700">
@@ -75,7 +77,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           </div>
         )}
         <div className="mb-4">
-          <label className="text-sm font-medium text-gray-700 mb-2 block">Recovery kod</label>
+          <label className="text-sm font-medium text-gray-700 mb-2 block">{t("auth.login.twoFactor.recovery.label")}</label>
           <input autoFocus className="input-field font-mono tracking-widest text-center text-lg"
             placeholder="A3F2C1B4E7" value={recoveryCode} maxLength={10}
             onChange={(e) => { onErrorClear(); setRecoveryCode(e.target.value.toUpperCase()); }}
@@ -83,7 +85,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         </div>
         <Button variant="primary" fullWidth size="lg" onClick={() => onSubmit(recoveryCode)}
           loading={loading} disabled={!recoveryCode.trim()} icon={<Check size={15} />}>
-          Potvrdi recovery kod
+          {t("auth.login.twoFactor.recovery.confirm")}
         </Button>
       </div>
     );
@@ -95,15 +97,15 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="relative inline-flex mb-2 -ml-1">
           <Shield size={28} className="text-primary-600" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dvofaktorska verifikacija</h1>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("auth.login.twoFactor.title")}</h1>
         <p className="text-gray-400 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
-            <>Otvorite vašu <span className="font-semibold text-gray-600">autentifikator aplikaciju</span> i unesite 6-cifreni kod za{" "}
+            <>{t("auth.login.twoFactor.totpDesc")}{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
           ) : (
-            <>Kod smo poslali na{" "}
+            <>{t("auth.login.twoFactor.emailDesc")}{" "}
               <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
-              . Važi <span className="text-gray-500 font-medium">15 minuta</span>.</>
+              . {t("auth.login.twoFactor.validFor")}.</>
           )}
         </p>
       </div>
@@ -115,7 +117,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           </div>
         )}
         <div className="mb-2">
-          <p className="text-sm font-medium text-gray-700 mb-3">Unesite 6-cifreni kod</p>
+          <p className="text-sm font-medium text-gray-700 mb-3">{t("auth.login.twoFactor.enterCode")}</p>
           <div className="flex gap-2.5 justify-between">
             {digits.map((digit, i) => (
               <div key={i} className="relative flex-1">
@@ -140,30 +142,30 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <div className="mt-3 h-1 w-full rounded-full overflow-hidden bg-primary-500">
             <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-800" style={{ width: `${progress}%` }} />
           </div>
-          <p className="text-[11px] text-gray-400 mt-1.5 text-right">{filled}/6 cifara</p>
+          <p className="text-[11px] text-gray-400 mt-1.5 text-right">{filled}/6 {t("auth.login.twoFactor.digits")}</p>
         </div>
 
         <div className="mt-5 space-y-3">
           <Button variant="primary" fullWidth size="lg" onClick={() => onSubmit(digits.join(""))} loading={loading} icon={<Check size={15} />}>
-            {loading ? "Proveravanje..." : "Potvrda koda"}
+            {loading ? t("auth.login.twoFactor.verifying") : t("auth.login.twoFactor.confirmCode")}
           </Button>
           <button type="button" onClick={onBack} className="w-full flex items-center justify-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 transition-colors py-2 rounded-lg hover:bg-gray-50">
-            <ArrowLeft size={14} /> Nazad na prijavu
+            <ArrowLeft size={14} /> {t("auth.login.twoFactor.backToLogin")}
           </button>
         </div>
       </div>
 
       <div className="mt-6 text-xs text-center text-gray-400 leading-relaxed">
         {method === "totp" ? (
-          <p>Nema pristupa aplikaciji?{" "}
+          <p>{t("auth.login.twoFactor.noAppAccess")}{" "}
             <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-600 hover:underline font-medium">
-              Koristite recovery kod
+              {t("auth.login.twoFactor.useRecovery")}
             </button>
           </p>
         ) : (
-          <p>Nije stigao kod?{" "}
-            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">Pošaljite ponovo</button>{" "}
-            ili kontaktirajte administratora.
+          <p>{t("auth.login.twoFactor.codeNotArrived")}{" "}
+            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">{t("auth.login.twoFactor.resend")}</button>{" "}
+            {t("auth.login.twoFactor.contactAdmin")}
           </p>
         )}
       </div>

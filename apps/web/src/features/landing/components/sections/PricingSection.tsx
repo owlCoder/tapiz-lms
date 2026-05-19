@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { PLANS } from "../../../plan/planData";
 
 function CheckIcon({ color }: { color: string }) {
@@ -10,6 +11,16 @@ function CheckIcon({ color }: { color: string }) {
 }
 
 export function PricingSection() {
+  const { t } = useTranslation();
+
+  const translatedPlans = PLANS.map((plan) => {
+    const key = plan.type as "starter" | "pro" | "institution";
+    const pt = t(`landing.pricing.plans.${key}`, { returnObjects: true }) as {
+      name: string; price: string; period?: string; badge?: string; description: string; features: string[]; cta: string;
+    };
+    return { ...plan, name: pt.name, price: pt.price, period: pt.period, badge: pt.badge, desc: pt.description, features: pt.features, cta: pt.cta };
+  });
+
   return (
     <section id="pricing" style={{ background: "var(--color-ink-100)" }} className="pb-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
@@ -19,21 +30,21 @@ export function PricingSection() {
             className="inline-block text-[11px] font-bold tracking-wider mb-3 px-3 py-1"
             style={{ color: "#534AB7", background: "rgba(83,74,183,0.1)", border: "1px solid rgba(83,74,183,0.25)" }}
           >
-            CENOVNIK
+            {t("landing.pricing.badge")}
           </span>
           <h2
             className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black tracking-tight leading-tight"
             style={{ color: "var(--color-txt-1)" }}
           >
-            Planovi.<br />Bez iznenađenja.
+            {t("landing.pricing.headline")}
           </h2>
           <p className="text-sm mt-3 max-w-sm mx-auto" style={{ color: "var(--color-txt-3)" }}>
-            Tapiz je besplatan tokom beta faze. Svi planovi uključuju sigurnost, podršku i redovne nadogradnje.
+            {t("landing.pricing.description")}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {PLANS.map((plan) => (
+          {translatedPlans.map((plan) => (
             <div
               key={plan.name}
               className="flex flex-col relative"
@@ -136,7 +147,7 @@ export function PricingSection() {
         </div>
 
         <p className="text-center text-xs mt-8" style={{ color: "var(--color-txt-4)" }}>
-          Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.
+          {t("landing.pricing.footer")}
         </p>
       </div>
     </section>
