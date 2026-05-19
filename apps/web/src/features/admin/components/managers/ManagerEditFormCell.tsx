@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Field, iS } from "../shared";
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function ManagerEditFormCell({ form, onChange, onSave, onCancel, isPending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-primary-300/40">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

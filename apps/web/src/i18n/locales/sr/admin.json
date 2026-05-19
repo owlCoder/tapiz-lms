@@ -1,0 +1,94 @@
+{
+  "universities": {
+    "title": "Univerziteti",
+    "subtitle": "{{count}} {{label}} · Upravljanje licencama i planovima",
+    "toggleOpen": "Novi univerzitet",
+    "toggleClose": "Zatvori",
+    "info": "Pregled svih univerziteta sa upravljanjem podacima, planovima i licencama.",
+    "section": "LISTA UNIVERZITETA",
+    "columns": {
+      "name": "NAZIV",
+      "short": "KRATKO",
+      "city": "GRAD",
+      "plan": "PLAN",
+      "license": "LICENCA",
+      "actions": "AKCIJE"
+    },
+    "empty": "Nema univerziteta",
+    "confirm": {
+      "deleteTitle": "Obrisati \"{{name}}\"?",
+      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj univerzitet biće izgubljeni.",
+      "delete": "Obriši"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Aktivan",
+      "inactive": "Neaktivan",
+      "licenseActive": "Aktivna",
+      "archived": "Arhivirano"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Institucija"
+    },
+    "filters": {
+      "label": "Filteri:",
+      "allUniversities": "Svi univerziteti",
+      "allFaculties": "Svi fakulteti",
+      "majorPlaceholder": "Smer (npr. PR)"
+    },
+    "searchPlaceholder": "Pretraga...",
+    "fields": {
+      "name": "Naziv",
+      "shortName": "Kratko ime",
+      "city": "Grad (opciono)",
+      "university": "Univerzitet",
+      "faculty": "Fakultet",
+      "plan": "Plan",
+      "planExpires": "Ističe (opciono)",
+      "licenseExpires": "Licenca ističe (opciono)",
+      "licenseActive": "Licenca aktivna",
+      "email": "Email",
+      "firstName": "Ime",
+      "lastName": "Prezime",
+      "password": "Lozinka"
+    },
+    "placeholders": {
+      "university": "Npr. Univerzitet u Novom Sadu",
+      "universityShort": "Npr. UNS",
+      "city": "Npr. Novi Sad",
+      "faculty": "Npr. Fakultet tehničkih nauka",
+      "facultyShort": "Npr. FTN"
+    },
+    "options": {
+      "noLink": "— Bez veze —",
+      "noFaculty": "— Bez fakulteta —",
+      "selectUniversity": "— Odaberi univerzitet —",
+      "selectFaculty": "— Odaberi fakultet —"
+    },
+    "actions": {
+      "edit": "Izmeni",
+      "license": "Licenca",
+      "delete": "Obriši",
+      "institution": "Institucija",
+      "faculty": "Fakultet",
+      "deactivate": "Deaktiviraj",
+      "activate": "Aktiviraj",
+      "create": "Kreiraj",
+      "change": "Promeni"
+    },
+    "errors": {
+      "createError": "Greška pri kreiranju.",
+      "createErrorCheck": "Greška pri kreiranju. Proverite podatke.",
+      "deleteDataLost": "Ova akcija je nepovratna. Svi podaci vezani za ovaj zapis biće izgubljeni.",
+      "enrollmentWarn": "Ova akcija briše prethodne enrollment podatke studenta."
+    },
+    "forms": {
+      "newUniversity": "NOVI UNIVERZITET",
+      "newFaculty": "NOVI FAKULTET",
+      "newManager": "NOVI FACULTY MENADŽER"
+    }
+  }
+}

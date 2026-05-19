@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { ArrowRight } from "../icons/LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
 
 export function Hero() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const { user, isAuthenticated, isLoading } = useAuth();
 
   return (

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
@@ -110,7 +110,7 @@ function ProductIcon4() {
 const PRODUCT_ICONS = [<ProductIcon1 />, <ProductIcon2 />, <ProductIcon3 />, <ProductIcon4 />];
 
 function MobileLangTiles() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const { language, setLanguage } = useLanguage();
 
   const OPTIONS: { value: Language; label: string; short: string }[] = [
@@ -144,7 +144,7 @@ function MobileLangTiles() {
 }
 
 export function Navbar() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);

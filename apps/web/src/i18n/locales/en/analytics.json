@@ -1,0 +1,173 @@
+{
+  "page": {
+    "title": "Attendance analytics",
+    "subtitle": "Detailed attendance analysis and student statistics by subject",
+    "info": "Attendance overview for the selected subject.",
+    "empty": "Select a subject to view analytics",
+    "emptyType": "No data for the selected session type."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "ranking": "Ranking",
+    "table": "Table",
+    "reports": "Reports",
+    "compare": "Compare",
+    "studentTrend": "Student trends"
+  },
+  "kpi": {
+    "enrolledStudents": "Enrolled students",
+    "sessionCount": "Sessions held",
+    "avgAttendance": "Average attendance",
+    "total": "total",
+    "inNorm": "In norm (≤{{threshold}} abs.)",
+    "outOf": "of {{count}} students"
+  },
+  "charts": {
+    "trend": {
+      "title": "Attendance trend by session",
+      "subtitle": "Trend of total recorded attendances by session",
+      "session": "T{{number}}",
+      "dataset": "Students present",
+      "movingAvg": "Moving average",
+      "yAxis": "Number of recorded attendances",
+      "noData": "No attendance data available"
+    },
+    "distribution": {
+      "title": "Student attendance distribution",
+      "subtitle": "Number of students by attendance rate — norm ≤{{threshold}} absences",
+      "dataset": "Students",
+      "tooltip": "{{count}} students",
+      "noData": "No distribution data available"
+    },
+    "cumulative": {
+      "title": "Cumulative attendance progress",
+      "subtitle": "Total recorded attendances across sessions",
+      "session": "Session {{number}}",
+      "dataset": "Cumulative attendance",
+      "tooltip": "Total attendances: {{count}}",
+      "yAxis": "Number of recorded attendances",
+      "noData": "No attendance data available"
+    },
+    "absenceSpikes": {
+      "title": "Unusual absence trend",
+      "subtitle": "Sessions with unusually high absence (red bars > 20%)",
+      "session": "Session {{number}}",
+      "dataset": "Absence rate (%)",
+      "tooltipNoData": "No data",
+      "tooltip": "{{pct}}% absent ({{count}} students)",
+      "yAxis": "Absences (%)",
+      "noData": "No attendance data available",
+      "noStudents": "No enrolled students"
+    },
+    "trendCompare": {
+      "noData": "No attendance distribution data available"
+    },
+    "distCompare": {
+      "noData": "No attendance distribution data available",
+      "tooltip": "{{label}}: {{count}} students"
+    }
+  },
+  "table": {
+    "student": "Student",
+    "index": "Student ID",
+    "attendance": "Attendance",
+    "percent": "%",
+    "status": "Status",
+    "searchPlaceholder": "Search by name / student ID...",
+    "noResults": "No results for the entered filter.",
+    "showing": "Showing {{shown}} of {{total}} students",
+    "noStudents": "No students match the filters"
+  },
+  "dotGrid": {
+    "kicker": "Attendance by sessions",
+    "present": "Present",
+    "absent": "Absent",
+    "title": "{{type}} session {{number}}: {{status}}"
+  },
+  "atRisk": {
+    "allOk": "All students are within the norm",
+    "allOkSub": "No student has exceeded the absence threshold",
+    "absShort": "pres.",
+    "remaining": "{{count}} more allowed"
+  },
+  "compare": {
+    "subjectA": "Subject A",
+    "subjectB": "Subject B",
+    "threshold": "Threshold: {{count}} absences",
+    "enrolled": "Enrolled",
+    "sessions": "Sessions",
+    "avgAttendance": "Average attendance",
+    "enrolledStudents": "Enrolled students",
+    "heldSessions": "Sessions held",
+    "atRiskStudents": "At-risk students",
+    "totalPresences": "Total presences",
+    "avgAbsences": "Average absences",
+    "title": "Direct comparison",
+    "subtitle": "Side-by-side overview of key indicators",
+    "thresholds": "threshold {{a}} / {{b}}",
+    "more": "More",
+    "less": "Less",
+    "equal": "equal",
+    "vs": "VS",
+    "selectSubject": "— Select subject —",
+    "selectSession": "— Select session —",
+    "sessionOption": "#{{number}} — {{type}}"
+  },
+  "subjectAttendance": {
+    "noData": "Student not enrolled or no data",
+    "threshold": "Threshold: {{count}}",
+    "atRisk": "At risk: {{absences}} absences (allowed {{threshold}})",
+    "inNorm": "In norm: {{absences}} absences",
+    "all": "ALL",
+    "trendLabel": "Attendance trend (groups of 4 sessions{{type}})",
+    "trendType": " · {{type}}",
+    "trendTooltipType": "Shows attendance for '{{type}}' in groups of 4 consecutive sessions",
+    "trendTooltipAll": "Shows total attendance in groups of 4 consecutive sessions (regardless of type)",
+    "present": "Present"
+  },
+  "reports": {
+    "generate": "Generate report",
+    "refresh": "Refresh report",
+    "loading": "Loading...",
+    "hint": "Click 'Generate report' to see the analysis",
+    "hintSub": "Weekly — last 7 days · Monthly — last 30 days",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "sessionType": "Session type:",
+    "allTypes": "All types",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "atRiskAlert_one": "{{count}} student is at or has exceeded the allowed absence threshold!",
+    "atRiskAlert_other": "{{count}} students are at or have exceeded the allowed absence threshold!",
+    "atRiskSub": "Subjects with at-risk students are automatically shown below.",
+    "emptyType": "No data for session type \"{{type}}\".",
+    "emptyPeriod": "No subjects for this period.",
+    "countType_one": "{{count}} subject for \"{{type}}\"",
+    "countType_other": "{{count}} subjects for \"{{type}}\""
+  },
+  "reportCard": {
+    "tabOverview": "Overview",
+    "tabAtRisk": "At-risk students",
+    "avg": "avg",
+    "edge": "on edge",
+    "trendTitle": "Response trend by session",
+    "trendDesc": "Above = 50% response - green marker, below 50% yellow marker",
+    "noData": "No data for the selected subject",
+    "lowestSessions": "Sessions with lowest response",
+    "sessionLabel": "T{{number}}",
+    "sessionCount": "{{count}} of {{total}} ({{pct}}%)",
+    "kpiAvg": "Average attendance",
+    "kpiEdge": "On threshold edge",
+    "kpiExceeded": "Exceeded threshold",
+    "kpiTotal": "Total enrolled",
+    "atRiskTitle": "Students on threshold edge or exceeded",
+    "scopedNote": "— scoped to \"{{type}}\"",
+    "colStudent": "Student",
+    "colAttendance": "Attendance",
+    "colStatus": "Status",
+    "exceeded": "Exceeded",
+    "remaining": "{{count}} more allowed",
+    "allOkType": "No one is on the threshold edge for \"{{type}}\".",
+    "allOkAll": "All students are on track — no one is on the threshold edge."
+  }
+}

@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Repeat, History, Pdf, Table } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
@@ -13,7 +13,7 @@ interface SheetActionBarProps {
 }
 
 export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHistory, exportingExcel, exportingPdf }: SheetActionBarProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('scoresheet');
   return (
     <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-row sm:flex-wrap sm:gap-2 sm:w-auto">
       <Button variant="secondary" onClick={onExcelExport} loading={exportingExcel} icon={<Table size={14} />} className="w-full sm:w-auto">

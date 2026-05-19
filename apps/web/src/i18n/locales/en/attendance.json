@@ -1,0 +1,61 @@
+{
+  "page": {
+    "title": "Attendance",
+    "subtitle": "{{count}} recorded attendances",
+    "info": "All recorded attendances for the selected subject.",
+    "empty": "No recorded attendances.",
+    "selectSubject": "Select a subject"
+  },
+  "toasts": {
+    "added": "Attendance added",
+    "addError": "Error adding attendance",
+    "bulkAddError": "Error adding bulk attendance",
+    "deleted": "Attendance deleted",
+    "deleteError": "Error deleting attendance",
+    "pdfError": "Error generating PDF"
+  },
+  "confirm": {
+    "deleteTitle": "Delete attendance",
+    "deleteDesc": "Attendance for student {{name}} for Session #{{number}} will be permanently deleted."
+  },
+  "exportPdf": "Export attendance to PDF",
+  "modal": {
+    "tabAll": "All ({{count}})",
+    "tabPresent": "Present ({{count}})",
+    "tabAbsent": "Absent ({{count}})",
+    "presentBadge": "{{count}} present",
+    "absentBadge": "{{count}} absent",
+    "allGroups": "All groups",
+    "group": "Group {{number}}",
+    "searchPlaceholder": "Search by name, major, student ID..."
+  },
+  "shared": {
+    "present": "Present",
+    "absent": "Absent",
+    "allPresent": "All students are present.",
+    "allPresentExcl": "All students are present!",
+    "noStudents": "No students.",
+    "noResults": "No results for \"{{search}}\".",
+    "noAttendanceForSession": "No recorded attendance for this session."
+  },
+  "sessions": {
+    "page": {
+      "title": "Sessions",
+      "subtitle": "{{filtered}} / {{total}} sessions",
+      "subtitleAll": "{{total}} sessions",
+      "info": "List of all sessions for the selected subject.",
+      "searchPlaceholder": "Search sessions...",
+      "emptySearch": "No sessions for \"{{search}}\".",
+      "emptyType": "No sessions of type \"{{type}}\".",
+      "empty": "No sessions created for this subject."
+    },
+    "toasts": {
+      "deleted": "Session successfully deleted",
+      "deleteError": "Error deleting session"
+    },
+    "confirm": {
+      "deleteTitle": "Delete session",
+      "deleteDesc": "This action will permanently delete the session and all recorded attendances for it."
+    }
+  }
+}

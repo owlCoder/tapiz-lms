@@ -1,0 +1,162 @@
+{
+  "greetings": {
+    "morning": "Dobro jutro",
+    "afternoon": "Dobar dan",
+    "evening": "Dobro veče",
+    "days": {
+      "0": "NED",
+      "1": "PON",
+      "2": "UTO",
+      "3": "SRE",
+      "4": "ČET",
+      "5": "PET",
+      "6": "SUB"
+    }
+  },
+  "student": {
+    "kpi": {
+      "attendanceRate": "STOPA PRISUSTVA",
+      "present": "PRISUTAN",
+      "absent": "IZOSTAO",
+      "streak": "STREAK",
+      "sessions": "termina",
+      "consecutive": "uzastopnih",
+      "requirementMet": "Uslov ispunjen",
+      "remainingAbsences": "Još {{count}} dozvoljenih",
+      "thresholdExceeded": "Prekoracen prag!"
+    },
+    "sections": {
+      "enrollment": "00 · UPIS NA PREDMETE",
+      "subject": "01 · PREDMET",
+      "announcements": "02 · OBJAVE",
+      "materials": "03 · MATERIJALI",
+      "quizzes": "04 · KVIZOVI",
+      "practical": "05 · PRAKTIČNE AKTIVNOSTI",
+      "attendanceByType": "06 · PRISUSTVO PO TIPU NASTAVE",
+      "about": "07 · O APLIKACIJI"
+    },
+    "blocks": {
+      "enrollment": "UPIS NA PREDMETE",
+      "attendance": "PRISUSTVO",
+      "forSubject": "za izabrani predmet",
+      "announcements": "OBJAVE",
+      "materials": "MATERIJALI",
+      "quizzes": "KVIZOVI",
+      "practical": "PRAKTIČNE AKTIVNOSTI",
+      "subjectSelection": "IZBOR PREDMETA"
+    },
+    "attendance": {
+      "attendanceCard": "PRISUSTVO",
+      "presentAbsent": "PRISUTAN / IZOSTAO",
+      "recordedSessions": "EVIDENTIRANI TERMINI",
+      "absent0": "0 izost.",
+      "threshold": "{{count}} izost. (prag)",
+      "noAttendance": "Nemate evidentiranih prisustva za ovaj tip nastave.",
+      "noSessions": "Nema termina za ovaj predmet."
+    }
+  },
+  "assistant": {
+    "kpi": {
+      "registeredStudents": "REGISTROVANI STUDENTI",
+      "onSubjects": "na {{count}} predmeta",
+      "activeSubjects": "AKTIVNIH PREDMETA",
+      "inactive": "{{count}} neaktivnih",
+      "allActive": "svi aktivni",
+      "avgAttendance": "PROSEČNO PRISUSTVO",
+      "weeklyAvg": "sedmični prosek",
+      "riskStudents": "STUDENTI U RIZIKU",
+      "monthlyAvg": "{{pct}}% mesečni prosek"
+    },
+    "sections": {
+      "licenseStatus": "STATUS LICENCE",
+      "shortcuts": "BRZE PREČICE",
+      "kpi": "KLJUČNI POKAZATELJI",
+      "attendanceSubjects": "PRISUSTVO I PREDMETI",
+      "monthly": "MESEČNI PREGLED I STUDENTI U RIZIKU",
+      "about": "O APLIKACIJI"
+    },
+    "shortcuts": {
+      "qr": "QR prisustvo",
+      "qrMeta": "Pokrenite skeniranje",
+      "scoresheets": "Bodovne tabele",
+      "scoresheetsMeta": "Unos i verzije poena",
+      "calendar": "Kalendar",
+      "calendarMeta": "Pregled termina",
+      "students": "Studenti",
+      "attendance": "Prisustvo",
+      "atRisk": "U riziku",
+      "time": "Vreme",
+      "notifications": "Obaveštenja",
+      "notificationsMeta": "Slanje studentima"
+    },
+    "charts": {
+      "subjectsByAttendance": "Predmeti po prisustvu",
+      "weeklyReport": "Sedmični izveštaj",
+      "noSubjectData": "Nema podataka o predmetima za ovaj period",
+      "subjectCol": "PREDMET",
+      "sessionsCol": "TERMINI",
+      "avgCol": "PROSEK",
+      "monthlyHeadline": "Mesečni pregled predmeta",
+      "monthlyKicker": "Prisustvo po predmetima",
+      "noMonthly": "Nema mesečnih podataka."
+    }
+  },
+  "admin": {
+    "label": "SUPER ADMIN · TAPIZ LMS",
+    "description": "Upravljate informacionim sistemom · Korekcija i pregled podataka",
+    "sections": {
+      "system": "STATUS SISTEMA",
+      "stats": "SISTEM U BROJEVIMA",
+      "modules": "MODULI",
+      "about": "O APLIKACIJI"
+    },
+    "kpi": {
+      "universities": "Univerziteta",
+      "assistants": "Asistenata",
+      "students": "Studenata",
+      "managers": "Menadžera",
+      "registered": "registrovanih",
+      "facultyManagers": "faculty manageri",
+      "active": "aktivnih"
+    },
+    "modules": {
+      "universities": "Univerziteti",
+      "universitiesDesc": "Upravljanje univerzitetima",
+      "faculties": "Fakulteti",
+      "facultiesDesc": "Upravljanje fakultetima",
+      "departments": "Departmani",
+      "departmentsDesc": "Upravljanje departmanima i katedrama",
+      "assistants": "Asistenti",
+      "assistantsDesc": "Upravljanje nastavnim osobljem",
+      "students": "Studenti",
+      "studentsDesc": "Upravljanje studentima",
+      "managers": "Menadžeri",
+      "managersDesc": "Odgovorna lica za fakultet"
+    }
+  },
+  "fm": {
+    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "sections": {
+      "licenseStatus": "STATUS LICENCE",
+      "facultyOverview": "PREGLED FAKULTETA",
+      "modules": "MODULI",
+      "about": "O APLIKACIJI"
+    },
+    "kpi": {
+      "assistants": "Asistenata",
+      "students": "Studenata",
+      "departments": "Departmana",
+      "teachingStaff": "nastavno osoblje",
+      "enrolledStudents": "upisani studenti",
+      "orgUnits": "org. jedinice"
+    },
+    "modules": {
+      "assistants": "Asistenti",
+      "assistantsDesc": "Nastavno osoblje fakulteta",
+      "students": "Studenti",
+      "studentsDesc": "Studenti upisani na fakultet",
+      "departments": "Departmani",
+      "departmentsDesc": "Departmani i katedre fakulteta"
+    }
+  }
+}

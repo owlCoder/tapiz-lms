@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -176,7 +176,7 @@ function CardAnalitika({ inView }: { inView: boolean }) {
 }
 
 export function BentoSection() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const { ref: sectionRef, inView } = useInView(0.1);
 
   const CARDS = [

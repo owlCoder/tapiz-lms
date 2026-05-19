@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { LogoMark } from "../../../../shared/components/icons";
 
 /* ─── Legal dialog ───────────────────────────────────────── */
 function LegalDialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   return (
     <div className="fixed inset-0 z-200 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
@@ -42,7 +42,7 @@ function LegalDialog({ title, onClose, children }: { title: string; onClose: () 
 }
 
 function PrivacyPolicy({ onClose }: { onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const sections = t("landing.footer.privacySections", { returnObjects: true }) as Array<{ title: string; text: string }>;
   return (
     <LegalDialog title={t("landing.footer.privacyTitle")} onClose={onClose}>
@@ -58,7 +58,7 @@ function PrivacyPolicy({ onClose }: { onClose: () => void }) {
 }
 
 function TermsOfService({ onClose }: { onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const sections = t("landing.footer.termsSections", { returnObjects: true }) as Array<{ title: string; text: string }>;
   return (
     <LegalDialog title={t("landing.footer.termsTitle")} onClose={onClose}>
@@ -84,7 +84,7 @@ function FooterIcon({ d, viewBox = "0 0 24 24" }: { d: string | React.ReactNode;
 
 /* ─── Footer ─────────────────────────────────────────────── */
 export function Footer() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
 

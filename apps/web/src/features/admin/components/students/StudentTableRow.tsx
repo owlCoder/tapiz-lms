@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Book, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -33,7 +33,7 @@ interface Props {
 }
 
 export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties, allFaculties, univId, facId, onUnivChange, onFacChange, onFaculty, onToggleActive, onSaveFaculty, onCancelFaculty, facultyPending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   const facultyLabel = s.facultyShortName ?? (s.facultyId ? (allFaculties.find((f) => f.id === s.facultyId)?.shortName ?? `F${s.facultyId}`) : null);
   const univLabel = s.universityShortName ?? (s.universityId ? (universities.find((u) => u.id === s.universityId)?.shortName ?? null) : null);
 

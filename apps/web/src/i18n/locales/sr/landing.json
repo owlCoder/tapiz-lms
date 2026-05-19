@@ -1,0 +1,267 @@
+{
+  "navbar": {
+    "product": "Proizvod",
+    "pricing": "Planovi",
+    "faq": "FAQ",
+    "login": "Prijava",
+    "register": "Registracija",
+    "dashboard": "Dashboard →",
+    "menu": "Meni",
+    "viewPlans": "Pogledaj planove →",
+    "sections": {
+      "product": "PROIZVOD",
+      "navigation": "NAVIGACIJA"
+    },
+    "features": {
+      "qrAttendance": "QR Prisustvo",
+      "qrAttendanceDesc": "Evidencija za 2 sekunde, rolling kod",
+      "scoresheets": "Bodovne tabele",
+      "scoresheetsDesc": "Auto-scoring, CSV/PDF export",
+      "analytics": "Analitika",
+      "analyticsDesc": "Trendovi i napredak u realnom vremenu",
+      "security": "Bezbednost",
+      "securityDesc": "2FA, TOTP, audit log"
+    }
+  },
+  "hero": {
+    "badge": "NOVO",
+    "subtitle": "Analitika i tabele · napredne statistike",
+    "headline": "Digitalna akademska evidencija",
+    "description": "QR prisustvo, bodovne tabele, izostanci, kalendar i analitika u jednom radnom prostoru za asistente i studente.",
+    "goToDashboard": "Prelazak na dashboard",
+    "createAccount": "Kreirajte nalog",
+    "haveAccount": "Imam nalog",
+    "chips": {
+      "qr": "QR skeniranje",
+      "scoresheets": "Bodovne tabele",
+      "security": "2FA sigurnost",
+      "analytics": "Analitika"
+    }
+  },
+  "features": {
+    "kicker": "// funkcionalnosti",
+    "headline": "Sve što vam treba, na jednom mestu.",
+    "description": "Tapiz pokriva kompletan akademski ciklus — od evidencije do analize.",
+    "tabs": {
+      "assistants": "Asistenti",
+      "students": "Studenti",
+      "security": "Bezbednost"
+    },
+    "assistants": {
+      "headline": "Upravljajte predmetima bez frke.",
+      "description": "QR evidencija, bodovne tabele i analitika — sve na jednom mestu. Setup traje manje od minute.",
+      "status": {
+        "active": "AKTIVAN",
+        "attendance": "PRISUSTVO · REALNO VREME",
+        "present": "prisutan",
+        "waiting": "čeka",
+        "refresh": "Osvežavanje koda"
+      }
+    },
+    "students": {
+      "headline": "Pratite sopstveni napredak.",
+      "description": "Sve evidencije i rezultati uvek dostupni, uvek tačni — s bilo kog uređaja bez instalacije.",
+      "progress": "Tvoj napredak · Semestar 2"
+    },
+    "security": {
+      "headline": "Sigurnost na prvom mestu.",
+      "description": "Tapiz je dizajniran sa bezbednošću u osnovi — od autentikacije do zaštite podataka studenata.",
+      "twoFactor": "Dvofaktorska zaštita",
+      "active": "AKTIVNA",
+      "activeSessions": "AKTIVNE SESIJE",
+      "current": "TRENUTNA",
+      "logout": "Odjavi",
+      "auditLog": "AUDIT LOG",
+      "events": {
+        "login": "Prijava",
+        "passwordChange": "Promena lozinke",
+        "twoFactor": "2FA aktiviran",
+        "today": "danas",
+        "ago3": "pre 3 dana",
+        "ago7": "pre 7 dana"
+      }
+    }
+  },
+  "bento": {
+    "kicker": "// kako radi",
+    "headline": "Digitalizujte evidenciju jednim klikom.",
+    "description": "Prestanite da skupljate papire i unosite podatke ručno. Tapiz automatizuje evidenciju prisustva i bodova — od asistenta do dekanata.",
+    "attendance": {
+      "label": "EVIDENCIJA PRISUSTVA",
+      "title": "Evidencija prisustva",
+      "description": "Brže. Student skenira QR i za 2 sekunde je evidentiran. Vidite ko je prisutan, ko kasni, ko nije.",
+      "statuses": {
+        "present": "prisutan",
+        "late": "kasni",
+        "absent": "odsutan",
+        "waiting": "čeka"
+      },
+      "summary": "4 prisutna · 1 kasni · 1 odsutan"
+    },
+    "scores": {
+      "label": "BODOVNE TABELE",
+      "title": "Bodovne tabele",
+      "description": "Preciznije. Direktan unos, automatski zbir, prag za prolaz i CSV/PDF export jednim klikom.",
+      "columns": {
+        "subject": "predmet",
+        "points": "bodovi",
+        "status": "status"
+      },
+      "statuses": {
+        "passed": "položen",
+        "inProgress": "u toku",
+        "notFailed": "nije pao"
+      }
+    },
+    "qrSecurity": {
+      "title": "Rolling QR zaštita",
+      "description": "Sigurnije. QR koji se ne može kopirati ni zloupotrebiti — osvežava se svakih 30 sekundi.",
+      "refreshLabel": "osvežava se za",
+      "hint": "Jedinstven · Vremenski ograničen. Vezan za termin i studenta"
+    },
+    "analytics": {
+      "label": "PRISUSTVO · 30 DANA",
+      "title": "Analitika prisustva",
+      "description": "Vidljivije. Trendovi prisustva, bodovne distribucije i napredak svakog studenta — odmah.",
+      "weeks": ["1n", "2n", "3n", "4n", "5n"]
+    }
+  },
+  "pricing": {
+    "badge": "CENOVNIK",
+    "headline": "Planovi. Bez iznenađenja.",
+    "description": "Tapiz je besplatan tokom beta faze. Svi planovi uključuju sigurnost, podršku i redovne nadogradnje.",
+    "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Besplatno",
+        "badge": "UVEK BESPLATNO",
+        "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
+        "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"],
+        "cta": "Počni odmah"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "Besplatno",
+        "period": "tokom beta faze",
+        "badge": "NAJPOPULARNIJI",
+        "description": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
+        "features": ["Neograničen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "Izveštaji o izostancima", "Prioritetna podrška"],
+        "cta": "Kreirajte Pro nalog"
+      },
+      "institution": {
+        "name": "Institucija",
+        "price": "Po dogovoru",
+        "description": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
+        "features": ["Sve iz Pro plana", "Višekorisnički admin panel", "SSO integracija", "Prilagođen onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"],
+        "cta": "Kontaktirajte nas"
+      }
+    }
+  },
+  "cta": {
+    "kicker": "// deli vas samo jedan klik",
+    "headline": "Spremni za digitalnu evidenciju?",
+    "description": "Pridružite se stotinama korisnika koji su digitalizovali evidenciju prisustva i bodova. Besplatno tokom beta faze."
+  },
+  "whyTapiz": {
+    "kicker": "// poređenje",
+    "headline": "Zašto baš Tapiz?",
+    "description": "Tapiz radi stvari koje drugi sistemi ne rade — ili rade polovično.",
+    "columns": {
+      "tapiz": "Tapiz",
+      "old": "Stare metode",
+      "others": "Ostali"
+    },
+    "legend": {
+      "yes": "Da",
+      "partial": "Delimično",
+      "no": "Ne"
+    },
+    "rows": [
+      {"label": "QR prisustvo u realnom vremenu", "note": "Niko u regionu nema rolling QR vezan za studenta"},
+      {"label": "Bodovne tabele sa auto-formulama", "note": "Automatski zbir, prag, CSV/PDF export jednim klikom"},
+      {"label": "Napredna analitika i trendovi", "note": "Dashboard po predmetu, grupi i studentu"},
+      {"label": "Dvofaktorska autentikacija", "note": "TOTP + recovery kodovi, bez eksternih servisa"},
+      {"label": "Verzionisanje bodova", "note": "Ko je, kada i šta promenio — uvek vidljivo"},
+      {"label": "Mobilna aplikacija", "note": "QR skeniranje direktno iz pretraživača, bez instalacije"}
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "headline": "Često postavljana pitanja",
+    "description": "Sve što treba da znate pre nego što počnete.",
+    "items": [
+      {
+        "question": "Da li je Tapiz besplatan?",
+        "answer": "Da, Tapiz je potpuno besplatan tokom beta faze. Starter plan ostaje besplatan i nakon toga. Pro plan će imati simboličnu naknadu za institucije, ali studenti i asistenti na Starter planu nikada neće platiti."
+      },
+      {
+        "question": "Kako funkcioniše QR skeniranje prisustva?",
+        "answer": "Asistent pokreće sesiju za termin i prikazuje QR kod na projektoru ili monitoru. Studenti skeniraju kod kamerom mobilnog uređaja kroz pretraživač — bez instalacije aplikacije. Kod se osvežava svakih 30 sekundi, a ceo proces evidentiranja traje manje od 2 sekunde po studentu."
+      },
+      {
+        "question": "Mogu li studenti lažirati prisustvo?",
+        "answer": "Ne. QR kod je jedinstven za svaki termin i osvežava se svakih 30 sekundi. Pored toga, vezan je za konkretnog studenta i termin — kopiranje ili deljenje koda ne funkcioniše."
+      },
+      {
+        "question": "Gde se čuvaju podaci?",
+        "answer": "Svi podaci su šifrovani i čuvaju se na serverima u EU, u skladu sa GDPR regulativom. Pristup podacima je ograničen isključivo na ovlašćene korisnike institucije."
+      },
+      {
+        "question": "Da li Tapiz radi na mobilnim uređajima?",
+        "answer": "Da. Tapiz je optimizovan za mobilne uređaje — studenti koriste pretraživač za skeniranje QR koda, a asistenti imaju potpun pristup svim funkcijama i na tabletu i na telefonu."
+      },
+      {
+        "question": "Kako se uvode studenti u sistem?",
+        "answer": "Asistenti mogu ručno upisivati studente na predmete, ili koristiti grupni uvoz. Studenti se registruju sa akademskom email adresom i automatski se verifikuju kroz sistem institucije."
+      },
+      {
+        "question": "Mogu li eksportovati podatke?",
+        "answer": "Da. Evidencija prisustva i bodovne tabele mogu se eksportovati u PDF i CSV format jednim klikom. Izvoz je dostupan po predmetu, grupi ili za sve studente."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.",
+    "status": "STATUS · OPERATIONAL",
+    "columns": {
+      "product": "Proizvod",
+      "access": "Pristup",
+      "system": "Sistem"
+    },
+    "links": {
+      "features": "Funkcionalnosti",
+      "pricing": "Planovi",
+      "faq": "FAQ",
+      "login": "Prijava",
+      "register": "Registracija",
+      "forgotPassword": "Zaboravljena lozinka",
+      "statusPage": "Status sistema",
+      "changelog": "Istorija izmena"
+    },
+    "privacy": "Politika privatnosti",
+    "terms": "Uslovi korišćenja",
+    "privacyTitle": "Politika privatnosti",
+    "termsTitle": "Uslovi korišćenja",
+    "legalPrefix": "TAPIZ LMS · LEGAL",
+    "lastUpdated": "Poslednja izmena: 1. januara 2026.",
+    "privacySections": [
+      {"title": "1. Koje podatke prikupljamo", "text": "Prikupljamo isključivo podatke neophodne za funkcionisanje sistema: ime, prezime, akademski email, broj indeksa i podatke o prisustvu i bodovima."},
+      {"title": "2. Kako koristimo podatke", "text": "Podaci se koriste za evidenciju prisustva, bodovanje i analitiku u okviru vaše institucije. Ne prodajemo, ne delimo niti koristimo podatke u marketinške svrhe."},
+      {"title": "3. Bezbednost podataka", "text": "Svi podaci su šifrovani (TLS 1.3) u prenosu i AES-256 u mirovanju. Pristup je ograničen na ovlašćene korisnike institucije."},
+      {"title": "4. Čuvanje i brisanje podataka", "text": "Podaci se čuvaju dok je nalog aktivan. Na zahtev, podaci se mogu obrisati u roku od 30 dana."},
+      {"title": "5. Kolačići", "text": "Koristimo isključivo tehničke kolačiće neophodne za funkcionisanje aplikacije. Ne koristimo kolačiće trećih strana za praćenje."},
+      {"title": "6. Vaša prava", "text": "Imate pravo na uvid, ispravku i brisanje vaših podataka. Za zahteve kontaktirajte administratora vaše institucije."},
+      {"title": "7. Izmene politike", "text": "O svim promenama politike privatnosti bićete obavešteni putem sistema obaveštenja unutar aplikacije."}
+    ],
+    "termsSections": [
+      {"title": "1. Prihvatanje uslova", "text": "Korišćenjem Tapiz platforme prihvatate ove uslove korišćenja. Ukoliko se ne slažete, molimo vas da ne koristite platformu."},
+      {"title": "2. Upotreba naloga", "text": "Svaki korisnik odgovoran je za sigurnost svog naloga. Zabranjeno je deljenje pristupnih podataka ili kreiranje više naloga."},
+      {"title": "3. Akademski integritet", "text": "Sistem je dizajniran za tačnu evidenciju. Svaki pokušaj manipulacije evidencijom prisustva ili bodova je zabranjen i može imati akademske posledice."},
+      {"title": "4. Dostupnost usluge", "text": "Tapiz Labs nastoji da obezbedi dostupnost sistema 24/7, ali ne garantuje neprekidnu dostupnost tokom beta faze."},
+      {"title": "5. Intelektualna svojina", "text": "Sav softver, dizajn i sadržaj platforme je vlasništvo Tapiz Labs. Zabranjeno je kopiranje, distribucija ili modifikacija bez saglasnosti."},
+      {"title": "6. Ograničenje odgovornosti", "text": "Tapiz Labs nije odgovoran za direktne ili indirektne štete nastale usled korišćenja ili nemogućnosti korišćenja platforme."},
+      {"title": "7. Izmene uslova", "text": "Zadržavamo pravo izmene ovih uslova. Korisnici će biti obavešteni o značajnim izmenama putem aplikacije."}
+    ]
+  }
+}

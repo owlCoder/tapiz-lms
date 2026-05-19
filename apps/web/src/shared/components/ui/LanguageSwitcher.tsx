@@ -1,5 +1,5 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 import { useLanguage, type Language } from '../../../contexts/LanguageContext'
 
 function TranslateIcon({ size = 14 }: { size?: number }) {
@@ -39,7 +39,7 @@ interface LanguageSwitcherProps {
 }
 
 export function LanguageSwitcher({ variant = 'full', collapsed = false }: LanguageSwitcherProps) {
-  const { t } = useTranslation()
+  const { t } = useNamespace('common')
   const { language, setLanguage } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)

@@ -1,7 +1,7 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
 import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
@@ -25,7 +25,7 @@ export default function Layout({
 }) {
   const { user, logout } = useAuth();
   const { hasFeature } = usePlan();
-  const { t } = useTranslation();
+  const { t } = useNamespace('common');
   const navigate = useNavigate();
   const location = useLocation();
 

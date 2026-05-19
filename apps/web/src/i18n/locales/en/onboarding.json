@@ -1,0 +1,19 @@
+{
+  "step": "Step {{index}} of {{total}}",
+  "back": "Back",
+  "skip": "Skip guide",
+  "welcome": {
+    "description": "Tapiz is a platform for student attendance tracking and analytics. This guide walks you through the basic setup for your first subject.",
+    "features": {
+      "subjects": "Subjects",
+      "subjectsDesc": "Organize teaching by subjects",
+      "students": "Students",
+      "studentsDesc": "Manage students and enrollment",
+      "sessions": "Sessions and attendance",
+      "sessionsDesc": "Track attendance by sessions",
+      "qr": "QR scanning",
+      "qrDesc": "Fast attendance tracking"
+    },
+    "start": "Start Tapiz guide"
+  }
+}

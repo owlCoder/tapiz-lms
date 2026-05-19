@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -31,7 +31,7 @@ interface Props {
 }
 
 export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onSaveEdit, onCancelEdit, editPending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   const facLabel = m.facultyShortName ?? facultyLabel(m.facultyId);
 
   const univLabel = (() => {

@@ -1,5 +1,5 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 import { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 
 interface Props {
   message?: string;
@@ -7,7 +7,7 @@ interface Props {
 }
 
 export function EmptyState({ message, icon }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('common');
   return (
     <div className="text-center text-gray-400 py-12 card">
       {icon && <div className="mb-3 opacity-30 flex justify-center">{icon}</div>}

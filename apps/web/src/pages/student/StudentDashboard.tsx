@@ -1,6 +1,6 @@
+import { useNamespace } from '../../i18n/useNamespace';
 // pages/student/StudentDashboard.tsx
 import React, { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Doughnut } from "react-chartjs-2";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
@@ -63,7 +63,7 @@ interface PerTypeData {
 interface ThresholdBadgeProps { meetsRequirement: boolean; remainingAbsences: number; }
 
 function ThresholdBadge({ meetsRequirement, remainingAbsences }: ThresholdBadgeProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('dashboard');
   return meetsRequirement ? (
     <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-good/30 bg-good/10 text-good shrink-0">
       <Check size={10} />{t("dashboard.student.kpi.requirementMet")}
@@ -82,7 +82,7 @@ interface SessionTypePanelProps {
 }
 
 function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('dashboard');
   const {
     attendances, totalSessions, attended, pct, missing,
     remainingAbsences, meetsRequirement, streak, doughnutData,
@@ -252,7 +252,7 @@ function SectionBlock({ icon, title, children, delay = 0 }: {
 
 // --- Main dashboard ------------------------------------------------------------
 export default function StudentDashboard() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('dashboard');
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);

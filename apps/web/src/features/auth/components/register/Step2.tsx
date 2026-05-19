@@ -1,4 +1,5 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
+
 import { Eye, EyeOff, LockIcon } from "../../../../shared/components/icons";
 import { type RegisterForm, passwordStrength } from "../../../../utils/register";
 
@@ -7,7 +8,7 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
   showPw: boolean; setShowPw: (v: boolean) => void;
   showConfirm: boolean; setShowConfirm: (v: boolean) => void;
 }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const strength = form.password.length > 0 ? passwordStrength(form.password) : null;
   return (
     <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>

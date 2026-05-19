@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { PLANS } from "../../../plan/planData";
 
 function CheckIcon({ color }: { color: string }) {
@@ -11,7 +11,7 @@ function CheckIcon({ color }: { color: string }) {
 }
 
 export function PricingSection() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
 
   const translatedPlans = PLANS.map((plan) => {
     const key = plan.type as "starter" | "pro" | "institution";

@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, Gear } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { PlanBadge } from "../shared";
@@ -30,7 +30,7 @@ interface Props {
 }
 
 export function FacultyRow({ f, activeRow, nameForm, onNameFormChange, licForm, onLicFormChange, onEdit, onLicense, onDelete, onSaveEdit, onSaveLicense, onCancel, editPending, licensePending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   const isEditOpen = activeRow?.type === "edit" && activeRow.f.id === f.id;
   const isLicenseOpen = activeRow?.type === "license" && activeRow.f.id === f.id;
   const isActive = isEditOpen || isLicenseOpen;

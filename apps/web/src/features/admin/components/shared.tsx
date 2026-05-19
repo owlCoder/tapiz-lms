@@ -1,11 +1,11 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 import { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 import { Search, Info } from "../../../shared/components/icons";
 
 export const PLAN_LABEL: Record<string, string> = { starter: "Starter", pro: "Pro", institution: "Institution" };
 
 export function PlanBadge({ plan }: { plan: string }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   const cls =
     plan === "institution" ? "bg-primary-300/20 text-primary-300"
     : plan === "pro" ? "bg-signal-400/20 text-signal-400"
@@ -19,7 +19,7 @@ export function PlanBadge({ plan }: { plan: string }) {
 }
 
 export function StatusBadge({ active }: { active: boolean }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return active
     ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("adminShared.status.active")}</span>
     : <span className="font-mono text-[9px] tracking-widest uppercase text-warn">{t("adminShared.status.inactive")}</span>;
@@ -47,7 +47,7 @@ interface SearchBarProps {
 }
 
 export function SearchBar({ value, onChange, placeholder, width = 320 }: SearchBarProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <div className="relative" style={{ width }}>
       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
@@ -94,7 +94,7 @@ export function FilterBar({
   onUniversity, onFaculty,
   smer, onSmer,
 }: FilterBarProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
       <label className={labelCls + " mb-0"}>{t("adminShared.filters.label")}</label>

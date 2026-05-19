@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { ArrowRight } from "../icons/LandingIcons";
 
 export function CTA() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const { user, isAuthenticated, isLoading } = useAuth();
 
   return (

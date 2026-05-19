@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Field, iS } from "../shared";
@@ -19,7 +19,7 @@ interface Props {
 }
 
 export function FacultyFormCell({ universities, faculties, univId, facId, onUnivChange, onFacChange, onSave, onCancel, isPending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <td colSpan={6} className="px-5 py-4 bg-ink-200 border-t border-warn/40">
       <div className="flex items-start gap-2 px-3 py-2.5 mb-4 bg-warn/10 border border-warn text-xs text-warn font-mono">

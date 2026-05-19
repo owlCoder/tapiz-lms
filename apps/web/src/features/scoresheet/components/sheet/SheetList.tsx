@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { Table, X, Plus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
@@ -14,7 +14,7 @@ interface SheetListProps {
 }
 
 export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet, onNewSheet, loading }: SheetListProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('scoresheet');
   if (loading) {
     return (
       <div className="flex gap-2">

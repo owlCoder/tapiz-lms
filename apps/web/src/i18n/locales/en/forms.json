@@ -1,0 +1,28 @@
+{
+  "empty": "No forms",
+  "emptyHint": "Create your first form to start collecting responses.",
+  "createForm": "Create form",
+  "noResponses": "No responses",
+  "noResponsesHint": "Share the public link to collect responses.",
+  "copyPublicLink": "Copy public link",
+  "copyLink": "Copy link",
+  "exportExcel": "Export to Excel",
+  "exportPdf": "Export to PDF",
+  "back": "Back",
+  "questionTypes": {
+    "short": "Short text",
+    "long": "Long text",
+    "number": "Number",
+    "dropdown": "Dropdown"
+  },
+  "question": {
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "placeholder": "Question {{index}}",
+    "options": "Options",
+    "optionPlaceholder": "Option {{index}}",
+    "addOption": "Add option",
+    "required": "Required field",
+    "remove": "Remove question"
+  }
+}

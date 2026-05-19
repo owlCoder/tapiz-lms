@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 const ROW_VALUES: [boolean, boolean | "partial", boolean | "partial"][] = [
   [true, false,     "partial"],
@@ -16,7 +16,7 @@ function Dot({ v }: { v: boolean | "partial" }) {
 }
 
 export function WhyTapiz() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const rows = t("landing.whyTapiz.rows", { returnObjects: true }) as Array<{ label: string; note: string }>;
   const COLS_KEYS = ["tapiz", "old", "others"] as const;
   const COLS = COLS_KEYS.map(k => t(`landing.whyTapiz.columns.${k}`));

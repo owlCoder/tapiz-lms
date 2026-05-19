@@ -1,8 +1,9 @@
+import { useNamespace } from '../../i18n/useNamespace';
 // pages/auth/ResetPasswordPage.tsx
 // Reads ?token= from URL, shows a new-password form, and calls confirmPasswordReset.
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
@@ -10,7 +11,7 @@ import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel"
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
 export default function ResetPasswordPage() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") ?? "";
 

@@ -1,0 +1,65 @@
+{
+  "scan": {
+    "page": {
+      "title": "Skenirajte QR kod",
+      "subtitle": "Usmerite kameru prema QR kodu na ekranu asistenta",
+      "info": "Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na terminu. Usmerite kameru prema kodu i sačekajte potvrdu."
+    },
+    "camera": {
+      "inactive": "Kamera nije aktivna",
+      "noAccess": "Nije moguće pristupiti kameri",
+      "starting": "Pokretanje kamere",
+      "retry": "Pokušajte ponovo",
+      "stopping": "Zaustavljanje"
+    }
+  },
+  "status": {
+    "label": "// status sistema",
+    "loading": "Učitavanje…",
+    "unavailable": "Status nedostupan",
+    "someDown": "Jedan ili više servisa nedostupno.",
+    "allOk": "Svi sistemi rade normalno.",
+    "degraded": "Neki sistemi su degradovani.",
+    "path": "/status",
+    "noIncidents": "BEZ INCIDENATA",
+    "activeIncident": "INCIDENT AKTIVAN",
+    "updated": "Ažurirano: {{time}}",
+    "sections": {
+      "services": "Servisi",
+      "activeIncidents": "Aktivni incidenti",
+      "history": "Istorija incidenata"
+    },
+    "empty": {
+      "noIncidents": "Nema zabeleženih incidenata.",
+      "noServices": "Podaci o servisima nisu dostupni."
+    },
+    "serviceStatus": {
+      "operational": "Radi normalno",
+      "degraded": "Degradovano",
+      "down": "Nedostupno"
+    },
+    "incidentStatus": {
+      "investigating": "Istraživanje",
+      "identified": "Identifikovan",
+      "monitoring": "Praćenje",
+      "resolved": "Rešeno"
+    }
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// istorija izmena",
+    "title": "Istorija izmena",
+    "subtitle": "Sve promene, poboljšanja i ispravke — hronološkim redom.",
+    "badges": {
+      "new": "NOVO",
+      "improved": "POBOLJŠANO",
+      "fix": "ISPRAVKA"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "BETA",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "Istorija izmena nije dostupna."
+  }
+}

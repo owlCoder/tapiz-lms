@@ -1,10 +1,11 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
+
 import { Info, Mail, User } from "../../../../shared/components/icons";
 import { type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper } from "./FieldWrapper";
 
 export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: string, v: string) => void; setEmail?: (v: string) => void }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   return (
     <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
       <div className="grid grid-cols-2 gap-3">

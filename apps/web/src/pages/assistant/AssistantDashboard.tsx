@@ -1,5 +1,5 @@
+import { useNamespace } from '../../i18n/useNamespace';
 import { useState, useEffect, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import Layout from "../../shared/components/layout/UILayout";
 import { EmptyState } from "../../shared/components/shared/EmptyState";
@@ -26,7 +26,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
 export default function AssistantDashboard() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('dashboard');
   const { user } = useAuth();
   const { data: weeklyReport, isLoading: loadingWeekly } = useWeeklyReport();
   const { data: monthlyReport, isLoading: loadingMonthly } = useMonthlyReport();

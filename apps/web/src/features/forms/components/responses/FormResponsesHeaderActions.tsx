@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../shared/components/icons";
 
@@ -13,7 +13,7 @@ interface FormResponsesHeaderActionsProps {
 }
 
 export function FormResponsesHeaderActions({ onCopyLink, onExportExcel, onExportPdf, onBack, hasResponses, exportingExcel, exportingPdf }: FormResponsesHeaderActionsProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('forms');
   return (
     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:flex-wrap sm:gap-2">
       <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>

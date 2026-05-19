@@ -1,0 +1,28 @@
+{
+  "bell": {
+    "title": "Obaveštenja",
+    "new": "novo",
+    "markAll": "Označi sve",
+    "empty": "Nemate novih obaveštenja"
+  },
+  "modal": {
+    "title": "Slanje obaveštenja",
+    "noSubjects": "Nema aktivnih predmeta.",
+    "subjectLabel": "Predmet",
+    "recipientLabel": "Primalac",
+    "allStudents": "Svi upisani studenti",
+    "individual": "Pojedinačno",
+    "searchStudents": "Pretraži studente...",
+    "loadingStudents": "Učitavanje...",
+    "noStudents": "Nema studenata.",
+    "messageLabel": "Poruka",
+    "messagePlaceholder": "Tekst obaveštenja...",
+    "charCount": "{{count}} / 500",
+    "sendError": "Greška pri slanju. Pokušajte ponovo.",
+    "successTitle": "Obaveštenje poslato",
+    "successMessage": "Primljeno: {{count}} {{label}}",
+    "cancel": "Odustani",
+    "send": "Pošalji",
+    "close": "Zatvori"
+  }
+}

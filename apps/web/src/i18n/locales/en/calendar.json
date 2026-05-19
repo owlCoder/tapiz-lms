@@ -1,0 +1,22 @@
+{
+  "page": {
+    "title": "Session calendar",
+    "subtitle": "Overview of all sessions by subject",
+    "info": "Overview of all sessions arranged by date and subject.",
+    "empty": "No sessions created"
+  },
+  "shared": {
+    "today": "Today",
+    "loading": "Loading...",
+    "noSessions": "No sessions this month",
+    "session": "session",
+    "sessions": "sessions",
+    "present": "Present",
+    "absent": "Absent",
+    "noDateSelected": "No date selected",
+    "clickDate": "Click on a date with sessions",
+    "sessionNumber": "Session #{{number}}",
+    "attendanceRecorded": "Attendance recorded",
+    "noAttendance": "No attendance"
+  }
+}

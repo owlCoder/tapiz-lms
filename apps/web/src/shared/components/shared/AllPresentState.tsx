@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../i18n/useNamespace';
 import { CheckCircle } from "../icons";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export function AllPresentState({ message, sub, className = "py-8" }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('attendance');
   return (
     <div className={`flex flex-col items-center justify-center text-center ${className}`}>
       <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">

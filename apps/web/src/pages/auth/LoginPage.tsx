@@ -1,6 +1,7 @@
+import { useNamespace } from '../../i18n/useNamespace';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -26,7 +27,7 @@ export default function LoginPage() {
   const [totpConfirmedCodes, setTotpConfirmedCodes] = useState<string[] | undefined>(undefined);
   const [totpFinalAuth, setTotpFinalAuth]           = useState<{ token: string; role: string; firstName: string; lastName: string } | null>(null);
 
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const { login } = useAuth();
   const navigate = useNavigate();
 

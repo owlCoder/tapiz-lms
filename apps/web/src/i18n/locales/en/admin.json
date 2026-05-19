@@ -1,0 +1,94 @@
+{
+  "universities": {
+    "title": "Universities",
+    "subtitle": "{{count}} {{label}} · License and plan management",
+    "toggleOpen": "New university",
+    "toggleClose": "Close",
+    "info": "Overview of all universities with data, plan and license management.",
+    "section": "UNIVERSITY LIST",
+    "columns": {
+      "name": "NAME",
+      "short": "SHORT",
+      "city": "CITY",
+      "plan": "PLAN",
+      "license": "LICENSE",
+      "actions": "ACTIONS"
+    },
+    "empty": "No universities",
+    "confirm": {
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDesc": "This action is irreversible. All data associated with this university will be lost.",
+      "delete": "Delete"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "licenseActive": "Active",
+      "archived": "Archived"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Institution"
+    },
+    "filters": {
+      "label": "Filters:",
+      "allUniversities": "All universities",
+      "allFaculties": "All faculties",
+      "majorPlaceholder": "Major (e.g. CS)"
+    },
+    "searchPlaceholder": "Search...",
+    "fields": {
+      "name": "Name",
+      "shortName": "Short name",
+      "city": "City (optional)",
+      "university": "University",
+      "faculty": "Faculty",
+      "plan": "Plan",
+      "planExpires": "Expires (optional)",
+      "licenseExpires": "License expires (optional)",
+      "licenseActive": "License active",
+      "email": "Email",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "password": "Password"
+    },
+    "placeholders": {
+      "university": "E.g. University of Novi Sad",
+      "universityShort": "E.g. UNS",
+      "city": "E.g. Novi Sad",
+      "faculty": "E.g. Faculty of Technical Sciences",
+      "facultyShort": "E.g. FTN"
+    },
+    "options": {
+      "noLink": "— No link —",
+      "noFaculty": "— No faculty —",
+      "selectUniversity": "— Select university —",
+      "selectFaculty": "— Select faculty —"
+    },
+    "actions": {
+      "edit": "Edit",
+      "license": "License",
+      "delete": "Delete",
+      "institution": "Institution",
+      "faculty": "Faculty",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "create": "Create",
+      "change": "Change"
+    },
+    "errors": {
+      "createError": "Error creating record.",
+      "createErrorCheck": "Error creating record. Check the data.",
+      "deleteDataLost": "This action is irreversible. All data associated with this record will be lost.",
+      "enrollmentWarn": "This action deletes the student's previous enrollment data."
+    },
+    "forms": {
+      "newUniversity": "NEW UNIVERSITY",
+      "newFaculty": "NEW FACULTY",
+      "newManager": "NEW FACULTY MANAGER"
+    }
+  }
+}

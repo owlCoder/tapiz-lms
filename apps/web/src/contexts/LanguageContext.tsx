@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import i18n from '../i18n/config'
+import i18n, { loadAndSwitch } from '../i18n/config'
 
 export type Language = 'sr' | 'sr-Cyrl' | 'en'
 
@@ -17,9 +17,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    // i18n/config already fired loadLocale(initialLang); wait for it to land
+    // config.ts fired loadAndSwitch(initialLang, ['common']); wait for changeLanguage to fire
     const onLangChanged = () => setReady(true)
-    if (i18n.isInitialized && i18n.hasResourceBundle(language, 'translation')) {
+    if (i18n.isInitialized && i18n.hasResourceBundle(language, 'common')) {
       setReady(true)
     } else {
       i18n.on('languageChanged', onLangChanged)
@@ -28,10 +28,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function setLanguage(lang: Language) {
+  async function setLanguage(lang: Language) {
     localStorage.setItem('ev-lang', lang)
+    await loadAndSwitch(lang, ['common'])
     setLanguageState(lang)
-    i18n.changeLanguage(lang)
   }
 
   if (!ready) return null

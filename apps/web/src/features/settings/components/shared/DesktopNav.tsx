@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Section } from "../../../../types/SettingsDialog";
 import { Gear } from "../../../../shared/components/icons";
 
@@ -9,7 +9,7 @@ interface DesktopNavProps {
 }
 
 export function DesktopNav({ section, setSection, nav }: DesktopNavProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('settings');
   return (
     <div className="hidden sm:flex flex-col flex-1 py-4 px-2.5" style={{ background: "var(--color-ink-200)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 4px 12px", marginBottom: 4, borderBottom: "1px solid var(--color-border)", color: "var(--color-txt-4)" }}>

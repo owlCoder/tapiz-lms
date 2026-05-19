@@ -1,7 +1,8 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 // components/auth/LoginForm.tsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -20,7 +21,7 @@ export default function LoginForm({
   onSubmit,
   onErrorClear,
 }: LoginFormProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);

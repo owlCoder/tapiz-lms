@@ -1,0 +1,19 @@
+{
+  "step": "Korak {{index}} od {{total}}",
+  "back": "Nazad",
+  "skip": "Preskočite vodič",
+  "welcome": {
+    "description": "Tapiz je platforma za evidenciju i analitiku prisustva studenata. Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.",
+    "features": {
+      "subjects": "Predmeti",
+      "subjectsDesc": "Organizujte nastavu po predmetima",
+      "students": "Studenti",
+      "studentsDesc": "Upravljajte studentima i upisom",
+      "sessions": "Termini i prisustvo",
+      "sessionsDesc": "Pratite prisustvo po terminima",
+      "qr": "QR skeniranje",
+      "qrDesc": "Brza evidencija prisustva"
+    },
+    "start": "Pokrenite Tapiz vodič"
+  }
+}

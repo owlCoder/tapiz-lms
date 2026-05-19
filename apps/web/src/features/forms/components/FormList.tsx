@@ -1,5 +1,5 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
@@ -20,7 +20,7 @@ interface FormListProps {
 }
 
 export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm, onViewResponses, onToggleActive, onDeleteForm }: FormListProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('forms');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteFormId, setDeleteFormId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);

@@ -1,0 +1,28 @@
+{
+  "empty": "Nema formi",
+  "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",
+  "createForm": "Kreiranje forme",
+  "noResponses": "Nema odgovora",
+  "noResponsesHint": "Podelite javni link da biste prikupili odgovore.",
+  "copyPublicLink": "Kopiranje javnog linka",
+  "copyLink": "Kopiranje linka",
+  "exportExcel": "Izvoz u Excel",
+  "exportPdf": "Izvoz u PDF",
+  "back": "Nazad",
+  "questionTypes": {
+    "short": "Kratak tekst",
+    "long": "Dugačak tekst",
+    "number": "Broj",
+    "dropdown": "Padajuća lista"
+  },
+  "question": {
+    "moveUp": "Pomeri gore",
+    "moveDown": "Pomeri dole",
+    "placeholder": "Pitanje {{index}}",
+    "options": "Opcije",
+    "optionPlaceholder": "Opcija {{index}}",
+    "addOption": "Dodaj opciju",
+    "required": "Obavezno polje",
+    "remove": "Ukloni pitanje"
+  }
+}

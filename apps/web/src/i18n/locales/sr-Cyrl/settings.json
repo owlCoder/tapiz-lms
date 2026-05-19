@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "account": "Nalog",
+    "updates": "Ažuriranja",
+    "info": "Info"
+  },
+  "sections": {
+    "account": "Nalog",
+    "updates": "Ažuriranja",
+    "appInfo": "Informacije o aplikaciji"
+  },
+  "account": {
+    "security": "Bezbednost",
+    "changePassword": "Promena lozinke",
+    "changePasswordDesc": "Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka.",
+    "activeSession": "Aktivna sesija",
+    "activeSessionDesc": "Pregled podataka o trenutnoj prijavi.",
+    "personalData": "Lični podaci",
+    "editData": "Izmena podataka",
+    "editDataDescAssistant": "Promenite ime, prezime ili email adresu.",
+    "editDataDescStudent": "Promenite ime, prezime ili broj grupe.",
+    "deactivate": "Deaktiviranje naloga",
+    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
+  },
+  "password": {
+    "title": "Promena lozinke",
+    "description": "Unesite trenutnu lozinku i izaberite novu.",
+    "currentPassword": "Trenutna lozinka",
+    "newPassword": "Nova lozinka",
+    "minChars": "Minimum 6 karaktera",
+    "confirmPassword": "Potvrdi novu lozinku",
+    "errors": {
+      "minLength": "Nova lozinka mora imati najmanje 6 karaktera",
+      "noMatch": "Lozinke se ne poklapaju",
+      "changeError": "Greška pri promeni lozinke"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { AttendanceDonutChart } from "./AttendanceDonutChart";
@@ -34,7 +34,7 @@ export function AttendanceTabContent({
   tab, search, presentCount, absentCount,
   filteredPresent, filteredAbsent, filteredAll,
 }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('attendance');
   const showChart = !search && presentCount + absentCount > 0;
   const noResultsMsg = search ? t("attendanceShared.noResults", { search }) : t("attendanceShared.noAttendanceForSession");
 

@@ -1,6 +1,6 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import type { NavEntry, NavItem } from "../../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
@@ -40,7 +40,7 @@ export const MobileDrawerMenu = ({
   const [showMoreSheet, setShowMoreSheet] = useState(false);
   const { theme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
-  const { t } = useTranslation();
+  const { t } = useNamespace('common');
 
   const LANG_OPTIONS: { value: Language; label: string; short: string }[] = [
     { value: 'sr',      label: t('language.sr'),     short: t('language.srShort') },

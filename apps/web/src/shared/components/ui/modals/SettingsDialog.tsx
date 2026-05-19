@@ -1,6 +1,6 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { useTranslation } from "react-i18next";
 import { Section } from "../../../../types/SettingsDialog";
 import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants";
 import { X } from "../../icons";
@@ -15,7 +15,7 @@ interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ onClose }: SettingsDialogProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('settings');
   const [section, setSection] = useState<Section>("account");
 
   const NAV_ITEMS = NAV_SECTION_IDS.map((id) => ({

@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "account": "Account",
+    "updates": "Updates",
+    "info": "Info"
+  },
+  "sections": {
+    "account": "Account",
+    "updates": "Updates",
+    "appInfo": "Application information"
+  },
+  "account": {
+    "security": "Security",
+    "changePassword": "Change password",
+    "changePasswordDesc": "Update your login password. A strong password is recommended.",
+    "activeSession": "Active session",
+    "activeSessionDesc": "View current login details.",
+    "personalData": "Personal data",
+    "editData": "Edit data",
+    "editDataDescAssistant": "Change your first name, last name or email address.",
+    "editDataDescStudent": "Change your first name, last name or group number.",
+    "deactivate": "Deactivate account",
+    "deactivateDesc": "Permanently disables access. Data remains saved."
+  },
+  "password": {
+    "title": "Change password",
+    "description": "Enter your current password and choose a new one.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "minChars": "Minimum 6 characters",
+    "confirmPassword": "Confirm new password",
+    "errors": {
+      "minLength": "New password must be at least 6 characters",
+      "noMatch": "Passwords don't match",
+      "changeError": "Error changing password"
+    }
+  }
+}

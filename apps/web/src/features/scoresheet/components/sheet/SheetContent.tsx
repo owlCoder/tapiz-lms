@@ -1,5 +1,5 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
@@ -47,7 +47,7 @@ export interface SheetContentProps {
 }
 
 export function SheetContent({ sheet, visibleCols, savingCell, layout, columnActions, rowActions, dragHandlers }: SheetContentProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
 

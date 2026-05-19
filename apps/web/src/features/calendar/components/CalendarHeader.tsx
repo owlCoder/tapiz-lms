@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../i18n/useNamespace';
 import { ChevronLeft, ChevronRight } from "../../../shared/components/icons";
 import { TYPE_DOT_LEGEND, type SessionType } from "../../../constants/SessionTypes";
 import { MONTH_NAMES } from "../../../utils/date";
@@ -20,7 +20,7 @@ export function CalendarHeader({
   year, month, sessionCount, typesThisMonth, showAttendance,
   loading, isCurrentMonthView, onPrev, onNext, onGoToday,
 }: CalendarHeaderProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('calendar');
 
   const sessionLabel = loading
     ? t("calendarShared.loading")

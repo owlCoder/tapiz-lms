@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 /* ─── Mockup visuals per tab ─────────────────────────────── */
 
@@ -200,7 +200,7 @@ const TAB_META = [
 ];
 
 export function Features() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const [active, setActive] = useState(0);
 
   const TABS = [

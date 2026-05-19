@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../i18n/useNamespace';
 import { Search, X } from "../icons";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export function SearchInput({ value, onChange, placeholder, className = "" }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('common');
   return (
     <div className={`relative ${className}`}>
       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 pointer-events-none">

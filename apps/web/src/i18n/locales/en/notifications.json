@@ -1,0 +1,28 @@
+{
+  "bell": {
+    "title": "Notifications",
+    "new": "new",
+    "markAll": "Mark all",
+    "empty": "No new notifications"
+  },
+  "modal": {
+    "title": "Send notification",
+    "noSubjects": "No active subjects.",
+    "subjectLabel": "Subject",
+    "recipientLabel": "Recipient",
+    "allStudents": "All enrolled students",
+    "individual": "Individual",
+    "searchStudents": "Search students...",
+    "loadingStudents": "Loading...",
+    "noStudents": "No students.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Notification text...",
+    "charCount": "{{count}} / 500",
+    "sendError": "Error sending. Please try again.",
+    "successTitle": "Notification sent",
+    "successMessage": "Received: {{count}} {{label}}",
+    "cancel": "Cancel",
+    "send": "Send",
+    "close": "Close"
+  }
+}

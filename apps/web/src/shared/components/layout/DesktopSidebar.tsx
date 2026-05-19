@@ -1,7 +1,7 @@
+import { useNamespace } from '../../../i18n/useNamespace';
 // Collapsible desktop sidebar with accordion groups
 import { useState, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
 import { OnboardingWizard } from "../../../features/onboarding/components/OnboardingWizard";
@@ -56,7 +56,7 @@ export function DesktopSidebar({
   onLogout,
 }: DesktopSidebarProps) {
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t } = useNamespace('common');
   const { theme, setTheme } = useTheme();
   const activeGroupKey = groupKeyForPath(navItems, location.pathname);
   const [manuallyOpenGroups, setManuallyOpenGroups] = useState<Set<string>>(

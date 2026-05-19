@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../i18n/useNamespace';
 import { Calendar } from "../../../shared/components/icons";
 import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../../constants/SessionTypes";
@@ -14,7 +14,7 @@ interface CalendarDayDetailProps<TSession extends MinimalSession> {
 export function CalendarDayDetail<TSession extends MinimalSession>({
   selectedDate, sessions, attendedSessionIds, showAttendance,
 }: CalendarDayDetailProps<TSession>) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('calendar');
 
   if (!selectedDate || sessions.length === 0) {
     return (

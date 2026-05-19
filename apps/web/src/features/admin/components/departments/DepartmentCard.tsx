@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Ban, RefreshCw } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <div
       onClick={onSelect}

@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Users, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -34,7 +34,7 @@ interface Props {
 }
 
 export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, universities, instFaculties, allFaculties, allUniversities, onInst, onToggleActive, onSaveInst, onCancel, instPending }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   const isInstOpen = activeRow?.type === "inst" && activeRow.a.id === a.id;
 
   const facultyLabel = (() => {

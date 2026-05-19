@@ -1,6 +1,7 @@
+import { useNamespace } from '../../i18n/useNamespace';
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step0 } from "../../features/auth/components/register/Step0";
@@ -17,7 +18,7 @@ const APP_VERSION = __APP_VERSION__;
 
 
 export default function RegisterPage() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
   const [showPw, setShowPw] = useState(false);

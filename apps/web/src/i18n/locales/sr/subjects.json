@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Predmeti",
+    "subtitle": "{{count}} aktivnih predmeta",
+    "info": "Upravljajte predmetima — dodajte nove, arhivirajte ili aktivirajte postojeće.",
+    "newSubject": "Novi predmet"
+  },
+  "toasts": {
+    "created": "Predmet kreiran",
+    "updated": "Predmet ažuriran",
+    "activated": "Predmet aktiviran",
+    "deactivated": "Predmet deaktiviran",
+    "studentEnrolled": "Student upisan",
+    "studentUnenrolled": "Student ispisan",
+    "bulkUnenrolled": "Uspešno ispisano {{count}} studenata",
+    "bulkEnrollError": "Greška pri grupnom upisu",
+    "bulkUnenrollError": "Greška pri grupnom ispisu",
+    "selfEnrollEnabled": "Samostalni upis omogućen",
+    "selfEnrollDisabled": "Samostalni upis onemogućen",
+    "selfEnrollError": "Greška pri promeni podešavanja upisa",
+    "orderError": "Greška pri čuvanju redosleda predmeta"
+  },
+  "confirm": {
+    "archiveTitle": "Arhiviranje predmeta",
+    "archiveDesc": "Predmet {{name}} biće deaktiviran.",
+    "activateTitle": "Aktiviranje predmeta",
+    "activateDesc": "Predmet {{name}} će biti ponovo aktiviran.",
+    "activating": "Aktiviranje"
+  },
+  "tabs": {
+    "active": "Aktivni",
+    "inactive": "Neaktivni"
+  },
+  "form": {
+    "editTitle": "Izmena predmeta",
+    "newTitle": "Novi predmet",
+    "subtitle": "Potrebno je uneti podatke za predmet",
+    "nameLabel": "Naziv predmeta",
+    "namePlaceholder": "npr. Osnove programiranja",
+    "codeLabel": "Šifra predmeta",
+    "codePlaceholder": "npr. ODP",
+    "yearLabel": "Akademska godina",
+    "currentYear": " (trenutna)",
+    "maxAbsences": "Maks. broj izostanaka",
+    "maxAbsencesPlaceholder": "npr. 5",
+    "majorLabel": "Smer",
+    "majorNote": "nije moguće menjati",
+    "saveChanges": "Čuvanje izmena"
+  },
+  "students": {
+    "page": {
+      "title": "Studenti",
+      "subtitle": "{{count}} studenata",
+      "info": "Upravljajte studentima upisanim na predmet."
+    },
+    "table": {
+      "index": "Indeks",
+      "name": "Ime i prezime",
+      "email": "Email",
+      "group": "Grupa",
+      "actions": "Akcije",
+      "editData": "Izmena podataka",
+      "resetPassword": "Reset lozinke",
+      "groupLabel": "Grupa {{number}}",
+      "active": "Aktivna",
+      "inactive": "Neaktivna",
+      "empty": "Nema registrovanih studenata."
+    }
+  },
+  "grades": {
+    "page": {
+      "title": "Moji poeni",
+      "subtitle": "{{count}} predmeta · {{sheets}} tabela",
+      "noSheets": "Nema tabela poena",
+      "info": "Pregled vaših poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa kolonama koje je asistent kreirao.",
+      "empty": "Asistenti još nisu kreirali tabele poena za vaše predmete."
+    },
+    "card": {
+      "evidented": "Evidentirani poeni",
+      "pending": "Ceka se unos",
+      "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu."
+    }
+  },
+  "materials": {
+    "download": "Preuzmi",
+    "deleteFile": "Obriši",
+    "sizes": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB"
+    }
+  },
+  "posts": {
+    "downloadError": "Greška pri preuzimanju fajla",
+    "published": "Objavljeno",
+    "draft": "Nacrt",
+    "files_one": "{{count}} fajl",
+    "files_other": "{{count}} fajlova",
+    "readMore": "Čitaj više",
+    "edit": "Izmeni",
+    "publish": "Objavi",
+    "makeDraft": "Nacrt"
+  }
+}

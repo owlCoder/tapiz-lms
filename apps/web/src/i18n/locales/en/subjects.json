@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Subjects",
+    "subtitle": "{{count}} active subjects",
+    "info": "Manage subjects — add new, archive or reactivate existing ones.",
+    "newSubject": "New subject"
+  },
+  "toasts": {
+    "created": "Subject created",
+    "updated": "Subject updated",
+    "activated": "Subject activated",
+    "deactivated": "Subject deactivated",
+    "studentEnrolled": "Student enrolled",
+    "studentUnenrolled": "Student unenrolled",
+    "bulkUnenrolled": "Successfully unenrolled {{count}} students",
+    "bulkEnrollError": "Error with bulk enrollment",
+    "bulkUnenrollError": "Error with bulk unenrollment",
+    "selfEnrollEnabled": "Self-enrollment enabled",
+    "selfEnrollDisabled": "Self-enrollment disabled",
+    "selfEnrollError": "Error changing enrollment settings",
+    "orderError": "Error saving subject order"
+  },
+  "confirm": {
+    "archiveTitle": "Archive subject",
+    "archiveDesc": "Subject {{name}} will be deactivated.",
+    "activateTitle": "Activate subject",
+    "activateDesc": "Subject {{name}} will be reactivated.",
+    "activating": "Activating"
+  },
+  "tabs": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "form": {
+    "editTitle": "Edit subject",
+    "newTitle": "New subject",
+    "subtitle": "Enter the subject details",
+    "nameLabel": "Subject name",
+    "namePlaceholder": "e.g. Introduction to Programming",
+    "codeLabel": "Subject code",
+    "codePlaceholder": "e.g. CS101",
+    "yearLabel": "Academic year",
+    "currentYear": " (current)",
+    "maxAbsences": "Max absences",
+    "maxAbsencesPlaceholder": "e.g. 5",
+    "majorLabel": "Major",
+    "majorNote": "cannot be changed",
+    "saveChanges": "Save changes"
+  },
+  "students": {
+    "page": {
+      "title": "Students",
+      "subtitle": "{{count}} students",
+      "info": "Manage students enrolled in the subject."
+    },
+    "table": {
+      "index": "Student ID",
+      "name": "Full name",
+      "email": "Email",
+      "group": "Group",
+      "actions": "Actions",
+      "editData": "Edit data",
+      "resetPassword": "Reset password",
+      "groupLabel": "Group {{number}}",
+      "active": "Active",
+      "inactive": "Inactive",
+      "empty": "No registered students."
+    }
+  },
+  "grades": {
+    "page": {
+      "title": "My Points",
+      "subtitle": "{{count}} subjects · {{sheets}} sheets",
+      "noSheets": "No score sheets",
+      "info": "Overview of your points across all subjects you're enrolled in. Each subject shows score sheets with columns created by the assistant.",
+      "empty": "Assistants haven't created score sheets for your subjects yet."
+    },
+    "card": {
+      "evidented": "Recorded points",
+      "pending": "Awaiting entry",
+      "notEntered": "The assistant hasn't entered your points in this sheet yet."
+    }
+  },
+  "materials": {
+    "download": "Download",
+    "deleteFile": "Delete",
+    "sizes": {
+      "b": "B",
+      "kb": "KB",
+      "mb": "MB"
+    }
+  },
+  "posts": {
+    "downloadError": "Error downloading file",
+    "published": "Published",
+    "draft": "Draft",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "readMore": "Read more",
+    "edit": "Edit",
+    "publish": "Publish",
+    "makeDraft": "Draft"
+  }
+}

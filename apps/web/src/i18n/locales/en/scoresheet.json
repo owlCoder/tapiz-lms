@@ -1,0 +1,20 @@
+{
+  "newSheet": "New sheet",
+  "sheetTab": "Sheet",
+  "statsTab": "Statistics",
+  "exportExcel": "Export to Excel",
+  "exportPdf": "Export to PDF",
+  "transferPoints": "Transfer points",
+  "transferTooltip": "Transfer points from a previous sheet version to the current one",
+  "historyTooltip": "View all previous versions and changes to this sheet",
+  "changeLog": "Change log",
+  "modal": {
+    "title": "New sheet",
+    "subtitle": "Create a new sheet with columns",
+    "nameLabel": "Sheet name",
+    "namePlaceholder": "e.g. Midterm 1",
+    "yearLabel": "Academic year",
+    "yearPlaceholder": "e.g. 2025-2026",
+    "create": "Create"
+  }
+}

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 export function FAQ() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('landing');
   const [open, setOpen] = useState<number | null>(null);
   const items = t("landing.faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
 

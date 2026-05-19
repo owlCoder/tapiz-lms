@@ -1,6 +1,7 @@
+import { useNamespace } from '../../i18n/useNamespace';
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import { authService } from "../../services/authService";
 import { Mail, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
@@ -8,7 +9,7 @@ import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel"
 import { TapizCaptcha } from "../../features/auth/components/TapizCaptcha";
 
 export default function ForgotPasswordPage() {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const [email, setEmail] = useState("");
   const [captchaPassed, setCaptchaPassed] = useState(false);
   const [loading, setLoading] = useState(false);

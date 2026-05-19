@@ -1,6 +1,6 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useTranslation } from "react-i18next";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { Bell, CheckCircle, X } from "../../icons";
 
@@ -14,7 +14,7 @@ function formatTime(iso: string) {
 }
 
 export function NotificationBell({ className = "" }: { className?: string }) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('notifications');
   const { notifications, unreadCount, markAllRead, markOneRead } = useNotifications();
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);

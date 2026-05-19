@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Ban, RefreshCw } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function ChairCard({ ch, onEdit, onArchive }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <div className={`border border-border bg-ink-200 p-3 transition-colors hover:border-border-hi ${!ch.isActive ? "opacity-50" : ""}`}>
       <div className="flex items-start justify-between gap-2">

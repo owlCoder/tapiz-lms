@@ -1,0 +1,61 @@
+{
+  "page": {
+    "title": "Prisustva",
+    "subtitle": "{{count}} evidentiranih prisustva",
+    "info": "Sva evidentirana prisustva za izabrani predmet.",
+    "empty": "Nema evidentiranih prisustva.",
+    "selectSubject": "Odaberite predmet"
+  },
+  "toasts": {
+    "added": "Prisustvo dodato",
+    "addError": "Greška pri dodavanju",
+    "bulkAddError": "Greška pri grupnom dodavanju",
+    "deleted": "Prisustvo obrisano",
+    "deleteError": "Greška pri brisanju",
+    "pdfError": "Greška pri generisanju PDF-a"
+  },
+  "confirm": {
+    "deleteTitle": "Brisanje prisustva",
+    "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} bice trajno obrisano."
+  },
+  "exportPdf": "Izvoz prisustva u PDF",
+  "modal": {
+    "tabAll": "Svi ({{count}})",
+    "tabPresent": "Prisutni ({{count}})",
+    "tabAbsent": "Odsutni ({{count}})",
+    "presentBadge": "{{count}} prisutnih",
+    "absentBadge": "{{count}} odsutnih",
+    "allGroups": "Sve grupe",
+    "group": "Grupa {{number}}",
+    "searchPlaceholder": "Pretražite po imenu, smeru, indeksu..."
+  },
+  "shared": {
+    "present": "Prisutan",
+    "absent": "Odsutan",
+    "allPresent": "Svi studenti su prisutni.",
+    "allPresentExcl": "Svi studenti su prisutni!",
+    "noStudents": "Nema studenata.",
+    "noResults": "Nema rezultata za \"{{search}}\".",
+    "noAttendanceForSession": "Nema evidentiranih prisustva za ovaj termin."
+  },
+  "sessions": {
+    "page": {
+      "title": "Termini",
+      "subtitle": "{{filtered}} / {{total}} termina",
+      "subtitleAll": "{{total}} termina",
+      "info": "Lista svih termina za izabrani predmet.",
+      "searchPlaceholder": "Pretražite termin...",
+      "emptySearch": "Nema termina za \"{{search}}\".",
+      "emptyType": "Nema termina tipa \"{{type}}\".",
+      "empty": "Nema kreiranih termina za ovaj predmet."
+    },
+    "toasts": {
+      "deleted": "Termin je uspešno obrisan",
+      "deleteError": "Greška pri brisanju termina"
+    },
+    "confirm": {
+      "deleteTitle": "Brisanje termina",
+      "deleteDesc": "Ova akcija će trajno obrisati termin i sva evidentirana prisustva za njega."
+    }
+  }
+}

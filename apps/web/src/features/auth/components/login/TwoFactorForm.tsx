@@ -1,5 +1,6 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
-import { useTranslation } from "react-i18next";
+
 import { Check, Alert, ArrowLeft, Shield } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -17,7 +18,7 @@ interface TwoFactorFormProps {
 }
 
 export default function TwoFactorForm({ email, method = "email", loading, error, shake, onSubmit, onBack, onErrorClear }: TwoFactorFormProps) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('auth');
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const [mode, setMode] = useState<TwoFaMode>("otp");
   const [recoveryCode, setRecoveryCode] = useState("");

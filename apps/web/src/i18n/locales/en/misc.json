@@ -1,0 +1,65 @@
+{
+  "scan": {
+    "page": {
+      "title": "Scan QR code",
+      "subtitle": "Point your camera at the QR code on the assistant's screen",
+      "info": "Scan the QR code the assistant displays on the projector or monitor to record attendance. Point your camera at the code and wait for confirmation."
+    },
+    "camera": {
+      "inactive": "Camera not active",
+      "noAccess": "Unable to access camera",
+      "starting": "Starting camera",
+      "retry": "Try again",
+      "stopping": "Stopping"
+    }
+  },
+  "status": {
+    "label": "// system status",
+    "loading": "Loading…",
+    "unavailable": "Status unavailable",
+    "someDown": "One or more services unavailable.",
+    "allOk": "All systems operational.",
+    "degraded": "Some systems are degraded.",
+    "path": "/status",
+    "noIncidents": "NO INCIDENTS",
+    "activeIncident": "INCIDENT ACTIVE",
+    "updated": "Updated: {{time}}",
+    "sections": {
+      "services": "Services",
+      "activeIncidents": "Active incidents",
+      "history": "Incident history"
+    },
+    "empty": {
+      "noIncidents": "No recorded incidents.",
+      "noServices": "Service data unavailable."
+    },
+    "serviceStatus": {
+      "operational": "Operational",
+      "degraded": "Degraded",
+      "down": "Unavailable"
+    },
+    "incidentStatus": {
+      "investigating": "Investigating",
+      "identified": "Identified",
+      "monitoring": "Monitoring",
+      "resolved": "Resolved"
+    }
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// changelog",
+    "title": "Changelog",
+    "subtitle": "All changes, improvements and fixes — in chronological order.",
+    "badges": {
+      "new": "NEW",
+      "improved": "IMPROVED",
+      "fix": "FIX"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "BETA",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "Changelog unavailable."
+  }
+}

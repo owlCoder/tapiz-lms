@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function FacultyCreateForm({ form, onChange, onSave, onCancel, isPending, isError }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('admin');
   return (
     <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
       <SectionHeader num="+" title={t("adminShared.forms.newFaculty")} />

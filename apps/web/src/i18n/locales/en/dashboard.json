@@ -1,0 +1,162 @@
+{
+  "greetings": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "days": {
+      "0": "SUN",
+      "1": "MON",
+      "2": "TUE",
+      "3": "WED",
+      "4": "THU",
+      "5": "FRI",
+      "6": "SAT"
+    }
+  },
+  "student": {
+    "kpi": {
+      "attendanceRate": "ATTENDANCE RATE",
+      "present": "PRESENT",
+      "absent": "ABSENT",
+      "streak": "STREAK",
+      "sessions": "sessions",
+      "consecutive": "consecutive",
+      "requirementMet": "Requirement met",
+      "remainingAbsences": "{{count}} more allowed",
+      "thresholdExceeded": "Threshold exceeded!"
+    },
+    "sections": {
+      "enrollment": "00 · COURSE ENROLLMENT",
+      "subject": "01 · SUBJECT",
+      "announcements": "02 · ANNOUNCEMENTS",
+      "materials": "03 · MATERIALS",
+      "quizzes": "04 · QUIZZES",
+      "practical": "05 · PRACTICAL ACTIVITIES",
+      "attendanceByType": "06 · ATTENDANCE BY SESSION TYPE",
+      "about": "07 · ABOUT APP"
+    },
+    "blocks": {
+      "enrollment": "COURSE ENROLLMENT",
+      "attendance": "ATTENDANCE",
+      "forSubject": "for selected subject",
+      "announcements": "ANNOUNCEMENTS",
+      "materials": "MATERIALS",
+      "quizzes": "QUIZZES",
+      "practical": "PRACTICAL ACTIVITIES",
+      "subjectSelection": "SUBJECT SELECTION"
+    },
+    "attendance": {
+      "attendanceCard": "ATTENDANCE",
+      "presentAbsent": "PRESENT / ABSENT",
+      "recordedSessions": "RECORDED SESSIONS",
+      "absent0": "0 abs.",
+      "threshold": "{{count}} abs. (threshold)",
+      "noAttendance": "No recorded attendance for this session type.",
+      "noSessions": "No sessions for this subject."
+    }
+  },
+  "assistant": {
+    "kpi": {
+      "registeredStudents": "REGISTERED STUDENTS",
+      "onSubjects": "on {{count}} subjects",
+      "activeSubjects": "ACTIVE SUBJECTS",
+      "inactive": "{{count}} inactive",
+      "allActive": "all active",
+      "avgAttendance": "AVERAGE ATTENDANCE",
+      "weeklyAvg": "weekly average",
+      "riskStudents": "AT-RISK STUDENTS",
+      "monthlyAvg": "{{pct}}% monthly average"
+    },
+    "sections": {
+      "licenseStatus": "LICENSE STATUS",
+      "shortcuts": "QUICK SHORTCUTS",
+      "kpi": "KEY INDICATORS",
+      "attendanceSubjects": "ATTENDANCE & SUBJECTS",
+      "monthly": "MONTHLY OVERVIEW & AT-RISK STUDENTS",
+      "about": "ABOUT APP"
+    },
+    "shortcuts": {
+      "qr": "QR attendance",
+      "qrMeta": "Start scanning",
+      "scoresheets": "Score sheets",
+      "scoresheetsMeta": "Enter and version scores",
+      "calendar": "Calendar",
+      "calendarMeta": "View sessions",
+      "students": "Students",
+      "attendance": "Attendance",
+      "atRisk": "At risk",
+      "time": "Time",
+      "notifications": "Notifications",
+      "notificationsMeta": "Send to students"
+    },
+    "charts": {
+      "subjectsByAttendance": "Subjects by attendance",
+      "weeklyReport": "Weekly report",
+      "noSubjectData": "No subject data for this period",
+      "subjectCol": "SUBJECT",
+      "sessionsCol": "SESSIONS",
+      "avgCol": "AVERAGE",
+      "monthlyHeadline": "Monthly subject overview",
+      "monthlyKicker": "Attendance by subjects",
+      "noMonthly": "No monthly data."
+    }
+  },
+  "admin": {
+    "label": "SUPER ADMIN · TAPIZ LMS",
+    "description": "You manage the information system · Data correction and review",
+    "sections": {
+      "system": "SYSTEM STATUS",
+      "stats": "SYSTEM IN NUMBERS",
+      "modules": "MODULES",
+      "about": "ABOUT APP"
+    },
+    "kpi": {
+      "universities": "Universities",
+      "assistants": "Assistants",
+      "students": "Students",
+      "managers": "Managers",
+      "registered": "registered",
+      "facultyManagers": "faculty managers",
+      "active": "active"
+    },
+    "modules": {
+      "universities": "Universities",
+      "universitiesDesc": "Manage universities",
+      "faculties": "Faculties",
+      "facultiesDesc": "Manage faculties",
+      "departments": "Departments",
+      "departmentsDesc": "Manage departments and chairs",
+      "assistants": "Assistants",
+      "assistantsDesc": "Manage teaching staff",
+      "students": "Students",
+      "studentsDesc": "Manage students",
+      "managers": "Managers",
+      "managersDesc": "Faculty responsible persons"
+    }
+  },
+  "fm": {
+    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "sections": {
+      "licenseStatus": "LICENSE STATUS",
+      "facultyOverview": "FACULTY OVERVIEW",
+      "modules": "MODULES",
+      "about": "ABOUT APP"
+    },
+    "kpi": {
+      "assistants": "Assistants",
+      "students": "Students",
+      "departments": "Departments",
+      "teachingStaff": "teaching staff",
+      "enrolledStudents": "enrolled students",
+      "orgUnits": "org. units"
+    },
+    "modules": {
+      "assistants": "Assistants",
+      "assistantsDesc": "Faculty teaching staff",
+      "students": "Students",
+      "studentsDesc": "Students enrolled in faculty",
+      "departments": "Departments",
+      "departmentsDesc": "Faculty departments and chairs"
+    }
+  }
+}

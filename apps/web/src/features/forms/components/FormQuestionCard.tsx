@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from '../../../i18n/useNamespace';
 import * as Icon from "../../../shared/components/icons";
 import { Checkbox } from "../../../shared/components/ui/forms/Checkbox";
 import { FormQuestion } from "../models/FormQuestion";
@@ -21,7 +21,7 @@ interface Props {
 }
 
 export function FormQuestionCard({ question, index, total, onUpdate, onRemove, onMove, onAddOption, onUpdateOption, onRemoveOption }: Props) {
-  const { t } = useTranslation();
+  const { t } = useNamespace('forms');
 
   const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
     { value: "text",     label: t("forms.questionTypes.short")    },
