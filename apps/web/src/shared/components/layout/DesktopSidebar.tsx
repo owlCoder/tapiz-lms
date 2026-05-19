@@ -124,10 +124,10 @@ export function DesktopSidebar({
                   key={item.to}
                   to={item.to}
                   title={collapsed ? item.label : undefined}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] no-underline transition-[background,color] duration-100 ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] no-underline transition-[background,color] duration-100 border-l-2 ${
                     active
-                      ? "border-l-2 border-primary-300 bg-ink-300 font-semibold text-txt-1"
-                      : "border-l-2 border-transparent font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                      ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1"
+                      : "border-l-transparent font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                   } ${collapsed ? "justify-center px-0" : ""}`}
                   style={active && !collapsed ? { paddingLeft: "calc(14px - 2px)" } : undefined}
                 >
@@ -215,10 +215,10 @@ export function DesktopSidebar({
                             <Link
                               key={item.to}
                               to={item.to}
-                              className={`flex items-center gap-2 py-2 pl-9 pr-3.5 text-[13px] no-underline transition-[background,color] duration-100 ${
+                              className={`flex items-center gap-2 py-2 pl-9 pr-3.5 text-[13px] no-underline transition-[background,color] duration-100 border-l-2 ${
                                 active
-                                  ? "border-l-2 border-primary-300 bg-ink-300 font-semibold text-txt-1"
-                                  : "border-l-2 border-transparent font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                                  ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1"
+                                  : "border-l-transparent font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                               }`}
                               style={active ? { paddingLeft: "calc(36px - 2px)" } : undefined}
                             >
