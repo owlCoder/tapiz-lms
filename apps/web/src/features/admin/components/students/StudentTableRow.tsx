@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Book, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -32,6 +33,7 @@ interface Props {
 }
 
 export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties, allFaculties, univId, facId, onUnivChange, onFacChange, onFaculty, onToggleActive, onSaveFaculty, onCancelFaculty, facultyPending }: Props) {
+  const { t } = useTranslation();
   const facultyLabel = s.facultyShortName ?? (s.facultyId ? (allFaculties.find((f) => f.id === s.facultyId)?.shortName ?? `F${s.facultyId}`) : null);
   const univLabel = s.universityShortName ?? (s.universityId ? (universities.find((u) => u.id === s.universityId)?.shortName ?? null) : null);
 
@@ -41,14 +43,17 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
       {univLabel && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
     </div>
   ) : <span className="font-mono text-[10px] text-txt-4">—</span>;
+
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isFacultyOpen ? "primary" : "outline-secondary"} size="xs" icon={<Book size={12} />} onClick={() => isFacultyOpen ? onCancelFaculty() : onFaculty(s)}>Fakultet</Button>
+      <Button variant={isFacultyOpen ? "primary" : "outline-secondary"} size="xs" icon={<Book size={12} />} onClick={() => isFacultyOpen ? onCancelFaculty() : onFaculty(s)}>
+        {t("adminShared.actions.faculty")}
+      </Button>
       <Button
         variant={s.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={s.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(s)}>
-        {s.isActive ? "Deaktiviraj" : "Aktiviraj"}
+        {s.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
       </Button>
     </div>
   );
@@ -63,7 +68,6 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
   );
   return (
     <>
-      {/* Desktop row */}
       <tr className={`hidden md:table-row border-t border-border transition-colors ${isFacultyOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.email}</td>
@@ -75,7 +79,6 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
       {isFacultyOpen && (
         <tr className="hidden md:table-row border-t border-warn/30">{formRow}</tr>
       )}
-      {/* Mobile card */}
       <tr className="md:hidden border-t border-border">
         <td colSpan={6} className={`px-4 py-3 ${isFacultyOpen ? "bg-ink-200" : ""}`}>
           <div className="flex items-start justify-between gap-2">

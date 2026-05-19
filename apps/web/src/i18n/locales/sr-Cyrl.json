@@ -872,6 +872,147 @@
     },
     "empty": "Историја измена није доступна."
   },
+  "scoresheet": {
+    "newSheet": "Нова табела",
+    "sheetTab": "Табела",
+    "statsTab": "Статистика",
+    "exportExcel": "Извоз у Excel",
+    "exportPdf": "Извоз у PDF",
+    "transferPoints": "Пренос поена",
+    "transferTooltip": "Пренеси поене из претходне верзије табеле у тренутну",
+    "historyTooltip": "Прегледај све претходне верзије и измене ове табеле",
+    "changeLog": "Списак измена",
+    "modal": {
+      "title": "Нова табела",
+      "subtitle": "Креирање нове табеле са колонама",
+      "nameLabel": "Назив табеле",
+      "namePlaceholder": "нпр. Колоквијум 1",
+      "yearLabel": "Академска година",
+      "yearPlaceholder": "нпр. 2025-2026",
+      "create": "Креирај"
+    }
+  },
+  "forms": {
+    "empty": "Нема форми",
+    "emptyHint": "Креирајте прву форму да бисте почели да прикупљате одговоре.",
+    "createForm": "Креирање форме",
+    "noResponses": "Нема одговора",
+    "noResponsesHint": "Поделите јавни линк да бисте прикупили одговоре.",
+    "copyPublicLink": "Копирање јавног линка",
+    "copyLink": "Копирање линка",
+    "exportExcel": "Извоз у Excel",
+    "exportPdf": "Извоз у PDF",
+    "back": "Назад",
+    "questionTypes": {
+      "short": "Кратак текст",
+      "long": "Дугачак текст",
+      "number": "Број",
+      "dropdown": "Падајућа листа"
+    },
+    "question": {
+      "moveUp": "Помери горе",
+      "moveDown": "Помери доле",
+      "placeholder": "Питање {{index}}",
+      "options": "Опције",
+      "optionPlaceholder": "Опција {{index}}",
+      "addOption": "Додај опцију",
+      "required": "Обавезно поље",
+      "remove": "Уклони питање"
+    }
+  },
+  "adminShared": {
+    "status": {
+      "active": "Активан",
+      "inactive": "Неактиван",
+      "licenseActive": "Активна",
+      "archived": "Архивирано"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Институција"
+    },
+    "filters": {
+      "label": "Филтери:",
+      "allUniversities": "Сви универзитети",
+      "allFaculties": "Сви факултети",
+      "majorPlaceholder": "Смер (нпр. ПР)"
+    },
+    "searchPlaceholder": "Претрага...",
+    "fields": {
+      "name": "Назив",
+      "shortName": "Кратко име",
+      "city": "Град (опционо)",
+      "university": "Универзитет",
+      "faculty": "Факултет",
+      "plan": "План",
+      "planExpires": "Истиче (опционо)",
+      "licenseExpires": "Лиценца истиче (опционо)",
+      "licenseActive": "Лиценца активна",
+      "email": "Имејл",
+      "firstName": "Име",
+      "lastName": "Презиме",
+      "password": "Лозинка"
+    },
+    "placeholders": {
+      "university": "Нпр. Универзитет у Новом Саду",
+      "universityShort": "Нпр. УНС",
+      "city": "Нпр. Нови Сад",
+      "faculty": "Нпр. Факултет техничких наука",
+      "facultyShort": "Нпр. ФТН"
+    },
+    "options": {
+      "noLink": "— Без везе —",
+      "noFaculty": "— Без факултета —",
+      "selectUniversity": "— Одаберите универзитет —",
+      "selectFaculty": "— Одаберите факултет —"
+    },
+    "actions": {
+      "edit": "Измени",
+      "license": "Лиценца",
+      "delete": "Обриши",
+      "institution": "Институција",
+      "faculty": "Факултет",
+      "deactivate": "Деактивирај",
+      "activate": "Активирај",
+      "create": "Креирај",
+      "change": "Промени"
+    },
+    "errors": {
+      "createError": "Грешка при креирању.",
+      "createErrorCheck": "Грешка при креирању. Проверите податке.",
+      "deleteDataLost": "Ова акција је неповратна. Сви подаци везани за овај запис биће изгубљени.",
+      "enrollmentWarn": "Ова акција брише претходне enrollment податке студента."
+    },
+    "forms": {
+      "newUniversity": "НОВИ УНИВЕРЗИТЕТ",
+      "newFaculty": "НОВИ ФАКУЛТЕТ",
+      "newManager": "НОВИ FACULTY МЕНАЏЕР"
+    }
+  },
+  "attendanceShared": {
+    "present": "Присутан",
+    "absent": "Одсутан",
+    "allPresent": "Сви студенти су присутни.",
+    "allPresentExcl": "Сви студенти су присутни!",
+    "noStudents": "Нема студената.",
+    "noResults": "Нема резултата за \"{{search}}\".",
+    "noAttendanceForSession": "Нема евидентираних присустава за овај термин."
+  },
+  "calendarShared": {
+    "today": "Данас",
+    "loading": "Учитавање...",
+    "noSessions": "Нема термина овог месеца",
+    "session": "термин",
+    "sessions": "термина",
+    "present": "Присутан",
+    "absent": "Одсутан",
+    "noDateSelected": "Нема одабраног датума",
+    "clickDate": "Кликните на датум са терминима",
+    "sessionNumber": "Термин #{{number}}",
+    "attendanceRecorded": "Присуство евидентирано",
+    "noAttendance": "Нема присуства"
+  },
   "language": {
     "label": "Језик",
     "sr": "Serbian",

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Edit, Ban, RefreshCw } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function ChairCard({ ch, onEdit, onArchive }: Props) {
+  const { t } = useTranslation();
   return (
     <div className={`border border-border bg-ink-200 p-3 transition-colors hover:border-border-hi ${!ch.isActive ? "opacity-50" : ""}`}>
       <div className="flex items-start justify-between gap-2">
@@ -17,7 +19,7 @@ export function ChairCard({ ch, onEdit, onArchive }: Props) {
           <div className="text-sm font-semibold text-txt-1 truncate">{ch.name}</div>
           {ch.shortName && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{ch.shortName}</div>}
           {!ch.isActive && (
-            <span className="inline-block mt-1 font-mono text-[9px] tracking-widest uppercase text-warn">Arhivirano</span>
+            <span className="inline-block mt-1 font-mono text-[9px] tracking-widest uppercase text-warn">{t("adminShared.status.archived")}</span>
           )}
         </div>
         <div className="flex gap-1 shrink-0">

@@ -1,5 +1,5 @@
-// Tabbed container switching between the grid view and statistics panel.
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
@@ -46,20 +46,10 @@ export interface SheetContentProps {
   dragHandlers: SheetDragHandlers;
 }
 
-export function SheetContent({
-  sheet,
-  visibleCols,
-  savingCell,
-  layout,
-  columnActions,
-  rowActions,
-  dragHandlers,
-}: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, savingCell, layout, columnActions, rowActions, dragHandlers }: SheetContentProps) {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortConfig, setSortConfig] = useState<SortConfig>({
-    colId: "indexNumber",
-    dir: "asc",
-  });
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
 
   const processedRows = useMemo(
     () => sortRows(sheet.rows, visibleCols, sortConfig, searchQuery),
@@ -70,26 +60,18 @@ export function SheetContent({
     <>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
-          {(["grid", "stats"] as const).map((t) => (
+          {(["grid", "stats"] as const).map((tab) => (
             <button
-              key={t}
-              onClick={() => layout.onTabChange(t)}
+              key={tab}
+              onClick={() => layout.onTabChange(tab)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                layout.activeTab === t
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                layout.activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
               }`}
             >
-              {t === "grid" ? (
-                <div className="flex">
-                  <Table className="mr-1" />
-                  Tabela
-                </div>
+              {tab === "grid" ? (
+                <div className="flex"><Table className="mr-1" />{t("scoresheet.sheetTab")}</div>
               ) : (
-                <div className="flex">
-                  <BarChart className="mr-1" />
-                  Statistika
-                </div>
+                <div className="flex"><BarChart className="mr-1" />{t("scoresheet.statsTab")}</div>
               )}
             </button>
           ))}
@@ -98,29 +80,17 @@ export function SheetContent({
 
       {layout.activeTab === "grid" && (
         <SheetGrid
-          sheet={sheet}
-          visibleCols={visibleCols}
-          hiddenCount={layout.hiddenCount}
-          savingCell={savingCell}
+          sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
           dragOverColId={dragHandlers.dragOverColId}
-          onCellSave={rowActions.onCellSave}
-          onRenameCol={columnActions.onRenameCol}
-          onDeleteCol={columnActions.onDeleteCol}
-          onToggleHide={columnActions.onToggleHide}
-          onEditCol={columnActions.onEditCol}
-          onDragStart={dragHandlers.onDragStart}
-          onDragOver={dragHandlers.onDragOver}
-          onDrop={dragHandlers.onDrop}
-          onDeleteRow={rowActions.onDeleteRow}
-          onUnhideAll={columnActions.onUnhideAll}
-          onImportStudents={rowActions.onImportStudents}
-          onAddRow={rowActions.onAddRow}
-          onAddCol={columnActions.onAddCol}
-          rows={processedRows}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          sortConfig={sortConfig}
-          onSort={setSortConfig}
+          onCellSave={rowActions.onCellSave} onRenameCol={columnActions.onRenameCol}
+          onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
+          onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
+          onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
+          onDeleteRow={rowActions.onDeleteRow} onUnhideAll={columnActions.onUnhideAll}
+          onImportStudents={rowActions.onImportStudents} onAddRow={rowActions.onAddRow}
+          onAddCol={columnActions.onAddCol} rows={processedRows}
+          searchQuery={searchQuery} onSearchChange={setSearchQuery}
+          sortConfig={sortConfig} onSort={setSortConfig}
         />
       )}
 

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Edit, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -30,6 +31,7 @@ interface Props {
 }
 
 export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onSaveEdit, onCancelEdit, editPending }: Props) {
+  const { t } = useTranslation();
   const facLabel = m.facultyShortName ?? facultyLabel(m.facultyId);
 
   const univLabel = (() => {
@@ -50,19 +52,18 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
   );
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>Izmeni</Button>
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>{t("adminShared.actions.edit")}</Button>
       <Button
         variant={m.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={m.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(m)}>
-        {m.isActive ? "Deaktiviraj" : "Aktiviraj"}
+        {m.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
       </Button>
-      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>Obriši</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>{t("adminShared.actions.delete")}</Button>
     </div>
   );
   return (
     <>
-      {/* Desktop row */}
       <tr className={`hidden md:table-row border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{m.email}</td>
@@ -75,7 +76,6 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
           <ManagerEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
         </tr>
       )}
-      {/* Mobile card */}
       <tr className="md:hidden border-t border-border">
         <td colSpan={5} className={`px-4 py-3 ${isEditOpen ? "bg-ink-200" : ""}`}>
           <div className="flex items-start justify-between gap-2">

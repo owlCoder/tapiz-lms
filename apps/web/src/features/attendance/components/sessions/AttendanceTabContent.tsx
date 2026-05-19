@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { AttendanceDonutChart } from "./AttendanceDonutChart";
@@ -33,12 +34,12 @@ export function AttendanceTabContent({
   tab, search, presentCount, absentCount,
   filteredPresent, filteredAbsent, filteredAll,
 }: Props) {
+  const { t } = useTranslation();
   const showChart = !search && presentCount + absentCount > 0;
+  const noResultsMsg = search ? t("attendanceShared.noResults", { search }) : t("attendanceShared.noAttendanceForSession");
 
   if (tab === "svi") {
-    if (filteredAll.length === 0) {
-      return <NoStudentsState message={search ? `Nema rezultata za "${search}".` : "Nema evidentiranih prisustva za ovaj termin."} />;
-    }
+    if (filteredAll.length === 0) return <NoStudentsState message={noResultsMsg} />;
     return (
       <>
         {showChart && <AttendanceDonutChart presentCount={presentCount} absentCount={absentCount} />}
@@ -62,9 +63,7 @@ export function AttendanceTabContent({
   }
 
   if (tab === "prisutni") {
-    if (filteredPresent.length === 0) {
-      return <NoStudentsState message={search ? `Nema rezultata za "${search}".` : "Nema evidentiranih prisustva za ovaj termin."} />;
-    }
+    if (filteredPresent.length === 0) return <NoStudentsState message={noResultsMsg} />;
     return (
       <>
         {showChart && <AttendanceDonutChart presentCount={presentCount} absentCount={absentCount} />}
@@ -81,8 +80,8 @@ export function AttendanceTabContent({
   }
 
   if (filteredAbsent.length === 0) {
-    if (search) return <NoStudentsState message={`Nema rezultata za "${search}".`} />;
-    return <AllPresentState message="Svi studenti su prisutni!" />;
+    if (search) return <NoStudentsState message={t("attendanceShared.noResults", { search })} />;
+    return <AllPresentState message={t("attendanceShared.allPresentExcl")} />;
   }
   return (
     <>

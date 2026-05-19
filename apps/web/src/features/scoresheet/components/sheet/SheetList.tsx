@@ -1,4 +1,4 @@
-// Sidebar list of score sheets for the selected subject.
+import { useTranslation } from "react-i18next";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { Table, X, Plus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
@@ -14,6 +14,7 @@ interface SheetListProps {
 }
 
 export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet, onNewSheet, loading }: SheetListProps) {
+  const { t } = useTranslation();
   if (loading) {
     return (
       <div className="flex gap-2">
@@ -42,7 +43,7 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet,
           </button>
         </div>
       ))}
-      <Button variant="primary" onClick={onNewSheet}><Plus size={14} />Nova tabela</Button>
+      <Button variant="primary" onClick={onNewSheet}><Plus size={14} />{t("scoresheet.newSheet")}</Button>
     </div>
   );
 }

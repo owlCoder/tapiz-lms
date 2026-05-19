@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Field, iS } from "../shared";
@@ -16,29 +17,30 @@ interface Props {
 }
 
 export function InstitutionFormCell({ universities, faculties, form, onChange, onSave, onCancel, isPending }: Props) {
+  const { t } = useTranslation();
   return (
     <td colSpan={5} className="px-5 py-4 bg-ink-200 border-t border-signal-400/40">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Univerzitet">
+        <Field label={t("adminShared.fields.university")}>
           <select className={iS} value={form.universityId}
             onChange={(e) => onChange({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
-            <option value="">— Bez veze —</option>
+            <option value="">{t("adminShared.options.noLink")}</option>
             {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
           </select>
         </Field>
         {form.universityId && (
-          <Field label="Fakultet">
+          <Field label={t("adminShared.fields.faculty")}>
             <select className={iS} value={form.facultyId}
               onChange={(e) => onChange({ ...form, facultyId: e.target.value ? Number(e.target.value) : "" })}>
-              <option value="">— Bez fakulteta —</option>
+              <option value="">{t("adminShared.options.noFaculty")}</option>
               {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
             </select>
           </Field>
         )}
       </div>
       <div className="flex gap-2 justify-end mt-4">
-        <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={onCancel}>Odustani</Button>
-        <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={onSave} loading={isPending}>Sačuvaj</Button>
+        <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={onCancel}>{t("common.cancel")}</Button>
+        <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={onSave} loading={isPending}>{t("common.save")}</Button>
       </div>
     </td>
   );

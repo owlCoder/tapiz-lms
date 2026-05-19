@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Users, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../shared";
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, universities, instFaculties, allFaculties, allUniversities, onInst, onToggleActive, onSaveInst, onCancel, instPending }: Props) {
+  const { t } = useTranslation();
   const isInstOpen = activeRow?.type === "inst" && activeRow.a.id === a.id;
 
   const facultyLabel = (() => {
@@ -61,20 +63,22 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
       {univLabel && !a.departmentName && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
     </div>
   ) : <span className="font-mono text-[10px] text-txt-4">—</span>;
+
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isInstOpen ? "primary" : "outline-secondary"} size="xs" icon={<Users size={12} />} onClick={() => isInstOpen ? onCancel() : onInst(a)}>Institucija</Button>
+      <Button variant={isInstOpen ? "primary" : "outline-secondary"} size="xs" icon={<Users size={12} />} onClick={() => isInstOpen ? onCancel() : onInst(a)}>
+        {t("adminShared.actions.institution")}
+      </Button>
       <Button
         variant={a.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={a.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(a)}>
-        {a.isActive ? "Deaktiviraj" : "Aktiviraj"}
+        {a.isActive ? t("adminShared.actions.deactivate") : t("adminShared.actions.activate")}
       </Button>
     </div>
   );
   return (
     <>
-      {/* Desktop row */}
       <tr className={`hidden md:table-row border-t border-border transition-colors ${isInstOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
@@ -87,7 +91,6 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
           <InstitutionFormCell universities={universities} faculties={instFaculties} form={instForm} onChange={onInstFormChange} onSave={onSaveInst} onCancel={onCancel} isPending={instPending} />
         </tr>
       )}
-      {/* Mobile card */}
       <tr className="md:hidden border-t border-border">
         <td colSpan={5} className={`px-4 py-3 ${isInstOpen ? "bg-ink-200" : ""}`}>
           <div className="flex items-start justify-between gap-2">

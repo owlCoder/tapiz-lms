@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Edit, Trash, Gear } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { PlanBadge } from "../shared";
@@ -29,23 +30,24 @@ interface Props {
 }
 
 export function UniversityRow({ u, activeRow, editForm, onEditFormChange, licForm, onLicFormChange, onEdit, onLicense, onDelete, onSaveEdit, onSaveLicense, onCancel, editPending, licensePending }: Props) {
+  const { t } = useTranslation();
   const isEditOpen = activeRow?.type === "edit" && activeRow.u.id === u.id;
   const isLicenseOpen = activeRow?.type === "license" && activeRow.u.id === u.id;
   const isActive = isEditOpen || isLicenseOpen;
 
   const licenseCell = u.licenseActive
-    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">Aktivna</span>
+    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("adminShared.status.licenseActive")}</span>
     : <span className="text-txt-4 text-xs">—</span>;
+
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancel() : onEdit(u)}>Izmeni</Button>
-      <Button variant={isLicenseOpen ? "primary" : "outline-secondary"} size="xs" icon={<Gear size={12} />} onClick={() => isLicenseOpen ? onCancel() : onLicense(u)}>Licenca</Button>
-      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(u)}>Obriši</Button>
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancel() : onEdit(u)}>{t("adminShared.actions.edit")}</Button>
+      <Button variant={isLicenseOpen ? "primary" : "outline-secondary"} size="xs" icon={<Gear size={12} />} onClick={() => isLicenseOpen ? onCancel() : onLicense(u)}>{t("adminShared.actions.license")}</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(u)}>{t("adminShared.actions.delete")}</Button>
     </div>
   );
   return (
     <>
-      {/* Desktop row */}
       <tr className={`hidden md:table-row border-t border-border transition-colors ${isActive ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{u.name}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{u.shortName}</td>
@@ -64,7 +66,6 @@ export function UniversityRow({ u, activeRow, editForm, onEditFormChange, licFor
           <UniversityLicenseFormCell form={licForm} onChange={onLicFormChange} onSave={onSaveLicense} onCancel={onCancel} isPending={licensePending} />
         </tr>
       )}
-      {/* Mobile card */}
       <tr className="md:hidden border-t border-border">
         <td colSpan={6} className={`px-4 py-3 ${isActive ? "bg-ink-200" : ""}`}>
           <div className="flex items-start justify-between gap-2">

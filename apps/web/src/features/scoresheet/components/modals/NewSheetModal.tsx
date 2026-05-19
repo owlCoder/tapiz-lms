@@ -1,5 +1,5 @@
-// Modal for creating a new score sheet with a name and academic year.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { currentAcademicYear } from "../../../../utils/scoreSheet";
 import { X, Plus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
@@ -8,55 +8,33 @@ import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
 export function NewSheetModal({ onClose, onCreate }: {
   onClose: () => void; onCreate: (name: string, year: string) => void;
 }) {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [year, setYear] = useState(currentAcademicYear());
 
   const handleCreate = () => {
-    if (name.trim() && year.trim()) {
-      onCreate(name.trim(), year.trim());
-    }
+    if (name.trim() && year.trim()) onCreate(name.trim(), year.trim());
   };
 
   return (
-    <BaseModal
-      isOpen
-      onClose={onClose}
-      title="Nova tabela"
-      subtitle="Kreiranje nove tabele sa kolonama"
-      icon={<Plus size={18} className="text-primary-600" />}
-    >
+    <BaseModal isOpen onClose={onClose} title={t("scoresheet.modal.title")} subtitle={t("scoresheet.modal.subtitle")} icon={<Plus size={18} className="text-primary-600" />}>
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv tabele</label>
-          <input
-            className="input-field"
-            placeholder="npr. Kolokvijum 1"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-          />
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("scoresheet.modal.nameLabel")}</label>
+          <input className="input-field" placeholder={t("scoresheet.modal.namePlaceholder")} value={name}
+            onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleCreate()} />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Akademska godina</label>
-          <input
-            className="input-field"
-            placeholder="npr. 2025-2026"
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-          />
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("scoresheet.modal.yearLabel")}</label>
+          <input className="input-field" placeholder={t("scoresheet.modal.yearPlaceholder")} value={year}
+            onChange={(e) => setYear(e.target.value)} />
         </div>
         <div className="flex gap-2 pt-2">
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!name.trim() || !year.trim()}
-            onClick={handleCreate}
-            icon={<Plus size={14} />}
-          >
-            Kreiraj
+          <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={handleCreate} icon={<Plus size={14} />}>
+            {t("scoresheet.modal.create")}
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Odustani
+            {t("common.cancel")}
           </Button>
         </div>
       </div>

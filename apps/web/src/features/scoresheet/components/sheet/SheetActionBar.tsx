@@ -1,4 +1,4 @@
-// Toolbar above the sheet with subject selector and export/import actions.
+import { useTranslation } from "react-i18next";
 import { Repeat, History, Pdf, Table } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
@@ -12,55 +12,26 @@ interface SheetActionBarProps {
   exportingPdf: boolean;
 }
 
-export function SheetActionBar({ 
-  onExcelExport, 
-  onPdfExport, 
-  onTransfer, 
-  onHistory, 
-  exportingExcel, 
-  exportingPdf 
-}: SheetActionBarProps) {
+export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHistory, exportingExcel, exportingPdf }: SheetActionBarProps) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-row sm:flex-wrap sm:gap-2 sm:w-auto">
-      <Button 
-        variant="secondary" 
-        onClick={onExcelExport} 
-        loading={exportingExcel} 
-        icon={<Table size={14} />} 
-        className="w-full sm:w-auto"
-      >
-        {exportingExcel ? "Generisanje..." : "Izvoz u Excel"}
+      <Button variant="secondary" onClick={onExcelExport} loading={exportingExcel} icon={<Table size={14} />} className="w-full sm:w-auto">
+        {exportingExcel ? t("common.generating") : t("scoresheet.exportExcel")}
       </Button>
-      <Button 
-        variant="secondary" 
-        onClick={onPdfExport} 
-        loading={exportingPdf} 
-        icon={<Pdf size={14} />} 
-        className="w-full sm:w-auto"
-      >
-        {exportingPdf ? "Generisanje..." : "Izvoz u PDF"}
+      <Button variant="secondary" onClick={onPdfExport} loading={exportingPdf} icon={<Pdf size={14} />} className="w-full sm:w-auto">
+        {exportingPdf ? t("common.generating") : t("scoresheet.exportPdf")}
       </Button>
-      <Tooltip text="Prenesi poene iz prethodne verzije tabele u trenutnu" position="bottom">
-        <Button
-          variant="secondary"
-          onClick={onTransfer}
-          icon={<Repeat size={14} />}
-          className="w-full sm:w-auto disabled"
-        >
-          Prenos poena
+      <Tooltip text={t("scoresheet.transferTooltip")} position="bottom">
+        <Button variant="secondary" onClick={onTransfer} icon={<Repeat size={14} />} className="w-full sm:w-auto disabled">
+          {t("scoresheet.transferPoints")}
         </Button>
       </Tooltip>
-      <Tooltip text="Pregledaj sve prethodne verzije i izmene ove tabele" position="bottom">
-        <Button
-          variant="secondary"
-          onClick={onHistory}
-          icon={<History size={14} />}
-          className="w-full sm:w-auto"
-        >
-          Spisak izmena
+      <Tooltip text={t("scoresheet.historyTooltip")} position="bottom">
+        <Button variant="secondary" onClick={onHistory} icon={<History size={14} />} className="w-full sm:w-auto">
+          {t("scoresheet.changeLog")}
         </Button>
       </Tooltip>
-
     </div>
   );
 }

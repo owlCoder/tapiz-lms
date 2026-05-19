@@ -1,5 +1,5 @@
-// Grid of FormCard components with an empty state.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
@@ -19,16 +19,8 @@ interface FormListProps {
   onDeleteForm: (id: number) => Promise<void>;
 }
 
-export function FormList({
-  forms,
-  loading,
-  currentUserId,
-  onNewForm,
-  onEditForm,
-  onViewResponses,
-  onToggleActive,
-  onDeleteForm,
-}: FormListProps) {
+export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm, onViewResponses, onToggleActive, onDeleteForm }: FormListProps) {
+  const { t } = useTranslation();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteFormId, setDeleteFormId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -47,9 +39,7 @@ export function FormList({
       <div className="space-y-5">
         <SkeletonPageHeader />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[0, 1, 2, 3].map((i) => (
-            <SkeletonCard key={i} className="py-6" />
-          ))}
+          {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="py-6" />)}
         </div>
       </div>
     );
@@ -62,41 +52,27 @@ export function FormList({
           <div className="mb-3 opacity-30 flex justify-center">
             <FormIcon size={44} />
           </div>
-          <p className="text-sm font-medium">Nema formi</p>
-          <p className="text-xs mt-1 mb-4">
-            Kreirajte prvu formu da biste poceli da prikupljate odgovore.
-          </p>
+          <p className="text-sm font-medium">{t("forms.empty")}</p>
+          <p className="text-xs mt-1 mb-4">{t("forms.emptyHint")}</p>
           <Button variant="primary" icon={<Plus size={14} />} onClick={onNewForm}>
-            Kreiranje forme
+            {t("forms.createForm")}
           </Button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {forms.map((form) => (
             <FormCard
-              key={form.id}
-              form={form}
-              isOwner={form.assistantId === currentUserId}
-              onEdit={() => onEditForm(form)}
-              onResponses={() => onViewResponses(form)}
+              key={form.id} form={form} isOwner={form.assistantId === currentUserId}
+              onEdit={() => onEditForm(form)} onResponses={() => onViewResponses(form)}
               onToggleActive={() => onToggleActive(form)}
-              onDelete={() => {
-                setDeleteFormId(form.id);
-                setDeleteDialogOpen(true);
-              }}
+              onDelete={() => { setDeleteFormId(form.id); setDeleteDialogOpen(true); }}
             />
           ))}
         </div>
       )}
-
       <DeleteFormDialog
-        open={deleteDialogOpen}
-        loading={deleting}
-        onConfirm={handleDelete}
-        onCancel={() => {
-          setDeleteDialogOpen(false);
-          setDeleteFormId(null);
-        }}
+        open={deleteDialogOpen} loading={deleting} onConfirm={handleDelete}
+        onCancel={() => { setDeleteDialogOpen(false); setDeleteFormId(null); }}
       />
     </div>
   );

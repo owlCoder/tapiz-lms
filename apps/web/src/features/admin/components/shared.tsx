@@ -1,24 +1,28 @@
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Search, Info } from "../../../shared/components/icons";
 
-const PLAN_LABEL: Record<string, string> = { starter: "Starter", pro: "Pro", institution: "Institucija" };
+export const PLAN_LABEL: Record<string, string> = { starter: "Starter", pro: "Pro", institution: "Institution" };
 
 export function PlanBadge({ plan }: { plan: string }) {
+  const { t } = useTranslation();
   const cls =
     plan === "institution" ? "bg-primary-300/20 text-primary-300"
     : plan === "pro" ? "bg-signal-400/20 text-signal-400"
     : "bg-ink-400/60 text-txt-4";
+  const label = t(`adminShared.plans.${plan}`, { defaultValue: plan });
   return (
     <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>
-      {PLAN_LABEL[plan] ?? plan}
+      {label}
     </span>
   );
 }
 
 export function StatusBadge({ active }: { active: boolean }) {
+  const { t } = useTranslation();
   return active
-    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">Aktivan</span>
-    : <span className="font-mono text-[9px] tracking-widest uppercase text-warn">Neaktivan</span>;
+    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("adminShared.status.active")}</span>
+    : <span className="font-mono text-[9px] tracking-widest uppercase text-warn">{t("adminShared.status.inactive")}</span>;
 }
 
 export const iS = "w-full px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300";
@@ -34,7 +38,6 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 export const PLAN_OPTS = ["starter", "pro", "institution"];
-export { PLAN_LABEL };
 
 interface SearchBarProps {
   value: string;
@@ -43,7 +46,8 @@ interface SearchBarProps {
   width?: number;
 }
 
-export function SearchBar({ value, onChange, placeholder = "Pretraga...", width = 320 }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder, width = 320 }: SearchBarProps) {
+  const { t } = useTranslation();
   return (
     <div className="relative" style={{ width }}>
       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
@@ -51,7 +55,7 @@ export function SearchBar({ value, onChange, placeholder = "Pretraga...", width 
       </span>
       <input
         type="text"
-        placeholder={placeholder}
+        placeholder={placeholder ?? t("adminShared.searchPlaceholder")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full pl-9 pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
@@ -90,16 +94,17 @@ export function FilterBar({
   onUniversity, onFaculty,
   smer, onSmer,
 }: FilterBarProps) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
-      <label className={labelCls + " mb-0"}>Filteri:</label>
+      <label className={labelCls + " mb-0"}>{t("adminShared.filters.label")}</label>
       <select
         value={universityId ?? ""}
         onChange={(e) => { onUniversity(e.target.value ? Number(e.target.value) : null); onFaculty(null); onSmer?.(""); }}
         className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
         style={{ minWidth: 180 }}
       >
-        <option value="">Svi univerziteti</option>
+        <option value="">{t("adminShared.filters.allUniversities")}</option>
         {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
       </select>
       <select
@@ -109,13 +114,13 @@ export function FilterBar({
         className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40"
         style={{ minWidth: 180 }}
       >
-        <option value="">Svi fakulteti</option>
+        <option value="">{t("adminShared.filters.allFaculties")}</option>
         {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
       </select>
       {onSmer !== undefined && (
         <input
           type="text"
-          placeholder="Smer (npr. PR)"
+          placeholder={t("adminShared.filters.majorPlaceholder")}
           value={smer ?? ""}
           onChange={(e) => onSmer(e.target.value)}
           className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 uppercase"
