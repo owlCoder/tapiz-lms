@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { ErrBanner } from "./SettingsSection";
+import { ErrBanner } from "./shared/ErrBanner";
 import { X, Alert, Ban } from "../../../shared/components/icons";
 
 interface DeactivationFormProps {

@@ -159,7 +159,7 @@ function MockupBezbednost() {
 const TABS = [
   {
     id: "asistent",
-    label: "Za asistente",
+    label: "Asistenti",
     accent: "#378ADD",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -181,7 +181,7 @@ const TABS = [
   },
   {
     id: "student",
-    label: "Za studente",
+    label: "Studenti",
     accent: "#1D9E75",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

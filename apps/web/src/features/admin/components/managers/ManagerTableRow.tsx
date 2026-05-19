@@ -42,33 +42,55 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
     return null;
   })();
 
+  const instInfo = (
+    <div className="flex flex-col gap-0.5">
+      <span className="font-mono text-[10px] font-semibold text-txt-2 uppercase tracking-wide">{facLabel}</span>
+      {univLabel && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
+    </div>
+  );
+  const actions = (
+    <div className="flex gap-1.5 flex-wrap">
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>Izmeni</Button>
+      <Button
+        variant={m.isActive ? "outline-danger" : "outline-success"} size="xs"
+        icon={m.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
+        onClick={() => onToggleActive(m)}>
+        {m.isActive ? "Deaktiviraj" : "Aktiviraj"}
+      </Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>Obriši</Button>
+    </div>
+  );
   return (
     <>
-      <tr className={`border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
+      {/* Desktop row */}
+      <tr className={`hidden md:table-row border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{m.email}</td>
-        <td className="px-4 py-3">
-          <div className="flex flex-col gap-0.5">
-            <span className="font-mono text-[10px] font-semibold text-txt-2 uppercase tracking-wide">{facLabel}</span>
-            {univLabel && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
-          </div>
-        </td>
+        <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3"><StatusBadge active={m.isActive ?? false} /></td>
-        <td className="px-4 py-3">
-          <div className="flex gap-1.5">
-            <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>Izmeni</Button>
-            <Button
-              variant={m.isActive ? "outline-danger" : "outline-success"} size="xs"
-              icon={m.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
-              onClick={() => onToggleActive(m)}>
-              {m.isActive ? "Deaktiviraj" : "Aktiviraj"}
-            </Button>
-            <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>Obriši</Button>
+        <td className="px-4 py-3">{actions}</td>
+      </tr>
+      {isEditOpen && (
+        <tr className="hidden md:table-row border-t border-primary-300/30">
+          <ManagerEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
+        </tr>
+      )}
+      {/* Mobile card */}
+      <tr className="md:hidden border-t border-border">
+        <td colSpan={5} className={`px-4 py-3 ${isEditOpen ? "bg-ink-200" : ""}`}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</p>
+              <p className="font-mono text-[11px] text-txt-3 truncate">{m.email}</p>
+              <div className="mt-0.5">{instInfo}</div>
+            </div>
+            <StatusBadge active={m.isActive ?? false} />
           </div>
+          <div className="mt-2">{actions}</div>
         </td>
       </tr>
       {isEditOpen && (
-        <tr className="border-t border-primary-300/30">
+        <tr className="md:hidden border-t border-primary-300/30">
           <ManagerEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
         </tr>
       )}

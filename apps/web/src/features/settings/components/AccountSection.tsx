@@ -9,28 +9,12 @@ import { useProfile } from "../../../features/settings/hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../../../features/settings/hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
 import { Ban, ChevronRight, Edit, LockIcon, Shield } from "../../../shared/components/icons";
-import { SRow } from "./SettingsSection";
+import { SRow } from "./shared/SRow";
+import { SettingsCard } from "./shared/SettingsCard";
 import { DeactivationForm } from "./DeactivationForm";
 import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
 import { ProfileEditForm } from "./ProfileEditForm";
 
-interface CardProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-export const Card: React.FC<CardProps> = ({ children, className = "" }) => (
-  <div
-    className={className}
-    style={{
-      background: "var(--color-ink-200)",
-      border: "1px solid var(--color-border)",
-      padding: 16,
-    }}
-  >
-    {children}
-  </div>
-);
 
 export function AccountSection() {
   const { user } = useAuth();
@@ -136,7 +120,7 @@ export function AccountSection() {
       />
 
       {}
-      <Card>
+      <SettingsCard>
         <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
           Bezbednost
         </h3>
@@ -160,10 +144,10 @@ export function AccountSection() {
             twoFactorMethod={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorMethod ?? undefined}
           />
         </div>
-      </Card>
+      </SettingsCard>
 
       {!isSuperAdmin && !isFacultyManager && (
-        <Card>
+        <SettingsCard>
           <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
             Licni podaci
           </h3>
@@ -184,7 +168,7 @@ export function AccountSection() {
               right={<ChevronRight size={14} className="text-gray-400" />}
             />
           </div>
-        </Card>
+        </SettingsCard>
       )}
     </div>
   );

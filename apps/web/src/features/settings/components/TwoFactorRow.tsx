@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
-import { SRow, ErrBanner } from "./SettingsSection";
+import { SRow } from "./shared/SRow";
+import { ErrBanner } from "./shared/ErrBanner";
 import { FingerprintIcon, TwoFAIcon, Gear } from "../../../shared/components/icons";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
 import { Button } from "../../../shared/components/ui/forms/Button";

@@ -1,6 +1,7 @@
 // Collapsible desktop sidebar with accordion groups
 import { useState, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
 import { OnboardingWizard } from "../../../features/onboarding/components/OnboardingWizard";
@@ -9,6 +10,7 @@ import type { NavEntry } from "../../../types/NavItem";
 import type { AuthUser } from "../../../models/auth/AuthUser";
 import { LogoMark } from "../icons";
 import { useTheme } from "../../../shared/hooks/useTheme";
+import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -54,6 +56,7 @@ export function DesktopSidebar({
   onLogout,
 }: DesktopSidebarProps) {
   const location = useLocation();
+  const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
 
   const activeGroupKey = groupKeyForPath(navItems, location.pathname);
@@ -103,7 +106,7 @@ export function DesktopSidebar({
                 >
                   Tapiz LMS
                 </div>
-                <div className="kicker mt-px">v{APP_VERSION} · public</div>
+                <div className="kicker mt-px">{t("common.version", { version: APP_VERSION })}</div>
               </div>
             </div>
           )}
@@ -267,7 +270,7 @@ export function DesktopSidebar({
                     {user?.firstName} {user?.lastName}
                   </div>
                   <div className="mt-0.5 inline-flex items-center font-mono text-[9px] tracking-[.14em] uppercase px-1.5 py-px border border-primary-300/60 text-primary-300">
-                    {user?.role === "assistant" ? "ASISTENT" : user?.role === "faculty_manager" ? "MENADŽER" : user?.role === "super_admin" ? "SUPER ADMIN" : "STUDENT"}
+                    {user?.role === "assistant" ? t("roles.badge_assistant") : user?.role === "faculty_manager" ? t("roles.badge_manager") : user?.role === "super_admin" ? t("roles.badge_super_admin") : t("roles.badge_student")}
                   </div>
                   {(user?.facultyName || user?.facultyShortName || user?.universityName || user?.universityShortName) && (
                     <div
@@ -286,7 +289,7 @@ export function DesktopSidebar({
                 {isStudent && <NotificationBell className="px-1.5 py-1" />}
                 <button
                   onClick={onLogout}
-                  title="Odjava"
+                  title={t("sidebar.logout")}
                   className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
                 >
                   {Icons.logOut}
@@ -321,15 +324,17 @@ export function DesktopSidebar({
           >
             <button
               onClick={onSettingsOpen}
-              title="Podešavanja"
+              title={t("sidebar.settings")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
               {Icons.gear}
             </button>
 
+            <LanguageSwitcher variant="compact" collapsed={collapsed} />
+
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              title={theme === "dark" ? "Svetla tema" : "Tamna tema"}
+              title={theme === "dark" ? t("sidebar.lightTheme") : t("sidebar.darkTheme")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
               {theme === "dark" ? (
@@ -354,7 +359,7 @@ export function DesktopSidebar({
             {!isStudent && (
               <button
                 onClick={onGuideOpen}
-                title="eUputstvo"
+                title={t("sidebar.guide")}
                 className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
               >
                 {Icons.info}
@@ -363,7 +368,7 @@ export function DesktopSidebar({
 
             <button
               onClick={onToggleCollapse}
-              title={collapsed ? "Proširi meni" : "Skupi meni"}
+              title={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
               <svg
@@ -386,7 +391,7 @@ export function DesktopSidebar({
             {collapsed && (
               <button
                 onClick={onLogout}
-                title="Odjava"
+                title={t("sidebar.logout")}
                 className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
               >
                 {Icons.logOut}
@@ -400,7 +405,7 @@ export function DesktopSidebar({
           className="shrink-0 px-2.5 pb-2 pt-1 text-center text-[8px] tracking-[0.2em] text-txt-4"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          {collapsed ? "TZ" : "TAPIZ LMS · BUILD " + APP_VERSION}
+          {collapsed ? "TZ" : t("common.build", { version: APP_VERSION })}
         </div>
       </aside>
     </>

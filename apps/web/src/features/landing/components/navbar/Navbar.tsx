@@ -1,56 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-
-const PRODUCT_ITEMS = [
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <polyline points="14,16 16,18 20,13" />
-      </svg>
-    ),
-    label: "QR Prisustvo",
-    desc: "Evidencija za 2 sekunde, rolling kod",
-    href: "#features",
-  },
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M3 9h18M3 14h18M9 9v9M15 9v9" strokeWidth="1.3" />
-      </svg>
-    ),
-    label: "Bodovne tabele",
-    desc: "Auto-scoring, CSV/PDF export",
-    href: "#features",
-  },
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3v18h18" /><path d="M7 16l4-5 4 3 5-6" />
-      </svg>
-    ),
-    label: "Analitika",
-    desc: "Trendovi i napredak u realnom vremenu",
-    href: "#features",
-  },
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
-        <path d="M9 12l2 2 4-4" />
-      </svg>
-    ),
-    label: "Bezbednost",
-    desc: "2FA, TOTP, audit log",
-    href: "#features",
-  },
-];
+import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -96,7 +50,6 @@ function CloseIcon() {
   );
 }
 
-// Nav icons
 function PricingIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -116,13 +69,60 @@ function FaqIcon() {
   );
 }
 
+function ProductIcon1() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+      <polyline points="14,16 16,18 20,13" />
+    </svg>
+  );
+}
+
+function ProductIcon2() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M3 14h18M9 9v9M15 9v9" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
+function ProductIcon3() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 3v18h18" /><path d="M7 16l4-5 4 3 5-6" />
+    </svg>
+  );
+}
+
+function ProductIcon4() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
+
+const PRODUCT_ICONS = [<ProductIcon1 />, <ProductIcon2 />, <ProductIcon3 />, <ProductIcon4 />];
+
 export function Navbar() {
+  const { t } = useTranslation();
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const PRODUCT_ITEMS = [
+    { icon: PRODUCT_ICONS[0], label: t("landing.navbar.features.qrAttendance"), desc: t("landing.navbar.features.qrAttendanceDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[1], label: t("landing.navbar.features.scoresheets"), desc: t("landing.navbar.features.scoresheetsDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[2], label: t("landing.navbar.features.analytics"), desc: t("landing.navbar.features.analyticsDesc"), href: "#features" },
+    { icon: PRODUCT_ICONS[3], label: t("landing.navbar.features.security"), desc: t("landing.navbar.features.securityDesc"), href: "#features" },
+  ];
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20);
@@ -166,7 +166,7 @@ export function Navbar() {
 
           {/* Center nav — desktop */}
           <nav className="hidden md:flex items-center gap-0.5">
-            {/* Proizvod hover dropdown */}
+            {/* Product dropdown */}
             <div
               className="relative"
               ref={dropdownRef}
@@ -177,10 +177,9 @@ export function Navbar() {
                 className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150"
                 style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
               >
-                Proizvod <ChevronIcon open={productOpen} />
+                {t("landing.navbar.product")} <ChevronIcon open={productOpen} />
               </button>
 
-              {/* Dropdown panel */}
               <div
                 className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72"
                 style={{ pointerEvents: productOpen ? "auto" : "none" }}
@@ -218,17 +217,17 @@ export function Navbar() {
                   </div>
                   <div className="px-5 py-2.5 flex items-center justify-between" style={{ borderTop: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
                     <span className="flex items-center gap-1.5 text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />BETA
+                      <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />{t("common.beta")}
                     </span>
-                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>Pogledaj planove →</a>
+                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>{t("landing.navbar.viewPlans")}</a>
                   </div>
                 </div>
               </div>
             </div>
 
             {[
-              { label: "Planovi", href: "#pricing", icon: <PricingIcon /> },
-              { label: "FAQ", href: "#faq", icon: <FaqIcon /> },
+              { label: t("landing.navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
+              { label: t("landing.navbar.faq"), href: "#faq", icon: <FaqIcon /> },
             ].map((item) => (
               <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
                 <span className="opacity-60">{item.icon}</span>
@@ -239,6 +238,8 @@ export function Navbar() {
 
           {/* Right — desktop */}
           <div className="flex items-center gap-2">
+            <LanguageSwitcher variant="full" />
+
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 transition-colors duration-150"
@@ -254,15 +255,15 @@ export function Navbar() {
                   onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border-hi)"; el.style.color = "var(--color-txt-1)"; }}
                   onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border)"; el.style.color = "var(--color-txt-3)"; }}
                 >
-                  Prijava
+                  {t("landing.navbar.login")}
                 </Link>
-                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">Registracija</Link>
+                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">{t("landing.navbar.register")}</Link>
               </>
             )}
 
             {!isLoading && isAuthenticated && (
               <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
-                Dashboard →
+                {t("landing.navbar.dashboard")}
               </Link>
             )}
 
@@ -271,7 +272,7 @@ export function Navbar() {
               className="md:hidden p-2 transition-colors"
               style={{ color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Meni"
+              aria-label={t("landing.navbar.menu")}
             >
               <span
                 style={{
@@ -300,7 +301,7 @@ export function Navbar() {
         onClick={() => setMobileOpen(false)}
       />
 
-      {/* Mobile drawer — slides down from navbar */}
+      {/* Mobile drawer */}
       <div
         className="md:hidden fixed top-14 left-0 right-0 z-50"
         style={{
@@ -314,8 +315,7 @@ export function Navbar() {
         }}
       >
         <div className="px-4 py-4 flex flex-col gap-1">
-          {/* Product items */}
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>PROIZVOD</div>
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("landing.navbar.sections.product")}</div>
           {PRODUCT_ITEMS.map((item) => (
             <a
               key={item.label}
@@ -332,10 +332,10 @@ export function Navbar() {
           ))}
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>NAVIGACIJA</div>
+          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("landing.navbar.sections.navigation")}</div>
           {[
-            { label: "Planovi", href: "#pricing", icon: <PricingIcon /> },
-            { label: "FAQ", href: "#faq", icon: <FaqIcon /> },
+            { label: t("landing.navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
+            { label: t("landing.navbar.faq"), href: "#faq", icon: <FaqIcon /> },
           ].map((item) => (
             <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
               className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
@@ -350,21 +350,29 @@ export function Navbar() {
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
+          {/* Language switcher in mobile menu */}
+          <div className="px-3 py-2 flex items-center gap-3">
+            <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("language.label").toUpperCase()}</span>
+            <LanguageSwitcher variant="compact" />
+          </div>
+
+          <div className="my-1" style={{ borderTop: "1px solid var(--color-border)" }} />
+
           {!isLoading && !isAuthenticated && (
             <div className="flex flex-col gap-2 pt-1 pb-2">
               <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-2.5 text-sm font-medium transition-colors"
                 style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border)" }}>
-                Prijava
+                {t("landing.navbar.login")}
               </Link>
               <Link to="/register" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5">
-                Registracija
+                {t("landing.navbar.register")}
               </Link>
             </div>
           )}
 
           {!isLoading && isAuthenticated && (
             <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1 mb-2">
-              Dashboard →
+              {t("landing.navbar.dashboard")}
             </Link>
           )}
         </div>

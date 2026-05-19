@@ -2,8 +2,10 @@
 import { useState, useMemo } from "react";
 import { Student } from "../../../shared/models/Student";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
-import { SmerFilterBar, YearFilterBar } from "./EnrollmentFilters";
-import { AvailableStudentList, EnrolledStudentList } from "./EnrollmentStudentList";
+import { SmerFilterBar } from "./SmerFilterBar";
+import { YearFilterBar } from "./YearFilterBar";
+import { AvailableStudentList } from "./AvailableStudentList";
+import { EnrolledStudentList } from "./EnrolledStudentList";
 
 const STUDENTS_PER_PAGE = 10;
 

@@ -54,6 +54,8 @@ export default function ChangelogPage() {
   const [releases, setReleases] = useState<Release[]>([]);
   const [loading, setLoading] = useState(true);
 
+  useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+
   useEffect(() => {
     fetch("/changelog.json")
       .then(r => r.json())
@@ -81,7 +83,7 @@ export default function ChangelogPage() {
         <div className="mb-12">
           <div className="kicker text-primary-300 mb-3">// istorija izmena</div>
           <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] leading-tight text-txt-1 mb-3">
-            Changelog
+            Istorija izmena
           </h1>
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
             Sve promene, poboljšanja i ispravke — hronološkim redom.
@@ -98,14 +100,14 @@ export default function ChangelogPage() {
 
         {!loading && releases.length === 0 && (
           <div className="text-center py-20 font-mono text-sm" style={{ color: "var(--color-txt-4)" }}>
-            Changelog nije dostupan.
+            Istorija izmena nije dostupna.
           </div>
         )}
 
         {/* Releases timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-[7px] top-2 bottom-2 w-px hidden sm:block" style={{ background: "var(--color-border)" }} />
+          <div className="absolute left-1.75 top-2 bottom-2 w-px hidden sm:block" style={{ background: "var(--color-border)" }} />
 
           <div className="flex flex-col gap-10">
             {releases.map((release, ri) => (

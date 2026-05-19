@@ -148,7 +148,7 @@ export default function AdminFacultyManagersPage() {
           <SectionHeader num="01" title="LISTA MENADŽERA" />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-              <thead>
+              <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {["IME", "EMAIL", "INSTITUCIJA", "STATUS", "AKCIJE"].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>

@@ -107,7 +107,7 @@ export default function FMDepartmentsPage() {
             <SectionHeader num="01" title="DEPARTMANI" />
             <div className="border border-border">
               <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-                <thead>
+                <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
                     {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
                       <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
@@ -120,21 +120,46 @@ export default function FMDepartmentsPage() {
                   ) : departments.length === 0 ? (
                     <tr><td colSpan={3} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema departmana</td></tr>
                   ) : departments.map((d) => (
-                    <tr
-                      key={d.id}
-                      onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
-                      className={`border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : "hover:bg-ink-300/50"}`}
-                    >
-                      <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{d.name}</td>
-                      <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{d.shortName ?? "—"}</td>
-                      <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                        <Button
-                          variant="outline-danger" size="xs" icon={<Trash size={12} />}
-                          onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
-                          Obriši
-                        </Button>
-                      </td>
-                    </tr>
+                    <>
+                      {/* Desktop row */}
+                      <tr
+                        key={`d-${d.id}`}
+                        onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
+                        className={`hidden md:table-row border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : "hover:bg-ink-300/50"}`}
+                      >
+                        <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{d.name}</td>
+                        <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{d.shortName ?? "—"}</td>
+                        <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                          <Button
+                            variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                            onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
+                            Obriši
+                          </Button>
+                        </td>
+                      </tr>
+                      {/* Mobile card */}
+                      <tr
+                        key={`dm-${d.id}`}
+                        className={`md:hidden border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : ""}`}
+                        onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
+                      >
+                        <td colSpan={3} className="px-4 py-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <div>
+                              <p className="font-semibold text-txt-1 text-[13px]">{d.name}</p>
+                              {d.shortName && <p className="font-mono text-[10px] text-txt-4 uppercase tracking-wide">{d.shortName}</p>}
+                            </div>
+                            <div onClick={(e) => e.stopPropagation()}>
+                              <Button
+                                variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                                onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
+                                Obriši
+                              </Button>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </>
                   ))}
                 </tbody>
               </table>
@@ -175,7 +200,7 @@ export default function FMDepartmentsPage() {
 
             <div className="border border-border">
               <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
-                <thead>
+                <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
                     {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
                       <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
@@ -188,17 +213,36 @@ export default function FMDepartmentsPage() {
                   ) : chairs.length === 0 ? (
                     <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">Nema katedri</td></tr>
                   ) : chairs.map((ch) => (
-                    <tr key={ch.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
-                      <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{ch.name}</td>
-                      <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName ?? "—"}</td>
-                      <td className="px-4 py-3">
-                        <Button
-                          variant="outline-danger" size="xs" icon={<Trash size={12} />}
-                          onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
-                          Obriši
-                        </Button>
-                      </td>
-                    </tr>
+                    <>
+                      {/* Desktop row */}
+                      <tr key={`ch-${ch.id}`} className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+                        <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{ch.name}</td>
+                        <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName ?? "—"}</td>
+                        <td className="px-4 py-3">
+                          <Button
+                            variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                            onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
+                            Obriši
+                          </Button>
+                        </td>
+                      </tr>
+                      {/* Mobile card */}
+                      <tr key={`chm-${ch.id}`} className="md:hidden border-t border-border">
+                        <td colSpan={3} className="px-4 py-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <div>
+                              <p className="font-semibold text-txt-1 text-[13px]">{ch.name}</p>
+                              {ch.shortName && <p className="font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName}</p>}
+                            </div>
+                            <Button
+                              variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                              onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
+                              Obriši
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    </>
                   ))}
                 </tbody>
               </table>

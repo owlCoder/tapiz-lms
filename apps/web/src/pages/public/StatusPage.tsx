@@ -84,6 +84,8 @@ export default function StatusPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(false);
 
+  useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+
   useEffect(() => {
     const base = import.meta.env.VITE_API_URL ?? "";
     fetch(`${base}/status`)

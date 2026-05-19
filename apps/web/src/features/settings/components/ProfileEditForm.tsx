@@ -1,7 +1,8 @@
 // Form for editing the current user's basic profile data.
 import { useState } from "react";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SInput, ErrBanner } from "./SettingsSection";
+import { SInput } from "./shared/SInput";
+import { ErrBanner } from "./shared/ErrBanner";
 import { X, Check, User } from "../../../shared/components/icons";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../../../features/settings/hooks/useProfileQueries";
 

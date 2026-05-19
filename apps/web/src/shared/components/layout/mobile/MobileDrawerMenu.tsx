@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { NavEntry, NavItem } from "../../../../types/NavItem";
 import { Icons } from "../../icons/LayoutIcons";
 import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../../types/UserNavBarInfo";
 import { User } from "../../icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
+import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
 
 function flattenNav(entries: NavEntry[]): NavItem[] {
   const items: NavItem[] = [];
@@ -37,13 +39,13 @@ export const MobileDrawerMenu = ({
 }) => {
   const [showMoreSheet, setShowMoreSheet] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { t } = useTranslation();
 
   if (navItems.length === 0) return null;
 
   const allFlat = flattenNav(navItems);
   const primaryItems = allFlat.slice(0, 4);
 
-  // For "Više" sheet: group entries that aren't in primary bar
   const primaryPaths = new Set(primaryItems.map((i) => i.to));
   const extraEntries = navItems
     .map((entry) => {
@@ -56,6 +58,13 @@ export const MobileDrawerMenu = ({
         : null;
     })
     .filter(Boolean) as NavEntry[];
+
+  function roleLabel(role?: string) {
+    if (role === "assistant") return t("roles.assistant");
+    if (role === "faculty_manager") return t("roles.faculty_manager");
+    if (role === "super_admin") return t("roles.super_admin");
+    return t("roles.student");
+  }
 
   return (
     <>
@@ -86,7 +95,7 @@ export const MobileDrawerMenu = ({
             className="flex flex-col items-center gap-1 px-2 py-1 rounded-lg transition-colors text-gray-700 hover:text-primary-500"
           >
             <span className="text-3xl leading-none">⋮</span>
-            <span className="text-[11px] font-medium">Više</span>
+            <span className="text-[11px] font-medium">{t("mobile.more")}</span>
           </button>
         </div>
       </div>
@@ -113,7 +122,7 @@ export const MobileDrawerMenu = ({
                     {user?.firstName} {user?.lastName}
                   </p>
                   <span className="inline-flex items-center font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-primary-300 text-primary-300">
-                    {user?.role === "assistant" ? "Nastavno osoblje" : user?.role === "faculty_manager" ? "Menadžer" : user?.role === "super_admin" ? "Super Admin" : "Student"}
+                    {roleLabel(user?.role)}
                   </span>
                   {(user?.facultyName || user?.facultyShortName) && (
                     <div className="mt-1 flex flex-col gap-0.5">
@@ -134,7 +143,7 @@ export const MobileDrawerMenu = ({
                 <div className="flex items-center gap-1.5 px-4 pt-4 pb-2">
                   <User className="text-txt-3 text-base" />
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
-                    Nalog
+                    {t("mobile.account")}
                   </p>
                 </div>
                 <div className="grid grid-cols-3 gap-3 px-4">
@@ -145,7 +154,7 @@ export const MobileDrawerMenu = ({
                     <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                       {Icons.gear}
                     </span>
-                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">Podešavanja</span>
+                    <span className="font-mono text-[11px] font-medium text-center text-txt-2">{t("mobile.settings")}</span>
                   </button>
                   <button
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -171,10 +180,10 @@ export const MobileDrawerMenu = ({
                       )}
                     </span>
                     <span className="font-mono text-[11px] font-medium text-center text-txt-2">
-                      {theme === "dark" ? "Svetla" : "Tamna"}
+                      {theme === "dark" ? t("mobile.lightTheme") : t("mobile.darkTheme")}
                     </span>
                   </button>
-                  {onGuideClick && (user?.role === "assistant" || user?.role === "faculty_manager") && (
+                  {onGuideClick && (user?.role === "assistant" || user?.role === "faculty_manager" || user?.role === "super_admin") && (
                     <button
                       onClick={() => { setShowMoreSheet(false); onGuideClick(); }}
                       className="flex flex-col items-center gap-2 p-3 bg-ink-200 hover:bg-ink-300 border border-border text-txt-2 active:scale-95 transition-all"
@@ -182,7 +191,7 @@ export const MobileDrawerMenu = ({
                       <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-txt-3">
                         {Icons.info}
                       </span>
-                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">eUputstvo</span>
+                      <span className="font-mono text-[11px] font-medium text-center text-txt-2">{t("mobile.guide")}</span>
                     </button>
                   )}
                   <button
@@ -192,8 +201,16 @@ export const MobileDrawerMenu = ({
                     <span className="flex items-center justify-center [&_svg]:w-8 [&_svg]:h-8 text-warn">
                       {Icons.logOut}
                     </span>
-                    <span className="font-mono text-[11px] font-medium text-center text-warn">Odjava</span>
+                    <span className="font-mono text-[11px] font-medium text-center text-warn">{t("mobile.logout")}</span>
                   </button>
+                </div>
+
+                {/* Language switcher */}
+                <div className="mt-4 px-4 flex items-center gap-3">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
+                    {t("language.label")}
+                  </p>
+                  <LanguageSwitcher variant="compact" />
                 </div>
               </div>
 
@@ -222,7 +239,6 @@ export const MobileDrawerMenu = ({
                       );
                     }
 
-                    // group
                     return (
                       <div key={entry.group.key} className="mb-5">
                         <div className="flex items-center gap-2 px-4 pt-2 pb-2">

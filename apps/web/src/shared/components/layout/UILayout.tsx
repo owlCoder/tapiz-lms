@@ -1,6 +1,7 @@
 // Main app shell — sidebar on desktop, drawer on mobile.
 import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
@@ -8,7 +9,7 @@ import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
-import { STUDENT_NAV, ASSISTANT_NAV, SUPER_ADMIN_NAV, FACULTY_MANAGER_NAV } from "../../../config/navConfig";
+import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 import { FMGuide } from "../../../features/onboarding/components/FMGuide";
 import { InstitutionSetupDialog, INSTITUTION_SETUP_KEY } from "../../../features/auth/components/InstitutionSetupDialog";
@@ -24,6 +25,7 @@ export default function Layout({
 }) {
   const { user, logout } = useAuth();
   const { hasFeature } = usePlan();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -37,10 +39,10 @@ export default function Layout({
   );
 
   const rawNavItems: NavEntry[] =
-    user?.role === "super_admin" ? SUPER_ADMIN_NAV :
-    user?.role === "faculty_manager" ? FACULTY_MANAGER_NAV :
-    user?.role === "assistant" ? ASSISTANT_NAV :
-    STUDENT_NAV;
+    user?.role === "super_admin" ? getSuperAdminNav(t) :
+    user?.role === "faculty_manager" ? getFacultyManagerNav(t) :
+    user?.role === "assistant" ? getAssistantNav(t) :
+    getStudentNav(t);
 
   const navItems = useMemo((): NavEntry[] => {
     if (user?.role !== "assistant") return rawNavItems;
@@ -57,7 +59,7 @@ export default function Layout({
       return [{ kind: "group", group: { ...entry.group, items: filteredItems } }];
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.role, user?.plan]);
+  }, [user?.role, user?.plan, t]);
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";

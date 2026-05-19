@@ -5,7 +5,8 @@ import { NAV_ITEMS, TITLES } from "../../../../config/settingsConstants";
 import { X } from "../../icons";
 import { AboutSection } from "../../../../features/settings/components/AboutSection";
 import { AccountSection } from "../../../../features/settings/components/AccountSection";
-import { MobileNav, DesktopNav } from "../../../../features/settings/components/SettingsLeftNavbar";
+import { MobileNav } from "../../../../features/settings/components/shared/MobileNav";
+import { DesktopNav } from "../../../../features/settings/components/shared/DesktopNav";
 import { UpdateCheckPage } from "../../../../features/settings/components/UpdateSection";
 
 interface SettingsDialogProps {

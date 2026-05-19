@@ -2,7 +2,7 @@ import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
 import type { SessionType } from "../../../../shared/models/Session";
-import { Ban, Shield, Info, ArrowRight } from "../../../../shared/components/icons";
+import { Ban, Shield, ArrowRight } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
 
@@ -229,33 +229,22 @@ export const RollingQRCard = memo(function RollingQRCard({
           </div>
         </div>
 
-        {/* Expiry progress bar */}
+        {/* Rolling token strip */}
         <div className="space-y-1">
-          <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+          <div className="flex justify-between items-center font-mono text-xs text-gray-400">
+            <span>osvežava se za</span>
+            <span ref={rollCounterRef} className="text-primary-500 font-bold">15s</span>
+          </div>
+          <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
             <div
-              ref={progressBarRef}
-              className="h-2 rounded-full transition-all duration-1000"
-              style={{ width: "100%", backgroundColor: "var(--color-primary-700)" }}
+              ref={rollProgressRef}
+              className="h-full rounded-full bg-primary-400 transition-all duration-1000"
+              style={{ width: "100%" }}
             />
           </div>
-        </div>
-
-        {/* Rolling token strip */}
-        <div className="bg-primary-100 border border-primary-200 rounded-xl p-2.5">
-          <div className="flex items-center gap-3">
-            <Info size={14} className="text-primary-700 shrink-0" />
-            <span className="text-xs font-medium text-primary-800 flex-1">
-              QR kod se rotira novim za{" "}
-              <span ref={rollCounterRef} className="font-mono font-bold text-primary-900">15s</span>
-            </span>
-            <div className="w-24 h-1.5 bg-primary-200 rounded-full overflow-hidden">
-              <div
-                ref={rollProgressRef}
-                className="h-full rounded-full bg-primary-500 transition-all duration-1000"
-                style={{ width: "100%" }}
-              />
-            </div>
-          </div>
+          <p className="text-center font-mono text-[10px] text-gray-400 pt-0.5">
+            Jedinstven · Vremenski ograničen · Vezan za termin i studenta
+          </p>
         </div>
 
         {/* Action buttons */}

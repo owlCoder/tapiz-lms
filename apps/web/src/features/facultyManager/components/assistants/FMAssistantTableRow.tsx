@@ -31,26 +31,46 @@ interface Props {
 
 export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange, onEdit, onToggleActive, onSaveEdit, onCancelEdit, editPending, departments, editChairs, editChairsLoading }: Props) {
   const active = a.isActive !== false;
+  const actions = (
+    <div className="flex gap-1.5">
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(a)}>Izmeni</Button>
+      <Button
+        variant={active ? "outline-danger" : "outline-success"} size="xs"
+        icon={active ? <UserMinus size={12} /> : <UserCheck size={12} />}
+        onClick={() => onToggleActive(a)}>
+        {active ? "Deaktiviraj" : "Aktiviraj"}
+      </Button>
+    </div>
+  );
   return (
     <>
-      <tr className={`border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
+      {/* Desktop row */}
+      <tr className={`hidden md:table-row border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
         <td className="px-4 py-3"><StatusBadge active={active} /></td>
-        <td className="px-4 py-3">
-          <div className="flex gap-1.5">
-            <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(a)}>Izmeni</Button>
-            <Button
-              variant={active ? "outline-danger" : "outline-success"} size="xs"
-              icon={active ? <UserMinus size={12} /> : <UserCheck size={12} />}
-              onClick={() => onToggleActive(a)}>
-              {active ? "Deaktiviraj" : "Aktiviraj"}
-            </Button>
+        <td className="px-4 py-3">{actions}</td>
+      </tr>
+      {isEditOpen && (
+        <tr className="hidden md:table-row border-t border-primary-300/30">
+          <FMAssistantEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} departments={departments} chairs={editChairs} chairsLoading={editChairsLoading} />
+        </tr>
+      )}
+      {/* Mobile card */}
+      <tr className="md:hidden border-t border-border">
+        <td colSpan={4} className={`px-4 py-3 ${isEditOpen ? "bg-ink-200" : ""}`}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</p>
+              <p className="font-mono text-[11px] text-txt-3 truncate">{a.email}</p>
+            </div>
+            <StatusBadge active={active} />
           </div>
+          <div className="mt-2">{actions}</div>
         </td>
       </tr>
       {isEditOpen && (
-        <tr className="border-t border-primary-300/30">
+        <tr className="md:hidden border-t border-primary-300/30">
           <FMAssistantEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} departments={departments} chairs={editChairs} chairsLoading={editChairsLoading} />
         </tr>
       )}

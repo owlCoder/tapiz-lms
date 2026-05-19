@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SInput, ErrBanner } from "./SettingsSection";
+import { SInput } from "./shared/SInput";
+import { ErrBanner } from "./shared/ErrBanner";
 import {  X, Check, LockIcon } from "../../../shared/components/icons";
 
 interface PasswordFormProps {

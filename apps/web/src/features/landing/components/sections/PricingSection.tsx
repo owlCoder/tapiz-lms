@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PLANS } from "../../plan/planData";
+import { PLANS } from "../../../plan/planData";
 
 function CheckIcon({ color }: { color: string }) {
   return (
