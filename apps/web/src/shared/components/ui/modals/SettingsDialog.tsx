@@ -30,7 +30,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
           className="sm:w-50 shrink-0 flex flex-col bg-ink-200 border-r border-border"
         >
           <MobileNav section={section} setSection={setSection} onClose={onClose} nav={NAV_ITEMS} />
-          <DesktopNav section={section} setSection={setSection} onClose={onClose} nav={NAV_ITEMS} />
+          <DesktopNav section={section} setSection={setSection} nav={NAV_ITEMS} />
         </div>
 
         {/* Right content */}
