@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { qk } from "../../../../shared/queryKeys";
@@ -22,6 +23,7 @@ function formatDate(d: string | Date | null) {
 }
 
 function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: number }) {
+  const { t } = useTranslation("knowledge");
   const { data, isLoading } = useQuery({
     queryKey: qk.quizMyAttempts(quizId),
     queryFn: () => quizService.getMyAttempts(quizId).then(r => r.data),
@@ -40,7 +42,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
   if (!attempt?.answers || attempt.answers.length === 0) {
     return (
       <div className="px-4 py-3 text-xs text-center" style={{ background: "var(--color-ink-400)", borderTop: "1px solid var(--color-border-hi)", color: "var(--color-txt-4)" }}>
-        Odgovori nisu dostupni (kviz još nije zatvoren ili rezultati nisu javni).
+        {t("quiz.noAnswers")}
       </div>
     );
   }
@@ -80,7 +82,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
                 background: a.isCorrect ? "rgba(77,214,163,0.08)" : "rgba(255,122,77,0.08)",
               }}
             >
-              {a.isCorrect ? `+${a.earnedPoints}` : `0/${a.points}`} bod.
+              {a.isCorrect ? t("quiz.pointsEarned", { points: a.earnedPoints }) : t("quiz.pointsMissed", { points: a.points })}
             </span>
           </div>
           {a.explanation && (
