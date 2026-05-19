@@ -202,7 +202,7 @@ const TABS = [
   },
   {
     id: "bezbednost",
-    label: "Bezbednost",
+    label: "Sigurno",
     accent: "#534AB7",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
