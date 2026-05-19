@@ -171,7 +171,7 @@ export default function Layout({
         <button
           onClick={scrollToTop}
           className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
-          aria-label="Back to top"
+          aria-label={t("common.backToTop")}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />

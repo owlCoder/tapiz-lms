@@ -80,7 +80,9 @@
     "operational": "OPERATIONAL",
     "version": "v{{version}} · public",
     "build": "TAPIZ LMS · BUILD {{version}}",
-    "copyright": "© {{year}} TAPIZ LABS · СВА ПРАВА ЗАДРЖАНА"
+    "copyright": "© {{year}} TAPIZ LABS · СВА ПРАВА ЗАДРЖАНА",
+    "clearSearch": "Брисање претраге",
+    "backToTop": "Назад на врх"
   },
   "landing": {
     "navbar": {
@@ -794,6 +796,12 @@
     }
   },
   "notifications": {
+    "bell": {
+      "title": "Обавештења",
+      "new": "ново",
+      "markAll": "Означи све",
+      "empty": "Немате нових обавештења"
+    },
     "modal": {
       "title": "Слање обавештења",
       "noSubjects": "Нема активних предмета.",
@@ -866,9 +874,9 @@
   },
   "language": {
     "label": "Језик",
-    "sr": "Srpski (lat.)",
-    "srCyrl": "Српски (ћир.)",
-    "en": "English (Int.)",
+    "sr": "Serbian",
+    "srCyrl": "Српски",
+    "en": "English",
     "srShort": "SR",
     "srCyrlShort": "СР",
     "enShort": "EN"

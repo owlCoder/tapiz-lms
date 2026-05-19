@@ -58,7 +58,6 @@ export function DesktopSidebar({
   const location = useLocation();
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
-
   const activeGroupKey = groupKeyForPath(navItems, location.pathname);
   const [manuallyOpenGroups, setManuallyOpenGroups] = useState<Set<string>>(
     () => new Set(activeGroupKey ? [activeGroupKey] : [])

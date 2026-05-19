@@ -1,4 +1,4 @@
-// Controlled text input with a search icon and clear button.
+import { useTranslation } from "react-i18next";
 import { Search, X } from "../icons";
 
 interface Props {
@@ -8,7 +8,8 @@ interface Props {
   className?: string;
 }
 
-export function SearchInput({ value, onChange, placeholder = "Pretražite...", className = "" }: Props) {
+export function SearchInput({ value, onChange, placeholder, className = "" }: Props) {
+  const { t } = useTranslation();
   return (
     <div className={`relative ${className}`}>
       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 pointer-events-none">
@@ -17,14 +18,14 @@ export function SearchInput({ value, onChange, placeholder = "Pretražite...", c
       <input
         type="text"
         className={`input-field pl-9`}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t("common.search")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
       {value && <button
         onClick={() => onChange("")}
         className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-        title="Brisanje pretrage"
+        title={t("common.clearSearch")}
       >
         <X size={14} />
       </button>

@@ -7,7 +7,7 @@ import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../../types/UserNavBarInfo";
 import { User } from "../../icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
+import { useLanguage, type Language } from "../../../../contexts/LanguageContext";
 
 function flattenNav(entries: NavEntry[]): NavItem[] {
   const items: NavItem[] = [];
@@ -39,7 +39,14 @@ export const MobileDrawerMenu = ({
 }) => {
   const [showMoreSheet, setShowMoreSheet] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { language, setLanguage } = useLanguage();
   const { t } = useTranslation();
+
+  const LANG_OPTIONS: { value: Language; label: string; short: string }[] = [
+    { value: 'sr',      label: t('language.sr'),     short: t('language.srShort') },
+    { value: 'sr-Cyrl', label: t('language.srCyrl'), short: t('language.srCyrlShort') },
+    { value: 'en',      label: t('language.en'),     short: t('language.enShort') },
+  ];
 
   if (navItems.length === 0) return null;
 
@@ -206,11 +213,32 @@ export const MobileDrawerMenu = ({
                 </div>
 
                 {/* Language switcher */}
-                <div className="mt-4 px-4 flex items-center gap-3">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
-                    {t("language.label")}
-                  </p>
-                  <LanguageSwitcher variant="compact" />
+                <div className="mt-4 px-4">
+                  <div className="flex items-center gap-1.5 pb-2">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-txt-3">
+                      {t("language.label")}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {LANG_OPTIONS.map(opt => {
+                      const active = opt.value === language;
+                      return (
+                        <button
+                          key={opt.value}
+                          onClick={() => setLanguage(opt.value)}
+                          className="flex flex-col items-center gap-1 py-2.5 px-1 border transition-colors duration-150 active:scale-95"
+                          style={{
+                            border: `1px solid ${active ? 'var(--color-primary-300)' : 'var(--color-border)'}`,
+                            background: active ? 'rgba(94,231,255,0.07)' : 'var(--color-ink-200)',
+                            color: active ? 'var(--color-primary-300)' : 'var(--color-txt-3)',
+                          }}
+                        >
+                          <span className="font-mono text-xs font-bold">{opt.short}</span>
+                          <span className="font-mono text-[10px]" style={{ color: active ? 'var(--color-primary-300)' : 'var(--color-txt-4)' }}>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 

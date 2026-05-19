@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { Bell, CheckCircle, X } from "../../icons";
 
@@ -13,6 +14,7 @@ function formatTime(iso: string) {
 }
 
 export function NotificationBell({ className = "" }: { className?: string }) {
+  const { t } = useTranslation();
   const { notifications, unreadCount, markAllRead, markOneRead } = useNotifications();
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -63,7 +65,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
       <button
         ref={btnRef}
         onClick={() => setOpen(v => !v)}
-        title="Obaveštenja"
+        title={t("notifications.bell.title")}
         className={`relative flex items-center justify-center transition-colors ${className}`}
         style={{ color: open ? "var(--color-primary-300)" : "var(--color-txt-3)" }}
       >
@@ -108,7 +110,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           >
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-                Obaveštenja
+                {t("notifications.bell.title")}
               </span>
               {unreadCount > 0 && (
                 <span
@@ -119,7 +121,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                     color: "var(--color-warn)",
                   }}
                 >
-                  {unreadCount} novo
+                  {unreadCount} {t("notifications.bell.new")}
                 </span>
               )}
             </div>
@@ -130,7 +132,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                   className="text-[11px] font-medium transition-colors"
                   style={{ color: "var(--color-primary-300)" }}
                 >
-                  Označi sve
+                  {t("notifications.bell.markAll")}
                 </button>
               )}
               <button
@@ -149,7 +151,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               <div className="py-10 flex flex-col items-center gap-2">
                 <CheckCircle size={28} style={{ color: "var(--color-txt-4)", opacity: 0.4 }} />
                 <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
-                  Nemate novih obaveštenja
+                  {t("notifications.bell.empty")}
                 </p>
               </div>
             ) : (

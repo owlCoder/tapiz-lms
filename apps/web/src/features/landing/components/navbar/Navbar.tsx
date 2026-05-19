@@ -5,6 +5,7 @@ import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
+import { useLanguage, type Language } from "../../../../contexts/LanguageContext";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -108,6 +109,40 @@ function ProductIcon4() {
 
 const PRODUCT_ICONS = [<ProductIcon1 />, <ProductIcon2 />, <ProductIcon3 />, <ProductIcon4 />];
 
+function MobileLangTiles() {
+  const { t } = useTranslation();
+  const { language, setLanguage } = useLanguage();
+
+  const OPTIONS: { value: Language; label: string; short: string }[] = [
+    { value: 'sr',      label: t('language.sr'),     short: t('language.srShort') },
+    { value: 'sr-Cyrl', label: t('language.srCyrl'), short: t('language.srCyrlShort') },
+    { value: 'en',      label: t('language.en'),     short: t('language.enShort') },
+  ];
+
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      {OPTIONS.map(opt => {
+        const active = opt.value === language;
+        return (
+          <button
+            key={opt.value}
+            onClick={() => setLanguage(opt.value)}
+            className="flex flex-col items-center gap-1 py-2.5 px-1 text-center transition-colors duration-150"
+            style={{
+              border: `1px solid ${active ? 'var(--color-primary-300)' : 'var(--color-border)'}`,
+              background: active ? 'rgba(94,231,255,0.07)' : 'transparent',
+              color: active ? 'var(--color-primary-300)' : 'var(--color-txt-3)',
+            }}
+          >
+            <span className="font-mono text-xs font-bold">{opt.short}</span>
+            <span className="text-[10px]" style={{ color: active ? 'var(--color-primary-300)' : 'var(--color-txt-4)' }}>{opt.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Navbar() {
   const { t } = useTranslation();
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -153,7 +188,7 @@ export function Navbar() {
         className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={scrolled
           ? { background: "color-mix(in srgb, var(--color-ink-200) 88%, transparent)", borderBottom: "1px solid var(--color-border)", backdropFilter: "blur(12px)" }
-          : { borderBottom: "1px solid transparent" }
+          : { background: "color-mix(in srgb, var(--color-ink-100) 70%, transparent)", borderBottom: "1px solid transparent", backdropFilter: "blur(8px)" }
         }
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
@@ -351,9 +386,9 @@ export function Navbar() {
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
           {/* Language switcher in mobile menu */}
-          <div className="px-3 py-2 flex items-center gap-3">
-            <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{t("language.label").toUpperCase()}</span>
-            <LanguageSwitcher variant="compact" />
+          <div className="px-3 py-2">
+            <div className="text-[10px] font-mono font-bold tracking-widest mb-2" style={{ color: "var(--color-txt-4)" }}>{t("language.label").toUpperCase()}</div>
+            <MobileLangTiles />
           </div>
 
           <div className="my-1" style={{ borderTop: "1px solid var(--color-border)" }} />

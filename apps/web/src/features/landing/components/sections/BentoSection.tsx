@@ -245,7 +245,7 @@ export function BentoSection() {
               </div>
 
               {/* Bottom text */}
-              <div className="p-5 pt-0" style={{ borderTop: "1px solid var(--color-border)" }}>
+              <div className="p-5 pt-4" style={{ borderTop: "1px solid var(--color-border)" }}>
                 <div className="text-sm font-bold mb-1" style={{ color: "var(--color-txt-1)" }}>{card.title}.</div>
                 <div className="text-xs leading-relaxed" style={{ color: "var(--color-txt-4)" }}>{card.sub}</div>
               </div>

@@ -2,11 +2,14 @@ import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage, type Language } from '../../../contexts/LanguageContext'
 
-function GlobeIcon() {
+function TranslateIcon({ size = 14 }: { size?: number }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 8h8M9 5v3M3 16l4.5-9 4.5 9M4.8 13.5h5.4" />
+      <path d="M14 8l5 9M14 17l5-9" strokeWidth="0" />
+      <path d="M15 13h5M17.5 8v10" strokeWidth="0" />
+      <path d="M13 5h8M17 5v3" strokeWidth="1.4" />
+      <path d="M14.5 17.5c1-1.5 2.5-3 4.5-3s2.5 1 4 3" />
     </svg>
   )
 }
@@ -104,8 +107,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold transition-colors duration-150"
           style={{ color: 'var(--color-txt-3)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
         >
-          <GlobeIcon />
-          {current.short}
+          <TranslateIcon />
           <ChevronIcon open={open} />
         </button>
         {open && (
@@ -138,16 +140,15 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-sm transition-colors duration-150"
+        className="flex items-center gap-1 px-2.5 py-1.5 text-sm transition-colors duration-150"
         style={{ color: open ? 'var(--color-txt-1)' : 'var(--color-txt-3)', background: 'transparent', border: 'none', cursor: 'pointer' }}
       >
-        <GlobeIcon />
-        {current.short}
+        <TranslateIcon size={14} />
         <ChevronIcon open={open} />
       </button>
       {open && (
         <div
-          className="absolute top-full right-0 mt-2 z-50 min-w-[160px] overflow-hidden"
+          className="absolute top-full right-0 mt-2 z-50 min-w-40 overflow-hidden"
           style={{
             background: 'var(--color-ink-200)',
             border: '1px solid var(--color-border)',
