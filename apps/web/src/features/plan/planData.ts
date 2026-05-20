@@ -1,4 +1,4 @@
-import type { PlanType } from "./planConfig";
+import { PLAN_ACCENTS, PLAN_LABELS, type PlanType } from "./planConfig";
 
 export interface PlanDef {
   type: PlanType;
@@ -18,9 +18,9 @@ export interface PlanDef {
 export const PLANS: PlanDef[] = [
   {
     type: "starter",
-    name: "Starter",
+    name: PLAN_LABELS.starter,
     price: "Besplatno",
-    accent: "#378ADD",
+    accent: PLAN_ACCENTS.starter,
     badge: "UVEK BESPLATNO",
     badgeColor: "#378ADD",
     desc: "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
@@ -37,10 +37,10 @@ export const PLANS: PlanDef[] = [
   },
   {
     type: "pro",
-    name: "Pro",
+    name: PLAN_LABELS.pro,
     price: "Besplatno",
     period: "tokom beta faze",
-    accent: "var(--color-primary-300)",
+    accent: PLAN_ACCENTS.pro,
     badge: "NAJPOPULARNIJI",
     badgeColor: "#1D9E75",
     desc: "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
@@ -59,9 +59,9 @@ export const PLANS: PlanDef[] = [
   },
   {
     type: "institution",
-    name: "Institucija",
+    name: PLAN_LABELS.institution,
     price: "Po dogovoru",
-    accent: "#534AB7",
+    accent: PLAN_ACCENTS.institution,
     desc: "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
     features: [
       "Sve iz Pro plana",

@@ -9,7 +9,7 @@ import { useStudentStatsPaged } from "../../../../features/attendance/hooks/useA
 import { useStudentStatsData } from "../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { SortKey, SortDir } from "../../../../shared/types/StatsRow";
-import { StudentSearchInput } from "./StudentSearchInput";
+import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { StudentTableHeader } from "./StudentTableHeader";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -83,7 +83,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
   return (
     <>
       <div className="pb-4">
-        <StudentSearchInput value={search} onChange={handleSearch} />
+        <SearchInput value={search} onChange={handleSearch} placeholder={t("table.searchPlaceholder")} />
       </div>
 
       <div className={`card overflow-hidden p-0 transition-opacity duration-150 ${dimmed ? "opacity-60" : ""}`}>

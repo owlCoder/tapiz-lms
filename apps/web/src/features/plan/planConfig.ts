@@ -1,5 +1,7 @@
 export type PlanType = "starter" | "pro" | "institution";
 
+export const PLAN_TYPES: PlanType[] = ["starter", "pro", "institution"];
+
 export type FeatureKey =
   | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
   | "analytics" | "quizzes" | "practical_activities" | "forms"
