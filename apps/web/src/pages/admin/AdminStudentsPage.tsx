@@ -8,7 +8,9 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner, FilterBar, SearchBar } from "../../features/admin/components/shared";
+import { FilterBar } from "../../features/admin/components/FilterBar";
+import { InfoBanner } from "../../features/admin/components/InfoBanner";
+import { SearchBar } from "../../features/admin/components/SearchBar";
 import { StudentTableRow, type StudentRow } from "../../features/admin/components/students/StudentTableRow";
 import { StudentSkeletonRows } from "../../features/admin/components/students/StudentSkeletonRows";
 

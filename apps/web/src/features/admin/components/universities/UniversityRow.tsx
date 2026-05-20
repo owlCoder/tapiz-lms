@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, Gear } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { PlanBadge } from "../shared";
+import { PlanBadge } from "../PlanBadge";
 import { UniversityEditFormCell } from "./UniversityEditFormCell";
 import { UniversityLicenseFormCell } from "./UniversityLicenseFormCell";
 

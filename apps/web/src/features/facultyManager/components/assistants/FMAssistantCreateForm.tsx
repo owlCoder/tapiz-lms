@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
-import { Field, iS } from "../../../admin/components/shared";
+import { Field } from "../../../admin/components/Field";
+import { adminInputClass as iS } from "../../../admin/components/adminFormStyles";
 import { EMPTY_FM_ASSISTANT_CREATE, type FMChairOption, type FMDeptOption } from "./fmAssistantFormTypes";
 
 interface Props {

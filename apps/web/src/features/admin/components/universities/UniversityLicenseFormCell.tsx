@@ -1,7 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Field, iS, PLAN_OPTS } from "../shared";
+import { Field } from "../Field";
+import { adminInputClass as iS } from "../adminFormStyles";
+import { PLAN_OPTS } from "../../constants/plans";
 
 interface Props {
   form: { plan: string; licenseActive: boolean; licenseExpiresAt: string };

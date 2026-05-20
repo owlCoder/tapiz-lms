@@ -2,7 +2,8 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
-import { Field, iS } from "../shared";
+import { Field } from "../Field";
+import { adminInputClass as iS } from "../adminFormStyles";
 
 interface Props {
   form: { name: string; shortName: string; city: string };

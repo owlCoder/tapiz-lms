@@ -9,7 +9,7 @@ import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Grid, Plus, Ban, RefreshCw } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/shared";
+import { InfoBanner } from "../../features/admin/components/InfoBanner";
 import { NameForm } from "../../features/admin/components/departments/NameForm";
 import { DepartmentCard, type Department } from "../../features/admin/components/departments/DepartmentCard";
 import { ChairCard, type Chair } from "../../features/admin/components/departments/ChairCard";

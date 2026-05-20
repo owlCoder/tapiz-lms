@@ -8,7 +8,7 @@ import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Layers, Plus, Trash } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/shared";
+import { InfoBanner } from "../../features/admin/components/InfoBanner";
 import { UniversityCreateForm } from "../../features/admin/components/universities/UniversityCreateForm";
 import { UniversityRow, type University, type ActiveRow } from "../../features/admin/components/universities/UniversityRow";
 import { UniversitySkeletonRows } from "../../features/admin/components/universities/UniversitySkeletonRows";

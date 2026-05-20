@@ -8,7 +8,7 @@ import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Clipboard, Plus, Trash } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/shared";
+import { InfoBanner } from "../../features/admin/components/InfoBanner";
 import { FacultyCreateForm } from "../../features/admin/components/faculties/FacultyCreateForm";
 import { FacultyRow, type Faculty, type ActiveRow } from "../../features/admin/components/faculties/FacultyRow";
 import { FacultySkeletonRows } from "../../features/admin/components/faculties/FacultySkeletonRows";

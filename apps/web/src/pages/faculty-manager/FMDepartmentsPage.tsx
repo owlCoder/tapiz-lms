@@ -8,8 +8,9 @@ import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Grid, Plus, Trash, Check, X } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
-import { InfoBanner } from "../../features/admin/components/shared";
-import { Field, iS } from "../../features/admin/components/shared";
+import { Field } from "../../features/admin/components/Field";
+import { InfoBanner } from "../../features/admin/components/InfoBanner";
+import { adminInputClass as iS } from "../../features/admin/components/adminFormStyles";
 
 interface Department { id: number; name: string; shortName: string | null; }
 interface Chair { id: number; name: string; shortName: string | null; }
