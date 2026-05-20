@@ -17,6 +17,7 @@ import { DirectComparison } from "../../../features/analytics/components/compari
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function SubjectComparisonPage() {
   const { t } = useNamespace('analytics');
@@ -155,10 +156,7 @@ export default function SubjectComparisonPage() {
           subtitle={t("comparePage.subtitle")}
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("comparePage.info")}</p>
-        </div>
+        <InfoBanner text={t("comparePage.info")} />
 
         <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">
           <div className="flex items-center gap-3 mb-5">

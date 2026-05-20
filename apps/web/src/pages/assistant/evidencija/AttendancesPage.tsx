@@ -21,9 +21,10 @@ import { useToast } from "../../../shared/hooks/useToast";
 import type { Attendance } from "../../../shared/models/Attendance";
 import type { Subject } from "../../../shared/models/Subject";
 import { AttendanceTable } from "../../../features/attendance/components/attendance/SessionAttendanceTable";
-import { CheckSquare, Pdf, Trash, Info } from "../../../shared/components/icons";
+import { CheckSquare, Pdf, Trash } from "../../../shared/components/icons";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 const ATTENDANCE_PER_PAGE = 10;
 
@@ -196,10 +197,7 @@ export default function AttendancesPage() {
           }
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("page.info")}</p>
-        </div>
+        <InfoBanner text={t("page.info")} />
 
         {subjectId && isLoading && (
           <div className="card animate-pulse h-24 flex items-center justify-center">

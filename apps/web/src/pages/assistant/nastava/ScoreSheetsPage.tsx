@@ -1,7 +1,7 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Table, Plus, History, Info } from "../../../shared/components/icons";
+import { Table, Plus, History } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet/components/sheet/SheetActionBar";
 import { SheetContent } from "../../../features/scoresheet/components/sheet/SheetContent";
@@ -19,6 +19,7 @@ import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSele
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../../features/scoresheet/components/VersionHistoryPanel";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function ScoreSheetsPage() {
   const { t } = useTranslation("scoresheet");
@@ -112,10 +113,7 @@ export default function ScoreSheetsPage() {
           }
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("page.info")}</p>
-        </div>
+        <InfoBanner text={t("page.info")} />
 
         {subjectId && (
           <>

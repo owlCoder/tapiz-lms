@@ -38,7 +38,11 @@
   },
   "toasts": {
     "columnDeleted": "Oszlop törölve.",
-    "columnUpdated": "Oszlop frissítve."
+    "columnUpdated": "Oszlop frissítve.",
+    "xlsxCreated": "Excel fájl létrehozva.",
+    "xlsxError": "Ellenőrizze az Evident XLSX API szolgáltatással való kapcsolatot.",
+    "pdfCreated": "PDF fájl létrehozva.",
+    "pdfError": "Ellenőrizze az Evident PDF API szolgáltatással való kapcsolatot."
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
@@ -104,5 +108,23 @@
   },
   "quiz": {
     "attemptNumber": "#{{number}}"
+  },
+  "autoVersion": {
+    "title": "Automatikus verziómentés",
+    "desc": "A verziók automatikusan jönnek létre a táblázat módosítása után (csoportosítási intervallum: 5 perc). Az utolsó 30 verzió megőrzésre kerül."
+  },
+  "colModal": {
+    "addTitle": "Oszlop hozzáadása",
+    "addSubtitle": "Új oszlop létrehozása a táblázatban",
+    "editTitle": "Oszlop szerkesztése",
+    "editSubtitle": "Oszloptípus szerkesztése a táblázatban",
+    "nameLabel": "Név",
+    "namePlaceholder": "pl. Jegy",
+    "typeLabel": "Típus",
+    "maxPointsLabel": "Max. pont (opcionális)",
+    "maxPointsPlaceholder": "pl. 20",
+    "confirmBtn": "Megerősít",
+    "cancelBtn": "Mégsem",
+    "addBtn": "Hozzáad"
   }
 }

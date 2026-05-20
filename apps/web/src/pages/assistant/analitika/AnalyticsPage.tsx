@@ -10,7 +10,7 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { Subject } from "../../../shared/models/Subject";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
 import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
-import { BarChart, Download, Eye, Table, Printer, Info, Trophy } from "../../../shared/components/icons";
+import { BarChart, Download, Eye, Table, Printer, Trophy } from "../../../shared/components/icons";
 import { AnalyticsKpiRow } from "../../../features/analytics/components/AnalyticsKpiRow";
 import { AnalyticsOverviewTab } from "../../../features/analytics/components/AnalyticsOverviewTab";
 import { PerformerTable } from "../../../features/analytics/components/tables/PerformerTable";
@@ -22,6 +22,7 @@ import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function AnalyticsPage() {
   const { t } = useNamespace('analytics');
@@ -160,10 +161,7 @@ export default function AnalyticsPage() {
           }
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("page.info")}</p>
-        </div>
+        <InfoBanner text={t("page.info")} />
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">

@@ -81,7 +81,7 @@ export function useSheetActions(
         showToast(t("toasts.columnDeleted"), true);
       },
     });
-  }, [qc, activeSheetId, showToast]);
+  }, [t, qc, activeSheetId, showToast]);
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
@@ -94,7 +94,7 @@ export function useSheetActions(
           p ? { ...p, rows: p.rows.filter((r) => r.id !== id) } : p);
       },
     });
-  }, [qc, activeSheetId]);
+  }, [t, qc, activeSheetId]);
 
   const handleEditCol = useCallback(async (
     colId: number,
@@ -108,7 +108,7 @@ export function useSheetActions(
     });
     setEditingCol(null);
     showToast(t("toasts.columnUpdated"), true);
-  }, [qc, activeSheetId, showToast]);
+  }, [qc, activeSheetId, showToast, t]);
 
   const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
     if (!activeSheetId) return;
@@ -155,7 +155,7 @@ export function useSheetActions(
           setActiveSheetId(sheets.find((x) => x.id !== sheetId)?.id ?? null);
       },
     });
-  }, [qc, subjectId, activeSheetId, sheets, setActiveSheetId]);
+  }, [t, qc, subjectId, activeSheetId, setActiveSheetId, sheets]);
 
   const handleCreateSheet = useCallback(async (name: string, year: string) => {
     if (!subjectId) return;
@@ -177,20 +177,20 @@ export function useSheetActions(
         },
         `${sheet.name}_${sheet.academicYear}.xlsx`,
       );
-      showToast("Excel sa podacima kreiran", true);
-    } catch { showToast("Proverite vezu sa Evident XLSX API servisom", false); }
+      showToast(t("toasts.xlsxCreated"), true);
+    } catch { showToast(t("toasts.xlsxError"), false); }
     finally { setExportingExcel(false); }
-  }, [sheet, showToast]);
+  }, [sheet, showToast, t]);
 
   const handlePdfExport = useCallback(async () => {
     if (!sheet) return;
     setExportingPdf(true);
     try {
       await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API);
-      showToast("PDF sa podacima kreiran", true);
-    } catch { showToast("Proverite vezu sa Evident PDF API servisom", false); }
+      showToast(t("toasts.pdfCreated"), true);
+    } catch { showToast(t("toasts.pdfError"), false); }
     finally { setExportingPdf(false); }
-  }, [sheet, showToast]);
+  }, [sheet, showToast, t]);
 
   const handleRefetchSheet = useCallback(async () => {
     if (!activeSheetId) return;

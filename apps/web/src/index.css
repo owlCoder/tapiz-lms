@@ -616,6 +616,12 @@ html:not(.dark) .landing-shell .bg-black\/60 { background-color: rgba(235,237,24
 html:not(.dark) .landing-shell .border-white\/10,
 html:not(.dark) .landing-shell .border-white\/15,
 html:not(.dark) .landing-shell .border-white\/20 { border-color: var(--color-border) !important; }
+/* Landing navbar — white background in light mode */
+html:not(.dark) .landing-nav {
+  --color-ink-100: #ffffff;
+  --color-ink-200: #ffffff;
+}
+
 /* Any remaining inline dark backgrounds via utility classes */
 html:not(.dark) .landing-shell .bg-white\/3,
 html:not(.dark) .landing-shell .bg-white\/4,

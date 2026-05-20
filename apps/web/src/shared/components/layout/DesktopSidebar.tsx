@@ -97,7 +97,7 @@ export function DesktopSidebar({
         >
           {!collapsed && (
             <div className="flex items-center gap-2.5">
-              <LogoMark size={32} className="bg-primary-900" />
+              <LogoMark size={32} className="bg-primary-900 text-white" />
               <div>
                 <div
                   className="text-[17px] font-bold tracking-[-0.02em]"

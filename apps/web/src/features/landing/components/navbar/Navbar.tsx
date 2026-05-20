@@ -5,7 +5,6 @@ import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
-import { useLanguage, type Language } from "../../../../shared/hooks/useLanguage";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -109,39 +108,6 @@ function ProductIcon4() {
 
 const PRODUCT_ICONS = [<ProductIcon1 />, <ProductIcon2 />, <ProductIcon3 />, <ProductIcon4 />];
 
-function MobileLangTiles() {
-  const { t } = useNamespace('landing');
-  const { language, setLanguage } = useLanguage();
-
-  const OPTIONS: { value: Language; label: string; short: string }[] = [
-    { value: 'sr',      label: t('language.sr'),     short: t('language.srShort') },
-    { value: 'sr-Cyrl', label: t('language.srCyrl'), short: t('language.srCyrlShort') },
-    { value: 'en',      label: t('language.en'),     short: t('language.enShort') },
-  ];
-
-  return (
-    <div className="grid grid-cols-3 gap-2">
-      {OPTIONS.map(opt => {
-        const active = opt.value === language;
-        return (
-          <button
-            key={opt.value}
-            onClick={() => setLanguage(opt.value)}
-            className="flex flex-col items-center gap-1 py-2.5 px-1 text-center transition-colors duration-150"
-            style={{
-              border: `1px solid ${active ? 'var(--color-primary-300)' : 'var(--color-border)'}`,
-              background: active ? 'rgba(94,231,255,0.07)' : 'transparent',
-              color: active ? 'var(--color-primary-300)' : 'var(--color-txt-3)',
-            }}
-          >
-            <span className="font-mono text-xs font-bold">{opt.short}</span>
-            <span className="text-[10px]" style={{ color: active ? 'var(--color-primary-300)' : 'var(--color-txt-4)' }}>{opt.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 export function Navbar() {
   const { t } = useNamespace('landing');
@@ -384,14 +350,6 @@ export function Navbar() {
           ))}
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
-
-          {/* Language switcher in mobile menu */}
-          <div className="px-3 py-2">
-            <div className="text-[10px] font-mono font-bold tracking-widest mb-2" style={{ color: "var(--color-txt-4)" }}>{t("language.label").toUpperCase()}</div>
-            <MobileLangTiles />
-          </div>
-
-          <div className="my-1" style={{ borderTop: "1px solid var(--color-border)" }} />
 
           {!isLoading && !isAuthenticated && (
             <div className="flex flex-col gap-2 pt-1 pb-2">

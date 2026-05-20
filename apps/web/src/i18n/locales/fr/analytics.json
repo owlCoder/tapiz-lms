@@ -193,7 +193,12 @@
     "exceeded": "Dépassé",
     "remaining": "{{count}} de plus autorisées",
     "allOkType": "Personne n'est au seuil pour \"{{type}}\".",
-    "allOkAll": "Tous les étudiants sont dans la norme — personne n'est au seuil."
+    "allOkAll": "Tous les étudiants sont dans la norme — personne n'est au seuil.",
+    "trendDataset": "Réponse (%)",
+    "sessionCountAll": "{{total}} séances",
+    "sessionCountFiltered": "{{filtered}} sur {{total}} séances",
+    "filterBanner": "Affiché pour : {{type}} · {{count}} séance(s)",
+    "enrolledCount": "{{count}} étudiants"
   },
   "performer": {
     "topStudents": "Étudiants les plus présents",

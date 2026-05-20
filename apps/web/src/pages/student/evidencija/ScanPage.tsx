@@ -5,8 +5,9 @@ import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance/services/attendanceService";
 import Layout from "../../../shared/components/layout/UILayout";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { Check, X, Scan, ArrowLeft, QrCode, Info } from "../../../shared/components/icons";
+import { Check, X, Scan, ArrowLeft, QrCode } from "../../../shared/components/icons";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
@@ -103,10 +104,7 @@ export default function ScanPage() {
           />
         </div>
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("scan.page.info")}</p>
-        </div>
+        <InfoBanner text={t("scan.page.info")} />
 
         <div
           className="md:max-w-sm md:mx-auto relative rounded-2xl overflow-hidden bg-white dark:bg-gray-900 aspect-square shadow-lg"

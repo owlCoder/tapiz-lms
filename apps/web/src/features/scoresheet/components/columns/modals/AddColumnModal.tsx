@@ -1,5 +1,6 @@
 // Modal for adding a new column to a score sheet.
 import { useState } from "react";
+import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
 import { X, Plus } from "../../../../../shared/components/icons";
@@ -15,6 +16,7 @@ interface AddColumnModalProps {
 }
 
 export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalProps) {
+  const { t } = useNamespace("scoresheet");
   const [name, setName] = useState("");
   const [type, setType] = useState<ColumnType>("number");
   const [maxPoints, setMaxPoints] = useState("");
@@ -46,33 +48,33 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
     <BaseModal
       isOpen
       onClose={onClose}
-      title="Dodavanje kolone"
-      subtitle="Kreiranje nove kolone u tabeli"
+      title={t("colModal.addTitle")}
+      subtitle={t("colModal.addSubtitle")}
       icon={<Plus size={18} className="text-primary-600" />}
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.nameLabel")}</label>
           <input
             className="input-field"
-            placeholder="npr. Ocena"
+            placeholder={t("colModal.namePlaceholder")}
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.typeLabel")}</label>
           <ColumnTypeSelector value={type} onChange={setType} />
         </div>
 
         {type === "number" && (
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
             <input
               type="number"
               className="input-field"
-              placeholder="npr. 20"
+              placeholder={t("colModal.maxPointsPlaceholder")}
               value={maxPoints}
               onChange={(e) => setMaxPoints(e.target.value)}
             />
@@ -96,10 +98,10 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
             onClick={handleAdd}
             icon={<Plus size={14} />}
           >
-            Dodaj
+            {t("colModal.addBtn")}
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaži
+            {t("colModal.cancelBtn")}
           </Button>
         </div>
       </div>

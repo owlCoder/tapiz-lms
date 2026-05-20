@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
@@ -97,10 +98,7 @@ export default function SessionComparisonPage() {
           subtitle={t("session.comparisonPage.subtitle")}
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("session.comparisonPage.info")}</p>
-        </div>
+        <InfoBanner text={t("session.comparisonPage.info")} />
 
         {/* Selector card */}
         <div className="rounded-xl border border-primary-100 bg-white shadow-sm p-5">

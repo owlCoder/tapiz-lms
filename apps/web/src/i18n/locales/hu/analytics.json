@@ -193,7 +193,12 @@
     "exceeded": "Túllépte",
     "remaining": "Még {{count}} megengedett",
     "allOkType": "Senki nincs a küszöb határán a \"{{type}}\" típushoz.",
-    "allOkAll": "Minden hallgató rendben — senki nincs a küszöb határán."
+    "allOkAll": "Minden hallgató rendben — senki nincs a küszöb határán.",
+    "trendDataset": "Válasz (%)",
+    "sessionCountAll": "{{total}} foglalkozás",
+    "sessionCountFiltered": "{{filtered}} / {{total}} foglalkozás",
+    "filterBanner": "Megjelenítve: {{type}} · {{count}} foglalkozás",
+    "enrolledCount": "{{count}} hallgató"
   },
   "performer": {
     "topStudents": "Legtöbbet jelen lévő hallgatók",

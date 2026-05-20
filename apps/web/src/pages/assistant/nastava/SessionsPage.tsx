@@ -27,6 +27,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics/hooks/usePdfExport";
 import { Subject } from "../../../shared/models/Subject";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 const SESSIONS_PER_PAGE = 10;
 
@@ -179,10 +180,7 @@ export default function SessionsPage() {
           }
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("sessions.page.info")}</p>
-        </div>
+        <InfoBanner text={t("sessions.page.info")} />
 
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />

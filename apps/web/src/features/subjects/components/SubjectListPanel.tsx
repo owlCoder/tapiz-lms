@@ -11,6 +11,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Info } from "../../../shared/components/icons";
 
 type SubjectTab = "aktivni" | "neaktivni";
 
@@ -107,7 +108,7 @@ export function SubjectListPanel({
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
-              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} />}
+              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} icon={<Info size={28} className="text-gray-700" />} />}
               {orderedSubjects.map((s) => (
                 <SortableSubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
                   onSelect={() => onSelect(s)}
@@ -125,7 +126,7 @@ export function SubjectListPanel({
         </DndContext>
       ) : (
         <div className="space-y-2">
-          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} />}
+          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} icon={<Info size={28} className="text-gray-700" />} />}
           {inactiveSubjects.map((s) => (
             <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
               onSelect={() => onSelect(s)}

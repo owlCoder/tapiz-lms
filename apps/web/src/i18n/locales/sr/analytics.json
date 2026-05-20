@@ -193,7 +193,12 @@
     "exceeded": "Prekoracio",
     "remaining": "Još {{count}} dozvoljeno",
     "allOkType": "Niko nije na ivici praga za \"{{type}}\".",
-    "allOkAll": "Svi studenti su na pozitivnom putu — niko nije na ivici praga."
+    "allOkAll": "Svi studenti su na pozitivnom putu — niko nije na ivici praga.",
+    "trendDataset": "Odziv (%)",
+    "sessionCountAll": "{{total}} termina",
+    "sessionCountFiltered": "{{filtered}} od {{total}} termina",
+    "filterBanner": "Prikazano za: {{type}} · {{count}} {{count, plural, one{termin} other{termina}}}",
+    "enrolledCount": "{{count}} studenata"
   },
   "performer": {
     "topStudents": "Najprisutniji studenti",

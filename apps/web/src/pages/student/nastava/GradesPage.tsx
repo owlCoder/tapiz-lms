@@ -5,9 +5,10 @@ import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
-import { Table, Info } from "../../../shared/components/icons";
+import { Table } from "../../../shared/components/icons";
 import { useStudentScoreSubjects } from "../../../features/scoresheet/hooks/useSheetQueries";
 import { SubjectSection } from "../../../features/grades/components/SubjectSection";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function GradesPage() {
   const { t } = useTranslation("subjects");
@@ -33,10 +34,7 @@ export default function GradesPage() {
           }
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("grades.page.info")}</p>
-        </div>
+        <InfoBanner text={t("grades.page.info")} />
 
         {}
         {isLoading && (

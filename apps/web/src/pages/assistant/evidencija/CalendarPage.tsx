@@ -9,6 +9,7 @@ import { Calendar, Info } from "../../../shared/components/icons";
 import { sessionService } from "../../../features/attendance/services/sessionService";
 import { subjectService } from "../../../features/subjects/services/subjectService";
 import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function CalendarPage() {
   const { t } = useTranslation("calendar");
@@ -38,12 +39,7 @@ export default function CalendarPage() {
         />
 
         {!isLoading && (
-          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-            <Info size={14} className="shrink-0 mt-0.5" />
-            <p>
-              {t("page.info")}
-            </p>
-          </div>
+          <InfoBanner text={t("page.info")} />
         )}
 
         {isLoading && (

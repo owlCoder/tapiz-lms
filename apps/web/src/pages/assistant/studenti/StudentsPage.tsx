@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
@@ -14,7 +15,7 @@ import { EditStudentModal } from "../../../features/students/components/EditStud
 import { AddStudentModal } from "../../../features/students/components/AddStudentModal";
 import { useToast } from "../../../shared/hooks/useToast";
 import { Student } from "../../../shared/models/Student";
-import { Refresh, Users, UserPlus, Info } from "../../../shared/components/icons";
+import { Refresh, Users, UserPlus } from "../../../shared/components/icons";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
@@ -190,10 +191,7 @@ export default function StudentsPage() {
               }
             />
 
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-              <Info size={14} className="shrink-0 mt-0.5" />
-              <p>{t("studentsPage.info")}</p>
-            </div>
+            <InfoBanner text={t("studentsPage.info")} />
 
             {addStudentOpen && (
               <AddStudentModal

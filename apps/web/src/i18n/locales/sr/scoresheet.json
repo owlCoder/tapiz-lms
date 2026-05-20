@@ -38,7 +38,11 @@
   },
   "toasts": {
     "columnDeleted": "Kolona obrisana.",
-    "columnUpdated": "Kolona ažurirana."
+    "columnUpdated": "Kolona ažurirana.",
+    "xlsxCreated": "Excel fajl kreiran.",
+    "xlsxError": "Proverite vezu sa Evident XLSX API servisom.",
+    "pdfCreated": "PDF fajl kreiran.",
+    "pdfError": "Proverite vezu sa Evident PDF API servisom."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
@@ -101,5 +105,23 @@
     "vsCurrentTitle": "Uporedi sa trenutnom tabelom",
     "restoreTitle": "Vrati",
     "deleteTitle": "Brisanje"
+  },
+  "autoVersion": {
+    "title": "Automatsko čuvanje verzija",
+    "desc": "Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Čuva se poslednjih 30 verzija."
+  },
+  "colModal": {
+    "addTitle": "Dodavanje kolone",
+    "addSubtitle": "Kreiranje nove kolone u tabeli",
+    "editTitle": "Izmena kolone",
+    "editSubtitle": "Izmena tipa kolone u tabeli",
+    "nameLabel": "Naziv",
+    "namePlaceholder": "npr. Ocena",
+    "typeLabel": "Tip",
+    "maxPointsLabel": "Maks. poena (opciono)",
+    "maxPointsPlaceholder": "npr. 20",
+    "confirmBtn": "Potvrdi",
+    "cancelBtn": "Otkaži",
+    "addBtn": "Dodaj"
   }
 }

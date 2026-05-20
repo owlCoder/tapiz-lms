@@ -6,11 +6,12 @@ import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { useStudents } from "../../../features/students/hooks/useStudentQueries";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects/hooks/useSubjectQueries";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { User, Book, Search, X, Info } from "../../../shared/components/icons";
+import { User, Book, Search, X } from "../../../shared/components/icons";
 import { StudentPicker } from "../../../features/analytics/components/student-trend/StudentPicker";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SubjectDataFetcher } from "../../../features/analytics/components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 const PAGE_SIZE = 5;
 
@@ -111,10 +112,7 @@ export default function StudentTrendPage() {
             subtitle={t("trendPage.subtitle")}
           />
 
-          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-            <Info size={14} className="shrink-0 mt-0.5" />
-            <p>{t("trendPage.info")}</p>
-          </div>
+          <InfoBanner text={t("trendPage.info")} />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Left column: student selector */}

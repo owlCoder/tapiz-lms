@@ -193,7 +193,12 @@
     "exceeded": "Exceeded",
     "remaining": "{{count}} more allowed",
     "allOkType": "No one is on the threshold edge for \"{{type}}\".",
-    "allOkAll": "All students are on track — no one is on the threshold edge."
+    "allOkAll": "All students are on track — no one is on the threshold edge.",
+    "trendDataset": "Response (%)",
+    "sessionCountAll": "{{total}} sessions",
+    "sessionCountFiltered": "{{filtered}} of {{total}} sessions",
+    "filterBanner": "Showing for: {{type}} · {{count}} session(s)",
+    "enrolledCount": "{{count}} students"
   },
   "performer": {
     "topStudents": "Most present students",

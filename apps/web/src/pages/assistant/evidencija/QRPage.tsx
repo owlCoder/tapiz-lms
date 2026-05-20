@@ -11,9 +11,10 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { sessionService } from "../../../features/attendance/services/sessionService";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
-import { Alert, QrCode, Info } from "../../../shared/components/icons";
+import { Alert, QrCode } from "../../../shared/components/icons";
 import { RollingQRCard } from "../../../features/attendance/components/qr/RollingQRCard";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function QRPage() {
   const { t } = useTranslation("attendance");
@@ -81,10 +82,7 @@ export default function QRPage() {
           subtitle={t("qr.page.subtitle", { minutes: parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60 })}
         />
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-          <Info size={14} className="shrink-0 mt-0.5" />
-          <p>{t("qr.page.info")}</p>
-        </div>
+        <InfoBanner text={t("qr.page.info")} />
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">

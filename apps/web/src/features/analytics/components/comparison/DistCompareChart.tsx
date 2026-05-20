@@ -3,6 +3,7 @@ import { Bar } from "react-chartjs-2";
 import { getPrimaryColor } from "../../../../utils/comparisonHelpers";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
 import { BarChart as BarChartIcon } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 const AMBER = "#f59e0b";
 
@@ -14,6 +15,7 @@ export interface DistCompareChartProps {
 }
 
 export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompareChartProps) {
+  const { t } = useNamespace("analytics");
   const primaryColor = useMemo(() => getPrimaryColor(), []);
 
   const hasData = matrixA?.rows?.length > 0 && matrixB?.rows?.length > 0;
@@ -21,10 +23,8 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
   if (!hasData) {
     return (
       <div className="flex flex-col items-center justify-center text-center py-12">
-        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-          <BarChartIcon size={18} className="text-gray-500" />
-        </div>
-        <p className="text-xs text-gray-400 mt-0.5">Nema dostupnih podataka za distribuciju prisustva</p>
+        <BarChartIcon size={28} className="text-gray-400 mb-2" />
+        <p className="text-xs text-gray-400 mt-0.5">{t("charts.distCompare.noData")}</p>
       </div>
     );
   }
@@ -57,7 +57,7 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
             position: "bottom",
             labels: { font: { size: 11 }, boxWidth: 12, color: "rgba(148,163,184,0.9)" },
           },
-          tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y} studenata` } },
+          tooltip: { callbacks: { label: (ctx) => ` ${t("charts.distCompare.tooltip", { label: ctx.dataset.label, count: ctx.parsed.y })}` } },
         },
         scales: {
           y: {

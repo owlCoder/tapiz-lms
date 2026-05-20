@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
@@ -46,10 +47,7 @@ export default function KnowledgePage() {
               subtitle={t("page.subtitle")}
               icon={<Icon.CheckSquare size={20} />}
             />
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-              <Icon.Info size={14} className="shrink-0 mt-0.5" />
-              <p>{t("page.info")}</p>
-            </div>
+            <InfoBanner text={t("page.info")} />
           </div>
         )}
 

@@ -38,7 +38,11 @@
   },
   "toasts": {
     "columnDeleted": "Column deleted.",
-    "columnUpdated": "Column updated."
+    "columnUpdated": "Column updated.",
+    "xlsxCreated": "Excel file created.",
+    "xlsxError": "Check connection to Evident XLSX API service.",
+    "pdfCreated": "PDF file created.",
+    "pdfError": "Check connection to Evident PDF API service."
   },
   "confirm": {
     "deleteColTitle": "Delete column",
@@ -55,10 +59,10 @@
     "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
     "doneBtn": "Done",
     "sourceLabel": "Source sheet",
-    "selectSource": "— Select —",
+    "selectSource": "â€” Select â€”",
     "mappingLabel": "Column mapping",
     "noNumericCols": "No numeric columns.",
-    "skipCol": "— Skip —",
+    "skipCol": "â€” Skip â€”",
     "btnLoading": "Transferring...",
     "btnLabel": "Transfer points",
     "cancelBtn": "Cancel"
@@ -101,5 +105,23 @@
     "vsCurrentTitle": "Compare with current sheet",
     "restoreTitle": "Restore",
     "deleteTitle": "Delete"
+  },
+  "autoVersion": {
+    "title": "Automatic version saving",
+    "desc": "Versions are created automatically after changes in the table (grouping interval: 5 minutes). The last 30 versions are kept."
+  },
+  "colModal": {
+    "addTitle": "Add column",
+    "addSubtitle": "Create a new column in the table",
+    "editTitle": "Edit column",
+    "editSubtitle": "Edit column type in the table",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Grade",
+    "typeLabel": "Type",
+    "maxPointsLabel": "Max points (optional)",
+    "maxPointsPlaceholder": "e.g. 20",
+    "confirmBtn": "Confirm",
+    "cancelBtn": "Cancel",
+    "addBtn": "Add"
   }
 }

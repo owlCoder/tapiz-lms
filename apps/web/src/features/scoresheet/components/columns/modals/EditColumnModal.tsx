@@ -1,5 +1,6 @@
 // Modal for renaming a column or editing its formula.
 import { useState } from "react";
+import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
 import { Check, X, Edit } from "../../../../../shared/components/icons";
@@ -16,6 +17,7 @@ interface EditColumnModalProps {
 }
 
 export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColumnModalProps) {
+  const { t } = useNamespace("scoresheet");
   const [name, setName] = useState(col.name);
   const [type, setType] = useState(col.type);
   const [maxPoints, setMaxPoints] = useState(col.maxPoints != null ? String(col.maxPoints) : "");
@@ -52,13 +54,13 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
     <BaseModal
       isOpen
       onClose={onClose}
-      title="Izmena kolone"
-      subtitle="Izmena tipa kolone u tabeli"
+      title={t("colModal.editTitle")}
+      subtitle={t("colModal.editSubtitle")}
       icon={<Edit size={18} className="text-primary-600" />}
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Naziv</label>
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.nameLabel")}</label>
           <input
             className="input-field"
             value={name}
@@ -67,17 +69,17 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Tip</label>
+          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.typeLabel")}</label>
           <ColumnTypeSelector value={type} onChange={setType} />
         </div>
 
         {type === "number" && (
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Maks. poena (opciono)</label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
             <input
               type="number"
               className="input-field"
-              placeholder="npr. 20"
+              placeholder={t("colModal.maxPointsPlaceholder")}
               value={maxPoints}
               onChange={(e) => setMaxPoints(e.target.value)}
             />
@@ -101,10 +103,10 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             onClick={handleSave}
             icon={<Check size={16} />}
           >
-            Potvrdi
+            {t("colModal.confirmBtn")}
           </Button>
           <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            Otkaži
+            {t("colModal.cancelBtn")}
           </Button>
         </div>
       </div>

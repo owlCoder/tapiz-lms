@@ -38,7 +38,11 @@
   },
   "toasts": {
     "columnDeleted": "Colonne supprimée.",
-    "columnUpdated": "Colonne mise à jour."
+    "columnUpdated": "Colonne mise à jour.",
+    "xlsxCreated": "Fichier Excel créé.",
+    "xlsxError": "Vérifiez la connexion au service Evident XLSX API.",
+    "pdfCreated": "Fichier PDF créé.",
+    "pdfError": "Vérifiez la connexion au service Evident PDF API."
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
@@ -104,5 +108,23 @@
   },
   "quiz": {
     "attemptNumber": "#{{number}}"
+  },
+  "autoVersion": {
+    "title": "Sauvegarde automatique des versions",
+    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement : 5 minutes). Les 30 dernières versions sont conservées."
+  },
+  "colModal": {
+    "addTitle": "Ajouter une colonne",
+    "addSubtitle": "Créer une nouvelle colonne dans le tableau",
+    "editTitle": "Modifier la colonne",
+    "editSubtitle": "Modifier le type de colonne dans le tableau",
+    "nameLabel": "Nom",
+    "namePlaceholder": "ex. Note",
+    "typeLabel": "Type",
+    "maxPointsLabel": "Points max (optionnel)",
+    "maxPointsPlaceholder": "ex. 20",
+    "confirmBtn": "Confirmer",
+    "cancelBtn": "Annuler",
+    "addBtn": "Ajouter"
   }
 }

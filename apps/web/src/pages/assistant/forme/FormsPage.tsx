@@ -13,10 +13,11 @@ import { formService } from "../../../features/forms/services/formService";
 import { Form } from "../../../features/forms/models/Form";
 import { useToast } from "../../../shared/hooks/useToast";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { FormIcon, Plus, X, ArrowLeft, Info } from "../../../shared/components/icons";
+import { FormIcon, Plus, X, ArrowLeft } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { FormList } from "../../../features/forms/components/FormList";
 import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 type View = "list" | "edit" | "responses";
 
@@ -100,10 +101,7 @@ export default function FormsPage() {
         )}
 
         {view === "list" && !loading && (
-          <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-            <Info size={14} className="shrink-0 mt-0.5" />
-            <p>{t("page.info")}</p>
-          </div>
+          <InfoBanner text={t("page.info")} />
         )}
 
         {/* Edit mode (inline, but hides list and builder) */}

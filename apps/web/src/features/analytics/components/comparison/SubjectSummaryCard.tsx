@@ -2,6 +2,7 @@ import { Users, Calendar, Alert } from "../../../../shared/components/icons";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../../shared/models/Subject";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export interface SubjectSummaryCardProps {
   subject: Subject;
@@ -10,6 +11,7 @@ export interface SubjectSummaryCardProps {
 }
 
 export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummaryCardProps) {
+  const { t } = useNamespace("analytics");
   const enrolled = resolveEnrolled(stats);
   const sessions = stats.totalSessions;
   const avgAttendance = calcAvgAttendance(stats);
@@ -34,32 +36,28 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         <div className="flex items-start justify-between mb-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-              Predmet {isPrimary ? "A" : "B"}
+              {isPrimary ? t("compare.subjectA") : t("compare.subjectB")}
             </p>
             <p className="font-semibold text-gray-900 text-base mt-0.5">{subject.name}</p>
             <p className="text-xs text-gray-400">[{subject.code}]</p>
           </div>
           <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badgeColor}`}>
-            Prag: {subject.absenceThreshold} izostanka
+            {t("compare.threshold", { count: subject.absenceThreshold })}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3 mt-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center">
-              <Users size={14} className="text-gray-500" />
-            </div>
+            <Users size={14} className="text-gray-400" />
             <div>
-              <p className="text-[10px] text-gray-400">Upisani</p>
+              <p className="text-[10px] text-gray-400">{t("compare.enrolled")}</p>
               <p className="text-sm font-semibold text-gray-800">{enrolled}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center">
-              <Calendar size={14} className="text-gray-500" />
-            </div>
+            <Calendar size={14} className="text-gray-400" />
             <div>
-              <p className="text-[10px] text-gray-400">Termina</p>
+              <p className="text-[10px] text-gray-400">{t("compare.sessions")}</p>
               <p className="text-sm font-semibold text-gray-800">{sessions}</p>
             </div>
           </div>
@@ -67,7 +65,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
 
         <div className="mt-3">
           <div className="flex justify-between items-center mb-1">
-            <p className="text-[10px] text-gray-400">Prosjecno prisustvo</p>
+            <p className="text-[10px] text-gray-400">{t("compare.avgAttendance")}</p>
             <p className={`text-sm font-bold ${attendanceColor}`}>{attendancePct}%</p>
           </div>
           <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
@@ -78,7 +76,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
             <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-gray-400"} />
-            <p className="mt-0.5 text-[10px] text-gray-500">Rizicnih studenata</p>
+            <p className="mt-0.5 text-[10px] text-gray-500">{t("compare.atRiskStudents")}</p>
           </div>
           <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-600" : "text-gray-500"}`}>{atRisk}</p>
         </div>

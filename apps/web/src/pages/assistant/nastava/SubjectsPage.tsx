@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMySubjects, useSubjectStudents, useInactiveSubjects, useActivateSubject, useDeactivateSubject, useEnrollStudent, useUnenrollStudent } from "../../../features/subjects/hooks/useSubjectQueries";
@@ -228,10 +229,7 @@ export default function SubjectsPage() {
               action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>}
             />
 
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
-              <Info size={14} className="shrink-0 mt-0.5" />
-              <p>{t("page.info")}</p>
-            </div>
+            <InfoBanner text={t("page.info")} />
 
             {(form.showCreateForm || form.editingSubject) && (
               <div className="max-w-full overflow-x-auto">

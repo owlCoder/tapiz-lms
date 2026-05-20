@@ -1,5 +1,6 @@
 // VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
 import { History, RotateCcw } from "../../../shared/components/icons";
@@ -28,6 +29,7 @@ interface Props {
 const PAGE_SIZE = 3;
 
 export function VersionHistoryContent({ sheet, onRestore, onRequestClose, currentSheet }: Props) {
+  const { t } = useNamespace("scoresheet");
   const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [restoring, setRestoring] = useState<number | null>(null);
@@ -154,9 +156,9 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
           {/* Info about auto-versioning */}
           <div className="mb-4 px-3 py-2.5 bg-primary-50 rounded-lg border border-primary-100">
-            <p className="text-xs text-primary-700 font-medium">Automatsko čuvanje verzija</p>
+            <p className="text-xs text-primary-700 font-medium">{t("autoVersion.title")}</p>
             <p className="text-[11px] text-primary-500 mt-0.5">
-              Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Čuva se poslednjih 30 verzija.
+              {t("autoVersion.desc")}
             </p>
           </div>
 

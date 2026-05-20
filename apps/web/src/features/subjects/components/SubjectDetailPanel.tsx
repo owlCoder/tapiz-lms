@@ -91,7 +91,7 @@ export function SubjectDetailPanel({
       return (
         <div className="hidden md:block space-y-3 sm:space-y-4">
           <GhostTabs />
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={tr("detailPanel.selectInactive")} />
+          <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectInactive")} />
         </div>
       );
     }
@@ -114,7 +114,7 @@ export function SubjectDetailPanel({
     return (
       <div className="hidden md:block space-y-3 sm:space-y-4">
         <GhostTabs />
-        <EmptyState icon={<Info size={24} className="text-primary-700" />} message={tr("detailPanel.selectSubject")} />
+        <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectSubject")} />
       </div>
     );
   }
