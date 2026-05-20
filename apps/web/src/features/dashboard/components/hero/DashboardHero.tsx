@@ -1,12 +1,6 @@
+import { useTranslation } from "react-i18next";
+
 function pad(n: number) { return String(n).padStart(2, "0"); }
-
-const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
-
-function greeting(h: number) {
-  if (h >= 6 && h < 12) return "Dobro jutro";
-  if (h >= 12 && h < 20) return "Dobar dan";
-  return "Dobro veče";
-}
 
 interface PillItem {
   label: string;
@@ -31,7 +25,15 @@ export function DashboardHero({
   uniqueAtRiskCount,
   pillData,
 }: DashboardHeroProps) {
-  const dayName = DAY_SR[now.getDay()];
+  const { t } = useTranslation("dashboard");
+
+  function greeting(h: number) {
+    if (h >= 6 && h < 12) return t("greetings.morning");
+    if (h >= 12 && h < 20) return t("greetings.afternoon");
+    return t("greetings.evening");
+  }
+
+  const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
@@ -51,13 +53,13 @@ export function DashboardHero({
           <span className="text-signal-400">.</span>
         </h1>
         <div className="flex gap-5 flex-wrap font-mono text-sm text-txt-2 tracking-[.02em] mt-3.5">
-          <span><b className="text-txt-1 font-semibold">{activeSubjCount ?? "—"}</b> aktivnih predmeta</span>
+          <span><b className="text-txt-1 font-semibold">{activeSubjCount ?? "—"}</b> {t("assistant.kpi.activeSubjects").toLowerCase()}</span>
           <span className="text-txt-4">·</span>
-          <span><b className="text-txt-1 font-semibold">{weeklyTotalSessions}</b> termina sedmično</span>
+          <span><b className="text-txt-1 font-semibold">{weeklyTotalSessions}</b> {t("assistant.kpi.weeklyAvg")}</span>
           {uniqueAtRiskCount > 0 && (
             <>
               <span className="text-txt-4">·</span>
-              <span><b className="text-warn font-semibold">{uniqueAtRiskCount}</b> u riziku</span>
+              <span><b className="text-warn font-semibold">{uniqueAtRiskCount}</b> {t("assistant.shortcuts.atRisk").toLowerCase()}</span>
             </>
           )}
         </div>

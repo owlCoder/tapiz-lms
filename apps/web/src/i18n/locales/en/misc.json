@@ -67,6 +67,7 @@
       "beta": "BETA",
       "hotfix": "HOTFIX"
     },
-    "empty": "Changelog unavailable."
+    "empty": "Changelog unavailable.",
+    "back": "Back"
   }
 }

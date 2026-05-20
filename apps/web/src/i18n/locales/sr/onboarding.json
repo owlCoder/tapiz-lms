@@ -39,5 +39,35 @@
     "continueWith": "Nastavi sa: {{name}}",
     "errorRequired": "Unesite naziv i šifru predmeta.",
     "errorDefault": "Greška pri kreiranju predmeta."
+  },
+  "adminGuide": {
+    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "title": "eUputstvo — Administratorski panel",
+    "intro": "Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled ključnih sekcija.",
+    "note": "Napomena",
+    "noteText": "Brisanje univerziteta ili fakulteta može uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.",
+    "close": "Zatvori",
+    "sections": {
+      "universities": { "title": "Univerziteti", "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Institucija) i upravljajte licencama." },
+      "faculties": { "title": "Fakulteti", "desc": "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu." },
+      "assistants": { "title": "Asistenti", "desc": "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu." },
+      "students": { "title": "Studenti", "desc": "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet." },
+      "managers": { "title": "Menadžeri", "desc": "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima." }
+    }
+  },
+  "fmGuide": {
+    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "title": "eUputstvo — Panel menadžera fakulteta",
+    "intro": "Kao menadžer fakulteta upravljate osobljem i studentima unutar vašeg fakulteta. Ispod je pregled ključnih funkcija.",
+    "note": "Napomena",
+    "noteText": "Akcije koje vršite primenjuju se isključivo na asistente i studente vašeg fakulteta. Za promene na nivou institucije obratite se super administratoru.",
+    "close": "Zatvori",
+    "sections": {
+      "assistants": { "title": "Asistenti", "desc": "Upravljajte nastavnim osobljem: dodajte nove asistente, uređujte podatke i aktivirajte/deaktivirajte naloge." },
+      "students": { "title": "Studenti", "desc": "Pregledajte studente na vašem fakultetu, aktivirajte ih i deaktivirajte po potrebi." },
+      "departments": { "title": "Departmani i katedre", "desc": "Organizujte strukturu fakulteta — kreirajte departmane i katedre kojima se dodeljuju asistenti." },
+      "security": { "title": "Bezbednost naloga", "desc": "Vaš nalog zahteva dvofaktorsku autentifikaciju (TOTP). Čuvajte kôdove za oporavak na sigurnom mestu." },
+      "settings": { "title": "Podešavanja", "desc": "Promenite lične podatke, lozinku ili pregledajte aktivne sesije u sekciji Podešavanja." }
+    }
   }
 }

@@ -39,5 +39,35 @@
     "continueWith": "Continue with: {{name}}",
     "errorRequired": "Enter the subject name and code.",
     "errorDefault": "Error creating subject."
+  },
+  "adminGuide": {
+    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "title": "Guide — Admin panel",
+    "intro": "As super administrator you have full access to all system modules. Below is a brief overview of the key sections.",
+    "note": "Note",
+    "noteText": "Deleting a university or faculty may affect data of assistants and students linked to those institutions. Always verify before deleting.",
+    "close": "Close",
+    "sections": {
+      "universities": { "title": "Universities", "desc": "Add universities, configure plan (Starter/Pro/Institution) and manage licenses." },
+      "faculties": { "title": "Faculties", "desc": "For each university you can create faculties and assign a plan and license." },
+      "assistants": { "title": "Assistants", "desc": "View all registered assistants, change their plan and institutional affiliation." },
+      "students": { "title": "Students", "desc": "Activate or deactivate students and change their faculty." },
+      "managers": { "title": "Managers", "desc": "Create accounts for faculty managers and assign them to faculties." }
+    }
+  },
+  "fmGuide": {
+    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "title": "Guide — Faculty manager panel",
+    "intro": "As a faculty manager you manage staff and students within your faculty. Below is an overview of key functions.",
+    "note": "Note",
+    "noteText": "Actions you perform apply exclusively to assistants and students of your faculty. For institution-level changes, contact the super administrator.",
+    "close": "Close",
+    "sections": {
+      "assistants": { "title": "Assistants", "desc": "Manage teaching staff: add new assistants, edit data and activate/deactivate accounts." },
+      "students": { "title": "Students", "desc": "View students at your faculty, activate and deactivate them as needed." },
+      "departments": { "title": "Departments and chairs", "desc": "Organize faculty structure — create departments and chairs that assistants are assigned to." },
+      "security": { "title": "Account security", "desc": "Your account requires two-factor authentication (TOTP). Keep recovery codes in a safe place." },
+      "settings": { "title": "Settings", "desc": "Change personal data, password or view active sessions in the Settings section." }
+    }
   }
 }

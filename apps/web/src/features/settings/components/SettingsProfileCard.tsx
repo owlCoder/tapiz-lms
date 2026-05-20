@@ -1,4 +1,5 @@
 // Card showing avatar, display name, role, email, and account dates.
+import { useTranslation } from "react-i18next";
 import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
 import { Mail, Clock, Calendar, Copy, Check } from "../../../shared/components/icons";
@@ -14,6 +15,7 @@ export function ProfileCard({
   isAssistant,
   showDates,
 }: ProfileCardProps) {
+  const { t } = useTranslation("dashboard");
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -31,7 +33,7 @@ export function ProfileCard({
       }}
     >
       <div className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-        Korisnicki nalog
+        {t("profileCard.account")}
       </div>
       <div className="flex items-start gap-4">
         {/* Avatar */}
@@ -107,7 +109,7 @@ export function ProfileCard({
               }}
               onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
               onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-4)")}
-              aria-label="Kopiranje email adresu"
+              aria-label={t("profileCard.copyEmail")}
             >
               {copied ? <Check size={13} style={{ color: "var(--color-signal-400)" }} /> : <Copy size={13} />}
               {copied && (
@@ -122,7 +124,7 @@ export function ProfileCard({
                     padding: "3px 8px",
                   }}
                 >
-                  Kopirano!
+                  {t("profileCard.copied")}
                 </span>
               )}
             </button>
@@ -135,7 +137,7 @@ export function ProfileCard({
             {(isAssistant || showDates) && lastLoginAt !== undefined && (
               <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
                 <Clock size={11} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
-                Poslednji pristup:{" "}
+                {t("profileCard.lastLogin")}{" "}
                 <time style={{ color: "var(--color-txt-1)" }}>
                   {formatDateTime(lastLoginAt)}
                 </time>
@@ -144,7 +146,7 @@ export function ProfileCard({
             {createdAt && (
               <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
                 <Calendar size={11} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
-                Nalog kreiran:{" "}
+                {t("profileCard.created")}{" "}
                 <time style={{ color: "var(--color-txt-1)" }}>
                   {formatDateTime(createdAt)}
                 </time>

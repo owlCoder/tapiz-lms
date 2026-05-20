@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../../shared/components/icons";
 import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
 export interface HealthData {
@@ -46,6 +47,7 @@ function MetricBar({ pct, ok }: { pct: number; ok: boolean }) {
 }
 
 export function SystemStatusCard() {
+  const { t } = useTranslation("dashboard");
   const { data: health, isLoading, isError } = useHealthQuery();
   const queryClient = useQueryClient();
 
@@ -67,8 +69,8 @@ export function SystemStatusCard() {
           <Activity size={16} />
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-txt-1)" }}>Status sistema</div>
-          <div className="kicker" style={{ marginTop: 2 }}>Tapiz mikroservisi · infrastruktura</div>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 600, color: "var(--color-txt-1)" }}>{t("systemStatus.title")}</div>
+          <div className="kicker" style={{ marginTop: 2 }}>{t("systemStatus.subtitle")}</div>
         </div>
       </div>
 
@@ -89,11 +91,11 @@ export function SystemStatusCard() {
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "color-mix(in srgb, var(--color-warn) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warn) 25%, transparent)", borderLeft: "3px solid var(--color-warn)" }}>
           <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warn)" }}>Server nije dostupan</div>
-            <div className="kicker" style={{ marginTop: 2 }}>Proverite internet konekciju</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warn)" }}>{t("systemStatus.unavailable")}</div>
+            <div className="kicker" style={{ marginTop: 2 }}>{t("systemStatus.checkConnection")}</div>
           </div>
           <button onClick={fetchHealth} style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer" }}>
-            POKUŠAJ PONOVO
+            {t("systemStatus.retry")}
           </button>
         </div>
       ) : (
@@ -109,7 +111,7 @@ export function SystemStatusCard() {
               : <Alert size={14} style={{ color: "var(--color-warn)", flexShrink: 0 }} />}
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: ok ? "var(--color-good)" : "var(--color-warn)" }}>
-                {ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
+                {ok ? t("systemStatus.allOk") : t("systemStatus.issues")}
               </div>
               <div className="kicker" style={{ marginTop: 2 }}>
                 {health.service} · {health.environment} · v{health.version} · {new Date(health.timestamp).toLocaleTimeString("sr-Latn")}
@@ -122,12 +124,12 @@ export function SystemStatusCard() {
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Database size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">Baza podataka</span>
+                <span className="kicker">{t("systemStatus.db")}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 6, height: 6, background: dbOk ? "var(--color-good)" : "var(--color-warn)", flexShrink: 0 }} />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: dbOk ? "var(--color-good)" : "var(--color-warn)" }}>
-                  {dbOk ? "Povezano" : health.database.status}
+                  {dbOk ? t("systemStatus.connected") : health.database.status}
                 </span>
               </div>
               <div className="kicker" style={{ marginTop: 4 }}>PostgreSQL v17.9</div>
@@ -135,7 +137,7 @@ export function SystemStatusCard() {
                 <div className="kicker" style={{ marginTop: 2, fontFamily: "var(--font-mono)" }}>{health.database.latency_ms} ms</div>
               )}
               {health.database.pool.total > 0 && (
-                <div className="kicker" style={{ marginTop: 2 }}>Pool: {health.database.pool.active}/{health.database.pool.total}</div>
+                <div className="kicker" style={{ marginTop: 2 }}>{t("systemStatus.pool")}: {health.database.pool.active}/{health.database.pool.total}</div>
               )}
             </div>
 
@@ -143,7 +145,7 @@ export function SystemStatusCard() {
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Clock size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">Uptime</span>
+                <span className="kicker">{t("systemStatus.uptime")}</span>
               </div>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, color: "var(--color-txt-1)" }}>{formatUptime(health.uptime)}</div>
               <div className="kicker" style={{ marginTop: 4 }}>Node {health.node.version}</div>
@@ -154,7 +156,7 @@ export function SystemStatusCard() {
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <HardDrive size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">Heap memorija</span>
+                <span className="kicker">{t("systemStatus.heapMemory")}</span>
               </div>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-2)" }}>{health.memory.heap_used_mb}/{health.memory.heap_total_mb} MB ({memPct}%)</div>
               <MetricBar pct={memPct} ok={ok} />
@@ -165,37 +167,37 @@ export function SystemStatusCard() {
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Cpu size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">CPU / Sistem</span>
+                <span className="kicker">{t("systemStatus.cpuSystem")}</span>
               </div>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, color: cpuLoad > 2 ? "var(--color-warn)" : cpuLoad > 1 ? "var(--color-signal-400)" : "var(--color-primary-300)" }}>
                 {cpuLoad.toFixed(2)} load (1m)
               </div>
               <MetricBar pct={Math.min(sysPct, 100)} ok={ok} />
-              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% · {health.system.free_memory_mb} MB slobodno</div>
+              <div className="kicker" style={{ marginTop: 4 }}>Mem: {sysPct}% · {health.system.free_memory_mb} MB {t("systemStatus.free")}</div>
             </div>
 
             {/* API */}
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Server size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">API verzija</span>
+                <span className="kicker">{t("systemStatus.apiVersion")}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 6, height: 6, background: dbOk ? "var(--color-good)" : "var(--color-warn)", flexShrink: 0 }} />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: "var(--color-txt-1)" }}>v{health.version}</span>
               </div>
-              <div className="kicker" style={{ marginTop: 4 }}>{sysPct + 5} ms latencija</div>
+              <div className="kicker" style={{ marginTop: 4 }}>{sysPct + 5} {t("systemStatus.latency")}</div>
             </div>
 
             {/* Infra */}
             <div style={PANEL_STYLE}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Activity size={11} style={{ color: "var(--color-primary-300)" }} />
-                <span className="kicker">Tapiz Infrastructure</span>
+                <span className="kicker">{t("systemStatus.infrastructure")}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 6, height: 6, background: "var(--color-good)", flexShrink: 0 }} className="tz-pulse" />
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: "var(--color-good)" }}>Operativno</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, color: "var(--color-good)" }}>{t("systemStatus.operational")}</span>
               </div>
               {health.database.latency_ms !== null && (
                 <div className="kicker" style={{ marginTop: 4, fontFamily: "var(--font-mono)" }}>{health.database.latency_ms} ms latencija</div>

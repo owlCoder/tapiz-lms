@@ -1,42 +1,42 @@
 {
   "page": {
-    "title": "Prisustva",
-    "subtitle": "{{count}} evidentiranih prisustva",
-    "info": "Sva evidentirana prisustva za izabrani predmet.",
-    "empty": "Nema evidentiranih prisustva.",
-    "selectSubject": "Odaberite predmet"
+    "title": "Присуства",
+    "subtitle": "{{count}} евидентираних присустава",
+    "info": "Сва евидентирана присуства за изабрани предмет.",
+    "empty": "Нема евидентираних присустава.",
+    "selectSubject": "Одаберите предмет"
   },
   "toasts": {
-    "added": "Prisustvo dodato",
-    "addError": "Greška pri dodavanju",
-    "bulkAddError": "Greška pri grupnom dodavanju",
-    "deleted": "Prisustvo obrisano",
-    "deleteError": "Greška pri brisanju",
-    "pdfError": "Greška pri generisanju PDF-a"
+    "added": "Присуство додато",
+    "addError": "Грешка при додавању",
+    "bulkAddError": "Грешка при групном додавању",
+    "deleted": "Присуство обрисано",
+    "deleteError": "Грешка при брисању",
+    "pdfError": "Грешка при генерисању PDF-а"
   },
   "confirm": {
-    "deleteTitle": "Brisanje prisustva",
-    "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} bice trajno obrisano."
+    "deleteTitle": "Брисање присуства",
+    "deleteDesc": "Присуство студента {{name}} за Термин #{{number}} биће трајно обрисано."
   },
-  "exportPdf": "Izvoz prisustva u PDF",
+  "exportPdf": "Извоз присуства у PDF",
   "modal": {
-    "tabAll": "Svi ({{count}})",
-    "tabPresent": "Prisutni ({{count}})",
-    "tabAbsent": "Odsutni ({{count}})",
-    "presentBadge": "{{count}} prisutnih",
-    "absentBadge": "{{count}} odsutnih",
-    "allGroups": "Sve grupe",
-    "group": "Grupa {{number}}",
-    "searchPlaceholder": "Pretražite po imenu, smeru, indeksu..."
+    "tabAll": "Сви ({{count}})",
+    "tabPresent": "Присутни ({{count}})",
+    "tabAbsent": "Одсутни ({{count}})",
+    "presentBadge": "{{count}} присутних",
+    "absentBadge": "{{count}} одсутних",
+    "allGroups": "Све групе",
+    "group": "Група {{number}}",
+    "searchPlaceholder": "Претражите по имену, смеру, индексу..."
   },
   "shared": {
-    "present": "Prisutan",
-    "absent": "Odsutan",
-    "allPresent": "Svi studenti su prisutni.",
-    "allPresentExcl": "Svi studenti su prisutni!",
-    "noStudents": "Nema studenata.",
-    "noResults": "Nema rezultata za \"{{search}}\".",
-    "noAttendanceForSession": "Nema evidentiranih prisustva za ovaj termin."
+    "present": "Присутан",
+    "absent": "Одсутан",
+    "allPresent": "Сви студенти су присутни.",
+    "allPresentExcl": "Сви студенти су присутни!",
+    "noStudents": "Нема студената.",
+    "noResults": "Нема резултата за \"{{search}}\".",
+    "noAttendanceForSession": "Нема евидентираних присустава за овај термин."
   },
   "sessions": {
     "page": {

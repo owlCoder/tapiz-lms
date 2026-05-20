@@ -1,5 +1,6 @@
 // Root router lazy-loads all page bundles and handles auth-based redirects.
 import { lazy, Suspense } from "react";
+import { LanguagePickerModal } from "./shared/components/ui/LanguagePickerModal";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./features/auth/hooks/useAuth";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
@@ -111,6 +112,7 @@ function MaintenanceGate({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <Suspense fallback={<PageSkeleton />}>
+      <LanguagePickerModal />
       <MaintenanceGate>
         <Routes>
           <Route path="/" element={<LandingPage />} />

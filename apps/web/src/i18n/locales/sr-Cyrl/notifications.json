@@ -1,30 +1,30 @@
 {
   "bell": {
-    "title": "Obaveštenja",
-    "new": "novo",
-    "markAll": "Označi sve",
-    "empty": "Nemate novih obaveštenja"
+    "title": "Обавештења",
+    "new": "ново",
+    "markAll": "Означи све",
+    "empty": "Немате нових обавештења"
   },
   "modal": {
-    "title": "Slanje obaveštenja",
-    "noSubjects": "Nema aktivnih predmeta.",
-    "subjectLabel": "Predmet",
-    "recipientLabel": "Primalac",
-    "allStudents": "Svi upisani studenti",
-    "individual": "Pojedinačno",
-    "searchStudents": "Pretraži studente...",
-    "loadingStudents": "Učitavanje...",
-    "noStudents": "Nema studenata.",
-    "messageLabel": "Poruka",
-    "messagePlaceholder": "Tekst obaveštenja...",
+    "title": "Слање обавештења",
+    "noSubjects": "Нема активних предмета.",
+    "subjectLabel": "Предмет",
+    "recipientLabel": "Прималац",
+    "allStudents": "Сви уписани студенти",
+    "individual": "Појединачно",
+    "searchStudents": "Претражи студенте...",
+    "loadingStudents": "Учитавање...",
+    "noStudents": "Нема студената.",
+    "messageLabel": "Порука",
+    "messagePlaceholder": "Текст обавештења...",
     "charCount": "{{count}} / 500",
-    "sendError": "Greška pri slanju. Pokušajte ponovo.",
-    "successTitle": "Obaveštenje poslato",
-    "successMessage": "Primljeno: {{count}} {{label}}",
-    "cancel": "Odustani",
-    "send": "Pošalji",
-    "close": "Zatvori",
-    "studentLabel_one": "student",
-    "studentLabel_other": "studenata"
+    "sendError": "Грешка при слању. Покушајте поново.",
+    "successTitle": "Обавештење послато",
+    "successMessage": "Примљено: {{count}} {{label}}",
+    "cancel": "Одустани",
+    "send": "Пошаљи",
+    "close": "Затвори",
+    "studentLabel_one": "студент",
+    "studentLabel_other": "студената"
   }
 }

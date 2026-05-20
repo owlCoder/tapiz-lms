@@ -16,3 +16,9 @@ export const PLAN_LABELS: Record<PlanType, string> = {
   pro: "Pro",
   institution: "Institucija",
 };
+
+export const PLAN_ACCENTS: Record<PlanType, string> = {
+  starter: "#378ADD",
+  pro: "var(--color-primary-300)",
+  institution: "#534AB7",
+};

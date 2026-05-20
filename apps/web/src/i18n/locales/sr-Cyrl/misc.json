@@ -1,48 +1,48 @@
 {
   "scan": {
     "page": {
-      "title": "Skenirajte QR kod",
-      "subtitle": "Usmerite kameru prema QR kodu na ekranu asistenta",
-      "info": "Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na terminu. Usmerite kameru prema kodu i sačekajte potvrdu."
+      "title": "Скенирајте QR код",
+      "subtitle": "Усмерите камеру према QR коду на екрану асистента",
+      "info": "Скенирајте QR код који асистент приказује на пројекцији или монитору да бисте евидентирали присуство на термину. Усмерите камеру према коду и сачекајте потврду."
     },
     "camera": {
-      "inactive": "Kamera nije aktivna",
-      "noAccess": "Nije moguće pristupiti kameri",
-      "starting": "Pokretanje kamere",
-      "retry": "Pokušajte ponovo",
-      "stopping": "Zaustavljanje"
+      "inactive": "Камера није активна",
+      "noAccess": "Није могуће приступити камери",
+      "starting": "Покретање камере",
+      "retry": "Покушајте поново",
+      "stopping": "Заустављање"
     }
   },
   "status": {
-    "label": "// status sistema",
-    "loading": "Učitavanje…",
-    "unavailable": "Status nedostupan",
-    "someDown": "Jedan ili više servisa nedostupno.",
-    "allOk": "Svi sistemi rade normalno.",
-    "degraded": "Neki sistemi su degradovani.",
+    "label": "// статус система",
+    "loading": "Учитавање…",
+    "unavailable": "Статус недоступан",
+    "someDown": "Један или више сервиса недоступно.",
+    "allOk": "Сви системи раде нормално.",
+    "degraded": "Неки системи су деградовани.",
     "path": "/status",
-    "noIncidents": "BEZ INCIDENATA",
-    "activeIncident": "INCIDENT AKTIVAN",
-    "updated": "Ažurirano: {{time}}",
+    "noIncidents": "БЕЗ ИНЦИДЕНАТА",
+    "activeIncident": "ИНЦИДЕНТ АКТИВАН",
+    "updated": "Ажурирано: {{time}}",
     "sections": {
-      "services": "Servisi",
-      "activeIncidents": "Aktivni incidenti",
-      "history": "Istorija incidenata"
+      "services": "Сервиси",
+      "activeIncidents": "Активни инциденти",
+      "history": "Историја инцидената"
     },
     "empty": {
-      "noIncidents": "Nema zabeleženih incidenata.",
-      "noServices": "Podaci o servisima nisu dostupni."
+      "noIncidents": "Нема забележених инцидената.",
+      "noServices": "Подаци о сервисима нису доступни."
     },
     "serviceStatus": {
-      "operational": "Radi normalno",
-      "degraded": "Degradovano",
-      "down": "Nedostupno"
+      "operational": "Ради нормално",
+      "degraded": "Деградовано",
+      "down": "Недоступно"
     },
     "incidentStatus": {
-      "investigating": "Istraživanje",
-      "identified": "Identifikovan",
-      "monitoring": "Praćenje",
-      "resolved": "Rešeno"
+      "investigating": "Истраживање",
+      "identified": "Идентификован",
+      "monitoring": "Праћење",
+      "resolved": "Решено"
     }
   },
   "attendance": {
@@ -54,19 +54,20 @@
   },
   "changelog": {
     "path": "/changelog",
-    "label": "// istorija izmena",
-    "title": "Istorija izmena",
-    "subtitle": "Sve promene, poboljšanja i ispravke — hronološkim redom.",
+    "label": "// историја измена",
+    "title": "Историја измена",
+    "subtitle": "Све промене, побољшања и исправке — хронолошким редом.",
     "badges": {
-      "new": "NOVO",
-      "improved": "POBOLJŠANO",
-      "fix": "ISPRAVKA"
+      "new": "НОВО",
+      "improved": "ПОБОЉШАНО",
+      "fix": "ИСПРАВКА"
     },
     "tags": {
       "release": "RELEASE",
       "beta": "BETA",
       "hotfix": "HOTFIX"
     },
-    "empty": "Istorija izmena nije dostupna."
+    "empty": "Историја измена није доступна.",
+    "back": "Назад"
   }
 }

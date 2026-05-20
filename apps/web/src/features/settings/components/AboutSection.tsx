@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../../shared/components/icons";
 
@@ -30,6 +31,7 @@ function ExternalLinkIcon() {
 }
 
 export function AboutSection() {
+  const { t } = useTranslation("dashboard");
   return (
     <div style={{ animation: "var(--animate-fade-in-up, fadeInUp 0.3s ease)" }} className="max-w-lg mx-auto">
 
@@ -40,7 +42,7 @@ export function AboutSection() {
         </div>
         <h2 className="text-xl font-bold text-gray-900 mb-1">Tapiz LMS</h2>
         <p className="text-sm text-gray-500 max-w-xs leading-relaxed">
-          Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.
+          {t("aboutSection.appDesc")}
         </p>
         <span className="mt-3 px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-widest text-primary-700 bg-primary-50 border border-primary-200">
           v{VERSION} · RELEASE
@@ -49,11 +51,11 @@ export function AboutSection() {
 
       {/* Info rows */}
       <div className="mb-6">
-        <InfoRow label="Verzija" value={`v${VERSION}`} />
-        <InfoRow label="Okruženje" value="Production" />
-        <InfoRow label="Platforma" value="Web (React + Vite)" />
-        <InfoRow label="Autor" value="Tapiz Labs" />
-        <InfoRow label="Poslednje ažuriranje" value="18. maj 2026." />
+        <InfoRow label={t("aboutSection.version")} value={`v${VERSION}`} />
+        <InfoRow label={t("aboutSection.environment")} value="Production" />
+        <InfoRow label={t("aboutSection.platform")} value="Web (React + Vite)" />
+        <InfoRow label={t("aboutSection.author")} value="Tapiz Labs" />
+        <InfoRow label={t("aboutSection.lastUpdate")} value="18. maj 2026." />
       </div>
 
       {/* Links */}
@@ -63,7 +65,7 @@ export function AboutSection() {
           target="_blank"
           className="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:border-primary-300 hover:text-primary-700 transition-colors"
         >
-          <span>Istorija izmena</span>
+          <span>{t("aboutSection.changelog")}</span>
           <ExternalLinkIcon />
         </Link>
         <Link
@@ -73,7 +75,7 @@ export function AboutSection() {
         >
           <span className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block" />
-            Status sistema
+            {t("aboutSection.statusSystem")}
           </span>
           <ExternalLinkIcon />
         </Link>
@@ -81,9 +83,10 @@ export function AboutSection() {
 
       {/* Legal / footer note */}
       <p className="text-center text-[11px] text-gray-400 leading-relaxed">
-        © {new Date().getFullYear()} Tapiz Labs · Sva prava zadržana<br />
-        Koristite platformu u skladu sa{" "}
-        <Link to="/status" className="underline hover:text-primary-600 transition-colors">uslovima korišćenja</Link>.
+        {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
+        {t("aboutSection.terms") && (
+          <Link to="/status" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>
+        )}
       </p>
     </div>
   );

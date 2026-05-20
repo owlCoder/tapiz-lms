@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
 
@@ -14,34 +15,34 @@ interface Release {
   changes: ChangeEntry[];
 }
 
-const TYPE_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  new:      { label: "NOVO",       color: "#1D9E75", bg: "rgba(29,158,117,0.12)" },
-  improved: { label: "POBOLJŠANO", color: "#378ADD", bg: "rgba(55,138,221,0.12)" },
-  fix:      { label: "ISPRAVKA",   color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
+const TYPE_COLORS: Record<string, { color: string; bg: string }> = {
+  new:      { color: "#1D9E75", bg: "rgba(29,158,117,0.12)" },
+  improved: { color: "#378ADD", bg: "rgba(55,138,221,0.12)" },
+  fix:      { color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
 };
 
-const TAG_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  release: { label: "RELEASE", color: "var(--color-primary-300)", bg: "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" },
-  beta:    { label: "BETA",    color: "#BA7517",                  bg: "rgba(186,117,23,0.12)" },
-  hotfix:  { label: "HOTFIX",  color: "#D4537E",                  bg: "rgba(212,83,126,0.12)" },
+const TAG_COLORS: Record<string, { color: string; bg: string }> = {
+  release: { color: "var(--color-primary-300)", bg: "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" },
+  beta:    { color: "#BA7517",                  bg: "rgba(186,117,23,0.12)" },
+  hotfix:  { color: "#D4537E",                  bg: "rgba(212,83,126,0.12)" },
 };
 
-function TypeBadge({ type }: { type: string }) {
-  const c = TYPE_CONFIG[type] ?? TYPE_CONFIG.new;
+function TypeBadge({ type, label }: { type: string; label: string }) {
+  const c = TYPE_COLORS[type] ?? TYPE_COLORS.new;
   return (
     <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-black tracking-widest shrink-0"
       style={{ color: c.color, background: c.bg, border: `1px solid ${c.color}30` }}>
-      {c.label}
+      {label}
     </span>
   );
 }
 
-function TagBadge({ tag }: { tag: string }) {
-  const c = TAG_CONFIG[tag] ?? TAG_CONFIG.release;
+function TagBadge({ tag, label }: { tag: string; label: string }) {
+  const c = TAG_COLORS[tag] ?? TAG_COLORS.release;
   return (
     <span className="px-2 py-0.5 text-[10px] font-bold tracking-widest font-mono"
       style={{ color: c.color, background: c.bg, border: `1px solid ${c.color}30` }}>
-      {c.label}
+      {label}
     </span>
   );
 }
@@ -51,6 +52,7 @@ function formatDate(iso: string) {
 }
 
 export default function ChangelogPage() {
+  const { t } = useTranslation("misc");
   const [releases, setReleases] = useState<Release[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -71,9 +73,9 @@ export default function ChangelogPage() {
           <Link to="/" className="flex items-center gap-2.5">
             <LogoMark size={24} className="bg-primary-900 text-white" />
             <span className="font-display font-bold text-sm" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
-            <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>/changelog</span>
+            <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>{t("changelog.path")}</span>
           </Link>
-          <Link to="/" className="text-sm transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-3)" }}>← Nazad</Link>
+          <Link to="/" className="text-sm transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-3)" }}>← {t("changelog.back")}</Link>
         </div>
       </header>
 
@@ -81,12 +83,12 @@ export default function ChangelogPage() {
 
         {/* Header */}
         <div className="mb-12">
-          <div className="kicker text-primary-300 mb-3">// istorija izmena</div>
+          <div className="kicker text-primary-300 mb-3">{t("changelog.label")}</div>
           <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] leading-tight text-txt-1 mb-3">
-            Istorija izmena
+            {t("changelog.title")}
           </h1>
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-            Sve promene, poboljšanja i ispravke — hronološkim redom.
+            {t("changelog.subtitle")}
           </p>
         </div>
 
@@ -100,7 +102,7 @@ export default function ChangelogPage() {
 
         {!loading && releases.length === 0 && (
           <div className="text-center py-20 font-mono text-sm" style={{ color: "var(--color-txt-4)" }}>
-            Istorija izmena nije dostupna.
+            {t("changelog.empty")}
           </div>
         )}
 
@@ -125,7 +127,7 @@ export default function ChangelogPage() {
                       <span className="font-display font-black text-base" style={{ color: "var(--color-txt-1)" }}>
                         v{release.version}
                       </span>
-                      <TagBadge tag={release.tag} />
+                      <TagBadge tag={release.tag} label={t(`changelog.tags.${release.tag}`, { defaultValue: release.tag.toUpperCase() })} />
                     </div>
                     <span className="text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>
                       {formatDate(release.date)}
@@ -136,7 +138,7 @@ export default function ChangelogPage() {
                   <div className="p-5 flex flex-col gap-2.5">
                     {release.changes.map((change, ci) => (
                       <div key={ci} className="flex items-start gap-3">
-                        <TypeBadge type={change.type} />
+                        <TypeBadge type={change.type} label={t(`changelog.badges.${change.type}`, { defaultValue: change.type.toUpperCase() })} />
                         <span className="text-sm leading-snug" style={{ color: "var(--color-txt-2)" }}>{change.text}</span>
                       </div>
                     ))}

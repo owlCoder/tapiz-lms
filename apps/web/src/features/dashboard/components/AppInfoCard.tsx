@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../../shared/components/icons";
 import { statusService, StatusData } from "../services/statusService";
@@ -8,18 +9,11 @@ const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.5
 
 type ServiceStatus = "operational" | "degraded" | "outage";
 
-const STATUS_CFG: Record<ServiceStatus, { label: string; color: string; dot: string }> = {
-  operational: { label: "Radi",        color: "text-good", dot: "bg-good" },
-  degraded:    { label: "Degradovano", color: "text-warn", dot: "bg-warn" },
-  outage:      { label: "Nedostupno",  color: "text-bad",  dot: "bg-bad"  },
-};
-
 const VISIBLE = ["Web aplikacija", "REST API", "Baza podataka", "QR evidencija", "Storage servis"];
 
-function StatusDot({ status, animate }: { status: ServiceStatus; animate?: boolean }) {
-  const cfg = STATUS_CFG[status];
+function StatusDot({ dot, animate, status }: { dot: string; animate?: boolean; status: ServiceStatus }) {
   return (
-    <span className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${cfg.dot}${animate && status === "operational" ? " animate-pulse" : ""}`} />
+    <span className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${dot}${animate && status === "operational" ? " animate-pulse" : ""}`} />
   );
 }
 
@@ -41,6 +35,12 @@ function ExternalIcon() {
 }
 
 export function AppInfoCard() {
+  const { t } = useTranslation("dashboard");
+  const STATUS_CFG: Record<ServiceStatus, { label: string; color: string; dot: string }> = {
+    operational: { label: t("appInfo.svcOperational"), color: "text-good", dot: "bg-good" },
+    degraded:    { label: t("appInfo.svcDegraded"),    color: "text-warn", dot: "bg-warn" },
+    outage:      { label: t("appInfo.svcOutage"),      color: "text-bad",  dot: "bg-bad"  },
+  };
   const [status, setStatus] = useState<StatusData | null>(null);
 
   useEffect(() => {
@@ -67,8 +67,8 @@ export function AppInfoCard() {
           to="/status"
           className={`flex items-center gap-1.5 font-mono text-[10px] tracking-[.08em] uppercase transition-colors hover:text-primary-300 ${overallCfg.color}`}
         >
-          <StatusDot status={overallStatus} animate />
-          {status ? (allOk ? "Svi sistemi rade" : anyDown ? "Incident aktivan" : "Degradovano") : "Status sistema"}
+          <StatusDot status={overallStatus} dot={overallCfg.dot} animate />
+          {status ? (allOk ? t("appInfo.allOk") : anyDown ? t("appInfo.incident") : t("appInfo.degraded")) : t("appInfo.statusLabel")}
           <ExternalIcon />
         </Link>
       </div>
@@ -78,7 +78,7 @@ export function AppInfoCard() {
 
         {/* Left: service status */}
         <div className="bg-ink-200 p-4 flex flex-col">
-          <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-4 mb-3">Servisi</div>
+          <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-4 mb-3">{t("appInfo.servicesLabel")}</div>
 
           {status === null ? (
             <div className="flex flex-col gap-2.5 flex-1">
@@ -99,7 +99,7 @@ export function AppInfoCard() {
                 return (
                   <div key={svc.name} className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <StatusDot status={svc.status} />
+                      <StatusDot status={svc.status} dot={cfg.dot} />
                       <span className="font-mono text-[11px] text-txt-2 truncate">{svc.name}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -116,7 +116,7 @@ export function AppInfoCard() {
 
           {status && (
             <div className="mt-4 pt-3 border-t border-border font-mono text-[9.5px] text-txt-4">
-              Ažurirano: {new Date(status.updated_at).toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit" })}
+              {t("appInfo.updated")} {new Date(status.updated_at).toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit" })}
             </div>
           )}
         </div>
@@ -130,7 +130,7 @@ export function AppInfoCard() {
             <div className="min-w-0">
               <div className="font-display font-bold text-sm text-txt-1 leading-tight">Tapiz LMS</div>
               <div className="font-mono text-[10px] text-txt-4 leading-snug mt-0.5">
-                Evidencija prisustva i bodova<br />za obrazovne institucije.
+                {t("appInfo.appDesc").split("\n").map((line, i) => <span key={i}>{line}{i === 0 && <br />}</span>)}
               </div>
             </div>
             <span className="ml-auto shrink-0 px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-primary-300 border border-primary-300/30 bg-primary-300/8">
@@ -141,9 +141,9 @@ export function AppInfoCard() {
           {/* Info rows */}
           <div className="flex flex-col gap-1.5">
             {[
-              { label: "Verzija",    value: `v${VERSION}` },
-              { label: "Okruženje", value: "Production" },
-              { label: "Autor",     value: "Tapiz Labs" },
+              { label: t("appInfo.version"),     value: `v${VERSION}` },
+              { label: t("appInfo.environment"), value: "Production" },
+              { label: t("appInfo.author"),      value: "Tapiz Labs" },
             ].map(({ label, value }) => (
               <div key={label} className="flex items-center justify-between py-1.5 border-b border-border last:border-b-0">
                 <span className="font-mono text-[10.5px] text-txt-4">{label}</span>
@@ -155,8 +155,8 @@ export function AppInfoCard() {
           {/* Links */}
           <div className="flex flex-col gap-1.5 mt-auto">
             {[
-              { label: "Istorija izmena", to: "/changelog" },
-              { label: "Status sistema",  to: "/status" },
+              { label: t("appInfo.changelog"),    to: "/changelog" },
+              { label: t("appInfo.statusSystem"), to: "/status" },
             ].map(({ label, to }) => (
               <Link
                 key={to}

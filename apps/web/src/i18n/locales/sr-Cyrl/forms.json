@@ -1,28 +1,28 @@
 {
-  "empty": "Nema formi",
-  "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",
-  "createForm": "Kreiranje forme",
-  "noResponses": "Nema odgovora",
-  "noResponsesHint": "Podelite javni link da biste prikupili odgovore.",
-  "copyPublicLink": "Kopiranje javnog linka",
-  "copyLink": "Kopiranje linka",
-  "exportExcel": "Izvoz u Excel",
-  "exportPdf": "Izvoz u PDF",
-  "back": "Nazad",
+  "empty": "Нема форми",
+  "emptyHint": "Креирајте прву форму да бисте почели да прикупљате одговоре.",
+  "createForm": "Креирање форме",
+  "noResponses": "Нема одговора",
+  "noResponsesHint": "Поделите јавни линк да бисте прикупили одговоре.",
+  "copyPublicLink": "Копирање јавног линка",
+  "copyLink": "Копирање линка",
+  "exportExcel": "Извоз у Excel",
+  "exportPdf": "Извоз у PDF",
+  "back": "Назад",
   "questionTypes": {
-    "short": "Kratak tekst",
-    "long": "Dugačak tekst",
-    "number": "Broj",
-    "dropdown": "Padajuća lista"
+    "short": "Кратак текст",
+    "long": "Дугачак текст",
+    "number": "Број",
+    "dropdown": "Падајућа листа"
   },
   "question": {
-    "moveUp": "Pomeri gore",
-    "moveDown": "Pomeri dole",
-    "placeholder": "Pitanje {{index}}",
-    "options": "Opcije",
-    "optionPlaceholder": "Opcija {{index}}",
-    "addOption": "Dodaj opciju",
-    "required": "Obavezno polje",
-    "remove": "Ukloni pitanje"
+    "moveUp": "Помери горе",
+    "moveDown": "Помери доле",
+    "placeholder": "Питање {{index}}",
+    "options": "Опције",
+    "optionPlaceholder": "Опција {{index}}",
+    "addOption": "Додај опцију",
+    "required": "Обавезно поље",
+    "remove": "Уклони питање"
   }
 }

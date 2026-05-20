@@ -4,29 +4,29 @@
     "subtitle": "Табеларни визуелни едитор за евиденцију и анализу поена",
     "info": "Табеларни едитор за унос и праћење поена студената по предмету. Додајте колоне, уносите вредности у ћелије и пратите историју измена по верзијама.",
     "empty": "Нема табела за овај предмет",
-    "createFirst": "Kreирајте прву табелу",
+    "createFirst": "Креирајте прву табелу",
     "transferDone": "Пренос завршен"
   },
   "history": {
     "title": "Историја измена",
     "subtitle": "Сачуване историје верзија табеле"
   },
-  "newSheet": "Nova tabela",
-  "sheetTab": "Tabela",
-  "statsTab": "Statistika",
-  "exportExcel": "Izvoz u Excel",
-  "exportPdf": "Izvoz u PDF",
-  "transferPoints": "Prenos poena",
-  "transferTooltip": "Prenesi poene iz prethodne verzije tabele u trenutnu",
-  "historyTooltip": "Pregledaj sve prethodne verzije i izmene ove tabele",
-  "changeLog": "Spisak izmena",
+  "newSheet": "Нова табела",
+  "sheetTab": "Табела",
+  "statsTab": "Статистика",
+  "exportExcel": "Извоз у Excel",
+  "exportPdf": "Извоз у PDF",
+  "transferPoints": "Пренос поена",
+  "transferTooltip": "Пренеси поене из претходне верзије табеле у тренутну",
+  "historyTooltip": "Прегледај све претходне верзије и измене ове табеле",
+  "changeLog": "Списак измена",
   "modal": {
-    "title": "Nova tabela",
-    "subtitle": "Kreiranje nove tabele sa kolonama",
-    "nameLabel": "Naziv tabele",
-    "namePlaceholder": "npr. Kolokvijum 1",
-    "yearLabel": "Akademska godina",
-    "yearPlaceholder": "npr. 2025-2026",
-    "create": "Kreiraj"
+    "title": "Нова табела",
+    "subtitle": "Креирање нове табеле са колонама",
+    "nameLabel": "Назив табеле",
+    "namePlaceholder": "нпр. Колоквијум 1",
+    "yearLabel": "Академска година",
+    "yearPlaceholder": "нпр. 2025-2026",
+    "create": "Креирај"
   }
 }

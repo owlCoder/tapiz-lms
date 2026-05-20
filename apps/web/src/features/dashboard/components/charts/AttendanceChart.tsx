@@ -1,9 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { EmptyState } from "../../../../shared/components/shared/EmptyState";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { Info, BarChart } from "../../../../shared/components/icons";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
+  const { t } = useTranslation("dashboard");
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
   const [selectedType, setSelectedType] = useState<string | "all">("all");
 
@@ -44,8 +46,8 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               <BarChart size={16} />
             </div>
             <div className="min-w-0">
-              <div className="font-display text-sm font-semibold text-txt-1">Prisustvo po terminima</div>
-              <div className="kicker mt-0.5 text-txt-3">Sedmicni grafik prisustva</div>
+              <div className="font-display text-sm font-semibold text-txt-1">{t("attendanceChart.title")}</div>
+              <div className="kicker mt-0.5 text-txt-3">{t("attendanceChart.subtitle")}</div>
             </div>
           </div>
           <select
@@ -53,7 +55,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
             className="px-2 py-1 text-[11px] font-(--font-mono) shrink-0 max-w-40 truncate"
           >
-            <option value="all">Svi predmeti</option>
+            <option value="all">{t("attendanceChart.allSubjects")}</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
           </select>
         </div>
@@ -64,7 +66,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
                 ? "bg-primary-300 border-primary-300 text-black"
                 : "bg-transparent border-border-hi text-txt-3"}`}
-            >SVE</button>
+            >{t("attendanceChart.allTypes")}</button>
             {availableTypes.map((t) => (
               <button
                 key={t}
@@ -81,7 +83,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       {/* Chart body */}
       <div className="p-4.5 pb-3.5 flex-1 flex flex-col">
         {filtered.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema podataka za ovaj period." />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("attendanceChart.noData")} />
         ) : (
           <>
             {/* Bars */}
@@ -112,9 +114,9 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
             {/* Stat strip */}
             <div className="grid grid-cols-3 border-t border-border mt-3">
               {[
-                ["TERMINA", String(filtered.length)],
-                ["PROSEK", `${avgPct}%`],
-                ["MAKSIMUM", `${Math.round(Math.max(...filtered.map(s => s.pct)))}%`],
+                [t("attendanceChart.sessions"), String(filtered.length)],
+                [t("attendanceChart.average"), `${avgPct}%`],
+                [t("attendanceChart.maximum"), `${Math.round(Math.max(...filtered.map(s => s.pct)))}%`],
               ].map(([k, v], i) => (
                 <div key={i} className={`p-2.5 px-3 ${i > 0 ? "border-l border-border" : ""}`}>
                   <div className="kicker text-txt-4">{k}</div>

@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Shield, Ban, Check, X } from "../../../../shared/components/icons";
 import { useMaintenance } from "../../hooks/useMaintenance";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
 export function MaintenanceCard({ userId }: { userId: number }) {
+  const { t } = useTranslation("dashboard");
   const { isActive, expiresAt, start, stop } = useMaintenance();
   const [duration, setDuration] = useState(15);
   const [confirm, setConfirm] = useState(false);
@@ -30,7 +32,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <Shield size={13} />
         </div>
         <span className={`tracking-[.06em] font-medium ${isActive ? "text-warn" : "text-txt-3"}`}>
-          {isActive ? "Režim održavanja aktivan" : "Režim održavanja sistema"}
+          {isActive ? t("maintenance.active") : t("maintenance.inactive")}
         </span>
       </div>
 
@@ -38,7 +40,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {isActive && (
         <>
           <div className="flex flex-col px-4 py-2.5 border-r border-border">
-            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase mb-0.5">Preostalo</span>
+            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase mb-0.5">{t("maintenance.remaining")}</span>
             <span className="font-semibold tracking-[.04em] text-warn">{pad(remM)}:{pad(remS)}</span>
           </div>
           <div className="flex-1" />
@@ -47,7 +49,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
             className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
           >
             <Ban size={12} />
-            <span>Zaustavi održavanje</span>
+            <span>{t("maintenance.stop")}</span>
           </button>
         </>
       )}
@@ -56,7 +58,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {!isActive && !confirm && (
         <>
           <div className="flex items-center gap-3 px-4 py-2.5 border-r border-border flex-1 min-w-50">
-            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase shrink-0">Trajanje</span>
+            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase shrink-0">{t("maintenance.duration")}</span>
             <input
               type="range" min={1} max={60} value={duration}
               onChange={e => setDuration(Number(e.target.value))}
@@ -70,7 +72,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
             className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
           >
             <Shield size={12} />
-            <span>Pokrenite održavanje</span>
+            <span>{t("maintenance.start")}</span>
           </button>
         </>
       )}
@@ -81,9 +83,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border flex-1">
             <div className="w-0.5 self-stretch bg-warn shrink-0" />
             <span className="text-txt-2 tracking-[.03em]">
-              Pokrenuti održavanje u trajanju od{" "}
-              <span className="text-warn font-semibold">{duration} min</span>?
-              {" "}Svi studenti biće odjavljeni.
+              {t("maintenance.confirmQuestion", { duration })}
             </span>
           </div>
           <div className="flex-1 hidden sm:block" />
@@ -92,13 +92,13 @@ export function MaintenanceCard({ userId }: { userId: number }) {
               onClick={() => { start(duration, userId); setConfirm(false); }}
               className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors tracking-[.08em] uppercase text-[10px] font-medium"
             >
-              <Check size={12} /> Potvrdi
+              <Check size={12} /> {t("maintenance.confirmBtn")}
             </button>
             <button
               onClick={() => setConfirm(false)}
               className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium"
             >
-              <X size={12} /> Odustani
+              <X size={12} /> {t("maintenance.cancelBtn")}
             </button>
           </div>
         </>

@@ -67,6 +67,7 @@
       "beta": "BETA",
       "hotfix": "HOTFIX"
     },
-    "empty": "Istorija izmena nije dostupna."
+    "empty": "Istorija izmena nije dostupna.",
+    "back": "Nazad"
   }
 }

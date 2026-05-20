@@ -1,67 +1,67 @@
 {
   "nav": {
-    "account": "Nalog",
-    "updates": "Ažuriranja",
-    "info": "Info"
+    "account": "Налог",
+    "updates": "Ажурирања",
+    "info": "Инфо"
   },
   "sections": {
-    "account": "Nalog",
-    "updates": "Ažuriranja",
-    "appInfo": "Informacije o aplikaciji"
+    "account": "Налог",
+    "updates": "Ажурирања",
+    "appInfo": "Информације о апликацији"
   },
   "account": {
-    "security": "Bezbednost",
-    "changePassword": "Promena lozinke",
-    "changePasswordDesc": "Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka.",
-    "activeSession": "Aktivna sesija",
-    "activeSessionDesc": "Pregled podataka o trenutnoj prijavi.",
-    "personalData": "Lični podaci",
-    "editData": "Izmena podataka",
-    "editDataDescAssistant": "Promenite ime, prezime ili email adresu.",
-    "editDataDescStudent": "Promenite ime, prezime ili broj grupe.",
-    "deactivate": "Deaktiviranje naloga",
-    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
+    "security": "Безбедност",
+    "changePassword": "Промена лозинке",
+    "changePasswordDesc": "Ажурирајте лозинку за пријаву. Препоручује се јака лозинка.",
+    "activeSession": "Активна сесија",
+    "activeSessionDesc": "Преглед података о тренутној пријави.",
+    "personalData": "Лични подаци",
+    "editData": "Измена података",
+    "editDataDescAssistant": "Промените ime, презиме или email адресу.",
+    "editDataDescStudent": "Промените ime, презиме или број групе.",
+    "deactivate": "Деактивирање налога",
+    "deactivateDesc": "Трајно онемогућава приступ. Подаци остају сачувани."
   },
   "profile": {
-    "title": "Izmena podataka naloga",
-    "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
-    "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",
+    "title": "Измена података налога",
+    "descAssistant": "Ажурирајте ime, презиме или email адресу Вашег налога.",
+    "descStudent": "Ажурирајте ime, презиме или број групе Вашег студентског налога.",
     "firstName": "Ime",
-    "firstNamePlaceholder": "Unesite ime",
-    "lastName": "Prezime",
-    "lastNamePlaceholder": "Unesite prezime",
-    "email": "Email",
-    "emailPlaceholder": "Unesite email",
-    "group": "Grupa (opciono)",
-    "groupPlaceholder": "npr. 1",
-    "save": "Sačuvaj izmene",
+    "firstNamePlaceholder": "Унесите ime",
+    "lastName": "Презиме",
+    "lastNamePlaceholder": "Унесите презиме",
+    "email": "Емаил",
+    "emailPlaceholder": "Унесите емаил",
+    "group": "Група (опционо)",
+    "groupPlaceholder": "нпр. 1",
+    "save": "Сачувај измене",
     "errors": {
-      "nameRequired": "Ime i prezime su obavezni",
-      "groupRange": "Broj grupe mora biti između 1 i 100",
-      "updateError": "Greška pri ažuriranju podataka"
+      "nameRequired": "Ime и презиме су обавезни",
+      "groupRange": "Број групе мора бити између 1 и 100",
+      "updateError": "Грешка при ажурирању података"
     }
   },
   "deactivation": {
-    "title": "Deaktivacija naloga",
-    "description": "Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.",
-    "currentPassword": "Trenutna lozinka",
-    "confirm": "Deaktiviraj nalog",
+    "title": "Деактивација налога",
+    "description": "Ова акција је трајна и не може се поништити. Унесите тренутну лозинку да потврдите деактивацију.",
+    "currentPassword": "Тренутна лозинка",
+    "confirm": "Деактивирај налог",
     "errors": {
-      "passwordRequired": "Unesite lozinku za potvrdu",
-      "deactivateError": "Greška pri deaktivaciji"
+      "passwordRequired": "Унесите лозинку за потврду",
+      "deactivateError": "Грешка при деактивацији"
     }
   },
   "password": {
-    "title": "Promena lozinke",
-    "description": "Unesite trenutnu lozinku i izaberite novu.",
-    "currentPassword": "Trenutna lozinka",
-    "newPassword": "Nova lozinka",
-    "minChars": "Minimum 6 karaktera",
-    "confirmPassword": "Potvrdi novu lozinku",
+    "title": "Промена лозинке",
+    "description": "Унесите тренутну лозинку и изаберите нову.",
+    "currentPassword": "Тренутна лозинка",
+    "newPassword": "Нова лозинка",
+    "minChars": "Минимум 6 карактера",
+    "confirmPassword": "Потврди нову лозинку",
     "errors": {
-      "minLength": "Nova lozinka mora imati najmanje 6 karaktera",
-      "noMatch": "Lozinke se ne poklapaju",
-      "changeError": "Greška pri promeni lozinke"
+      "minLength": "Нова лозинка мора имати најмање 6 карактера",
+      "noMatch": "Лозинке се не поклапају",
+      "changeError": "Грешка при промени лозинке"
     }
   }
 }

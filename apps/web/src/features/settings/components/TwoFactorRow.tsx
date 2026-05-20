@@ -1,5 +1,6 @@
 // Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
@@ -11,6 +12,7 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 type View = "row" | "totp-setup";
 
 export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorEnabled?: boolean; twoFactorMethod?: string | null }) {
+  const { t } = useTranslation("dashboard");
   const { user } = useAuth();
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";
@@ -46,7 +48,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
       setEnabled((prev) => (prev !== null ? !prev : prev));
       setMethod("email");
     } catch {
-      setError("Greška pri promeni podešavanja");
+      setError(t("twoFactor.errToggle"));
     } finally { setLoading(false); }
   };
 
@@ -62,7 +64,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
       setTotpError("");
       setView("totp-setup");
     } catch {
-      setError("Greška pri pokretanju podešavanja autentifikatora");
+      setError(t("twoFactor.errSetup"));
     } finally { setLoading(false); }
   };
 
@@ -76,7 +78,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
       setEnabled(true);
       setMethod("totp");
     } catch {
-      setTotpError("Pogrešan kod! Proverite da li je vreme na uredaju ispravno");
+      setTotpError(t("twoFactor.errCode"));
     } finally { setTotpLoading(false); }
   };
 
@@ -93,7 +95,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
       setEnabled(false);
       setMethod("email");
     } catch {
-      setError("Greška pri iskljucivanju 2FA");
+      setError(t("twoFactor.errDisable"));
     } finally { setLoading(false); }
   };
 
@@ -125,9 +127,9 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     <>
       {enabled
         ? method === "totp"
-          ? "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje."
-          : "Kodovi se šalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju."
-        : "Ukljucite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija."}
+          ? t("twoFactor.totpActive")
+          : t("twoFactor.emailActive")
+        : t("twoFactor.disabled")}
       {enabled && method === "email" && (
         <>
           {" "}
@@ -138,7 +140,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
             className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors py-2 px-3"
             size="xs"
           >
-            <TwoFAIcon size={16} /> Podesite autentifikator
+            <TwoFAIcon size={16} /> {t("twoFactor.setupAuthenticator")}
           </Button>
         </>
       )}
@@ -153,7 +155,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
               size="xs"
             >
               <Gear size={14} className="shrink-0" />
-              Podešavanje
+              {t("twoFactor.settings")}
             </Button>
           </span>
         </div>
@@ -165,7 +167,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     <>
       <SRow
         icon={<FingerprintIcon size={18} />}
-        label="Dvofaktorska autentifikacija"
+        label={t("twoFactor.label")}
         desc={desc}
         right={toggleEl}
         onClick={enabled ? disable2FA : toggleEmailOTP}

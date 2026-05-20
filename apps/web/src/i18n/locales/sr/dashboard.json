@@ -156,6 +156,134 @@
       "managersDesc": "Odgovorna lica za fakultet"
     }
   },
+  "systemStatus": {
+    "title": "Status sistema",
+    "subtitle": "Tapiz mikroservisi · infrastruktura",
+    "unavailable": "Server nije dostupan",
+    "checkConnection": "Proverite internet konekciju",
+    "retry": "POKUŠAJ PONOVO",
+    "allOk": "Svi sistemi rade ispravno",
+    "issues": "Prisutni problemi",
+    "db": "Baza podataka",
+    "connected": "Povezano",
+    "uptime": "Uptime",
+    "heapMemory": "Heap memorija",
+    "cpuSystem": "CPU / Sistem",
+    "free": "slobodno",
+    "apiVersion": "API verzija",
+    "latency": "ms latencija",
+    "infrastructure": "Tapiz Infrastructure",
+    "operational": "Operativno",
+    "pool": "Pool"
+  },
+  "appInfo": {
+    "servicesLabel": "Servisi",
+    "updated": "Ažurirano:",
+    "appName": "Tapiz LMS",
+    "appDesc": "Evidencija prisustva i bodova\nza obrazovne institucije.",
+    "version": "Verzija",
+    "environment": "Okruženje",
+    "author": "Autor",
+    "changelog": "Istorija izmena",
+    "statusSystem": "Status sistema",
+    "allOk": "Svi sistemi rade",
+    "incident": "Incident aktivan",
+    "degraded": "Degradovano",
+    "statusLabel": "Status sistema",
+    "svcOperational": "Radi",
+    "svcDegraded": "Degradovano",
+    "svcOutage": "Nedostupno"
+  },
+  "maintenance": {
+    "active": "Režim održavanja aktivan",
+    "inactive": "Režim održavanja sistema",
+    "remaining": "Preostalo",
+    "duration": "Trajanje",
+    "stop": "Zaustavi održavanje",
+    "start": "Pokrenite održavanje",
+    "confirm": "Potvrdi održavanje",
+    "confirmQuestion": "Pokrenuti održavanje u trajanju od {{duration}} min? Svi studenti biće odjavljeni.",
+    "confirmBtn": "Potvrdi",
+    "cancelBtn": "Odustani"
+  },
+  "attendanceChart": {
+    "title": "Prisustvo po terminima",
+    "subtitle": "Sedmicni grafik prisustva",
+    "allSubjects": "Svi predmeti",
+    "allTypes": "SVE",
+    "noData": "Nema podataka za ovaj period.",
+    "sessions": "TERMINA",
+    "average": "PROSEK",
+    "maximum": "MAKSIMUM"
+  },
+  "pagination": {
+    "showing": "Prikazano {{from}}–{{to}} od {{total}}",
+    "page": "Strana {{page}} od {{totalPages}}",
+    "prev": "Prethodna",
+    "next": "Sledeća",
+    "prevTitle": "Prethodna strana",
+    "nextTitle": "Sledeća strana"
+  },
+  "profileCard": {
+    "account": "Korisnicki nalog",
+    "copyEmail": "Kopiranje email adrese",
+    "copied": "Kopirano!",
+    "lastLogin": "Poslednji pristup:",
+    "created": "Nalog kreiran:"
+  },
+  "aboutSection": {
+    "appDesc": "Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.",
+    "version": "Verzija",
+    "environment": "Okruženje",
+    "platform": "Platforma",
+    "author": "Autor",
+    "lastUpdate": "Poslednje ažuriranje",
+    "changelog": "Istorija izmena",
+    "statusSystem": "Status sistema",
+    "copyright": "© {{year}} Tapiz Labs · Sva prava zadržana",
+    "terms": "uslovima korišćenja"
+  },
+  "twoFactor": {
+    "label": "Dvofaktorska autentifikacija",
+    "totpActive": "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje.",
+    "emailActive": "Kodovi se šalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju.",
+    "disabled": "Ukljucite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija.",
+    "setupAuthenticator": "Podesite autentifikator",
+    "settings": "Podešavanje",
+    "errToggle": "Greška pri promeni podešavanja",
+    "errSetup": "Greška pri pokretanju podešavanja autentifikatora",
+    "errCode": "Pogrešan kod! Proverite da li je vreme na uredaju ispravno",
+    "errDisable": "Greška pri iskljucivanju 2FA"
+  },
+  "plan": {
+    "statusTitle": "Status licence",
+    "active": "AKTIVNA",
+    "planLabel": "Plan",
+    "featuresLabel": "Uključene funkcije",
+    "upgradeBtn": "Nadogradite plan",
+    "expiry": "Istek: po završetku beta faze",
+    "starter": {
+      "price": "Besplatno",
+      "period": "",
+      "badge": "UVEK BESPLATNO",
+      "desc": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
+      "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"]
+    },
+    "pro": {
+      "price": "Besplatno",
+      "period": "tokom beta faze",
+      "badge": "NAJPOPULARNIJI",
+      "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
+      "features": ["Neograničen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "Izveštaji o izostancima", "Prioritetna podrška"]
+    },
+    "institution": {
+      "price": "Po dogovoru",
+      "period": "",
+      "badge": "",
+      "desc": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
+      "features": ["Sve iz Pro plana", "Višekorisnički admin panel", "SSO integracija", "Prilagođen onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"]
+    }
+  },
   "fm": {
     "label": "FACULTY MANAGER · TAPIZ LMS",
     "sections": {
