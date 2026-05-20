@@ -2,7 +2,8 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { ManagerEditFormCell, EMPTY_EDIT } from "./ManagerEditFormCell";
+import { ManagerEditFormCell } from "./ManagerEditFormCell";
+import { EMPTY_EDIT } from "./managerFormDefaults";
 
 export interface FacultyManager {
   id: number; facultyId: number; email: string;

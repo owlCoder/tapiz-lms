@@ -2,8 +2,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Field, iS } from "../shared";
-
-export const EMPTY_EDIT = { firstName: "", lastName: "", email: "" };
+import { EMPTY_EDIT } from "./managerFormDefaults";
 
 interface Props {
   form: typeof EMPTY_EDIT;

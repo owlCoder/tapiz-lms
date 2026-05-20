@@ -100,7 +100,7 @@ export function SessionsSubSection({ onBack }: Props) {
     update();
     const id = setInterval(update, 60000);
     return () => clearInterval(id);
-  }, [currentSession]);
+  }, [currentSession, t]);
 
   const handleLogout = async () => {
     if (logoutState === "confirming") {

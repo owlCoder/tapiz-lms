@@ -1,8 +1,8 @@
 import { Edit, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { FMAssistantEditFormCell, type FMAssistantEditForm } from "./FMAssistantEditFormCell";
-import type { FMDeptOption, FMChairOption } from "./FMAssistantCreateForm";
+import { FMAssistantEditFormCell } from "./FMAssistantEditFormCell";
+import type { FMAssistantEditForm, FMChairOption, FMDeptOption } from "./fmAssistantFormTypes";
 
 export interface FMAssistantRow {
   id: number;

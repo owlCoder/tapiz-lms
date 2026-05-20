@@ -82,7 +82,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     } finally {
       setRotating(false);
     }
-  }, [current.sessionId, onRotated]);
+  }, [current.sessionId, onRotated, t]);
 
   // -- invalidate session -----------------------------------------------------
   const handleInvalidate = useCallback(async () => {
@@ -96,7 +96,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       setError(t("qrCard.revokeError"));
       setInvalidating(false);
     }
-  }, [current.sessionId, invalidating, onInvalidated]);
+  }, [current.sessionId, invalidating, onInvalidated, t]);
 
   // -- session expiry countdown -----------------------------------------------
   useEffect(() => {

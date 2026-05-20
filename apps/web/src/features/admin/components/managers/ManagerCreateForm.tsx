@@ -3,11 +3,10 @@ import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field, iS } from "../shared";
+import { EMPTY_CREATE } from "./managerFormDefaults";
 
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
-
-export const EMPTY_CREATE = { universityId: "" as number | "", facultyId: "" as number | "", email: "", firstName: "", lastName: "", password: "" };
 
 interface Props {
   form: typeof EMPTY_CREATE;

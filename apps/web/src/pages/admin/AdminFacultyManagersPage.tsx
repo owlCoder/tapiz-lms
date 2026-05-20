@@ -9,10 +9,10 @@ import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { CheckSquare, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner, FilterBar, SearchBar } from "../../features/admin/components/shared";
-import { ManagerCreateForm, EMPTY_CREATE } from "../../features/admin/components/managers/ManagerCreateForm";
+import { ManagerCreateForm } from "../../features/admin/components/managers/ManagerCreateForm";
 import { ManagerTableRow, type FacultyManager } from "../../features/admin/components/managers/ManagerTableRow";
 import { ManagerSkeletonRows } from "../../features/admin/components/managers/ManagerSkeletonRows";
-import { EMPTY_EDIT } from "../../features/admin/components/managers/ManagerEditFormCell";
+import { EMPTY_CREATE, EMPTY_EDIT } from "../../features/admin/components/managers/managerFormDefaults";
 
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }

@@ -106,7 +106,7 @@ export default function SubjectsPage() {
     } catch {
       showToast(t("toasts.orderError"), false);
     }
-  }, [qc, showToast]);
+  }, [qc, showToast, t]);
 
   const handleActivate = () => {
     if (!confirmActivate) return;

@@ -3,11 +3,7 @@ import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field, iS } from "../../../admin/components/shared";
-
-export interface FMDeptOption { id: number; name: string; shortName: string | null; }
-export interface FMChairOption { id: number; name: string; shortName: string | null; }
-
-export const EMPTY_FM_ASSISTANT_CREATE = { firstName: "", lastName: "", email: "", password: "", departmentId: "" as string, chairId: "" as string };
+import { EMPTY_FM_ASSISTANT_CREATE, type FMChairOption, type FMDeptOption } from "./fmAssistantFormTypes";
 
 interface Props {
   form: typeof EMPTY_FM_ASSISTANT_CREATE;
