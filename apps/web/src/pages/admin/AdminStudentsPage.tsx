@@ -10,7 +10,7 @@ import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { FilterBar } from "../../features/admin/components/FilterBar";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SearchBar } from "../../features/admin/components/SearchBar";
+import { SearchInput } from "../../shared/components/shared/SearchInput";
 import { StudentTableRow, type StudentRow } from "../../features/admin/components/students/StudentTableRow";
 import { StudentSkeletonRows } from "../../features/admin/components/students/StudentSkeletonRows";
 
@@ -98,7 +98,15 @@ export default function AdminStudentsPage() {
           onSmer={(v) => { setFilterSmer(v); setPage(1); }}
         />
 
-        <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Pretraga po imenu, email-u ili broju indeksa..." width={380} />
+        <SearchInput
+          value={search}
+          onChange={(v) => { setSearch(v); setPage(1); }}
+          placeholder="Pretraga po imenu, email-u ili broju indeksa..."
+          style={{ width: 380 }}
+          inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+          iconClassName="text-txt-4"
+          clearable={false}
+        />
 
         <section>
           <SectionHeader num="01" title={t("students.section")} />

@@ -9,7 +9,7 @@ import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Users, Plus, UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SearchBar } from "../../features/admin/components/SearchBar";
+import { SearchInput } from "../../shared/components/shared/SearchInput";
 import { FMAssistantCreateForm } from "../../features/facultyManager/components/assistants/FMAssistantCreateForm";
 import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager/components/assistants/FMAssistantTableRow";
 import { FMAssistantSkeletonRows } from "../../features/facultyManager/components/assistants/FMAssistantSkeletonRows";
@@ -131,7 +131,15 @@ export default function FMAssistantsPage() {
           />
         )}
 
-        <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder="Pretraga po imenu ili email-u..."
+          style={{ width: 340 }}
+          inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+          iconClassName="text-txt-4"
+          clearable={false}
+        />
 
         <section>
           <SectionHeader num="01" title="LISTA ASISTENATA" />
