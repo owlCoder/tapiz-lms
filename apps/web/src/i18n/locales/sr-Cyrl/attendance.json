@@ -75,7 +75,14 @@
     "title": "Ротирајући QR",
     "revokeBtn": "Поништавање QR кода",
     "rotateBtn": "Ротирање QR кода",
-    "rotateTitle": "Ручно освежи QR код"
+    "rotateTitle": "Ручно освежи QR код",
+    "sessionExpired": "СЕСИЈА ЈЕ ИСТЕКЛА",
+    "sessionNumber": "Термин #{{number}}",
+    "sessionFallback": "Сесија",
+    "refreshesIn": "освежава се за",
+    "tokenTagline": "Јединствен · Временски ограничен · Везан за термин и студента",
+    "rotateError": "Грешка при ротацији QR кода – покушајте ручно.",
+    "revokeError": "Грешка при поништавању QR кода."
   },
   "shared": {
     "present": "Присутан",

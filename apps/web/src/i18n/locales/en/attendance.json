@@ -75,7 +75,14 @@
     "title": "Rolling QR",
     "revokeBtn": "Revoke QR code",
     "rotateBtn": "Rotate QR code",
-    "rotateTitle": "Manually refresh QR code"
+    "rotateTitle": "Manually refresh QR code",
+    "sessionExpired": "SESSION EXPIRED",
+    "sessionNumber": "Session #{{number}}",
+    "sessionFallback": "Session",
+    "refreshesIn": "refreshes in",
+    "tokenTagline": "Unique · Time-limited · Bound to session and student",
+    "rotateError": "Error rotating QR code – please try manually.",
+    "revokeError": "Error revoking QR code."
   },
   "shared": {
     "present": "Present",

@@ -290,5 +290,25 @@
     "emptyFiltered": "Aucun étudiant ne correspond aux filtres sélectionnés.",
     "emptyEnrolled": "Aucun étudiant inscrit.",
     "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits."
+  },
+  "selfEnrollment": {
+    "tabAvailable": "Disponibles",
+    "tabEnrolled": "Inscrites",
+    "emptyAvailable": "Aucune matière disponible pour l'inscription",
+    "emptyEnrolled": "Vous n'êtes inscrit à aucune matière",
+    "unenroll": "Se désinscrire",
+    "enroll": "S'inscrire"
+  },
+  "detailPanel": {
+    "tabStudents": "Étudiants",
+    "tabAssistants": "Assistants"
+  },
+  "form": {
+    "savingChanges": "Enregistrement des modifications",
+    "confirm": "Confirmer"
+  },
+  "selector": {
+    "emptyStudent": "Vous n'êtes inscrit à aucune matière",
+    "emptyAssistant": "Vous n'avez aucune matière"
   }
 }

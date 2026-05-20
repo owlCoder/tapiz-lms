@@ -63,5 +63,10 @@
       "noMatch": "Les mots de passe ne correspondent pas",
       "changeError": "Erreur lors du changement de mot de passe"
     }
+  },
+  "updates": {
+    "checking": "Vérification...",
+    "checkUpdates": "Vérifier les mises à jour",
+    "upToDate": "L'application est à jour"
   }
 }

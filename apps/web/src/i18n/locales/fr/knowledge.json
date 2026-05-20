@@ -115,5 +115,29 @@
     "uploadRange": "Upload: {{from}} — {{to}}",
     "open": "Open",
     "edit": "Edit"
+  },
+  "attempt": {
+    "loading": "Chargement du quiz...",
+    "errorTitle": "Erreur",
+    "attemptsExceeded": "Toutes les tentatives utilisées",
+    "back": "Retour",
+    "close": "Fermer",
+    "quizResult": "Résultat du quiz",
+    "scoreDesc": "Vous avez obtenu {{score}} sur {{max}} points",
+    "reviewTitle": "Révision des réponses",
+    "answered": "{{answered}} / {{total}} répondues",
+    "submit": "Soumettre",
+    "submitTitle": "Soumettre le quiz ?",
+    "submitDesc": "Vous avez répondu à {{answered}} questions sur {{total}}. Cette action est irréversible.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "questionOf": "Question {{current}} sur {{total}} · {{points}} {{label}}",
+    "pointSingular": "pt",
+    "pointPlural": "pts",
+    "hintSingle": "Sélectionnez une réponse correcte",
+    "hintTrueFalse": "Vrai ou faux",
+    "hintMultiple": "Sélectionnez toutes les réponses correctes",
+    "errorStart": "Erreur lors du démarrage du quiz",
+    "errorSubmit": "Erreur lors de la soumission du quiz"
   }
 }

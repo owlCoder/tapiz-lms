@@ -46,25 +46,27 @@ function parseCurrentSession(token: string): SessionInfo | null {
   }
 }
 
-function formatRelativeTime(date: Date): string {
+type TFn = (key: string, opts?: Record<string, unknown>) => string;
+
+function formatRelativeTime(date: Date, t: TFn): string {
   const diff = Date.now() - date.getTime();
   const minutes = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
-  if (minutes < 1) return "Upravo";
-  if (minutes < 60) return `Pre ${minutes} min`;
-  if (hours < 24) return `Pre ${hours}h`;
-  return `Pre ${days} dana`;
+  if (minutes < 1) return t("shared.timeJustNow");
+  if (minutes < 60) return t("shared.timeMinAgo", { count: minutes });
+  if (hours < 24) return t("shared.timeHoursAgo", { count: hours });
+  return t("shared.timeDaysAgo", { count: days });
 }
 
-function formatExpiresIn(date: Date): string {
+function formatExpiresIn(date: Date, t: TFn): string {
   const diff = date.getTime() - Date.now();
-  if (diff <= 0) return "Istekla";
+  if (diff <= 0) return t("shared.timeExpired");
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
-  if (hours < 1) return "Uskoro ističe";
-  if (hours < 24) return `Ističe za ${hours}h`;
-  return `Ističe za ${days} dana`;
+  if (hours < 1) return t("shared.timeExpiringSoon");
+  if (hours < 24) return t("shared.timeExpiresInHours", { count: hours });
+  return t("shared.timeExpiresInDays", { count: days });
 }
 
 function DeviceIcon({ type, size = 16 }: { type: "desktop" | "mobile" | "tablet"; size?: number }) {
@@ -94,7 +96,7 @@ export function SessionsSubSection({ onBack }: Props) {
 
   useEffect(() => {
     if (!currentSession) return;
-    const update = () => setTimeRemaining(formatExpiresIn(currentSession.expiresAt));
+    const update = () => setTimeRemaining(formatExpiresIn(currentSession.expiresAt, t));
     update();
     const id = setInterval(update, 60000);
     return () => clearInterval(id);
@@ -115,13 +117,13 @@ export function SessionsSubSection({ onBack }: Props) {
     }
   };
 
-  const isExpiringSoon = timeRemaining === "Istekla" || timeRemaining === "Uskoro ističe";
+  const isExpiringSoon = timeRemaining === t("shared.timeExpired") || timeRemaining === t("shared.timeExpiringSoon");
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Header */}
       <div className="kicker" style={{ color: "var(--color-primary-300)" }}>
-        // BEZBEDNOST · AKTIVNA SESIJA
+        {t("shared.securityHeader")}
       </div>
 
       {/* Info block */}
@@ -139,14 +141,14 @@ export function SessionsSubSection({ onBack }: Props) {
           <Shield size={18} />
         </div>
         <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.6 }}>
-          Tapiz koristi JSON Web Token za autentifikaciju. Token se čuva i važi do isteka prikazanog ispod.
+          {t("shared.jwtDesc")}
         </p>
       </div>
 
       {/* Session box */}
       {!currentSession ? (
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-3)", textAlign: "center", padding: "24px 0" }}>
-          Podaci o sesiji nisu dostupni.
+          {t("shared.sessionUnavailable")}
         </div>
       ) : (
         <div style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
@@ -170,11 +172,11 @@ export function SessionsSubSection({ onBack }: Props) {
                   {currentSession.device === "__tablet__" ? t("shared.deviceTablet") : currentSession.device === "__mobile__" ? t("shared.deviceMobile") : currentSession.device}
                 </span>
                 <span className="kicker" style={{ color: "var(--color-good)", flexShrink: 0 }}>
-                  AKTIVNA
+                  {t("shared.sessionActive")}
                 </span>
               </div>
               <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 2 }}>
-                Prijavljeni ste kao{" "}
+                {t("shared.loginAs")}{" "}
                 <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>
                   {user?.firstName} {user?.lastName}
                 </span>
@@ -185,11 +187,11 @@ export function SessionsSubSection({ onBack }: Props) {
           {/* Time grid */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}>
             <div style={CELL_STYLE}>
-              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Prijava</div>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>{t("shared.loginLabel")}</div>
               <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <Clock size={10} style={{ color: "var(--color-txt-4)" }} />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-2)" }}>
-                  {formatRelativeTime(currentSession.issuedAt)}
+                  {formatRelativeTime(currentSession.issuedAt, t)}
                 </span>
               </div>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", marginTop: 2 }}>
@@ -197,7 +199,7 @@ export function SessionsSubSection({ onBack }: Props) {
               </div>
             </div>
             <div style={CELL_STYLE}>
-              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Istek tokena</div>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>{t("shared.tokenExpiry")}</div>
               <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <Clock size={10} style={{ color: isExpiringSoon ? "var(--color-warn)" : "var(--color-txt-4)" }} />
                 <span style={{
@@ -214,7 +216,7 @@ export function SessionsSubSection({ onBack }: Props) {
               </div>
             </div>
             <div style={{ padding: "10px 14px" }}>
-              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Uloga</div>
+              <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>{t("shared.roleLabel")}</div>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-2)" }}>
                 {user?.role === "assistant" ? t("shared.roleAssistant") : t("shared.roleStudent")}
               </span>
@@ -240,26 +242,26 @@ export function SessionsSubSection({ onBack }: Props) {
           </div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, color: "var(--color-txt-1)", marginBottom: 2 }}>
-              Odjava sa ovog uređaja
+              {t("shared.logoutTitle")}
             </div>
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-              Lokalni token biće obrisan i bićete preusmereni na stranicu za prijavu.
+              {t("shared.logoutDesc")}
             </div>
           </div>
         </div>
 
         {logoutState === "done" ? (
           <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-good)" }}>
-            <CheckCircle size={14} /> Odjava u toku...
+            <CheckCircle size={14} /> {t("shared.logoutInProgress")}
           </div>
         ) : (
           <div style={{ display: "flex", gap: 8 }}>
             <Button variant="secondary" fullWidth icon={<X size={16} />} onClick={onBack}>
-              Odustani
+              {t("shared.logoutCancel")}
             </Button>
             {logoutState === "confirming" ? (
               <Button variant="danger" fullWidth onClick={handleLogout}>
-                <LogOut size={16} /> Potvrda odjave
+                <LogOut size={16} /> {t("shared.logoutConfirm")}
               </Button>
             ) : (
               <Button
@@ -269,7 +271,7 @@ export function SessionsSubSection({ onBack }: Props) {
                 onClick={handleLogout}
                 loading={logoutState === "loading"}
               >
-                Odjava
+                {t("shared.logout")}
               </Button>
             )}
           </div>

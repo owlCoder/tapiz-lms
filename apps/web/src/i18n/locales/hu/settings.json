@@ -63,5 +63,10 @@
       "noMatch": "A jelszavak nem egyeznek",
       "changeError": "Hiba a jelszó módosításakor"
     }
+  },
+  "updates": {
+    "checking": "Ellenőrzés...",
+    "checkUpdates": "Frissítések keresése",
+    "upToDate": "Az alkalmazás naprakész"
   }
 }

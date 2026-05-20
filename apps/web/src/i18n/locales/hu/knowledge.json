@@ -115,5 +115,29 @@
     "uploadRange": "Feltöltés: {{from}} — {{to}}",
     "open": "Megnyitás",
     "edit": "Szerkesztés"
+  },
+  "attempt": {
+    "loading": "Kvíz betöltése...",
+    "errorTitle": "Hiba",
+    "attemptsExceeded": "Minden kísérlet felhasználva",
+    "back": "Vissza",
+    "close": "Bezárás",
+    "quizResult": "Kvíz eredménye",
+    "scoreDesc": "{{score}} pontot szerzett {{max}}-ból",
+    "reviewTitle": "Válaszok áttekintése",
+    "answered": "{{answered}} / {{total}} megválaszolva",
+    "submit": "Beküldés",
+    "submitTitle": "Beküldöd a kvízt?",
+    "submitDesc": "{{total}} kérdésből {{answered}}-re válaszolt. Ez a művelet nem vonható vissza.",
+    "previous": "Előző",
+    "next": "Következő",
+    "questionOf": "{{current}}. kérdés / {{total}} · {{points}} {{label}}",
+    "pointSingular": "pont",
+    "pointPlural": "pont",
+    "hintSingle": "Válasszon egy helyes választ",
+    "hintTrueFalse": "Igaz vagy hamis",
+    "hintMultiple": "Válassza ki az összes helyes választ",
+    "errorStart": "Hiba a kvíz indításakor",
+    "errorSubmit": "Hiba a kvíz beküldésekor"
   }
 }

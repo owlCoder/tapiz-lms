@@ -157,5 +157,60 @@
       "activateTitle": "Activer {{firstName}} {{lastName}} ?",
       "deleteTitle": "Supprimer \"{{firstName}} {{lastName}}\" ?"
     }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "NOUVEL ASSISTANT",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "department": "Département (facultatif)",
+      "chair": "Chaire (facultatif)",
+      "noAssigned": "— non assigné —",
+      "createError": "Erreur lors de la création. Vérifiez les données.",
+      "cancel": "Annuler",
+      "create": "Créer"
+    },
+    "assistants": {
+      "title": "Assistants de la faculté",
+      "subtitle": "Personnel enseignant · {{count}} assistants",
+      "info": "Vue d'ensemble et gestion des assistants — création de compte, édition et contrôle d'accès.",
+      "toggleOpen": "Nouvel assistant",
+      "toggleClose": "Fermer",
+      "confirm": {
+        "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
+        "deactivateDesc": "L'assistant ne pourra plus se connecter au système.",
+        "activateTitle": "Activer {{firstName}} {{lastName}} ?",
+        "activateDesc": "L'assistant pourra se connecter à nouveau.",
+        "deactivateLabel": "Désactiver",
+        "activateLabel": "Activer"
+      }
+    },
+    "students": {
+      "title": "Étudiants de la faculté",
+      "subtitle": "Vue d'ensemble et activation · {{count}} étudiants",
+      "info": "Vue d'ensemble de tous les étudiants de la faculté avec recherche et changement de statut.",
+      "confirm": {
+        "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
+        "deactivateDesc": "L'étudiant ne pourra plus se connecter au système.",
+        "activateTitle": "Activer {{firstName}} {{lastName}} ?",
+        "activateDesc": "L'étudiant pourra se connecter à nouveau.",
+        "deactivateLabel": "Désactiver",
+        "activateLabel": "Activer"
+      }
+    },
+    "departments": {
+      "info": "Gérez les départements et les chaires — créez, consultez et supprimez les unités organisationnelles de la faculté.",
+      "toggleOpenDept": "Nouveau département",
+      "toggleCloseDept": "Fermer",
+      "toggleOpenChair": "Nouvelle chaire",
+      "toggleCloseChair": "Fermer",
+      "confirm": {
+        "deleteDesc_dept": "Cette action est irréversible. Toutes les données associées à ce département seront perdues.",
+        "deleteDesc_chair": "Cette action est irréversible. Toutes les données associées à cette chaire seront perdues.",
+        "deleteLabel": "Supprimer"
+      }
+    }
   }
 }

@@ -113,6 +113,7 @@ function DrawerSystemStatus() {
 }
 
 function DrawerMaintenance({ userId }: { userId: number }) {
+  const { t } = useTranslation("misc");
   const { isActive, expiresAt, start, stop } = useMaintenance();
   const [duration, setDuration] = useState(15);
   const [confirm, setConfirm] = useState(false);
@@ -214,7 +215,6 @@ interface AdminDrawerProps {
 }
 
 export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
-  const { t } = useTranslation("misc");
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };

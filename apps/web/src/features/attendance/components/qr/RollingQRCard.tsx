@@ -77,7 +77,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } catch {
-      setError("Greška pri rotaciji QR koda – pokušajte ručno.");
+      setError(t("qrCard.rotateError"));
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
     } finally {
       setRotating(false);
@@ -93,7 +93,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       await sessionService.invalidate(current.sessionId);
       onInvalidated?.(current.sessionId);
     } catch {
-      setError("Greška pri poništavanju QR koda.");
+      setError(t("qrCard.revokeError"));
       setInvalidating(false);
     }
   }, [current.sessionId, invalidating, onInvalidated]);
@@ -196,7 +196,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       {/* Status ribbon (expired) */}
       {isExpired && (
         <div className="absolute top-0 left-0 right-0 bg-red-600/80 text-white text-xs font-semibold py-1 text-center z-20">
-          SESIJA JE ISTEKLA
+          {t("qrCard.sessionExpired")}
         </div>
       )}
 
@@ -205,9 +205,9 @@ export const RollingQRCard = memo(function RollingQRCard({
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-0.5">
             <h3 className="text-lg font-bold text-gray-900">
-              Termin #{current.sessionNumber}
+              {t("qrCard.sessionNumber", { number: current.sessionNumber })}
             </h3>
-            <p className="text-xs text-primary-500 -mt-0.5 font-mono">{current.sessionType ?? "Sesija"}
+            <p className="text-xs text-primary-500 -mt-0.5 font-mono">{current.sessionType ?? t("qrCard.sessionFallback")}
             </p>
           </div>
           <div className="text-right px-3 py-1.5">
@@ -234,7 +234,7 @@ export const RollingQRCard = memo(function RollingQRCard({
         {/* Rolling token strip */}
         <div className="space-y-1">
           <div className="flex justify-between items-center font-mono text-xs text-gray-400">
-            <span>osvežava se za</span>
+            <span>{t("qrCard.refreshesIn")}</span>
             <span ref={rollCounterRef} className="text-primary-500 font-bold">15s</span>
           </div>
           <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
@@ -245,7 +245,7 @@ export const RollingQRCard = memo(function RollingQRCard({
             />
           </div>
           <p className="text-center font-mono text-[10px] text-gray-400 pt-0.5">
-            Jedinstven · Vremenski ograničen · Vezan za termin i studenta
+            {t("qrCard.tokenTagline")}
           </p>
         </div>
 

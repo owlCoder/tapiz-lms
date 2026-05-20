@@ -24,5 +24,19 @@
     "addOption": "Lehetőség hozzáadása",
     "required": "Kötelező mező",
     "remove": "Kérdés eltávolítása"
+  },
+  "page": {
+    "title": "Űrlapok",
+    "toastUpdated": "Űrlap frissítve!",
+    "toastCreated": "Űrlap létrehozva!",
+    "toastToggled": "Űrlap {{status}}",
+    "toastToggleError": "Hiba",
+    "toastDeleted": "Űrlap törölve",
+    "toastDeleteError": "Hiba törléskor"
+  },
+  "public": {
+    "requiredField": "Ez a mező kötelező",
+    "submitting": "Küldés...",
+    "submit": "Válaszok elküldése"
   }
 }

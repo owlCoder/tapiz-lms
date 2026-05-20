@@ -24,5 +24,19 @@
     "addOption": "Ajouter une option",
     "required": "Champ obligatoire",
     "remove": "Supprimer la question"
+  },
+  "page": {
+    "title": "Formulaires",
+    "toastUpdated": "Formulaire mis à jour !",
+    "toastCreated": "Formulaire créé !",
+    "toastToggled": "Formulaire {{status}}",
+    "toastToggleError": "Erreur",
+    "toastDeleted": "Formulaire supprimé",
+    "toastDeleteError": "Erreur lors de la suppression"
+  },
+  "public": {
+    "requiredField": "Ce champ est obligatoire",
+    "submitting": "Envoi en cours...",
+    "submit": "Envoyer les réponses"
   }
 }

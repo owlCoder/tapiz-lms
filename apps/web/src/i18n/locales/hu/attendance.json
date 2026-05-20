@@ -29,6 +29,48 @@
     "group": "{{number}}. csoport",
     "searchPlaceholder": "Keresés név, szak, azonosító alapján..."
   },
+  "panel": {
+    "presentHeader": "Jelen ({{count}})",
+    "absentHeader": "Hiányzó ({{count}})",
+    "tabPresent": "Jelen ({{count}})",
+    "tabAbsent": "Hiányzó ({{count}})",
+    "bulkAdd": "Beiratkozás ({{count}})",
+    "bulkAddTooltip": "Egyszerre rögzíti a {{count}} hiányzó hallgató jelenlétét",
+    "attendanceBtn": "Jelenlét",
+    "absenceBtn": "Hiányzás",
+    "noPresent": "Nincs jelen lévő hallgató",
+    "allPresent": "Minden hallgató jelen van"
+  },
+  "filters": {
+    "allSessions": "Összes foglalkozás",
+    "sessionNumber": "#{{number}}. foglalkozás",
+    "searchPlaceholder": "Hallgatók keresése...",
+    "clearFilters": "Szűrők törlése"
+  },
+  "sessionTable": {
+    "student": "Hallgató",
+    "session": "Foglalkozás"
+  },
+  "absences": {
+    "noSessions": "Ehhez a tárgyhoz nincs rögzített foglalkozás.",
+    "noResults": "Egy hallgató sem felel meg ennek a szűrőnek.",
+    "filterZero": "Nulla jelenlét",
+    "filterLow": "25% alatt",
+    "filterAll": "Összes hallgató",
+    "colStudent": "Hallgató",
+    "colIndex": "Azonosító",
+    "colAttendance": "Összes jelenlét",
+    "colByType": "Típus szerint"
+  },
+  "sessionCard": {
+    "active": "Aktív",
+    "inactive": "Inaktív",
+    "deleting": "Törlés"
+  },
+  "donut": {
+    "present": "Jelen",
+    "absent": "Hiányzó"
+  },
   "shared": {
     "present": "Jelen",
     "absent": "Hiányzó",
@@ -62,6 +104,19 @@
       "deleteTitle": "Foglalkozás törlése",
       "deleteDesc": "Ez a művelet véglegesen törli a foglalkozást és az összes rögzített jelenlétet. Ez nem vonható vissza."
     }
+  },
+  "qrCard": {
+    "title": "Forgó QR",
+    "revokeBtn": "QR kód visszavonása",
+    "rotateBtn": "QR kód forgatása",
+    "rotateTitle": "QR kód manuális frissítése",
+    "sessionExpired": "FOGLALKOZÁS LEJÁRT",
+    "sessionNumber": "Foglalkozás #{{number}}",
+    "sessionFallback": "Foglalkozás",
+    "refreshesIn": "frissül",
+    "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
+    "rotateError": "Hiba a QR kód forgatásakor – kérjük próbálja manuálisan.",
+    "revokeError": "Hiba a QR kód visszavonásakor."
   },
   "qr": {
     "page": {

@@ -290,5 +290,25 @@
     "emptyFiltered": "A kiválasztott szűrőknek nem felel meg egyetlen hallgató sem.",
     "emptyEnrolled": "Nincs felvett hallgató.",
     "emptyAvailable": "Minden aktív hallgató már fel van véve."
+  },
+  "selfEnrollment": {
+    "tabAvailable": "Elérhető",
+    "tabEnrolled": "Felvett",
+    "emptyAvailable": "Nincs felvehető tantárgy",
+    "emptyEnrolled": "Nincs felvett tantárgya",
+    "unenroll": "Leadás",
+    "enroll": "Felvétel"
+  },
+  "detailPanel": {
+    "tabStudents": "Hallgatók",
+    "tabAssistants": "Asszisztensek"
+  },
+  "form": {
+    "savingChanges": "Módosítások mentése",
+    "confirm": "Megerősítés"
+  },
+  "selector": {
+    "emptyStudent": "Nincs felvett tantárgya",
+    "emptyAssistant": "Nincs tantárgya"
   }
 }

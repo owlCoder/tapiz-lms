@@ -93,5 +93,44 @@
     "estimatedTime": "Becsült hátralévő idő",
     "min": "perc",
     "sec": "mp"
+  },
+  "shared": {
+    "closeTitle": "Bezárás",
+    "userFallback": "Felhasználó",
+    "managerFallback": "Vezető",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobileszköz",
+    "roleAssistant": "Oktatói személyzet",
+    "roleStudent": "Hallgató",
+    "maintenanceActive": "A rendszer karbantartási módban van",
+    "maintenanceInactive": "Rendszer karbantartási mód",
+    "sessionUnavailable": "A munkamenet adatai nem érhetők el.",
+    "sessionActive": "AKTÍV",
+    "loginLabel": "Bejelentkezés",
+    "tokenExpiry": "Token lejárata",
+    "roleLabel": "Szerep",
+    "loginAs": "Bejelentkezve mint",
+    "logoutTitle": "Kijelentkezés erről az eszközről",
+    "logoutDesc": "A helyi token törlésre kerül és átirányítjuk a bejelentkezési oldalra.",
+    "logoutInProgress": "Kijelentkezés folyamatban...",
+    "logoutCancel": "Mégse",
+    "logoutConfirm": "Kijelentkezés megerősítése",
+    "logout": "Kijelentkezés",
+    "securityHeader": "// BIZTONSÁG · AKTÍV MUNKAMENET",
+    "jwtDesc": "A Tapiz JSON Web Tokent használ hitelesítéshez. A token helyileg tárolódik és az alább látható lejáratig érvényes.",
+    "timeJustNow": "Éppen most",
+    "timeMinAgo": "{{count}} perce",
+    "timeHoursAgo": "{{count}} órája",
+    "timeDaysAgo": "{{count}} napja",
+    "timeExpired": "Lejárt",
+    "timeExpiringSoon": "Hamarosan lejár",
+    "timeExpiresInHours": "{{count}} óra múlva jár le",
+    "timeExpiresInDays": "{{count}} nap múlva jár le"
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Foglalkozások összehasonlítása",
+      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között"
+    }
   }
 }

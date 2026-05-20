@@ -93,5 +93,44 @@
     "estimatedTime": "Temps restant estimé",
     "min": "min",
     "sec": "sec"
+  },
+  "shared": {
+    "closeTitle": "Fermer",
+    "userFallback": "Utilisateur",
+    "managerFallback": "Responsable",
+    "deviceTablet": "Tablette",
+    "deviceMobile": "Appareil mobile",
+    "roleAssistant": "Personnel enseignant",
+    "roleStudent": "Étudiant",
+    "maintenanceActive": "Le système est en mode maintenance",
+    "maintenanceInactive": "Mode maintenance du système",
+    "sessionUnavailable": "Les données de session ne sont pas disponibles.",
+    "sessionActive": "ACTIF",
+    "loginLabel": "Connexion",
+    "tokenExpiry": "Expiration du token",
+    "roleLabel": "Rôle",
+    "loginAs": "Connecté en tant que",
+    "logoutTitle": "Se déconnecter de cet appareil",
+    "logoutDesc": "Le token local sera supprimé et vous serez redirigé vers la page de connexion.",
+    "logoutInProgress": "Déconnexion en cours...",
+    "logoutCancel": "Annuler",
+    "logoutConfirm": "Confirmer la déconnexion",
+    "logout": "Se déconnecter",
+    "securityHeader": "// SÉCURITÉ · SESSION ACTIVE",
+    "jwtDesc": "Tapiz utilise JSON Web Token pour l'authentification. Le token est stocké localement et valide jusqu'à l'expiration affichée ci-dessous.",
+    "timeJustNow": "À l'instant",
+    "timeMinAgo": "Il y a {{count}} min",
+    "timeHoursAgo": "Il y a {{count}}h",
+    "timeDaysAgo": "Il y a {{count}} jours",
+    "timeExpired": "Expiré",
+    "timeExpiringSoon": "Expire bientôt",
+    "timeExpiresInHours": "Expire dans {{count}}h",
+    "timeExpiresInDays": "Expire dans {{count}} jours"
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Comparaison de séances",
+      "subtitle": "Comparez la présence des étudiants entre deux séances"
+    }
   }
 }

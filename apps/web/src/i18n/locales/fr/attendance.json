@@ -29,6 +29,48 @@
     "group": "Groupe {{number}}",
     "searchPlaceholder": "Rechercher par nom, filière, numéro étudiant..."
   },
+  "panel": {
+    "presentHeader": "Présents ({{count}})",
+    "absentHeader": "Absents ({{count}})",
+    "tabPresent": "Présents ({{count}})",
+    "tabAbsent": "Absents ({{count}})",
+    "bulkAdd": "Inscrire ({{count}})",
+    "bulkAddTooltip": "Marque la présence pour les {{count}} étudiants absents en une fois",
+    "attendanceBtn": "Présence",
+    "absenceBtn": "Absence",
+    "noPresent": "Aucun étudiant présent",
+    "allPresent": "Tous les étudiants sont présents"
+  },
+  "filters": {
+    "allSessions": "Toutes les séances",
+    "sessionNumber": "Séance #{{number}}",
+    "searchPlaceholder": "Rechercher des étudiants...",
+    "clearFilters": "Effacer les filtres"
+  },
+  "sessionTable": {
+    "student": "Étudiant",
+    "session": "Séance"
+  },
+  "absences": {
+    "noSessions": "Cette matière n'a aucune séance enregistrée.",
+    "noResults": "Aucun étudiant ne correspond à ce filtre.",
+    "filterZero": "Zéro présence",
+    "filterLow": "Moins de 25%",
+    "filterAll": "Tous les étudiants",
+    "colStudent": "Étudiant",
+    "colIndex": "Identifiant",
+    "colAttendance": "Présence totale",
+    "colByType": "Par type"
+  },
+  "sessionCard": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "deleting": "Suppression"
+  },
+  "donut": {
+    "present": "Présents",
+    "absent": "Absents"
+  },
   "shared": {
     "present": "Présent",
     "absent": "Absent",
@@ -62,6 +104,19 @@
       "deleteTitle": "Supprimer la séance",
       "deleteDesc": "Cette action supprimera définitivement la séance et toutes les présences enregistrées. Cette action est irréversible."
     }
+  },
+  "qrCard": {
+    "title": "QR rotatif",
+    "revokeBtn": "Révoquer le code QR",
+    "rotateBtn": "Faire pivoter le code QR",
+    "rotateTitle": "Actualiser manuellement le code QR",
+    "sessionExpired": "SESSION EXPIRÉE",
+    "sessionNumber": "Séance #{{number}}",
+    "sessionFallback": "Séance",
+    "refreshesIn": "se renouvelle dans",
+    "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
+    "rotateError": "Erreur lors de la rotation du code QR – veuillez réessayer manuellement.",
+    "revokeError": "Erreur lors de la révocation du code QR."
   },
   "qr": {
     "page": {

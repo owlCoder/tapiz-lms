@@ -157,5 +157,60 @@
       "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
       "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?"
     }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "ÚJ ASSZISZTENS",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "department": "Tanszék (opcionális)",
+      "chair": "Szék (opcionális)",
+      "noAssigned": "— nincs hozzárendelve —",
+      "createError": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
+      "cancel": "Mégse",
+      "create": "Létrehozás"
+    },
+    "assistants": {
+      "title": "Kari asszisztensek",
+      "subtitle": "Oktatói személyzet · {{count}} asszisztens",
+      "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+      "toggleOpen": "Új asszisztens",
+      "toggleClose": "Bezárás",
+      "confirm": {
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Az asszisztens nem tud majd bejelentkezni a rendszerbe.",
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "Az asszisztens ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás"
+      }
+    },
+    "students": {
+      "title": "Kari hallgatók",
+      "subtitle": "Áttekintés és aktiválás · {{count}} hallgató",
+      "info": "Az összes kari hallgató áttekintése kereséssel és fiókstátusz-változtatással.",
+      "confirm": {
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+        "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás"
+      }
+    },
+    "departments": {
+      "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
+      "toggleOpenDept": "Új tanszék",
+      "toggleCloseDept": "Bezárás",
+      "toggleOpenChair": "Új szék",
+      "toggleCloseChair": "Bezárás",
+      "confirm": {
+        "deleteDesc_dept": "Ez a művelet visszafordíthatatlan. Az ehhez a tanszékhez tartozó összes adat elvész.",
+        "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",
+        "deleteLabel": "Törlés"
+      }
+    }
   }
 }
