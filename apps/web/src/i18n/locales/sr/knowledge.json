@@ -115,5 +115,29 @@
     "uploadRange": "Upload: {{from}} — {{to}}",
     "open": "Otvori",
     "edit": "Izmeni"
+  },
+  "attempt": {
+    "loading": "Učitavanje kviza...",
+    "errorTitle": "Greška",
+    "attemptsExceeded": "Iskorišćeni su svi pokušaji",
+    "back": "Nazad",
+    "close": "Zatvori",
+    "quizResult": "Rezultat kviza",
+    "scoreDesc": "Osvajili ste {{score}} od {{max}} bodova",
+    "reviewTitle": "Pregled odgovora",
+    "answered": "{{answered}} / {{total}} odgovoreno",
+    "submit": "Predaj",
+    "submitTitle": "Predati kviz?",
+    "submitDesc": "Odgovorili ste na {{answered}} od {{total}} pitanja. Ova akcija se ne može poništiti.",
+    "previous": "Prethodno",
+    "next": "Sledeće",
+    "questionOf": "Pitanje {{current}} od {{total}} · {{points}} {{label}}",
+    "pointSingular": "bod",
+    "pointPlural": "boda",
+    "hintSingle": "Izaberite jedan tačan odgovor",
+    "hintTrueFalse": "Tačno ili netačno",
+    "hintMultiple": "Izaberite sve tačne odgovore",
+    "errorStart": "Greška pri pokretanju kviza",
+    "errorSubmit": "Greška pri predaji"
   }
 }

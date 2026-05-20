@@ -90,5 +90,72 @@
       "newFaculty": "NOVI FAKULTET",
       "newManager": "NOVI FACULTY MENADŽER"
     }
+  },
+  "assistants": {
+    "title": "Asistenti",
+    "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
+    "section": "LISTA ASISTENATA",
+    "empty": "Nema asistenata",
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?"
+    }
+  },
+  "faculties": {
+    "title": "Fakulteti",
+    "subtitleSelected": "{{count}} fakulteta · {{name}}",
+    "subtitleEmpty": "Odaberi univerzitet za prikaz fakulteta",
+    "sectionUniversity": "ODABIR UNIVERZITETA",
+    "section": "LISTA FAKULTETA",
+    "universityLabel": "Univerzitet",
+    "empty": "Nema fakulteta",
+    "confirm": {
+      "deleteTitle": "Obrisati \"{{name}}\"?",
+      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni."
+    }
+  },
+  "departments": {
+    "title": "Departmani i katedre",
+    "subtitle": "Hijerarhija organizacionih jedinica",
+    "sectionContext": "ODABIR KONTEKSTA",
+    "sectionDepts": "DEPARTMANI",
+    "sectionChairs": "KATEDRE",
+    "sectionSelectDept": "ODABERITE DEPARTMAN",
+    "universityLabel": "Univerzitet",
+    "facultyLabel": "Fakultet",
+    "newDept": "Novi departman",
+    "newChair": "Nova katedra",
+    "formNewDept": "NOVI DEPARTMAN",
+    "formNewChair": "NOVA KATEDRA",
+    "formEditDept": "IZMENA — {{name}}",
+    "formEditChair": "IZMENA — {{name}}",
+    "emptyDepts": "Nema departmana",
+    "emptyChairs": "Kliknite na departman za prikaz katedri",
+    "emptyChairsNone": "Nema katedri",
+    "confirm": {
+      "archiveTitle": "Arhivirati \"{{name}}\"?",
+      "restoreTitle": "Obnoviti \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Studenti",
+    "subtitle": "Aktivacija i fakultet · {{count}} studenata",
+    "section": "LISTA STUDENATA",
+    "empty": "Nema studenata",
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?"
+    }
+  },
+  "facultyManagers": {
+    "title": "Odgovorna lica fakulteta",
+    "subtitle": "Upravljanje pristupom po fakultetima · {{count}} odgovornih lica",
+    "section": "LISTA MENADŽERA",
+    "empty": "Nema menadžera",
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "deleteTitle": "Obrisati \"{{firstName}} {{lastName}}\"?"
+    }
   }
 }

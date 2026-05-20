@@ -194,5 +194,11 @@
     "remaining": "{{count}} more allowed",
     "allOkType": "No one is on the threshold edge for \"{{type}}\".",
     "allOkAll": "All students are on track — no one is on the threshold edge."
+  },
+  "performer": {
+    "topStudents": "Most present students",
+    "bottomStudents": "Frequently absent students",
+    "noStudentsNorm": "No students meeting the norm (={{threshold}} abs.)",
+    "allPresentNorm": "All students meet the norm (={{threshold}} abs.)"
   }
 }

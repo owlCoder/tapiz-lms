@@ -115,5 +115,29 @@
     "uploadRange": "Upload: {{from}} — {{to}}",
     "open": "Open",
     "edit": "Edit"
+  },
+  "attempt": {
+    "loading": "Loading quiz...",
+    "errorTitle": "Error",
+    "attemptsExceeded": "All attempts used",
+    "back": "Back",
+    "close": "Close",
+    "quizResult": "Quiz result",
+    "scoreDesc": "You earned {{score}} out of {{max}} points",
+    "reviewTitle": "Answer review",
+    "answered": "{{answered}} / {{total}} answered",
+    "submit": "Submit",
+    "submitTitle": "Submit quiz?",
+    "submitDesc": "You answered {{answered}} of {{total}} questions. This action cannot be undone.",
+    "previous": "Previous",
+    "next": "Next",
+    "questionOf": "Question {{current}} of {{total}} · {{points}} {{label}}",
+    "pointSingular": "pt",
+    "pointPlural": "pts",
+    "hintSingle": "Select one correct answer",
+    "hintTrueFalse": "True or false",
+    "hintMultiple": "Select all correct answers",
+    "errorStart": "Error starting quiz",
+    "errorSubmit": "Error submitting quiz"
   }
 }

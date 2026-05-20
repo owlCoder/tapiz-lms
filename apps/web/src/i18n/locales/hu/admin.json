@@ -90,5 +90,72 @@
       "newFaculty": "ÚJ KAR",
       "newManager": "ÚJ KARI MENEDZSER"
     }
+  },
+  "assistants": {
+    "title": "Oktatók",
+    "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
+    "section": "OKTATÓK LISTÁJA",
+    "empty": "Nincs oktató",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?"
+    }
+  },
+  "faculties": {
+    "title": "Karok",
+    "subtitleSelected": "{{count}} kar · {{name}}",
+    "subtitleEmpty": "Válasszon egyetemet a karok megtekintéséhez",
+    "sectionUniversity": "EGYETEM KIVÁLASZTÁSA",
+    "section": "KAROK LISTÁJA",
+    "universityLabel": "Egyetem",
+    "empty": "Nincs kar",
+    "confirm": {
+      "deleteTitle": "Törli a \"{{name}}\"?",
+      "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész."
+    }
+  },
+  "departments": {
+    "title": "Tanszékek és székek",
+    "subtitle": "Szervezeti egységek hierarchiája",
+    "sectionContext": "KONTEXTUS KIVÁLASZTÁSA",
+    "sectionDepts": "TANSZÉKEK",
+    "sectionChairs": "SZÉKEK",
+    "sectionSelectDept": "VÁLASSZON TANSZÉKET",
+    "universityLabel": "Egyetem",
+    "facultyLabel": "Kar",
+    "newDept": "Új tanszék",
+    "newChair": "Új szék",
+    "formNewDept": "ÚJ TANSZÉK",
+    "formNewChair": "ÚJ SZÉK",
+    "formEditDept": "SZERKESZTÉS — {{name}}",
+    "formEditChair": "SZERKESZTÉS — {{name}}",
+    "emptyDepts": "Nincs tanszék",
+    "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
+    "emptyChairsNone": "Nincs szék",
+    "confirm": {
+      "archiveTitle": "Archiválja a \"{{name}}\"?",
+      "restoreTitle": "Visszaállítja a \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Hallgatók",
+    "subtitle": "Aktiválás és kar · {{count}} hallgató",
+    "section": "HALLGATÓK LISTÁJA",
+    "empty": "Nincs hallgató",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?"
+    }
+  },
+  "facultyManagers": {
+    "title": "Kari felelős személyek",
+    "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelős személy",
+    "section": "MENEDZSEREK LISTÁJA",
+    "empty": "Nincs menedzser",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?"
+    }
   }
 }

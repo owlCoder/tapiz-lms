@@ -90,5 +90,72 @@
       "newFaculty": "NEW FACULTY",
       "newManager": "NEW FACULTY MANAGER"
     }
+  },
+  "assistants": {
+    "title": "Assistants",
+    "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
+    "section": "ASSISTANT LIST",
+    "empty": "No assistants",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?"
+    }
+  },
+  "faculties": {
+    "title": "Faculties",
+    "subtitleSelected": "{{count}} faculties · {{name}}",
+    "subtitleEmpty": "Select a university to view faculties",
+    "sectionUniversity": "UNIVERSITY SELECTION",
+    "section": "FACULTY LIST",
+    "universityLabel": "University",
+    "empty": "No faculties",
+    "confirm": {
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost."
+    }
+  },
+  "departments": {
+    "title": "Departments and chairs",
+    "subtitle": "Hierarchy of organizational units",
+    "sectionContext": "CONTEXT SELECTION",
+    "sectionDepts": "DEPARTMENTS",
+    "sectionChairs": "CHAIRS",
+    "sectionSelectDept": "SELECT DEPARTMENT",
+    "universityLabel": "University",
+    "facultyLabel": "Faculty",
+    "newDept": "New department",
+    "newChair": "New chair",
+    "formNewDept": "NEW DEPARTMENT",
+    "formNewChair": "NEW CHAIR",
+    "formEditDept": "EDIT — {{name}}",
+    "formEditChair": "EDIT — {{name}}",
+    "emptyDepts": "No departments",
+    "emptyChairs": "Click on a department to view chairs",
+    "emptyChairsNone": "No chairs",
+    "confirm": {
+      "archiveTitle": "Archive \"{{name}}\"?",
+      "restoreTitle": "Restore \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Students",
+    "subtitle": "Activation and faculty · {{count}} students",
+    "section": "STUDENT LIST",
+    "empty": "No students",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?"
+    }
+  },
+  "facultyManagers": {
+    "title": "Faculty responsible persons",
+    "subtitle": "Access management by faculty · {{count}} responsible persons",
+    "section": "MANAGER LIST",
+    "empty": "No managers",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "deleteTitle": "Delete \"{{firstName}} {{lastName}}\"?"
+    }
   }
 }

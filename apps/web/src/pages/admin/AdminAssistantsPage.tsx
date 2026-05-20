@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -16,6 +17,7 @@ interface Faculty { id: number; name: string; shortName: string; }
 interface PageResult { data: AssistantRow[]; total: number; page: number; totalPages: number; }
 
 export default function AdminAssistantsPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -75,8 +77,8 @@ export default function AdminAssistantsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Users size={18} />}
-          title="Asistenti"
-          subtitle={`Institucionalna veza i aktivacija · ${data?.total ?? "—"} član/ova nastavnog osoblja`}
+          title={t("assistants.title")}
+          subtitle={t("assistants.subtitle", { count: data?.total ?? "—" })}
         />
 
         <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta." />
@@ -91,7 +93,7 @@ export default function AdminAssistantsPage() {
         <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Pretraga po imenu ili email-u..." width={340} />
 
         <section>
-          <SectionHeader num="01" title="LISTA ASISTENATA" />
+          <SectionHeader num="01" title={t("assistants.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
@@ -103,7 +105,7 @@ export default function AdminAssistantsPage() {
               </thead>
               <tbody>
                 {isLoading ? <AssistantSkeletonRows /> : assistants.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema asistenata</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("assistants.empty")}</td></tr>
                 ) : assistants.map((a) => (
                   <AssistantTableRow
                     key={a.id} a={a} activeRow={activeRow}
@@ -126,7 +128,7 @@ export default function AdminAssistantsPage() {
 
       {confirmToggle && (
         <ConfirmDialog
-          title={confirmToggle.isActive ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
+          title={confirmToggle.isActive ? t("assistants.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("assistants.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
           description={confirmToggle.isActive ? "Asistent neće moći da se prijavi na sistem." : "Asistent će ponovo moći da se prijavi na sistem."}
           confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
           danger={confirmToggle.isActive}

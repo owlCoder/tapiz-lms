@@ -1,6 +1,7 @@
 // Student page for scanning a QR code to mark attendance via camera.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance/services/attendanceService";
 import Layout from "../../../shared/components/layout/UILayout";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -34,6 +35,7 @@ async function readQRFrame(
 }
 
 export default function ScanPage() {
+  const { t } = useTranslation("misc");
   const [scanState, setScanState] = useState<ScanState>("idle");
   const [message, setMessage] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -75,7 +77,7 @@ export default function ScanPage() {
           } catch (e: unknown) {
             setScanState("error");
             const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
-            setMessage(axiosErr.response?.data?.message ?? "Greška pri skeniranju");
+            setMessage(axiosErr.response?.data?.message ?? t("scan.camera.noAccess"));
           }
           return;
         }
@@ -84,7 +86,7 @@ export default function ScanPage() {
       rafRef.current = requestAnimationFrame(() => { void tick(); });
     } catch { void 0;
       setScanState("error");
-      setMessage("Nije moguće pristupiti kameri");
+      setMessage(t("scan.camera.noAccess"));
     }
   };
 
@@ -96,17 +98,14 @@ export default function ScanPage() {
         <div style={{ animation: "var(--animate-fade-in-up)" }}>
           <PageHeader
             icon={<QrCode size={18} className="text-primary-600 mt-1" />}
-            title="Skenirajte QR kod"
-            subtitle="Usmerite kameru prema QR kodu na ekranu asistenta"
+            title={t("scan.page.title")}
+            subtitle={t("scan.page.subtitle")}
           />
         </div>
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700 dark:bg-primary-950 dark:border-primary-900 dark:text-primary-300">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na
-            terminu. Usmerite kameru prema kodu i sačekajte potvrdu.
-          </p>
+          <p>{t("scan.page.info")}</p>
         </div>
 
         <div
@@ -137,7 +136,7 @@ export default function ScanPage() {
               {scanState === "idle" && (
                 <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
                   <Scan size={48} className="mx-auto mb-2 text-primary-500" />
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Kamera nije aktivna</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{t("scan.camera.inactive")}</p>
                 </div>
               )}
             </div>
@@ -165,7 +164,7 @@ export default function ScanPage() {
         >
           {scanState !== "scanning" ? (
             <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>
-              {scanState === "error" ? "Pokušajte ponovo" : "Pokretanje kamere"}
+              {scanState === "error" ? t("scan.camera.retry") : t("scan.camera.starting")}
             </Button>
           ) : (
             <Button
@@ -175,7 +174,7 @@ export default function ScanPage() {
               onClick={() => { stopCamera(); setScanState("idle"); }}
               icon={<X size={15} />}
             >
-              Zaustavljanje
+              {t("scan.camera.stopping")}
             </Button>
           )}
           <Button
@@ -184,7 +183,7 @@ export default function ScanPage() {
             onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
             icon={<ArrowLeft size={15} />}
           >
-            Nazad
+            {t("notFound.back")}
           </Button>
         </div>
       </div>

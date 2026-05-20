@@ -5,6 +5,17 @@
     "info": "Az összes foglalkozás áttekintése dátum és tárgy szerint rendezve.",
     "empty": "Nincs létrehozott foglalkozás"
   },
+  "student": {
+    "title": "Jelenléti naptár",
+    "subtitle": "Foglalkozások és jelenlét megtekintése hónap szerint",
+    "selectSubject": "Válasszon tárgyat a naptár megtekintéséhez",
+    "noAttendance": "Ehhez a tárgyhoz nincs rögzített jelenlét."
+  },
+  "absences": {
+    "title": "Hiányzások",
+    "subtitle": "Hallgatók, akik elmulasztották a jelenlétet QR-szkennelés vagy megtartott foglalkozás alapján",
+    "selectSubject": "Válasszon tárgyat a QR-hiányzások megtekintéséhez."
+  },
   "shared": {
     "today": "Ma",
     "loading": "Betöltés...",

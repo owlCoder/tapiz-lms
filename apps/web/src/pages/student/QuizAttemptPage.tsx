@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 import { quizService } from "../../features/knowledge/services/knowledgeService";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Spinner } from "../../shared/components/ui/feedback/Spinner";
@@ -39,6 +40,7 @@ function formatCountdown(secs: number | null) {
 export default function QuizAttemptPage() {
   const { quizId } = useParams<{ quizId: string }>();
   const navigate = useNavigate();
+  const { t } = useTranslation("knowledge");
 
   const [phase, setPhase] = useState<"loading" | "attempt" | "result">("loading");
   const [attempt, setAttempt] = useState<QuizAttemptStartDto | null>(null);
@@ -55,7 +57,7 @@ export default function QuizAttemptPage() {
       setAttempt(res.data);
       setPhase("attempt");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri pokretanju kviza"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? t("attempt.errorStart")),
   });
 
   const submitMutation = useMutation({
@@ -65,7 +67,7 @@ export default function QuizAttemptPage() {
       setResult(res.data);
       setPhase("result");
     },
-    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? "Greška pri predaji"),
+    onError: (e: AxiosError<{ message?: string; error?: string }>) => setError(e.response?.data?.message ?? e.response?.data?.error ?? t("attempt.errorSubmit")),
   });
 
   useEffect(() => {
@@ -122,10 +124,10 @@ export default function QuizAttemptPage() {
             : <Icon.Alert size={28} style={{ color: "var(--color-warn)", margin: "0 auto" }} />
           }
           <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-            {isAttemptsExceeded ? "Iskorišćeni su svi pokušaji" : "Greška"}
+            {isAttemptsExceeded ? t("attempt.attemptsExceeded") : t("attempt.errorTitle")}
           </p>
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{error}</p>
-          <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Nazad</Button>
+          <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>{t("attempt.back")}</Button>
         </div>
       </div>
     );
@@ -136,7 +138,7 @@ export default function QuizAttemptPage() {
       <div className="fixed inset-0 flex items-center justify-center" style={{ background: "var(--color-ink-100)" }}>
         <div className="text-center space-y-3">
           <Spinner />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Učitavanje kviza...</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("attempt.loading")}</p>
         </div>
       </div>
     );
@@ -169,11 +171,10 @@ export default function QuizAttemptPage() {
             </div>
             <div>
               <h2 className="text-xl font-bold" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)" }}>
-                {attempt?.title ?? "Rezultat kviza"}
+                {attempt?.title ?? t("attempt.quizResult")}
               </h2>
               <p className="text-sm mt-1" style={{ color: "var(--color-txt-3)" }}>
-                Osvajili ste <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>{result.score}</span> od{" "}
-                <span style={{ color: "var(--color-txt-1)", fontWeight: 600 }}>{result.maxScore}</span> bodova
+                {t("attempt.scoreDesc", { score: result.score, max: result.maxScore })}
               </p>
             </div>
           </div>
@@ -182,7 +183,7 @@ export default function QuizAttemptPage() {
           {result.answers && result.answers.length > 0 && (
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-                Pregled odgovora
+                {t("attempt.reviewTitle")}
               </p>
               {result.answers.map((a, i) => (
                 <div
@@ -234,7 +235,7 @@ export default function QuizAttemptPage() {
           )}
 
           <div className="flex justify-center">
-            <Button icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>Zatvori</Button>
+            <Button icon={<Icon.ChevronLeft size={13} />} onClick={() => navigate(-1)}>{t("attempt.close")}</Button>
           </div>
         </div>
       </div>
@@ -259,7 +260,7 @@ export default function QuizAttemptPage() {
             {attempt.title}
           </p>
           <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
-            {answered} / {totalQ} odgovoreno
+            {t("attempt.answered", { answered, total: totalQ })}
           </p>
         </div>
 
@@ -285,7 +286,7 @@ export default function QuizAttemptPage() {
             loading={submitMutation.isPending}
             onClick={() => setShowSubmitConfirm(true)}
           >
-            Predaj
+            {t("attempt.submit")}
           </Button>
         </div>
       </div>
@@ -320,15 +321,15 @@ export default function QuizAttemptPage() {
         <div className="max-w-2xl mx-auto space-y-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-4)" }}>
-              Pitanje {currentQ + 1} od {totalQ} · {q.points} {q.points === 1 ? "bod" : "boda"}
+              {t("attempt.questionOf", { current: currentQ + 1, total: totalQ, points: q.points, label: q.points === 1 ? t("attempt.pointSingular") : t("attempt.pointPlural") })}
             </p>
             <p className="text-base" style={{ color: "var(--color-txt-1)", fontFamily: "var(--font-display)", lineHeight: 1.6 }}>
               {q.text}
             </p>
             <p className="text-xs mt-1" style={{ color: "var(--color-txt-4)" }}>
-              {q.type === "single" ? "Izaberite jedan tačan odgovor" :
-               q.type === "truefalse" ? "Tačno ili netačno" :
-               "Izaberite sve tačne odgovore"}
+              {q.type === "single" ? t("attempt.hintSingle") :
+               q.type === "truefalse" ? t("attempt.hintTrueFalse") :
+               t("attempt.hintMultiple")}
             </p>
           </div>
 
@@ -378,7 +379,7 @@ export default function QuizAttemptPage() {
           disabled={currentQ === 0}
           onClick={() => setCurrentQ(c => c - 1)}
         >
-          Prethodno
+          {t("attempt.previous")}
         </Button>
 
         <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>
@@ -392,15 +393,15 @@ export default function QuizAttemptPage() {
           disabled={currentQ === totalQ - 1}
           onClick={() => setCurrentQ(c => c + 1)}
         >
-          Sledeće
+          {t("attempt.next")}
         </Button>
       </div>
 
       {showSubmitConfirm && (
         <ConfirmDialog
-          title="Predati kviz?"
-          description={`Odgovorili ste na ${answered} od ${totalQ} pitanja. Ova akcija se ne može poništiti.`}
-          confirmLabel="Predaj"
+          title={t("attempt.submitTitle")}
+          description={t("attempt.submitDesc", { answered, total: totalQ })}
+          confirmLabel={t("attempt.submit")}
           icon={<Icon.Check size={16} />}
           loading={submitMutation.isPending}
           onConfirm={handleSubmit}

@@ -194,5 +194,11 @@
     "remaining": "Még {{count}} megengedett",
     "allOkType": "Senki nincs a küszöb határán a \"{{type}}\" típushoz.",
     "allOkAll": "Minden hallgató rendben — senki nincs a küszöb határán."
+  },
+  "performer": {
+    "topStudents": "Legtöbbet jelen lévő hallgatók",
+    "bottomStudents": "Gyakran hiányzó hallgatók",
+    "noStudentsNorm": "Nincs a normát teljesítő hallgató (={{threshold}} hiányzás)",
+    "allPresentNorm": "Minden hallgató teljesíti a normát (={{threshold}} hiányzás)"
   }
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -20,6 +21,7 @@ type ArchiveTarget = { kind: "dept"; item: Department } | { kind: "chair"; item:
 type EditTarget = { kind: "dept"; item: Department } | { kind: "chair"; item: Chair } | null;
 
 export default function AdminDepartmentsPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [selectedUnivId, setSelectedUnivId] = useState<number | null>(null);
   const [selectedFacId, setSelectedFacId] = useState<number | null>(null);
@@ -90,27 +92,27 @@ export default function AdminDepartmentsPage() {
   const openEditDept = (d: Department) => { setEditForm({ name: d.name, shortName: d.shortName ?? "" }); setEditTarget({ kind: "dept", item: d }); };
   const openEditChair = (ch: Chair) => { setEditForm({ name: ch.name, shortName: ch.shortName ?? "" }); setEditTarget({ kind: "chair", item: ch }); };
 
-  const archiveLabel = archiveTarget?.item.isActive ? "Arhivirati" : "Aktivirati";
+  const archiveLabel = archiveTarget?.item.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate");
   const archiveDesc = archiveTarget?.item.isActive
-    ? "Arhiviranje onemogućava korišćenje ove jedinice, ali čuva sve veze podataka."
-    : "Aktivacija ponovo omogućava korišćenje ove organizacione jedinice.";
+    ? t("shared.errors.deleteDataLost")
+    : t("shared.errors.deleteDataLost");
 
   return (
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
           icon={<Grid size={18} />}
-          title="Departmani i katedre"
-          subtitle="Hijerarhija organizacionih jedinica"
+          title={t("departments.title")}
+          subtitle={t("departments.subtitle")}
         />
 
         <InfoBanner text="Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka." />
 
         <section>
-          <SectionHeader num="00" title="ODABIR KONTEKSTA" />
+          <SectionHeader num="00" title={t("departments.sectionContext")} />
           <div className="border border-border bg-ink-200 px-4 py-3 flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3">
-              <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">Univerzitet</label>
+              <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("departments.universityLabel")}</label>
               <select
                 className="px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
                 style={{ minWidth: 220 }}
@@ -123,7 +125,7 @@ export default function AdminDepartmentsPage() {
             </div>
             {selectedUnivId && (
               <div className="flex items-center gap-3">
-                <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">Fakultet</label>
+                <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("departments.facultyLabel")}</label>
                 {loadingFac ? (
                   <Skeleton className="h-9 w-48" />
                 ) : (
@@ -146,15 +148,15 @@ export default function AdminDepartmentsPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <SectionHeader num="01" title="DEPARTMANI" />
+                <SectionHeader num="01" title={t("departments.sectionDepts")} />
                 {!showDeptForm && !editTarget && (
-                  <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => setShowDeptForm(true)}>Novi departman</Button>
+                  <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => setShowDeptForm(true)}>{t("departments.newDept")}</Button>
                 )}
               </div>
 
               {showDeptForm && (
                 <NameForm
-                  title="NOVI DEPARTMAN"
+                  title={t("departments.formNewDept")}
                   form={deptForm} onChange={setDeptForm}
                   onSave={() => createDeptMutation.mutate()}
                   onCancel={() => setShowDeptForm(false)}
@@ -164,7 +166,7 @@ export default function AdminDepartmentsPage() {
 
               {editTarget?.kind === "dept" && (
                 <NameForm
-                  title={`IZMENA — ${editTarget.item.name}`}
+                  title={t("departments.formEditDept", { name: editTarget.item.name })}
                   form={editForm} onChange={setEditForm}
                   onSave={() => updateDeptMutation.mutate(editTarget.item.id)}
                   onCancel={() => setEditTarget(null)}
@@ -176,7 +178,7 @@ export default function AdminDepartmentsPage() {
               {loadingDept ? (
                 <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
               ) : departments.length === 0 ? (
-                <div className="border border-border px-4 py-8 text-center text-txt-4 text-sm font-mono bg-ink-200">Nema departmana</div>
+                <div className="border border-border px-4 py-8 text-center text-txt-4 text-sm font-mono bg-ink-200">{t("departments.emptyDepts")}</div>
               ) : (
                 <div className="space-y-2">
                   {departments.map((d) => (
@@ -194,15 +196,15 @@ export default function AdminDepartmentsPage() {
 
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <SectionHeader num="02" title={selectedDeptId ? "KATEDRE" : "ODABERITE DEPARTMAN"} />
+                <SectionHeader num="02" title={selectedDeptId ? t("departments.sectionChairs") : t("departments.sectionSelectDept")} />
                 {selectedDeptId && !showChairForm && !editTarget && (
-                  <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => setShowChairForm(true)}>Nova katedra</Button>
+                  <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => setShowChairForm(true)}>{t("departments.newChair")}</Button>
                 )}
               </div>
 
               {selectedDeptId && showChairForm && (
                 <NameForm
-                  title="NOVA KATEDRA"
+                  title={t("departments.formNewChair")}
                   form={chairForm} onChange={setChairForm}
                   onSave={() => createChairMutation.mutate()}
                   onCancel={() => setShowChairForm(false)}
@@ -213,7 +215,7 @@ export default function AdminDepartmentsPage() {
 
               {editTarget?.kind === "chair" && (
                 <NameForm
-                  title={`IZMENA — ${editTarget.item.name}`}
+                  title={t("departments.formEditChair", { name: editTarget.item.name })}
                   form={editForm} onChange={setEditForm}
                   onSave={() => updateChairMutation.mutate(editTarget.item.id)}
                   onCancel={() => setEditTarget(null)}
@@ -222,11 +224,11 @@ export default function AdminDepartmentsPage() {
               )}
 
               {!selectedDeptId ? (
-                <div className="border border-border bg-ink-200 px-4 py-10 text-center text-txt-4 text-sm font-mono">Kliknite na departman za prikaz katedri</div>
+                <div className="border border-border bg-ink-200 px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairs")}</div>
               ) : loadingChairs ? (
                 <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
               ) : chairs.length === 0 ? (
-                <div className="border border-border bg-ink-200 px-4 py-8 text-center text-txt-4 text-sm font-mono">Nema katedri</div>
+                <div className="border border-border bg-ink-200 px-4 py-8 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairsNone")}</div>
               ) : (
                 <div className="space-y-2">
                   {chairs.map((ch) => (
@@ -245,7 +247,7 @@ export default function AdminDepartmentsPage() {
 
       {archiveTarget && (
         <ConfirmDialog
-          title={`${archiveLabel} "${archiveTarget.item.name}"?`}
+          title={archiveTarget.item.isActive ? t("departments.confirm.archiveTitle", { name: archiveTarget.item.name }) : t("departments.confirm.restoreTitle", { name: archiveTarget.item.name })}
           description={archiveDesc}
           confirmLabel={archiveLabel}
           danger={archiveTarget.item.isActive}

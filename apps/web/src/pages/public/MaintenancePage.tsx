@@ -1,11 +1,12 @@
 // Full-screen maintenance mode page shown to non-activating users.
 import { useEffect, useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useMaintenance } from "../../features/dashboard/hooks/useMaintenance";
 import { LogoMark } from "../../shared/components/icons";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-function Countdown({ expiresAt }: { expiresAt: number }) {
+function Countdown({ expiresAt, minLabel, secLabel }: { expiresAt: number; minLabel: string; secLabel: string }) {
   const [remaining, setRemaining] = useState(0);
   const expiresAtRef = useRef(expiresAt);
 
@@ -29,18 +30,19 @@ function Countdown({ expiresAt }: { expiresAt: number }) {
     <div className="flex items-center justify-center gap-2 mt-2">
       <div className="bg-white/10 rounded-xl px-4 py-2 text-center">
         <span className="text-2xl font-bold font-mono text-white">{pad(m)}</span>
-        <p className="text-[10px] text-white/60 mt-0.5">min</p>
+        <p className="text-[10px] text-white/60 mt-0.5">{minLabel}</p>
       </div>
       <span className="text-xl text-white/50 font-bold mb-4">:</span>
       <div className="bg-white/10 rounded-xl px-4 py-2 text-center">
         <span className="text-2xl font-bold font-mono text-white">{pad(s)}</span>
-        <p className="text-[10px] text-white/60 mt-0.5">sek</p>
+        <p className="text-[10px] text-white/60 mt-0.5">{secLabel}</p>
       </div>
     </div>
   );
 }
 
 export default function MaintenancePage() {
+  const { t } = useTranslation("misc");
   const { expiresAt } = useMaintenance();
 
   useEffect(() => {
@@ -72,18 +74,18 @@ export default function MaintenancePage() {
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold text-white leading-tight">Nadogradnja Tapiz sistema</h1>
+          <h1 className="text-2xl font-bold text-white leading-tight">{t("maintenance.title")}</h1>
           <p className="text-white/70 text-sm mt-2 leading-relaxed text-justify">
-            Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje, povremeno se dogodi da je obim nadogradnje značajan pa je potrebno ponovo pokrenuti mikroservise.
+            {t("maintenance.description")}
             <br/><br/>
-            Bez brige, bićete automatski preusmereni čim nadogradnja bude gotova.
+            {t("maintenance.redirect")}
           </p>
         </div>
 
         {expiresAt && (
           <div>
-            <p className="text-xs text-white/50 mb-1">Procenjeno preostalo vreme</p>
-            <Countdown expiresAt={expiresAt} />
+            <p className="text-xs text-white/50 mb-1">{t("maintenance.estimatedTime")}</p>
+            <Countdown expiresAt={expiresAt} minLabel={t("maintenance.min")} secLabel={t("maintenance.sec")} />
           </div>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -17,6 +18,7 @@ interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
 
 export default function AdminFacultyManagersPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [showCreate, setShowCreate] = useState(false);
   const [editTarget, setEditTarget] = useState<FacultyManager | null>(null);
@@ -113,8 +115,8 @@ export default function AdminFacultyManagersPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<CheckSquare size={18} />}
-          title="Odgovorna lica fakulteta"
-          subtitle={`Upravljanje pristupom po fakultetima · ${managers.length} odgovornih lica`}
+          title={t("facultyManagers.title")}
+          subtitle={t("facultyManagers.subtitle", { count: managers.length })}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
               {showCreate ? "Zatvori" : "Novi menadžer"}
@@ -145,7 +147,7 @@ export default function AdminFacultyManagersPage() {
         <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
 
         <section>
-          <SectionHeader num="01" title="LISTA MENADŽERA" />
+          <SectionHeader num="01" title={t("facultyManagers.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
@@ -157,7 +159,7 @@ export default function AdminFacultyManagersPage() {
               </thead>
               <tbody>
                 {isLoading ? <ManagerSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema menadžera</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("facultyManagers.empty")}</td></tr>
                 ) : filtered.map((m) => (
                   <ManagerTableRow
                     key={m.id} m={m}
@@ -182,7 +184,7 @@ export default function AdminFacultyManagersPage() {
 
       {confirmToggle && (
         <ConfirmDialog
-          title={confirmToggle.isActive ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
+          title={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("facultyManagers.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
           description={confirmToggle.isActive ? "Menadžer neće moći da se prijavi na sistem." : "Menadžer će ponovo moći da se prijavi na sistem."}
           confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
           danger={confirmToggle.isActive ?? false}
@@ -195,7 +197,7 @@ export default function AdminFacultyManagersPage() {
 
       {deleteTarget && (
         <ConfirmDialog
-          title={`Obrisati "${deleteTarget.firstName} ${deleteTarget.lastName}"?`}
+          title={t("facultyManagers.confirm.deleteTitle", { firstName: deleteTarget.firstName, lastName: deleteTarget.lastName })}
           description="Nalog menadžera će biti trajno obrisan. Ova akcija je nepovratna."
           confirmLabel="Obriši" danger
           icon={<Trash size={16} />}

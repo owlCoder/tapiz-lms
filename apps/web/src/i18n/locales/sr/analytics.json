@@ -194,5 +194,11 @@
     "remaining": "Još {{count}} dozvoljeno",
     "allOkType": "Niko nije na ivici praga za \"{{type}}\".",
     "allOkAll": "Svi studenti su na pozitivnom putu — niko nije na ivici praga."
+  },
+  "performer": {
+    "topStudents": "Najprisutniji studenti",
+    "bottomStudents": "Često odsutni studenti",
+    "noStudentsNorm": "Nema studenata koji ispunjavaju normu (={{threshold}} izost.)",
+    "allPresentNorm": "Svi studenti ispunjavaju normu (={{threshold}} izost.)"
   }
 }

@@ -50,6 +50,10 @@
     "assistants": {
       "headline": "Upravljajte predmetima bez frke.",
       "description": "QR evidencija, bodovne tabele i analitika — sve na jednom mestu. Setup traje manje od minute.",
+      "qr": { "label": "QR PRISUSTVO", "title": "Skeniranje za 2 sekunde", "body": "Rolling QR kod koji se osvežava svakih 30s." },
+      "scores": { "label": "BODOVNE TABELE", "title": "Direktan unos, auto-sabiranje", "body": "Automatski zbir, prag prolaznosti i CSV/PDF export." },
+      "analytics": { "label": "ANALITIKA", "title": "Trendovi u realnom vremenu", "body": "Pregled po predmetu, grupi i studentu." },
+      "calendar": { "label": "KALENDAR", "title": "Pregled termina", "body": "Planirajte termine — studenti uvek znaju sledeći." },
       "status": {
         "active": "AKTIVAN",
         "attendance": "PRISUSTVO · REALNO VREME",
@@ -61,11 +65,19 @@
     "students": {
       "headline": "Pratite sopstveni napredak.",
       "description": "Sve evidencije i rezultati uvek dostupni, uvek tačni — s bilo kog uređaja bez instalacije.",
-      "progress": "Tvoj napredak · Semestar 2"
+      "progress": "Tvoj napredak · Semestar 2",
+      "qr": { "label": "QR PRISUSTVO", "title": "Prisustvo za 2 sekunde", "body": "Otvorite Tapiz, usmerite kameru — potvrđeno odmah." },
+      "results": { "label": "BODOVNE TABELE", "title": "Bodovi i prisustvo uživo", "body": "Vidite rezultate čim se unesu." },
+      "calendar": { "label": "KALENDAR", "title": "Raspored termina", "body": "Svi nadolazeći termini na jednom mestu." },
+      "notif": { "label": "OBAVEŠTENJA", "title": "Obaveštenja o terminima", "body": "Upozorenja o novim terminima i bodovima." }
     },
     "security": {
       "headline": "Sigurnost na prvom mestu.",
       "description": "Tapiz je dizajniran sa bezbednošću u osnovi — od autentikacije do zaštite podataka studenata.",
+      "twofa": { "label": "2FA", "title": "Dvofaktorska autentikacija", "body": "TOTP putem Google Authenticator-a." },
+      "qr": { "label": "ROLLING QR", "title": "QR koji se ne može zloupotrebiti", "body": "Osvežava se svakih 30s, vezan za studenta i termin." },
+      "audit": { "label": "AUDIT LOG", "title": "Transparentnost akcija", "body": "Ko, kada i šta je promenio — uvek vidljivo." },
+      "privacy": { "label": "PRIVATNOST", "title": "Uloge i dozvole", "body": "Stroga separacija — asistenti vide samo svoje studente." },
       "twoFactor": "Dvofaktorska zaštita",
       "active": "AKTIVNA",
       "activeSessions": "AKTIVNE SESIJE",

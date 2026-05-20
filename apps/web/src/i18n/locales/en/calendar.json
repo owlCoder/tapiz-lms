@@ -5,6 +5,17 @@
     "info": "Overview of all sessions arranged by date and subject.",
     "empty": "No sessions created"
   },
+  "student": {
+    "title": "Attendance calendar",
+    "subtitle": "View sessions and your attendance by month",
+    "selectSubject": "Select a subject to view the calendar",
+    "noAttendance": "No recorded attendance for this subject."
+  },
+  "absences": {
+    "title": "Absences",
+    "subtitle": "Students who missed attendance via QR scanning or held sessions",
+    "selectSubject": "Select a subject to view QR absences."
+  },
   "shared": {
     "today": "Today",
     "loading": "Loading...",

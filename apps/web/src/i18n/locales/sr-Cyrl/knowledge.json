@@ -115,5 +115,29 @@
     "uploadRange": "Упload: {{from}} — {{to}}",
     "open": "Отвори",
     "edit": "Измени"
+  },
+  "attempt": {
+    "loading": "Учитавање квиза...",
+    "errorTitle": "Грешка",
+    "attemptsExceeded": "Искоришћени су сви покушаји",
+    "back": "Назад",
+    "close": "Затвори",
+    "quizResult": "Резултат квиза",
+    "scoreDesc": "Освојили сте {{score}} од {{max}} бодова",
+    "reviewTitle": "Преглед одговора",
+    "answered": "{{answered}} / {{total}} одговорено",
+    "submit": "Предај",
+    "submitTitle": "Предати квиз?",
+    "submitDesc": "Одговорили сте на {{answered}} од {{total}} питања. Ова акција се не може поништити.",
+    "previous": "Претходно",
+    "next": "Следеће",
+    "questionOf": "Питање {{current}} од {{total}} · {{points}} {{label}}",
+    "pointSingular": "бод",
+    "pointPlural": "бода",
+    "hintSingle": "Изаберите један тачан одговор",
+    "hintTrueFalse": "Тачно или нетачно",
+    "hintMultiple": "Изаберите све тачне одговоре",
+    "errorStart": "Грешка при покретању квиза",
+    "errorSubmit": "Грешка при предаји"
   }
 }

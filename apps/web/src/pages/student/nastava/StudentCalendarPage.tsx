@@ -1,5 +1,6 @@
 // pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
@@ -11,6 +12,7 @@ import type { MyAttendance } from "../../../shared/models/Attendance";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 
 export default function StudentCalendarPage() {
+  const { t } = useTranslation("calendar");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
 
@@ -29,8 +31,8 @@ export default function StudentCalendarPage() {
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
-          title="Kalendar prisustva"
-          subtitle="Pregled termina i vašeg prisustva po mesecu"
+          title={t("student.title")}
+          subtitle={t("student.subtitle")}
           action={
             <SubjectSelector
               value={subjectId}
@@ -40,12 +42,12 @@ export default function StudentCalendarPage() {
           }
         />
 
-        {!subjectId && <EmptyState message="Odaberite predmet da vidite kalendar" />}
+        {!subjectId && <EmptyState message={t("student.selectSubject")} />}
 
         {subjectId && isLoading && <SkeletonTable rows={6} cols={7} />}
 
         {subjectId && !isLoading && attendances.length === 0 && (
-          <EmptyState message="Nema evidentiranih prisustva za ovaj predmet." />
+          <EmptyState message={t("student.noAttendance")} />
         )}
 
         {subjectId && !isLoading && attendances.length > 0 && (

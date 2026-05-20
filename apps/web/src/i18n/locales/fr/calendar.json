@@ -5,6 +5,17 @@
     "info": "Aperçu de toutes les séances organisées par date et par matière.",
     "empty": "Aucune séance créée"
   },
+  "student": {
+    "title": "Calendrier de présence",
+    "subtitle": "Vue des séances et de votre présence par mois",
+    "selectSubject": "Sélectionnez une matière pour voir le calendrier",
+    "noAttendance": "Aucune présence enregistrée pour cette matière."
+  },
+  "absences": {
+    "title": "Absences",
+    "subtitle": "Étudiants ayant manqué la présence via scan QR ou séance tenue",
+    "selectSubject": "Sélectionnez une matière pour voir les absences QR."
+  },
   "shared": {
     "today": "Aujourd'hui",
     "loading": "Chargement...",

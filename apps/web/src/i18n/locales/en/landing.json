@@ -50,6 +50,10 @@
     "assistants": {
       "headline": "Manage courses without the hassle.",
       "description": "QR attendance, score sheets and analytics — all in one place. Setup takes less than a minute.",
+      "qr": { "label": "QR ATTENDANCE", "title": "Scanning in 2 seconds", "body": "Rolling QR code that refreshes every 30s." },
+      "scores": { "label": "SCORE SHEETS", "title": "Direct entry, auto-scoring", "body": "Auto sum, threshold and CSV/PDF export." },
+      "analytics": { "label": "ANALYTICS", "title": "Real-time trends", "body": "Dashboard per subject, group and student." },
+      "calendar": { "label": "CALENDAR", "title": "Session overview", "body": "Plan sessions, students always know the next one." },
       "status": {
         "active": "ACTIVE",
         "attendance": "ATTENDANCE · REAL TIME",
@@ -61,11 +65,19 @@
     "students": {
       "headline": "Track your own progress.",
       "description": "All records and results always available, always accurate — from any device without installation.",
-      "progress": "Your progress · Semester 2"
+      "progress": "Your progress · Semester 2",
+      "qr": { "label": "QR ATTENDANCE", "title": "Attendance in 2 seconds", "body": "Open Tapiz, point camera — confirmed instantly." },
+      "results": { "label": "SCORE SHEETS", "title": "Scores and attendance live", "body": "See results as soon as entered." },
+      "calendar": { "label": "CALENDAR", "title": "Session schedule", "body": "All upcoming sessions in one place." },
+      "notif": { "label": "NOTIFICATIONS", "title": "Session notifications", "body": "Alerts about new sessions and scores." }
     },
     "security": {
       "headline": "Security first.",
       "description": "Tapiz is designed with security at its core — from authentication to student data protection.",
+      "twofa": { "label": "2FA", "title": "Two-factor authentication", "body": "TOTP via Google Authenticator." },
+      "qr": { "label": "ROLLING QR", "title": "QR that can't be misused", "body": "30s refresh, bound to student and session." },
+      "audit": { "label": "AUDIT LOG", "title": "Action transparency", "body": "Who, when and what changed — always visible." },
+      "privacy": { "label": "PRIVACY", "title": "Roles and permissions", "body": "Strict separation — assistants see only their students." },
       "twoFactor": "Two-factor protection",
       "active": "ACTIVE",
       "activeSessions": "ACTIVE SESSIONS",

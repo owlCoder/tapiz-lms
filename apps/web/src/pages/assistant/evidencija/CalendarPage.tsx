@@ -1,5 +1,6 @@
 // pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SessionCalendar } from "../../../features/calendar/components/SessionCalendar";
@@ -10,6 +11,7 @@ import { subjectService } from "../../../features/subjects/services/subjectServi
 import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
 
 export default function CalendarPage() {
+  const { t } = useTranslation("calendar");
   const { data: sessions = [], isLoading } = useQuery({
     queryKey: ["calendar-sessions"],
     queryFn: async () => {
@@ -31,15 +33,15 @@ export default function CalendarPage() {
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
-          title="Kalendar termina"
-          subtitle="Pregled svih termina po predmetima"
+          title={t("page.title")}
+          subtitle={t("page.subtitle")}
         />
 
         {!isLoading && (
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
             <p>
-              Pregled svih termina rasporedenih po datumu i predmetu. Kliknite na termin da biste videli detalje — tip, broj i predmet.
+              {t("page.info")}
             </p>
           </div>
         )}
@@ -49,7 +51,7 @@ export default function CalendarPage() {
         )}
 
         {!isLoading && sessions.length === 0 && (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema kreiranih termina" />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("page.empty")} />
         )}
 
         {!isLoading && sessions.length > 0 && (

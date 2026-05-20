@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -15,6 +16,7 @@ import { FacultySkeletonRows } from "../../features/admin/components/faculties/F
 interface University { id: number; name: string; shortName: string; }
 
 export default function AdminFacultiesPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [selectedUnivId, setSelectedUnivId] = useState<number | null>(null);
   const [showCreate, setShowCreate] = useState(false);
@@ -67,8 +69,8 @@ export default function AdminFacultiesPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Clipboard size={18} />}
-          title="Fakulteti"
-          subtitle={selectedUnivId ? `${faculties.length} fakulteta · ${selectedUniv?.name ?? ""}` : "Odaberi univerzitet za prikaz fakulteta"}
+          title={t("faculties.title")}
+          subtitle={selectedUnivId ? t("faculties.subtitleSelected", { count: faculties.length, name: selectedUniv?.name ?? "" }) : t("faculties.subtitleEmpty")}
           action={
             selectedUnivId && (
               <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setActiveRow(null); }}>
@@ -81,9 +83,9 @@ export default function AdminFacultiesPage() {
         <InfoBanner text="Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci." />
 
         <section>
-          <SectionHeader num="00" title="ODABIR UNIVERZITETA" />
+          <SectionHeader num="00" title={t("faculties.sectionUniversity")} />
           <div className="border border-border bg-ink-200 px-4 py-3 flex items-center gap-4">
-            <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">Univerzitet</label>
+            <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("faculties.universityLabel")}</label>
             <select
               className="flex-1 max-w-xs px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
               value={selectedUnivId ?? ""}
@@ -107,7 +109,7 @@ export default function AdminFacultiesPage() {
 
         {selectedUnivId && (
           <section>
-            <SectionHeader num="01" title="LISTA FAKULTETA" />
+            <SectionHeader num="01" title={t("faculties.section")} />
             <div className="border border-border">
               <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
                 <thead className="hidden md:table-header-group">
@@ -119,7 +121,7 @@ export default function AdminFacultiesPage() {
                 </thead>
                 <tbody>
                   {isLoading ? <FacultySkeletonRows cols={5} /> : faculties.length === 0 ? (
-                    <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema fakulteta</td></tr>
+                    <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("faculties.empty")}</td></tr>
                   ) : faculties.map((f) => (
                     <FacultyRow
                       key={f.id} f={f} activeRow={activeRow}
@@ -142,8 +144,8 @@ export default function AdminFacultiesPage() {
 
       {deleteTarget && (
         <ConfirmDialog
-          title={`Obrisati "${deleteTarget.name}"?`}
-          description="Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni."
+          title={t("faculties.confirm.deleteTitle", { name: deleteTarget.name })}
+          description={t("faculties.confirm.deleteDesc")}
           confirmLabel="Obriši" danger
           icon={<Trash size={16} />}
           loading={deleteMutation.isPending}

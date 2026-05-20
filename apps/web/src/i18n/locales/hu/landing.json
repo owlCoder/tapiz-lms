@@ -50,6 +50,10 @@
     "assistants": {
       "headline": "Kezelje kurzusait macera nélkül.",
       "description": "QR jelenlét, pontozólapok és analitika — mind egy helyen. A beállítás kevesebb mint egy percet vesz igénybe.",
+      "qr": { "label": "QR JELENLÉT", "title": "Szkennelés 2 másodperc alatt", "body": "Forgó QR-kód, amely 30 másodpercenként frissül." },
+      "scores": { "label": "PONTOZÓLAPOK", "title": "Közvetlen bevitel, automatikus összesítés", "body": "Automatikus összeg, küszöb és CSV/PDF export." },
+      "analytics": { "label": "ANALITIKA", "title": "Valós idejű trendek", "body": "Irányítópult tantárgy, csoport és hallgató szerint." },
+      "calendar": { "label": "NAPTÁR", "title": "Foglalkozás áttekintése", "body": "Tervezze az órákat — a hallgatók mindig tudják a következőt." },
       "status": {
         "active": "AKTÍV",
         "attendance": "JELENLÉT · VALÓS IDŐBEN",
@@ -61,11 +65,19 @@
     "students": {
       "headline": "Kövesse nyomon saját előrehaladását.",
       "description": "Minden nyilvántartás és eredmény mindig elérhető, mindig pontos — bármilyen eszközről, telepítés nélkül.",
-      "progress": "Az Ön előrehaladása · 2. félév"
+      "progress": "Az Ön előrehaladása · 2. félév",
+      "qr": { "label": "QR JELENLÉT", "title": "Jelenlét 2 másodperc alatt", "body": "Nyissa meg a Tapiz-t, irányítsa a kamerát — azonnal megerősítve." },
+      "results": { "label": "PONTOZÓLAPOK", "title": "Pontszámok és jelenlét élőben", "body": "Eredmények megtekintése bevitel után azonnal." },
+      "calendar": { "label": "NAPTÁR", "title": "Foglalkozásbeosztás", "body": "Minden közelgő foglalkozás egy helyen." },
+      "notif": { "label": "ÉRTESÍTÉSEK", "title": "Foglalkozásértesítések", "body": "Figyelmeztetések új foglalkozásokról és pontszámokról." }
     },
     "security": {
       "headline": "Első a biztonság.",
       "description": "A Tapiz a biztonság középpontba állításával készült — a hitelesítéstől a hallgatói adatok védelméig.",
+      "twofa": { "label": "2FA", "title": "Kétfaktoros hitelesítés", "body": "TOTP Google Authenticatoron keresztül." },
+      "qr": { "label": "ROLLING QR", "title": "Visszaélhetetlen QR", "body": "30 mp-es frissítés, hallgatóhoz és foglalkozáshoz kötve." },
+      "audit": { "label": "AUDITNAPLÓ", "title": "Műveletek átláthatósága", "body": "Ki, mikor és mit változtatott — mindig látható." },
+      "privacy": { "label": "ADATVÉDELEM", "title": "Szerepek és engedélyek", "body": "Szigorú szétválasztás — az oktatók csak saját hallgatóikat látják." },
       "twoFactor": "Kétfaktoros védelem",
       "active": "AKTÍV",
       "activeSessions": "AKTÍV MUNKAMENETEK",

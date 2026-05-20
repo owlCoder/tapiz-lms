@@ -90,5 +90,72 @@
       "newFaculty": "NOUVELLE FACULTÉ",
       "newManager": "NOUVEAU RESPONSABLE DE FACULTÉ"
     }
+  },
+  "assistants": {
+    "title": "Assistants",
+    "subtitle": "Lien institutionnel et activation · {{count}} membre(s) du personnel enseignant",
+    "section": "LISTE DES ASSISTANTS",
+    "empty": "Aucun assistant",
+    "confirm": {
+      "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
+      "activateTitle": "Activer {{firstName}} {{lastName}} ?"
+    }
+  },
+  "faculties": {
+    "title": "Facultés",
+    "subtitleSelected": "{{count}} facultés · {{name}}",
+    "subtitleEmpty": "Sélectionnez une université pour voir les facultés",
+    "sectionUniversity": "SÉLECTION DE L'UNIVERSITÉ",
+    "section": "LISTE DES FACULTÉS",
+    "universityLabel": "Université",
+    "empty": "Aucune faculté",
+    "confirm": {
+      "deleteTitle": "Supprimer \"{{name}}\" ?",
+      "deleteDesc": "Cette action est irréversible. Toutes les données associées à cette faculté seront perdues."
+    }
+  },
+  "departments": {
+    "title": "Départements et chaires",
+    "subtitle": "Hiérarchie des unités organisationnelles",
+    "sectionContext": "SÉLECTION DU CONTEXTE",
+    "sectionDepts": "DÉPARTEMENTS",
+    "sectionChairs": "CHAIRES",
+    "sectionSelectDept": "SÉLECTIONNEZ UN DÉPARTEMENT",
+    "universityLabel": "Université",
+    "facultyLabel": "Faculté",
+    "newDept": "Nouveau département",
+    "newChair": "Nouvelle chaire",
+    "formNewDept": "NOUVEAU DÉPARTEMENT",
+    "formNewChair": "NOUVELLE CHAIRE",
+    "formEditDept": "MODIFICATION — {{name}}",
+    "formEditChair": "MODIFICATION — {{name}}",
+    "emptyDepts": "Aucun département",
+    "emptyChairs": "Cliquez sur un département pour voir les chaires",
+    "emptyChairsNone": "Aucune chaire",
+    "confirm": {
+      "archiveTitle": "Archiver \"{{name}}\" ?",
+      "restoreTitle": "Restaurer \"{{name}}\" ?"
+    }
+  },
+  "students": {
+    "title": "Étudiants",
+    "subtitle": "Activation et faculté · {{count}} étudiants",
+    "section": "LISTE DES ÉTUDIANTS",
+    "empty": "Aucun étudiant",
+    "confirm": {
+      "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
+      "activateTitle": "Activer {{firstName}} {{lastName}} ?"
+    }
+  },
+  "facultyManagers": {
+    "title": "Responsables de faculté",
+    "subtitle": "Gestion des accès par faculté · {{count}} responsables",
+    "section": "LISTE DES MANAGERS",
+    "empty": "Aucun manager",
+    "confirm": {
+      "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
+      "activateTitle": "Activer {{firstName}} {{lastName}} ?",
+      "deleteTitle": "Supprimer \"{{firstName}} {{lastName}}\" ?"
+    }
   }
 }

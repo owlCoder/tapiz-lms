@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNamespace } from '../../../../i18n/useNamespace';
+import { UserCheck, Users, Shield } from "../../../../shared/components/icons";
 
 /* ─── Mockup visuals per tab ─────────────────────────────── */
 
@@ -161,39 +162,21 @@ const TAB_META = [
   {
     id: "asistent",
     accent: "#378ADD",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-        <polyline points="14,16 16,18 20,13" />
-      </svg>
-    ),
+    icon: <UserCheck size={14} />,
     mockup: <MockupAsistent />,
     featureAccents: ["#378ADD", "#BA7517", "#1D9E75", "#534AB7"],
   },
   {
     id: "student",
     accent: "#1D9E75",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="3" />
-        <circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none" />
-        <path d="M9 7h6M9 10h4" />
-      </svg>
-    ),
+    icon: <Users size={14} />,
     mockup: <MockupStudent />,
     featureAccents: ["#378ADD", "#1D9E75", "#534AB7", "#D4537E"],
   },
   {
     id: "bezbednost",
     accent: "#534AB7",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
-        <path d="M9 12l2 2 4-4" />
-      </svg>
-    ),
+    icon: <Shield size={14} />,
     mockup: <MockupBezbednost />,
     featureAccents: ["#534AB7", "#378ADD", "#1D9E75", "#D4537E"],
   },
@@ -210,10 +193,10 @@ export function Features() {
       headline: t("features.assistants.headline"),
       sub: t("features.assistants.description"),
       features: [
-        { label: t("navbar.features.qrAttendance"), title: t("features.assistants.qr.title", "Scanning in 2 seconds"), body: t("features.assistants.qr.body", "Rolling QR code that refreshes every 30s."), accent: "#378ADD" },
-        { label: t("navbar.features.scoresheets"), title: t("features.assistants.scores.title", "Direct entry, auto-scoring"), body: t("features.assistants.scores.body", "Auto sum, threshold and CSV/PDF export."), accent: "#BA7517" },
-        { label: t("navbar.features.analytics"), title: t("features.assistants.analytics.title", "Real-time trends"), body: t("features.assistants.analytics.body", "Dashboard per subject, group and student."), accent: "#1D9E75" },
-        { label: t("navbar.features.qrAttendance", "CALENDAR"), title: t("features.assistants.calendar.title", "Session overview"), body: t("features.assistants.calendar.body", "Plan sessions, students always know the next one."), accent: "#534AB7" },
+        { label: t("features.assistants.qr.label"), title: t("features.assistants.qr.title"), body: t("features.assistants.qr.body"), accent: "#378ADD" },
+        { label: t("features.assistants.scores.label"), title: t("features.assistants.scores.title"), body: t("features.assistants.scores.body"), accent: "#BA7517" },
+        { label: t("features.assistants.analytics.label"), title: t("features.assistants.analytics.title"), body: t("features.assistants.analytics.body"), accent: "#1D9E75" },
+        { label: t("features.assistants.calendar.label"), title: t("features.assistants.calendar.title"), body: t("features.assistants.calendar.body"), accent: "#534AB7" },
       ],
     },
     {
@@ -222,10 +205,10 @@ export function Features() {
       headline: t("features.students.headline"),
       sub: t("features.students.description"),
       features: [
-        { label: t("navbar.features.qrAttendance"), title: t("features.students.qr.title", "Attendance in 2 seconds"), body: t("features.students.qr.body", "Open Tapiz, point camera — confirmed instantly."), accent: "#378ADD" },
-        { label: t("navbar.features.scoresheets"), title: t("features.students.results.title", "Scores and attendance live"), body: t("features.students.results.body", "See results as soon as entered."), accent: "#1D9E75" },
-        { label: t("navbar.features.analytics", "CALENDAR"), title: t("features.students.calendar.title", "Session schedule"), body: t("features.students.calendar.body", "All upcoming sessions in one place."), accent: "#534AB7" },
-        { label: t("navbar.features.analytics", "NOTIFICATIONS"), title: t("features.students.notif.title", "Session notifications"), body: t("features.students.notif.body", "Alerts about new sessions and scores."), accent: "#D4537E" },
+        { label: t("features.students.qr.label"), title: t("features.students.qr.title"), body: t("features.students.qr.body"), accent: "#378ADD" },
+        { label: t("features.students.results.label"), title: t("features.students.results.title"), body: t("features.students.results.body"), accent: "#1D9E75" },
+        { label: t("features.students.calendar.label"), title: t("features.students.calendar.title"), body: t("features.students.calendar.body"), accent: "#534AB7" },
+        { label: t("features.students.notif.label"), title: t("features.students.notif.title"), body: t("features.students.notif.body"), accent: "#D4537E" },
       ],
     },
     {
@@ -234,10 +217,10 @@ export function Features() {
       headline: t("features.security.headline"),
       sub: t("features.security.description"),
       features: [
-        { label: "2FA", title: t("features.security.twofa.title", "Two-factor authentication"), body: t("features.security.twofa.body", "TOTP via Google Authenticator."), accent: "#534AB7" },
-        { label: "ROLLING QR", title: t("features.security.qr.title", "QR that can't be misused"), body: t("features.security.qr.body", "30s refresh, bound to student and session."), accent: "#378ADD" },
-        { label: "AUDIT LOG", title: t("features.security.audit.title", "Action transparency"), body: t("features.security.audit.body", "Who, when and what changed — always visible."), accent: "#1D9E75" },
-        { label: t("navbar.features.security", "PRIVACY"), title: t("features.security.privacy.title", "Roles and permissions"), body: t("features.security.privacy.body", "Strict separation — assistants see only their students."), accent: "#D4537E" },
+        { label: t("features.security.twofa.label"), title: t("features.security.twofa.title"), body: t("features.security.twofa.body"), accent: "#534AB7" },
+        { label: t("features.security.qr.label"), title: t("features.security.qr.title"), body: t("features.security.qr.body"), accent: "#378ADD" },
+        { label: t("features.security.audit.label"), title: t("features.security.audit.title"), body: t("features.security.audit.body"), accent: "#1D9E75" },
+        { label: t("features.security.privacy.label"), title: t("features.security.privacy.title"), body: t("features.security.privacy.body"), accent: "#D4537E" },
       ],
     },
   ];

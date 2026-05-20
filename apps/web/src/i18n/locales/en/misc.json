@@ -85,5 +85,13 @@
     },
     "empty": "Changelog unavailable.",
     "back": "Back"
+  },
+  "maintenance": {
+    "title": "Tapiz system upgrade",
+    "description": "Tapiz regularly receives security and functional upgrades. Occasionally the scope is significant and microservices need to restart.",
+    "redirect": "Don't worry, you will be automatically redirected once the upgrade is complete.",
+    "estimatedTime": "Estimated remaining time",
+    "min": "min",
+    "sec": "sec"
   }
 }

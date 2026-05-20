@@ -50,6 +50,10 @@
     "assistants": {
       "headline": "Gérez les cours sans tracas.",
       "description": "Présence QR, feuilles de notes et analytique — tout en un seul endroit. L'installation prend moins d'une minute.",
+      "qr": { "label": "QR PRÉSENCE", "title": "Scan en 2 secondes", "body": "QR dynamique rafraîchi toutes les 30s." },
+      "scores": { "label": "FEUILLES DE NOTES", "title": "Saisie directe, calcul auto", "body": "Somme automatique, seuil et export CSV/PDF." },
+      "analytics": { "label": "ANALYTIQUE", "title": "Tendances en temps réel", "body": "Tableau de bord par matière, groupe et étudiant." },
+      "calendar": { "label": "CALENDRIER", "title": "Vue des séances", "body": "Planifiez les séances — les étudiants savent toujours la prochaine." },
       "status": {
         "active": "ACTIF",
         "attendance": "PRÉSENCE · TEMPS RÉEL",
@@ -61,11 +65,19 @@
     "students": {
       "headline": "Suivez votre propre progression.",
       "description": "Tous les relevés et résultats toujours disponibles, toujours précis — depuis n'importe quel appareil sans installation.",
-      "progress": "Votre progression · Semestre 2"
+      "progress": "Votre progression · Semestre 2",
+      "qr": { "label": "QR PRÉSENCE", "title": "Présence en 2 secondes", "body": "Ouvrez Tapiz, pointez la caméra — confirmé instantanément." },
+      "results": { "label": "FEUILLES DE NOTES", "title": "Notes et présence en direct", "body": "Voir les résultats dès leur saisie." },
+      "calendar": { "label": "CALENDRIER", "title": "Calendrier des séances", "body": "Toutes les prochaines séances en un seul endroit." },
+      "notif": { "label": "NOTIFICATIONS", "title": "Notifications de séance", "body": "Alertes sur les nouvelles séances et notes." }
     },
     "security": {
       "headline": "La sécurité d'abord.",
       "description": "Tapiz est conçu avec la sécurité au cœur — de l'authentification à la protection des données des étudiants.",
+      "twofa": { "label": "2FA", "title": "Authentification à deux facteurs", "body": "TOTP via Google Authenticator." },
+      "qr": { "label": "ROLLING QR", "title": "QR non falsifiable", "body": "Rafraîchissement 30s, lié à l'étudiant et à la séance." },
+      "audit": { "label": "AUDIT LOG", "title": "Transparence des actions", "body": "Qui, quand et quoi a changé — toujours visible." },
+      "privacy": { "label": "CONFIDENTIALITÉ", "title": "Rôles et permissions", "body": "Séparation stricte — les assistants ne voient que leurs étudiants." },
       "twoFactor": "Protection à deux facteurs",
       "active": "ACTIF",
       "activeSessions": "SESSIONS ACTIVES",

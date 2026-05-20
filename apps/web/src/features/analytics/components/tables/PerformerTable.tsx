@@ -1,4 +1,5 @@
 // Ranked table of top-attending students with medal icons.
+import { useTranslation } from "react-i18next";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { pct } from "../../../../utils/math";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function PerformerTable({ stats, absenceThreshold }: Props) {
+  const { t } = useTranslation("analytics");
   if (stats.perStudent.length === 0) return null;
 
   const sorted = [...stats.perStudent].map((s) => ({
@@ -53,17 +55,17 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       <div className="card">
-        <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} Najprisutniji studenti</span></SectionTitle>
+        <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} {t("performer.topStudents")}</span></SectionTitle>
         {passing.length > 0
           ? passing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good />)
-          : <NoStudentsState message={`Nema studenata koji ispunjavaju normu (=${absenceThreshold} izost.)`} className="py-4" />
+          : <NoStudentsState message={t("performer.noStudentsNorm", { threshold: absenceThreshold })} className="py-4" />
         }
       </div>
       <div className="card">
-        <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} Cesto odsutni studenti</span></SectionTitle>
+        <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} {t("performer.bottomStudents")}</span></SectionTitle>
         {failing.length > 0
           ? failing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good={false} />)
-          : <AllPresentState message={`Svi studenti ispunjavaju normu (=${absenceThreshold} izost.)`} className="py-4" />
+          : <AllPresentState message={t("performer.allPresentNorm", { threshold: absenceThreshold })} className="py-4" />
         }
       </div>
     </div>

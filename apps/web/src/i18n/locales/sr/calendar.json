@@ -5,6 +5,17 @@
     "info": "Pregled svih termina rasporedenih po datumu i predmetu.",
     "empty": "Nema kreiranih termina"
   },
+  "student": {
+    "title": "Kalendar prisustva",
+    "subtitle": "Pregled termina i vašeg prisustva po mesecu",
+    "selectSubject": "Odaberite predmet da vidite kalendar",
+    "noAttendance": "Nema evidentiranih prisustva za ovaj predmet."
+  },
+  "absences": {
+    "title": "Izostanci",
+    "subtitle": "Studenti koji su propustili prisustvo putem QR skeniranja ili održanog termina",
+    "selectSubject": "Odaberite predmet za prikaz QR izostanaka."
+  },
   "shared": {
     "today": "Danas",
     "loading": "Učitavanje...",

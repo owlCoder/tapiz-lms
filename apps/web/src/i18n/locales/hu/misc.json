@@ -85,5 +85,13 @@
     },
     "empty": "A változásnapló nem elérhető.",
     "back": "Vissza"
+  },
+  "maintenance": {
+    "title": "Tapiz rendszerfrissítés",
+    "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",
+    "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
+    "estimatedTime": "Becsült hátralévő idő",
+    "min": "perc",
+    "sec": "mp"
   }
 }

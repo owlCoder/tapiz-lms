@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -16,6 +17,7 @@ interface Faculty { id: number; name: string; shortName: string; }
 interface PageResult { data: StudentRow[]; total: number; page: number; totalPages: number; }
 
 export default function AdminStudentsPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -79,8 +81,8 @@ export default function AdminStudentsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<UserCheck size={18} />}
-          title="Studenti"
-          subtitle={`Aktivacija i fakultet · ${data?.total ?? "—"} studenata`}
+          title={t("students.title")}
+          subtitle={t("students.subtitle", { count: data?.total ?? "—" })}
         />
 
         <InfoBanner text="Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga." />
@@ -97,7 +99,7 @@ export default function AdminStudentsPage() {
         <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Pretraga po imenu, email-u ili broju indeksa..." width={380} />
 
         <section>
-          <SectionHeader num="01" title="LISTA STUDENATA" />
+          <SectionHeader num="01" title={t("students.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
@@ -109,7 +111,7 @@ export default function AdminStudentsPage() {
               </thead>
               <tbody>
                 {isLoading ? <StudentSkeletonRows /> : students.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema studenata</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("students.empty")}</td></tr>
                 ) : students.map((s) => (
                   <StudentTableRow
                     key={s.id} s={s}
@@ -134,7 +136,7 @@ export default function AdminStudentsPage() {
 
       {confirmToggle && (
         <ConfirmDialog
-          title={confirmToggle.isActive ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
+          title={confirmToggle.isActive ? t("students.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("students.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
           description={confirmToggle.isActive ? "Student neće moći da se prijavi na sistem." : "Student će ponovo moći da se prijavi na sistem."}
           confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
           danger={confirmToggle.isActive}

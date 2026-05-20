@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "../forms/Button";
 import { X, Check, Trash } from "../../icons";
 
@@ -18,14 +19,17 @@ interface ConfirmDialogProps {
 export function ConfirmDialog({
   title,
   description,
-  confirmLabel = "Potvrdi",
-  cancelLabel = "Odustani",
+  confirmLabel,
+  cancelLabel,
   loading = false,
   onConfirm,
   onCancel,
   icon,
   danger = false,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation("common");
+  const resolvedConfirm = confirmLabel ?? t("actions.confirm");
+  const resolvedCancel = cancelLabel ?? t("actions.cancel");
   return createPortal(
     <div className="fixed inset-0 z-300 flex items-center justify-center px-4"
       style={{ background: "rgba(5,6,8,0.4)", backdropFilter: "blur(8px)" }}
@@ -68,7 +72,7 @@ export function ConfirmDialog({
           {/* Actions */}
           <div className="flex items-center justify-end gap-2">
             <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={loading}>
-              {cancelLabel}
+              {resolvedCancel}
             </Button>
             <Button
               variant={danger ? "danger" : "primary"}
@@ -77,7 +81,7 @@ export function ConfirmDialog({
               onClick={onConfirm}
               loading={loading}
             >
-              {confirmLabel}
+              {resolvedConfirm}
             </Button>
           </div>
         </div>

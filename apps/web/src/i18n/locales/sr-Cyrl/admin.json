@@ -42,7 +42,7 @@
     "searchPlaceholder": "Претрага...",
     "fields": {
       "name": "Назив",
-      "shortName": "Кратко ime",
+      "shortName": "Кратко име",
       "city": "Град (опционо)",
       "university": "Универзитет",
       "faculty": "Факултет",
@@ -51,7 +51,7 @@
       "licenseExpires": "Лиценца истиче (опционо)",
       "licenseActive": "Лиценца активна",
       "email": "Емаил",
-      "firstName": "Ime",
+      "firstName": "Име",
       "lastName": "Презиме",
       "password": "Лозинка"
     },
@@ -89,6 +89,73 @@
       "newUniversity": "НОВИ УНИВЕРЗИТЕТ",
       "newFaculty": "НОВИ ФАКУЛТЕТ",
       "newManager": "НОВИ FACULTY МЕНАЏЕР"
+    }
+  },
+  "assistants": {
+    "title": "Асистенти",
+    "subtitle": "Институционална веза и активација · {{count}} члан/ова наставног особља",
+    "section": "ЛИСТА АСИСТЕНАТА",
+    "empty": "Нема асистената",
+    "confirm": {
+      "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+      "activateTitle": "Активирати {{firstName}} {{lastName}}?"
+    }
+  },
+  "faculties": {
+    "title": "Факултети",
+    "subtitleSelected": "{{count}} факултета · {{name}}",
+    "subtitleEmpty": "Одабери универзитет за приказ факултета",
+    "sectionUniversity": "ОДАБИР УНИВЕРЗИТЕТА",
+    "section": "ЛИСТА ФАКУЛТЕТА",
+    "universityLabel": "Универзитет",
+    "empty": "Нема факултета",
+    "confirm": {
+      "deleteTitle": "Обрисати \"{{name}}\"?",
+      "deleteDesc": "Ова акција је неповратна. Сви подаци везани за овај факултет биће изгубљени."
+    }
+  },
+  "departments": {
+    "title": "Департмани и катедре",
+    "subtitle": "Хијерархија организационих јединица",
+    "sectionContext": "ОДАБИР КОНТЕКСТА",
+    "sectionDepts": "ДЕПАРТМАНИ",
+    "sectionChairs": "КАТЕДРЕ",
+    "sectionSelectDept": "ОДАБЕРИТЕ ДЕПАРТМАН",
+    "universityLabel": "Универзитет",
+    "facultyLabel": "Факултет",
+    "newDept": "Нови департман",
+    "newChair": "Нова катедра",
+    "formNewDept": "НОВИ ДЕПАРТМАН",
+    "formNewChair": "НОВА КАТЕДРА",
+    "formEditDept": "ИЗМЕНА — {{name}}",
+    "formEditChair": "ИЗМЕНА — {{name}}",
+    "emptyDepts": "Нема департмана",
+    "emptyChairs": "Кликните на департман за приказ катедри",
+    "emptyChairsNone": "Нема катедри",
+    "confirm": {
+      "archiveTitle": "Архивирати \"{{name}}\"?",
+      "restoreTitle": "Обновити \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Студенти",
+    "subtitle": "Активација и факултет · {{count}} студената",
+    "section": "ЛИСТА СТУДЕНАТА",
+    "empty": "Нема студената",
+    "confirm": {
+      "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+      "activateTitle": "Активирати {{firstName}} {{lastName}}?"
+    }
+  },
+  "facultyManagers": {
+    "title": "Одговорна лица факултета",
+    "subtitle": "Управљање приступом по факултетима · {{count}} одговорних лица",
+    "section": "ЛИСТА МЕНАЏЕРА",
+    "empty": "Нема менаџера",
+    "confirm": {
+      "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+      "activateTitle": "Активирати {{firstName}} {{lastName}}?",
+      "deleteTitle": "Обрисати \"{{firstName}} {{lastName}}\"?"
     }
   }
 }

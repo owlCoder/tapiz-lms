@@ -194,5 +194,11 @@
     "remaining": "{{count}} de plus autorisées",
     "allOkType": "Personne n'est au seuil pour \"{{type}}\".",
     "allOkAll": "Tous les étudiants sont dans la norme — personne n'est au seuil."
+  },
+  "performer": {
+    "topStudents": "Étudiants les plus présents",
+    "bottomStudents": "Étudiants fréquemment absents",
+    "noStudentsNorm": "Aucun étudiant respectant la norme (={{threshold}} abs.)",
+    "allPresentNorm": "Tous les étudiants respectent la norme (={{threshold}} abs.)"
   }
 }

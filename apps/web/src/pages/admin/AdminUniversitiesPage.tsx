@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -13,6 +14,7 @@ import { UniversityRow, type University, type ActiveRow } from "../../features/a
 import { UniversitySkeletonRows } from "../../features/admin/components/universities/UniversitySkeletonRows";
 
 export default function AdminUniversitiesPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [showCreate, setShowCreate] = useState(false);
   const [activeRow, setActiveRow] = useState<ActiveRow>(null);
@@ -63,16 +65,16 @@ export default function AdminUniversitiesPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Layers size={18} />}
-          title="Univerziteti"
-          subtitle={`${universities.length} ${universities.length === 1 ? "univerzitet" : "univerziteta"} · Upravljanje licencama i planovima`}
+          title={t("universities.title")}
+          subtitle={t("universities.subtitle", { count: universities.length, label: universities.length === 1 ? t("universities.toggleOpen").toLowerCase() : "univerziteta" })}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setActiveRow(null); }}>
-              {showCreate ? "Zatvori" : "Novi univerzitet"}
+              {showCreate ? t("universities.toggleClose") : t("universities.toggleOpen")}
             </Button>
           }
         />
 
-        <InfoBanner text="Pregled svih univerziteta sa upravljanjem podacima, planovima i licencama." />
+        <InfoBanner text={t("universities.info")} />
 
         {showCreate && (
           <UniversityCreateForm
@@ -85,19 +87,19 @@ export default function AdminUniversitiesPage() {
         )}
 
         <section>
-          <SectionHeader num="01" title="LISTA UNIVERZITETA" />
+          <SectionHeader num="01" title={t("universities.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
-                  {["NAZIV", "KRATKO", "GRAD", "PLAN", "LICENCA", "AKCIJE"].map((h) => (
+                  {[t("universities.columns.name"), t("universities.columns.short"), t("universities.columns.city"), t("universities.columns.plan"), t("universities.columns.license"), t("universities.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? <UniversitySkeletonRows /> : universities.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema univerziteta</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("universities.empty")}</td></tr>
                 ) : universities.map((u) => (
                   <UniversityRow
                     key={u.id} u={u} activeRow={activeRow}
@@ -119,9 +121,9 @@ export default function AdminUniversitiesPage() {
 
       {deleteTarget && (
         <ConfirmDialog
-          title={`Obrisati "${deleteTarget.name}"?`}
-          description="Ova akcija je nepovratna. Svi podaci vezani za ovaj univerzitet biće izgubljeni."
-          confirmLabel="Obriši" danger
+          title={t("universities.confirm.deleteTitle", { name: deleteTarget.name })}
+          description={t("universities.confirm.deleteDesc")}
+          confirmLabel={t("universities.confirm.delete")} danger
           icon={<Trash size={16} />}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}

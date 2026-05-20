@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
@@ -8,6 +9,7 @@ import { UserMinus, Info } from "../../../shared/components/icons";
 import type { Subject } from "../../../shared/models/Subject";
 
 export default function AbsencesReportPage() {
+  const { t } = useTranslation("calendar");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [subject, setSubject]     = useState<Subject | null>(null);
 
@@ -15,8 +17,8 @@ export default function AbsencesReportPage() {
     <Layout wide>
       <div className="space-y-6">
         <PageHeader
-          title="Izostanci"
-          subtitle="Studenti koji su propustili prisustvo putem QR skeniranja ili održanog termina"
+          title={t("absences.title")}
+          subtitle={t("absences.subtitle")}
           icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
           action={
             <SubjectSelector
@@ -41,7 +43,7 @@ export default function AbsencesReportPage() {
         {!subject ? (
           <EmptyState
             icon={<UserMinus size={28} />}
-            message="Odaberite predmet za prikaz QR izostanaka."
+            message={t("absences.selectSubject")}
           />
         ) : (
           <AbsencePanel subject={subject} />
