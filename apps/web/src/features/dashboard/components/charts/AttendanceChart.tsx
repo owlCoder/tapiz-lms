@@ -43,7 +43,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-              <BarChart size={28} className="text-gray-600" />
+              <BarChart size={16} />
             </div>
             <div className="min-w-0">
               <div className="font-display text-sm font-semibold text-txt-1">{t("attendanceChart.title")}</div>

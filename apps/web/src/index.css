@@ -14,7 +14,7 @@
   --color-txt-1: #f1f4f9;
   --color-txt-2: #aab3c2;
   --color-txt-3: #6b7686;
-  --color-txt-4: #444c5c;
+  --color-txt-4: #7a8496;
 
   /* Accent ramp — electric cyan replaces Prussian Navy */
   --color-primary-50:  #e8fbff;
@@ -123,7 +123,7 @@ html:not(.dark) {
   --color-txt-1: #0d1117;
   --color-txt-2: #3a4255;
   --color-txt-3: #6b7280;
-  --color-txt-4: #9ca3af;
+  --color-txt-4: #6b7280;
 
   /* Shift primary accent slightly darker for light bg readability */
   --color-primary-300: #0ea5c9;

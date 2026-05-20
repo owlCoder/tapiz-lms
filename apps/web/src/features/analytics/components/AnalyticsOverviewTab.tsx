@@ -22,8 +22,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-              <Compare size={18} className="text-primary-600" />
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <Compare size={16} />
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">{t("charts.trend.title")}</h3>
@@ -36,8 +36,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-              <Grid size={18} className="text-primary-600" />
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <Grid size={16} />
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">{t("charts.distribution.title")}</h3>
@@ -52,8 +52,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-              <History size={18} className="text-primary-600" />
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <History size={16} />
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">{t("charts.cumulative.title")}</h3>
@@ -66,8 +66,8 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-              <Alert size={18} className="text-primary-600" />
+            <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+              <Alert size={16} />
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">{t("charts.absenceSpikes.title")}</h3>
