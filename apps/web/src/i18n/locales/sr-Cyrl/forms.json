@@ -15,6 +15,73 @@
     "toastDeleted": "Форма обрисана",
     "toastDeleteError": "Грешка при брисању"
   },
+  "builder": {
+    "newTitle": "Нова форма",
+    "editTitle": "Уређивање форме",
+    "subtitle": "Додајте питања и поделите јавни линк",
+    "titleLabel": "Наслов форме *",
+    "titlePlaceholder": "нпр. Анкета о квалитету наставе",
+    "descLabel": "Опис",
+    "descPlaceholder": "Кратко објашњење сврхе форме...",
+    "optional": "опционо",
+    "openAtLabel": "Датум отварања",
+    "openAtHint": "Форма неће бити доступна пре овог тренутка.",
+    "closeAtLabel": "Датум затварања",
+    "closeAtHint": "Форма неће прихватати одговоре после овог тренутка.",
+    "addQuestion": "Додавање питања",
+    "save": "Чување форме",
+    "saving": "Чување...",
+    "cancel": "Одустани",
+    "errorTitle": "Наслов је обавезан",
+    "errorQuestion": "Свако питање мора имати текст",
+    "errorOptions": "Питање које користи опције мора имати бар једну опцију.",
+    "errorToken": "Овај јавни идентификатор је већ заузет. Изаберите други."
+  },
+  "card": {
+    "active": "Активна",
+    "inactive": "Неактивна",
+    "responses_one": "{{count}} одговор",
+    "responses_few": "{{count}} одговора",
+    "responses_other": "{{count}} одговора",
+    "from": "од",
+    "to": "до",
+    "tooltipLink": "Копирај јавни линк за дељење форме са студентима",
+    "tooltipResponses": "Прегледај све пристигле одговоре на ову форму",
+    "tooltipEdit": "Измени питања и поставке форме",
+    "tooltipActivate": "Активирај форму — дозволи слање одговора",
+    "tooltipDeactivate": "Деактивирај форму — затвори примање нових одговора",
+    "tooltipDelete": "Трајно обриши форму и све њене одговоре",
+    "btnLink": "Линк",
+    "btnResponses": "Одговори",
+    "btnEdit": "Измена",
+    "btnActivate": "Активација",
+    "btnDeactivate": "Деактивација",
+    "btnDelete": "Брисање"
+  },
+  "deleteDialog": {
+    "title": "Брисање форме",
+    "description": "Да ли сте сигурни да желите да обришете форму?",
+    "irreversible": "Ова акција је неповратна.",
+    "confirm": "Брисање",
+    "cancel": "Одустани"
+  },
+  "stats": {
+    "total": "Укупно одговора",
+    "questions": "Питања",
+    "lastResponse": "Последњи одговор"
+  },
+  "table": {
+    "date": "Датум",
+    "moreFields": "поља",
+    "details": "Детаљи",
+    "empty": "Нема пријављених одговора"
+  },
+  "modal": {
+    "responseTitle": "Одговор #{{index}}",
+    "cancel": "Откажи",
+    "save": "Сачувај",
+    "saving": "Чување..."
+  },
   "responses": {
     "subtitle": "Одговори · {{count}} уноса",
     "toastUpdated": "Одговор измењен",

@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Form } from "../models/Form";
 import { Tooltip } from "../../../shared/components/ui/Tooltip";
 import { Button } from "../../../shared/components/ui/forms/Button";
 
-function formatDt(iso: string): string {
-  return new Date(iso).toLocaleString("sr-RS", { dateStyle: "short", timeStyle: "short" });
+function formatDt(iso: string, locale: string): string {
+  return new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
 }
 
 interface FormCardProps {
@@ -18,6 +19,7 @@ interface FormCardProps {
 }
 
 export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, onDelete }: FormCardProps) {
+  const { t, i18n } = useTranslation("forms");
   const [deleting, setDeleting] = useState(false);
 
   const copyLink = (token: string) => {
@@ -52,7 +54,7 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
                 : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
               }
             >
-              {form.isActive ? "Aktivna" : "Neaktivna"}
+              {form.isActive ? t("card.active") : t("card.inactive")}
             </span>
           </div>
           {form.description && (
@@ -67,20 +69,19 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
       <div className="flex items-center gap-3 flex-wrap text-xs" style={{ color: "var(--color-txt-3)" }}>
         <span className="flex items-center gap-1" style={{ color: "var(--color-primary-300)" }}>
           <Icon.Users size={11} />
-          {form.responses ?? 0}{" "}
-          {(form.responses ?? 0) === 1 ? "odgovor" : "odgovora"}
+          {t("card.responses", { count: form.responses ?? 0 })}
         </span>
-        <span>{new Date(form.createdAt).toLocaleDateString("sr-RS")}</span>
+        <span>{new Date(form.createdAt).toLocaleDateString(i18n.language)}</span>
         {form.openAt && (
           <span className="flex items-center gap-1" style={{ color: "var(--color-good)" }}>
             <Icon.Calendar size={11} />
-            od {formatDt(form.openAt)}
+            {t("card.from")} {formatDt(form.openAt, i18n.language)}
           </span>
         )}
         {form.closeAt && (
           <span className="flex items-center gap-1" style={{ color: "var(--color-warn)" }}>
             <Icon.Calendar size={11} />
-            do {formatDt(form.closeAt)}
+            {t("card.to")} {formatDt(form.closeAt, i18n.language)}
           </span>
         )}
       </div>
@@ -90,35 +91,35 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
         className="flex items-center gap-1.5 flex-wrap pt-3"
         style={{ borderTop: "1px solid var(--color-border)" }}
       >
-        <Tooltip text="Kopiraj javni link za deljenje forme sa studentima">
+        <Tooltip text={t("card.tooltipLink")}>
           <Button variant="muted-primary" size="xs" icon={<Icon.Copy size={12} />} onClick={() => copyLink(form.publicToken)}>
-            Link
+            {t("card.btnLink")}
           </Button>
         </Tooltip>
-        <Tooltip text="Pregledaj sve pristigle odgovore na ovu formu">
+        <Tooltip text={t("card.tooltipResponses")}>
           <Button variant="secondary" size="xs" icon={<Icon.Table size={12} />} onClick={onResponses}>
-            Odgovori
+            {t("card.btnResponses")}
           </Button>
         </Tooltip>
-        <Tooltip text="Izmeni pitanja i postavke forme">
+        <Tooltip text={t("card.tooltipEdit")}>
           <Button variant="secondary" size="xs" icon={<Icon.Edit size={12} />} onClick={onEdit}>
-            Izmena
+            {t("card.btnEdit")}
           </Button>
         </Tooltip>
-        <Tooltip text={form.isActive ? "Deaktiviraj formu — zatvori primanje novih odgovora" : "Aktiviraj formu — dozvoli slanje odgovora"}>
+        <Tooltip text={form.isActive ? t("card.tooltipDeactivate") : t("card.tooltipActivate")}>
           <Button
             variant={form.isActive ? "outline-secondary" : "success"}
             size="xs"
             icon={form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
             onClick={onToggleActive}
           >
-            {form.isActive ? "Deaktivacija" : "Aktivacija"}
+            {form.isActive ? t("card.btnDeactivate") : t("card.btnActivate")}
           </Button>
         </Tooltip>
         {isOwner && (
-          <Tooltip text="Trajno obriši formu i sve njene odgovore">
+          <Tooltip text={t("card.tooltipDelete")}>
             <Button variant="danger" size="xs" icon={<Icon.Trash size={12} />} onClick={handleDelete} loading={deleting}>
-              Brisanje
+              {t("card.btnDelete")}
             </Button>
           </Tooltip>
         )}

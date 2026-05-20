@@ -15,6 +15,72 @@
     "toastDeleted": "Form deleted",
     "toastDeleteError": "Error deleting"
   },
+  "builder": {
+    "newTitle": "New form",
+    "editTitle": "Edit form",
+    "subtitle": "Add questions and share the public link",
+    "titleLabel": "Form title *",
+    "titlePlaceholder": "e.g. Teaching quality survey",
+    "descLabel": "Description",
+    "descPlaceholder": "Brief explanation of the form's purpose...",
+    "optional": "optional",
+    "openAtLabel": "Opening date",
+    "openAtHint": "The form will not be available before this time.",
+    "closeAtLabel": "Closing date",
+    "closeAtHint": "The form will not accept responses after this time.",
+    "addQuestion": "Add question",
+    "save": "Save form",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "errorTitle": "Title is required",
+    "errorQuestion": "Every question must have text",
+    "errorOptions": "A question using options must have at least one option.",
+    "errorToken": "This public identifier is already taken. Please choose another."
+  },
+  "card": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "responses_one": "{{count}} response",
+    "responses_other": "{{count}} responses",
+    "from": "from",
+    "to": "to",
+    "tooltipLink": "Copy public link to share the form with students",
+    "tooltipResponses": "View all submitted responses for this form",
+    "tooltipEdit": "Edit questions and form settings",
+    "tooltipActivate": "Activate form — allow response submissions",
+    "tooltipDeactivate": "Deactivate form — stop accepting new responses",
+    "tooltipDelete": "Permanently delete the form and all its responses",
+    "btnLink": "Link",
+    "btnResponses": "Responses",
+    "btnEdit": "Edit",
+    "btnActivate": "Activate",
+    "btnDeactivate": "Deactivate",
+    "btnDelete": "Delete"
+  },
+  "deleteDialog": {
+    "title": "Delete form",
+    "description": "Are you sure you want to delete this form?",
+    "irreversible": "This action is irreversible.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "stats": {
+    "total": "Total responses",
+    "questions": "Questions",
+    "lastResponse": "Last response"
+  },
+  "table": {
+    "date": "Date",
+    "moreFields": "fields",
+    "details": "Details",
+    "empty": "No responses submitted"
+  },
+  "modal": {
+    "responseTitle": "Response #{{index}}",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving..."
+  },
   "responses": {
     "subtitle": "Responses · {{count}} entries",
     "toastUpdated": "Response updated",

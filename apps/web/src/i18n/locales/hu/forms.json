@@ -41,6 +41,72 @@
     "toastDeleted": "Űrlap törölve",
     "toastDeleteError": "Hiba törléskor"
   },
+  "builder": {
+    "newTitle": "Új űrlap",
+    "editTitle": "Űrlap szerkesztése",
+    "subtitle": "Adjon hozzá kérdéseket és ossza meg a nyilvános linket",
+    "titleLabel": "Űrlap címe *",
+    "titlePlaceholder": "pl. Oktatási minőségről szóló felmérés",
+    "descLabel": "Leírás",
+    "descPlaceholder": "Az űrlap céljának rövid magyarázata...",
+    "optional": "opcionális",
+    "openAtLabel": "Megnyitás dátuma",
+    "openAtHint": "Az űrlap ezen időpont előtt nem lesz elérhető.",
+    "closeAtLabel": "Zárás dátuma",
+    "closeAtHint": "Az űrlap ezen időpont után nem fogad el válaszokat.",
+    "addQuestion": "Kérdés hozzáadása",
+    "save": "Űrlap mentése",
+    "saving": "Mentés...",
+    "cancel": "Mégse",
+    "errorTitle": "A cím megadása kötelező",
+    "errorQuestion": "Minden kérdésnek kell szöveg",
+    "errorOptions": "Az opciókat használó kérdésnek legalább egy opcióval kell rendelkeznie.",
+    "errorToken": "Ez a nyilvános azonosító már foglalt. Kérjük válasszon másikat."
+  },
+  "card": {
+    "active": "Aktív",
+    "inactive": "Inaktív",
+    "responses_one": "{{count}} válasz",
+    "responses_other": "{{count}} válasz",
+    "from": "tól",
+    "to": "ig",
+    "tooltipLink": "Nyilvános link másolása az űrlap hallgatókkal való megosztásához",
+    "tooltipResponses": "Az űrlap összes beküldött válaszának megtekintése",
+    "tooltipEdit": "Kérdések és űrlapbeállítások szerkesztése",
+    "tooltipActivate": "Űrlap aktiválása — beküldések engedélyezése",
+    "tooltipDeactivate": "Űrlap deaktiválása — új válaszok leállítása",
+    "tooltipDelete": "Az űrlap és összes válasza végleges törlése",
+    "btnLink": "Link",
+    "btnResponses": "Válaszok",
+    "btnEdit": "Szerkesztés",
+    "btnActivate": "Aktiválás",
+    "btnDeactivate": "Deaktiválás",
+    "btnDelete": "Törlés"
+  },
+  "deleteDialog": {
+    "title": "Űrlap törlése",
+    "description": "Biztosan törölni szeretné ezt az űrlapot?",
+    "irreversible": "Ez a művelet visszafordíthatatlan.",
+    "confirm": "Törlés",
+    "cancel": "Mégse"
+  },
+  "stats": {
+    "total": "Összes válasz",
+    "questions": "Kérdések",
+    "lastResponse": "Utolsó válasz"
+  },
+  "table": {
+    "date": "Dátum",
+    "moreFields": "mező",
+    "details": "Részletek",
+    "empty": "Nincs beküldött válasz"
+  },
+  "modal": {
+    "responseTitle": "{{index}}. válasz",
+    "cancel": "Mégsem",
+    "save": "Mentés",
+    "saving": "Mentés..."
+  },
   "responses": {
     "subtitle": "Válaszok · {{count}} bejegyzés",
     "toastUpdated": "Válasz módosítva",

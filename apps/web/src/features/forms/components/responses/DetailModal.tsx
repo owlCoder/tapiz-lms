@@ -1,6 +1,7 @@
 // Modal showing all answers for a single form response, with optional edit mode for the form owner.
 import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../../shared/components/icons";
 import { FormResponse } from "../../models/FormResponse";
 
@@ -34,6 +35,7 @@ const isUrl = (value: string) => {
 };
 
 export function DetailModal({ response, questions, index, isOwner, onClose, onPrev, onNext, onSave }: DetailModalProps) {
+  const { t, i18n } = useTranslation("forms");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Record<string, string | string[]>>(() => ({ ...response.answers }));
   const [saving, setSaving] = useState(false);
@@ -88,9 +90,9 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
           <div>
-            <p className="font-semibold text-gray-900 text-sm">Odgovor #{index + 1}</p>
+            <p className="font-semibold text-gray-900 text-sm">{t("modal.responseTitle", { index: index + 1 })}</p>
             <p className="text-xs text-gray-400 mt-0.5">
-              {new Date(response.submittedAt).toLocaleString("sr-RS", {
+              {new Date(response.submittedAt).toLocaleString(i18n.language, {
                 day: "2-digit", month: "2-digit", year: "numeric",
                 hour: "2-digit", minute: "2-digit",
               })}
@@ -242,14 +244,14 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
                 onClick={() => { setEditing(false); setDraft({ ...response.answers }); }}
                 className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100"
               >
-                <Icon.X size={13} /> Otkaži
+                <Icon.X size={13} /> {t("modal.cancel")}
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
                 className="flex items-center gap-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-60 transition-colors px-4 py-1.5 rounded-lg"
               >
-                {saving ? "Čuvanje..." : <><Icon.Check size={13} /> Sačuvaj</>}
+                {saving ? t("modal.saving") : <><Icon.Check size={13} /> {t("modal.save")}</>}
               </button>
             </>
           ) : (

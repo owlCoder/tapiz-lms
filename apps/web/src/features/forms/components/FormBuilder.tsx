@@ -1,5 +1,6 @@
 // Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
@@ -27,6 +28,7 @@ function toDatetimeLocal(iso: string | null | undefined): string {
 }
 
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
+  const { t } = useTranslation("forms");
   const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
   const [publicToken] = useState(initialForm?.publicToken ?? "");
@@ -66,12 +68,12 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   };
 
   const handleSave = async () => {
-    if (!title.trim()) { setError("Naslov je obavezan"); return; }
-    if (questions.some((q) => !q.label.trim())) { setError("Svako pitanje mora imati tekst"); return; }
+    if (!title.trim()) { setError(t("builder.errorTitle")); return; }
+    if (questions.some((q) => !q.label.trim())) { setError(t("builder.errorQuestion")); return; }
     const invalid = questions.find(
       (q) => ["select", "radio", "checkbox"].includes(q.type) && (!q.options || q.options.length === 0),
     );
-    if (invalid) { setError("Pitanje koje koristi opcije mora imati bar jednu opciju."); return; }
+    if (invalid) { setError(t("builder.errorOptions")); return; }
     setError(""); setSaving(true);
     try {
       await onSave({
@@ -83,7 +85,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       });
     } catch {
-      setError("Ovaj javni identifikator je već zauzet. Izaberite drugi.");
+      setError(t("builder.errorToken"));
     } finally { setSaving(false); }
   };
 
@@ -97,10 +99,10 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <h3 className="text-base font-semibold text-gray-900">
-            {initialForm ? "Uređivanje forme" : "Nova forma"}
+            {initialForm ? t("builder.editTitle") : t("builder.newTitle")}
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
-            Dodajte pitanja i podelite javni link
+            {t("builder.subtitle")}
           </p>
         </div>
       </div>
@@ -114,35 +116,35 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
       {/* Form meta */}
       <div className="card space-y-4">
         <div>
-          <label className="label">Naslov forme *</label>
-          <input className="input-field" placeholder="npr. Anketa o kvalitetu nastave"
+          <label className="label">{t("builder.titleLabel")}</label>
+          <input className="input-field" placeholder={t("builder.titlePlaceholder")}
             value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div>
-          <label className="label">Opis <span className="text-gray-400 font-normal">(opciono)</span></label>
-          <textarea className="input-field resize-none" rows={2} placeholder="Kratko objašnjenje svrhe forme..."
+          <label className="label">{t("builder.descLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+          <textarea className="input-field resize-none" rows={2} placeholder={t("builder.descPlaceholder")}
             value={description} onChange={(e) => setDescription(e.target.value)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
-            <label className="label">Datum otvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
+            <label className="label">{t("builder.openAtLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
             <input
               type="datetime-local"
               className="input-field text-sm"
               value={openAt}
               onChange={(e) => setOpenAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma neće biti dostupna pre ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">{t("builder.openAtHint")}</p>
           </div>
           <div>
-            <label className="label">Datum zatvaranja <span className="text-gray-400 font-normal">(opciono)</span></label>
+            <label className="label">{t("builder.closeAtLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
             <input
               type="datetime-local"
               className="input-field text-sm"
               value={closeAt}
               onChange={(e) => setCloseAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">Forma neće prihvatati odgovore posle ovog trenutka.</p>
+            <p className="text-[11px] text-gray-400 mt-1">{t("builder.closeAtHint")}</p>
           </div>
         </div>
       </div>
@@ -166,14 +168,14 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
 
         <button onClick={addQuestion}
           className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50/50 rounded-2xl text-sm text-gray-400 hover:text-primary-600 transition-all">
-          <Plus size={16} />Dodavanje pitanja
+          <Plus size={16} />{t("builder.addQuestion")}
         </button>
 
         <div className="flex gap-2 mt-5 justify-start">
           <Button variant="primary" className="w-1/2 sm:w-auto" icon={<Check size={16} />} onClick={handleSave} loading={saving}>
-            {saving ? "Čuvanje..." : "Čuvanje forme"}
+            {saving ? t("builder.saving") : t("builder.save")}
           </Button>
-          <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
+          <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>{t("builder.cancel")}</Button>
 
         </div>
       </div>

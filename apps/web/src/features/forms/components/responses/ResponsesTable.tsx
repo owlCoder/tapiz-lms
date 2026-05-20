@@ -1,4 +1,5 @@
 // Sortable table of form responses with per-row detail action.
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../../shared/components/icons";
 import { FormResponse } from "../../models/FormResponse";
 
@@ -10,11 +11,12 @@ interface ResponsesTableProps {
 }
 
 export function ResponsesTable({ responses, questions, onViewDetails, onDeleteResponse }: ResponsesTableProps) {
+  const { t, i18n } = useTranslation("forms");
   const previewCols = questions.slice(0, 3);
   const hasMoreCols = questions.length > 3;
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleString("sr-RS", {
+    return new Date(dateStr).toLocaleString(i18n.language, {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
@@ -85,7 +87,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
               <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider whitespace-nowrap w-10">#</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider whitespace-nowrap">Datum</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider whitespace-nowrap">{t("table.date")}</th>
               {previewCols.map(q => (
                 <th key={q.id} className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">
                   <span className="block truncate max-w-40" title={q.label}>{q.label}</span>
@@ -93,7 +95,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
               ))}
               {hasMoreCols && (
                 <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider whitespace-nowrap">
-                  +{questions.length - 3} polja
+                  +{questions.length - 3} {t("table.moreFields")}
                 </th>
               )}
               <th className="px-4 py-3 w-24" />
@@ -125,7 +127,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                       onClick={() => onViewDetails(i)}
                       className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
                     >
-                      <Icon.Eye size={12} /> Detalji
+                      <Icon.Eye size={12} /> {t("table.details")}
                     </button>
                     {onDeleteResponse && (
                       <button
@@ -142,7 +144,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
           </tbody>
         </table>
         {responses.length === 0 && (
-          <div className="text-center py-8 text-gray-400">Nema prijavljenih odgovora</div>
+          <div className="text-center py-8 text-gray-400">{t("table.empty")}</div>
         )}
       </div>
 
@@ -171,7 +173,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                     onClick={() => onViewDetails(i)}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
                   >
-                    <Icon.Eye size={12} /> Detalji
+                    <Icon.Eye size={12} /> {t("table.details")}
                   </button>
                   {onDeleteResponse && (
                     <button
@@ -195,7 +197,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
                 ))}
                 {remainingCount > 0 && (
                   <div className="text-xs text-gray-400 pt-1">
-                    + {remainingCount} još polja
+                    + {remainingCount} {t("table.moreFields")}
                   </div>
                 )}
               </div>
@@ -203,7 +205,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onDeleteRe
           );
         })}
         {responses.length === 0 && (
-          <div className="text-center py-8 text-gray-600">Nema prijavljenih odgovora</div>
+          <div className="text-center py-8 text-gray-600">{t("table.empty")}</div>
         )}
       </div>
     </>

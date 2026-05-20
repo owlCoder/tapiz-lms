@@ -1,4 +1,5 @@
 // Confirmation dialog for permanently deleting a form.
+import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import * as Icon from "../../../shared/components/icons";
 
@@ -10,20 +11,21 @@ interface DeleteFormDialogProps {
 }
 
 export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteFormDialogProps) {
+  const { t } = useTranslation("forms");
   if (!open) return null;
 
   return (
     <ConfirmDialog
-      title="Brisanje forme"
+      title={t("deleteDialog.title")}
       description={
         <>
-          Da li ste sigurni da želite da obrišete formu?
+          {t("deleteDialog.description")}
           <br />
-          Ova akcija je nepovratna.
+          {t("deleteDialog.irreversible")}
         </>
       }
-      confirmLabel="Brisanje"
-      cancelLabel="Odustani"
+      confirmLabel={t("deleteDialog.confirm")}
+      cancelLabel={t("deleteDialog.cancel")}
       loading={loading}
       onConfirm={onConfirm}
       onCancel={onCancel}

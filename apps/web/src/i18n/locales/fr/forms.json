@@ -41,6 +41,72 @@
     "toastDeleted": "Formulaire supprimé",
     "toastDeleteError": "Erreur lors de la suppression"
   },
+  "builder": {
+    "newTitle": "Nouveau formulaire",
+    "editTitle": "Modifier le formulaire",
+    "subtitle": "Ajoutez des questions et partagez le lien public",
+    "titleLabel": "Titre du formulaire *",
+    "titlePlaceholder": "ex. Sondage sur la qualité de l'enseignement",
+    "descLabel": "Description",
+    "descPlaceholder": "Brève explication de l'objectif du formulaire...",
+    "optional": "optionnel",
+    "openAtLabel": "Date d'ouverture",
+    "openAtHint": "Le formulaire ne sera pas disponible avant ce moment.",
+    "closeAtLabel": "Date de fermeture",
+    "closeAtHint": "Le formulaire n'acceptera plus de réponses après ce moment.",
+    "addQuestion": "Ajouter une question",
+    "save": "Enregistrer le formulaire",
+    "saving": "Enregistrement...",
+    "cancel": "Annuler",
+    "errorTitle": "Le titre est obligatoire",
+    "errorQuestion": "Chaque question doit avoir un texte",
+    "errorOptions": "Une question avec options doit avoir au moins une option.",
+    "errorToken": "Cet identifiant public est déjà utilisé. Veuillez en choisir un autre."
+  },
+  "card": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "responses_one": "{{count}} réponse",
+    "responses_other": "{{count}} réponses",
+    "from": "du",
+    "to": "au",
+    "tooltipLink": "Copier le lien public pour partager le formulaire avec les étudiants",
+    "tooltipResponses": "Voir toutes les réponses soumises pour ce formulaire",
+    "tooltipEdit": "Modifier les questions et les paramètres du formulaire",
+    "tooltipActivate": "Activer le formulaire — autoriser les soumissions",
+    "tooltipDeactivate": "Désactiver le formulaire — arrêter les nouvelles réponses",
+    "tooltipDelete": "Supprimer définitivement le formulaire et toutes ses réponses",
+    "btnLink": "Lien",
+    "btnResponses": "Réponses",
+    "btnEdit": "Modifier",
+    "btnActivate": "Activer",
+    "btnDeactivate": "Désactiver",
+    "btnDelete": "Supprimer"
+  },
+  "deleteDialog": {
+    "title": "Supprimer le formulaire",
+    "description": "Êtes-vous sûr de vouloir supprimer ce formulaire ?",
+    "irreversible": "Cette action est irréversible.",
+    "confirm": "Supprimer",
+    "cancel": "Annuler"
+  },
+  "stats": {
+    "total": "Total des réponses",
+    "questions": "Questions",
+    "lastResponse": "Dernière réponse"
+  },
+  "table": {
+    "date": "Date",
+    "moreFields": "champs",
+    "details": "Détails",
+    "empty": "Aucune réponse soumise"
+  },
+  "modal": {
+    "responseTitle": "Réponse n°{{index}}",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
   "responses": {
     "subtitle": "Réponses · {{count}} entrées",
     "toastUpdated": "Réponse modifiée",
