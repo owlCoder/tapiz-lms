@@ -47,6 +47,16 @@
     "searchPlaceholder": "Search students...",
     "clearFilters": "Clear filters"
   },
+  "attendanceTable": {
+    "colStudent": "Student",
+    "colSession": "Session",
+    "colType": "Session type",
+    "colRecorded": "Recorded",
+    "colActions": "Actions",
+    "markAbsent": "Absence",
+    "deleting": "Deleting...",
+    "empty": "No recorded attendances."
+  },
   "sessionTable": {
     "student": "Student",
     "session": "Session",

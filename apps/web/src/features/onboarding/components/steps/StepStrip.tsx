@@ -1,6 +1,9 @@
-﻿import { STEPS } from "../../../../constants/OnboardingSteps";
+import { useTranslation } from "react-i18next";
+import { STEPS } from "../../../../constants/OnboardingSteps";
 
 export function StepStrip({ current }: { current: number }) {
+  const { t } = useTranslation("onboarding");
+
   return (
     <div className="flex items-center gap-0 border-b border-gray-100">
       {STEPS.map((step, i) => {
@@ -19,7 +22,7 @@ export function StepStrip({ current }: { current: number }) {
             }`}
           >
             <Icon size={14} />
-            <span className="hidden sm:block">{step.title}</span>
+            <span className="hidden sm:block">{t(`steps.${step.id}.title`)}</span>
           </div>
         );
       })}

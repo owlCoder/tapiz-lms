@@ -1,5 +1,6 @@
 // Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function FormResponsesView({ form, onBack }: Props) {
+  const { t } = useTranslation("forms");
   const { user } = useAuth();
   const isOwner = form.assistantId === user?.sub;
   const [data, setData] = useState<FormResponsesData | null>(null);
@@ -45,7 +47,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       ...prev,
       responses: prev.responses.map(r => r.id === responseId ? { ...r, answers } : r),
     } : prev);
-    showToast("Odgovor izmjenjen", true);
+    showToast(t("responses.toastUpdated"), true);
   };
 
   const handleDeleteResponse = async (responseId: number) => {
@@ -56,16 +58,16 @@ export function FormResponsesView({ form, onBack }: Props) {
         responses: prev.responses.filter(r => r.id !== responseId),
       } : prev);
       if (detailIdx !== null) setDetailIdx(null);
-      showToast("Odgovor obrisan", true);
+      showToast(t("responses.toastDeleted"), true);
     } catch {
-      showToast("Greška pri brisanju odgovora", false);
+      showToast(t("responses.toastDeleteError"), false);
     }
   };
 
   const copyLink = () => {
     const url = `${window.location.origin}/forms/${form.publicToken}`;
     navigator.clipboard.writeText(url);
-    showToast("Link kopiran u privremenu memoriju", true);
+    showToast(t("responses.toastLinkCopied"), true);
   };
 
   const handleExportExcel = async () => {
@@ -73,9 +75,9 @@ export function FormResponsesView({ form, onBack }: Props) {
     setExportingExcel(true);
     try {
       await exportFormResponsesExcel(form.title, data);
-      showToast("Excel fajl sa odgovorima kreiran", true);
+      showToast(t("responses.toastExcelOk"), true);
     } catch {
-      showToast("Greška pri izvozu u Excel", false);
+      showToast(t("responses.toastExcelError"), false);
     } finally {
       setExportingExcel(false);
     }
@@ -86,9 +88,9 @@ export function FormResponsesView({ form, onBack }: Props) {
     setExportingPdf(true);
     try {
       await exportFormResponsesPdf(form.title, data);
-      showToast("PDF sa podacima kreiran", true);
+      showToast(t("responses.toastPdfOk"), true);
     } catch {
-      showToast("Greška pri izvozu u PDF", false);
+      showToast(t("responses.toastPdfError"), false);
     } finally {
       setExportingPdf(false);
     }
@@ -117,7 +119,7 @@ export function FormResponsesView({ form, onBack }: Props) {
       <div className="space-y-5">
         <PageHeader
           title={form.title}
-          subtitle={`Odgovori · ${data?.responses.length ?? "..."} unosa`}
+          subtitle={t("responses.subtitle", { count: data?.responses.length ?? "..." })}
           action={
             <FormResponsesHeaderActions
               onCopyLink={copyLink}

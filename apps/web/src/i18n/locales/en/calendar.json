@@ -14,7 +14,8 @@
   "absences": {
     "title": "Absences",
     "subtitle": "Students who missed attendance via QR scanning or held sessions",
-    "selectSubject": "Select a subject to view QR absences."
+    "selectSubject": "Select a subject to view QR absences.",
+    "info": "This report shows enrolled students who have not recorded attendance in any session (or are below the set threshold) — regardless of whether attendance was recorded via QR code or manual entry. Use filters for more precise searching."
   },
   "shared": {
     "today": "Today",

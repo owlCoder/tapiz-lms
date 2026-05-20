@@ -18,32 +18,12 @@ import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 
-const TAB_CONFIG = [
-  {
-    id: "both" as CompareGroup,
-    label: "Oba termina",
-    badgeActive: "bg-emerald-100 text-emerald-700",
-    tooltip: "Studenti koji su prisustvovali i terminu A i terminu B",
-  },
-  {
-    id: "only-a" as CompareGroup,
-    label: "Samo A",
-    badgeActive: "bg-primary-100 text-primary-700",
-    tooltip: "Studenti koji su bili na terminu A, ali nisu prisustvovali terminu B",
-  },
-  {
-    id: "only-b" as CompareGroup,
-    label: "Samo B",
-    badgeActive: "bg-amber-100 text-amber-700",
-    tooltip: "Studenti koji su bili na terminu B, ali nisu prisustvovali terminu A",
-  },
-  {
-    id: "neither" as CompareGroup,
-    label: "Ni jedan",
-    badgeActive: "bg-red-100 text-red-600",
-    tooltip: "Studenti koji nisu prisustvovali ni terminu A ni terminu B",
-  },
-] as const;
+const TAB_CONFIG: { id: CompareGroup; badgeActive: string; labelKey: string; tooltipKey: string }[] = [
+  { id: "both",    badgeActive: "bg-emerald-100 text-emerald-700", labelKey: "session.comparisonPage.tabBoth",    tooltipKey: "session.comparisonPage.tooltipBoth"    },
+  { id: "only-a",  badgeActive: "bg-primary-100 text-primary-700", labelKey: "session.comparisonPage.tabOnlyA",   tooltipKey: "session.comparisonPage.tooltipOnlyA"   },
+  { id: "only-b",  badgeActive: "bg-amber-100 text-amber-700",     labelKey: "session.comparisonPage.tabOnlyB",   tooltipKey: "session.comparisonPage.tooltipOnlyB"   },
+  { id: "neither", badgeActive: "bg-red-100 text-red-600",         labelKey: "session.comparisonPage.tabNeither", tooltipKey: "session.comparisonPage.tooltipNeither" },
+];
 
 
 export default function SessionComparisonPage() {
@@ -119,10 +99,7 @@ export default function SessionComparisonPage() {
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Presek prisustva izmedu dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom.
-            Korisno za otkrivanje neravnomernog pohadanja nastave.
-          </p>
+          <p>{t("session.comparisonPage.info")}</p>
         </div>
 
         {/* Selector card */}
@@ -132,14 +109,14 @@ export default function SessionComparisonPage() {
               <Compare size={16} className="text-primary-600" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-gray-900">Odaberite predmet i termine</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Studenti će biti grupisani prema prisustvu u odabranim terminima</p>
+              <h3 className="text-sm font-semibold text-gray-900">{t("session.comparisonPage.selectorTitle")}</h3>
+              <p className="text-xs text-gray-400 mt-0.5">{t("session.comparisonPage.selectorSubtitle")}</p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="sm:flex-4 min-w-0">
-              <label className="block text-xs font-semibold text-gray-500 mb-1.5">Predmet</label>
+              <label className="block text-xs font-semibold text-gray-500 mb-1.5">{t("session.comparisonPage.subjectLabel")}</label>
               <SubjectSelector
                 role="assistant"
                 value={subjectId}
@@ -150,7 +127,7 @@ export default function SessionComparisonPage() {
             <div className="hidden sm:block w-px self-stretch bg-gray-100 my-0.5" />
 
             <SessionPicker
-              label="Termin A"
+              label={t("session.comparisonPage.termA")}
               sessions={sessions}
               value={sessionA}
               onChange={setSessionA}
@@ -166,7 +143,7 @@ export default function SessionComparisonPage() {
             </div>
 
             <SessionPicker
-              label="Termin B"
+              label={t("session.comparisonPage.termB")}
               sessions={sessions}
               value={sessionB}
               onChange={setSessionB}
@@ -193,7 +170,7 @@ export default function SessionComparisonPage() {
           <div className="rounded-xl border border-primary-100 bg-white shadow-sm">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
-              message="Odaberite predmet i dva termina da biste vidjeli poredenje"
+              message={t("session.comparisonPage.selectBoth")}
             />
           </div>
         )}
@@ -203,10 +180,10 @@ export default function SessionComparisonPage() {
         {bothSelected && !isLoading && matrix && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <KpiCard label="Oba termina"    value={counts["both"]}    color="text-emerald-600" delay={0}   />
-              <KpiCard label="Samo termin A"  value={counts["only-a"]}  color="text-primary-700" delay={60}  />
-              <KpiCard label="Samo termin B"  value={counts["only-b"]}  color="text-amber-600"   delay={120} />
-              <KpiCard label="Ni jedan termin" value={counts["neither"]} color="text-red-500"     delay={180} />
+              <KpiCard label={t("session.comparisonPage.kpiBoth")}    value={counts["both"]}    color="text-emerald-600" delay={0}   />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyA")}   value={counts["only-a"]}  color="text-primary-700" delay={60}  />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyB")}   value={counts["only-b"]}  color="text-amber-600"   delay={120} />
+              <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-red-500"     delay={180} />
             </div>
 
             {/* Student list card with tabs */}
@@ -223,13 +200,13 @@ export default function SessionComparisonPage() {
                         : "text-gray-500 hover:text-gray-700"
                     }`}
                   >
-                    <span className="truncate">{tab.label}</span>
+                    <span className="truncate">{t(tab.labelKey)}</span>
                     <span className={`shrink-0 text-xs px-1.5 py-0.5 rounded-full font-semibold ${
                       activeGroup === tab.id ? tab.badgeActive : "bg-gray-200 text-gray-500"
                     }`}>
                       {counts[tab.id]}
                     </span>
-                    <Tooltip text={tab.tooltip} position="top" width="max-w-[220px]">
+                    <Tooltip text={t(tab.tooltipKey)} position="top" width="max-w-[220px]">
                       <Info size={12} className="shrink-0 opacity-40" />
                     </Tooltip>
                   </button>
@@ -241,12 +218,12 @@ export default function SessionComparisonPage() {
                 <SearchInput
                   value={search}
                   onChange={(v) => setSearch(v)}
-                  placeholder="Pretraži studente..."
+                  placeholder={t("session.comparisonPage.searchPlaceholder")}
                 />
               </div>
 
               {activeList.length === 0 ? (
-                <NoStudentsState message={search ? "Nema rezultata za unijetu pretragu" : "Nema studenata u ovoj grupi"} />
+                <NoStudentsState message={search ? t("session.comparisonPage.emptySearch") : t("session.comparisonPage.emptyGroup")} />
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
                   {activeList.map((row, i) => (

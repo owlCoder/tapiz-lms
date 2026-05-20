@@ -1,20 +1,20 @@
+import { useTranslation } from "react-i18next";
 import { Book, Users, Calendar, QrCode, ChevronRight } from "../../../../shared/components/icons";
 
 export function WelcomeStep({ onNext }: { onNext: () => void }) {
+  const { t } = useTranslation("onboarding");
+
   const features = [
-    { icon: Book, label: "Predmeti", desc: "Organizujte nastavu po predmetima" },
-    { icon: Users, label: "Studenti", desc: "Upravljajte studentima i upisom" },
-    { icon: Calendar, label: "Termini i prisustvo", desc: "Pratite prisustvo po terminima" },
-    { icon: QrCode, label: "QR skeniranje", desc: "Brza evidencija prisustva" },
+    { icon: Book, label: t("welcome.features.subjects"), desc: t("welcome.features.subjectsDesc") },
+    { icon: Users, label: t("welcome.features.students"), desc: t("welcome.features.studentsDesc") },
+    { icon: Calendar, label: t("welcome.features.sessions"), desc: t("welcome.features.sessionsDesc") },
+    { icon: QrCode, label: t("welcome.features.qr"), desc: t("welcome.features.qrDesc") },
   ];
 
   return (
     <div className="space-y-6">
       <div className="rounded-xl bg-primary-50 border border-primary-100 p-5">
-        <p className="text-sm text-primary-800 leading-relaxed">
-          Tapiz je platforma za evidenciju i analitiku prisustva studenata.
-          Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.
-        </p>
+        <p className="text-sm text-primary-800 leading-relaxed">{t("welcome.description")}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -33,7 +33,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         onClick={onNext}
         className="btn-primary w-full flex items-center justify-center gap-2"
       >
-        Pokrenite Tapiz vodič <ChevronRight size={16} />
+        {t("welcome.start")} <ChevronRight size={16} />
       </button>
     </div>
   );

@@ -27,12 +27,30 @@
   },
   "page": {
     "title": "Formulaires",
+    "subtitle_one": "{{count}} formulaire · Créez des sondages et collectez des réponses",
+    "subtitle_other": "{{count}} formulaires · Créez des sondages et collectez des réponses",
+    "info": "Créez des sondages et questionnaires que les étudiants remplissent via un lien public. Le formulaire doit être actif pour que les étudiants puissent le remplir — les formulaires inactifs n'acceptent pas de nouvelles réponses.",
+    "backToForms": "Retour aux formulaires",
+    "close": "Fermer",
+    "newForm": "Nouveau formulaire",
     "toastUpdated": "Formulaire mis à jour !",
     "toastCreated": "Formulaire créé !",
-    "toastToggled": "Formulaire {{status}}",
+    "toastActivated": "Formulaire activé",
+    "toastDeactivated": "Formulaire désactivé",
     "toastToggleError": "Erreur",
     "toastDeleted": "Formulaire supprimé",
     "toastDeleteError": "Erreur lors de la suppression"
+  },
+  "responses": {
+    "subtitle": "Réponses · {{count}} entrées",
+    "toastUpdated": "Réponse modifiée",
+    "toastDeleted": "Réponse supprimée",
+    "toastDeleteError": "Erreur lors de la suppression de la réponse",
+    "toastLinkCopied": "Lien copié dans le presse-papiers",
+    "toastExcelOk": "Fichier Excel créé",
+    "toastExcelError": "Erreur lors de l'export Excel",
+    "toastPdfOk": "Fichier PDF créé",
+    "toastPdfError": "Erreur lors de l'export PDF"
   },
   "public": {
     "requiredField": "Ce champ est obligatoire",

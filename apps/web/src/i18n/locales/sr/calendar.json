@@ -14,7 +14,8 @@
   "absences": {
     "title": "Izostanci",
     "subtitle": "Studenti koji su propustili prisustvo putem QR skeniranja ili održanog termina",
-    "selectSubject": "Odaberite predmet za prikaz QR izostanaka."
+    "selectSubject": "Odaberite predmet za prikaz QR izostanaka.",
+    "info": "Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili ručnog unosa. Koristite filtere za preciznije pretraživanje."
   },
   "shared": {
     "today": "Danas",

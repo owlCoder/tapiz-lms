@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 import { ProgressBar } from "./ProgressBar";
 import { WelcomeStep } from "./steps/WelcomeStep";
@@ -18,6 +19,7 @@ export interface OnboardingWizardProps {
 }
 
 export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
+  const { t } = useTranslation("onboarding");
   const { data: subjects = [] } = useMySubjects();
 
   const [stepIndex, setStepIndex] = useState(0);
@@ -58,10 +60,10 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
             </div>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-primary-500 mb-0.5">
-                Korak {stepIndex + 1} od {totalSteps}
+                {t("step", { index: stepIndex + 1, total: totalSteps })}
               </p>
-              <h3 className="text-base font-semibold text-gray-900 leading-tight">{step.title}</h3>
-              <p className="text-xs text-gray-500 mt-0.5 leading-snug">{step.subtitle}</p>
+              <h3 className="text-base font-semibold text-gray-900 leading-tight">{t(`steps.${step.id}.title`)}</h3>
+              <p className="text-xs text-gray-500 mt-0.5 leading-snug">{t(`steps.${step.id}.subtitle`)}</p>
             </div>
           </div>
         </div>
@@ -106,7 +108,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
                 onClick={() => setStepIndex((i) => i - 1)}
                 className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 transition-colors"
               >
-                <ChevronLeft size={13} /> Nazad
+                <ChevronLeft size={13} /> {t("back")}
               </button>
             )}
             {isFirst && (
@@ -114,7 +116,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
                 onClick={finish}
                 className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
               >
-                Preskočite vodič
+                {t("skip")}
               </button>
             )}
           </div>

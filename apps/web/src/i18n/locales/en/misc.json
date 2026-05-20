@@ -55,7 +55,29 @@
   "session": {
     "comparisonPage": {
       "title": "Session comparison",
-      "subtitle": "Compare student attendance between two sessions"
+      "subtitle": "Compare student attendance between two sessions",
+      "info": "Attendance intersection between two selected sessions — which students attended both, only one, or neither. Useful for detecting uneven class attendance.",
+      "selectorTitle": "Select subject and sessions",
+      "selectorSubtitle": "Students will be grouped by attendance in the selected sessions",
+      "subjectLabel": "Subject",
+      "termA": "Session A",
+      "termB": "Session B",
+      "tabBoth": "Both sessions",
+      "tabOnlyA": "Only A",
+      "tabOnlyB": "Only B",
+      "tabNeither": "Neither",
+      "tooltipBoth": "Students who attended both session A and session B",
+      "tooltipOnlyA": "Students who were at session A but did not attend session B",
+      "tooltipOnlyB": "Students who were at session B but did not attend session A",
+      "tooltipNeither": "Students who did not attend either session A or session B",
+      "kpiBoth": "Both sessions",
+      "kpiOnlyA": "Only session A",
+      "kpiOnlyB": "Only session B",
+      "kpiNeither": "Neither session",
+      "searchPlaceholder": "Search students...",
+      "emptySearch": "No results for the entered search",
+      "emptyGroup": "No students in this group",
+      "selectBoth": "Select a subject and two sessions to see the comparison"
     }
   },
   "shared": {

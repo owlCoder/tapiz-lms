@@ -40,6 +40,33 @@
     "errorRequired": "Adja meg a tárgy nevét és kódját.",
     "errorDefault": "Hiba a tárgy létrehozásakor."
   },
+  "steps": {
+    "welcome": { "title": "Bevezetés a Tapizba", "subtitle": "Rövid áttekintés a platformról és az alapvető lépésekről." },
+    "subject": { "title": "Tárgy", "subtitle": "A tárgy mindennek az alapja. A hallgatók tárgyakra iratkoznak fel, a foglalkozások tárgyakon belül jönnek létre." },
+    "students": { "title": "Hallgatók", "subtitle": "Hallgatók és tárgyra való beiratkozásuk kezelése." },
+    "session": { "title": "Foglalkozások", "subtitle": "Hozzon létre foglalkozást, hogy a hallgatók rögzíthessék jelenlétüket." },
+    "qr": { "title": "QR-kód", "subtitle": "Minden foglalkozáshoz automatikusan generálódik QR-kód, amely lehetővé teszi a gyors jelenlétbeolvasást." }
+  },
+  "students": {
+    "step1": "A hallgató a <1>/register</1> oldalon regisztrál hallgatói azonosítójával, szakával és beiratkozási évével.",
+    "step2": "Nyissa meg a <1>Tárgyak → {{name}} → Hallgató beiratkoztatása</1> menüt, és adja meg a hallgatót manuálisan.",
+    "step3": "Az összes fiók megtekintéséhez és kezeléséhez használja a <1>Hallgatók → Áttekintés</1> menüt.",
+    "cardRegTitle": "Hallgató regisztrációja",
+    "cardRegRoute": "/register",
+    "cardEnrollTitle": "Tárgyra beiratkozás",
+    "cardEnrollRoute": "Tárgyak → Beiratkozás",
+    "continue": "Értettem, tovább"
+  },
+  "qr": {
+    "doneTitle": "Beállítás kész",
+    "doneDesc": "Sikeresen létrehozott egy tárgyat, megismerkedett a hallgatók beiratkozásával, és elkészítette az első foglalkozást. A QR-kód automatikusan létrejött és elérhető a QR-kód oldalon.",
+    "nextTitle": "Következő lépések",
+    "next1": "Nyissa meg a <1>QR-kód</1> menüt, és ossza meg a kódot a hallgatókkal.",
+    "next2": "Iratkoztasson be hallgatókat a tárgyra a <1>Tárgyak → Beiratkozás</1> menüben.",
+    "next3": "Kövesse nyomon a jelenlétet valós időben az <1>Analitika</1> oldalon.",
+    "showQr": "QR megtekintése",
+    "close": "Útmutató bezárása"
+  },
   "adminGuide": {
     "badge": "TAPIZ LMS · SUPER ADMIN",
     "title": "Útmutató — Admin panel",

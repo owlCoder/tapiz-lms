@@ -27,12 +27,30 @@
   },
   "page": {
     "title": "Űrlapok",
+    "subtitle_one": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
+    "subtitle_other": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
+    "info": "Hozzon létre kérdőíveket, amelyeket a hallgatók nyilvános linken keresztül tölthetnek ki. Az űrlapnak aktívnak kell lennie — az inaktív űrlapok nem fogadnak el új válaszokat.",
+    "backToForms": "Vissza az űrlapokhoz",
+    "close": "Bezárás",
+    "newForm": "Új űrlap",
     "toastUpdated": "Űrlap frissítve!",
     "toastCreated": "Űrlap létrehozva!",
-    "toastToggled": "Űrlap {{status}}",
+    "toastActivated": "Űrlap aktiválva",
+    "toastDeactivated": "Űrlap deaktiválva",
     "toastToggleError": "Hiba",
     "toastDeleted": "Űrlap törölve",
     "toastDeleteError": "Hiba törléskor"
+  },
+  "responses": {
+    "subtitle": "Válaszok · {{count}} bejegyzés",
+    "toastUpdated": "Válasz módosítva",
+    "toastDeleted": "Válasz törölve",
+    "toastDeleteError": "Hiba a válasz törlésekor",
+    "toastLinkCopied": "Link vágólapra másolva",
+    "toastExcelOk": "Excel fájl létrehozva",
+    "toastExcelError": "Hiba az Excel exportálásakor",
+    "toastPdfOk": "PDF fájl létrehozva",
+    "toastPdfError": "Hiba a PDF exportálásakor"
   },
   "public": {
     "requiredField": "Ez a mező kötelező",

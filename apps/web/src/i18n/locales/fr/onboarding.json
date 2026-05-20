@@ -40,6 +40,33 @@
     "errorRequired": "Saisissez le nom et le code de la matière.",
     "errorDefault": "Erreur lors de la création de la matière."
   },
+  "steps": {
+    "welcome": { "title": "Introduction à Tapiz", "subtitle": "Un aperçu rapide de la plateforme et des étapes de base pour démarrer." },
+    "subject": { "title": "Matière", "subtitle": "La matière est la base de tout. Les étudiants s'inscrivent à une matière et les séances sont créées dans ce cadre." },
+    "students": { "title": "Étudiants", "subtitle": "Gestion des étudiants et des inscriptions aux matières." },
+    "session": { "title": "Séances", "subtitle": "Créez une séance pour que les étudiants puissent enregistrer leur présence." },
+    "qr": { "title": "Code QR", "subtitle": "Un code QR est automatiquement généré pour chaque séance, permettant un scan rapide des présences." }
+  },
+  "students": {
+    "step1": "L'étudiant s'inscrit sur la page <1>/register</1> en utilisant son numéro d'étudiant, sa filière et son année d'inscription.",
+    "step2": "Ouvrez <1>Matières → {{name}} → Inscrire un étudiant</1> et saisissez l'étudiant manuellement.",
+    "step3": "Pour consulter et gérer tous les comptes, utilisez <1>Étudiants → Aperçu</1>.",
+    "cardRegTitle": "Inscription étudiant",
+    "cardRegRoute": "/register",
+    "cardEnrollTitle": "Inscription à la matière",
+    "cardEnrollRoute": "Matières → Inscription",
+    "continue": "Compris, continuer"
+  },
+  "qr": {
+    "doneTitle": "Configuration terminée",
+    "doneDesc": "Vous avez créé une matière, découvert l'inscription des étudiants et créé votre première séance. Le code QR a été généré automatiquement et est disponible sur la page Code QR.",
+    "nextTitle": "Prochaines étapes",
+    "next1": "Ouvrez <1>Code QR</1> et partagez le code avec les étudiants.",
+    "next2": "Inscrivez des étudiants à la matière via <1>Matières → Inscription</1>.",
+    "next3": "Suivez les présences en temps réel dans <1>Analytique</1>.",
+    "showQr": "Voir le QR",
+    "close": "Fermer le guide"
+  },
   "adminGuide": {
     "badge": "TAPIZ LMS · SUPER ADMIN",
     "title": "Guide — Panneau d'administration",

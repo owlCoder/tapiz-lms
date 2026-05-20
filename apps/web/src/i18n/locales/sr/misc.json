@@ -55,7 +55,29 @@
   "session": {
     "comparisonPage": {
       "title": "Poređenje termina",
-      "subtitle": "Uporedite prisustvo studenata između dva termina"
+      "subtitle": "Uporedite prisustvo studenata između dva termina",
+      "info": "Presek prisustva između dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom. Korisno za otkrivanje neravnomernog pohađanja nastave.",
+      "selectorTitle": "Odaberite predmet i termine",
+      "selectorSubtitle": "Studenti će biti grupisani prema prisustvu u odabranim terminima",
+      "subjectLabel": "Predmet",
+      "termA": "Termin A",
+      "termB": "Termin B",
+      "tabBoth": "Oba termina",
+      "tabOnlyA": "Samo A",
+      "tabOnlyB": "Samo B",
+      "tabNeither": "Ni jedan",
+      "tooltipBoth": "Studenti koji su prisustvovali i terminu A i terminu B",
+      "tooltipOnlyA": "Studenti koji su bili na terminu A, ali nisu prisustvovali terminu B",
+      "tooltipOnlyB": "Studenti koji su bili na terminu B, ali nisu prisustvovali terminu A",
+      "tooltipNeither": "Studenti koji nisu prisustvovali ni terminu A ni terminu B",
+      "kpiBoth": "Oba termina",
+      "kpiOnlyA": "Samo termin A",
+      "kpiOnlyB": "Samo termin B",
+      "kpiNeither": "Ni jedan termin",
+      "searchPlaceholder": "Pretraži studente...",
+      "emptySearch": "Nema rezultata za unijetu pretragu",
+      "emptyGroup": "Nema studenata u ovoj grupi",
+      "selectBoth": "Odaberite predmet i dva termina da biste vidjeli poređenje"
     }
   },
   "shared": {

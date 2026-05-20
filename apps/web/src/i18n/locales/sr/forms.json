@@ -1,12 +1,30 @@
 {
   "page": {
     "title": "Forme",
+    "subtitle_one": "{{count}} forma · Kreirajte ankete i prikupljajte odgovore",
+    "subtitle_other": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
+    "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.",
+    "backToForms": "Nazad na forme",
+    "close": "Zatvori",
+    "newForm": "Nova forma",
     "toastUpdated": "Forma ažurirana!",
     "toastCreated": "Forma kreirana!",
-    "toastToggled": "Forma {{status}}",
+    "toastActivated": "Forma aktivirana",
+    "toastDeactivated": "Forma deaktivirana",
     "toastToggleError": "Greška",
     "toastDeleted": "Forma obrisana",
     "toastDeleteError": "Greška pri brisanju"
+  },
+  "responses": {
+    "subtitle": "Odgovori · {{count}} unosa",
+    "toastUpdated": "Odgovor izmenjen",
+    "toastDeleted": "Odgovor obrisan",
+    "toastDeleteError": "Greška pri brisanju odgovora",
+    "toastLinkCopied": "Link kopiran u privremenu memoriju",
+    "toastExcelOk": "Excel fajl sa odgovorima kreiran",
+    "toastExcelError": "Greška pri izvozu u Excel",
+    "toastPdfOk": "PDF sa podacima kreiran",
+    "toastPdfError": "Greška pri izvozu u PDF"
   },
   "public": {
     "requiredField": "Ovo polje je obavezno",

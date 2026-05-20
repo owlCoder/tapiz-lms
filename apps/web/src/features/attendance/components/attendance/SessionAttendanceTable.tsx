@@ -1,5 +1,6 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Trash, User } from "../../../../shared/components/icons";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { Attendance } from "../../../../shared/models/Attendance";
@@ -52,6 +53,7 @@ export const AttendanceTable = memo(function AttendanceTable({
   totalItems,
   pageSize,
 }: AttendanceTableProps) {
+  const { t } = useTranslation("attendance");
   const [sortKey, setSortKey] = useState<SortKey>("date");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
 
@@ -88,7 +90,7 @@ export const AttendanceTable = memo(function AttendanceTable({
   }, [attendances, sortKey, sortDir]);
 
   if (sorted.length === 0) {
-    return <NoStudentsState message="Nema evidentiranih prisustava." className="py-12" />;
+    return <NoStudentsState message={t("attendanceTable.empty")} className="py-12" />;
   }
 
   return (
@@ -99,12 +101,12 @@ export const AttendanceTable = memo(function AttendanceTable({
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
-                <SortTh col="student" label="Student" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
-                <SortTh col="session" label="Termin" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
-                <SortTh col="type" label="Tip termina" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden lg:table-cell" />
-                <SortTh col="date" label="Evidentirano" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden md:table-cell" />
+                <SortTh col="student" label={t("attendanceTable.colStudent")} sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
+                <SortTh col="session" label={t("attendanceTable.colSession")} sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} />
+                <SortTh col="type" label={t("attendanceTable.colType")} sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden lg:table-cell" />
+                <SortTh col="date" label={t("attendanceTable.colRecorded")} sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort} className="hidden md:table-cell" />
                 <th className="text-right px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                  Akcije
+                  {t("attendanceTable.colActions")}
                 </th>
               </tr>
             </thead>
@@ -144,8 +146,8 @@ export const AttendanceTable = memo(function AttendanceTable({
                       className="inline-flex items-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
                     >
                       {deleting
-                        ? <><span className="w-3 h-3 border border-warn border-t-transparent animate-spin" /> Brisanje...</>
-                        : <><Trash size={14} className="mt-0.5" /> Odsustvo</>}
+                        ? <><span className="w-3 h-3 border border-warn border-t-transparent animate-spin" /> {t("attendanceTable.deleting")}</>
+                        : <><Trash size={14} className="mt-0.5" /> {t("attendanceTable.markAbsent")}</>}
                     </button>
                   </td>
                 </tr>
@@ -205,8 +207,8 @@ export const AttendanceTable = memo(function AttendanceTable({
               className="w-full inline-flex items-center justify-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
             >
               {deleting
-                ? <><span className="w-3 h-3 border border-warn border-t-transparent animate-spin" /> Brisanje...</>
-                : <><Trash size={14} className="mt-0.5" /> Odsustvo</>}
+                ? <><span className="w-3 h-3 border border-warn border-t-transparent animate-spin" /> {t("attendanceTable.deleting")}</>
+                : <><Trash size={14} className="mt-0.5" /> {t("attendanceTable.markAbsent")}</>}
             </button>
           </div>
         ))}

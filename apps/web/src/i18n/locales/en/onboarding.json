@@ -40,6 +40,33 @@
     "errorRequired": "Enter the subject name and code.",
     "errorDefault": "Error creating subject."
   },
+  "steps": {
+    "welcome": { "title": "Introduction to Tapiz", "subtitle": "A quick overview of the platform and the basic steps to get started." },
+    "subject": { "title": "Subject", "subtitle": "A subject is the foundation of everything. Students enroll in subjects and sessions are created within them." },
+    "students": { "title": "Students", "subtitle": "Managing students and enrollment in subjects." },
+    "session": { "title": "Sessions", "subtitle": "Create a session so students can record their attendance." },
+    "qr": { "title": "QR Code", "subtitle": "A QR code is automatically generated for each session, enabling fast attendance scanning." }
+  },
+  "students": {
+    "step1": "The student registers on the <1>/register</1> page using their student ID, program, and enrollment year.",
+    "step2": "Open <1>Subjects → {{name}} → Enroll student</1> and enter the student manually.",
+    "step3": "To view and manage all accounts, use <1>Students → Overview</1>.",
+    "cardRegTitle": "Student registration",
+    "cardRegRoute": "/register",
+    "cardEnrollTitle": "Subject enrollment",
+    "cardEnrollRoute": "Subjects → Enroll",
+    "continue": "Got it, continue"
+  },
+  "qr": {
+    "doneTitle": "Setup complete",
+    "doneDesc": "You have successfully created a subject, learned about student enrollment, and created your first session. The QR code has been automatically generated and is available on the QR Code page.",
+    "nextTitle": "Next steps",
+    "next1": "Open <1>QR Code</1> and share the code with students.",
+    "next2": "Enroll students in the subject via <1>Subjects → Enroll</1>.",
+    "next3": "Track attendance in real time in <1>Analytics</1>.",
+    "showQr": "View QR",
+    "close": "Close guide"
+  },
   "adminGuide": {
     "badge": "TAPIZ LMS · SUPER ADMIN",
     "title": "Guide — Admin panel",

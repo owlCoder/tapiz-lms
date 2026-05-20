@@ -47,6 +47,16 @@
     "searchPlaceholder": "Претражите студенте...",
     "clearFilters": "Поништавање филтера"
   },
+  "attendanceTable": {
+    "colStudent": "Студент",
+    "colSession": "Термин",
+    "colType": "Тип термина",
+    "colRecorded": "Евидентирано",
+    "colActions": "Акције",
+    "markAbsent": "Одсуство",
+    "deleting": "Брисање...",
+    "empty": "Нема евидентираних присустава."
+  },
   "sessionTable": {
     "student": "Студент",
     "session": "Термин",

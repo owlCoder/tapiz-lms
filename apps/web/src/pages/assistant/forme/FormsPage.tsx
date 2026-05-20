@@ -54,20 +54,20 @@ export default function FormsPage() {
     if (view === "edit") {
       return (
         <Button variant="secondary" icon={<ArrowLeft size={14} />} onClick={backToList}>
-          Nazad na forme
+          {t("page.backToForms")}
         </Button>
       );
     }
     if (showInlineBuilder) {
       return (
         <Button variant="secondary" icon={<X size={14} />} onClick={closeInlineBuilder}>
-          Zatvori
+          {t("page.close")}
         </Button>
       );
     }
     return (
       <Button variant="primary" icon={<Plus size={14} />} onClick={openNewForm}>
-        Nova forma
+        {t("page.newForm")}
       </Button>
     );
   };
@@ -94,7 +94,7 @@ export default function FormsPage() {
           <PageHeader
             icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
             title={t("page.title")}
-            subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
+            subtitle={t("page.subtitle", { count: forms.length })}
             action={getHeaderAction()}
           />
         )}
@@ -102,10 +102,7 @@ export default function FormsPage() {
         {view === "list" && !loading && (
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
-            <p>
-              Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi
-              studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.
-            </p>
+            <p>{t("page.info")}</p>
           </div>
         )}
 
@@ -164,7 +161,7 @@ export default function FormsPage() {
                 qc.setQueryData<Form[]>(qk.forms(), (prev) =>
                   prev?.map((f) => f.id === form.id ? { ...f, isActive: !f.isActive } : f),
                 );
-                showToast(t("page.toastToggled", { status: form.isActive ? "deaktivirana" : "aktivirana" }), true);
+                showToast(t(form.isActive ? "page.toastDeactivated" : "page.toastActivated"), true);
               } catch {
                 showToast(t("page.toastToggleError"), false);
               }

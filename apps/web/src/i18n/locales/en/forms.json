@@ -1,12 +1,30 @@
 {
   "page": {
     "title": "Forms",
+    "subtitle_one": "{{count}} form · Create surveys and collect responses",
+    "subtitle_other": "{{count}} forms · Create surveys and collect responses",
+    "info": "Create surveys and questionnaires that students fill out via a public link. A form must be active for students to be able to fill it out — inactive forms do not accept new responses.",
+    "backToForms": "Back to forms",
+    "close": "Close",
+    "newForm": "New form",
     "toastUpdated": "Form updated!",
     "toastCreated": "Form created!",
-    "toastToggled": "Form {{status}}",
+    "toastActivated": "Form activated",
+    "toastDeactivated": "Form deactivated",
     "toastToggleError": "Error",
     "toastDeleted": "Form deleted",
     "toastDeleteError": "Error deleting"
+  },
+  "responses": {
+    "subtitle": "Responses · {{count}} entries",
+    "toastUpdated": "Response updated",
+    "toastDeleted": "Response deleted",
+    "toastDeleteError": "Error deleting response",
+    "toastLinkCopied": "Link copied to clipboard",
+    "toastExcelOk": "Excel file created",
+    "toastExcelError": "Error exporting to Excel",
+    "toastPdfOk": "PDF file created",
+    "toastPdfError": "Error exporting to PDF"
   },
   "public": {
     "requiredField": "This field is required",
