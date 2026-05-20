@@ -1,5 +1,6 @@
 // Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
@@ -9,6 +10,7 @@ import { useStudentScoreSubjects } from "../../../features/scoresheet/hooks/useS
 import { SubjectSection } from "../../../features/grades/components/SubjectSection";
 
 export default function GradesPage() {
+  const { t } = useTranslation("subjects");
   const { data: subjectGroups = [], isLoading } = useStudentScoreSubjects();
 
   const totalSheets = useMemo(
@@ -21,22 +23,19 @@ export default function GradesPage() {
       <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Table size={18} className="text-primary-600 mt-1" />}
-          title="Moji poeni"
+          title={t("grades.page.title")}
           subtitle={
             isLoading
               ? ""
               : totalSheets > 0
-              ? `${subjectGroups.length} ${subjectGroups.length === 1 ? "predmeta" : "predmeta"} · ${totalSheets} ${totalSheets === 1 ? "tabela" : "tabele"}`
-              : "Nema tabela poena"
+              ? t("grades.page.subtitle", { count: subjectGroups.length, sheets: totalSheets })
+              : t("grades.page.noSheets")
           }
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Pregled vaših poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa
-            kolonama koje je asistent kreirao.
-          </p>
+          <p>{t("grades.page.info")}</p>
         </div>
 
         {}
@@ -66,7 +65,7 @@ export default function GradesPage() {
 
         {}
         {!isLoading && subjectGroups.length === 0 && (
-          <EmptyState message="Asistenti još nisu kreirali tabele poena za vaše predmete." />
+          <EmptyState message={t("grades.page.empty")} />
         )}
 
         {}

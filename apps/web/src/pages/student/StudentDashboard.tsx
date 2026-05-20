@@ -32,8 +32,6 @@ import type { MyAttendance } from "../../shared/models/Attendance";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
-const DAY_SR = ["NED", "PON", "UTO", "SRE", "ČET", "PET", "SUB"];
-
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
 function SectionHeader({ number, title }: { number: string; title: string }) {
@@ -315,7 +313,7 @@ export default function StudentDashboard() {
     setActiveTab(null);
   };
 
-  const dayName = DAY_SR[now.getDay()];
+  const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
