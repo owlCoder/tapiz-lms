@@ -116,7 +116,7 @@ export function PricingSection() {
                     plan.highlighted
                       ? {
                           background: "var(--color-primary-300)",
-                          color: "#000",
+                          color: "var(--btn-primary-color)",
                           border: "1px solid var(--color-primary-300)",
                         }
                       : {

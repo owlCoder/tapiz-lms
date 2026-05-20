@@ -1,14 +1,19 @@
 import { LogoMark } from "../../../../shared/components/icons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
 
 export default function LoginLeftPanel() {
+  const { t } = useNamespace('auth');
+
+  const chips = t("login.leftPanel.chips", { returnObjects: true }) as string[];
+
   return (
     <div
       className={`
         hidden lg:flex lg:w-[46%] flex-col justify-between relative overflow-hidden
-        bg-ink-200 
+        bg-ink-200
         bg-[linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)]
         bg-size-[24px_24px]
         border-r border-border
@@ -38,7 +43,7 @@ export default function LoginLeftPanel() {
         "
       >
         <div className="text-[11px] font-mono uppercase tracking-wider text-primary-300 mb-4">
-          // WELCOME BACK
+          {t("login.leftPanel.kicker")}
         </div>
         <h1
           className="
@@ -46,14 +51,13 @@ export default function LoginLeftPanel() {
             text-txt-1
           "
         >
-          Prisustvo.<br />
-          Bodovi.<br />
-          <span className="text-primary-300">Sve na jednom</span>
-          <br />
-          mestu.
+          {t("login.leftPanel.line1")}<br />
+          {t("login.leftPanel.line2")}<br />
+          <span className="text-primary-300">{t("login.leftPanel.line3")}</span>
+          {t("login.leftPanel.line4") && <><br />{t("login.leftPanel.line4")}</>}
         </h1>
         <p className="text-txt-2 text-sm max-w-95 leading-relaxed mb-8">
-          QR sken za 2 sekunde, automatsko bodovanje, kalendar svih sesija — od asistenta do dekanata.
+          {t("login.leftPanel.subtitle")}
         </p>
 
         {/* Stat block */}
@@ -87,17 +91,11 @@ export default function LoginLeftPanel() {
 
         {/* Feature chips */}
         <div className="flex flex-wrap gap-1.5 mt-5">
-          {[
-            "QR skeniranje",
-            "Bodovne tabele",
-            "Statistike",
-            "2FA sigurnost",
-            "Centralizovani pristup",
-          ].map((f, i) => (
+          {(Array.isArray(chips) ? chips : []).map((f, i) => (
             <span
               key={i}
               className="
-                py-1 px-2.5 border border-border-hi 
+                py-1 px-2.5 border border-border-hi
                 font-mono text-[10px] tracking-widest uppercase
                 text-txt-3 bg-ink-300
               "
@@ -116,11 +114,11 @@ export default function LoginLeftPanel() {
         "
       >
         <span className="font-mono text-[10px] tracking-[0.15em] text-txt-4">
-          © 2026 TAPIZ LABS
+          {t("login.leftPanel.copyright")}
         </span>
         <span className="flex items-center gap-2 font-mono text-[10px] text-txt-4">
           <span className="w-1.5 h-1.5 bg-good rounded-full animate-pulse" />
-          STATUS · OPERATIONAL
+          {t("login.leftPanel.status")}
         </span>
       </div>
 

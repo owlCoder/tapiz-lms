@@ -52,6 +52,22 @@
       "Nedovoljno": "Insufficient"
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "subtitle": "The path you opened does not exist or has been removed.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Back",
+    "home": "Home"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Access denied",
+    "subtitle": "You do not have permission to access this page.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Back",
+    "home": "Home"
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// changelog",

@@ -20,9 +20,10 @@ function transliterateSrb(str: string): string {
 }
 
 /**
- * Generates UNS institutional email.
+ * Generates institutional email using a generic academic domain.
  * Format: prezime.smerBrojUpisa.godinaUpisa@uns.ac.rs
  * Example: PR 55/2020, Danijel Jovanovic → jovanovic.pr55.2020@uns.ac.rs
+ * The @uns.ac.rs suffix is a default; user can override with any valid email.
  */
 export function generateEmail(
   lastName: string,
@@ -83,7 +84,7 @@ export function validateStep(step: number, form: RegisterForm): string | null {
   // step 1 (institution) is optional — no validation required
   if (step === 2) {
     if (!form.lastName.trim() || !form.firstName.trim()) return "Ime i prezime su obavezni";
-    if (!form.email.endsWith("@uns.ac.rs")) return "Email mora završavati sa @uns.ac.rs";
+    if (!form.email.includes("@") || !form.email.includes(".")) return "Email adresa nije ispravna";
   }
   if (step === 3) {
     if (form.password.length < 6) return "Lozinka mora imati najmanje 6 karaktera";

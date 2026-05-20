@@ -52,6 +52,22 @@
       "Nedovoljno": "Insuffisant"
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a été supprimé.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Retour",
+    "home": "Accueil"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Accès refusé",
+    "subtitle": "Vous n'avez pas la permission d'accéder à cette page.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Retour",
+    "home": "Accueil"
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// journal des modifications",

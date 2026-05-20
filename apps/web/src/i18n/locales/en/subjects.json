@@ -118,7 +118,7 @@
       "errIndex": "Student ID must be between 1 and 300.",
       "errYear": "Enrollment year must be between 2012 and {{max}}.",
       "errGroup": "Group number must be between 1 and 100.",
-      "errEmail": "Email must end with @uns.ac.rs.",
+      "errEmail": "Email address is not valid.",
       "errPassword": "Password must have at least 6 characters."
     }
   },

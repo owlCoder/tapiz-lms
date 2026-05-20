@@ -100,7 +100,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
       const g = parseInt(form.grupa);
       if (isNaN(g) || g < 1 || g > 100) return t("students.add.errGroup");
     }
-    if (!form.email.endsWith("@uns.ac.rs"))
+    if (!form.email.includes("@") || !form.email.includes("."))
       return t("students.add.errEmail");
     if (form.password.length < 6)
       return t("students.add.errPassword");

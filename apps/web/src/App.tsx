@@ -53,6 +53,8 @@ const PublicFormPage   = lazyWithNs(() => import("./pages/public/PublicFormPage"
 const LandingPage      = lazyWithNs(() => import("./pages/public/LandingPage"), ['landing']);
 const StatusPage       = lazyWithNs(() => import("./pages/public/StatusPage"), ['misc']);
 const ChangelogPage    = lazyWithNs(() => import("./pages/public/ChangelogPage"), ['misc']);
+const NotFoundPage     = lazyWithNs(() => import("./pages/public/NotFoundPage"), ['misc']);
+const ForbiddenPage    = lazyWithNs(() => import("./pages/public/ForbiddenPage"), ['misc']);
 
 // Super Admin pages
 const AdminDashboardPage       = lazyWithNs(() => import("./pages/admin/AdminDashboardPage"), ['dashboard', 'admin']);
@@ -165,7 +167,8 @@ export default function App() {
           <Route path="/faculty-manager/students"     element={<ProtectedRoute requiredRole="faculty_manager"><FMStudentsPage /></ProtectedRoute>} />
           <Route path="/faculty-manager/departments"  element={<ProtectedRoute requiredRole="faculty_manager"><FMDepartmentsPage /></ProtectedRoute>} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/403" element={<ForbiddenPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </MaintenanceGate>
     </Suspense>

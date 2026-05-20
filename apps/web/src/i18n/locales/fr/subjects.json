@@ -118,7 +118,7 @@
       "errIndex": "L'ID étudiant doit être compris entre 1 et 300.",
       "errYear": "L'année d'inscription doit être comprise entre 2012 et {{max}}.",
       "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
-      "errEmail": "L'email doit se terminer par @uns.ac.rs.",
+      "errEmail": "L'adresse e-mail n'est pas valide.",
       "errPassword": "Le mot de passe doit comporter au moins 6 caractères."
     }
   },

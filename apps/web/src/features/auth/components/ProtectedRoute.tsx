@@ -21,7 +21,7 @@ export default function ProtectedRoute({ children, requiredRole }: Props) {
   if (isLoading) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (user?.role !== requiredRole) {
-    return <Navigate to={roleHome(user?.role)} replace />;
+    return <Navigate to="/403" replace />;
   }
   return <>{children}</>;
 }

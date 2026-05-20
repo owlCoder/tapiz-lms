@@ -52,6 +52,22 @@
       "Nedovoljno": "Elégtelen"
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Az oldal nem található",
+    "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Vissza",
+    "home": "Főoldal"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Hozzáférés megtagadva",
+    "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Vissza",
+    "home": "Főoldal"
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// változásnapló",

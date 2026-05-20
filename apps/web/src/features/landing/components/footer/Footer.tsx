@@ -125,7 +125,7 @@ export function Footer() {
           {/* Brand */}
           <div className="max-w-xs">
             <div className="flex items-center gap-2.5 mb-4">
-              <LogoMark size={28} className="bg-primary-900 text-white" />
+              <LogoMark size={28} className="bg-primary-900 text-white light-logo" />
               <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
             </div>
             <p className="text-xs leading-relaxed" style={{ color: "var(--color-txt-4)", fontFamily: "var(--font-mono)" }}>

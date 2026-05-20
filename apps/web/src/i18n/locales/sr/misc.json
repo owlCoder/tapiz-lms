@@ -52,6 +52,22 @@
       "Nedovoljno": "Nedovoljno"
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Stranica nije pronađena",
+    "subtitle": "Putanja koju ste otvorili ne postoji ili je uklonjena.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Nazad",
+    "home": "Početna"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Pristup zabranjen",
+    "subtitle": "Nemate dozvolu za pristup ovoj stranici.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Nazad",
+    "home": "Početna"
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// istorija izmena",

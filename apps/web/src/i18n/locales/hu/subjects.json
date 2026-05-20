@@ -118,7 +118,7 @@
       "errIndex": "A hallgatói azonosítónak 1 és 300 között kell lennie.",
       "errYear": "A felvétel évének 2012 és {{max}} között kell lennie.",
       "errGroup": "A csoportszámnak 1 és 100 között kell lennie.",
-      "errEmail": "Az email címnek @uns.ac.rs végződésűnek kell lennie.",
+      "errEmail": "Az email cím nem érvényes.",
       "errPassword": "A jelszónak legalább 6 karakterből kell állnia."
     }
   },

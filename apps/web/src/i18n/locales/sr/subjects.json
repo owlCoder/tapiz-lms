@@ -118,7 +118,7 @@
       "errIndex": "Broj indeksa mora biti između 1 i 300.",
       "errYear": "Godina upisa mora biti između 2012 i {{max}}.",
       "errGroup": "Broj grupe mora biti između 1 i 100.",
-      "errEmail": "Email mora završavati sa @uns.ac.rs.",
+      "errEmail": "Email adresa nije ispravna.",
       "errPassword": "Lozinka mora imati najmanje 6 karaktera."
     }
   },
