@@ -8,6 +8,7 @@ import { X, Check, ArrowRight, Repeat } from "../../../../shared/components/icon
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetOption {
   sheet: SheetSummary;
@@ -18,6 +19,7 @@ interface SheetOption {
 export function TransferWizard({ sheet, onClose, onDone }: {
   sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
 }) {
+  const { t } = useNamespace("scoresheet");
   const [sourceId, setSourceId]       = useState<number | "">("");
   const [sourceSheet, setSourceSheet] = useState<SheetFull | null>(null);
   const [mapping, setMapping]         = useState<Record<number, number>>({});
@@ -74,8 +76,8 @@ export function TransferWizard({ sheet, onClose, onDone }: {
     <BaseModal
       isOpen
       onClose={onClose}
-      title="Prenos poena"
-      subtitle="Kopiranje poena iz prethodne akademske godine"
+      title={t("transfer.title")}
+      subtitle={t("transfer.subtitle")}
       icon={<Repeat size={18} className="text-primary-600" />}
       xShown
     >
@@ -84,18 +86,20 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <Check size={28} className="text-green-600" />
           </div>
-          <p className="text-lg font-semibold text-gray-900">Prenos završen</p>
+          <p className="text-lg font-semibold text-gray-900">{t("transfer.done")}</p>
           <p className="text-sm text-gray-500 mt-1">
-            Preneto <span className="font-bold text-emerald-600">{result.transferred}</span> vrednosti celija
+            {t("transfer.transferredCount", { count: "" }).split("<bold>")[0]}
+            <span className="font-bold text-emerald-600">{result.transferred}</span>
+            {t("transfer.transferredCount", { count: "" }).split("</bold>")[1]}
           </p>
           <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Check size={14} />}>
-            Gotovo
+            {t("transfer.doneBtn")}
           </Button>
         </div>
       ) : (
         <div className="space-y-5">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1.5">Izvorna tabela</label>
+            <label className="block text-xs font-medium text-gray-600 mb-1.5">{t("transfer.sourceLabel")}</label>
             {loadingAll ? (
               <Skeleton className="h-9 w-full rounded-lg" />
             ) : (
@@ -104,7 +108,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                 value={sourceId}
                 onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
               >
-                <option value="">— Odaberi —</option>
+                <option value="">{t("transfer.selectSource")}</option>
                 {allOptions.map(o => (
                   <option key={o.sheet.id} value={o.sheet.id}>
                     [{o.subjectCode}] {o.subjectName} — {o.sheet.name} ({o.sheet.academicYear})
@@ -128,8 +132,8 @@ export function TransferWizard({ sheet, onClose, onDone }: {
 
           {sourceSheet && !loadingSrc && (
             <div>
-              <p className="text-xs font-medium text-gray-600 mb-2">Mapiranje kolona</p>
-              {srcCols.length === 0 && <p className="text-xs text-gray-400">Nema numerickih kolona.</p>}
+              <p className="text-xs font-medium text-gray-600 mb-2">{t("transfer.mappingLabel")}</p>
+              {srcCols.length === 0 && <p className="text-xs text-gray-400">{t("transfer.noNumericCols")}</p>}
               <div className="space-y-2">
                 {srcCols.map(sc => (
                   <div key={sc.id} className="flex items-center gap-3">
@@ -140,7 +144,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                       value={mapping[sc.id] ?? ""}
                       onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
                     >
-                      <option value="">— Ne prenosi —</option>
+                      <option value="">{t("transfer.skipCol")}</option>
                       {tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>
@@ -158,10 +162,10 @@ export function TransferWizard({ sheet, onClose, onDone }: {
               loading={loading}
               icon={<Repeat size={14} />}
             >
-              {loading ? "Prenos..." : "Prenos poena"}
+              {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
             </Button>
             <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-              Odustani
+              {t("transfer.cancelBtn")}
             </Button>
           </div>
         </div>

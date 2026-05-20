@@ -94,24 +94,34 @@
   "assistants": {
     "title": "Oktatók",
     "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
+    "info": "Az összes oktató áttekintése kereséssel, intézményváltással és fiókaktiválással. A terv a kartól öröklődik.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "OKTATÓK LISTÁJA",
     "empty": "Nincs oktató",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
-      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Az oktató nem tud majd bejelentkezni a rendszerbe.",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "Az oktató ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
     }
   },
   "faculties": {
     "title": "Karok",
     "subtitleSelected": "{{count}} kar · {{name}}",
     "subtitleEmpty": "Válasszon egyetemet a karok megtekintéséhez",
+    "toggleOpen": "Új kar",
+    "toggleClose": "Bezárás",
+    "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
     "sectionUniversity": "EGYETEM KIVÁLASZTÁSA",
     "section": "KAROK LISTÁJA",
     "universityLabel": "Egyetem",
     "empty": "Nincs kar",
     "confirm": {
       "deleteTitle": "Törli a \"{{name}}\"?",
-      "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész."
+      "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész.",
+      "deleteLabel": "Törlés"
     }
   },
   "departments": {
@@ -132,6 +142,11 @@
     "emptyDepts": "Nincs tanszék",
     "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
     "emptyChairsNone": "Nincs szék",
+    "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett — az adatkohézió megőrzéséhez használja az archiválást.",
+    "nameLabel": "Név",
+    "shortNameLabel": "Rövid név (opcionális)",
+    "cancelLabel": "Mégse",
+    "saveLabel": "Mentés",
     "confirm": {
       "archiveTitle": "Archiválja a \"{{name}}\"?",
       "restoreTitle": "Visszaállítja a \"{{name}}\"?"
@@ -140,22 +155,37 @@
   "students": {
     "title": "Hallgatók",
     "subtitle": "Aktiválás és kar · {{count}} hallgató",
+    "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel és fiókstátusz-változtatással.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "HALLGATÓK LISTÁJA",
     "empty": "Nincs hallgató",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
-      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?"
+      "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
     }
   },
   "facultyManagers": {
     "title": "Kari felelős személyek",
     "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelős személy",
+    "toggleOpen": "Új menedzser",
+    "toggleClose": "Bezárás",
+    "info": "Kari menedzserek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
     "section": "MENEDZSEREK LISTÁJA",
     "empty": "Nincs menedzser",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "deactivateDesc": "A menedzser nem tud majd bejelentkezni a rendszerbe.",
       "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
-      "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?"
+      "activateDesc": "A menedzser ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás",
+      "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "A menedzser fiókja véglegesen törlésre kerül. Ez a művelet visszafordíthatatlan.",
+      "deleteLabel": "Törlés"
     }
   },
   "fm": {

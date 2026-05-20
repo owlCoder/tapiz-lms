@@ -12,6 +12,12 @@
     "update": "Ажурирања",
     "appInfo": "Информације о апликацији"
   },
+  "roles": {
+    "superAdmin": "Супер Админ",
+    "facultyManager": "Менаџер факултета",
+    "assistant": "Наставно особље",
+    "student": "Студент"
+  },
   "account": {
     "security": "Безбедност",
     "changePassword": "Промена лозинке",

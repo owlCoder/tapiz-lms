@@ -22,7 +22,8 @@
       "4": "JEU",
       "5": "VEN",
       "6": "SAM"
-    }
+    },
+    "managerFallback": "Responsable"
   },
   "student": {
     "kpi": {

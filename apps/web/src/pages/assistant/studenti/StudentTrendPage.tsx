@@ -8,6 +8,7 @@ import { useMySubjects, useSubjectStudents } from "../../../features/subjects/ho
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { User, Book, Search, X, Info } from "../../../shared/components/icons";
 import { StudentPicker } from "../../../features/analytics/components/student-trend/StudentPicker";
+import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SubjectDataFetcher } from "../../../features/analytics/components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 
@@ -206,9 +207,7 @@ export default function StudentTrendPage() {
                   {selectedStudent && (
                     <div className="border border-border bg-ink-300 p-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="size-9 bg-primary-700 flex items-center justify-center text-white text-sm font-(--font-mono) shrink-0">
-                          {selectedStudent.firstName?.[0]}{selectedStudent.lastName?.[0]}
-                        </div>
+                        <UserInitialsAvatar firstName={selectedStudent.firstName} lastName={selectedStudent.lastName} size="md" />
                         <div className="min-w-0">
                           <div className="font-display text-sm font-semibold text-txt-1 truncate">
                             {selectedStudent.firstName} {selectedStudent.lastName}

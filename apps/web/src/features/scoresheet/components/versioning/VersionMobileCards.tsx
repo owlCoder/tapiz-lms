@@ -1,5 +1,6 @@
 import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   versions: SheetVersionSummary[];
@@ -28,10 +29,11 @@ export function VersionMobileCards({
   onSelectCompareBase,
   compareLoading,
 }: Props) {
+  const { t } = useNamespace("scoresheet");
   if (versions.length === 0) {
     return (
       <div className="block md:hidden text-center text-gray-400 text-sm py-10">
-        Nema verzija na ovoj stranici
+        {t("versionTable.noVersions")}
       </div>
     );
   }
@@ -55,7 +57,7 @@ export function VersionMobileCards({
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="min-w-0">
                   {isCompareBase && (
-                    <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mb-1 uppercase tracking-wide">Osnova</span>
+                    <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mb-1 uppercase tracking-wide">{t("versionTable.baseLabel")}</span>
                   )}
                   <p className="font-semibold text-gray-800 text-sm truncate">{v.label}</p>
                   <p className="text-xs text-primary-600 mt-0.5">{formatDate(v.createdAt)}</p>
@@ -78,7 +80,7 @@ export function VersionMobileCards({
                           ? "bg-violet-50 hover:bg-violet-100 text-violet-500"
                           : "bg-violet-50 hover:bg-violet-100 text-violet-400",
                     ].join(" ")}
-                    title={isCompareBase ? "Otkaži odabir osnove" : compareBase ? "Uporedi sa ovom verzijom" : "Postavi kao osnovu za poređenje"}
+                    title={isCompareBase ? t("versionTable.cancelCompareBase") : compareBase ? t("versionTable.compareWith") : t("versionTable.compareBase")}
                   >
                     {isCompareLoading
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />
@@ -90,7 +92,7 @@ export function VersionMobileCards({
                     onClick={(e) => { e.stopPropagation(); onVsCurrent(v); }}
                     disabled={isVsCurrentLoading}
                     className="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-500 transition-colors disabled:opacity-50"
-                    title="Uporedi sa trenutnom tabelom"
+                    title={t("versionTable.vsCurrentTitle")}
                   >
                     {isVsCurrentLoading
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
@@ -101,7 +103,7 @@ export function VersionMobileCards({
                   onClick={() => onRestore(v)}
                   disabled={restoring === v.id}
                   className="p-2 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-600 transition-colors disabled:opacity-50"
-                  title="Vrati"
+                  title={t("versionTable.restoreTitle")}
                 >
                   {restoring === v.id
                     ? <span className="w-3.5 h-3.5 rounded-full border-2 border-primary-700 border-t-transparent animate-spin block" />

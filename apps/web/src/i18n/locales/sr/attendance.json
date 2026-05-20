@@ -49,7 +49,17 @@
   },
   "sessionTable": {
     "student": "Student",
-    "session": "Termin"
+    "session": "Termin",
+    "colSession": "Termin",
+    "colType": "Tip",
+    "colStatus": "Status",
+    "colExpires": "Ističe",
+    "colCreated": "Kreiran",
+    "colAttendance": "Prisustvo",
+    "viewBtn": "Pregled prisustva",
+    "viewBtnShort": "Pregled",
+    "viewBtnTitle": "Prikaži listu studenata i njihovo prisustvo na ovom terminu",
+    "deleteTitle": "Obriši termin i sva prisustva vezana za njega — akcija je nepovratna"
   },
   "absences": {
     "noSessions": "Ovaj predmet nema evidentiranih termina.",

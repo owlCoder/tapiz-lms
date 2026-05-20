@@ -49,7 +49,17 @@
   },
   "sessionTable": {
     "student": "Студент",
-    "session": "Термин"
+    "session": "Термин",
+    "colSession": "Термин",
+    "colType": "Тип",
+    "colStatus": "Статус",
+    "colExpires": "Истиче",
+    "colCreated": "Креиран",
+    "colAttendance": "Присуство",
+    "viewBtn": "Преглед присуства",
+    "viewBtnShort": "Преглед",
+    "viewBtnTitle": "Прикажи листу студената и њихово присуство на овом термину",
+    "deleteTitle": "Обриши термин и сва присуства везана за њега — акција је неповратна"
   },
   "absences": {
     "noSessions": "Овај предмет нема евидентираних термина.",

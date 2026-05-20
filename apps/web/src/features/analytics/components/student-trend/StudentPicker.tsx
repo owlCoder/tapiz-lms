@@ -4,6 +4,7 @@ import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import type { Student } from "../../../../shared/models/Student";
 import { UserInitialsAvatar } from "../../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SkeletonTable } from "../../../../shared/components/ui/skeleton/TableSkeletons";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export interface StudentPickerProps {
   students: Student[];
@@ -28,6 +29,7 @@ export function StudentPicker({
   onSelectStudent,
   loading,
 }: StudentPickerProps) {
+  const { t } = useNamespace('subjects');
   return (
     <div className="space-y-3">
       {loading ? (
@@ -40,7 +42,7 @@ export function StudentPicker({
       ) : (
         <>
           <div className="kicker text-txt-4">
-            Prikazano {students.length} od {totalItems} studenata
+            {t("trendPage.pickerShown", { shown: students.length, total: totalItems })}
           </div>
           <div className="max-h-80 overflow-y-auto border border-border divide-y divide-border">
             {students.map((s) => (
@@ -73,7 +75,7 @@ export function StudentPicker({
             {students.length === 0 && (
               <div className="flex flex-col items-center justify-center py-8 text-txt-4">
                 <User size={28} className="mb-2 opacity-30" />
-                <p className="text-xs text-txt-3">Nema studenata koji zadovoljavaju filtere</p>
+                <p className="text-xs text-txt-3">{t("trendPage.pickerEmpty")}</p>
               </div>
             )}
           </div>

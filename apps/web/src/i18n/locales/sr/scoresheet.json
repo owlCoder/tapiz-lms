@@ -20,6 +20,49 @@
   "transferTooltip": "Prenesi poene iz prethodne verzije tabele u trenutnu",
   "historyTooltip": "Pregledaj sve prethodne verzije i izmene ove tabele",
   "changeLog": "Spisak izmena",
+  "toolbar": {
+    "searchPlaceholder": "Pretražite tabelu...",
+    "shiftEnterHint": "Shift+Enter za prelazak u novi red u tekst koloni",
+    "transferredPoints": "Preneti poeni",
+    "saving": "Čuvanje...",
+    "unhideAll": "Prikaži sve ({{count}})",
+    "importStudents": "Uvoz studenata",
+    "addRow": "Red",
+    "addCol": "Kolona"
+  },
+  "colMenu": {
+    "rename": "Promena naziva",
+    "edit": "Izmena kolone",
+    "hide": "Sakrij kolonu",
+    "delete": "Obriši kolonu"
+  },
+  "toasts": {
+    "columnDeleted": "Kolona obrisana.",
+    "columnUpdated": "Kolona ažurirana."
+  },
+  "confirm": {
+    "deleteColTitle": "Brisanje kolone",
+    "deleteColDesc": "Ova akcija je trajna.",
+    "deleteRowTitle": "Brisanje reda",
+    "deleteRowDesc": "Biće obrisan red i sve vrednosti.",
+    "deleteSheetTitle": "Obriši tabelu",
+    "deleteSheetDesc": "Biće obrisana cela tabela. Ova akcija je trajna."
+  },
+  "transfer": {
+    "title": "Prenos poena",
+    "subtitle": "Kopiranje poena iz prethodne akademske godine",
+    "done": "Prenos završen",
+    "transferredCount": "Preneto <bold>{{count}}</bold> vrednosti ćelija",
+    "doneBtn": "Gotovo",
+    "sourceLabel": "Izvorna tabela",
+    "selectSource": "— Odaberi —",
+    "mappingLabel": "Mapiranje kolona",
+    "noNumericCols": "Nema numeričkih kolona.",
+    "skipCol": "— Ne prenosi —",
+    "btnLoading": "Prenos...",
+    "btnLabel": "Prenos poena",
+    "cancelBtn": "Odustani"
+  },
   "modal": {
     "title": "Nova tabela",
     "subtitle": "Kreiranje nove tabele sa kolonama",
@@ -28,5 +71,35 @@
     "yearLabel": "Akademska godina",
     "yearPlaceholder": "npr. 2025-2026",
     "create": "Kreiraj"
+  },
+  "diff": {
+    "title": "Uporedni prikaz izmena",
+    "subtitle": "Promene između verzija tabele",
+    "noChanges": "Nema razlika",
+    "identicalContent": "Obe verzije imaju identičan sadržaj",
+    "badgeCells": "izmena poena",
+    "badgeRowAdded": "novih studenata",
+    "badgeRowRemoved": "uklonjenih studenata",
+    "badgeCols": "promena kolona",
+    "listViewTitle": "Lista promena",
+    "tableViewTitle": "Tabelarni prikaz",
+    "colAdded": "Kolona {{name}} dodata",
+    "colRemoved": "Kolona {{name}} uklonjena",
+    "rowAdded": "Dodat",
+    "rowRemoved": "Uklonjen"
+  },
+  "versionTable": {
+    "colName": "Naziv",
+    "colAuthor": "Autor",
+    "colCreated": "Kreirano",
+    "colActions": "Akcije",
+    "baseLabel": "Osnova",
+    "noVersions": "Nema verzija na ovoj stranici",
+    "compareBase": "Postavi kao osnovu za poređenje",
+    "cancelCompareBase": "Otkaži odabir osnove",
+    "compareWith": "Uporedi sa ovom verzijom",
+    "vsCurrentTitle": "Uporedi sa trenutnom tabelom",
+    "restoreTitle": "Vrati",
+    "deleteTitle": "Brisanje"
   }
 }

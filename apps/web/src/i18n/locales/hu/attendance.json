@@ -49,7 +49,17 @@
   },
   "sessionTable": {
     "student": "Hallgató",
-    "session": "Foglalkozás"
+    "session": "Foglalkozás",
+    "colSession": "Alkalom",
+    "colType": "Típus",
+    "colStatus": "Állapot",
+    "colExpires": "Lejár",
+    "colCreated": "Létrehozva",
+    "colAttendance": "Jelenlét",
+    "viewBtn": "Jelenlét megtekintése",
+    "viewBtnShort": "Megtekintés",
+    "viewBtnTitle": "Hallgatók listájának és jelenlétének megjelenítése ennél az alkalomnál",
+    "deleteTitle": "Alkalom és az összes kapcsolódó jelenlét törlése — visszavonhatatlan"
   },
   "absences": {
     "noSessions": "Ehhez a tárgyhoz nincs rögzített foglalkozás.",

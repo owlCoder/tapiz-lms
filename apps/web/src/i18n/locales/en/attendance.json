@@ -49,7 +49,17 @@
   },
   "sessionTable": {
     "student": "Student",
-    "session": "Session"
+    "session": "Session",
+    "colSession": "Session",
+    "colType": "Type",
+    "colStatus": "Status",
+    "colExpires": "Expires",
+    "colCreated": "Created",
+    "colAttendance": "Attendance",
+    "viewBtn": "View attendance",
+    "viewBtnShort": "View",
+    "viewBtnTitle": "Show student list and their attendance for this session",
+    "deleteTitle": "Delete session and all linked attendance records — irreversible"
   },
   "absences": {
     "noSessions": "This subject has no recorded sessions.",

@@ -124,7 +124,13 @@ async function loadNamespace(lang: Lang, ns: Namespace) {
   i18n.addResourceBundle(lang, ns, (mod as { default: unknown }).default ?? mod)
 }
 
-export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ['common']) {
+const ALL_NAMESPACES: Namespace[] = [
+  'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
+  'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
+  'onboarding', 'notifications', 'calendar', 'misc',
+]
+
+export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {
   await Promise.all(namespaces.map(ns => loadNamespace(lang, ns)))
   await i18n.changeLanguage(lang)
 }
@@ -147,7 +153,7 @@ i18n.use(initReactI18next).init({
   react: { useSuspense: false },
 })
 
-// Load common namespace before announcing the language — no flash
-loadAndSwitch(initialLang, ['common'])
+// Load all namespaces for the initial language before announcing it
+loadAndSwitch(initialLang)
 
 export default i18n

@@ -49,7 +49,17 @@
   },
   "sessionTable": {
     "student": "Étudiant",
-    "session": "Séance"
+    "session": "Séance",
+    "colSession": "Séance",
+    "colType": "Type",
+    "colStatus": "Statut",
+    "colExpires": "Expire",
+    "colCreated": "Créé",
+    "colAttendance": "Présence",
+    "viewBtn": "Voir les présences",
+    "viewBtnShort": "Voir",
+    "viewBtnTitle": "Afficher la liste des étudiants et leur présence pour cette séance",
+    "deleteTitle": "Supprimer la séance et toutes les présences liées — action irréversible"
   },
   "absences": {
     "noSessions": "Cette matière n'a aucune séance enregistrée.",

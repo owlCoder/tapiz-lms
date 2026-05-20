@@ -1,5 +1,5 @@
 // Desktop table for the sessions page.
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../../i18n/useNamespace";
 import { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
@@ -35,18 +35,18 @@ const TD_STYLE: React.CSSProperties = {
 };
 
 export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }: TableProps) {
-  const { t } = useTranslation("attendance");
+  const { t } = useNamespace("attendance");
   return (
     <div className="hidden md:block" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
       <table className="w-full text-sm">
         <thead>
           <tr>
-            <th style={TH_STYLE}>Termin</th>
-            <th style={TH_STYLE}>Tip</th>
-            <th style={TH_STYLE}>Status</th>
-            <th style={TH_STYLE}>Istice</th>
-            <th style={TH_STYLE}>Kreiran</th>
-            <th style={{ ...TH_STYLE, textAlign: "right" }}>Prisustvo</th>
+            <th style={TH_STYLE}>{t("sessionTable.colSession")}</th>
+            <th style={TH_STYLE}>{t("sessionTable.colType")}</th>
+            <th style={TH_STYLE}>{t("sessionTable.colStatus")}</th>
+            <th style={TH_STYLE}>{t("sessionTable.colExpires")}</th>
+            <th style={TH_STYLE}>{t("sessionTable.colCreated")}</th>
+            <th style={{ ...TH_STYLE, textAlign: "right" }}>{t("sessionTable.colAttendance")}</th>
           </tr>
         </thead>
         <tbody>
@@ -74,7 +74,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                       fontWeight: 700,
                       color: "var(--color-primary-300)",
                     }}>
-                      Termin&nbsp;{s.sessionNumber}
+                      {t("sessionTable.colSession")}&nbsp;{s.sessionNumber}
                     </span>
                   </div>
                 </td>
@@ -92,7 +92,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                   <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "nowrap" }}>
                     <button
                       onClick={() => onOpen(s)}
-                      title="Prikaži listu studenata i njihovo prisustvo na ovom terminu"
+                      title={t("sessionTable.viewBtnTitle")}
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -111,13 +111,13 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
                     >
                       <Users size={13} />
-                      <span className="hidden sm:inline">Pregled prisustva</span>
-                      <span className="sm:hidden">Pregled</span>
+                      <span className="hidden sm:inline">{t("sessionTable.viewBtn")}</span>
+                      <span className="sm:hidden">{t("sessionTable.viewBtnShort")}</span>
                     </button>
                     <button
                       onClick={() => onDelete(s.id)}
                       disabled={deletingId === s.id}
-                      title="Obriši termin i sva prisustva vezana za njega — akcija je nepovratna"
+                      title={t("sessionTable.deleteTitle")}
                       style={{
                         display: "inline-flex",
                         alignItems: "center",

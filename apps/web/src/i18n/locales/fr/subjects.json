@@ -32,20 +32,8 @@
     "inactive": "Inactives"
   },
   "form": {
-    "editTitle": "Modifier la matière",
-    "newTitle": "Nouvelle matière",
-    "subtitle": "Saisir les détails de la matière",
-    "nameLabel": "Nom de la matière",
-    "namePlaceholder": "ex. Introduction à la programmation",
-    "codeLabel": "Code matière",
-    "codePlaceholder": "ex. CS101",
-    "yearLabel": "Année académique",
-    "currentYear": " (en cours)",
-    "maxAbsences": "Absences max.",
-    "maxAbsencesPlaceholder": "ex. 5",
-    "majorLabel": "Filière",
-    "majorNote": "ne peut pas être modifié",
-    "saveChanges": "Enregistrer les modifications"
+    "savingChanges": "Enregistrement des modifications",
+    "confirm": "Confirmer"
   },
   "students": {
     "page": {
@@ -143,7 +131,18 @@
       "b": "o",
       "kb": "Ko",
       "mb": "Mo"
-    }
+    },
+    "new": "Nouveau document",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer le document",
+    "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
+    "emptyState": "Aucun document. Créez le premier.",
+    "item_one": "{{count}} élément",
+    "item_other": "{{count}} éléments",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "uploadError": "Erreur lors du téléversement"
   },
   "posts": {
     "downloadError": "Erreur lors du téléchargement du fichier",
@@ -179,26 +178,6 @@
     "uploadError": "Erreur lors du téléversement",
     "deleteFileError": "Erreur lors de la suppression du fichier",
     "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
-  },
-  "materials": {
-    "download": "Télécharger",
-    "deleteFile": "Supprimer",
-    "sizes": {
-      "b": "o",
-      "kb": "Ko",
-      "mb": "Mo"
-    },
-    "new": "Nouveau document",
-    "edit": "Modifier",
-    "delete": "Supprimer",
-    "deleteTitle": "Supprimer le document",
-    "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
-    "emptyState": "Aucun document. Créez le premier.",
-    "item_one": "{{count}} élément",
-    "item_other": "{{count}} éléments",
-    "moveUp": "Monter",
-    "moveDown": "Descendre",
-    "uploadError": "Erreur lors du téléversement"
   },
   "list": {
     "emptyActive": "Vous n'avez aucune matière active.",
@@ -277,7 +256,9 @@
     "selectStudent": "Sélectionnez un étudiant dans la liste",
     "selectStudentHint": "Vous verrez un aperçu détaillé de la présence par matière",
     "loadingSubjects": "Chargement des matières...",
-    "noSubjects": "Vous n'avez aucune matière"
+    "noSubjects": "Vous n'avez aucune matière",
+    "pickerShown": "Affichage de {{shown}} sur {{total}} étudiants",
+    "pickerEmpty": "Aucun étudiant ne correspond aux filtres"
   },
   "enrollment": {
     "enrolledTitle": "Inscrits",
@@ -301,11 +282,11 @@
   },
   "detailPanel": {
     "tabStudents": "Étudiants",
-    "tabAssistants": "Assistants"
-  },
-  "form": {
-    "savingChanges": "Enregistrement des modifications",
-    "confirm": "Confirmer"
+    "tabAssistants": "Assistants",
+    "selectSubject": "Sélectionnez un cours pour plus de détails",
+    "selectInactive": "Sélectionnez un cours inactif pour plus de détails",
+    "inactiveMsg": "Le cours <strong>{{name}}</strong> est inactif.",
+    "activateBtn": "Activer le cours"
   },
   "selector": {
     "emptyStudent": "Vous n'êtes inscrit à aucune matière",

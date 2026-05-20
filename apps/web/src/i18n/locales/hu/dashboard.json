@@ -22,7 +22,8 @@
       "4": "CSÜ",
       "5": "PÉN",
       "6": "SZO"
-    }
+    },
+    "managerFallback": "Menedzser"
   },
   "student": {
     "kpi": {

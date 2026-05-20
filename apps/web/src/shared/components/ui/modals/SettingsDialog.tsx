@@ -20,11 +20,11 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
 
   const NAV_ITEMS = NAV_SECTION_IDS.map((id) => ({
     id,
-    label: t(`settings.nav.${id}`),
+    label: t(`nav.${id}`),
     icon: NAV_ICONS[id],
   }));
 
-  const sectionTitle = t(`settings.sections.${section === "about" ? "appInfo" : section}`);
+  const sectionTitle = t(`sections.${section === "about" ? "appInfo" : section}`);
 
   return createPortal(
     <div

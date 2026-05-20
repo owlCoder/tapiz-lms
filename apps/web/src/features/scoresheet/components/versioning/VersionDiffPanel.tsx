@@ -8,6 +8,7 @@ import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { computeUnifiedChanges } from "../../../../helpers/computeTableDiff";
 import { Badge, ValuePill } from "./DiffBadge";
 import { TabularDiffView } from "./TabularDiffView";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface VersionDiffModalProps {
   isOpen: boolean;
@@ -28,6 +29,7 @@ export function VersionDiffModal({
   currentSheet,
   newerLabel,
 }: VersionDiffModalProps) {
+  const { t } = useNamespace("scoresheet");
   const [page, setPage] = useState(1);
   const pageSize = 7;
   const [viewMode, setViewMode] = useState<ViewMode>("table");
@@ -78,8 +80,8 @@ export function VersionDiffModal({
               <Compare size={16} />
             </div>
             <div>
-              <h2 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>Uporedni prikaz izmena</h2>
-              <p className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>Promene izmedu verzija tabele</p>
+              <h2 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("diff.title")}</h2>
+              <p className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>{t("diff.subtitle")}</p>
             </div>
           </div>
           <button
@@ -102,17 +104,17 @@ export function VersionDiffModal({
               <div className="flex items-center justify-between gap-2 pt-3 pb-0 flex-wrap shrink-0">
                 {/* Badges group */}
                 <div className="flex flex-wrap gap-1">
-                  {cellCount > 0 && <Badge label="izmena poena" count={cellCount} color="#38d4f0" />}
-                  {rowAddedCount > 0 && <Badge label="novih studenata" count={rowAddedCount} color="#4dd6a3" />}
-                  {rowRemovedCount > 0 && <Badge label="uklonjenih studenata" count={rowRemovedCount} color="#ff7a4d" />}
-                  {colCount > 0 && <Badge label="promena kolona" count={colCount} color="#a78bfa" />}
+                  {cellCount > 0 && <Badge label={t("diff.badgeCells")} count={cellCount} color="#38d4f0" />}
+                  {rowAddedCount > 0 && <Badge label={t("diff.badgeRowAdded")} count={rowAddedCount} color="#4dd6a3" />}
+                  {rowRemovedCount > 0 && <Badge label={t("diff.badgeRowRemoved")} count={rowRemovedCount} color="#ff7a4d" />}
+                  {colCount > 0 && <Badge label={t("diff.badgeCols")} count={colCount} color="#a78bfa" />}
                 </div>
 
                 {/* View mode toggle */}
                 <div className="flex items-center gap-1 p-0.5" style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)" }}>
                   <button
                     onClick={() => setViewMode("list")}
-                    title="Lista promena"
+                    title={t("diff.listViewTitle")}
                     className="p-1.5 transition-colors"
                     style={viewMode === "list"
                       ? { background: "var(--color-ink-200)", color: "var(--color-primary-400)" }
@@ -122,7 +124,7 @@ export function VersionDiffModal({
                   </button>
                   <button
                     onClick={() => setViewMode("table")}
-                    title="Tabelarni prikaz"
+                    title={t("diff.tableViewTitle")}
                     className="p-1.5 transition-colors"
                     style={viewMode === "table"
                       ? { background: "var(--color-ink-200)", color: "var(--color-primary-400)" }
@@ -142,8 +144,8 @@ export function VersionDiffModal({
               {noChanges ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
                   <div className="w-10 h-10 flex items-center justify-center text-xl" style={{ background: "rgba(77,214,163,0.15)", border: "1px solid rgba(77,214,163,0.3)", color: "var(--color-good)" }}>?</div>
-                  <p className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>Nema razlika</p>
-                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Obe verzije imaju identican sadržaj</p>
+                  <p className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{t("diff.noChanges")}</p>
+                  <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("diff.identicalContent")}</p>
                 </div>
               ) : (
                 <>
@@ -193,7 +195,7 @@ export function VersionDiffModal({
                           <span className="text-[9px] font-semibold px-1.5 py-0.5 whitespace-nowrap shrink-0" style={isAdded
                             ? { background: "rgba(77,214,163,0.2)", color: "var(--color-good)" }
                             : { background: "rgba(255,122,77,0.2)", color: "var(--color-warn)" }}>
-                            {isAdded ? "Dodat" : "Uklonjen"}
+                            {isAdded ? t("diff.rowAdded") : t("diff.rowRemoved")}
                           </span>
                         </div>
                       );
@@ -213,11 +215,9 @@ export function VersionDiffModal({
                               </>
                             ) : (
                               <>
-                                Kolona{" "}
-                                <span className="font-semibold font-mono" style={{ color: change.kind === "added" ? "var(--color-good)" : "var(--color-warn)" }}>
-                                  {change.name}
-                                </span>{" "}
-                                {change.kind === "added" ? "dodata" : "uklonjena"}
+                                {change.kind === "added"
+                                  ? t("diff.colAdded", { name: change.name })
+                                  : t("diff.colRemoved", { name: change.name })}
                               </>
                             )}
                           </span>

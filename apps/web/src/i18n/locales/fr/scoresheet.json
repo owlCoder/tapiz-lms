@@ -20,6 +20,49 @@
   "transferTooltip": "Transférer les points d'une version précédente vers la version actuelle",
   "historyTooltip": "Voir toutes les versions précédentes et les modifications",
   "changeLog": "Journal des modifications",
+  "toolbar": {
+    "searchPlaceholder": "Rechercher dans le tableau...",
+    "shiftEnterHint": "Shift+Enter pour insérer une nouvelle ligne dans les colonnes texte",
+    "transferredPoints": "Points transférés",
+    "saving": "Enregistrement...",
+    "unhideAll": "Tout afficher ({{count}})",
+    "importStudents": "Importer des étudiants",
+    "addRow": "Ligne",
+    "addCol": "Colonne"
+  },
+  "colMenu": {
+    "rename": "Renommer",
+    "edit": "Modifier la colonne",
+    "hide": "Masquer la colonne",
+    "delete": "Supprimer la colonne"
+  },
+  "toasts": {
+    "columnDeleted": "Colonne supprimée.",
+    "columnUpdated": "Colonne mise à jour."
+  },
+  "confirm": {
+    "deleteColTitle": "Supprimer la colonne",
+    "deleteColDesc": "Cette action est permanente.",
+    "deleteRowTitle": "Supprimer la ligne",
+    "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
+    "deleteSheetTitle": "Supprimer le tableau",
+    "deleteSheetDesc": "Tout le tableau sera supprimé. Cette action est permanente."
+  },
+  "transfer": {
+    "title": "Transfert de points",
+    "subtitle": "Copier les points d'une année académique précédente",
+    "done": "Transfert terminé",
+    "transferredCount": "<bold>{{count}}</bold> valeurs de cellules transférées",
+    "doneBtn": "Terminé",
+    "sourceLabel": "Tableau source",
+    "selectSource": "— Sélectionner —",
+    "mappingLabel": "Correspondance des colonnes",
+    "noNumericCols": "Aucune colonne numérique.",
+    "skipCol": "— Ignorer —",
+    "btnLoading": "Transfert...",
+    "btnLabel": "Transférer les points",
+    "cancelBtn": "Annuler"
+  },
   "modal": {
     "title": "Nouvelle feuille",
     "subtitle": "Créer une nouvelle feuille avec des colonnes",
@@ -28,6 +71,36 @@
     "yearLabel": "Année académique",
     "yearPlaceholder": "ex. 2025-2026",
     "create": "Créer"
+  },
+  "diff": {
+    "title": "Vue comparative des modifications",
+    "subtitle": "Modifications entre les versions du tableau",
+    "noChanges": "Aucune différence",
+    "identicalContent": "Les deux versions ont un contenu identique",
+    "badgeCells": "modifications de points",
+    "badgeRowAdded": "nouveaux étudiants",
+    "badgeRowRemoved": "étudiants supprimés",
+    "badgeCols": "modifications de colonnes",
+    "listViewTitle": "Vue liste",
+    "tableViewTitle": "Vue tableau",
+    "colAdded": "Colonne {{name}} ajoutée",
+    "colRemoved": "Colonne {{name}} supprimée",
+    "rowAdded": "Ajouté",
+    "rowRemoved": "Supprimé"
+  },
+  "versionTable": {
+    "colName": "Nom",
+    "colAuthor": "Auteur",
+    "colCreated": "Créé",
+    "colActions": "Actions",
+    "baseLabel": "Base",
+    "noVersions": "Aucune version sur cette page",
+    "compareBase": "Définir comme base de comparaison",
+    "cancelCompareBase": "Annuler la sélection de base",
+    "compareWith": "Comparer avec cette version",
+    "vsCurrentTitle": "Comparer avec la feuille actuelle",
+    "restoreTitle": "Restaurer",
+    "deleteTitle": "Supprimer"
   },
   "quiz": {
     "attemptNumber": "#{{number}}"

@@ -20,6 +20,49 @@
   "transferTooltip": "Transfer points from a previous sheet version to the current one",
   "historyTooltip": "View all previous versions and changes to this sheet",
   "changeLog": "Change log",
+  "toolbar": {
+    "searchPlaceholder": "Search table...",
+    "shiftEnterHint": "Shift+Enter to insert a new line in text columns",
+    "transferredPoints": "Transferred points",
+    "saving": "Saving...",
+    "unhideAll": "Show all ({{count}})",
+    "importStudents": "Import students",
+    "addRow": "Row",
+    "addCol": "Column"
+  },
+  "colMenu": {
+    "rename": "Rename",
+    "edit": "Edit column",
+    "hide": "Hide column",
+    "delete": "Delete column"
+  },
+  "toasts": {
+    "columnDeleted": "Column deleted.",
+    "columnUpdated": "Column updated."
+  },
+  "confirm": {
+    "deleteColTitle": "Delete column",
+    "deleteColDesc": "This action is permanent.",
+    "deleteRowTitle": "Delete row",
+    "deleteRowDesc": "The row and all its values will be deleted.",
+    "deleteSheetTitle": "Delete sheet",
+    "deleteSheetDesc": "The entire sheet will be deleted. This action is permanent."
+  },
+  "transfer": {
+    "title": "Transfer points",
+    "subtitle": "Copy scores from a previous academic year",
+    "done": "Transfer complete",
+    "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
+    "doneBtn": "Done",
+    "sourceLabel": "Source sheet",
+    "selectSource": "— Select —",
+    "mappingLabel": "Column mapping",
+    "noNumericCols": "No numeric columns.",
+    "skipCol": "— Skip —",
+    "btnLoading": "Transferring...",
+    "btnLabel": "Transfer points",
+    "cancelBtn": "Cancel"
+  },
   "modal": {
     "title": "New sheet",
     "subtitle": "Create a new sheet with columns",
@@ -28,5 +71,35 @@
     "yearLabel": "Academic year",
     "yearPlaceholder": "e.g. 2025-2026",
     "create": "Create"
+  },
+  "diff": {
+    "title": "Comparative change view",
+    "subtitle": "Changes between sheet versions",
+    "noChanges": "No differences",
+    "identicalContent": "Both versions have identical content",
+    "badgeCells": "score changes",
+    "badgeRowAdded": "new students",
+    "badgeRowRemoved": "removed students",
+    "badgeCols": "column changes",
+    "listViewTitle": "List view",
+    "tableViewTitle": "Table view",
+    "colAdded": "Column {{name}} added",
+    "colRemoved": "Column {{name}} removed",
+    "rowAdded": "Added",
+    "rowRemoved": "Removed"
+  },
+  "versionTable": {
+    "colName": "Name",
+    "colAuthor": "Author",
+    "colCreated": "Created",
+    "colActions": "Actions",
+    "baseLabel": "Base",
+    "noVersions": "No versions on this page",
+    "compareBase": "Set as comparison base",
+    "cancelCompareBase": "Cancel base selection",
+    "compareWith": "Compare with this version",
+    "vsCurrentTitle": "Compare with current sheet",
+    "restoreTitle": "Restore",
+    "deleteTitle": "Delete"
   }
 }

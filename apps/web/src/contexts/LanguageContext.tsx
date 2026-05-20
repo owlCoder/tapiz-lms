@@ -20,7 +20,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   async function setLanguage(lang: Language) {
     localStorage.setItem('ev-lang', lang)
-    await loadAndSwitch(lang, ['common'])
+    await loadAndSwitch(lang)
     setLanguageState(lang)
   }
 

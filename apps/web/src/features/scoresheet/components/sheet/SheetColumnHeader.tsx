@@ -3,6 +3,7 @@ import { memo, useState, useEffect, useRef } from "react";
 import { Column } from "../../../../shared/models/Column";
 import { ChevronUp, ChevronDown, Edit, EyeOff, Trash, FormulaIcon, NumberIcon, TextIcon, Gear } from "../../../../shared/components/icons";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   col: Column;
@@ -23,6 +24,7 @@ export const ColHeader = memo(({
   col, onRename, onDelete, onToggleHide, onEdit,
   dragging, onDragStart, onDragOver, onDrop, isSorted, sortDir, onSort
 }: Props) => {
+  const { t } = useNamespace("scoresheet");
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(col.name);
   const [menu, setMenu] = useState(false);
@@ -123,26 +125,26 @@ export const ColHeader = memo(({
                 className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
-                <Edit size={13} /> Promena naziva
+                <Edit size={13} /> {t("colMenu.rename")}
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
-                <Gear size={13} /> Izmena kolone
+                <Gear size={13} /> {t("colMenu.edit")}
               </button>
               <button
                 className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
-                <EyeOff size={13} /> Sakrij kolonu
+                <EyeOff size={13} /> {t("colMenu.hide")}
               </button>
               <hr className="border-gray-200 my-1" />
               <button
                 className="w-full text-left px-3 py-2 hover:bg-red-50 flex items-center gap-2 text-red-500 hover:text-red-700 transition-colors rounded-md"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
-                <Trash size={13} /> Obriši kolonu
+                <Trash size={13} /> {t("colMenu.delete")}
               </button>
             </div>
           )}

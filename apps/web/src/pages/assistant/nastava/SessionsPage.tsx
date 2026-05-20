@@ -195,7 +195,7 @@ export default function SessionsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <TypeFilterBar active={effectiveFilter} available={availableTypes} onChange={handleTypeFilter} />
               <div className="sm:ml-auto sm:w-56 w-full shrink-0">
-                <SearchInput value={pageSearch} onChange={handleSearch} placeholder="Pretražite termin..." />
+                <SearchInput value={pageSearch} onChange={handleSearch} placeholder={t("sessions.page.searchPlaceholder")} />
               </div>
             </div>
 

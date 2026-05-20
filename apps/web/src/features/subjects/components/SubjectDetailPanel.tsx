@@ -1,5 +1,5 @@
 // Right-side panel in SubjectsPage: shows student enrollment or inactive subject state.
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { Users, UserCheck } from "../../../shared/components/icons";
 import { EnrollmentPanel } from "./EnrollmentPanel";
 import { AssistantPanel } from "./AssistantPanel";
@@ -85,13 +85,13 @@ export function SubjectDetailPanel({
   onActivate,
   onShowToast,
 }: SubjectDetailPanelProps) {
-  const { t: tr } = useTranslation("subjects");
+  const { t: tr } = useNamespace("subjects");
   if (subjectTab === "neaktivni") {
     if (!selectedSubject) {
       return (
         <div className="hidden md:block space-y-3 sm:space-y-4">
           <GhostTabs />
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite neaktivan predmet za više detalja" />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={tr("detailPanel.selectInactive")} />
         </div>
       );
     }
@@ -99,11 +99,11 @@ export function SubjectDetailPanel({
       <div>
         <GhostTabs />
         <div className="card flex flex-col items-center justify-center py-8 sm:py-12 text-center gap-3 p-4 sm:p-6">
-          <span className="text-gray-400 text-xs sm:text-sm wrap-break-word">
-            Predmet <strong>{selectedSubject.name}</strong> je neaktivan.
-          </span>
+          <span className="text-gray-400 text-xs sm:text-sm wrap-break-word"
+            dangerouslySetInnerHTML={{ __html: tr("detailPanel.inactiveMsg", { name: selectedSubject.name }) }}
+          />
           <Button variant="primary" onClick={() => onActivate(selectedSubject)} className="w-full sm:w-auto">
-            <CheckCircle /> Aktiviranje predmeta
+            <CheckCircle /> {tr("detailPanel.activateBtn")}
           </Button>
         </div>
       </div>
@@ -114,7 +114,7 @@ export function SubjectDetailPanel({
     return (
       <div className="hidden md:block space-y-3 sm:space-y-4">
         <GhostTabs />
-        <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Izaberite predmet za više detalja" />
+        <EmptyState icon={<Info size={24} className="text-primary-700" />} message={tr("detailPanel.selectSubject")} />
       </div>
     );
   }

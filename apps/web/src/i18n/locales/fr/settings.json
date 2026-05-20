@@ -12,6 +12,12 @@
     "update": "Mises à jour",
     "appInfo": "Informations sur l'application"
   },
+  "roles": {
+    "superAdmin": "Super Admin",
+    "facultyManager": "Responsable de faculté",
+    "assistant": "Personnel enseignant",
+    "student": "Étudiant"
+  },
   "account": {
     "security": "Sécurité",
     "changePassword": "Changer le mot de passe",

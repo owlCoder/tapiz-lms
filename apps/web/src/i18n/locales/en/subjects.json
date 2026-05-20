@@ -32,20 +32,8 @@
     "inactive": "Inactive"
   },
   "form": {
-    "editTitle": "Edit subject",
-    "newTitle": "New subject",
-    "subtitle": "Enter the subject details",
-    "nameLabel": "Subject name",
-    "namePlaceholder": "e.g. Introduction to Programming",
-    "codeLabel": "Subject code",
-    "codePlaceholder": "e.g. CS101",
-    "yearLabel": "Academic year",
-    "currentYear": " (current)",
-    "maxAbsences": "Max absences",
-    "maxAbsencesPlaceholder": "e.g. 5",
-    "majorLabel": "Major",
-    "majorNote": "cannot be changed",
-    "saveChanges": "Save changes"
+    "savingChanges": "Saving changes",
+    "confirm": "Confirm"
   },
   "students": {
     "page": {
@@ -143,7 +131,18 @@
       "b": "B",
       "kb": "KB",
       "mb": "MB"
-    }
+    },
+    "new": "New material",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete material",
+    "deleteDesc": "Are you sure? This action is irreversible and deletes all attached files.",
+    "emptyState": "No materials. Create the first material.",
+    "item_one": "{{count}} item",
+    "item_other": "{{count}} items",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "uploadError": "Error uploading file"
   },
   "posts": {
     "downloadError": "Error downloading file",
@@ -180,26 +179,6 @@
     "deleteFileError": "Error deleting file",
     "allowedFormats": "Allowed formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
   },
-  "materials": {
-    "download": "Download",
-    "deleteFile": "Delete",
-    "sizes": {
-      "b": "B",
-      "kb": "KB",
-      "mb": "MB"
-    },
-    "new": "New material",
-    "edit": "Edit",
-    "delete": "Delete",
-    "deleteTitle": "Delete material",
-    "deleteDesc": "Are you sure? This action is irreversible and deletes all attached files.",
-    "emptyState": "No materials. Create the first material.",
-    "item_one": "{{count}} item",
-    "item_other": "{{count}} items",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
-    "uploadError": "Error uploading file"
-  },
   "selfEnrollment": {
     "tabAvailable": "Available",
     "tabEnrolled": "Enrolled",
@@ -210,11 +189,11 @@
   },
   "detailPanel": {
     "tabStudents": "Students",
-    "tabAssistants": "Assistants"
-  },
-  "form": {
-    "savingChanges": "Saving changes",
-    "confirm": "Confirm"
+    "tabAssistants": "Assistants",
+    "selectSubject": "Select a subject for more details",
+    "selectInactive": "Select an inactive subject for more details",
+    "inactiveMsg": "Subject <strong>{{name}}</strong> is inactive.",
+    "activateBtn": "Activate subject"
   },
   "selector": {
     "emptyStudent": "You are not enrolled in any subject",
@@ -297,7 +276,9 @@
     "selectStudent": "Select a student from the list",
     "selectStudentHint": "You will see a detailed attendance overview by subject",
     "loadingSubjects": "Loading subjects...",
-    "noSubjects": "You have no subjects"
+    "noSubjects": "You have no subjects",
+    "pickerShown": "Showing {{shown}} of {{total}} students",
+    "pickerEmpty": "No students match the filters"
   },
   "enrollment": {
     "enrolledTitle": "Enrolled",

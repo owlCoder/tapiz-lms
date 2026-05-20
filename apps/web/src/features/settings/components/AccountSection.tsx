@@ -1,5 +1,6 @@
 // Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { PasswordChangeForm } from "./PasswordChangeForm";
@@ -17,6 +18,7 @@ import { ProfileEditForm } from "./ProfileEditForm";
 
 
 export function AccountSection() {
+  const { t } = useNamespace('settings');
   const { user } = useAuth();
   const isAssistant = user?.role === "assistant";
   const isSuperAdmin = user?.role === "super_admin";
@@ -70,7 +72,7 @@ export function AccountSection() {
   const displayName = `${firstName} ${lastName}`.trim() || "—";
   const displayEmail = activeProfile?.email ?? "—";
   const initials = `${firstName[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase() || "??";
-  const roleLabel = isSuperAdmin ? "Super Admin" : isFacultyManager ? "Faculty Manager" : isAssistant ? "Nastavno Osoblje" : "Student";
+  const roleLabel = isSuperAdmin ? t("roles.superAdmin") : isFacultyManager ? t("roles.facultyManager") : isAssistant ? t("roles.assistant") : t("roles.student");
   const lastLoginAt = isSuperAdmin
     ? (adminProfile?.lastLoginAt ?? null)
     : isFacultyManager
@@ -122,20 +124,20 @@ export function AccountSection() {
       {}
       <SettingsCard>
         <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-          Bezbednost
+          {t("account.security")}
         </h3>
         <div className="space-y-3">
           <SRow
             icon={<LockIcon size={18} />}
-            label="Promena lozinke"
-            desc="Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka sa kombinacijom specijalnih karaktera i brojeva."
+            label={t("account.changePassword")}
+            desc={t("account.changePasswordDesc")}
             onClick={() => setPwView("form")}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
           <SRow
             icon={<Shield size={18} />}
-            label="Aktivna sesija"
-            desc="Pregled podataka o trenutnoj prijavi: uredaj, vreme prijave, istek tokena i opcija odjave."
+            label={t("account.activeSession")}
+            desc={t("account.activeSessionDesc")}
             onClick={() => setShowSessions(true)}
             right={<ChevronRight size={14} className="text-gray-400" />}
           />
@@ -149,21 +151,21 @@ export function AccountSection() {
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>
           <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
-            Licni podaci
+            {t("account.personalData")}
           </h3>
           <div className="space-y-3">
             <SRow
               icon={<Edit size={18} />}
-              label="Izmena podataka"
-              desc={isAssistant ? "Promenite ime, prezime ili email adresu." : "Promenite ime, prezime ili broj grupe."}
+              label={t("account.editData")}
+              desc={isAssistant ? t("account.editDataDescAssistant") : t("account.editDataDescStudent")}
               onClick={() => setEditView(true)}
               right={<ChevronRight size={14} className="text-gray-400" />}
             />
             <SRow
               icon={<Ban size={18} />}
               danger
-              label="Deaktiviranje naloga"
-              desc="Trajno onemogućava pristup. Podaci ostaju sačuvani, ali se više nećete moći prijaviti."
+              label={t("account.deactivate")}
+              desc={t("account.deactivateDesc")}
               onClick={() => setDeactView("form")}
               right={<ChevronRight size={14} className="text-gray-400" />}
             />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../shared/components/icons";
+import { Info, LogoMark } from "../../../shared/components/icons";
 import { statusService, StatusData } from "../services/statusService";
 
 declare const __APP_VERSION__: string;
@@ -9,7 +9,7 @@ const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.5
 
 type ServiceStatus = "operational" | "degraded" | "outage";
 
-const VISIBLE = ["Web aplikacija", "REST API", "Baza podataka", "QR evidencija", "Storage servis"];
+const VISIBLE = ["Tapiz Web UI", "Tapiz REST API", "PostgreSQL", "Tapiz Auth Service", "Tapiz Storage Service", "Tapiz Email Service", "Tapiz PDF Service", "Tapiz Excel Service"];
 
 function StatusDot({ dot, animate, status }: { dot: string; animate?: boolean; status: ServiceStatus }) {
   return (
@@ -38,17 +38,17 @@ export function AppInfoCard() {
   const { t } = useTranslation("dashboard");
   const STATUS_CFG: Record<ServiceStatus, { label: string; color: string; dot: string }> = {
     operational: { label: t("appInfo.svcOperational"), color: "text-good", dot: "bg-good" },
-    degraded:    { label: t("appInfo.svcDegraded"),    color: "text-warn", dot: "bg-warn" },
-    outage:      { label: t("appInfo.svcOutage"),      color: "text-bad",  dot: "bg-bad"  },
+    degraded: { label: t("appInfo.svcDegraded"), color: "text-warn", dot: "bg-warn" },
+    outage: { label: t("appInfo.svcOutage"), color: "text-bad", dot: "bg-bad" },
   };
   const [status, setStatus] = useState<StatusData | null>(null);
 
   useEffect(() => {
-    statusService.getStatus().then(setStatus).catch(() => {});
+    statusService.getStatus().then(setStatus).catch(() => { });
   }, []);
 
   const visibleServices = status?.services.filter(s => VISIBLE.includes(s.name)) ?? [];
-  const allOk   = visibleServices.length > 0 && visibleServices.every(s => s.status === "operational");
+  const allOk = visibleServices.length > 0 && visibleServices.every(s => s.status === "operational");
   const anyDown = visibleServices.some(s => s.status === "outage");
   const overallStatus: ServiceStatus = anyDown ? "outage" : allOk ? "operational" : status ? "degraded" : "operational";
   const overallCfg = STATUS_CFG[overallStatus];
@@ -59,9 +59,10 @@ export function AppInfoCard() {
       {/* ── Header strip ── */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-ink-300">
         <div className="flex items-center gap-2.5">
-          <LogoMark size={20} className="bg-primary-900 text-white shrink-0" />
+          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+            <Info size={16} />
+          </div>          
           <span className="font-mono text-[10.5px] tracking-[.16em] uppercase font-semibold text-txt-2">Tapiz LMS</span>
-          <span className="font-mono text-[10px] text-txt-4">v{VERSION}</span>
         </div>
         <Link
           to="/status"
@@ -141,9 +142,9 @@ export function AppInfoCard() {
           {/* Info rows */}
           <div className="flex flex-col gap-1.5">
             {[
-              { label: t("appInfo.version"),     value: `v${VERSION}` },
+              { label: t("appInfo.version"), value: `v${VERSION}` },
               { label: t("appInfo.environment"), value: "Production" },
-              { label: t("appInfo.author"),      value: "Tapiz Labs" },
+              { label: t("appInfo.author"), value: "Tapiz Labs" },
             ].map(({ label, value }) => (
               <div key={label} className="flex items-center justify-between py-1.5 border-b border-border last:border-b-0">
                 <span className="font-mono text-[10.5px] text-txt-4">{label}</span>
@@ -155,7 +156,7 @@ export function AppInfoCard() {
           {/* Links */}
           <div className="flex flex-col gap-1.5 mt-auto">
             {[
-              { label: t("appInfo.changelog"),    to: "/changelog" },
+              { label: t("appInfo.changelog"), to: "/changelog" },
               { label: t("appInfo.statusSystem"), to: "/status" },
             ].map(({ label, to }) => (
               <Link

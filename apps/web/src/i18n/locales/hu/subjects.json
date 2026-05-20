@@ -32,20 +32,8 @@
     "inactive": "Inaktív"
   },
   "form": {
-    "editTitle": "Tantárgy szerkesztése",
-    "newTitle": "Új tantárgy",
-    "subtitle": "Adja meg a tantárgy adatait",
-    "nameLabel": "Tantárgy neve",
-    "namePlaceholder": "pl. Bevezetés a programozásba",
-    "codeLabel": "Tantárgykód",
-    "codePlaceholder": "pl. CS101",
-    "yearLabel": "Tanév",
-    "currentYear": " (jelenlegi)",
-    "maxAbsences": "Maximális hiányzás",
-    "maxAbsencesPlaceholder": "pl. 5",
-    "majorLabel": "Szak",
-    "majorNote": "nem módosítható",
-    "saveChanges": "Módosítások mentése"
+    "savingChanges": "Módosítások mentése",
+    "confirm": "Megerősítés"
   },
   "students": {
     "page": {
@@ -143,7 +131,18 @@
       "b": "B",
       "kb": "KB",
       "mb": "MB"
-    }
+    },
+    "new": "Új anyag",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteTitle": "Anyag törlése",
+    "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
+    "emptyState": "Nincsenek anyagok. Hozza létre az első anyagot.",
+    "item_one": "{{count}} elem",
+    "item_other": "{{count}} elem",
+    "moveUp": "Feljebb",
+    "moveDown": "Lejjebb",
+    "uploadError": "Hiba a fájl feltöltésekor"
   },
   "posts": {
     "downloadError": "Hiba a fájl letöltésekor",
@@ -179,26 +178,6 @@
     "uploadError": "Hiba a fájl feltöltésekor",
     "deleteFileError": "Hiba a fájl törlésekor",
     "allowedFormats": "Engedélyezett formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
-  },
-  "materials": {
-    "download": "Letöltés",
-    "deleteFile": "Törlés",
-    "sizes": {
-      "b": "B",
-      "kb": "KB",
-      "mb": "MB"
-    },
-    "new": "Új anyag",
-    "edit": "Szerkesztés",
-    "delete": "Törlés",
-    "deleteTitle": "Anyag törlése",
-    "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
-    "emptyState": "Nincsenek anyagok. Hozza létre az első anyagot.",
-    "item_one": "{{count}} elem",
-    "item_other": "{{count}} elem",
-    "moveUp": "Feljebb",
-    "moveDown": "Lejjebb",
-    "uploadError": "Hiba a fájl feltöltésekor"
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
@@ -277,7 +256,9 @@
     "selectStudent": "Válasszon ki egy hallgatót a listából",
     "selectStudentHint": "Részletes jelenléti áttekintést fog látni tantárgyanként",
     "loadingSubjects": "Tantárgyak betöltése...",
-    "noSubjects": "Nincsenek tantárgyai"
+    "noSubjects": "Nincsenek tantárgyai",
+    "pickerShown": "{{shown}} / {{total}} hallgató megjelenítve",
+    "pickerEmpty": "Nincs a szűrőknek megfelelő hallgató"
   },
   "enrollment": {
     "enrolledTitle": "Felvett",
@@ -301,11 +282,11 @@
   },
   "detailPanel": {
     "tabStudents": "Hallgatók",
-    "tabAssistants": "Asszisztensek"
-  },
-  "form": {
-    "savingChanges": "Módosítások mentése",
-    "confirm": "Megerősítés"
+    "tabAssistants": "Asszisztensek",
+    "selectSubject": "Válasszon tárgyat a részletekért",
+    "selectInactive": "Válasszon inaktív tárgyat a részletekért",
+    "inactiveMsg": "A(z) <strong>{{name}}</strong> tárgy inaktív.",
+    "activateBtn": "Tárgy aktiválása"
   },
   "selector": {
     "emptyStudent": "Nincs felvett tantárgya",

@@ -4,6 +4,7 @@ import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   versions: SheetVersionSummary[];
@@ -35,15 +36,16 @@ export function VersionTable({
   onSelectCompareBase,
   compareLoading,
 }: Props) {
+  const { t } = useNamespace("scoresheet");
   return (
     <div className="hidden md:block overflow-x-auto rounded-xl border border-gray-100">
       <table className="w-full text-sm min-w-full">
         <thead>
           <tr className="bg-gray-50 border-b border-gray-100">
-            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Naziv</th>
-            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Autor</th>
-            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Kreirano</th>
-            <th className="text-right px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Akcije</th>
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">{t("versionTable.colName")}</th>
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">{t("versionTable.colAuthor")}</th>
+            <th className="text-left px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">{t("versionTable.colCreated")}</th>
+            <th className="text-right px-4 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">{t("versionTable.colActions")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-50">
@@ -63,7 +65,7 @@ export function VersionTable({
               >
                 <td className="px-4 py-3 font-medium text-gray-800 wrap-break-word max-w-50">
                   {isCompareBase && (
-                    <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mr-1.5 uppercase tracking-wide">Osnova</span>
+                    <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mr-1.5 uppercase tracking-wide">{t("versionTable.baseLabel")}</span>
                   )}
                   {v.label}
                 </td>
@@ -90,10 +92,10 @@ export function VersionTable({
                         ].join(" ")}
                         title={
                           isCompareBase
-                            ? "Otkaži odabir osnove"
+                            ? t("versionTable.cancelCompareBase")
                             : compareBase
-                              ? "Uporedi sa ovom verzijom"
-                              : "Postavi kao osnovu za poređenje"
+                              ? t("versionTable.compareWith")
+                              : t("versionTable.compareBase")
                         }
                       >
                         {isCompareLoading
@@ -107,7 +109,7 @@ export function VersionTable({
                         onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
                         disabled={isVsCurrentLoading}
                         className="p-1.5 rounded-md text-amber-500 hover:bg-amber-50 transition-colors disabled:opacity-40"
-                        title="Uporedi sa trenutnom tabelom"
+                        title={t("versionTable.vsCurrentTitle")}
                       >
                         {isVsCurrentLoading
                           ? <Spinner color="border-amber-700" />
@@ -119,7 +121,7 @@ export function VersionTable({
                       onClick={() => onRestore(v)}
                       disabled={restoring === v.id}
                       className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
-                      title="Vrati"
+                      title={t("versionTable.restoreTitle")}
                     >
                       {restoring === v.id
                         ? <Spinner />
@@ -131,7 +133,7 @@ export function VersionTable({
                         onClick={() => onDelete(v)}
                         disabled={deleting === v.id}
                         className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
-                        title="Brisanje"
+                        title={t("versionTable.deleteTitle")}
                       >
                         {deleting === v.id
                           ? <Spinner color="border-red-700" />
@@ -146,7 +148,7 @@ export function VersionTable({
           {versions.length === 0 && (
             <tr>
               <td colSpan={4} className="text-center text-gray-400 text-sm py-10">
-                Nema verzija na ovoj stranici
+                {t("versionTable.noVersions")}
               </td>
             </tr>
           )}

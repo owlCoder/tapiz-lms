@@ -1,6 +1,7 @@
 // Hook encapsulating all data-mutation actions for the score-sheets page.
 import { useCallback, useState, ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { Trash } from "../../../shared/components/icons"; 
 import { Column } from "../../../shared/models/Column";
 import { SheetFull } from "../../../shared/models/SheetFull";
@@ -30,6 +31,7 @@ export function useSheetActions(
 ) {
   const qc = useQueryClient();
   const { toast, showToast } = useToast();
+  const { t } = useNamespace("scoresheet");
 
   const [confirm, setConfirm]           = useState<Confirm | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
@@ -68,7 +70,7 @@ export function useSheetActions(
 
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
-      title: "Brisanje kolone", description: "Ova akcija je trajna.",
+      title: t("confirm.deleteColTitle"), description: t("confirm.deleteColDesc"),
       icon: <Trash size={18} className="text-red-600" />, 
       danger: true,
       onConfirm: async () => {
@@ -76,14 +78,14 @@ export function useSheetActions(
         await scoreSheetService.deleteColumn(id);
         qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
           p ? { ...p, columns: p.columns.filter((c) => c.id !== id) } : p);
-        showToast("Kolona obrisana.", true);
+        showToast(t("toasts.columnDeleted"), true);
       },
     });
   }, [qc, activeSheetId, showToast]);
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
-      title: "Brisanje reda", description: "Biće obrisan red i sve vrednosti.",
+      title: t("confirm.deleteRowTitle"), description: t("confirm.deleteRowDesc"),
       icon: <Trash size={18} className="text-red-600" />, danger: true,
       onConfirm: async () => {
         setConfirm(null);
@@ -105,7 +107,7 @@ export function useSheetActions(
       return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
     });
     setEditingCol(null);
-    showToast("Kolona ažurirana.", true);
+    showToast(t("toasts.columnUpdated"), true);
   }, [qc, activeSheetId, showToast]);
 
   const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
@@ -144,7 +146,7 @@ export function useSheetActions(
 
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
-      title: "Obriši tabelu", description: "Biće obrisana cela tabela. Ova akcija je trajna.",
+      title: t("confirm.deleteSheetTitle"), description: t("confirm.deleteSheetDesc"),
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.delete(sheetId);

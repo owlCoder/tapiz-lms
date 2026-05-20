@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../../i18n/useNamespace";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
@@ -14,7 +14,7 @@ interface TableProps {
 }
 
 export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: TableProps) {
-  const { t } = useTranslation("attendance");
+  const { t } = useNamespace("attendance");
   return (
     <div className="space-y-3 md:hidden">
       {sessions.map((s) => {
@@ -24,7 +24,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
-                  <span className="text-xs font-bold text-primary-700">Termin&nbsp;{s.sessionNumber}</span>
+                  <span className="text-xs font-bold text-primary-700">{t("sessionTable.colSession")}&nbsp;{s.sessionNumber}</span>
                 </div>
                 <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />
               </div>
@@ -32,7 +32,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
             </div>
             <div className="flex items-center justify-between text-xs text-gray-400">
               <span>
-                Istice:{" "}
+                {t("sessionTable.colExpires")}:{" "}
                 <span className="text-gray-600 font-medium">
                   {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
                 </span>
@@ -43,7 +43,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
               <button onClick={() => onOpen(s)}
                 className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 py-2 rounded-xl transition-colors">
                 <Users size={15} />
-                Pregled prisustva
+                {t("sessionTable.viewBtn")}
               </button>
               <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
                 className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-40">

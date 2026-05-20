@@ -32,20 +32,8 @@
     "inactive": "Neaktivni"
   },
   "form": {
-    "editTitle": "Izmena predmeta",
-    "newTitle": "Novi predmet",
-    "subtitle": "Potrebno je uneti podatke za predmet",
-    "nameLabel": "Naziv predmeta",
-    "namePlaceholder": "npr. Osnove programiranja",
-    "codeLabel": "Šifra predmeta",
-    "codePlaceholder": "npr. ODP",
-    "yearLabel": "Akademska godina",
-    "currentYear": " (trenutna)",
-    "maxAbsences": "Maks. broj izostanaka",
-    "maxAbsencesPlaceholder": "npr. 5",
-    "majorLabel": "Smer",
-    "majorNote": "nije moguće menjati",
-    "saveChanges": "Čuvanje izmena"
+    "savingChanges": "Čuvanje izmena",
+    "confirm": "Potvrdi"
   },
   "students": {
     "page": {
@@ -201,11 +189,11 @@
   },
   "detailPanel": {
     "tabStudents": "Studenti",
-    "tabAssistants": "Asistenti"
-  },
-  "form": {
-    "savingChanges": "Čuvanje izmena",
-    "confirm": "Potvrdi"
+    "tabAssistants": "Asistenti",
+    "selectSubject": "Izaberite predmet za više detalja",
+    "selectInactive": "Izaberite neaktivan predmet za više detalja",
+    "inactiveMsg": "Predmet <strong>{{name}}</strong> je neaktivan.",
+    "activateBtn": "Aktiviranje predmeta"
   },
   "selector": {
     "emptyStudent": "Niste upisani ni na jedan predmet",
@@ -288,7 +276,9 @@
     "selectStudent": "Odaberite studenta sa liste",
     "selectStudentHint": "Videcete detaljan pregled prisustva po predmetima",
     "loadingSubjects": "Učitavanje predmeta...",
-    "noSubjects": "Nemate nijedan predmet"
+    "noSubjects": "Nemate nijedan predmet",
+    "pickerShown": "Prikazano {{shown}} od {{total}} studenata",
+    "pickerEmpty": "Nema studenata koji zadovoljavaju filtere"
   },
   "enrollment": {
     "enrolledTitle": "Upisani",

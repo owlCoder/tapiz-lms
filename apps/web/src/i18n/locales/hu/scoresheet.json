@@ -20,6 +20,49 @@
   "transferTooltip": "Pontok átvitele egy korábbi lapverzióból az aktuálisba",
   "historyTooltip": "Az összes korábbi verzió és változás megtekintése",
   "changeLog": "Változásnapló",
+  "toolbar": {
+    "searchPlaceholder": "Táblázat keresése...",
+    "shiftEnterHint": "Shift+Enter az új sor beszúrásához szöveg oszlopokban",
+    "transferredPoints": "Átvitt pontok",
+    "saving": "Mentés...",
+    "unhideAll": "Összes megjelenítése ({{count}})",
+    "importStudents": "Hallgatók importálása",
+    "addRow": "Sor",
+    "addCol": "Oszlop"
+  },
+  "colMenu": {
+    "rename": "Átnevezés",
+    "edit": "Oszlop szerkesztése",
+    "hide": "Oszlop elrejtése",
+    "delete": "Oszlop törlése"
+  },
+  "toasts": {
+    "columnDeleted": "Oszlop törölve.",
+    "columnUpdated": "Oszlop frissítve."
+  },
+  "confirm": {
+    "deleteColTitle": "Oszlop törlése",
+    "deleteColDesc": "Ez az akció végleges.",
+    "deleteRowTitle": "Sor törlése",
+    "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
+    "deleteSheetTitle": "Lap törlése",
+    "deleteSheetDesc": "Az egész lap törlésre kerül. Ez az akció végleges."
+  },
+  "transfer": {
+    "title": "Pontok átvitele",
+    "subtitle": "Pontok másolása egy korábbi tanévből",
+    "done": "Átvitel kész",
+    "transferredCount": "<bold>{{count}}</bold> cellaérték átvéve",
+    "doneBtn": "Kész",
+    "sourceLabel": "Forrástáblázat",
+    "selectSource": "— Válasszon —",
+    "mappingLabel": "Oszlop-leképezés",
+    "noNumericCols": "Nincs numerikus oszlop.",
+    "skipCol": "— Kihagyás —",
+    "btnLoading": "Átvitel...",
+    "btnLabel": "Pontok átvitele",
+    "cancelBtn": "Mégse"
+  },
   "modal": {
     "title": "Új lap",
     "subtitle": "Új lap létrehozása oszlopokkal",
@@ -28,6 +71,36 @@
     "yearLabel": "Tanév",
     "yearPlaceholder": "pl. 2025-2026",
     "create": "Létrehozás"
+  },
+  "diff": {
+    "title": "Összehasonlító változásnézet",
+    "subtitle": "Változások a táblázatverziók között",
+    "noChanges": "Nincs különbség",
+    "identicalContent": "Mindkét verzió azonos tartalommal rendelkezik",
+    "badgeCells": "pontváltozás",
+    "badgeRowAdded": "új hallgató",
+    "badgeRowRemoved": "eltávolított hallgató",
+    "badgeCols": "oszlopváltozás",
+    "listViewTitle": "Lista nézet",
+    "tableViewTitle": "Táblázat nézet",
+    "colAdded": "{{name}} oszlop hozzáadva",
+    "colRemoved": "{{name}} oszlop eltávolítva",
+    "rowAdded": "Hozzáadva",
+    "rowRemoved": "Eltávolítva"
+  },
+  "versionTable": {
+    "colName": "Név",
+    "colAuthor": "Szerző",
+    "colCreated": "Létrehozva",
+    "colActions": "Műveletek",
+    "baseLabel": "Alap",
+    "noVersions": "Nincs verzió ezen az oldalon",
+    "compareBase": "Beállítás összehasonlítási alapként",
+    "cancelCompareBase": "Alap kijelölés visszavonása",
+    "compareWith": "Összehasonlítás ezzel a verzióval",
+    "vsCurrentTitle": "Összehasonlítás az aktuális lappal",
+    "restoreTitle": "Visszaállítás",
+    "deleteTitle": "Törlés"
   },
   "quiz": {
     "attemptNumber": "#{{number}}"

@@ -12,6 +12,12 @@
     "update": "Frissítések",
     "appInfo": "Alkalmazásinformáció"
   },
+  "roles": {
+    "superAdmin": "Szuper Admin",
+    "facultyManager": "Kari Vezető",
+    "assistant": "Oktatói Személyzet",
+    "student": "Hallgató"
+  },
   "account": {
     "security": "Biztonság",
     "changePassword": "Jelszó módosítása",
