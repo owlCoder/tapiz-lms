@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
-import { useLanguage } from "../../contexts/LanguageContext";
+import { useLanguage } from "../../shared/hooks/useLanguage";
 
 /* ─── Types ──────────────────────────────────────────────── */
 type ServiceStatus    = "operational" | "degraded" | "outage";

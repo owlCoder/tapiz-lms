@@ -5,7 +5,7 @@ import { useAuth } from "../../../../features/auth/hooks/useAuth";
 import { LogoMark } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
-import { useLanguage, type Language } from "../../../../contexts/LanguageContext";
+import { useLanguage, type Language } from "../../../../shared/hooks/useLanguage";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (

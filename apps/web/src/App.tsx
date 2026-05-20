@@ -6,6 +6,7 @@ import { useAuth } from "./features/auth/hooks/useAuth";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import { useMaintenance } from "./features/dashboard/hooks/useMaintenance";
 import MaintenancePage from "./pages/public/MaintenancePage";
+import { ErrorBoundary } from "./shared/components/ui/feedback/ErrorBoundary";
 import { SkeletonBanner } from "./shared/components/ui/skeleton/CardSkeletons";
 import { ensureNamespace, type Namespace } from "./i18n/config";
 
@@ -113,10 +114,11 @@ function MaintenanceGate({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
-      <LanguagePickerModal />
-      <MaintenanceGate>
-        <Routes>
+    <ErrorBoundary>
+      <Suspense fallback={<PageSkeleton />}>
+        <LanguagePickerModal />
+        <MaintenanceGate>
+          <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/home" element={<HomeRedirect />} />
           <Route path="/login"           element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
@@ -169,8 +171,9 @@ export default function App() {
 
           <Route path="/403" element={<ForbiddenPage />} />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </MaintenanceGate>
-    </Suspense>
+          </Routes>
+        </MaintenanceGate>
+      </Suspense>
+    </ErrorBoundary>
   );
 }

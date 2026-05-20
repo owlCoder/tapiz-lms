@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { useLanguage, type Language } from "../../../contexts/LanguageContext";
+import { useLanguage, type Language } from "../../hooks/useLanguage";
 
 const LANG_KEY = "ev-lang";
 

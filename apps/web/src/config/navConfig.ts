@@ -126,9 +126,3 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   ];
 }
 
-// Legacy static exports for any file that still imports them directly
-// (will be removed once all callers use the factory functions)
-export const STUDENT_NAV: NavEntry[] = getStudentNav(((k: string) => k) as unknown as TFunction);
-export const SUPER_ADMIN_NAV: NavEntry[] = getSuperAdminNav(((k: string) => k) as unknown as TFunction);
-export const FACULTY_MANAGER_NAV: NavEntry[] = getFacultyManagerNav(((k: string) => k) as unknown as TFunction);
-export const ASSISTANT_NAV: NavEntry[] = getAssistantNav(((k: string) => k) as unknown as TFunction);

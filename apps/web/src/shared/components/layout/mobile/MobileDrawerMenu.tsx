@@ -7,7 +7,7 @@ import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import { UserNavBarInfo } from "../../../../types/UserNavBarInfo";
 import { User } from "../../icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-import { useLanguage, type Language } from "../../../../contexts/LanguageContext";
+import { useLanguage, type Language } from "../../../../shared/hooks/useLanguage";
 
 function flattenNav(entries: NavEntry[]): NavItem[] {
   const items: NavItem[] = [];

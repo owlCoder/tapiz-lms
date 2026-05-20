@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace'
 import { useState, useRef, useEffect } from 'react'
-import { useLanguage, type Language } from '../../../contexts/LanguageContext'
+import { useLanguage, type Language } from '../../hooks/useLanguage'
 import { Globe } from '../icons'
 
 function ChevronIcon({ open }: { open: boolean }) {

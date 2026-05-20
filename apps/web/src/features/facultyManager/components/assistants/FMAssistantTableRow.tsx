@@ -1,6 +1,6 @@
 import { Edit, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { StatusBadge } from "../../../admin/components/shared";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { FMAssistantEditFormCell, type FMAssistantEditForm } from "./FMAssistantEditFormCell";
 import type { FMDeptOption, FMChairOption } from "./FMAssistantCreateForm";
 

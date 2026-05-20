@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import type { Row } from "../../../../shared/types/StatsRow";
 
 const BASE =
@@ -14,6 +15,7 @@ interface AttendanceStatusProps {
   status: Row["status"];
   variant?: never;
   label?: never;
+  active?: never;
 }
 
 type Variant = "active" | "inactive" | "warning" | "success" | "danger" | "pending";
@@ -31,17 +33,36 @@ interface VariantLabelProps {
   variant: Variant;
   label: string;
   status?: never;
+  active?: never;
 }
 
-type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps;
+interface ActiveStatusProps {
+  active: boolean;
+  status?: never;
+  variant?: never;
+  label?: never;
+}
+
+type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps | ActiveStatusProps;
 
 export function StatusBadge(props: StatusBadgeProps) {
   const { t } = useTranslation("misc");
+  const { t: tAdmin } = useNamespace("admin");
 
   if ("status" in props && props.status !== undefined) {
     return (
       <span className={`${BASE} ${attendanceStyles[props.status]}`}>
         {t(`attendance.status.${props.status}`, { defaultValue: props.status })}
+      </span>
+    );
+  }
+
+  if ("active" in props && props.active !== undefined) {
+    const variant = props.active ? "active" : "inactive";
+
+    return (
+      <span className={`${BASE} ${variantStyles[variant]}`}>
+        {tAdmin(props.active ? "shared.status.active" : "shared.status.inactive")}
       </span>
     );
   }

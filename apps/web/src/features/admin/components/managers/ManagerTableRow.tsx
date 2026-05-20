@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { StatusBadge } from "../shared";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { ManagerEditFormCell, EMPTY_EDIT } from "./ManagerEditFormCell";
 
 export interface FacultyManager {
@@ -12,7 +12,7 @@ export interface FacultyManager {
 }
 
 interface University { id: number; name: string; shortName: string; }
-interface Faculty { id: number; name: string; shortName: string; }
+interface Faculty { id: number; name: string; shortName: string; universityId?: number; }
 
 interface Props {
   m: FacultyManager;
@@ -36,9 +36,9 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
 
   const univLabel = (() => {
     if (m.universityShortName) return m.universityShortName;
-    const fac = allFaculties.find((f) => f.id === m.facultyId) as (Faculty & { universityId?: number }) | undefined;
-    if (fac && (fac as any).universityId) {
-      const u = universities.find((u) => u.id === (fac as any).universityId);
+    const fac = allFaculties.find((f) => f.id === m.facultyId);
+    if (fac?.universityId) {
+      const u = universities.find((u) => u.id === fac.universityId);
       return u?.shortName ?? null;
     }
     return null;

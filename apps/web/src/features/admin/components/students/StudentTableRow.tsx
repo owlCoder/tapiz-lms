@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Book, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { StatusBadge } from "../shared";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { FacultyFormCell } from "./FacultyFormCell";
 
 export interface StudentRow {
