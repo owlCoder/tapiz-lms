@@ -108,7 +108,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
             </span>
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName}</p>
+            <p className="text-sm font-semibold text-gray-900 truncate">{report.subjectName} {report.academicYear}</p>
             <p className="text-xs text-gray-400">{report.enrolledCount} studenata · {sessionCountLabel}</p>
           </div>
         </div>
@@ -187,7 +187,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                   <TrendMini report={report} />
                 </div>
               ) : (
-                <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("reportCard.noData")} />
+                <EmptyState icon={<Info size={28} className="text-gray-500" />} message={t("reportCard.noData")} />
               )}
 
               {lowestFiltered.length > 0 && (
@@ -259,7 +259,7 @@ export function SubjectReportCard({ report, expanded, onToggle, activeSessionTyp
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
+                <div className="flex items-center gap-2 text-sm text-primary-700 bg-primary-100 rounded-xl px-4 py-3">
                   <Check size={16} />
                   {activeSessionType
                     ? t("reportCard.allOkType", { type: activeSessionType })

@@ -195,7 +195,7 @@ export default function AnalyticsPage() {
               <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
             )}
 
-            {activeTab === "rang" && stats.perStudent.length > 0 && (
+            {activeTab === "rang" && (
               <div style={{ animation: "var(--animate-fade-in-up)" }}>
                 <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
               </div>

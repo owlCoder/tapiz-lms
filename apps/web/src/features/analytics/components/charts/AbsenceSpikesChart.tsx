@@ -96,10 +96,10 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   if (stats.perSession.length === 0)
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
-        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2">
-          <BarChart size={18} className="text-gray-500" />
+        <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
+          <BarChart size={28} className="text-gray-500" />
         </div>
-        <p className="text-xs text-gray-400 mt-0.5">{t("charts.absenceSpikes.noData")}</p>
+        <p className="text-sm text-gray-400 mt-0.5">{t("charts.absenceSpikes.noData")}</p>
       </div>
     );
   if (totalStudents === 0)

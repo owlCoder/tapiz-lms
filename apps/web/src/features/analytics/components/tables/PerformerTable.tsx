@@ -15,8 +15,6 @@ interface Props {
 
 export function PerformerTable({ stats, absenceThreshold }: Props) {
   const { t } = useTranslation("analytics");
-  if (stats.perStudent.length === 0) return null;
-
   const sorted = [...stats.perStudent].map((s) => ({
     ...s,
     count: parseInt(s.count),
