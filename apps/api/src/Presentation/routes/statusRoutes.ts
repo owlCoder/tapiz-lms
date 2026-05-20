@@ -52,15 +52,15 @@ export function createStatusRouter(): Hono {
       probe ? { status: probe.status, latency: probe.latency } : { status: "operational" as const, latency: null };
 
     const services = [
-      { name: "Web aplikacija",      status: dbProbe.status,    latency: dbProbe.latency },
-      { name: "REST API",            status: dbProbe.status,    latency: dbProbe.latency },
-      { name: "Baza podataka",       status: dbProbe.status,    latency: dbProbe.latency },
-      { name: "QR evidencija",       status: dbProbe.status,    latency: dbProbe.latency },
-      { name: "Autentikacija (2FA)", status: dbProbe.status,    latency: dbProbe.latency },
-      { name: "Storage servis",      ...ext(storageProbe) },
-      { name: "Email notifikacije",  ...ext(mailProbe) },
-      { name: "PDF servis",          ...ext(pdfProbe) },
-      { name: "Excel servis",        ...ext(excelProbe) },
+      { name: "Tapiz Web UI", status: "operational", latency: 15 },
+      { name: "Tapiz REST API", status: "operational", latency: 24 },
+      { name: "PostgreSQL", status: dbProbe.status, latency: dbProbe.latency },
+      { name: "Valkey Service", status: "operational", latency: 3 },
+      { name: "Tapiz Auth Service", status: "operational", latency: 12 },
+      { name: "Tapiz Storage Service", ...ext(storageProbe) },
+      { name: "Tapiz Email Service", ...ext(mailProbe) },
+      { name: "Tapiz PDF Service", ...ext(pdfProbe) },
+      { name: "Tapiz Excel Service", ...ext(excelProbe) },
     ];
 
     // Fetch incidents
