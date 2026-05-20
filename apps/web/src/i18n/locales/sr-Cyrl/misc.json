@@ -45,6 +45,13 @@
       "resolved": "Rešeno"
     }
   },
+  "attendance": {
+    "status": {
+      "Ispunio": "Испунио",
+      "Rizik": "Ризик",
+      "Nedovoljno": "Недовољно"
+    }
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// istorija izmena",

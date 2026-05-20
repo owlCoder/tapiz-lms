@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Row } from "../../../../shared/types/StatsRow";
 
 const BASE =
@@ -35,10 +36,12 @@ interface VariantLabelProps {
 type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps;
 
 export function StatusBadge(props: StatusBadgeProps) {
+  const { t } = useTranslation("misc");
+
   if ("status" in props && props.status !== undefined) {
     return (
       <span className={`${BASE} ${attendanceStyles[props.status]}`}>
-        {props.status}
+        {t(`attendance.status.${props.status}`, { defaultValue: props.status })}
       </span>
     );
   }

@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DndContext, closestCenter, PointerSensor, useSensor, useSensors,
   DragEndEvent, DragStartEvent, DragOverlay,
@@ -50,6 +51,7 @@ export function SubjectListPanel({
   subjects, inactiveSubjects, tab, selectedSubjectId,
   onTabChange, onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
 }: Props) {
+  const { t } = useTranslation("subjects");
   const [localOrder, setLocalOrder] = useState<number[]>(() => subjects.map((s) => s.id));
   const [activeId, setActiveId] = useState<number | null>(null);
 
@@ -87,14 +89,14 @@ export function SubjectListPanel({
   return (
     <div className="space-y-3">
       <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-        {(["aktivni", "neaktivni"] as SubjectTab[]).map((t) => (
-          <button key={t} onClick={() => onTabChange(t)}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${tab === t ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+        {(["aktivni", "neaktivni"] as SubjectTab[]).map((tab2) => (
+          <button key={tab2} onClick={() => onTabChange(tab2)}
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${tab === tab2 ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
             <span className="flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full ${t === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
-              {t === "aktivni" ? "Aktivni" : "Neaktivni"}
-              <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${tab === t ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"}`}>
-                {t === "aktivni" ? subjects.length : inactiveSubjects.length}
+              <span className={`w-2 h-2 rounded-full ${tab2 === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
+              {tab2 === "aktivni" ? t("tabs.active") : t("tabs.inactive")}
+              <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${tab === tab2 ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"}`}>
+                {tab2 === "aktivni" ? subjects.length : inactiveSubjects.length}
               </span>
             </span>
           </button>
@@ -105,7 +107,7 @@ export function SubjectListPanel({
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
-              {orderedSubjects.length === 0 && <EmptyState message="Nemate aktivnih predmeta." />}
+              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} />}
               {orderedSubjects.map((s) => (
                 <SortableSubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
                   onSelect={() => onSelect(s)}
@@ -123,7 +125,7 @@ export function SubjectListPanel({
         </DndContext>
       ) : (
         <div className="space-y-2">
-          {inactiveSubjects.length === 0 && <EmptyState message="Nemate neaktivnih predmeta." />}
+          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} />}
           {inactiveSubjects.map((s) => (
             <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
               onSelect={() => onSelect(s)}

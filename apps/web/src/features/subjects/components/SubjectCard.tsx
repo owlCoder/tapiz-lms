@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { CheckCircle, Edit, EyeOff } from "../../../shared/components/icons";
 import { Tooltip } from "../../../shared/components/ui/Tooltip";
@@ -26,6 +27,7 @@ export const SubjectCard = memo(function SubjectCard({
   subject, isSelected, dragHandleProps, isDragging,
   onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onMouseEnter,
 }: Props) {
+  const { t } = useTranslation("subjects");
   return (
     <div
       onClick={onSelect}
@@ -54,7 +56,7 @@ export const SubjectCard = memo(function SubjectCard({
           <div
             {...dragHandleProps}
             onClick={(e) => e.stopPropagation()}
-            title="Prevuci za promenu redosleda"
+            title={t("list.dragTooltip")}
             style={{
               flexShrink: 0,
               cursor: "grab",
@@ -116,7 +118,7 @@ export const SubjectCard = memo(function SubjectCard({
                   border: "1px solid var(--color-border-hi)",
                   color: "var(--color-txt-3)",
                 }}>
-                  neaktivan
+                  {t("card.inactive")}
                 </span>
               )}
             </div>
@@ -127,7 +129,7 @@ export const SubjectCard = memo(function SubjectCard({
         <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
 
           {/* Threshold badge */}
-          <Tooltip text="Maksimalan dozvoljen broj izostanaka">
+          <Tooltip text={t("card.absenceTooltip")}>
             <span
               className="hidden xs:inline"
               style={{
@@ -147,8 +149,8 @@ export const SubjectCard = memo(function SubjectCard({
           {onToggleSelfEnrollment && (
             <Tooltip
               text={subject.allowSelfEnrollment
-                ? "Samostalni upis je omogućen — kliknite da onemogućite"
-                : "Kliknite da dozvolite studentima samostalni upis"}
+                ? t("card.selfEnrollOn")
+                : t("card.selfEnrollOff")}
             >
               <button
                 onClick={() => onToggleSelfEnrollment(!subject.allowSelfEnrollment)}
@@ -177,7 +179,7 @@ export const SubjectCard = memo(function SubjectCard({
                   <circle cx="9" cy="7" r="4"/>
                   <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
                 </svg>
-                <span className="hidden md:inline">Upis</span>
+                <span className="hidden md:inline">{t("card.enroll")}</span>
                 <span style={{
                   display: "none",
                   width: 5,
@@ -190,7 +192,7 @@ export const SubjectCard = memo(function SubjectCard({
           )}
 
           {onEdit && (
-            <Tooltip text="Izmeni podatke predmeta" align="right">
+            <Tooltip text={t("card.editTooltip")} align="right">
               <button
                 onClick={onEdit}
                 style={{
@@ -210,7 +212,7 @@ export const SubjectCard = memo(function SubjectCard({
             </Tooltip>
           )}
           {onDeactivate && (
-            <Tooltip text="Arhiviraj predmet" align="right">
+            <Tooltip text={t("card.archiveTooltip")} align="right">
               <button
                 onClick={onDeactivate}
                 style={{
@@ -230,7 +232,7 @@ export const SubjectCard = memo(function SubjectCard({
             </Tooltip>
           )}
           {onActivate && (
-            <Tooltip text="Aktiviraj predmet" align="right">
+            <Tooltip text={t("card.activateTooltip")} align="right">
               <button
                 onClick={onActivate}
                 style={{

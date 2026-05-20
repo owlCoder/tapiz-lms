@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
@@ -11,19 +12,7 @@ import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 
-const DAY_SR = ["NED", "PON", "UTO", "SRE", "CET", "PET", "SUB"];
 function pad(n: number) { return String(n).padStart(2, "0"); }
-function greeting(h: number) {
-  if (h >= 6 && h < 12) return "Dobro jutro";
-  if (h >= 12 && h < 20) return "Dobar dan";
-  return "Dobro veče";
-}
-
-const SECTIONS = [
-  { label: "Asistenti",  to: "/faculty-manager/assistants",  desc: "Nastavno osoblje fakulteta",      icon: <Users size={18} />,     accent: "bg-primary-300" },
-  { label: "Studenti",   to: "/faculty-manager/students",    desc: "Studenti upisani na fakultet",    icon: <UserCheck size={18} />, accent: "bg-primary-300" },
-  { label: "Departmani", to: "/faculty-manager/departments", desc: "Departmani i katedre fakulteta",  icon: <Grid size={18} />,      accent: "bg-signal-400" },
-];
 
 function KpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
   return (
@@ -39,6 +28,7 @@ function KpiCard({ label, value, sub, icon }: { label: string; value: string; su
 }
 
 export default function FMDashboardPage() {
+  const { t } = useTranslation("dashboard");
   const { user } = useAuth();
   const [now, setNow] = useState(new Date());
 
@@ -64,7 +54,13 @@ export default function FMDashboardPage() {
 
   const isLoading = loadingAssistants || loadingStudents || loadingDepts;
 
-  const dayName = DAY_SR[now.getDay()];
+  const SECTIONS = [
+    { label: t("fm.modules.assistants"),  to: "/faculty-manager/assistants",  desc: t("fm.modules.assistantsDesc"),  icon: <Users size={18} />,     accent: "bg-primary-300" },
+    { label: t("fm.modules.students"),    to: "/faculty-manager/students",    desc: t("fm.modules.studentsDesc"),    icon: <UserCheck size={18} />, accent: "bg-primary-300" },
+    { label: t("fm.modules.departments"), to: "/faculty-manager/departments", desc: t("fm.modules.departmentsDesc"), icon: <Grid size={18} />,      accent: "bg-signal-400" },
+  ];
+
+  const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   const facultyLabel = [user?.facultyShortName, user?.universityShortName].filter(Boolean).join(" · ");
@@ -81,7 +77,7 @@ export default function FMDashboardPage() {
               <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
             </div>
             <h1 className="font-display font-semibold leading-[1.02] tracking-tight" style={{ fontSize: "clamp(28px, 4vw, 44px)" }}>
-              {greeting(now.getHours())},{" "}
+              {now.getHours() >= 6 && now.getHours() < 12 ? t("greetings.morning") : now.getHours() < 20 ? t("greetings.afternoon") : t("greetings.evening")},{" "}
               <span className="text-primary-300 relative inline-block px-0.5 isolate">
                 {user?.firstName ?? "Menadžer"}
                 <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
@@ -89,7 +85,7 @@ export default function FMDashboardPage() {
               <span className="text-signal-400">.</span>
             </h1>
             <div className="flex gap-5 flex-wrap font-mono text-sm text-txt-2 tracking-[.02em] mt-3.5">
-              <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">FACULTY MANAGER · TAPIZ LMS</span>
+              <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">{t("fm.label")}</span>
             </div>
             {facultyLabel && (
               <p className="font-mono text-[11px] text-txt-4 mt-2">{facultyLabel}</p>
@@ -99,9 +95,9 @@ export default function FMDashboardPage() {
           {/* Pill stats */}
           <div className="border border-border bg-ink-200 self-end flex">
             {[
-              { label: "Asistenata", value: String(assistants.length), loading: loadingAssistants },
-              { label: "Studenata",  value: String(students.length),   loading: loadingStudents },
-              { label: "Departmana", value: String(departments.length), loading: loadingDepts },
+              { label: t("fm.kpi.assistants"), value: String(assistants.length), loading: loadingAssistants },
+              { label: t("fm.kpi.students"),   value: String(students.length),   loading: loadingStudents },
+              { label: t("fm.kpi.departments"), value: String(departments.length), loading: loadingDepts },
             ].map(({ label, value, loading }, i) => (
               <div key={i} className="p-3.5 px-4 border-r border-border last:border-r-0 flex-1 flex flex-col">
                 <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
@@ -119,20 +115,20 @@ export default function FMDashboardPage() {
 
           {/* 00 · Plan status */}
           <section>
-            <SectionHeader num="00" title="STATUS LICENCE" />
+            <SectionHeader num="00" title={t("fm.sections.licenseStatus")} />
             <PlanStatusCard />
           </section>
 
           {/* KPI section */}
           <section>
-            <SectionHeader num="01" title="PREGLED FAKULTETA" />
+            <SectionHeader num="01" title={t("fm.sections.facultyOverview")} />
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-border bg-border gap-px">
               {isLoading ? (
                 <>
                   {[
-                    { label: "Asistenata", icon: <Users size={14} /> },
-                    { label: "Studenata",  icon: <UserCheck size={14} /> },
-                    { label: "Departmana", icon: <Grid size={14} /> },
+                    { label: t("fm.kpi.assistants"), icon: <Users size={14} /> },
+                    { label: t("fm.kpi.students"),   icon: <UserCheck size={14} /> },
+                    { label: t("fm.kpi.departments"), icon: <Grid size={14} /> },
                   ].map(({ label, icon }) => (
                     <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 mb-0.5">
@@ -145,9 +141,9 @@ export default function FMDashboardPage() {
                 </>
               ) : (
                 <>
-                  <KpiCard label="Asistenata" value={String(assistants.length)} sub="nastavno osoblje" icon={<Users size={14} />} />
-                  <KpiCard label="Studenata" value={String(students.length)} sub="upisani studenti" icon={<UserCheck size={14} />} />
-                  <KpiCard label="Departmana" value={String(departments.length)} sub="org. jedinice" icon={<Grid size={14} />} />
+                  <KpiCard label={t("fm.kpi.assistants")} value={String(assistants.length)} sub={t("fm.kpi.teachingStaff")} icon={<Users size={14} />} />
+                  <KpiCard label={t("fm.kpi.students")} value={String(students.length)} sub={t("fm.kpi.enrolledStudents")} icon={<UserCheck size={14} />} />
+                  <KpiCard label={t("fm.kpi.departments")} value={String(departments.length)} sub={t("fm.kpi.orgUnits")} icon={<Grid size={14} />} />
                 </>
               )}
             </div>
@@ -155,7 +151,7 @@ export default function FMDashboardPage() {
 
           {/* Module quick nav */}
           <section>
-            <SectionHeader num="02" title="MODULI" />
+            <SectionHeader num="02" title={t("fm.sections.modules")} />
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-border bg-border gap-px">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
@@ -183,7 +179,7 @@ export default function FMDashboardPage() {
 
           {/* 03 · O aplikaciji */}
           <section>
-            <SectionHeader num="03" title="O APLIKACIJI" />
+            <SectionHeader num="03" title={t("fm.sections.about")} />
             <AppInfoCard />
           </section>
 

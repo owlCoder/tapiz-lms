@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
@@ -36,6 +37,7 @@ function extractPlainText(content: unknown): string {
 
 // -- Student full post card ----------------------------------------------------
 function StudentPostCard({ postId }: { postId: number }) {
+  const { t } = useTranslation("subjects");
   const [expanded, setExpanded] = useState(false);
   const { toast, showToast } = useToast();
 
@@ -49,7 +51,7 @@ function StudentPostCard({ postId }: { postId: number }) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("posts.downloadError"), false);
     }
   };
 
@@ -112,7 +114,7 @@ function StudentPostCard({ postId }: { postId: number }) {
               className="mt-1 text-xs font-medium"
               style={{ color: "var(--color-primary-300)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
             >
-              {expanded ? "Prikaži manje" : "Procitajte više"}
+              {expanded ? t("posts.readLess") : t("posts.readMore")}
             </button>
           )}
         </div>
@@ -121,7 +123,7 @@ function StudentPostCard({ postId }: { postId: number }) {
         {post.attachments.length > 0 && (
           <div className="flex flex-col gap-1.5" style={{ paddingLeft: "2.25rem" }}>
             <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-              Priloženi fajlovi ({post.attachments.length})
+              {t("posts.attachments", { count: post.attachments.length })}
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
           </div>
@@ -135,6 +137,7 @@ function StudentPostCard({ postId }: { postId: number }) {
 
 // -- Main component ------------------------------------------------------------
 export function PostList({ subjectId, isAssistant }: PostListProps) {
+  const { t } = useTranslation("subjects");
   const qc = useQueryClient();
 
   const [page, setPage]         = useState(1);
@@ -186,7 +189,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
     return <SkeletonPostList count={3} />;
   }
 
-  const emptyMsg = isAssistant ? "Nema objava. Kreirajte prvu objavu." : "Nema objava za ovaj predmet.";
+  const emptyMsg = isAssistant ? t("posts.emptyAssistant") : t("posts.emptyStudent");
 
   return (
     <div className="flex flex-col gap-3" style={{ opacity: isLoading ? 0.6 : 1, transition: "opacity 0.15s" }}>
@@ -195,7 +198,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       {isAssistant && (
         <div className="flex items-center justify-end">
           <Button variant="primary" icon={<Icon.Plus size={15} />} onClick={() => setEditPost("new")}>
-            Nova objava
+            {t("posts.new")}
           </Button>
         </div>
       )}
@@ -240,9 +243,9 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
       {/* Delete confirm */}
       {deleteId != null && (
         <ConfirmDialog
-          title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove."
-          confirmLabel="Obriši"
+          title={t("posts.deleteTitle")}
+          description={t("posts.deleteDesc")}
+          confirmLabel={t("posts.delete")}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

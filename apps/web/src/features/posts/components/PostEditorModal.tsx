@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";
@@ -30,6 +31,7 @@ interface PostEditorModalProps {
 }
 
 export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalProps) {
+  const { t } = useTranslation("subjects");
   const qc = useQueryClient();
   const isEdit = post != null;
 
@@ -77,7 +79,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
     if (fileInputRef.current) fileInputRef.current.value = "";
 
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      setError("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT");
+      setError(t("posts.allowedFormats"));
       return;
     }
 
@@ -89,7 +91,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         setAttachments(prev => [...prev, res.data]);
         qc.invalidateQueries({ queryKey: qk.post(post.id) });
       } catch {
-        setError("Greška pri upload-u fajla");
+        setError(t("posts.uploadError"));
       } finally {
         setUploadingFile(false);
       }
@@ -107,7 +109,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
       setAttachments(prev => prev.filter(a => a.id !== attachmentId));
       qc.invalidateQueries({ queryKey: qk.post(post.id) });
     } catch {
-      setError("Greška pri brisanju fajla");
+      setError(t("posts.deleteFileError"));
     } finally {
       setDeletingId(null);
     }
@@ -118,7 +120,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      setError("Greška pri preuzimanju fajla");
+      setError(t("posts.downloadError"));
     }
   };
 
@@ -132,7 +134,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
     <BaseModal
       isOpen
       onClose={onClose}
-      title={isEdit ? "Izmena objave" : "Nova objava"}
+      title={isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
       subtitle={isEdit ? "IZMENA" : "KREIRANJE"}
       icon={<Icon.Edit size={18} />}
       size="xl"
@@ -142,7 +144,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         {/* Title */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Naslov *
+            {t("posts.titleLabel")} *
           </label>
           <input
             type="text"
@@ -164,7 +166,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         {/* Content editor */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Sadržaj *
+            {t("posts.contentLabel")} *
           </label>
           <PostEditor content={content} onChange={setContent} />
         </div>
@@ -173,7 +175,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-              Priloženi fajlovi
+              {t("posts.attachmentsLabel")}
             </label>
             <Button
               variant="muted-primary"
@@ -182,7 +184,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
               loading={uploadingFile}
               onClick={() => fileInputRef.current?.click()}
             >
-              {uploadingFile ? "Slanje..." : "Dodaj fajl"}
+              {uploadingFile ? t("posts.uploading") : t("posts.addFile")}
             </Button>
           </div>
           <input
@@ -202,7 +204,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
                 deletingId={deletingId}
               />
             ) : (
-              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("posts.noAttachments")}</p>
             )
           ) : (
             pendingFiles.length > 0 ? (
@@ -232,7 +234,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
                 ))}
               </div>
             ) : (
-              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+              <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("posts.noAttachments")}</p>
             )
           )}
         </div>
@@ -256,7 +258,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
             />
           </div>
           <span className="text-sm" style={{ color: "var(--color-txt-2)" }}>
-            {isPublished ? "Vidljivo studentima" : "Nacrt (nije vidljivo studentima)"}
+            {isPublished ? t("posts.visibleToStudents") : t("posts.draftNotVisible")}
           </span>
         </label>
 
@@ -270,7 +272,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
           <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onClose}>
-            Odustani
+            {t("posts.cancel")}
           </Button>
           <Button
             variant="primary"
@@ -279,7 +281,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
             loading={saveMutation.isPending}
             onClick={() => { setError(null); saveMutation.mutate(); }}
           >
-            {isEdit ? "Sačuvaj izmene" : "Kreiraj objavu"}
+            {isEdit ? t("posts.saveChanges") : t("posts.createPost")}
           </Button>
         </div>
       </div>

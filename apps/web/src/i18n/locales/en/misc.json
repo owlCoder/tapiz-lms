@@ -45,6 +45,13 @@
       "resolved": "Resolved"
     }
   },
+  "attendance": {
+    "status": {
+      "Ispunio": "Met",
+      "Rizik": "At risk",
+      "Nedovoljno": "Insufficient"
+    }
+  },
   "changelog": {
     "path": "/changelog",
     "label": "// changelog",

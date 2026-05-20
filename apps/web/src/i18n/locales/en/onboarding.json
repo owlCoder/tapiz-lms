@@ -15,5 +15,29 @@
       "qrDesc": "Fast attendance tracking"
     },
     "start": "Start Tapiz guide"
+  },
+  "session": {
+    "infoText": "We will create Session #1 for subject {{name}} with type \"Lab sessions\". You can add more sessions later in the Sessions menu.",
+    "rowSubject": "Subject",
+    "rowCount": "Number of sessions",
+    "rowType": "Session type",
+    "rowTypeValue": "Lab sessions",
+    "create": "Create session",
+    "creating": "Creating...",
+    "errorDefault": "Error creating session."
+  },
+  "subject": {
+    "alreadyExists": "Subject already exists",
+    "alreadyExistsDesc": "{{name}} — you can continue with it or create a new one.",
+    "nameLabel": "Subject name",
+    "namePlaceholder": "e.g. Database Systems",
+    "codeLabel": "Code",
+    "codePlaceholder": "e.g. DB401",
+    "thresholdLabel": "Max absences",
+    "create": "Create subject",
+    "creating": "Creating...",
+    "continueWith": "Continue with: {{name}}",
+    "errorRequired": "Enter the subject name and code.",
+    "errorDefault": "Error creating subject."
   }
 }

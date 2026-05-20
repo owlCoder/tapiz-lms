@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { UserPlus, UserMinus } from "../../../shared/components/icons";
@@ -27,12 +28,13 @@ export function EnrolledStudentList({
   batchUnenrollLoading, loadingEnrolled, hasActiveFilter,
   onUnenroll, onBatchUnenroll, onPageChange, onClearFilter, filterBar,
 }: EnrolledProps) {
+  const { t } = useTranslation("subjects");
   return (
     <div className="card">
       <div className="flex items-center justify-between pb-2">
         <h3 className="flex text-sm font-semibold text-gray-800">
           <UserPlus className="mt-0.5 mr-1" size={16} />
-          Upisani
+          {t("enrollment.enrolledTitle")}
           {!loadingEnrolled && (
             <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
               {filteredCount}
@@ -46,14 +48,14 @@ export function EnrolledStudentList({
             className="inline-flex items-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
           >
             {batchUnenrollLoading ? <Spinner color="border-warn" /> : <UserMinus />}
-            <span>Ispis&nbsp;prikazanih</span>
+            <span>{t("enrollment.unenrollVisible")}</span>
           </button>
         )}
       </div>
 
       {!loadingEnrolled && hasActiveFilter && (
         <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
-          Poništivanje filtera
+          {t("enrollment.clearFilter")}
         </button>
       )}
 
@@ -63,7 +65,7 @@ export function EnrolledStudentList({
         <SkeletonRows />
       ) : filteredCount === 0 ? (
         <NoStudentsState
-          message={hasActiveFilter ? "Nema studenata za izabrane filtere." : "Nema upisanih studenata."}
+          message={hasActiveFilter ? t("enrollment.emptyFiltered") : t("enrollment.emptyEnrolled")}
           className="py-6"
         />
       ) : (
@@ -88,7 +90,7 @@ export function EnrolledStudentList({
                       className="shrink-0 ml-2 inline-flex items-center gap-1 font-(--font-mono) text-xs text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === ss.student.id ? <Spinner color="border-warn" /> : <UserMinus />}
-                      <span>Ispiši</span>
+                      <span>{t("enrollment.unenroll")}</span>
                     </button>
                   </div>
                   <hr className="border-t border-primary-200/30" />

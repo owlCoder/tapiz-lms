@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
@@ -93,6 +94,7 @@ function SkeletonActivityList() {
 }
 
 export function PracticalActivityList({ subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [formMode, setFormMode] = useState<"create" | "edit" | null>(null);
@@ -178,7 +180,7 @@ export function PracticalActivityList({ subjectId }: Props) {
     return (
       <div className="space-y-4">
         <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setSelectedId(null)}>
-          Sve aktivnosti
+          {t("practical.allActivities")}
         </Button>
         {activity && <PracticalActivityDetail activityId={selectedId} subjectId={subjectId} />}
       </div>
@@ -193,11 +195,11 @@ export function PracticalActivityList({ subjectId }: Props) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
-          Aktivnosti ({activities.length})
+          {t("practical.title", { count: activities.length })}
         </h3>
         {!formMode && (
           <Button icon={<Icon.Plus size={15} />} onClick={() => { setForm(emptyForm()); setFormMode("create"); }}>
-            Nova aktivnost
+            {t("practical.new")}
           </Button>
         )}
       </div>
@@ -215,24 +217,24 @@ export function PracticalActivityList({ subjectId }: Props) {
               <Icon.FileUpload size={14} style={{ color: "var(--color-primary-300)" }} />
             </div>
             <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-              {formMode === "edit" ? "Izmeni aktivnost" : "Nova aktivnost"}
+              {formMode === "edit" ? t("practical.editTitle") : t("practical.newTitle")}
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Naziv</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.nameLabel")}</label>
             <input
               autoFocus
               value={form.title}
               onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
               className="w-full px-3 py-2 text-sm outline-none"
               style={inputStyle}
-              placeholder="Kolokvijum 1"
+              placeholder={t("practical.namePlaceholder")}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Tip aktivnosti</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.typeLabel")}</label>
             <div className="flex flex-wrap gap-2">
               {ACTIVITY_TYPES.map(t => (
                 <button
@@ -253,35 +255,35 @@ export function PracticalActivityList({ subjectId }: Props) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Opis</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.descLabel")}</label>
             <PostEditor
               content={form.description}
               onChange={val => setForm(f => ({ ...f, description: val }))}
-              placeholder="Opis zadatka..."
+              placeholder={t("practical.descPlaceholder")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Vidljiv od</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.visibleFrom")}</label>
               <input type="datetime-local" value={form.visibleFrom}
                 onChange={e => setForm(f => ({ ...f, visibleFrom: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Upload otvoren od</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.uploadFrom")}</label>
               <input type="datetime-local" value={form.uploadsOpenAt}
                 onChange={e => setForm(f => ({ ...f, uploadsOpenAt: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Upload zatvoren do</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.uploadUntil")}</label>
               <input type="datetime-local" value={form.uploadsCloseAt}
                 onChange={e => setForm(f => ({ ...f, uploadsCloseAt: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>Maks. veličina fajla (MB)</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={labelStyle}>{t("practical.maxFileSize")}</label>
               <input type="number" min={1} max={100} value={form.maxFileSizeMb}
                 onChange={e => setForm(f => ({ ...f, maxFileSizeMb: e.target.value }))}
                 className="w-full px-3 py-2 text-sm outline-none" style={inputStyle} />
@@ -296,7 +298,7 @@ export function PracticalActivityList({ subjectId }: Props) {
               loading={isPending}
               onClick={() => formMode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
             >
-              {formMode === "edit" ? "Sačuvaj izmene" : "Kreiraj aktivnost"}
+              {formMode === "edit" ? t("practical.saveChanges") : t("practical.createActivity")}
             </Button>
             <Button
               variant="ghost"
@@ -305,7 +307,7 @@ export function PracticalActivityList({ subjectId }: Props) {
               onClick={cancelForm}
               disabled={isPending}
             >
-              Odustani
+              {t("practical.cancel")}
             </Button>
           </div>
         </div>
@@ -313,9 +315,9 @@ export function PracticalActivityList({ subjectId }: Props) {
 
       {confirmDelete && (
         <ConfirmDialog
-          title="Obrisati aktivnost?"
-          description={`"${confirmDelete.title}" će biti trajno obrisana.`}
-          confirmLabel="Obriši"
+          title={t("practical.deleteTitle")}
+          description={t("practical.deleteDesc", { name: confirmDelete.title })}
+          confirmLabel={t("practical.delete")}
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -327,7 +329,7 @@ export function PracticalActivityList({ subjectId }: Props) {
       {activities.length === 0 && !formMode ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.FileUpload size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema aktivnosti za ovaj predmet.</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("practical.empty")}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -347,9 +349,9 @@ export function PracticalActivityList({ subjectId }: Props) {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
-                    <span>{a.submissionCount} predaja</span>
-                    <span>{a.attachmentCount} fajlova zadatka</span>
-                    <span>Upload: {formatDate(a.uploadsOpenAt)} — {formatDate(a.uploadsCloseAt)}</span>
+                    <span>{t("practical.submissions", { count: a.submissionCount })}</span>
+                    <span>{t("practical.attachments", { count: a.attachmentCount })}</span>
+                    <span>{t("practical.uploadRange", { from: formatDate(a.uploadsOpenAt), to: formatDate(a.uploadsCloseAt) })}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -358,7 +360,7 @@ export function PracticalActivityList({ subjectId }: Props) {
                     variant="ghost"
                     icon={<Icon.ChevronRight size={12} />}
                     onClick={() => setSelectedId(a.id)}
-                    title="Otvori"
+                    title={t("practical.open")}
                   />
                   <Button
                     size="xs"
@@ -366,14 +368,14 @@ export function PracticalActivityList({ subjectId }: Props) {
                     icon={loadingEditId === a.id ? undefined : <Icon.Edit size={12} />}
                     loading={loadingEditId === a.id}
                     onClick={() => openEdit(a.id)}
-                    title="Izmeni"
+                    title={t("practical.edit")}
                   />
                   <Button
                     size="xs"
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDelete(a)}
-                    title="Obriši"
+                    title={t("practical.delete")}
                   />
                 </div>
               </div>

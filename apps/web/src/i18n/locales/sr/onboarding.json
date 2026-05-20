@@ -15,5 +15,29 @@
       "qrDesc": "Brza evidencija prisustva"
     },
     "start": "Pokrenite Tapiz vodič"
+  },
+  "session": {
+    "infoText": "Kreiraćemo Termin #1 za predmet {{name}} sa tipom \"Računarske vežbe\". Više termina možete dodati naknadno u meniju Termini.",
+    "rowSubject": "Predmet",
+    "rowCount": "Broj termina",
+    "rowType": "Tip termina",
+    "rowTypeValue": "Računarske vežbe",
+    "create": "Kreiraj termin",
+    "creating": "Kreiranje...",
+    "errorDefault": "Greška pri kreiranju termina."
+  },
+  "subject": {
+    "alreadyExists": "Predmet već postoji",
+    "alreadyExistsDesc": "{{name}} — možete nastaviti sa njim ili kreirati novi.",
+    "nameLabel": "Naziv predmeta",
+    "namePlaceholder": "npr. Baze podataka",
+    "codeLabel": "Šifra",
+    "codePlaceholder": "npr. BP401",
+    "thresholdLabel": "Max izostanaka",
+    "create": "Kreiraj predmet",
+    "creating": "Kreiranje...",
+    "continueWith": "Nastavi sa: {{name}}",
+    "errorRequired": "Unesite naziv i šifru predmeta.",
+    "errorDefault": "Greška pri kreiranju predmeta."
   }
 }

@@ -95,6 +95,7 @@ function AttemptDetail({ attemptId, quizId }: { attemptId: number; quizId: numbe
 }
 
 function QuizAttemptHistory({ quizId }: { quizId: number }) {
+  const { t } = useTranslation("knowledge");
   const [expandedAttemptId, setExpandedAttemptId] = useState<number | null>(null);
 
   const { data: attempts = [], isLoading } = useQuery({
@@ -112,7 +113,7 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
   if (attempts.length === 0) {
     return (
       <p className="text-xs px-4 py-3" style={{ color: "var(--color-txt-4)" }}>
-        Niste rešavali ovaj kviz.
+        {t("quiz.noAttempts")}
       </p>
     );
   }
@@ -125,13 +126,13 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
       <div className="flex items-center gap-3 px-4 py-2.5" style={{ background: "var(--color-ink-400)", borderTop: "1px solid var(--color-border-hi)" }}>
         <Icon.Trophy size={13} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
         <span className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>
-          Najbolji rezultat:
+          {t("quiz.bestScore")}
         </span>
         <span className="text-xs font-bold font-mono" style={{ color: best.percentage >= 50 ? "var(--color-good)" : "var(--color-warn)" }}>
-          {best.score}/{best.maxScore} bod. ({pct(best.score, best.maxScore)})
+          {best.score}/{best.maxScore} ({pct(best.score, best.maxScore)})
         </span>
         <span className="text-[10px] ml-auto" style={{ color: "var(--color-txt-4)" }}>
-          {attempts.length} {attempts.length === 1 ? "pokušaj" : "pokušaja"}
+          {t("quiz.attempts_other", { count: attempts.length })}
         </span>
       </div>
 
@@ -177,6 +178,7 @@ function QuizAttemptHistory({ quizId }: { quizId: number }) {
 }
 
 export function StudentQuizView({ subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const [openQuizId, setOpenQuizId] = useState<number | null>(null);
   const navigate = useNavigate();
 
@@ -207,7 +209,7 @@ export function StudentQuizView({ subjectId }: Props) {
     return (
       <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
         <Icon.CheckSquare size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-        <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema dostupnih kvizova.</p>
+        <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("quiz.empty")}</p>
       </div>
     );
   }
@@ -215,11 +217,6 @@ export function StudentQuizView({ subjectId }: Props) {
   const STATUS_COLOR: Record<string, string> = {
     open:   "var(--color-good)",
     closed: "var(--color-warn)",
-  };
-
-  const STATUS_LABEL: Record<string, string> = {
-    open:   "Otvoren",
-    closed: "Zatvoren",
   };
 
   return (
@@ -244,13 +241,13 @@ export function StudentQuizView({ subjectId }: Props) {
                       background: `${STATUS_COLOR[q.status] ?? "transparent"}14`,
                     }}
                   >
-                    {STATUS_LABEL[q.status] ?? q.status}
+                    {t(`quiz.status${q.status.charAt(0).toUpperCase() + q.status.slice(1)}`)}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs" style={{ color: "var(--color-txt-4)" }}>
-                  <span>{q.questionCount} pitanja</span>
-                  {q.durationMinutes && <span>{q.durationMinutes} min</span>}
-                  <span>maks. {q.maxAttempts} pokušaja</span>
+                  <span>{t("quiz.questions", { count: q.questionCount })}</span>
+                  {q.durationMinutes && <span>{t("quiz.duration", { minutes: q.durationMinutes })}</span>}
+                  <span>{t("quiz.maxAttempts", { count: q.maxAttempts })}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -261,7 +258,7 @@ export function StudentQuizView({ subjectId }: Props) {
                     icon={<Icon.ChevronRight size={11} />}
                     onClick={e => { e.stopPropagation(); navigate(`/dashboard/quiz/${q.id}`); }}
                   >
-                    Počni
+                    {t("quiz.start")}
                   </Button>
                 )}
                 <Icon.ChevronDown

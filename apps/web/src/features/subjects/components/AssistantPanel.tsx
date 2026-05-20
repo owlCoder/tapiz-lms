@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../../../features/subjects/hooks/useSubjectQueries";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
@@ -17,6 +18,7 @@ export function AssistantPanel({
   isOwner,
   onShowToast,
 }: AssistantPanelProps) {
+  const { t } = useTranslation("subjects");
   const [inputValue, setInputValue] = useState("");
   const [selectedEmail, setSelectedEmail] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -55,13 +57,13 @@ export function AssistantPanel({
       onSuccess: () => {
         setInputValue("");
         setSelectedEmail("");
-        onShowToast("Asistent dodat", true);
+        onShowToast(t("assistants.toastAdded"), true);
       },
       onError: (err: Error) => {
         onShowToast(
           err.message === "NOT_FOUND"
-            ? "Asistent sa tim emailom nije pronaden"
-            : "Greška pri dodavanju",
+            ? t("assistants.toastNotFound")
+            : t("assistants.toastAddError"),
           false
         );
       },
@@ -81,13 +83,13 @@ export function AssistantPanel({
       onSuccess: () => {
         setInputValue("");
         setSelectedEmail("");
-        onShowToast("Asistent dodat", true);
+        onShowToast(t("assistants.toastAdded"), true);
       },
       onError: (err: Error) => {
         onShowToast(
           err.message === "NOT_FOUND"
-            ? "Asistent sa tim emailom nije pronaden"
-            : "Greška pri dodavanju",
+            ? t("assistants.toastNotFound")
+            : t("assistants.toastAddError"),
           false
         );
       },
@@ -96,8 +98,8 @@ export function AssistantPanel({
 
   const handleRemove = (assistantId: number) => {
     removeMutation.mutate(assistantId, {
-      onSuccess: () => onShowToast("Asistent uklonjen", true),
-      onError: () => onShowToast("Greška pri uklanjanju", false),
+      onSuccess: () => onShowToast(t("assistants.toastRemoved"), true),
+      onError: () => onShowToast(t("assistants.toastRemoveError"), false),
     });
   };
 
@@ -107,7 +109,7 @@ export function AssistantPanel({
       <div>
         <div className="flex gap-x-2">
           <Users className="flex" />
-          <h3 className="text-sm font-semibold text-gray-800">Asistenti predmeta</h3>
+          <h3 className="text-sm font-semibold text-gray-800">{t("assistants.title")}</h3>
         </div>
         <p className="text-xs text-primary-700 mt-0.5">{subjectName}</p>
       </div>
@@ -154,7 +156,7 @@ export function AssistantPanel({
               <div className="flex items-center gap-2 shrink-0 ml-2">
                 {a.isOwner ? (
                   <span className="text-xs bg-primary-100 text-primary-700 font-semibold px-2 py-0.5 rounded-full">
-                    Vlasnik
+                    {t("assistants.owner")}
                   </span>
                 ) : isOwner ? (
                   <Button
@@ -164,11 +166,11 @@ export function AssistantPanel({
                     loading={removeMutation.isPending && removeMutation.variables === a.id}
                     icon={<UserMinus size={14} />}
                   >
-                    Ukloni
+                    {t("assistants.remove")}
                   </Button>
                 ) : (
                   <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
-                    Ko-asistent
+                    {t("assistants.coAssistant")}
                   </span>
                 )}
               </div>
@@ -180,11 +182,10 @@ export function AssistantPanel({
       {isOwner && (
         <div className="pt-2 border-t border-gray-100">
           <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-            Dodavanje saradnika (email)
+            {t("assistants.addLabel")}
           </label>
           <p className="text-xs text-gray-400 mb-2">
-            Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati
-            ili uklanjati druge asistente.
+            {t("assistants.addHint")}
           </p>
           <div ref={containerRef} className="relative">
             <input
@@ -196,7 +197,7 @@ export function AssistantPanel({
                 if (e.key === "Enter") handleAdd();
                 if (e.key === "Escape") setIsOpen(false);
               }}
-              placeholder="Pretraži po imenu ili email-u..."
+              placeholder={t("assistants.searchPlaceholder")}
               className="w-full input-field pr-8"
               autoComplete="off"
             />
@@ -237,7 +238,7 @@ export function AssistantPanel({
               </ul>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-1.5">Izaberi iz liste ili pritisni Enter za dodavanje.</p>
+          <p className="text-xs text-gray-400 mt-1.5">{t("assistants.selectHint")}</p>
         </div>
       )}
     </div>

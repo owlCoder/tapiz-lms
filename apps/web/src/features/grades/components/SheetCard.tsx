@@ -1,4 +1,5 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
+import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet/hooks/useSheetQueries";
 import { NumberIcon, TextIcon, FormulaIcon, Table } from "../../../shared/components/icons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
@@ -9,6 +10,7 @@ interface SheetCardProps {
 }
 
 export function SheetCard({ sheetId }: SheetCardProps) {
+  const { t } = useTranslation("subjects");
   const { data: sheet, isLoading } = useStudentSheetView(sheetId);
 
   if (isLoading) {
@@ -41,11 +43,11 @@ export function SheetCard({ sheetId }: SheetCardProps) {
         </div>
         {row ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 bg-primary-50 px-3 py-1 rounded-full">
-            Evidentirani poeni
+            {t("grades.card.evidented")}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">
-            Ceka se unos
+            {t("grades.card.pending")}
           </span>
         )}
       </div>
@@ -53,7 +55,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       {}
       {!row && (
         <p className="text-sm text-gray-400 text-center py-4">
-          Asistent još nije uneo vaše poene u ovu tabelu.
+          {t("grades.card.notEntered")}
         </p>
       )}
 

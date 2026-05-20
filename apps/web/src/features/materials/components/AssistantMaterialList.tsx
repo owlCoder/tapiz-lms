@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialForm } from "./MaterialForm";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
@@ -44,6 +45,7 @@ function MaterialRow({
   material, isEditing, isFirst, isLast, subjectId, invalidateKey,
   folderSuggestions, onStartEdit, onCancelEdit, onDelete, onMoveUp, onMoveDown,
 }: MaterialRowProps) {
+  const { t } = useTranslation("subjects");
   const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit]   = useState(false);
   const { toast, showToast } = useToast();
@@ -53,7 +55,7 @@ function MaterialRow({
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("materials.uploadError"), false);
     }
   };
 
@@ -84,7 +86,7 @@ function MaterialRow({
             disabled={isFirst}
             onClick={onMoveUp}
             className="p-0.5 rounded disabled:opacity-25 hover:opacity-70 transition-opacity"
-            title="Pomeri gore"
+            title={t("materials.moveUp")}
           >
             <Icon.ChevronUp size={13} style={{ color: "var(--color-txt-4)" }} />
           </button>
@@ -93,7 +95,7 @@ function MaterialRow({
             disabled={isLast}
             onClick={onMoveDown}
             className="p-0.5 rounded disabled:opacity-25 hover:opacity-70 transition-opacity"
-            title="Pomeri dole"
+            title={t("materials.moveDown")}
           >
             <Icon.ChevronDown size={13} style={{ color: "var(--color-txt-4)" }} />
           </button>
@@ -126,7 +128,7 @@ function MaterialRow({
               {material.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">
                   <Icon.FileText size={10} />
-                  {material.attachmentCount} {material.attachmentCount === 1 ? "fajl" : "fajlova"}
+                  {t("materials.item_other", { count: material.attachmentCount })}
                 </span>
               )}
             </div>
@@ -151,9 +153,9 @@ function MaterialRow({
             loading={loadingEdit}
             onClick={handleStartEdit}
           >
-            Izmeni
+            {t("materials.edit")}
           </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obriši</Button>
+          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>{t("materials.delete")}</Button>
         </div>
       </div>
 
@@ -191,6 +193,7 @@ function FolderGroup({
   folder, materials, subjectId, invalidateKey, folderSuggestions,
   editingId, onStartEdit, onCancelEdit, onDelete, onReorder,
 }: FolderGroupProps) {
+  const { t } = useTranslation("subjects");
   const [collapsed, setCollapsed] = useState(false);
   const label = folder || "Ostalo";
 
@@ -215,7 +218,7 @@ function FolderGroup({
           {label}
         </span>
         <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>
-          {materials.length} {materials.length === 1 ? "stavka" : "stavki"}
+          {t("materials.item_other", { count: materials.length })}
         </span>
         {collapsed
           ? <Icon.ChevronDown size={12} style={{ color: "var(--color-txt-4)" }} />
@@ -253,6 +256,7 @@ interface AssistantMaterialListProps {
 }
 
 export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps) {
+  const { t } = useTranslation("subjects");
   const qc = useQueryClient();
 
   const [showNew, setShowNew]     = useState(false);
@@ -319,7 +323,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
             icon={<Icon.Plus size={15} />}
             onClick={() => { setShowNew(true); setEditingId(null); }}
           >
-            Novi materijal
+            {t("materials.new")}
           </Button>
         )}
       </div>
@@ -344,7 +348,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
         <div className="py-8 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.Layers size={26} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-            Nema materijala. Kreirajte prvi materijal.
+            {t("materials.emptyState")}
           </p>
         </div>
       )}
@@ -376,9 +380,9 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
       {/* Delete confirm */}
       {deleteId != null && (
         <ConfirmDialog
-          title="Brisanje materijala"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove."
-          confirmLabel="Obriši"
+          title={t("materials.deleteTitle")}
+          description={t("materials.deleteDesc")}
+          confirmLabel={t("materials.delete")}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

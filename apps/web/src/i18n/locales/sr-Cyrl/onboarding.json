@@ -1,19 +1,43 @@
 {
-  "step": "Korak {{index}} od {{total}}",
-  "back": "Nazad",
-  "skip": "Preskočite vodič",
+  "step": "Корак {{index}} од {{total}}",
+  "back": "Назад",
+  "skip": "Прескочите водич",
   "welcome": {
-    "description": "Tapiz je platforma za evidenciju i analitiku prisustva studenata. Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.",
+    "description": "Tapiz је платформа за евиденцију и аналитику присуства студената. Овај водич провodi вас кроз основна подешавања за први предмет.",
     "features": {
-      "subjects": "Predmeti",
-      "subjectsDesc": "Organizujte nastavu po predmetima",
-      "students": "Studenti",
-      "studentsDesc": "Upravljajte studentima i upisom",
-      "sessions": "Termini i prisustvo",
-      "sessionsDesc": "Pratite prisustvo po terminima",
-      "qr": "QR skeniranje",
-      "qrDesc": "Brza evidencija prisustva"
+      "subjects": "Предмети",
+      "subjectsDesc": "Организујте наставу по предметима",
+      "students": "Студенти",
+      "studentsDesc": "Управљајте студентима и уписом",
+      "sessions": "Термини и присуство",
+      "sessionsDesc": "Пратите присуство по терминима",
+      "qr": "QR скенирање",
+      "qrDesc": "Брза евиденција присуства"
     },
-    "start": "Pokrenite Tapiz vodič"
+    "start": "Покрените Tapiz водич"
+  },
+  "session": {
+    "infoText": "Креираћемо Термин #1 за предмет {{name}} са типом \"Рачунарске вежбе\". Више термина можете додати накнадно у менију Термини.",
+    "rowSubject": "Предмет",
+    "rowCount": "Број термина",
+    "rowType": "Тип термина",
+    "rowTypeValue": "Рачунарске вежбе",
+    "create": "Креирај термин",
+    "creating": "Креирање...",
+    "errorDefault": "Грешка при креирању термина."
+  },
+  "subject": {
+    "alreadyExists": "Предмет већ постоји",
+    "alreadyExistsDesc": "{{name}} — можете наставити са њим или креирати нови.",
+    "nameLabel": "Назив предмета",
+    "namePlaceholder": "нпр. Базе података",
+    "codeLabel": "Шифра",
+    "codePlaceholder": "нпр. BP401",
+    "thresholdLabel": "Макс изостанака",
+    "create": "Креирај предмет",
+    "creating": "Креирање...",
+    "continueWith": "Настави са: {{name}}",
+    "errorRequired": "Унесите назив и шифру предмета.",
+    "errorDefault": "Грешка при креирању предмета."
   }
 }

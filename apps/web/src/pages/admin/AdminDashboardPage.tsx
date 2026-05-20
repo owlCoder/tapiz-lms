@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
@@ -14,22 +15,7 @@ import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 interface University { id: number; name: string; isActive: boolean | null; }
 interface PageResult { total: number; }
 
-const DAY_SR = ["NED", "PON", "UTO", "SRE", "CET", "PET", "SUB"];
 function pad(n: number) { return String(n).padStart(2, "0"); }
-function greeting(h: number) {
-  if (h >= 6 && h < 12) return "Dobro jutro";
-  if (h >= 12 && h < 20) return "Dobar dan";
-  return "Dobro veče";
-}
-
-const SECTIONS = [
-  { label: "Univerziteti", to: "/super-admin/universities", desc: "Upravljanje univerzitetima",           icon: <Layers size={18} />,    accent: "bg-primary-300" },
-  { label: "Fakulteti",    to: "/super-admin/faculties",    desc: "Upravljanje fakultetima",              icon: <Clipboard size={18} />, accent: "bg-primary-300" },
-  { label: "Departmani",   to: "/super-admin/departments",  desc: "Upravljanje departmanima i katedrama", icon: <Grid size={18} />,      accent: "bg-primary-300" },
-  { label: "Asistenti",    to: "/super-admin/assistants",   desc: "Upravljanje nastavnim osobljem",       icon: <Users size={18} />,     accent: "bg-signal-400" },
-  { label: "Studenti",     to: "/super-admin/students",     desc: "Upravljanje studentima",               icon: <UserCheck size={18} />, accent: "bg-signal-400" },
-  { label: "Menadžeri",    to: "/super-admin/managers",     desc: "Odgovorna lica za fakultet",           icon: <CheckSquare size={18} />, accent: "bg-signal-400" },
-];
 
 function KpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
   return (
@@ -45,6 +31,7 @@ function KpiCard({ label, value, sub, icon }: { label: string; value: string; su
 }
 
 export default function AdminDashboardPage() {
+  const { t } = useTranslation("dashboard");
   const { user } = useAuth();
   const [now, setNow] = useState(new Date());
 
@@ -75,7 +62,16 @@ export default function AdminDashboardPage() {
 
   const isLoading = loadingUnivs || loadingAssistants || loadingStudents || loadingManagers;
 
-  const dayName = DAY_SR[now.getDay()];
+  const SECTIONS = [
+    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <Layers size={18} />,    accent: "bg-primary-300" },
+    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Clipboard size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.departments"),  to: "/super-admin/departments",  desc: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} />,      accent: "bg-primary-300" },
+    { label: t("admin.modules.assistants"),   to: "/super-admin/assistants",   desc: t("admin.modules.assistantsDesc"),   icon: <Users size={18} />,     accent: "bg-signal-400" },
+    { label: t("admin.modules.students"),     to: "/super-admin/students",     desc: t("admin.modules.studentsDesc"),     icon: <UserCheck size={18} />, accent: "bg-signal-400" },
+    { label: t("admin.modules.managers"),     to: "/super-admin/managers",     desc: t("admin.modules.managersDesc"),     icon: <CheckSquare size={18} />, accent: "bg-signal-400" },
+  ];
+
+  const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
   const activeUnivs = universities.filter((u) => u.isActive !== false).length;
 
@@ -90,7 +86,7 @@ export default function AdminDashboardPage() {
             <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
           </div>
           <h1 className="font-display font-semibold leading-[1.02] tracking-tight" style={{ fontSize: "clamp(32px, 5vw, 52px)" }}>
-            {greeting(now.getHours())},{" "}
+            {now.getHours() >= 6 && now.getHours() < 12 ? t("greetings.morning") : now.getHours() < 20 ? t("greetings.afternoon") : t("greetings.evening")},{" "}
             <span className="text-primary-300 relative inline-block px-0.5 isolate">
               {user?.firstName ?? "Admin"}
               <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
@@ -98,10 +94,10 @@ export default function AdminDashboardPage() {
             <span className="text-signal-400">.</span>
           </h1>
           <div className="flex gap-5 flex-wrap font-mono text-sm text-txt-2 tracking-[.02em] mt-3.5">
-            <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">SUPER ADMIN · TAPIZ LMS</span>
+            <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">{t("admin.label")}</span>
           </div>
           <p className="font-mono text-[11px] text-txt-4 mt-2">
-            Upravljate informacionim sistemom · Korekcija i pregled podataka
+            {t("admin.description")}
           </p>
         </section>
 
@@ -109,22 +105,22 @@ export default function AdminDashboardPage() {
 
           {/* 00 · Status sistema */}
           <section>
-            <SectionHeader num="00" title="STATUS SISTEMA" />
+            <SectionHeader num="00" title={t("admin.sections.system")} />
             <StatusBar />
             <MaintenanceCard userId={user?.sub ?? 0} />
           </section>
 
           {/* 01 · KPI section */}
           <section>
-            <SectionHeader num="01" title="SISTEM U BROJEVIMA" />
+            <SectionHeader num="01" title={t("admin.sections.stats")} />
             <div className="grid grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
               {isLoading ? (
                 <>
                   {[
-                    { label: "Univerziteta", icon: <Layers size={14} /> },
-                    { label: "Asistenata", icon: <Users size={14} /> },
-                    { label: "Studenata", icon: <UserCheck size={14} /> },
-                    { label: "Menadžera", icon: <CheckSquare size={14} /> },
+                    { label: t("admin.kpi.universities"), icon: <Layers size={14} /> },
+                    { label: t("admin.kpi.assistants"), icon: <Users size={14} /> },
+                    { label: t("admin.kpi.students"), icon: <UserCheck size={14} /> },
+                    { label: t("admin.kpi.managers"), icon: <CheckSquare size={14} /> },
                   ].map(({ label, icon }) => (
                     <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 mb-0.5">
@@ -137,10 +133,10 @@ export default function AdminDashboardPage() {
                 </>
               ) : (
                 <>
-                  <KpiCard label="Univerziteta" value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} aktivnih` : undefined} icon={<Layers size={14} />} />
-                  <KpiCard label="Asistenata" value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub="registrovanih" icon={<Users size={14} />} />
-                  <KpiCard label="Studenata" value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub="registrovanih" icon={<UserCheck size={14} />} />
-                  <KpiCard label="Menadžera" value={String(managers.length)} sub="faculty manageri" icon={<CheckSquare size={14} />} />
+                  <KpiCard label={t("admin.kpi.universities")} value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} ${t("admin.kpi.active")}` : undefined} icon={<Layers size={14} />} />
+                  <KpiCard label={t("admin.kpi.assistants")} value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<Users size={14} />} />
+                  <KpiCard label={t("admin.kpi.students")} value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<UserCheck size={14} />} />
+                  <KpiCard label={t("admin.kpi.managers")} value={String(managers.length)} sub={t("admin.kpi.facultyManagers")} icon={<CheckSquare size={14} />} />
                 </>
               )}
             </div>
@@ -148,7 +144,7 @@ export default function AdminDashboardPage() {
 
           {/* Module quick nav */}
           <section>
-            <SectionHeader num="02" title="MODULI" />
+            <SectionHeader num="02" title={t("admin.sections.modules")} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-border bg-border gap-px">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
@@ -177,7 +173,7 @@ export default function AdminDashboardPage() {
 
           {/* 03 · O aplikaciji */}
           <section>
-            <SectionHeader num="03" title="O APLIKACIJI" />
+            <SectionHeader num="03" title={t("admin.sections.about")} />
             <AppInfoCard />
           </section>
 

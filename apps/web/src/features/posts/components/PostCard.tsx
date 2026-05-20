@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { PostAttachmentList } from "./PostAttachmentList";
@@ -28,6 +29,7 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onTogglePublish }: PostCardProps) {
+  const { t } = useTranslation("subjects");
   const { toast, showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
@@ -35,7 +37,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("posts.downloadError"), false);
     }
   };
 
@@ -73,7 +75,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
                   : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
                 }
               >
-                {post.isPublished ? "Objavljeno" : "Nacrt"}
+                {post.isPublished ? t("posts.published") : t("posts.draft")}
               </span>
             </div>
             <div className="flex items-center gap-3 mt-0.5 text-[11px]" style={{ color: "var(--color-txt-4)" }}>
@@ -81,7 +83,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
               {post.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">
                   <Icon.FileText size={10} />
-                  {post.attachmentCount} {post.attachmentCount === 1 ? "fajl" : "fajlova"}
+                  {t("posts.files_other", { count: post.attachmentCount })}
                 </span>
               )}
             </div>
@@ -115,13 +117,13 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         style={{ borderTop: "1px solid var(--color-border)" }}
       >
         <Button variant="ghost" size="xs" iconRight={<Icon.ChevronRight size={11} />} onClick={onView}>
-          Citaj više
+          {t("posts.readMore")}
         </Button>
 
         {isAssistant && (
           <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
             <Button variant="secondary" size="xs" icon={<Icon.Edit size={11} />} onClick={onEdit}>
-              Izmeni
+              {t("posts.edit")}
             </Button>
             <Button
               variant={post.isPublished ? "outline-secondary" : "success"}
@@ -129,7 +131,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
               icon={post.isPublished ? <Icon.EyeOff size={11} /> : <Icon.Eye size={11} />}
               onClick={onTogglePublish}
             >
-              {post.isPublished ? "Nacrt" : "Objavi"}
+              {post.isPublished ? t("posts.makeDraft") : t("posts.publish")}
             </Button>
             <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete} />
           </div>
