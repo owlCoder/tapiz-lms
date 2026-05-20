@@ -109,11 +109,15 @@
   },
   "language": {
     "label": "Језик",
-    "sr": "Serbian",
-    "srCyrl": "Српски",
-    "en": "English",
+    "sr": "Српски (латиница)",
+    "srCyrl": "Српски (ћирилица)",
+    "en": "Енглески",
+    "hu": "Мађарски",
+    "fr": "Француски",
     "srShort": "SR",
     "srCyrlShort": "СР",
-    "enShort": "EN"
+    "enShort": "EN",
+    "huShort": "HU",
+    "frShort": "FR"
   }
 }

@@ -1,0 +1,312 @@
+{
+  "statusBar": {
+    "uptime": "DURÉE DE FONCTIONNEMENT",
+    "api": "API",
+    "database": "BASE DE DONNÉES",
+    "infrastructure": "INFRASTRUCTURE",
+    "operational": "Opérationnel",
+    "allOk": "Tous les systèmes sont opérationnels",
+    "issues": "Problèmes détectés",
+    "unavailable": "Serveur indisponible",
+    "adminPanel": "PANEL ADMIN"
+  },
+  "greetings": {
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir",
+    "days": {
+      "0": "DIM",
+      "1": "LUN",
+      "2": "MAR",
+      "3": "MER",
+      "4": "JEU",
+      "5": "VEN",
+      "6": "SAM"
+    }
+  },
+  "student": {
+    "kpi": {
+      "attendanceRate": "TAUX DE PRÉSENCE",
+      "present": "PRÉSENT",
+      "absent": "ABSENT",
+      "streak": "SÉRIE",
+      "sessions": "séances",
+      "consecutive": "consécutives",
+      "requirementMet": "Exigence satisfaite",
+      "remainingAbsences": "{{count}} supplémentaire(s) autorisé(s)",
+      "thresholdExceeded": "Seuil dépassé !"
+    },
+    "sections": {
+      "enrollment": "00 · INSCRIPTION AUX COURS",
+      "subject": "01 · MATIÈRE",
+      "announcements": "02 · ANNONCES",
+      "materials": "03 · DOCUMENTS",
+      "quizzes": "04 · QUIZZES",
+      "practical": "05 · ACTIVITÉS PRATIQUES",
+      "attendanceByType": "06 · PRÉSENCE PAR TYPE DE SÉANCE",
+      "about": "07 · À PROPOS DE L'APPLICATION"
+    },
+    "blocks": {
+      "enrollment": "INSCRIPTION AUX COURS",
+      "attendance": "PRÉSENCE",
+      "forSubject": "pour la matière sélectionnée",
+      "announcements": "ANNONCES",
+      "materials": "DOCUMENTS",
+      "quizzes": "QUIZZES",
+      "practical": "ACTIVITÉS PRATIQUES",
+      "subjectSelection": "SÉLECTION DE LA MATIÈRE"
+    },
+    "attendance": {
+      "attendanceCard": "PRÉSENCE",
+      "presentAbsent": "PRÉSENT / ABSENT",
+      "recordedSessions": "SÉANCES ENREGISTRÉES",
+      "absent0": "0 abs.",
+      "threshold": "{{count}} abs. (seuil)",
+      "noAttendance": "Aucune présence enregistrée pour ce type de séance.",
+      "noSessions": "Aucune séance pour cette matière."
+    }
+  },
+  "atRiskCard": {
+    "title": "Étudiants à risque",
+    "avgAttendance": "Présence moyenne : {{pct}}%",
+    "monthlyData": "Données mensuelles",
+    "students": "étudiants",
+    "allSubjects": "Toutes les matières",
+    "emptyForSubject": "Aucun étudiant à risque pour cette matière",
+    "empty": "Aucun étudiant à risque",
+    "allInNorm": "Tous les étudiants sont dans le seuil de présence",
+    "remaining": "{{count}} supplémentaire(s) autorisé(s)"
+  },
+  "assistant": {
+    "kpi": {
+      "registeredStudents": "ÉTUDIANTS INSCRITS",
+      "onSubjects": "sur {{count}} matières",
+      "activeSubjects": "MATIÈRES ACTIVES",
+      "inactive": "{{count}} inactives",
+      "allActive": "toutes actives",
+      "avgAttendance": "PRÉSENCE MOYENNE",
+      "weeklyAvg": "moyenne hebdomadaire",
+      "riskStudents": "ÉTUDIANTS À RISQUE",
+      "monthlyAvg": "{{pct}}% de moyenne mensuelle"
+    },
+    "sections": {
+      "licenseStatus": "STATUT DE LA LICENCE",
+      "shortcuts": "RACCOURCIS RAPIDES",
+      "kpi": "INDICATEURS CLÉS",
+      "attendanceSubjects": "PRÉSENCE ET MATIÈRES",
+      "monthly": "APERÇU MENSUEL ET ÉTUDIANTS À RISQUE",
+      "about": "À PROPOS DE L'APPLICATION"
+    },
+    "shortcuts": {
+      "qr": "Présence QR",
+      "qrMeta": "Commencer à scanner",
+      "scoresheets": "Feuilles de notes",
+      "scoresheetsMeta": "Saisir et versionner les notes",
+      "calendar": "Calendrier",
+      "calendarMeta": "Voir les séances",
+      "students": "Étudiants",
+      "attendance": "Présence",
+      "atRisk": "À risque",
+      "time": "Heure",
+      "notifications": "Notifications",
+      "notificationsMeta": "Envoyer aux étudiants"
+    },
+    "charts": {
+      "subjectsByAttendance": "Matières par taux de présence",
+      "weeklyReport": "Rapport hebdomadaire",
+      "noSubjectData": "Aucune donnée de matière pour cette période",
+      "subjectCol": "MATIÈRE",
+      "sessionsCol": "SÉANCES",
+      "avgCol": "MOYENNE",
+      "monthlyHeadline": "Aperçu mensuel des matières",
+      "monthlyKicker": "Présence par matière",
+      "noMonthly": "Aucune donnée mensuelle."
+    }
+  },
+  "admin": {
+    "label": "SUPER ADMIN · TAPIZ LMS",
+    "description": "Vous gérez le système d'information · Correction et révision des données",
+    "sections": {
+      "system": "ÉTAT DU SYSTÈME",
+      "stats": "SYSTÈME EN CHIFFRES",
+      "modules": "MODULES",
+      "about": "À PROPOS DE L'APPLICATION"
+    },
+    "kpi": {
+      "universities": "Universités",
+      "assistants": "Enseignants",
+      "students": "Étudiants",
+      "managers": "Gestionnaires",
+      "registered": "inscrits",
+      "facultyManagers": "gestionnaires de faculté",
+      "active": "actifs"
+    },
+    "modules": {
+      "universities": "Universités",
+      "universitiesDesc": "Gérer les universités",
+      "faculties": "Facultés",
+      "facultiesDesc": "Gérer les facultés",
+      "departments": "Départements",
+      "departmentsDesc": "Gérer les départements et les instituts",
+      "assistants": "Enseignants",
+      "assistantsDesc": "Gérer le corps enseignant",
+      "students": "Étudiants",
+      "studentsDesc": "Gérer les étudiants",
+      "managers": "Gestionnaires",
+      "managersDesc": "Responsables de faculté"
+    }
+  },
+  "systemStatus": {
+    "title": "État du système",
+    "subtitle": "Microservices Tapiz · infrastructure",
+    "unavailable": "Serveur indisponible",
+    "checkConnection": "Vérifiez votre connexion Internet",
+    "retry": "RÉESSAYER",
+    "allOk": "Tous les systèmes sont opérationnels",
+    "issues": "Problèmes détectés",
+    "db": "Base de données",
+    "connected": "Connecté",
+    "uptime": "Durée de fonctionnement",
+    "heapMemory": "Mémoire tas",
+    "cpuSystem": "CPU / Système",
+    "free": "libre",
+    "apiVersion": "Version de l'API",
+    "latency": "ms de latence",
+    "infrastructure": "Infrastructure Tapiz",
+    "operational": "Opérationnel",
+    "pool": "Pool"
+  },
+  "appInfo": {
+    "servicesLabel": "Services",
+    "updated": "Mis à jour :",
+    "appName": "Tapiz LMS",
+    "appDesc": "Suivi des présences et des notes\npour les établissements d'enseignement.",
+    "version": "Version",
+    "environment": "Environnement",
+    "author": "Auteur",
+    "changelog": "Journal des modifications",
+    "statusSystem": "État du système",
+    "allOk": "Tous les systèmes sont opérationnels",
+    "incident": "Incident actif",
+    "degraded": "Dégradé",
+    "statusLabel": "État du système",
+    "svcOperational": "Opérationnel",
+    "svcDegraded": "Dégradé",
+    "svcOutage": "Indisponible"
+  },
+  "maintenance": {
+    "active": "Mode maintenance actif",
+    "inactive": "Mode maintenance du système",
+    "remaining": "Restant",
+    "duration": "Durée",
+    "stop": "Arrêter la maintenance",
+    "start": "Démarrer la maintenance",
+    "confirm": "Confirmer la maintenance",
+    "confirmQuestion": "Démarrer la maintenance pour {{duration}} min ? Tous les étudiants seront déconnectés.",
+    "confirmBtn": "Confirmer",
+    "cancelBtn": "Annuler"
+  },
+  "attendanceChart": {
+    "title": "Présence par séance",
+    "subtitle": "Graphique de présence hebdomadaire",
+    "allSubjects": "Toutes les matières",
+    "allTypes": "TOUS",
+    "noData": "Aucune donnée pour cette période.",
+    "sessions": "SÉANCES",
+    "average": "MOYENNE",
+    "maximum": "MAXIMUM"
+  },
+  "pagination": {
+    "showing": "Affichage de {{from}} à {{to}} sur {{total}}",
+    "page": "Page {{page}} sur {{totalPages}}",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "prevTitle": "Page précédente",
+    "nextTitle": "Page suivante"
+  },
+  "profileCard": {
+    "account": "Compte utilisateur",
+    "copyEmail": "Copier l'adresse e-mail",
+    "copied": "Copié !",
+    "lastLogin": "Dernière connexion :",
+    "created": "Compte créé :"
+  },
+  "aboutSection": {
+    "appDesc": "Suivi numérique des présences et des notes pour les établissements d'enseignement. Rapide, précis, sécurisé.",
+    "version": "Version",
+    "environment": "Environnement",
+    "platform": "Plateforme",
+    "author": "Auteur",
+    "lastUpdate": "Dernière mise à jour",
+    "changelog": "Journal des modifications",
+    "statusSystem": "État du système",
+    "copyright": "© {{year}} Tapiz Labs · Tous droits réservés",
+    "terms": "conditions d'utilisation"
+  },
+  "twoFactor": {
+    "label": "Authentification à deux facteurs",
+    "totpActive": "L'application d'authentification est active. Cliquez pour désactiver.",
+    "emailActive": "Les codes sont envoyés à votre adresse e-mail enregistrée. Cliquez pour désactiver ou configurer une application d'authentification.",
+    "disabled": "Activez la 2FA pour une protection supplémentaire du compte. Options disponibles : e-mail ou application d'authentification.",
+    "setupAuthenticator": "Configurer l'authentificateur",
+    "settings": "Paramètres",
+    "errToggle": "Erreur lors de la modification des paramètres",
+    "errSetup": "Erreur lors du démarrage de la configuration de l'authentificateur",
+    "errCode": "Code incorrect ! Vérifiez que l'heure de votre appareil est correcte",
+    "errDisable": "Erreur lors de la désactivation de la 2FA"
+  },
+  "plan": {
+    "statusTitle": "Statut de la licence",
+    "active": "ACTIF",
+    "planLabel": "Forfait",
+    "featuresLabel": "Fonctionnalités incluses",
+    "upgradeBtn": "Améliorer le forfait",
+    "expiry": "Expiration : après la phase bêta",
+    "starter": {
+      "price": "Gratuit",
+      "period": "",
+      "badge": "TOUJOURS GRATUIT",
+      "desc": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
+      "features": ["Jusqu'à 2 matières", "Suivi des présences par QR", "Feuilles de notes", "Export PDF", "Protection 2FA"]
+    },
+    "pro": {
+      "price": "Gratuit",
+      "period": "pendant la phase bêta",
+      "badge": "LE PLUS POPULAIRE",
+      "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
+      "features": ["Matières illimitées", "Analyses avancées et tendances", "Gestion des étudiants et des groupes", "Export CSV + PDF", "Quiz et évaluation des connaissances", "Rapports d'absence", "Support prioritaire"]
+    },
+    "institution": {
+      "price": "Sur devis",
+      "period": "",
+      "badge": "",
+      "desc": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
+      "features": ["Tout du forfait Pro", "Panel admin multi-utilisateurs", "Intégration SSO", "Onboarding personnalisé", "Garantie de disponibilité SLA", "Gestionnaire de compte dédié"]
+    }
+  },
+  "fm": {
+    "label": "GESTIONNAIRE DE FACULTÉ · TAPIZ LMS",
+    "sections": {
+      "licenseStatus": "STATUT DE LA LICENCE",
+      "facultyOverview": "APERÇU DE LA FACULTÉ",
+      "modules": "MODULES",
+      "about": "À PROPOS DE L'APPLICATION"
+    },
+    "kpi": {
+      "assistants": "Enseignants",
+      "students": "Étudiants",
+      "departments": "Départements",
+      "teachingStaff": "personnel enseignant",
+      "enrolledStudents": "étudiants inscrits",
+      "orgUnits": "unités org."
+    },
+    "modules": {
+      "assistants": "Enseignants",
+      "assistantsDesc": "Personnel enseignant de la faculté",
+      "students": "Étudiants",
+      "studentsDesc": "Étudiants inscrits à la faculté",
+      "departments": "Départements",
+      "departmentsDesc": "Départements et instituts de la faculté"
+    }
+  }
+}

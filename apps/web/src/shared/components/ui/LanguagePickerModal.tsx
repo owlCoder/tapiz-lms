@@ -12,11 +12,11 @@ interface LangOption {
 }
 
 const OPTIONS: LangOption[] = [
-  { value: "sr",      label: "Serbian (Latin)",    native: "Srpski",  short: "SR" },
-  { value: "sr-Cyrl", label: "Serbian (Cyrillic)", native: "Српски",  short: "СР" },
-  { value: "en",      label: "English",            native: "English", short: "EN" },
-  { value: "hu",      label: "Hungarian",          native: "English", short: "HU" },
-  { value: "fr",      label: "French",             native: "French",  short: "FR" },
+  { value: "sr",      label: "Serbian",            native: "Srpski",    short: "SR" },
+  { value: "sr-Cyrl", label: "Serbian",            native: "Српски",    short: "СР" },
+  { value: "en",      label: "English",            native: "English",   short: "EN" },
+  { value: "hu",      label: "Hungarian",          native: "Magyar",    short: "HU" },
+  { value: "fr",      label: "French",             native: "Français",  short: "FR" },
 ];
 
 // Face-ID-style success: animated ring + checkmark drawing itself in

@@ -66,6 +66,8 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
     { value: 'sr',      label: t('language.sr'),      short: t('language.srShort') },
     { value: 'sr-Cyrl', label: t('language.srCyrl'),  short: t('language.srCyrlShort') },
     { value: 'en',      label: t('language.en'),       short: t('language.enShort') },
+    { value: 'hu',      label: t('language.hu'),       short: t('language.huShort') },
+    { value: 'fr',      label: t('language.fr'),       short: t('language.frShort') },
   ]
 
   const current = OPTIONS.find(o => o.value === language) ?? OPTIONS[0]

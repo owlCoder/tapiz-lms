@@ -109,13 +109,15 @@
   },
   "language": {
     "label": "Langue",
-    "sr": "Serbe",
+    "sr": "Serbe (latin)",
     "srCyrl": "Serbe (cyrillique)",
     "en": "Anglais",
+    "hu": "Hongrois",
     "fr": "Français",
     "srShort": "SR",
     "srCyrlShort": "СР",
     "enShort": "EN",
+    "huShort": "HU",
     "frShort": "FR"
   }
 }

@@ -109,13 +109,15 @@
   },
   "language": {
     "label": "Nyelv",
-    "sr": "Szerb",
+    "sr": "Szerb (latin)",
     "srCyrl": "Szerb (cirill)",
     "en": "Angol",
     "hu": "Magyar",
+    "fr": "Francia",
     "srShort": "SR",
     "srCyrlShort": "СР",
     "enShort": "EN",
-    "huShort": "HU"
+    "huShort": "HU",
+    "frShort": "FR"
   }
 }

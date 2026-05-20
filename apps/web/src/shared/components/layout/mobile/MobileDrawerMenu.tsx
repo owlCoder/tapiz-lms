@@ -119,6 +119,18 @@ export const MobileDrawerMenu = ({
           >
             <div className="overflow-y-auto py-2">
               <div className="px-4 py-3 flex items-center gap-3 border-b border-border mb-2 relative">
+                <button
+                  onClick={() => setShowMoreSheet(false)}
+                  className="absolute top-3 right-3 flex items-center justify-center w-8 h-8 transition-colors duration-150"
+                  style={{ color: "var(--color-txt-3)", background: "transparent" }}
+                  onMouseEnter={e => (e.currentTarget.style.color = "var(--color-txt-1)")}
+                  onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-3)")}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
                 <UserInitialsAvatar
                   firstName={user?.firstName}
                   lastName={user?.lastName}
