@@ -15,8 +15,8 @@ export function getValkeyClient(): Redis {
       reconnectOnError: (err) => err.message.includes("READONLY") || err.message.includes("NR_CLOSED"),
     });
 
-    client.on("error", () => {
-      //
+    client.on("error", (err: Error) => {
+      console.error("[Valkey] connection error:", err.message);
     });
   }
   return client;

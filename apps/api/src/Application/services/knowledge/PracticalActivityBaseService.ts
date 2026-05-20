@@ -15,9 +15,9 @@ import type {
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import type { IPracticalActivityService } from "../../../Domain/services/facades/IPracticalActivityService";
 
-
-export class PracticalActivityBaseService {
+export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
     private readonly repo: IPracticalActivityRepository,
     private readonly storage: IFileStorageProvider,

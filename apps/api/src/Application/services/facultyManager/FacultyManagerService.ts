@@ -1,4 +1,6 @@
 import bcrypt from "bcryptjs";
+
+const SALT_ROUNDS = Number(process.env.SALT_ROUNDS ?? 12);
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
@@ -136,7 +138,7 @@ export class FacultyManagerService implements IFacultyManagerService {
   }
 
   async createAssistant(facultyId: number, data: { firstName: string; lastName: string; email: string; departmentId?: number | null; chairId?: number | null; password: string }): Promise<Result<Assistant>> {
-    const passwordHash = await bcrypt.hash(data.password, 12);
+    const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
     let universityId: number | null = null;
     if (this.facultyRepo) {
       const fac = await this.facultyRepo.findById(facultyId);

@@ -20,8 +20,9 @@ import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
+import type { IQuizService } from "../../../Domain/services/facades/IQuizService";
 
-export class QuizBaseService {
+export class QuizBaseService implements IQuizService {
   constructor(
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizWriteRepo: IQuizWriteRepository,

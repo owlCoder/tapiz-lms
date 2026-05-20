@@ -1,4 +1,6 @@
 import bcrypt from "bcryptjs";
+
+const SALT_ROUNDS = Number(process.env.SALT_ROUNDS ?? 12);
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
@@ -38,7 +40,7 @@ export class AdminService implements IAdminService {
     if (!facultyResult.ok) return facultyResult;
     if (!facultyResult.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const passwordHash = await bcrypt.hash(data.password, 12);
+    const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
     return this.facultyManagerRepo.create({
       facultyId: data.facultyId,
       email: data.email,

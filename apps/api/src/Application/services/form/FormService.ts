@@ -1,0 +1,32 @@
+import type { IFormService } from "../../../Domain/services/facades/IFormService";
+import type { IFormBaseService } from "../../../Domain/services/form/IFormBaseService";
+import type { IFormResponseService } from "../../../Domain/services/form/IFormResponseService";
+import type { IFormPublicService } from "../../../Domain/services/form/IFormPublicService";
+import type { Result } from "../../../shared/result";
+import type { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
+import type { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
+import type { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
+import type { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
+import type { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
+import type { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
+
+export class FormService implements IFormService {
+  constructor(
+    private readonly base: IFormBaseService,
+    private readonly response: IFormResponseService,
+    private readonly publicSvc: IFormPublicService,
+  ) {}
+
+  listAll(): Promise<Result<FormSummaryDto[]>> { return this.base.listAll(); }
+  create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> { return this.base.create(assistantId, dto); }
+  findById(formId: number): Promise<Result<FormDetailDto | null>> { return this.base.findById(formId); }
+  update(formId: number, dto: UpdateFormDto): Promise<Result<void>> { return this.base.update(formId, dto); }
+  delete(formId: number, assistantId: number): Promise<Result<boolean>> { return this.base.delete(formId, assistantId); }
+
+  getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId); }
+  submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> { return this.response.submitResponse(token, answers, ip); }
+  deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> { return this.response.deleteResponse(responseId, assistantId); }
+  updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> { return this.response.updateResponse(responseId, assistantId, answers); }
+
+  findPublicByToken(token: string): Promise<Result<FormDetailDto | null>> { return this.publicSvc.findPublicByToken(token); }
+}
