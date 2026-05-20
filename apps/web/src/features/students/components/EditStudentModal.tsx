@@ -1,6 +1,7 @@
 // Modal for editing a student's name and email.
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Student } from "../../../shared/models/Student";
 import { Edit, X, Check } from "../../../shared/components/icons";
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
+  const { t } = useTranslation("subjects");
   const [form, setForm] = useState({
     firstName: student.firstName,
     lastName: student.lastName,
@@ -30,20 +32,20 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     setForm((prev) => ({ ...prev, [field]: value }));
 
   const validate = (): string | null => {
-    if (!form.firstName.trim()) return "Ime je obavezno.";
-    if (!form.lastName.trim()) return "Prezime je obavezno.";
-    if (!form.email.trim()) return "Email je obavezan.";
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) return "Email nije ispravnog formata.";
-    if (!form.smer.trim()) return "Smer je obavezan.";
-    if (!form.indexNumber) return "Broj indeksa je obavezan.";
-    if (Number.isNaN(Number(form.indexNumber))) return "Broj indeksa mora biti broj.";
-    if (!form.enrollmentYear) return "Godina upisa je obavezna.";
-    if (Number.isNaN(Number(form.enrollmentYear))) return "Godina upisa mora biti broj.";
+    if (!form.firstName.trim()) return t("students.edit.errFirstName");
+    if (!form.lastName.trim()) return t("students.edit.errLastName");
+    if (!form.email.trim()) return t("students.edit.errEmail");
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) return t("students.edit.errEmailFormat");
+    if (!form.smer.trim()) return t("students.edit.errMajor");
+    if (!form.indexNumber) return t("students.edit.errIndex");
+    if (Number.isNaN(Number(form.indexNumber))) return t("students.edit.errIndexNum");
+    if (!form.enrollmentYear) return t("students.edit.errYear");
+    if (Number.isNaN(Number(form.enrollmentYear))) return t("students.edit.errYearNum");
     const year = Number(form.enrollmentYear);
-    if (year < 2000 || year > new Date().getFullYear()) return "Godina upisa nije validna.";
+    if (year < 2000 || year > new Date().getFullYear()) return t("students.edit.errYearRange");
     if (form.grupa.trim()) {
       const g = Number(form.grupa);
-      if (!Number.isInteger(g) || g < 1 || g > 100) return "Broj grupe mora biti izmedu 1 i 100.";
+      if (!Number.isInteger(g) || g < 1 || g > 100) return t("students.edit.errGroup");
     }
     return null;
   };
@@ -80,7 +82,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
             <Edit size={18} />
           </div>
           <div>
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--color-txt-1)" }}>Izmena podataka studenta</h3>
+            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--color-txt-1)" }}>{t("students.edit.title")}</h3>
             <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
               {student.lastName} {student.firstName}
             </p>
@@ -99,28 +101,28 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           {}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Ime</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.firstNameLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.firstName}
                 onChange={(e) => set("firstName", e.target.value)}
-                placeholder="Ime"
+                placeholder={t("students.edit.firstNameLabel")}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Prezime</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.lastNameLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.lastName}
                 onChange={(e) => set("lastName", e.target.value)}
-                placeholder="Prezime"
+                placeholder={t("students.edit.lastNameLabel")}
               />
             </div>
           </div>
 
           {}
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Email</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.emailLabel")}</label>
             <input
               className="input-field w-full font-mono text-sm"
               value={form.email}
@@ -133,7 +135,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           {}
           <div className="grid grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Smer</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.majorLabel")}</label>
               <input
                 className="input-field w-full uppercase"
                 value={form.smer}
@@ -143,7 +145,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Indeks</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.indexLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.indexNumber}
@@ -153,7 +155,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">God. upisa</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.yearLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.enrollmentYear}
@@ -163,7 +165,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Grupa</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.groupLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.grupa}
@@ -179,9 +181,9 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           {}
           <div className="flex items-center justify-between py-2.5 px-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}>
             <div>
-              <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-txt-1)" }}>Status naloga</p>
+              <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-txt-1)" }}>{t("students.edit.accountStatus")}</p>
               <p style={{ fontSize: 11, color: "var(--color-txt-3)", marginTop: 2 }}>
-                {form.isActive ? "Student može da se prijavi" : "Pristup je blokiran"}
+                {form.isActive ? t("students.edit.canLogin") : t("students.edit.accessBlocked")}
               </p>
             </div>
             <button
@@ -203,10 +205,10 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
         {}
         <div className="flex gap-2 mt-5">
           <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={16} />}>
-            Odustani
+            {t("students.edit.cancel")}
           </Button>
           <Button variant="primary" fullWidth onClick={handleSubmit} loading={saving} icon={<Check size={16} />}>
-            Čuvanje&nbsp;izmena
+            {t("students.edit.save")}
           </Button>
         </div>
       </div>

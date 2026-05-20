@@ -1,5 +1,6 @@
 // Table of registered students with edit and password-reset actions.
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { Edit, Refresh } from "../../../shared/components/icons";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
@@ -53,6 +54,7 @@ export const StudentTable = memo(function StudentTable({
   sortDir,
   onSort,
 }: Props) {
+  const { t } = useTranslation("subjects");
   const totalPages = Math.ceil(totalItems / pageSize);
 
   const thSort = (field: string, label: string, extraStyle: React.CSSProperties = {}) => {
@@ -93,7 +95,7 @@ export const StudentTable = memo(function StudentTable({
         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
       >
         <Edit size={13} />
-        Izmena&nbsp;podataka
+        {t("students.table.editData")}
       </button>
     );
 
@@ -124,7 +126,7 @@ export const StudentTable = memo(function StudentTable({
         {resetting === student.id
           ? <Spinner color="border-current" />
           : <Refresh size={13} />}
-        Reset lozinke
+        {t("students.table.resetPassword")}
       </button>
     );
 
@@ -169,18 +171,18 @@ export const StudentTable = memo(function StudentTable({
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", wordBreak: "break-all" }}>{s.email}</div>
                 {s.grupa != null && (
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", marginTop: 2 }}>
-                    Grupa {s.grupa}
+                    {t("students.table.groupLabel", { number: s.grupa })}
                   </div>
                 )}
               </div>
               <div style={{ flexShrink: 0 }}>
-                <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? "Aktivan" : "Neaktivan"} />
+                <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? t("students.table.active") : t("students.table.inactive")} />
               </div>
             </div>
             <div>{renderActions(s, true)}</div>
           </div>
         ))}
-        {students.length === 0 && <NoStudentsState message="Nema registrovanih studenata." />}
+        {students.length === 0 && <NoStudentsState message={t("students.table.empty")} />}
       </div>
 
       {/* Desktop table */}
@@ -188,11 +190,11 @@ export const StudentTable = memo(function StudentTable({
         <table className="w-full text-sm" style={{ minWidth: 720 }}>
           <thead>
             <tr>
-              {thSort("indexNumber", "Indeks")}
-              {thSort("lastName", "Ime i prezime")}
+              {thSort("indexNumber", t("students.table.index"))}
+              {thSort("lastName", t("students.table.name"))}
               <th style={{ ...TH_BASE, cursor: "default" }}>Email</th>
-              {thSort("grupa", "Grupa")}
-              <th style={{ ...TH_BASE, textAlign: "right", cursor: "default" }}>Akcije</th>
+              {thSort("grupa", t("students.table.group"))}
+              <th style={{ ...TH_BASE, textAlign: "right", cursor: "default" }}>{t("students.table.actions")}</th>
             </tr>
           </thead>
           <tbody>
@@ -234,7 +236,7 @@ export const StudentTable = memo(function StudentTable({
             ))}
             {students.length === 0 && (
               <tr>
-                <td colSpan={5}><NoStudentsState message="Nema registrovanih studenata." /></td>
+                <td colSpan={5}><NoStudentsState message={t("students.table.empty")} /></td>
               </tr>
             )}
           </tbody>

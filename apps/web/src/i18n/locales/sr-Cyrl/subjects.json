@@ -1,94 +1,160 @@
 {
   "page": {
-    "title": "Predmeti",
-    "subtitle": "{{count}} aktivnih predmeta",
-    "info": "Upravljajte predmetima — dodajte nove, arhivirajte ili aktivirajte postojeće.",
-    "newSubject": "Novi predmet"
+    "title": "Предмети",
+    "subtitle": "{{count}} активних предмета",
+    "info": "Управљајте предметима — додајте нове, архивирајте или активирајте постојеће.",
+    "newSubject": "Нови предмет"
   },
   "toasts": {
-    "created": "Predmet kreiran",
-    "updated": "Predmet ažuriran",
-    "activated": "Predmet aktiviran",
-    "deactivated": "Predmet deaktiviran",
-    "studentEnrolled": "Student upisan",
-    "studentUnenrolled": "Student ispisan",
-    "bulkUnenrolled": "Uspešno ispisano {{count}} studenata",
-    "bulkEnrollError": "Greška pri grupnom upisu",
-    "bulkUnenrollError": "Greška pri grupnom ispisu",
-    "selfEnrollEnabled": "Samostalni upis omogućen",
-    "selfEnrollDisabled": "Samostalni upis onemogućen",
-    "selfEnrollError": "Greška pri promeni podešavanja upisa",
-    "orderError": "Greška pri čuvanju redosleda predmeta"
+    "created": "Предмет креиран",
+    "updated": "Предмет ажуриран",
+    "activated": "Предмет активиран",
+    "deactivated": "Предмет деактивиран",
+    "studentEnrolled": "Студент уписан",
+    "studentUnenrolled": "Студент исписан",
+    "bulkUnenrolled": "Успешно исписано {{count}} студената",
+    "bulkEnrollError": "Грешка при групном упису",
+    "bulkUnenrollError": "Грешка при групном испису",
+    "selfEnrollEnabled": "Самостални упис омогућен",
+    "selfEnrollDisabled": "Самостални упис онемогућен",
+    "selfEnrollError": "Грешка при промени подешавања уписа",
+    "orderError": "Грешка при чувању редоследа предмета"
   },
   "confirm": {
-    "archiveTitle": "Arhiviranje predmeta",
-    "archiveDesc": "Predmet {{name}} biće deaktiviran.",
-    "activateTitle": "Aktiviranje predmeta",
-    "activateDesc": "Predmet {{name}} će biti ponovo aktiviran.",
-    "activating": "Aktiviranje"
+    "archiveTitle": "Архивирање предмета",
+    "archiveDesc": "Предмет {{name}} биће деактивиран.",
+    "activateTitle": "Активирање предмета",
+    "activateDesc": "Предмет {{name}} ће бити поново активиран.",
+    "activating": "Активирање"
   },
   "tabs": {
-    "active": "Aktivni",
-    "inactive": "Neaktivni"
+    "active": "Активни",
+    "inactive": "Неактивни"
   },
   "form": {
-    "editTitle": "Izmena predmeta",
-    "newTitle": "Novi predmet",
-    "subtitle": "Potrebno je uneti podatke za predmet",
-    "nameLabel": "Naziv predmeta",
-    "namePlaceholder": "npr. Osnove programiranja",
-    "codeLabel": "Šifra predmeta",
-    "codePlaceholder": "npr. ODP",
-    "yearLabel": "Akademska godina",
-    "currentYear": " (trenutna)",
-    "maxAbsences": "Maks. broj izostanaka",
-    "maxAbsencesPlaceholder": "npr. 5",
-    "majorLabel": "Smer",
-    "majorNote": "nije moguće menjati",
-    "saveChanges": "Čuvanje izmena"
+    "editTitle": "Измена предмета",
+    "newTitle": "Нови предмет",
+    "subtitle": "Потребно је унети податке за предмет",
+    "nameLabel": "Назив предмета",
+    "namePlaceholder": "нпр. Основе програмирања",
+    "codeLabel": "Шифра предмета",
+    "codePlaceholder": "нпр. ОДП",
+    "yearLabel": "Академска година",
+    "currentYear": " (тренутна)",
+    "maxAbsences": "Макс. број изостанака",
+    "maxAbsencesPlaceholder": "нпр. 5",
+    "majorLabel": "Смер",
+    "majorNote": "није могуће мењати",
+    "saveChanges": "Чување измена"
   },
   "students": {
     "page": {
-      "title": "Studenti",
-      "subtitle": "{{count}} studenata",
-      "info": "Upravljajte studentima upisanim na predmet."
+      "title": "Студенти",
+      "subtitle": "{{count}} студената",
+      "info": "Управљајте студентима уписаним на предмет."
     },
     "table": {
-      "index": "Indeks",
-      "name": "Ime i prezime",
+      "index": "Индекс",
+      "name": "Име и презиме",
       "email": "Email",
-      "group": "Grupa",
-      "actions": "Akcije",
-      "editData": "Izmena podataka",
-      "resetPassword": "Reset lozinke",
-      "groupLabel": "Grupa {{number}}",
-      "active": "Aktivna",
-      "inactive": "Neaktivna",
-      "empty": "Nema registrovanih studenata."
+      "group": "Група",
+      "actions": "Акције",
+      "editData": "Измена података",
+      "resetPassword": "Ресет лозинке",
+      "groupLabel": "Група {{number}}",
+      "active": "Активна",
+      "inactive": "Неактивна",
+      "empty": "Нема регистрованих студената."
+    },
+    "edit": {
+      "title": "Измена података студента",
+      "accountStatus": "Статус налога",
+      "canLogin": "Студент може да се пријави",
+      "accessBlocked": "Приступ је блокиран",
+      "firstNameLabel": "Име",
+      "lastNameLabel": "Презиме",
+      "emailLabel": "Email",
+      "majorLabel": "Смер",
+      "indexLabel": "Индекс",
+      "yearLabel": "Год. уписа",
+      "groupLabel": "Група",
+      "cancel": "Одустани",
+      "save": "Чување измена",
+      "errFirstName": "Ime је обавезно.",
+      "errLastName": "Презиме је обавезно.",
+      "errEmail": "Email је обавезан.",
+      "errEmailFormat": "Email није исправног формата.",
+      "errMajor": "Смер је обавезан.",
+      "errIndex": "Број индекса је обавезан.",
+      "errIndexNum": "Број индекса мора бити број.",
+      "errYear": "Година уписа је обавезна.",
+      "errYearNum": "Година уписа мора бити број.",
+      "errYearRange": "Година уписа није валидна.",
+      "errGroup": "Број групе мора бити између 1 и 100."
+    },
+    "add": {
+      "title": "Додавање студента",
+      "subtitle": "Ручно креирање студентског налога",
+      "majorLabel": "Смер",
+      "indexLabel": "Број индекса",
+      "yearLabel": "Година уписа",
+      "groupLabel": "Група",
+      "groupOptional": "(опционо)",
+      "lastNameLabel": "Презиме",
+      "firstNameLabel": "Ime",
+      "emailLabel": "Email адреса",
+      "passwordLabel": "Лозинка",
+      "passwordPlaceholder": "Минимално 6 карактера",
+      "revertEmail": "Врати на аутоматски",
+      "emailManual": "Email је ручно измењен",
+      "emailAuto": "Email је аутоматски генерисан — можете га изменити",
+      "emailHint": "Попуните презиме, смер и број индекса за аутоматски email",
+      "confirm": "Потврди",
+      "creating": "Креирање...",
+      "cancel": "Одустани",
+      "errLastName": "Презиме је обавезно.",
+      "errFirstName": "Ime је обавезно.",
+      "errMajor": "Смер је обавезан.",
+      "errIndex": "Број индекса мора бити између 1 и 300.",
+      "errYear": "Година уписа мора бити између 2012 и {{max}}.",
+      "errGroup": "Број групе мора бити између 1 и 100.",
+      "errEmail": "Email мора завршавати са @uns.ac.rs.",
+      "errPassword": "Лозинка мора имати најмање 6 карактера."
     }
   },
   "grades": {
     "page": {
-      "title": "Moji poeni",
-      "subtitle": "{{count}} predmeta · {{sheets}} tabela",
-      "noSheets": "Nema tabela poena",
-      "info": "Pregled vaših poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa kolonama koje je asistent kreirao.",
-      "empty": "Asistenti još nisu kreirali tabele poena za vaše predmete."
+      "title": "Моји поени",
+      "subtitle": "{{count}} предмета · {{sheets}} табела",
+      "noSheets": "Нема табела поена",
+      "info": "Преглед ваших поена по свим предметима на којима сте уписани. Сваки предмет приказује табеле поена са колонама које је асистент креирао.",
+      "empty": "Асистенти још нису креирали табеле поена за ваше предмете."
     },
     "card": {
-      "evidented": "Evidentirani poeni",
-      "pending": "Ceka se unos",
-      "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu."
+      "evidented": "Евидентирани поени",
+      "pending": "Чека се унос",
+      "notEntered": "Асистент још није унео ваше поене у ову табелу."
     }
   },
   "materials": {
-    "download": "Preuzmi",
-    "deleteFile": "Obriši",
+    "download": "Преузми",
+    "deleteFile": "Обриши",
     "sizes": {
       "b": "B",
       "kb": "KB",
       "mb": "MB"
-    }
+    },
+    "new": "Нови материјал",
+    "edit": "Измени",
+    "delete": "Обриши",
+    "deleteTitle": "Брисање материјала",
+    "deleteDesc": "Да ли сте сигурни? Ова акција је неповратна и брише све приложене фајлове.",
+    "emptyState": "Нема материјала. Креирајте први материјал.",
+    "item_one": "{{count}} ставка",
+    "item_other": "{{count}} ставки",
+    "moveUp": "Помери горе",
+    "moveDown": "Помери доле",
+    "uploadError": "Грешка при преузимању фајла"
   },
   "posts": {
     "downloadError": "Грешка при преузимању фајла",
@@ -124,26 +190,6 @@
     "uploadError": "Грешка при upload-у фајла",
     "deleteFileError": "Грешка при брисању фајла",
     "allowedFormats": "Дозвољени формати: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
-  },
-  "materials": {
-    "download": "Преузми",
-    "deleteFile": "Обриши",
-    "sizes": {
-      "b": "B",
-      "kb": "KB",
-      "mb": "MB"
-    },
-    "new": "Нови материјал",
-    "edit": "Измени",
-    "delete": "Обриши",
-    "deleteTitle": "Брисање материјала",
-    "deleteDesc": "Да ли сте сигурни? Ова акција је неповратна и брише све приложене фајлове.",
-    "emptyState": "Нема материјала. Креирајте први материјал.",
-    "item_one": "{{count}} ставка",
-    "item_other": "{{count}} ставки",
-    "moveUp": "Помери горе",
-    "moveDown": "Помери доле",
-    "uploadError": "Грешка при преузимању фајла"
   },
   "list": {
     "emptyActive": "Немате активних предмета.",

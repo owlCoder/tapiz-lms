@@ -65,6 +65,61 @@
       "active": "Aktivna",
       "inactive": "Neaktivna",
       "empty": "Nema registrovanih studenata."
+    },
+    "edit": {
+      "title": "Izmena podataka studenta",
+      "accountStatus": "Status naloga",
+      "canLogin": "Student može da se prijavi",
+      "accessBlocked": "Pristup je blokiran",
+      "firstNameLabel": "Ime",
+      "lastNameLabel": "Prezime",
+      "emailLabel": "Email",
+      "majorLabel": "Smer",
+      "indexLabel": "Indeks",
+      "yearLabel": "God. upisa",
+      "groupLabel": "Grupa",
+      "cancel": "Odustani",
+      "save": "Čuvanje izmena",
+      "errFirstName": "Ime je obavezno.",
+      "errLastName": "Prezime je obavezno.",
+      "errEmail": "Email je obavezan.",
+      "errEmailFormat": "Email nije ispravnog formata.",
+      "errMajor": "Smer je obavezan.",
+      "errIndex": "Broj indeksa je obavezan.",
+      "errIndexNum": "Broj indeksa mora biti broj.",
+      "errYear": "Godina upisa je obavezna.",
+      "errYearNum": "Godina upisa mora biti broj.",
+      "errYearRange": "Godina upisa nije validna.",
+      "errGroup": "Broj grupe mora biti između 1 i 100."
+    },
+    "add": {
+      "title": "Dodavanje studenta",
+      "subtitle": "Ručno kreiranje studentskog naloga",
+      "majorLabel": "Smer",
+      "indexLabel": "Broj indeksa",
+      "yearLabel": "Godina upisa",
+      "groupLabel": "Grupa",
+      "groupOptional": "(opciono)",
+      "lastNameLabel": "Prezime",
+      "firstNameLabel": "Ime",
+      "emailLabel": "Email adresa",
+      "passwordLabel": "Lozinka",
+      "passwordPlaceholder": "Minimalno 6 karaktera",
+      "revertEmail": "Vrati na automatski",
+      "emailManual": "Email je ručno izmenjen",
+      "emailAuto": "Email je automatski generisan — možete ga izmeniti",
+      "emailHint": "Popunite prezime, smer i broj indeksa za automatski email",
+      "confirm": "Potvrdi",
+      "creating": "Kreiranje...",
+      "cancel": "Odustani",
+      "errLastName": "Prezime je obavezno.",
+      "errFirstName": "Ime je obavezno.",
+      "errMajor": "Smer je obavezan.",
+      "errIndex": "Broj indeksa mora biti između 1 i 300.",
+      "errYear": "Godina upisa mora biti između 2012 i {{max}}.",
+      "errGroup": "Broj grupe mora biti između 1 i 100.",
+      "errEmail": "Email mora završavati sa @uns.ac.rs.",
+      "errPassword": "Lozinka mora imati najmanje 6 karaktera."
     }
   },
   "grades": {
@@ -77,7 +132,7 @@
     },
     "card": {
       "evidented": "Evidentirani poeni",
-      "pending": "Ceka se unos",
+      "pending": "Čeka se unos",
       "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu."
     }
   },
@@ -88,7 +143,18 @@
       "b": "B",
       "kb": "KB",
       "mb": "MB"
-    }
+    },
+    "new": "Novi materijal",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "deleteTitle": "Brisanje materijala",
+    "deleteDesc": "Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove.",
+    "emptyState": "Nema materijala. Kreirajte prvi materijal.",
+    "item_one": "{{count}} stavka",
+    "item_other": "{{count}} stavki",
+    "moveUp": "Pomeri gore",
+    "moveDown": "Pomeri dole",
+    "uploadError": "Greška pri preuzimanju fajla"
   },
   "posts": {
     "downloadError": "Greška pri preuzimanju fajla",
@@ -124,26 +190,6 @@
     "uploadError": "Greška pri upload-u fajla",
     "deleteFileError": "Greška pri brisanju fajla",
     "allowedFormats": "Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
-  },
-  "materials": {
-    "download": "Preuzmi",
-    "deleteFile": "Obriši",
-    "sizes": {
-      "b": "B",
-      "kb": "KB",
-      "mb": "MB"
-    },
-    "new": "Novi materijal",
-    "edit": "Izmeni",
-    "delete": "Obriši",
-    "deleteTitle": "Brisanje materijala",
-    "deleteDesc": "Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove.",
-    "emptyState": "Nema materijala. Kreirajte prvi materijal.",
-    "item_one": "{{count}} stavka",
-    "item_other": "{{count}} stavki",
-    "moveUp": "Pomeri gore",
-    "moveDown": "Pomeri dole",
-    "uploadError": "Greška pri preuzimanju fajla"
   },
   "list": {
     "emptyActive": "Nemate aktivnih predmeta.",

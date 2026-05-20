@@ -1,6 +1,7 @@
 // Modal for manually adding a new student account (assistant-only).
 // Email is auto-generated from prezime + smer + broj + godina, but can be overridden.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../../../shared/components/icons";
 import { SMERS, YEARS, generateEmail } from "../../../utils/register";
@@ -43,6 +44,7 @@ const defaultForm: AddStudentForm = {
 };
 
 export function AddStudentModal({ saving, onSave, onCancel }: Props) {
+  const { t } = useTranslation("subjects");
   const [form, setForm] = useState<AddStudentForm>(defaultForm);
   const [emailManuallyEdited, setEmailManuallyEdited] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,23 +87,23 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
   };
 
   const validate = (): string | null => {
-    if (!form.lastName.trim()) return "Prezime je obavezno.";
-    if (!form.firstName.trim()) return "Ime je obavezno.";
-    if (!form.smer.trim()) return "Smer je obavezan.";
+    if (!form.lastName.trim()) return t("students.add.errLastName");
+    if (!form.firstName.trim()) return t("students.add.errFirstName");
+    if (!form.smer.trim()) return t("students.add.errMajor");
     const idx = parseInt(form.indexNumber);
     if (isNaN(idx) || idx < 1 || idx > 300)
-      return "Broj indeksa mora biti između 1 i 300.";
+      return t("students.add.errIndex");
     const year = parseInt(form.enrollmentYear);
     if (isNaN(year) || year < 2012 || year > new Date().getFullYear())
-      return `Godina upisa mora biti između 2012 i ${new Date().getFullYear()}.`;
+      return t("students.add.errYear", { max: new Date().getFullYear() });
     if (form.grupa.trim()) {
       const g = parseInt(form.grupa);
-      if (isNaN(g) || g < 1 || g > 100) return "Broj grupe mora biti između 1 i 100.";
+      if (isNaN(g) || g < 1 || g > 100) return t("students.add.errGroup");
     }
     if (!form.email.endsWith("@uns.ac.rs"))
-      return "Email mora završavati sa @uns.ac.rs.";
+      return t("students.add.errEmail");
     if (form.password.length < 6)
-      return "Lozinka mora imati najmanje 6 karaktera.";
+      return t("students.add.errPassword");
     return null;
   };
 
@@ -140,10 +142,10 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
         </div>
         <div>
           <h3 className="text-base font-semibold text-gray-900">
-            Dodavanje studenta
+            {t("students.add.title")}
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
-            Ručno kreiranje studentskog naloga
+            {t("students.add.subtitle")}
           </p>
         </div>
       </div>
@@ -158,7 +160,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
         {/* PRVI RED: Smer, Broj indeksa, Godina upisa, Grupa */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div>
-            <label className="label">Smer</label>
+            <label className="label">{t("students.add.majorLabel")}</label>
             <div className="relative">
               <select
                 className="input-field w-full pr-8 appearance-none"
@@ -176,7 +178,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           </div>
 
           <div>
-            <label className="label">Broj indeksa</label>
+            <label className="label">{t("students.add.indexLabel")}</label>
             <input
               className="input-field w-full"
               type="number"
@@ -189,7 +191,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           </div>
 
           <div>
-            <label className="label">Godina upisa</label>
+            <label className="label">{t("students.add.yearLabel")}</label>
             <div className="relative">
               <select
                 className="input-field w-full pr-8 appearance-none"
@@ -207,7 +209,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           </div>
 
           <div>
-            <label className="label">Grupa <span className="text-gray-400 font-normal text-[10px]">(opciono)</span></label>
+            <label className="label">{t("students.add.groupLabel")} <span className="text-gray-400 font-normal text-[10px]">{t("students.add.groupOptional")}</span></label>
             <input
               className="input-field w-full"
               type="number"
@@ -223,7 +225,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
         {/* DRUGI RED: Prezime, Ime, Email, Lozinka */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div>
-            <label className="label">Prezime</label>
+            <label className="label">{t("students.add.lastNameLabel")}</label>
             <input
               className="input-field w-full"
               placeholder="Jovanovic"
@@ -233,7 +235,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           </div>
 
           <div>
-            <label className="label">Ime</label>
+            <label className="label">{t("students.add.firstNameLabel")}</label>
             <input
               className="input-field w-full"
               placeholder="Danijel"
@@ -244,14 +246,14 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="label">Email adresa</label>
+              <label className="label">{t("students.add.emailLabel")}</label>
               {emailManuallyEdited && autoEmail && (
                 <button
                   type="button"
                   onClick={resetEmailToAuto}
                   className="text-[10px] text-primary-600 hover:text-primary-700 hover:underline transition-colors"
                 >
-                  ? Vrati na automatski
+                  {t("students.add.revertEmail")}
                 </button>
               )}
             </div>
@@ -265,20 +267,20 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <p className="mt-1 text-[10px] text-gray-400 flex items-center gap-1">
               <Info size={10} />
               {emailManuallyEdited
-                ? "Email je ručno izmenjen"
+                ? t("students.add.emailManual")
                 : form.email
-                  ? "Email je automatski generisan — možete ga izmeniti"
-                  : "Popunite prezime, smer i broj indeksa za automatski email"}
+                  ? t("students.add.emailAuto")
+                  : t("students.add.emailHint")}
             </p>
           </div>
 
           <div>
-            <label className="label">Lozinka</label>
+            <label className="label">{t("students.add.passwordLabel")}</label>
             <div className="relative">
               <input
                 className="input-field w-full pr-10"
                 type={showPw ? "text" : "password"}
-                placeholder="Minimalno 6 karaktera"
+                placeholder={t("students.add.passwordPlaceholder")}
                 value={form.password}
                 onChange={(e) => setField("password", e.target.value)}
                 autoComplete="new-password"
@@ -304,7 +306,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           icon={<Check size={16} />}
           className="w-1/2 sm:w-auto"
         >
-          {saving ? "Kreiranje..." : "Potvrdi"}
+          {saving ? t("students.add.creating") : t("students.add.confirm")}
         </Button>
         <Button
           variant="secondary"
@@ -313,7 +315,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
           icon={<X size={16} />}
           className="w-1/2 sm:w-auto"
         >
-          Odustani
+          {t("students.add.cancel")}
         </Button>
       </div>
     </div>
