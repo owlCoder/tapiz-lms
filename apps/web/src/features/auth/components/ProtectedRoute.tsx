@@ -9,12 +9,6 @@ interface Props {
   requiredRole: UserRole;
 }
 
-function roleHome(role: string | undefined): string {
-  if (role === "assistant") return "/assistant";
-  if (role === "super_admin") return "/super-admin";
-  if (role === "faculty_manager") return "/faculty-manager";
-  return "/dashboard";
-}
 
 export default function ProtectedRoute({ children, requiredRole }: Props) {
   const { user, isAuthenticated, isLoading } = useAuth();
