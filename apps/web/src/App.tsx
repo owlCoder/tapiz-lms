@@ -129,45 +129,45 @@ export default function App() {
           <Route path="/status"    element={<StatusPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
 
-          <Route path="/dashboard"          element={<ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute>} />
-          <Route path="/dashboard/scan"     element={<ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute>} />
-          <Route path="/dashboard/grades"   element={<ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute>} />
-          <Route path="/dashboard/calendar" element={<ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute>} />
-          <Route path="/dashboard/quiz/:quizId" element={<ProtectedRoute requiredRole="student"><QuizAttemptPage /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ErrorBoundary><ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/dashboard/scan"     element={<ErrorBoundary><ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/dashboard/grades"   element={<ErrorBoundary><ProtectedRoute requiredRole="student"><GradesPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/dashboard/calendar" element={<ErrorBoundary><ProtectedRoute requiredRole="student"><StudentCalendarPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/dashboard/quiz/:quizId" element={<ErrorBoundary><ProtectedRoute requiredRole="student"><QuizAttemptPage /></ProtectedRoute></ErrorBoundary>} />
 
-          <Route path="/assistant"                    element={<ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute>} />
-          <Route path="/assistant/students"           element={<ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute>} />
-          <Route path="/assistant/subjects"           element={<ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute>} />
-          <Route path="/assistant/sessions"           element={<ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute>} />
-          <Route path="/assistant/calendar"           element={<ProtectedRoute requiredRole="assistant"><CalendarPage /></ProtectedRoute>} />
-          <Route path="/assistant/attendances"        element={<ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute>} />
-          <Route path="/assistant/analytics"          element={<ProtectedRoute requiredRole="assistant"><AnalyticsPage /></ProtectedRoute>} />
-          <Route path="/assistant/analytics/compare" element={<ProtectedRoute requiredRole="assistant"><SubjectComparisonPage /></ProtectedRoute>} />
-          <Route path="/assistant/sessions/compare"  element={<ProtectedRoute requiredRole="assistant"><SessionComparisonPage /></ProtectedRoute>} />
-          <Route path="/assistant/students/trend"    element={<ProtectedRoute requiredRole="assistant"><StudentTrendPage /></ProtectedRoute>} />
-          <Route path="/assistant/score-sheets"      element={<ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute>} />
-          <Route path="/assistant/qr"                element={<ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute>} />
-          <Route path="/assistant/forms"             element={<ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute>} />
-          <Route path="/assistant/absences"          element={<ProtectedRoute requiredRole="assistant"><AbsencesReportPage /></ProtectedRoute>} />
-          <Route path="/assistant/reports"           element={<ProtectedRoute requiredRole="assistant"><ReportsPage /></ProtectedRoute>} />
-          <Route path="/assistant/posts"             element={<ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute>} />
-          <Route path="/assistant/materials"         element={<ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute>} />
-          <Route path="/assistant/knowledge"         element={<ProtectedRoute requiredRole="assistant"><KnowledgePage /></ProtectedRoute>} />
+          <Route path="/assistant"                    element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><AssistantDashboard /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/students"           element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><StudentsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/subjects"           element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><SubjectsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/sessions"           element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><SessionsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/calendar"           element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><CalendarPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/attendances"        element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><AttendancesPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/analytics"          element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><AnalyticsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/analytics/compare" element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><SubjectComparisonPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/sessions/compare"  element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><SessionComparisonPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/students/trend"    element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><StudentTrendPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/score-sheets"      element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><ScoreSheetsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/qr"                element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><QRPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/forms"             element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><FormsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/absences"          element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><AbsencesReportPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/reports"           element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><ReportsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/posts"             element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/materials"         element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/knowledge"         element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><KnowledgePage /></ProtectedRoute></ErrorBoundary>} />
 
           {/* Super Admin */}
-          <Route path="/super-admin"              element={<ProtectedRoute requiredRole="super_admin"><AdminDashboardPage /></ProtectedRoute>} />
-          <Route path="/super-admin/universities" element={<ProtectedRoute requiredRole="super_admin"><AdminUniversitiesPage /></ProtectedRoute>} />
-          <Route path="/super-admin/faculties"    element={<ProtectedRoute requiredRole="super_admin"><AdminFacultiesPage /></ProtectedRoute>} />
-          <Route path="/super-admin/departments"  element={<ProtectedRoute requiredRole="super_admin"><AdminDepartmentsPage /></ProtectedRoute>} />
-          <Route path="/super-admin/assistants"   element={<ProtectedRoute requiredRole="super_admin"><AdminAssistantsPage /></ProtectedRoute>} />
-          <Route path="/super-admin/students"     element={<ProtectedRoute requiredRole="super_admin"><AdminStudentsPage /></ProtectedRoute>} />
-          <Route path="/super-admin/managers"     element={<ProtectedRoute requiredRole="super_admin"><AdminFacultyManagersPage /></ProtectedRoute>} />
+          <Route path="/super-admin"              element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminDashboardPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/universities" element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminUniversitiesPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/faculties"    element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminFacultiesPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/departments"  element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminDepartmentsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/assistants"   element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminAssistantsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/students"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminStudentsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/managers"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminFacultyManagersPage /></ProtectedRoute></ErrorBoundary>} />
 
           {/* Faculty Manager */}
-          <Route path="/faculty-manager"              element={<ProtectedRoute requiredRole="faculty_manager"><FMDashboardPage /></ProtectedRoute>} />
-          <Route path="/faculty-manager/assistants"   element={<ProtectedRoute requiredRole="faculty_manager"><FMAssistantsPage /></ProtectedRoute>} />
-          <Route path="/faculty-manager/students"     element={<ProtectedRoute requiredRole="faculty_manager"><FMStudentsPage /></ProtectedRoute>} />
-          <Route path="/faculty-manager/departments"  element={<ProtectedRoute requiredRole="faculty_manager"><FMDepartmentsPage /></ProtectedRoute>} />
+          <Route path="/faculty-manager"              element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMDashboardPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/faculty-manager/assistants"   element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMAssistantsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/faculty-manager/students"     element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMStudentsPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/faculty-manager/departments"  element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMDepartmentsPage /></ProtectedRoute></ErrorBoundary>} />
 
           <Route path="/403" element={<ForbiddenPage />} />
           <Route path="*" element={<NotFoundPage />} />

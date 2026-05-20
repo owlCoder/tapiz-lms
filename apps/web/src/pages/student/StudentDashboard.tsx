@@ -1,16 +1,12 @@
 import { useNamespace } from '../../i18n/useNamespace';
-// pages/student/StudentDashboard.tsx
-import React, { useMemo, useState } from "react";
-import { Doughnut } from "react-chartjs-2";
+import { useMemo, useState, useCallback } from "react";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
 } from "chart.js";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import Layout from "../../shared/components/layout/UILayout";
-import { RadialProgress } from "../../features/attendance/components/attendance/RadialProgress";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
-import { getCssVar } from "../../utils/theme";
 import { Subject } from "../../shared/models/Subject";
 import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
 import { useStudentSessions } from "../../features/attendance/hooks/useSessionQueries";
@@ -28,227 +24,16 @@ import { PostList } from "../../features/posts/components/PostList";
 import { StudentMaterialView } from "../../features/materials/components/StudentMaterialView";
 import { StudentQuizView } from "../../features/knowledge/components/theoretical/StudentQuizView";
 import { StudentPracticalView } from "../../features/knowledge/components/practical/StudentPracticalView";
-import type { MyAttendance } from "../../shared/models/Attendance";
+import { SectionHeader } from "./dashboard/SectionHeader";
+import { SectionBlock } from "./dashboard/SectionBlock";
+import { SessionTypePanel } from "./dashboard/SessionTypePanel";
+import type { PerTypeData } from "./dashboard/SessionTypePanel";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-function SectionHeader({ number, title }: { number: string; title: string }) {
-  return (
-    <div className="flex items-baseline gap-3 mb-3 px-0.5">
-      <span className="font-mono text-[11px] tracking-[.14em] text-signal-400">{number}</span>
-      <span className="font-mono text-[11px] tracking-[.2em] text-txt-2 font-medium">{title}</span>
-    </div>
-  );
-}
 
-// --- Per-type pre-computed data bag -------------------------------------------
-interface PerTypeData {
-  type: SessionType;
-  attendances: MyAttendance[];
-  totalSessions: number;
-  attended: number;
-  pct: number;
-  missing: number;
-  remainingAbsences: number;
-  meetsRequirement: boolean;
-  streak: number;
-  doughnutData: ReturnType<typeof buildChartData>["doughnut"];
-}
-
-// --- Threshold badge ----------------------------------------------------------
-interface ThresholdBadgeProps { meetsRequirement: boolean; remainingAbsences: number; }
-
-function ThresholdBadge({ meetsRequirement, remainingAbsences }: ThresholdBadgeProps) {
-  const { t } = useNamespace('dashboard');
-  return meetsRequirement ? (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-good/30 bg-good/10 text-good shrink-0">
-      <Check size={10} />{t("student.kpi.requirementMet")}
-    </span>
-  ) : (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 border border-warn/30 bg-warn/10 text-warn shrink-0">
-      <Alert size={10} />{remainingAbsences > 0 ? t("student.kpi.remainingAbsences", { count: remainingAbsences }) : t("student.kpi.thresholdExceeded")}
-    </span>
-  );
-}
-
-// --- Tab panel content for a single session type ------------------------------
-interface SessionTypePanelProps {
-  data: PerTypeData;
-  absenceThreshold: number;
-}
-
-function SessionTypePanel({ data, absenceThreshold }: SessionTypePanelProps) {
-  const { t } = useNamespace('dashboard');
-  const {
-    attendances, totalSessions, attended, pct, missing,
-    remainingAbsences, meetsRequirement, streak, doughnutData,
-  } = data;
-
-  const dotEntries = useMemo(() =>
-    [...attendances]
-      .sort((a, b) => a.session.sessionNumber - b.session.sessionNumber)
-      .map(a => ({ id: a.id, sessionNumber: a.session.sessionNumber, recordedAt: a.recordedAt })),
-    [attendances],
-  );
-
-  const statCards = [
-    { label: t("student.kpi.attendanceRate"), value: `${pct}%`,  sub: `${attended}/${totalSessions} ${t("student.kpi.sessions")}`, color: "text-primary-400" },
-    { label: t("student.kpi.present"),        value: attended,    sub: t("student.kpi.sessions"),                              color: "text-good" },
-    { label: t("student.kpi.absent"),         value: missing,     sub: t("student.kpi.sessions"),                              color: "text-warn" },
-    { label: t("student.kpi.streak"),         value: streak,      sub: t("student.kpi.consecutive"),                           color: "text-signal-400" },
-  ];
-
-  return (
-    <div className="space-y-4 pt-4">
-      {/* KPI row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {statCards.map((k, i) => (
-          <div
-            key={k.label}
-            className="border border-border bg-ink-200 text-center py-5 hover:border-border-hi hover:bg-ink-300 transition-colors"
-            style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 60}ms` }}
-          >
-            <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
-            <p className="font-mono text-[10px] mt-1.5 tracking-widest text-txt-3">{k.label}</p>
-            <p className="text-xs mt-0.5 text-txt-4">{k.sub}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* 2-col row: Prisustvo card + Doughnut */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Prisustvo card */}
-        <div
-          className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
-        >
-          <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.attendanceCard")}</span>
-            <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
-          </div>
-          <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
-            <div className="relative shrink-0">
-              <RadialProgress pct={pct} size={120} />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xl font-bold font-mono text-txt-1">{pct}%</span>
-                <span className="font-mono text-[10px] text-txt-4">{t("student.attendance.attendanceCard")}</span>
-              </div>
-            </div>
-            <div className="flex-1 w-full space-y-3">
-              <div className="w-full bg-ink-400 h-2 overflow-hidden">
-                <div
-                  className="h-2"
-                  style={{
-                    width: `${pct}%`,
-                    backgroundColor: meetsRequirement
-                      ? "var(--color-good)"
-                      : missing > absenceThreshold + 2 ? "#ef4444" : "var(--color-warn)",
-                    transition: "width 1.2s ease",
-                  }}
-                />
-              </div>
-              <div className="flex justify-between font-mono text-[10px] text-txt-4">
-                <span>{t("student.attendance.absent0")}</span>
-                <span className="text-warn">{t("student.attendance.threshold", { count: absenceThreshold })}</span>
-                <span>{totalSessions} {t("student.kpi.sessions")}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Doughnut chart */}
-        <div
-          className="border border-border bg-ink-200 flex flex-col"
-          style={{ animation: "var(--animate-fade-in)", animationDelay: "100ms" }}
-        >
-          <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.presentAbsent")}</span>
-          </div>
-          <div className="flex-1 p-4 flex flex-col items-center justify-center">
-            <div className="w-40 h-40 sm:w-44 sm:h-44">
-              <Doughnut
-                data={doughnutData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: true,
-                  plugins: {
-                    legend: {
-                      position: "bottom",
-                      labels: { boxWidth: 10, font: { size: 11 }, color: getCssVar("--color-txt-3") },
-                    },
-                  },
-                  cutout: "75%",
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Dot grid */}
-      <div
-        className="border border-border bg-ink-200"
-        style={{ animation: "var(--animate-fade-in-up)", animationDelay: "140ms" }}
-      >
-        <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.recordedSessions")}</span>
-          {attended > 0 && (
-            <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
-              {attended}
-            </span>
-          )}
-        </div>
-        <div className="p-4">
-          {dotEntries.length === 0 ? (
-            <p className="text-sm text-center py-4 text-txt-4">
-              {t("student.attendance.noAttendance")}
-            </p>
-          ) : (
-            <div className="flex flex-wrap gap-1">
-              {dotEntries.map(e => (
-                <div
-                  key={e.id}
-                  title={
-                    new Date(e.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })
-                    + " "
-                    + new Date(e.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })
-                  }
-                  className="w-7 h-7 font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
-                >
-                  {e.sessionNumber}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// --- Section block wrapper ----------------------------------------------------
-function SectionBlock({ icon, title, children, delay = 0 }: {
-  icon: React.ReactNode; title: string; children: React.ReactNode; delay?: number;
-}) {
-  return (
-    <div
-      className="border border-border bg-ink-200"
-      style={{ animation: "var(--animate-fade-in-up)", animationDelay: `${delay}ms` }}
-    >
-      <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-          {icon}
-        </div>
-        <span className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium">{title}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-// --- Main dashboard ------------------------------------------------------------
 export default function StudentDashboard() {
   const { t } = useNamespace('dashboard');
   const [subjectId, setSubjectId] = useState<number | null>(null);
@@ -308,10 +93,10 @@ export default function StudentDashboard() {
 
   const activeData = perTypeDataList.find(d => d.type === resolvedTab) ?? null;
 
-  const handleSubjectChange = (id: number) => {
+  const handleSubjectChange = useCallback((id: number) => {
     setSubjectId(id);
     setActiveTab(null);
-  };
+  }, []);
 
   const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
