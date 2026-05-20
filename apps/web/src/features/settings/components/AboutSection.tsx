@@ -1,5 +1,5 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../../shared/components/icons";
 
@@ -31,7 +31,7 @@ function ExternalLinkIcon() {
 }
 
 export function AboutSection() {
-  const { t } = useTranslation("dashboard");
+  const { t } = useNamespace("dashboard");
   return (
     <div style={{ animation: "var(--animate-fade-in-up, fadeInUp 0.3s ease)" }} className="max-w-lg mx-auto">
 

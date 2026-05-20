@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { Alert, ArrowLeft, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onConfirm, onBack }: Props) {
-  const { t } = useTranslation("auth");
+  const { t } = useNamespace("auth");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   // Auto-focus first input on mount

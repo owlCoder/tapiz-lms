@@ -1,12 +1,15 @@
 {
+  "sidebar": {
+    "settings": "Settings"
+  },
   "nav": {
     "account": "Account",
-    "updates": "Updates",
-    "info": "Info"
+    "update": "Updates",
+    "about": "Info"
   },
   "sections": {
     "account": "Account",
-    "updates": "Updates",
+    "update": "Updates",
     "appInfo": "Application information"
   },
   "account": {

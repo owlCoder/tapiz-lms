@@ -1,12 +1,15 @@
 {
+  "sidebar": {
+    "settings": "Beállítások"
+  },
   "nav": {
     "account": "Fiók",
-    "updates": "Frissítések",
-    "info": "Infó"
+    "update": "Frissítések",
+    "about": "Infó"
   },
   "sections": {
     "account": "Fiók",
-    "updates": "Frissítések",
+    "update": "Frissítések",
     "appInfo": "Alkalmazásinformáció"
   },
   "account": {

@@ -1,5 +1,5 @@
 // Card showing avatar, display name, role, email, and account dates.
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
 import { Mail, Clock, Calendar, Copy, Check } from "../../../shared/components/icons";
@@ -15,7 +15,7 @@ export function ProfileCard({
   isAssistant,
   showDates,
 }: ProfileCardProps) {
-  const { t } = useTranslation("dashboard");
+  const { t } = useNamespace("dashboard");
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {

@@ -1,6 +1,6 @@
 // Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
@@ -12,7 +12,7 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 type View = "row" | "totp-setup";
 
 export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorEnabled?: boolean; twoFactorMethod?: string | null }) {
-  const { t } = useTranslation("dashboard");
+  const { t } = useNamespace("dashboard");
   const { user } = useAuth();
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";

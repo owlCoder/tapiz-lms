@@ -15,26 +15,30 @@ export function useNamespace(ns: Namespace | Namespace[]) {
   const primaryNs = namespaces[0]
   const lang = i18n.language
 
-  // forceUpdate so we re-render once bundles land
   const [, forceUpdate] = useReducer(x => x + 1, 0)
 
+  // Initial load on mount (or if ns changes)
   useEffect(() => {
     if (isReady(lang, namespaces)) return
-
     let cancelled = false
     Promise.all(namespaces.map(n => ensureNamespace(n))).then(() => {
       if (!cancelled) forceUpdate()
     })
     return () => { cancelled = true }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, primaryNs])
+  }, [primaryNs])
 
-  // Also re-render when i18n language changes (LanguageSwitcher)
+  // Reload namespace for new language on every language switch
   useEffect(() => {
-    const handler = () => forceUpdate()
+    const handler = () => {
+      Promise.all(namespaces.map(n => ensureNamespace(n))).then(() => forceUpdate())
+    }
     i18n.on('languageChanged', handler)
     return () => i18n.off('languageChanged', handler)
-  }, [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [primaryNs])
 
-  return useTranslation(primaryNs)
+  const result = useTranslation(primaryNs)
+  const ready = isReady(lang, namespaces)
+  return { ...result, ready }
 }

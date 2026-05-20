@@ -1,12 +1,15 @@
 {
+  "sidebar": {
+    "settings": "Paramètres"
+  },
   "nav": {
     "account": "Compte",
-    "updates": "Mises à jour",
-    "info": "Infos"
+    "update": "Mises à jour",
+    "about": "Infos"
   },
   "sections": {
     "account": "Compte",
-    "updates": "Mises à jour",
+    "update": "Mises à jour",
     "appInfo": "Informations sur l'application"
   },
   "account": {

@@ -1,12 +1,15 @@
 {
+  "sidebar": {
+    "settings": "Podešavanja"
+  },
   "nav": {
     "account": "Nalog",
-    "updates": "Ažuriranja",
-    "info": "Info"
+    "update": "Ažuriranja",
+    "about": "Info"
   },
   "sections": {
     "account": "Nalog",
-    "updates": "Ažuriranja",
+    "update": "Ažuriranja",
     "appInfo": "Informacije o aplikaciji"
   },
   "account": {

@@ -1,6 +1,6 @@
 // Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
-  const { t } = useTranslation("auth");
+  const { t } = useNamespace("auth");
   const [copied, setCopied] = useState(false);
 
   const copyRecoveryCodes = () => {
