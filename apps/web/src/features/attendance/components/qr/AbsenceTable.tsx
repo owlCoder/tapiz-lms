@@ -1,5 +1,6 @@
 // Responsive table/card list of absence students with sortable columns.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { AbsenceStudent } from "../../../../shared/models/Absence";
@@ -110,6 +111,7 @@ function sortStudents(students: AbsenceStudent[], key: SortKey, dir: SortDir) {
 const TD: React.CSSProperties = { padding: "10px 16px", borderBottom: "1px solid var(--color-border)" };
 
 export function AbsenceTable({ students, totalItems, totalSessions, page, totalPages, pageSize, onPageChange }: Props) {
+  const { t } = useTranslation("attendance");
   const [sortKey, setSortKey] = useState<SortKey>("attendance");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
@@ -123,7 +125,7 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
   if (sorted.length === 0) {
     return (
       <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
-        <NoStudentsState message="Nema studenata koji odgovaraju ovom filteru." />
+        <NoStudentsState message={t("absences.noResults")} />
       </div>
     );
   }
@@ -136,16 +138,16 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
         <table className="w-full text-sm">
           <thead>
             <tr>
-              <SortTh col="name" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>Student</SortTh>
-              <SortTh col="index" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>Indeks</SortTh>
-              <SortTh col="attendance" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>Ukupno prisustvo</SortTh>
+              <SortTh col="name" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>{t("absences.colStudent")}</SortTh>
+              <SortTh col="index" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>{t("absences.colIndex")}</SortTh>
+              <SortTh col="attendance" sortKey={sortKey} sortDir={sortDir} onToggle={toggleSort}>{t("absences.colAttendance")}</SortTh>
               <th style={{
                 textAlign: "left", padding: "10px 16px",
                 fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 600,
                 letterSpacing: "0.18em", textTransform: "uppercase",
                 color: "var(--color-txt-4)", background: "var(--color-ink-300)",
                 borderBottom: "1px solid var(--color-border)",
-              }}>Po tipu</th>
+              }}>{t("absences.colByType")}</th>
             </tr>
           </thead>
           <tbody>

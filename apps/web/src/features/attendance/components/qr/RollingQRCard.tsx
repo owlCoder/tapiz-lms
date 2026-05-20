@@ -1,4 +1,5 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
 import type { SessionType } from "../../../../shared/models/Session";
@@ -22,6 +23,7 @@ export const RollingQRCard = memo(function RollingQRCard({
   onRotated,
   onInvalidated,
 }: Props) {
+  const { t } = useTranslation("attendance");
   // Freeze the initial value — we never want prop changes (e.g. from React Query
   // refetch) to reset the countdown. All updates flow through `rotate()` instead.
   const initialRef = useRef(initial);
@@ -258,7 +260,7 @@ export const RollingQRCard = memo(function RollingQRCard({
             loading={invalidating}
             icon={<Ban size={16} />}
           >
-            <span className="hidden md:block">Poništavanje QR koda</span>
+            <span className="hidden md:block">{t("qrCard.revokeBtn")}</span>
             <span className="md:hidden">Invalidacija&nbsp;koda</span>
           </Button>
           <Button
@@ -267,11 +269,11 @@ export const RollingQRCard = memo(function RollingQRCard({
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
                border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
                disabled:opacity-40 disabled:cursor-not-allowed"
-            title="Ručno osvježi QR kod"
+            title={t("qrCard.rotateTitle")}
             loading={rotating}
             icon={<ArrowRight size={16} />}
           >
-            <span className="hidden md:block">Rotiranje QR koda</span>
+            <span className="hidden md:block">{t("qrCard.rotateBtn")}</span>
             <span className="md:hidden">Rotacija&nbsp;koda</span>
           </Button>
         </div>

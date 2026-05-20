@@ -1,4 +1,5 @@
 // Desktop table for the sessions page.
+import { useTranslation } from "react-i18next";
 import { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
@@ -34,6 +35,7 @@ const TD_STYLE: React.CSSProperties = {
 };
 
 export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }: TableProps) {
+  const { t } = useTranslation("attendance");
   return (
     <div className="hidden md:block" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
       <table className="w-full text-sm">
@@ -78,7 +80,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                 </td>
                 <td style={TD_STYLE}><TypeBadge type={s.sessionType as SessionType} /></td>
                 <td style={TD_STYLE}>
-                  <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
+                  <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />
                 </td>
                 <td style={{ ...TD_STYLE, fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-txt-2)" }}>
                   {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
@@ -137,7 +139,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
                       {deletingId === s.id
                         ? <Spinner color="border-red-700" />
                         : <Trash size={13} />}
-                      <span>Brisanje</span>
+                      <span>{t("sessionCard.deleting")}</span>
                     </button>
                   </div>
                 </td>

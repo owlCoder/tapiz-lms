@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { Book, CheckCircle, RefreshCw } from "../../../shared/components/icons";
 
 declare const __APP_VERSION__: string;
@@ -11,6 +12,7 @@ const LATEST_FEATURES = [
 ];
 
 export function UpdateCheckPage() {
+  const { t } = useTranslation("settings");
   const [status, setStatus] = useState<"idle" | "checking" | "success">("idle");
   const [progress, setProgress] = useState(0);
 
@@ -79,7 +81,7 @@ export function UpdateCheckPage() {
           margin: "0 0 8px",
           letterSpacing: "-0.02em",
         }}>
-          {isSuccess ? "Aplikacija je ažurna" : "Provera ažuriranja"}
+          {isSuccess ? t("updates.upToDate") : t("updates.checkUpdates")}
         </h2>
 
         {/* Description */}
@@ -174,7 +176,7 @@ export function UpdateCheckPage() {
           style={status === "checking" ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
         >
           <RefreshCw size={16} className={status === "checking" ? "animate-spin" : ""} />
-          {status === "checking" ? "Provera u toku..." : "Provera ažuriranja"}
+          {status === "checking" ? t("updates.checking") : t("updates.checkUpdates")}
         </button>
 
       </div>

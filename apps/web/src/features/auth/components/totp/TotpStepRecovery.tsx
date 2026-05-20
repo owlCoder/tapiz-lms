@@ -1,5 +1,6 @@
 // Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
+  const { t } = useTranslation("auth");
   const [copied, setCopied] = useState(false);
 
   const copyRecoveryCodes = () => {
@@ -36,7 +38,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
             <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
           </svg>
         )}
-        {copied ? "Kopirano!" : "Kopiranje kodova"}
+        {copied ? t("login.totpSetup.copied") : t("login.totpSetup.copyRecoveryCodes")}
       </button>
       <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
         Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite.

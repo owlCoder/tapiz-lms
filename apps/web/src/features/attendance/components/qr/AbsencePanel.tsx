@@ -1,5 +1,6 @@
 // Full QR no-show report for one subject: stats, filters, table, CSV export.
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useAbsences } from "../../hooks/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
@@ -12,11 +13,14 @@ import { UserMinus } from "../../../../shared/components/icons";
 
 const PAGE_SIZE = 15;
 
-const FILTER_LABELS: Record<AbsenceFilter, string> = {
-  zero: "Nula prisustva",
-  low:  "Ispod 25%",
-  all:  "Svi studenti",
-};
+function useFilterLabels(): Record<AbsenceFilter, string> {
+  const { t } = useTranslation("attendance");
+  return {
+    zero: t("absences.filterZero"),
+    low:  t("absences.filterLow"),
+    all:  t("absences.filterAll"),
+  };
+}
 
 interface Props {
   subject: Subject;
@@ -42,6 +46,8 @@ function exportToCsv(
 }
 
 export function AbsencePanel({ subject }: Props) {
+  const { t } = useTranslation("attendance");
+  const FILTER_LABELS = useFilterLabels();
   const [filter, setFilter]     = useState<AbsenceFilter>("zero");
   const [search, setSearch]     = useState("");
   const [page, setPage]         = useState(1);
@@ -78,7 +84,7 @@ export function AbsencePanel({ subject }: Props) {
     return (
       <EmptyState
         icon={<UserMinus size={28} className="text-gray-400" />}
-        message="Ovaj predmet nema evidentiranih termina."
+        message={t("absences.noSessions")}
       />
     );
   }

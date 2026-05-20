@@ -1,4 +1,5 @@
 // Reusable column showing either present or absent students with pagination.
+import { useTranslation } from "react-i18next";
 import { UserCheck, UserMinus } from "../../../../../shared/components/icons";
 import { NoStudentsState } from "../../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../../shared/components/shared/AllPresentState";
@@ -40,12 +41,13 @@ export function AttendanceColumn({
   onPageChange,
   gridCols = "grid-cols-1",
 }: AttendanceColumnProps) {
+  const { t } = useTranslation("attendance");
   const isPresent = mode === "present";
 
   const emptyState = isPresent ? (
-    <NoStudentsState message="Nema prisutnih studenata" className="py-4" />
+    <NoStudentsState message={t("panel.noPresent")} className="py-4" />
   ) : (
-    <AllPresentState message="Svi studenti su prisutni" className="py-4" />
+    <AllPresentState message={t("panel.allPresent")} className="py-4" />
   );
 
   return (
@@ -58,7 +60,7 @@ export function AttendanceColumn({
           ) : (
             <UserMinus size={16} className="text-red-600 mt-0.5" />
           )}
-          {isPresent ? `Prisutni (${totalCount})` : `Odsutni (${totalCount})`}
+          {isPresent ? t("panel.presentHeader", { count: totalCount }) : t("panel.absentHeader", { count: totalCount })}
         </h4>
         {!isPresent && (
           <BulkAddButton

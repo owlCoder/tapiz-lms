@@ -1,4 +1,5 @@
 // Toggle between Present and Absent tabs in the session attendance panel.
+import { useTranslation } from "react-i18next";
 import { Tab } from "../../../../../types/SessionAttendanceTabs";
 import { CheckCircle, X } from "../../../../../shared/components/icons";
 
@@ -10,6 +11,7 @@ interface TabButtonsProps {
 }
 
 export function TabButtons({ activeTab, presentCount, absentCount, onTabChange }: TabButtonsProps) {
+  const { t } = useTranslation("attendance");
   return (
     <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
       <button
@@ -21,7 +23,7 @@ export function TabButtons({ activeTab, presentCount, absentCount, onTabChange }
         }`}
       >
         <CheckCircle size={14} className={activeTab === "prisutni" ? "text-green-600" : "text-gray-400"} />
-        <span>Prisutni ({presentCount})</span>
+        <span>{t("panel.tabPresent", { count: presentCount })}</span>
       </button>
       <button
         onClick={() => onTabChange("odsutni")}
@@ -32,7 +34,7 @@ export function TabButtons({ activeTab, presentCount, absentCount, onTabChange }
         }`}
       >
         <X size={14} className={activeTab === "odsutni" ? "text-red-500" : "text-gray-400"} />
-        <span>Odsutni ({absentCount})</span>
+        <span>{t("panel.tabAbsent", { count: absentCount })}</span>
       </button>
     </div>
   );

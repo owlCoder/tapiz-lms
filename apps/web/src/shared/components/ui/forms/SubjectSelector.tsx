@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects/hooks/useSubjectQueries";
 import { Subject } from "../../../../shared/models/Subject";
 import { Skeleton } from "../skeleton/Skeleton";
@@ -12,6 +13,7 @@ interface SubjectSelectorProps {
 }
 
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
+  const { t } = useTranslation("subjects");
   const assistantQ = useMySubjects();
   const studentQ   = useEnrolledSubjects();
   const { data: rawSubjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
@@ -31,7 +33,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
   if (subjects.length === 0) {
     return (
       <span className="text-sm text-gray-400 italic">
-        {role === "student" ? "Niste upisani ni na jedan predmet" : "Nemate predmeta"}
+        {role === "student" ? t("selector.emptyStudent") : t("selector.emptyAssistant")}
       </span>
     );
   }

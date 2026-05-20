@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
@@ -13,6 +14,7 @@ interface TableProps {
 }
 
 export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: TableProps) {
+  const { t } = useTranslation("attendance");
   return (
     <div className="space-y-3 md:hidden">
       {sessions.map((s) => {
@@ -24,7 +26,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
                 <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
                   <span className="text-xs font-bold text-primary-700">Termin&nbsp;{s.sessionNumber}</span>
                 </div>
-                <StatusBadge variant={active ? "active" : "inactive"} label={active ? "Aktivan" : "Neaktivan"} />
+                <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />
               </div>
               <TypeBadge type={s.sessionType as SessionType} />
             </div>
@@ -48,7 +50,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
                 {deletingId === s.id
                   ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
                   : <Trash size={15} />}
-                <span>Brisanje</span>
+                <span>{t("sessionCard.deleting")}</span>
               </button>
             </div>
           </div>

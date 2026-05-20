@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Check, X } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Edit, Plus } from "../../../shared/components/icons/ActionIcons";
@@ -31,6 +32,7 @@ export function SubjectForm({
   onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onSmerChange,
   onSubmit, onCancel,
 }: Props) {
+  const { t } = useTranslation("subjects");
   const currentYear = getCurrentAcademicYear();
   const smerBadge = smer ? smerStyle(smer) : null;
 
@@ -103,7 +105,7 @@ export function SubjectForm({
 
       <div className="flex gap-2 mt-4">
         <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
-          {mode === "edit" ? "Čuvanje izmena" : "Potvrdi"}
+          {mode === "edit" ? t("form.savingChanges") : t("form.confirm")}
         </Button>
         <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>Odustani</Button>
       </div>

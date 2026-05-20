@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { X } from "../../icons";
 
@@ -21,6 +22,7 @@ const sizeClass: Record<NonNullable<BaseModalProps["size"]>, string> = {
 };
 
 export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xShown = false, size = "md" }: BaseModalProps) {
+  const { t } = useTranslation("misc");
   if (!isOpen) return null;
 
   return createPortal(
@@ -64,8 +66,8 @@ export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xS
               style={{ color: "var(--color-txt-3)", border: "1px solid transparent" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"; (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border-hi)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)"; (e.currentTarget as HTMLElement).style.borderColor = "transparent"; }}
-              aria-label="Zatvori"
-              title="Zatvori"
+              aria-label={t("shared.closeTitle")}
+              title={t("shared.closeTitle")}
             >
               <X size={14} />
             </button>

@@ -14,6 +14,7 @@
     "morning": "Dobro jutro",
     "afternoon": "Dobar dan",
     "evening": "Dobro veče",
+    "managerFallback": "Menadžer",
     "days": {
       "0": "NED",
       "1": "PON",

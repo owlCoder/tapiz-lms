@@ -14,6 +14,7 @@
     "morning": "Good morning",
     "afternoon": "Good afternoon",
     "evening": "Good evening",
+    "managerFallback": "Manager",
     "days": {
       "0": "SUN",
       "1": "MON",

@@ -51,6 +51,11 @@
       "deactivateError": "Greška pri deaktivaciji"
     }
   },
+  "updates": {
+    "checking": "Provera u toku...",
+    "checkUpdates": "Provera ažuriranja",
+    "upToDate": "Aplikacija je ažurna"
+  },
   "password": {
     "title": "Promena lozinke",
     "description": "Unesite trenutnu lozinku i izaberite novu.",

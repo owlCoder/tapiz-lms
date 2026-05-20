@@ -52,6 +52,23 @@
       "Nedovoljno": "Insufficient"
     }
   },
+  "session": {
+    "comparisonPage": {
+      "title": "Session comparison",
+      "subtitle": "Compare student attendance between two sessions"
+    }
+  },
+  "shared": {
+    "closeTitle": "Close",
+    "userFallback": "User",
+    "managerFallback": "Manager",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobile device",
+    "roleAssistant": "Teaching staff",
+    "roleStudent": "Student",
+    "maintenanceActive": "System is in maintenance mode",
+    "maintenanceInactive": "System maintenance mode"
+  },
   "notFound": {
     "code": "404",
     "title": "Page not found",

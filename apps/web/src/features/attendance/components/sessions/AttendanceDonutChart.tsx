@@ -1,4 +1,5 @@
 ﻿// Doughnut chart showing present vs absent ratio inside the attendance modal.
+import { useTranslation } from "react-i18next";
 import { Doughnut } from "react-chartjs-2";
 import type { TooltipItem } from "chart.js";
 import { getCssVar } from "../../../../utils/theme";
@@ -9,11 +10,12 @@ interface Props {
 }
 
 export function AttendanceDonutChart({ presentCount, absentCount }: Props) {
+  const { t } = useTranslation("attendance");
   const total = presentCount + absentCount;
   if (total === 0) return null;
 
   const data = {
-    labels: ["Prisutni", "Odsutni"],
+    labels: [t("donut.present"), t("donut.absent")],
     datasets: [{
       data: [presentCount, absentCount],
       backgroundColor: ["#009689", "#f0b100"],

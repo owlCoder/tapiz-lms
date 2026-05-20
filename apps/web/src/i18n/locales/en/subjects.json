@@ -200,6 +200,26 @@
     "moveDown": "Move down",
     "uploadError": "Error uploading file"
   },
+  "selfEnrollment": {
+    "tabAvailable": "Available",
+    "tabEnrolled": "Enrolled",
+    "emptyAvailable": "No subjects available for enrollment",
+    "emptyEnrolled": "You are not enrolled in any subject",
+    "unenroll": "Unenroll",
+    "enroll": "Enroll"
+  },
+  "detailPanel": {
+    "tabStudents": "Students",
+    "tabAssistants": "Assistants"
+  },
+  "form": {
+    "savingChanges": "Saving changes",
+    "confirm": "Confirm"
+  },
+  "selector": {
+    "emptyStudent": "You are not enrolled in any subject",
+    "emptyAssistant": "You have no subjects"
+  },
   "list": {
     "emptyActive": "You have no active subjects.",
     "emptyInactive": "You have no inactive subjects.",

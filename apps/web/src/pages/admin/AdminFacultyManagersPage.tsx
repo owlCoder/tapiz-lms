@@ -119,12 +119,12 @@ export default function AdminFacultyManagersPage() {
           subtitle={t("facultyManagers.subtitle", { count: managers.length })}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
-              {showCreate ? "Zatvori" : "Novi menadžer"}
+              {showCreate ? t("facultyManagers.toggleClose") : t("facultyManagers.toggleOpen")}
             </Button>
           }
         />
 
-        <InfoBanner text="Pregled i upravljanje faculty menadžerima — kreiranje naloga, izmena podataka i kontrola pristupa." />
+        <InfoBanner text={t("facultyManagers.info")} />
 
         {showCreate && (
           <ManagerCreateForm
@@ -144,7 +144,7 @@ export default function AdminFacultyManagersPage() {
           onFaculty={(id) => setFilterFacId(id)}
         />
 
-        <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
+        <SearchBar value={search} onChange={setSearch} placeholder={t("shared.searchPlaceholder")} width={340} />
 
         <section>
           <SectionHeader num="01" title={t("facultyManagers.section")} />
@@ -185,8 +185,8 @@ export default function AdminFacultyManagersPage() {
       {confirmToggle && (
         <ConfirmDialog
           title={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("facultyManagers.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
-          description={confirmToggle.isActive ? "Menadžer neće moći da se prijavi na sistem." : "Menadžer će ponovo moći da se prijavi na sistem."}
-          confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
+          description={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateDesc") : t("facultyManagers.confirm.activateDesc")}
+          confirmLabel={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateLabel") : t("facultyManagers.confirm.activateLabel")}
           danger={confirmToggle.isActive ?? false}
           icon={confirmToggle.isActive ? <UserMinus size={16} /> : <UserCheck size={16} />}
           loading={activateMutation.isPending}
@@ -198,8 +198,8 @@ export default function AdminFacultyManagersPage() {
       {deleteTarget && (
         <ConfirmDialog
           title={t("facultyManagers.confirm.deleteTitle", { firstName: deleteTarget.firstName, lastName: deleteTarget.lastName })}
-          description="Nalog menadžera će biti trajno obrisan. Ova akcija je nepovratna."
-          confirmLabel="Obriši" danger
+          description={t("facultyManagers.confirm.deleteDesc")}
+          confirmLabel={t("facultyManagers.confirm.deleteLabel")} danger
           icon={<Trash size={16} />}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}

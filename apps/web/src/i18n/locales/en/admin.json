@@ -96,9 +96,15 @@
     "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
     "section": "ASSISTANT LIST",
     "empty": "No assistants",
+    "info": "Overview of all assistants with search, institution change and account activation. Plan is inherited from the faculty.",
+    "searchPlaceholder": "Search by name or email...",
     "confirm": {
       "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
-      "activateTitle": "Activate {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Assistant will not be able to sign in to the system.",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "activateDesc": "Assistant will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate"
     }
   },
   "faculties": {
@@ -109,9 +115,13 @@
     "section": "FACULTY LIST",
     "universityLabel": "University",
     "empty": "No faculties",
+    "toggleOpen": "New faculty",
+    "toggleClose": "Close",
+    "info": "Manage faculties by university — edit data, plans and licenses.",
     "confirm": {
       "deleteTitle": "Delete \"{{name}}\"?",
-      "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost."
+      "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost.",
+      "deleteLabel": "Delete"
     }
   },
   "departments": {
@@ -132,6 +142,11 @@
     "emptyDepts": "No departments",
     "emptyChairs": "Click on a department to view chairs",
     "emptyChairsNone": "No chairs",
+    "info": "Manage departments and chairs. Deletion is not allowed — use archiving to preserve data consistency.",
+    "nameLabel": "Name",
+    "shortNameLabel": "Short name (optional)",
+    "cancelLabel": "Cancel",
+    "saveLabel": "Save",
     "confirm": {
       "archiveTitle": "Archive \"{{name}}\"?",
       "restoreTitle": "Restore \"{{name}}\"?"
@@ -142,9 +157,15 @@
     "subtitle": "Activation and faculty · {{count}} students",
     "section": "STUDENT LIST",
     "empty": "No students",
+    "info": "Overview of all registered students with search, data editing and account status change.",
+    "searchPlaceholder": "Search by name or email...",
     "confirm": {
       "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
-      "activateTitle": "Activate {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Student will not be able to sign in to the system.",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "activateDesc": "Student will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate"
     }
   },
   "facultyManagers": {
@@ -152,10 +173,74 @@
     "subtitle": "Access management by faculty · {{count}} responsible persons",
     "section": "MANAGER LIST",
     "empty": "No managers",
+    "toggleOpen": "New manager",
+    "toggleClose": "Close",
+    "info": "Overview and management of faculty managers — account creation, data editing and access control.",
     "confirm": {
       "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Manager will not be able to sign in to the system.",
       "activateTitle": "Activate {{firstName}} {{lastName}}?",
-      "deleteTitle": "Delete \"{{firstName}} {{lastName}}\"?"
+      "activateDesc": "Manager will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate",
+      "deleteTitle": "Delete \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "The manager's account will be permanently deleted. This action is irreversible.",
+      "deleteLabel": "Delete"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "NEW ASSISTANT",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "department": "Department (optional)",
+      "chair": "Chair (optional)",
+      "noAssigned": "— not assigned —",
+      "createError": "Error creating record. Check the data.",
+      "cancel": "Cancel",
+      "create": "Create"
+    },
+    "assistants": {
+      "title": "Faculty assistants",
+      "subtitle": "Teaching staff · {{count}} assistants",
+      "info": "Overview and management of assistants — account creation, data editing and access control.",
+      "toggleOpen": "New assistant",
+      "toggleClose": "Close",
+      "confirm": {
+        "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Assistant will not be able to sign in to the system.",
+        "activateTitle": "Activate {{firstName}} {{lastName}}?",
+        "activateDesc": "Assistant will be able to sign in again.",
+        "deactivateLabel": "Deactivate",
+        "activateLabel": "Activate"
+      }
+    },
+    "students": {
+      "title": "Faculty students",
+      "subtitle": "Overview and activation · {{count}} students",
+      "info": "Overview of all faculty students with search and account status change.",
+      "confirm": {
+        "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Student will not be able to sign in to the system.",
+        "activateTitle": "Activate {{firstName}} {{lastName}}?",
+        "activateDesc": "Student will be able to sign in again.",
+        "deactivateLabel": "Deactivate",
+        "activateLabel": "Activate"
+      }
+    },
+    "departments": {
+      "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
+      "toggleOpenDept": "New department",
+      "toggleCloseDept": "Close",
+      "toggleOpenChair": "New chair",
+      "toggleCloseChair": "Close",
+      "confirm": {
+        "deleteDesc_dept": "This action is irreversible. All data associated with this department will be lost.",
+        "deleteDesc_chair": "This action is irreversible. All data associated with this chair will be lost.",
+        "deleteLabel": "Delete"
+      }
     }
   }
 }

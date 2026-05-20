@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
@@ -46,6 +47,7 @@ const TAB_CONFIG = [
 
 
 export default function SessionComparisonPage() {
+  const { t } = useTranslation("misc");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [sessionA, setSessionA] = useState<number | null>(null);
   const [sessionB, setSessionB] = useState<number | null>(null);
@@ -111,8 +113,8 @@ export default function SessionComparisonPage() {
       <div className="space-y-4">
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-0.5" />}
-          title="Poredenje termina"
-          subtitle="Uporedite prisustvo studenata izmedu dva termina"
+          title={t("session.comparisonPage.title")}
+          subtitle={t("session.comparisonPage.subtitle")}
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">

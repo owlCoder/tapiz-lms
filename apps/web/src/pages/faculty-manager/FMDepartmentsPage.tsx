@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -16,6 +17,8 @@ interface Chair { id: number; name: string; shortName: string | null; }
 const EMPTY_FORM = { name: "", shortName: "" };
 
 export default function FMDepartmentsPage() {
+  const { t } = useTranslation("admin");
+  const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
   const [selectedDept, setSelectedDept] = useState<number | null>(null);
   const [showDeptCreate, setShowDeptCreate] = useState(false);
@@ -72,31 +75,31 @@ export default function FMDepartmentsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Grid size={18} />}
-          title="Departmani i katedre"
-          subtitle="Organizaciona struktura fakulteta"
+          title={t("departments.title")}
+          subtitle={t("departments.subtitle")}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowDeptCreate((v) => !v); setShowChairCreate(false); }}>
-              {showDeptCreate ? "Zatvori" : "Novi departman"}
+              {showDeptCreate ? t("fm.departments.toggleCloseDept") : t("fm.departments.toggleOpenDept")}
             </Button>
           }
         />
 
-        <InfoBanner text="Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta." />
+        <InfoBanner text={t("fm.departments.info")} />
 
         {showDeptCreate && (
           <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
             <SectionHeader num="+" title="NOVI DEPARTMAN" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field label="Naziv">
+              <Field label={t("departments.nameLabel")}>
                 <input className={iS} value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} />
               </Field>
-              <Field label="Kratko ime (opciono)">
+              <Field label={t("departments.shortNameLabel")}>
                 <input className={iS} value={deptForm.shortName} onChange={(e) => setDeptForm({ ...deptForm, shortName: e.target.value })} />
               </Field>
             </div>
             <div className="flex gap-2 justify-end">
-              <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowDeptCreate(false); setDeptForm(EMPTY_FORM); }}>Odustani</Button>
-              <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createDeptMutation.mutate()} loading={createDeptMutation.isPending}>Kreiraj</Button>
+              <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowDeptCreate(false); setDeptForm(EMPTY_FORM); }}>{t("departments.cancelLabel")}</Button>
+              <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createDeptMutation.mutate()} loading={createDeptMutation.isPending}>{t("departments.saveLabel")}</Button>
             </div>
           </div>
         )}
@@ -116,9 +119,9 @@ export default function FMDepartmentsPage() {
                 </thead>
                 <tbody>
                   {isLoading ? (
-                    <tr><td colSpan={3} className="px-4 py-6 text-center text-txt-4 text-sm font-mono">Učitavanje...</td></tr>
+                    <tr><td colSpan={3} className="px-4 py-6 text-center text-txt-4 text-sm font-mono">{tc("common.loading")}</td></tr>
                   ) : departments.length === 0 ? (
-                    <tr><td colSpan={3} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema departmana</td></tr>
+                    <tr><td colSpan={3} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("departments.emptyDepts")}</td></tr>
                   ) : departments.map((d) => (
                     <>
                       {/* Desktop row */}
@@ -133,7 +136,7 @@ export default function FMDepartmentsPage() {
                           <Button
                             variant="outline-danger" size="xs" icon={<Trash size={12} />}
                             onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
-                            Obriši
+                            {t("fm.departments.confirm.deleteLabel")}
                           </Button>
                         </td>
                       </tr>
@@ -153,7 +156,7 @@ export default function FMDepartmentsPage() {
                               <Button
                                 variant="outline-danger" size="xs" icon={<Trash size={12} />}
                                 onClick={() => setDeleteTarget({ type: "dept", id: d.id, name: d.name })}>
-                                Obriši
+                                {t("fm.departments.confirm.deleteLabel")}
                               </Button>
                             </div>
                           </div>
@@ -176,7 +179,7 @@ export default function FMDepartmentsPage() {
               {selectedDept && (
                 <Button variant="outline-secondary" size="xs" icon={<Plus size={12} />}
                   onClick={() => { setShowChairCreate((v) => !v); setChairForm(EMPTY_FORM); }}>
-                  {showChairCreate ? "Zatvori" : "Nova katedra"}
+                  {showChairCreate ? t("fm.departments.toggleCloseChair") : t("fm.departments.toggleOpenChair")}
                 </Button>
               )}
             </div>
@@ -184,16 +187,16 @@ export default function FMDepartmentsPage() {
             {showChairCreate && selectedDept && (
               <div className="border-2 border-signal-400/40 bg-ink-200 p-4 space-y-3 mb-3 animate-fade-in-up">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Field label="Naziv">
+                  <Field label={t("departments.nameLabel")}>
                     <input className={iS} value={chairForm.name} onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })} />
                   </Field>
-                  <Field label="Kratko ime (opciono)">
+                  <Field label={t("departments.shortNameLabel")}>
                     <input className={iS} value={chairForm.shortName} onChange={(e) => setChairForm({ ...chairForm, shortName: e.target.value })} />
                   </Field>
                 </div>
                 <div className="flex gap-2 justify-end">
-                  <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowChairCreate(false); setChairForm(EMPTY_FORM); }}>Odustani</Button>
-                  <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createChairMutation.mutate()} loading={createChairMutation.isPending}>Kreiraj</Button>
+                  <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowChairCreate(false); setChairForm(EMPTY_FORM); }}>{t("departments.cancelLabel")}</Button>
+                  <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={() => createChairMutation.mutate()} loading={createChairMutation.isPending}>{t("departments.saveLabel")}</Button>
                 </div>
               </div>
             )}
@@ -209,9 +212,9 @@ export default function FMDepartmentsPage() {
                 </thead>
                 <tbody>
                   {!selectedDept ? (
-                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">Odaberite departman</td></tr>
+                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairs")}</td></tr>
                   ) : chairs.length === 0 ? (
-                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">Nema katedri</td></tr>
+                    <tr><td colSpan={3} className="px-4 py-8 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairsNone")}</td></tr>
                   ) : chairs.map((ch) => (
                     <>
                       {/* Desktop row */}
@@ -222,7 +225,7 @@ export default function FMDepartmentsPage() {
                           <Button
                             variant="outline-danger" size="xs" icon={<Trash size={12} />}
                             onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
-                            Obriši
+                            {t("fm.departments.confirm.deleteLabel")}
                           </Button>
                         </td>
                       </tr>
@@ -237,7 +240,7 @@ export default function FMDepartmentsPage() {
                             <Button
                               variant="outline-danger" size="xs" icon={<Trash size={12} />}
                               onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
-                              Obriši
+                              {t("fm.departments.confirm.deleteLabel")}
                             </Button>
                           </div>
                         </td>
@@ -253,11 +256,9 @@ export default function FMDepartmentsPage() {
 
       {deleteTarget && (
         <ConfirmDialog
-          title={`Obrisati "${deleteTarget.name}"?`}
-          description={deleteTarget.type === "dept"
-            ? "Departman i sve povezane katedre će biti trajno obrisani."
-            : "Katedra će biti trajno obrisana. Ova akcija je nepovratna."}
-          confirmLabel="Obriši" danger
+          title={t("universities.confirm.deleteTitle", { name: deleteTarget.name })}
+          description={deleteTarget.type === "dept" ? t("fm.departments.confirm.deleteDesc_dept") : t("fm.departments.confirm.deleteDesc_chair")}
+          confirmLabel={t("fm.departments.confirm.deleteLabel")} danger
           icon={<Trash size={16} />}
           loading={deleteDeptMutation.isPending || deleteChairMutation.isPending}
           onConfirm={handleDelete}

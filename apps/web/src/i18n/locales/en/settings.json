@@ -51,6 +51,11 @@
       "deactivateError": "Error deactivating account"
     }
   },
+  "updates": {
+    "checking": "Checking...",
+    "checkUpdates": "Check for updates",
+    "upToDate": "Application is up to date"
+  },
   "password": {
     "title": "Change password",
     "description": "Enter your current password and choose a new one.",

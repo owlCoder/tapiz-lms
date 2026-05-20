@@ -1,4 +1,5 @@
 // Right-side panel in SubjectsPage: shows student enrollment or inactive subject state.
+import { useTranslation } from "react-i18next";
 import { Users, UserCheck } from "../../../shared/components/icons";
 import { EnrollmentPanel } from "./EnrollmentPanel";
 import { AssistantPanel } from "./AssistantPanel";
@@ -84,6 +85,7 @@ export function SubjectDetailPanel({
   onActivate,
   onShowToast,
 }: SubjectDetailPanelProps) {
+  const { t: tr } = useTranslation("subjects");
   if (subjectTab === "neaktivni") {
     if (!selectedSubject) {
       return (
@@ -130,7 +132,7 @@ export function SubjectDetailPanel({
             }`}
           >
             {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}
-            {t === "studenti" ? "Studenti" : "Asistenti"}
+            {t === "studenti" ? tr("detailPanel.tabStudents") : tr("detailPanel.tabAssistants")}
           </button>
         ))}
       </div>

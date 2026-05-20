@@ -1,4 +1,5 @@
 // Filter bar for the attendances list: search, date, session-number, and session-type selectors.
+import { useTranslation } from "react-i18next";
 import { Search, X } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { TypeFilterBar } from "../sessions/TypeFilterBar";
@@ -33,6 +34,7 @@ export function AttendanceFilters({
   hasActiveFilters,
   onClearFilters,
 }: AttendanceFiltersProps) {
+  const { t } = useTranslation("attendance");
   return (
     <div className="flex flex-col gap-3">
       {/* Responsive row: stacks on mobile, row on desktop */}
@@ -46,7 +48,7 @@ export function AttendanceFilters({
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Pretražite studente..."
+            placeholder={t("filters.searchPlaceholder")}
             className="input-field pl-9 text-sm w-full"
           />
         </div>
@@ -69,9 +71,9 @@ export function AttendanceFilters({
             onChange={(e) => onSessionNumberChange(e.target.value ? Number(e.target.value) : null)}
             disabled={sessionOptions.length === 0}
           >
-            <option value="">Svi termini</option>
+            <option value="">{t("filters.allSessions")}</option>
             {sessionOptions.map(num => (
-              <option key={num} value={num}>Termin #{num}</option>
+              <option key={num} value={num}>{t("filters.sessionNumber", { number: num })}</option>
             ))}
           </select>
         </div>
@@ -80,7 +82,7 @@ export function AttendanceFilters({
         {hasActiveFilters && (
           <Button variant="ghost" onClick={onClearFilters} className="text-sm sm:ml-auto">
             <X size={14} className="mr-1" />
-            Poništavanje filtera
+            {t("filters.clearFilters")}
           </Button>
         )}
       </div>

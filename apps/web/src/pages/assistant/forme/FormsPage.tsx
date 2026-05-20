@@ -1,5 +1,6 @@
 // Assistant page for creating, sharing, and viewing responses to survey forms.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useForms } from "../../../features/forms/hooks/useFormQueries";
@@ -20,6 +21,7 @@ import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageS
 type View = "list" | "edit" | "responses";
 
 export default function FormsPage() {
+  const { t } = useTranslation("forms");
   const qc = useQueryClient();
   const { user } = useAuth();
   const { data: forms = [], isLoading: loading } = useForms();
@@ -91,7 +93,7 @@ export default function FormsPage() {
         ) : (
           <PageHeader
             icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
-            title="Forme"
+            title={t("page.title")}
             subtitle={`${forms.length} ${forms.length === 1 ? "forma" : "formi"} · Kreirajte ankete i prikupljajte odgovore`}
             action={getHeaderAction()}
           />
@@ -116,7 +118,7 @@ export default function FormsPage() {
                 await formService.update(selectedForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
                 qc.invalidateQueries({ queryKey: qk.forms() });
                 backToList();
-                showToast("Forma ažurirana!", true);
+                showToast(t("page.toastUpdated"), true);
               }}
               onCancel={backToList}
             />
@@ -132,7 +134,7 @@ export default function FormsPage() {
                 qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
                 qc.invalidateQueries({ queryKey: qk.forms() });
                 setShowInlineBuilder(false);
-                showToast("Forma kreirana!", true);
+                showToast(t("page.toastCreated"), true);
               }}
               onCancel={() => setShowInlineBuilder(false)}
             />
@@ -162,18 +164,18 @@ export default function FormsPage() {
                 qc.setQueryData<Form[]>(qk.forms(), (prev) =>
                   prev?.map((f) => f.id === form.id ? { ...f, isActive: !f.isActive } : f),
                 );
-                showToast(form.isActive ? "Forma deaktivirana" : "Forma aktivirana", true);
+                showToast(t("page.toastToggled", { status: form.isActive ? "deaktivirana" : "aktivirana" }), true);
               } catch {
-                showToast("Greška", false);
+                showToast(t("page.toastToggleError"), false);
               }
             }}
             onDeleteForm={async (id) => {
               try {
                 await formService.delete(id);
                 qc.setQueryData<Form[]>(qk.forms(), (prev) => prev?.filter((f) => f.id !== id));
-                showToast("Forma obrisana", true);
+                showToast(t("page.toastDeleted"), true);
               } catch {
-                showToast("Greška pri brisanju", false);
+                showToast(t("page.toastDeleteError"), false);
               }
             }}
           />

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -14,6 +15,7 @@ import { FMAssistantSkeletonRows } from "../../features/facultyManager/component
 import { EMPTY_FM_ASSISTANT_EDIT, type FMAssistantEditForm } from "../../features/facultyManager/components/assistants/FMAssistantEditFormCell";
 
 export default function FMAssistantsPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [showCreate, setShowCreate] = useState(false);
   const [createForm, setCreateForm] = useState(EMPTY_FM_ASSISTANT_CREATE);
@@ -98,16 +100,16 @@ export default function FMAssistantsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Users size={18} />}
-          title="Asistenti fakulteta"
-          subtitle={`Nastavno osoblje · ${assistants.length} asistenata`}
+          title={t("fm.assistants.title")}
+          subtitle={t("fm.assistants.subtitle", { count: assistants.length })}
           action={
             <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
-              {showCreate ? "Zatvori" : "Novi asistent"}
+              {showCreate ? t("fm.assistants.toggleClose") : t("fm.assistants.toggleOpen")}
             </Button>
           }
         />
 
-        <InfoBanner text="Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa." />
+        <InfoBanner text={t("fm.assistants.info")} />
 
         {showCreate && (
           <FMAssistantCreateForm
@@ -161,9 +163,9 @@ export default function FMAssistantsPage() {
 
       {confirmToggle && (
         <ConfirmDialog
-          title={confirmToggle.isActive !== false ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
-          description={confirmToggle.isActive !== false ? "Asistent neće moći da se prijavi na sistem." : "Asistent će ponovo moći da se prijavi na sistem."}
-          confirmLabel={confirmToggle.isActive !== false ? "Deaktiviraj" : "Aktiviraj"}
+          title={confirmToggle.isActive !== false ? t("fm.assistants.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("fm.assistants.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
+          description={confirmToggle.isActive !== false ? t("fm.assistants.confirm.deactivateDesc") : t("fm.assistants.confirm.activateDesc")}
+          confirmLabel={confirmToggle.isActive !== false ? t("fm.assistants.confirm.deactivateLabel") : t("fm.assistants.confirm.activateLabel")}
           danger={confirmToggle.isActive !== false}
           icon={confirmToggle.isActive !== false ? <UserMinus size={16} /> : <UserCheck size={16} />}
           loading={activateMutation.isPending}

@@ -1,4 +1,5 @@
 import { useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Alert, ArrowLeft, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onConfirm, onBack }: Props) {
+  const { t } = useTranslation("auth");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   // Auto-focus first input on mount
@@ -89,7 +91,7 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
           onClick={onConfirm}
           disabled={digits.filter(Boolean).length < 6}
         >
-          {loading ? "Verifikacija..." : "Potvrda koda"}
+          {loading ? t("login.totpSetup.verifying") : t("login.totpSetup.confirmCode")}
         </Button>
       </div>
     </div>

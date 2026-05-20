@@ -1,4 +1,5 @@
 // Row for a present student with a quick remove-attendance button.
+import { useTranslation } from "react-i18next";
 import { Attendance } from "../../../../../shared/models/Attendance";
 import { Student } from "../../../../../shared/models/Student";
 import { X } from "../../../../../shared/components/icons";
@@ -12,6 +13,7 @@ interface PresentStudentItemProps {
 }
 
 export function PresentStudentItem({ student, attendance, onDelete, isLoading }: PresentStudentItemProps) {
+  const { t } = useTranslation("attendance");
   if (!attendance) return null;
   return (
     <div className="flex items-center justify-between py-2.5 px-3 group">
@@ -29,7 +31,7 @@ export function PresentStudentItem({ student, attendance, onDelete, isLoading }:
         {isLoading
           ? <Spinner color="border-warn" />
           : <X size={12} />}
-        <span>Odsustvo</span>
+        <span>{t("panel.absenceBtn")}</span>
       </button>
     </div>
   );

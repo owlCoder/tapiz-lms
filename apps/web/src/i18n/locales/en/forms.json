@@ -1,4 +1,18 @@
 {
+  "page": {
+    "title": "Forms",
+    "toastUpdated": "Form updated!",
+    "toastCreated": "Form created!",
+    "toastToggled": "Form {{status}}",
+    "toastToggleError": "Error",
+    "toastDeleted": "Form deleted",
+    "toastDeleteError": "Error deleting"
+  },
+  "public": {
+    "requiredField": "This field is required",
+    "submitting": "Submitting...",
+    "submit": "Submit answers"
+  },
   "empty": "No forms",
   "emptyHint": "Create your first form to start collecting responses.",
   "createForm": "Create form",

@@ -29,6 +29,54 @@
     "group": "Grupa {{number}}",
     "searchPlaceholder": "Pretražite po imenu, smeru, indeksu..."
   },
+  "panel": {
+    "presentHeader": "Prisutni ({{count}})",
+    "absentHeader": "Odsutni ({{count}})",
+    "tabPresent": "Prisutni ({{count}})",
+    "tabAbsent": "Odsutni ({{count}})",
+    "bulkAdd": "Upis ({{count}})",
+    "bulkAddTooltip": "Upisuje prisustvo za svih {{count}} odsutnih studenata odjednom",
+    "attendanceBtn": "Prisustvo",
+    "absenceBtn": "Odsustvo",
+    "noPresent": "Nema prisutnih studenata",
+    "allPresent": "Svi studenti su prisutni"
+  },
+  "filters": {
+    "allSessions": "Svi termini",
+    "sessionNumber": "Termin #{{number}}",
+    "searchPlaceholder": "Pretražite studente...",
+    "clearFilters": "Poništavanje filtera"
+  },
+  "sessionTable": {
+    "student": "Student",
+    "session": "Termin"
+  },
+  "absences": {
+    "noSessions": "Ovaj predmet nema evidentiranih termina.",
+    "noResults": "Nema studenata koji odgovaraju ovom filteru.",
+    "filterZero": "Nula prisustva",
+    "filterLow": "Ispod 25%",
+    "filterAll": "Svi studenti",
+    "colStudent": "Student",
+    "colIndex": "Indeks",
+    "colAttendance": "Ukupno prisustvo",
+    "colByType": "Po tipu"
+  },
+  "sessionCard": {
+    "active": "Aktivan",
+    "inactive": "Neaktivan",
+    "deleting": "Brisanje"
+  },
+  "donut": {
+    "present": "Prisutni",
+    "absent": "Odsutni"
+  },
+  "qrCard": {
+    "title": "Rotirajući QR",
+    "revokeBtn": "Poništavanje QR koda",
+    "rotateBtn": "Rotiranje QR koda",
+    "rotateTitle": "Ručno osvježi QR kod"
+  },
   "shared": {
     "present": "Prisutan",
     "absent": "Odsutan",

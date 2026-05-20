@@ -96,9 +96,15 @@
     "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
     "section": "LISTA ASISTENATA",
     "empty": "Nema asistenata",
+    "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
+    "searchPlaceholder": "Pretraga po imenu ili email-u...",
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
-      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj"
     }
   },
   "faculties": {
@@ -109,9 +115,13 @@
     "section": "LISTA FAKULTETA",
     "universityLabel": "Univerzitet",
     "empty": "Nema fakulteta",
+    "toggleOpen": "Novi fakultet",
+    "toggleClose": "Zatvori",
+    "info": "Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci.",
     "confirm": {
       "deleteTitle": "Obrisati \"{{name}}\"?",
-      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni."
+      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni.",
+      "deleteLabel": "Obriši"
     }
   },
   "departments": {
@@ -132,6 +142,11 @@
     "emptyDepts": "Nema departmana",
     "emptyChairs": "Kliknite na departman za prikaz katedri",
     "emptyChairsNone": "Nema katedri",
+    "info": "Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka.",
+    "nameLabel": "Naziv",
+    "shortNameLabel": "Kratko ime (opciono)",
+    "cancelLabel": "Odustani",
+    "saveLabel": "Sačuvaj",
     "confirm": {
       "archiveTitle": "Arhivirati \"{{name}}\"?",
       "restoreTitle": "Obnoviti \"{{name}}\"?"
@@ -142,9 +157,15 @@
     "subtitle": "Aktivacija i fakultet · {{count}} studenata",
     "section": "LISTA STUDENATA",
     "empty": "Nema studenata",
+    "info": "Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga.",
+    "searchPlaceholder": "Pretraga po imenu ili email-u...",
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
-      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Student neće moći da se prijavi na sistem.",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj"
     }
   },
   "facultyManagers": {
@@ -152,10 +173,74 @@
     "subtitle": "Upravljanje pristupom po fakultetima · {{count}} odgovornih lica",
     "section": "LISTA MENADŽERA",
     "empty": "Nema menadžera",
+    "toggleOpen": "Novi menadžer",
+    "toggleClose": "Zatvori",
+    "info": "Pregled i upravljanje faculty menadžerima — kreiranje naloga, izmena podataka i kontrola pristupa.",
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Menadžer neće moći da se prijavi na sistem.",
       "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
-      "deleteTitle": "Obrisati \"{{firstName}} {{lastName}}\"?"
+      "activateDesc": "Menadžer će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj",
+      "deleteTitle": "Obrisati \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "Nalog menadžera će biti trajno obrisan. Ova akcija je nepovratna.",
+      "deleteLabel": "Obriši"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "NOVI ASISTENT",
+      "firstName": "Ime",
+      "lastName": "Prezime",
+      "email": "Email",
+      "password": "Lozinka",
+      "department": "Departman (opciono)",
+      "chair": "Katedra (opciono)",
+      "noAssigned": "— nije dodeljen —",
+      "createError": "Greška pri kreiranju. Proverite podatke.",
+      "cancel": "Odustani",
+      "create": "Kreiraj"
+    },
+    "assistants": {
+      "title": "Asistenti fakulteta",
+      "subtitle": "Nastavno osoblje · {{count}} asistenata",
+      "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
+      "toggleOpen": "Novi asistent",
+      "toggleClose": "Zatvori",
+      "confirm": {
+        "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+        "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+        "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+        "deactivateLabel": "Deaktiviraj",
+        "activateLabel": "Aktiviraj"
+      }
+    },
+    "students": {
+      "title": "Studenti fakulteta",
+      "subtitle": "Pregled i aktivacija · {{count}} studenata",
+      "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
+      "confirm": {
+        "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Student neće moći da se prijavi na sistem.",
+        "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+        "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
+        "deactivateLabel": "Deaktiviraj",
+        "activateLabel": "Aktiviraj"
+      }
+    },
+    "departments": {
+      "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
+      "toggleOpenDept": "Novi departman",
+      "toggleCloseDept": "Zatvori",
+      "toggleOpenChair": "Nova katedra",
+      "toggleCloseChair": "Zatvori",
+      "confirm": {
+        "deleteDesc_dept": "Ova akcija je nepovratna. Svi podaci vezani za ovaj departman biće izgubljeni.",
+        "deleteDesc_chair": "Ova akcija je nepovratna. Svi podaci vezani za ovu katedru biće izgubljeni.",
+        "deleteLabel": "Obriši"
+      }
     }
   }
 }

@@ -1,5 +1,6 @@
 // Public survey form page accessible via a token link without authentication.
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
@@ -27,6 +28,7 @@ function getFormStatus(form: Form): "open" | "not-yet-open" | "closed" {
 }
 
 export default function PublicFormPage() {
+  const { t } = useTranslation("forms");
   const { token } = useParams<{ token: string }>();
   const [form, setForm] = useState<Form | null>(null);
   const [loading, setLoading] = useState(true);
@@ -71,7 +73,7 @@ export default function PublicFormPage() {
       if (!q.required) continue;
       const v = answers[q.id!];
       if (!v || (Array.isArray(v) ? v.length === 0 : v.trim() === "")) {
-        errs[q.id!] = "Ovo polje je obavezno";
+        errs[q.id!] = t("public.requiredField");
       }
     }
     setErrors(errs);
@@ -270,7 +272,7 @@ export default function PublicFormPage() {
           onClick={handleSubmit}
           icon={<Icon.Check size={15} />}
         >
-          {submitting ? "Slanje..." : "Pošalji odgovore"}
+          {submitting ? t("public.submitting") : t("public.submit")}
         </Button>
 
         <p className="text-center text-xs text-primary-700 italic pb-6">

@@ -106,7 +106,7 @@ export default function AdminDepartmentsPage() {
           subtitle={t("departments.subtitle")}
         />
 
-        <InfoBanner text="Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka." />
+        <InfoBanner text={t("departments.info")} />
 
         <section>
           <SectionHeader num="00" title={t("departments.sectionContext")} />

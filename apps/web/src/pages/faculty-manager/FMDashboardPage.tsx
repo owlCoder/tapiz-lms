@@ -79,7 +79,7 @@ export default function FMDashboardPage() {
             <h1 className="font-display font-semibold leading-[1.02] tracking-tight" style={{ fontSize: "clamp(28px, 4vw, 44px)" }}>
               {now.getHours() >= 6 && now.getHours() < 12 ? t("greetings.morning") : now.getHours() < 20 ? t("greetings.afternoon") : t("greetings.evening")},{" "}
               <span className="text-primary-300 relative inline-block px-0.5 isolate">
-                {user?.firstName ?? "Menadžer"}
+                {user?.firstName ?? t("greetings.managerFallback")}
                 <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
               </span>
               <span className="text-signal-400">.</span>

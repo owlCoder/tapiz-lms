@@ -52,6 +52,23 @@
       "Nedovoljno": "Nedovoljno"
     }
   },
+  "session": {
+    "comparisonPage": {
+      "title": "Poređenje termina",
+      "subtitle": "Uporedite prisustvo studenata između dva termina"
+    }
+  },
+  "shared": {
+    "closeTitle": "Zatvori",
+    "userFallback": "Korisnik",
+    "managerFallback": "Menadžer",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobilni uređaj",
+    "roleAssistant": "Nastavno osoblje",
+    "roleStudent": "Student",
+    "maintenanceActive": "Sistem je u režimu održavanja",
+    "maintenanceInactive": "Režim održavanja sistema"
+  },
   "notFound": {
     "code": "404",
     "title": "Stranica nije pronađena",

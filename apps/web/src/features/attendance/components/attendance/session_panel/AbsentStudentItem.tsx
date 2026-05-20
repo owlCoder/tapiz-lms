@@ -1,4 +1,5 @@
 // Row for an absent student with a quick mark-present button.
+import { useTranslation } from "react-i18next";
 import { Student } from "../../../../../shared/models/Student";
 import { Plus } from "../../../../../shared/components/icons";
 import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
@@ -11,6 +12,7 @@ interface AbsentStudentItemProps {
 }
 
 export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: AbsentStudentItemProps) {
+  const { t } = useTranslation("attendance");
   return (
     <div className="flex items-center justify-between py-2.5 px-3">
       <div className="flex flex-col gap-0.5 min-w-0">
@@ -27,7 +29,7 @@ export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: Absen
         {isLoading
           ? <Spinner />
           : <Plus size={14} className="mt-0.5" />}
-        <span>Prisustvo</span>
+        <span>{t("panel.attendanceBtn")}</span>
       </button>
     </div>
   );

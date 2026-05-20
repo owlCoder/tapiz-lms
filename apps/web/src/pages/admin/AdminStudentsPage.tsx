@@ -85,7 +85,7 @@ export default function AdminStudentsPage() {
           subtitle={t("students.subtitle", { count: data?.total ?? "—" })}
         />
 
-        <InfoBanner text="Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga." />
+        <InfoBanner text={t("students.info")} />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -137,8 +137,8 @@ export default function AdminStudentsPage() {
       {confirmToggle && (
         <ConfirmDialog
           title={confirmToggle.isActive ? t("students.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("students.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
-          description={confirmToggle.isActive ? "Student neće moći da se prijavi na sistem." : "Student će ponovo moći da se prijavi na sistem."}
-          confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
+          description={confirmToggle.isActive ? t("students.confirm.deactivateDesc") : t("students.confirm.activateDesc")}
+          confirmLabel={confirmToggle.isActive ? t("students.confirm.deactivateLabel") : t("students.confirm.activateLabel")}
           danger={confirmToggle.isActive}
           icon={confirmToggle.isActive ? <UserMinus size={16} /> : <UserCheck size={16} />}
           loading={activateMutation.isPending}

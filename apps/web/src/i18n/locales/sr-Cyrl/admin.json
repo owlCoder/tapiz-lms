@@ -96,9 +96,15 @@
     "subtitle": "Институционална веза и активација · {{count}} члан/ова наставног особља",
     "section": "ЛИСТА АСИСТЕНАТА",
     "empty": "Нема асистената",
+    "info": "Преглед свих асистената са могућношћу претраге, измене институције и активације налога. План се наслеђује од факултета.",
+    "searchPlaceholder": "Претрага по имену или емаилу...",
     "confirm": {
       "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
-      "activateTitle": "Активирати {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Асистент неће моћи да се пријави на систем.",
+      "activateTitle": "Активирати {{firstName}} {{lastName}}?",
+      "activateDesc": "Асистент ће поново моћи да се пријави на систем.",
+      "deactivateLabel": "Деактивирај",
+      "activateLabel": "Активирај"
     }
   },
   "faculties": {
@@ -109,9 +115,13 @@
     "section": "ЛИСТА ФАКУЛТЕТА",
     "universityLabel": "Универзитет",
     "empty": "Нема факултета",
+    "toggleOpen": "Нови факултет",
+    "toggleClose": "Затвори",
+    "info": "Управљање факултетима по универзитетима — измена података, планова и лиценци.",
     "confirm": {
       "deleteTitle": "Обрисати \"{{name}}\"?",
-      "deleteDesc": "Ова акција је неповратна. Сви подаци везани за овај факултет биће изгубљени."
+      "deleteDesc": "Ова акција је неповратна. Сви подаци везани за овај факултет биће изгубљени.",
+      "deleteLabel": "Обриши"
     }
   },
   "departments": {
@@ -132,6 +142,11 @@
     "emptyDepts": "Нема департмана",
     "emptyChairs": "Кликните на департман за приказ катедри",
     "emptyChairsNone": "Нема катедри",
+    "info": "Управљање департманима и катедрама. Брисање није могуће — користите архивирање kako би се сачувала конзистентност података.",
+    "nameLabel": "Назив",
+    "shortNameLabel": "Кратко име (опционо)",
+    "cancelLabel": "Одустани",
+    "saveLabel": "Сачувај",
     "confirm": {
       "archiveTitle": "Архивирати \"{{name}}\"?",
       "restoreTitle": "Обновити \"{{name}}\"?"
@@ -142,9 +157,15 @@
     "subtitle": "Активација и факултет · {{count}} студената",
     "section": "ЛИСТА СТУДЕНАТА",
     "empty": "Нема студената",
+    "info": "Преглед свих регистрованих студената са могућношћу претраге, измене података и промене статуса налога.",
+    "searchPlaceholder": "Претрага по имену или емаилу...",
     "confirm": {
       "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
-      "activateTitle": "Активирати {{firstName}} {{lastName}}?"
+      "deactivateDesc": "Студент неће моћи да се пријави на систем.",
+      "activateTitle": "Активирати {{firstName}} {{lastName}}?",
+      "activateDesc": "Студент ће поново моћи да се пријави на систем.",
+      "deactivateLabel": "Деактивирај",
+      "activateLabel": "Активирај"
     }
   },
   "facultyManagers": {
@@ -152,10 +173,74 @@
     "subtitle": "Управљање приступом по факултетима · {{count}} одговорних лица",
     "section": "ЛИСТА МЕНАЏЕРА",
     "empty": "Нема менаџера",
+    "toggleOpen": "Нови менаџер",
+    "toggleClose": "Затвори",
+    "info": "Преглед и управљање faculty менаџерима — креирање налога, измена података и контрола приступа.",
     "confirm": {
       "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Менаџер неће моћи да се пријави на систем.",
       "activateTitle": "Активирати {{firstName}} {{lastName}}?",
-      "deleteTitle": "Обрисати \"{{firstName}} {{lastName}}\"?"
+      "activateDesc": "Менаџер ће поново моћи да се пријави на систем.",
+      "deactivateLabel": "Деактивирај",
+      "activateLabel": "Активирај",
+      "deleteTitle": "Обрисати \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "Налог менаџера ће бити трајно обрисан. Ова акција је неповратна.",
+      "deleteLabel": "Обриши"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "НОВИ АСИСТЕНТ",
+      "firstName": "Име",
+      "lastName": "Презиме",
+      "email": "Емаил",
+      "password": "Лозинка",
+      "department": "Департман (опционо)",
+      "chair": "Катедра (опционо)",
+      "noAssigned": "— није додељен —",
+      "createError": "Грешка при креирању. Проверите податке.",
+      "cancel": "Одустани",
+      "create": "Креирај"
+    },
+    "assistants": {
+      "title": "Асистенти факултета",
+      "subtitle": "Наставно особље · {{count}} асистената",
+      "info": "Преглед и управљање асистентима — креирање налога, измена података и контрола приступа.",
+      "toggleOpen": "Нови асистент",
+      "toggleClose": "Затвори",
+      "confirm": {
+        "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Асистент неће моћи да се пријави на систем.",
+        "activateTitle": "Активирати {{firstName}} {{lastName}}?",
+        "activateDesc": "Асистент ће поново моћи да се пријави на систем.",
+        "deactivateLabel": "Деактивирај",
+        "activateLabel": "Активирај"
+      }
+    },
+    "students": {
+      "title": "Студенти факултета",
+      "subtitle": "Преглед и активација · {{count}} студената",
+      "info": "Преглед свих студената факултета са могућношћу претраге и промене статуса налога.",
+      "confirm": {
+        "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Студент неће моћи да се пријави на систем.",
+        "activateTitle": "Активирати {{firstName}} {{lastName}}?",
+        "activateDesc": "Студент ће поново моћи да се пријави на систем.",
+        "deactivateLabel": "Деактивирај",
+        "activateLabel": "Активирај"
+      }
+    },
+    "departments": {
+      "info": "Управљање департманима и катедрама — креирање, преглед и брисање организационих јединица факултета.",
+      "toggleOpenDept": "Нови департман",
+      "toggleCloseDept": "Затвори",
+      "toggleOpenChair": "Нова катедра",
+      "toggleCloseChair": "Затвори",
+      "confirm": {
+        "deleteDesc_dept": "Ова акција је неповратна. Сви подаци везани за овај департман биће изгубљени.",
+        "deleteDesc_chair": "Ова акција је неповратна. Сви подаци везани за ову катедру биће изгубљени.",
+        "deleteLabel": "Обриши"
+      }
     }
   }
 }

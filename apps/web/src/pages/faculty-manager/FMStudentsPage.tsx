@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
@@ -11,6 +12,7 @@ import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyMana
 import { FMStudentSkeletonRows } from "../../features/facultyManager/components/students/FMStudentSkeletonRows";
 
 export default function FMStudentsPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [confirmToggle, setConfirmToggle] = useState<FMStudentRow | null>(null);
   const [search, setSearch] = useState("");
@@ -34,16 +36,16 @@ export default function FMStudentsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<UserCheck size={18} />}
-          title="Studenti fakulteta"
-          subtitle={`Pregled i aktivacija · ${students.length} studenata`}
+          title={t("fm.students.title")}
+          subtitle={t("fm.students.subtitle", { count: students.length })}
         />
 
-        <InfoBanner text="Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga." />
+        <InfoBanner text={t("fm.students.info")} />
 
-        <SearchBar value={search} onChange={setSearch} placeholder="Pretraga po imenu ili email-u..." width={340} />
+        <SearchBar value={search} onChange={setSearch} placeholder={t("shared.searchPlaceholder")} width={340} />
 
         <section>
-          <SectionHeader num="01" title="LISTA STUDENATA" />
+          <SectionHeader num="01" title={t("students.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
@@ -55,7 +57,7 @@ export default function FMStudentsPage() {
               </thead>
               <tbody>
                 {isLoading ? <FMStudentSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema studenata</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("students.empty")}</td></tr>
                 ) : filtered.map((s) => (
                   <FMStudentTableRow key={s.id} s={s} onToggleActive={setConfirmToggle} />
                 ))}
@@ -67,9 +69,9 @@ export default function FMStudentsPage() {
 
       {confirmToggle && (
         <ConfirmDialog
-          title={confirmToggle.isActive !== false ? `Deaktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?` : `Aktivirati ${confirmToggle.firstName} ${confirmToggle.lastName}?`}
-          description={confirmToggle.isActive !== false ? "Student neće moći da se prijavi na sistem." : "Student će ponovo moći da se prijavi na sistem."}
-          confirmLabel={confirmToggle.isActive !== false ? "Deaktiviraj" : "Aktiviraj"}
+          title={confirmToggle.isActive !== false ? t("fm.students.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("fm.students.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
+          description={confirmToggle.isActive !== false ? t("fm.students.confirm.deactivateDesc") : t("fm.students.confirm.activateDesc")}
+          confirmLabel={confirmToggle.isActive !== false ? t("fm.students.confirm.deactivateLabel") : t("fm.students.confirm.activateLabel")}
           danger={confirmToggle.isActive !== false}
           icon={confirmToggle.isActive !== false ? <UserMinus size={16} /> : <UserCheck size={16} />}
           loading={activateMutation.isPending}

@@ -1,4 +1,18 @@
 {
+  "page": {
+    "title": "Forme",
+    "toastUpdated": "Forma ažurirana!",
+    "toastCreated": "Forma kreirana!",
+    "toastToggled": "Forma {{status}}",
+    "toastToggleError": "Greška",
+    "toastDeleted": "Forma obrisana",
+    "toastDeleteError": "Greška pri brisanju"
+  },
+  "public": {
+    "requiredField": "Ovo polje je obavezno",
+    "submitting": "Slanje...",
+    "submit": "Pošalji odgovore"
+  },
   "empty": "Nema formi",
   "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",
   "createForm": "Kreiranje forme",

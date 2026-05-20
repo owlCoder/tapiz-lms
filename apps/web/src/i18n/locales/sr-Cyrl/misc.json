@@ -52,6 +52,23 @@
       "Nedovoljno": "Недовољно"
     }
   },
+  "session": {
+    "comparisonPage": {
+      "title": "Поређење термина",
+      "subtitle": "Упоредите присуство студената између два термина"
+    }
+  },
+  "shared": {
+    "closeTitle": "Затвори",
+    "userFallback": "Корисник",
+    "managerFallback": "Менаџер",
+    "deviceTablet": "Таблет",
+    "deviceMobile": "Мобилни уређај",
+    "roleAssistant": "Наставно особље",
+    "roleStudent": "Студент",
+    "maintenanceActive": "Систем је у режиму одржавања",
+    "maintenanceInactive": "Режим одржавања система"
+  },
   "notFound": {
     "code": "404",
     "title": "Страница није пронађена",

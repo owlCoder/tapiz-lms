@@ -81,7 +81,7 @@ export default function AdminAssistantsPage() {
           subtitle={t("assistants.subtitle", { count: data?.total ?? "—" })}
         />
 
-        <InfoBanner text="Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta." />
+        <InfoBanner text={t("assistants.info")} />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -90,7 +90,7 @@ export default function AdminAssistantsPage() {
           onFaculty={(id) => { setFilterFacId(id); setPage(1); }}
         />
 
-        <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Pretraga po imenu ili email-u..." width={340} />
+        <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder={t("assistants.searchPlaceholder")} width={340} />
 
         <section>
           <SectionHeader num="01" title={t("assistants.section")} />
@@ -129,8 +129,8 @@ export default function AdminAssistantsPage() {
       {confirmToggle && (
         <ConfirmDialog
           title={confirmToggle.isActive ? t("assistants.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("assistants.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
-          description={confirmToggle.isActive ? "Asistent neće moći da se prijavi na sistem." : "Asistent će ponovo moći da se prijavi na sistem."}
-          confirmLabel={confirmToggle.isActive ? "Deaktiviraj" : "Aktiviraj"}
+          description={confirmToggle.isActive ? t("assistants.confirm.deactivateDesc") : t("assistants.confirm.activateDesc")}
+          confirmLabel={confirmToggle.isActive ? t("assistants.confirm.deactivateLabel") : t("assistants.confirm.activateLabel")}
           danger={confirmToggle.isActive}
           icon={confirmToggle.isActive ? <UserMinus size={16} /> : <UserCheck size={16} />}
           loading={activateMutation.isPending}

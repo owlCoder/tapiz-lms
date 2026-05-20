@@ -29,6 +29,54 @@
     "group": "Group {{number}}",
     "searchPlaceholder": "Search by name, major, student ID..."
   },
+  "panel": {
+    "presentHeader": "Present ({{count}})",
+    "absentHeader": "Absent ({{count}})",
+    "tabPresent": "Present ({{count}})",
+    "tabAbsent": "Absent ({{count}})",
+    "bulkAdd": "Enroll ({{count}})",
+    "bulkAddTooltip": "Marks attendance for all {{count}} absent students at once",
+    "attendanceBtn": "Attendance",
+    "absenceBtn": "Absence",
+    "noPresent": "No present students",
+    "allPresent": "All students are present"
+  },
+  "filters": {
+    "allSessions": "All sessions",
+    "sessionNumber": "Session #{{number}}",
+    "searchPlaceholder": "Search students...",
+    "clearFilters": "Clear filters"
+  },
+  "sessionTable": {
+    "student": "Student",
+    "session": "Session"
+  },
+  "absences": {
+    "noSessions": "This subject has no recorded sessions.",
+    "noResults": "No students match this filter.",
+    "filterZero": "Zero attendance",
+    "filterLow": "Below 25%",
+    "filterAll": "All students",
+    "colStudent": "Student",
+    "colIndex": "Index",
+    "colAttendance": "Total attendance",
+    "colByType": "By type"
+  },
+  "sessionCard": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleting": "Deleting"
+  },
+  "donut": {
+    "present": "Present",
+    "absent": "Absent"
+  },
+  "qrCard": {
+    "title": "Rolling QR",
+    "revokeBtn": "Revoke QR code",
+    "rotateBtn": "Rotate QR code",
+    "rotateTitle": "Manually refresh QR code"
+  },
   "shared": {
     "present": "Present",
     "absent": "Absent",

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../../../shared/components/icons";
 import { useMaintenance } from "../../../../features/dashboard/hooks/useMaintenance";
 import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
@@ -140,7 +141,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
             {isActive ? "// MAINTANANCE AKTIVAN" : "SISTEM · ODRŽAVANJE"}
           </div>
           <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
-            {isActive ? "Sistem je u režimu održavanja" : "Režim održavanja sistema"}
+            {isActive ? t("shared.maintenanceActive") : t("shared.maintenanceInactive")}
           </div>
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed mt-1.5">
             {isActive
@@ -213,6 +214,7 @@ interface AdminDrawerProps {
 }
 
 export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
+  const { t } = useTranslation("misc");
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };

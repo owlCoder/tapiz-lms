@@ -1,5 +1,6 @@
 // Prikaz aktivne sesije unutar podsekcije Bezbednost u Nalogu.
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { jwtDecode } from "jwt-decode";
 import { Shield, Clock, Monitor, Smartphone, Tablet, CheckCircle, X, LogOut } from "../icons";
@@ -30,9 +31,9 @@ function parseCurrentSession(token: string): SessionInfo | null {
     let deviceType: "desktop" | "mobile" | "tablet" = "desktop";
     let device = "Web pregledač";
     if (/iPad|Tablet/i.test(ua)) {
-      deviceType = "tablet"; device = "Tablet";
+      deviceType = "tablet"; device = "__tablet__";
     } else if (/Mobile|Android|iPhone/i.test(ua)) {
-      deviceType = "mobile"; device = "Mobilni uređaj";
+      deviceType = "mobile"; device = "__mobile__";
     } else {
       if (/Chrome/i.test(ua) && !/Edge/i.test(ua)) device = "Chrome";
       else if (/Firefox/i.test(ua)) device = "Firefox";
@@ -82,6 +83,7 @@ const CELL_STYLE: React.CSSProperties = {
 };
 
 export function SessionsSubSection({ onBack }: Props) {
+  const { t } = useTranslation("misc");
   const { user, logout } = useAuth();
   const [currentSession] = useState<SessionInfo | null>(() => {
     const token = localStorage.getItem("token");
@@ -165,7 +167,7 @@ export function SessionsSubSection({ onBack }: Props) {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                 <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-txt-1)" }}>
-                  {currentSession.device}
+                  {currentSession.device === "__tablet__" ? t("shared.deviceTablet") : currentSession.device === "__mobile__" ? t("shared.deviceMobile") : currentSession.device}
                 </span>
                 <span className="kicker" style={{ color: "var(--color-good)", flexShrink: 0 }}>
                   AKTIVNA
@@ -214,7 +216,7 @@ export function SessionsSubSection({ onBack }: Props) {
             <div style={{ padding: "10px 14px" }}>
               <div className="kicker" style={{ color: "var(--color-txt-4)", marginBottom: 4 }}>Uloga</div>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-2)" }}>
-                {user?.role === "assistant" ? "Nastavno osoblje" : "Student"}
+                {user?.role === "assistant" ? t("shared.roleAssistant") : t("shared.roleStudent")}
               </span>
             </div>
           </div>

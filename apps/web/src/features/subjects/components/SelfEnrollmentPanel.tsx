@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll } from "../hooks/useSubjectQueries";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -7,6 +8,7 @@ import { ArrowRight, Plus } from "../../../shared/components/icons";
 type Tab = "dostupni" | "upisani";
 
 export function SelfEnrollmentPanel() {
+  const { t } = useTranslation("subjects");
   const { data: browsable = [], isLoading: loadingBrowsable } = useBrowsableSubjects();
   const { data: enrolled = [], isLoading: loadingEnrolled } = useEnrolledSubjects();
   const selfEnroll = useSelfEnroll();
@@ -59,7 +61,7 @@ export function SelfEnrollmentPanel() {
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={activeTab === "dostupni" ? "text-primary-600" : "text-gray-400"}>
             <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
-          <span>Dostupni</span>
+          <span>{t("selfEnrollment.tabAvailable")}</span>
           {!isLoading && (
             <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
               activeTab === "dostupni" ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"
@@ -77,7 +79,7 @@ export function SelfEnrollmentPanel() {
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={activeTab === "upisani" ? "text-emerald-600" : "text-gray-400"}>
             <polyline points="20 6 9 17 4 12"/>
           </svg>
-          <span>Upisani</span>
+          <span>{t("selfEnrollment.tabEnrolled")}</span>
           {!isLoading && (
             <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
               activeTab === "upisani" ? "bg-emerald-100 text-emerald-700" : "bg-gray-200 text-gray-500"
@@ -107,7 +109,7 @@ export function SelfEnrollmentPanel() {
             )}
           </div>
           <p className="text-sm text-gray-500">
-            {activeTab === "dostupni" ? "Nema dostupnih predmeta za upis" : "Niste upisani ni na jedan predmet"}
+            {activeTab === "dostupni" ? t("selfEnrollment.emptyAvailable") : t("selfEnrollment.emptyEnrolled")}
           </p>
         </div>
       ) : (
@@ -137,6 +139,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnen
   onEnroll: () => void;
   onUnenroll: () => void;
 }) {
+  const { t } = useTranslation("subjects");
   return (
     <div
       className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-gray-100 bg-primary-50/3 hover:border-primary-200 transition-all"
@@ -163,7 +166,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnen
         onClick={enrolled ? onUnenroll : onEnroll}
         className="py-1.5 px-3"
       >
-        {enrolled ? "Ispiši se" : "Upiši se"}
+        {enrolled ? t("selfEnrollment.unenroll") : t("selfEnrollment.enroll")}
       </Button>
     </div>
   );

@@ -74,13 +74,13 @@ export default function AdminFacultiesPage() {
           action={
             selectedUnivId && (
               <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setActiveRow(null); }}>
-                {showCreate ? "Zatvori" : "Novi fakultet"}
+                {showCreate ? t("faculties.toggleClose") : t("faculties.toggleOpen")}
               </Button>
             )
           }
         />
 
-        <InfoBanner text="Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci." />
+        <InfoBanner text={t("faculties.info")} />
 
         <section>
           <SectionHeader num="00" title={t("faculties.sectionUniversity")} />
@@ -146,7 +146,7 @@ export default function AdminFacultiesPage() {
         <ConfirmDialog
           title={t("faculties.confirm.deleteTitle", { name: deleteTarget.name })}
           description={t("faculties.confirm.deleteDesc")}
-          confirmLabel="Obriši" danger
+          confirmLabel={t("faculties.confirm.deleteLabel")} danger
           icon={<Trash size={16} />}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}

@@ -191,6 +191,26 @@
     "deleteFileError": "Greška pri brisanju fajla",
     "allowedFormats": "Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
   },
+  "selfEnrollment": {
+    "tabAvailable": "Dostupni",
+    "tabEnrolled": "Upisani",
+    "emptyAvailable": "Nema dostupnih predmeta za upis",
+    "emptyEnrolled": "Niste upisani ni na jedan predmet",
+    "unenroll": "Ispiši se",
+    "enroll": "Upiši se"
+  },
+  "detailPanel": {
+    "tabStudents": "Studenti",
+    "tabAssistants": "Asistenti"
+  },
+  "form": {
+    "savingChanges": "Čuvanje izmena",
+    "confirm": "Potvrdi"
+  },
+  "selector": {
+    "emptyStudent": "Niste upisani ni na jedan predmet",
+    "emptyAssistant": "Nemate predmeta"
+  },
   "list": {
     "emptyActive": "Nemate aktivnih predmeta.",
     "emptyInactive": "Nemate neaktivnih predmeta.",
