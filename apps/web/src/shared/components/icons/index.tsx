@@ -13,6 +13,7 @@ export {
   Layers,
   FileUpload,
   GraduationCap,
+  Globe,
 } from "./NavigationIcons";
 
 export {

@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "Jelenlét",
+    "subtitle": "{{count}} rögzített jelenlét",
+    "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz.",
+    "empty": "Nincs rögzített jelenlét.",
+    "selectSubject": "Válasszon tárgyat"
+  },
+  "toasts": {
+    "added": "Jelenlét hozzáadva",
+    "addError": "Hiba a jelenlét hozzáadásakor",
+    "bulkAddError": "Hiba a tömeges jelenlét hozzáadásakor",
+    "deleted": "Jelenlét törölve",
+    "deleteError": "Hiba a jelenlét törlésekor",
+    "pdfError": "Hiba a PDF generálásakor"
+  },
+  "confirm": {
+    "deleteTitle": "Jelenlét törlése",
+    "deleteDesc": "{{name}} hallgató jelenléte a #{{number}}. foglalkozáson véglegesen törlődik."
+  },
+  "exportPdf": "Jelenlét exportálása PDF-be",
+  "modal": {
+    "tabAll": "Összes ({{count}})",
+    "tabPresent": "Jelen ({{count}})",
+    "tabAbsent": "Hiányzó ({{count}})",
+    "presentBadge": "{{count}} jelen",
+    "absentBadge": "{{count}} hiányzó",
+    "allGroups": "Összes csoport",
+    "group": "{{number}}. csoport",
+    "searchPlaceholder": "Keresés név, szak, azonosító alapján..."
+  },
+  "shared": {
+    "present": "Jelen",
+    "absent": "Hiányzó",
+    "allPresent": "Minden hallgató jelen van.",
+    "allPresentExcl": "Minden hallgató jelen van!",
+    "noStudents": "Nincs hallgató.",
+    "noResults": "Nincs találat a következőre: \"{{search}}\".",
+    "noAttendanceForSession": "Nincs rögzített jelenlét ennél a foglalkozásnál."
+  },
+  "sessions": {
+    "page": {
+      "title": "Foglalkozások",
+      "subtitle": "{{filtered}} / {{total}} foglalkozás",
+      "subtitleAll": "{{total}} foglalkozás",
+      "info": "Az összes foglalkozás listája a kiválasztott tárgyhoz, jelenlétnézettel, manuális bevitellel, törléssel és PDF exporttal.",
+      "searchPlaceholder": "Foglalkozások keresése...",
+      "emptySearch": "Nincs foglalkozás erre: \"{{search}}\".",
+      "emptyType": "Nincs foglalkozás \"{{type}}\" típusból.",
+      "empty": "Nincs létrehozott foglalkozás ehhez a tárgyhoz.",
+      "selectSubject": "Válasszon tárgyat",
+      "exportPdf": "Exportálás PDF-be",
+      "refresh": "Lista frissítése",
+      "deleteConfirmLabel": "Törlés"
+    },
+    "toasts": {
+      "deleted": "Foglalkozás sikeresen törölve",
+      "deleteError": "Hiba a foglalkozás törlésekor",
+      "pdfError": "Hiba a PDF generálásakor"
+    },
+    "confirm": {
+      "deleteTitle": "Foglalkozás törlése",
+      "deleteDesc": "Ez a művelet véglegesen törli a foglalkozást és az összes rögzített jelenlétet. Ez nem vonható vissza."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "QR kód létrehozása",
+      "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen rotál",
+      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz — a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan rotál.",
+      "subjectLabel": "Tárgy",
+      "typeLabel": "Foglalkozás típusa",
+      "numberLabel": "Foglalkozás száma",
+      "numberPlaceholder": "pl. 1, 2, 3...",
+      "creating": "Létrehozás...",
+      "createBtn": "QR kód létrehozása",
+      "errInvalidNumber": "Adjon meg érvényes foglalkozásszámot",
+      "errGenerate": "Hiba a QR kód létrehozásakor",
+      "activeQRs": "Aktív QR kódok ({{count}})",
+      "noActiveQRs": "Nincs aktív QR kód",
+      "noActiveQRsHint": "Hozzon létre új kódot"
+    }
+  }
+}

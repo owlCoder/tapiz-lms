@@ -1,0 +1,28 @@
+{
+  "empty": "Nincs űrlap",
+  "emptyHint": "Hozza létre az első űrlapot a válaszok gyűjtésének megkezdéséhez.",
+  "createForm": "Űrlap létrehozása",
+  "noResponses": "Nincs válasz",
+  "noResponsesHint": "Ossza meg a nyilvános linket a válaszok gyűjtéséhez.",
+  "copyPublicLink": "Nyilvános link másolása",
+  "copyLink": "Link másolása",
+  "exportExcel": "Exportálás Excelbe",
+  "exportPdf": "Exportálás PDF-be",
+  "back": "Vissza",
+  "questionTypes": {
+    "short": "Rövid szöveg",
+    "long": "Hosszú szöveg",
+    "number": "Szám",
+    "dropdown": "Legördülő lista"
+  },
+  "question": {
+    "moveUp": "Mozgatás felfelé",
+    "moveDown": "Mozgatás lefelé",
+    "placeholder": "{{index}}. kérdés",
+    "options": "Lehetőségek",
+    "optionPlaceholder": "{{index}}. lehetőség",
+    "addOption": "Lehetőség hozzáadása",
+    "required": "Kötelező mező",
+    "remove": "Kérdés eltávolítása"
+  }
+}

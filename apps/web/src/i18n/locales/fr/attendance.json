@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "Présences",
+    "subtitle": "{{count}} présences enregistrées",
+    "info": "Toutes les présences enregistrées pour la matière sélectionnée.",
+    "empty": "Aucune présence enregistrée.",
+    "selectSubject": "Sélectionnez une matière"
+  },
+  "toasts": {
+    "added": "Présence ajoutée",
+    "addError": "Erreur lors de l'ajout de la présence",
+    "bulkAddError": "Erreur lors de l'ajout groupé de présences",
+    "deleted": "Présence supprimée",
+    "deleteError": "Erreur lors de la suppression de la présence",
+    "pdfError": "Erreur lors de la génération du PDF"
+  },
+  "confirm": {
+    "deleteTitle": "Supprimer la présence",
+    "deleteDesc": "La présence de l'étudiant {{name}} pour la séance n°{{number}} sera définitivement supprimée."
+  },
+  "exportPdf": "Exporter les présences en PDF",
+  "modal": {
+    "tabAll": "Tous ({{count}})",
+    "tabPresent": "Présents ({{count}})",
+    "tabAbsent": "Absents ({{count}})",
+    "presentBadge": "{{count}} présents",
+    "absentBadge": "{{count}} absents",
+    "allGroups": "Tous les groupes",
+    "group": "Groupe {{number}}",
+    "searchPlaceholder": "Rechercher par nom, filière, numéro étudiant..."
+  },
+  "shared": {
+    "present": "Présent",
+    "absent": "Absent",
+    "allPresent": "Tous les étudiants sont présents.",
+    "allPresentExcl": "Tous les étudiants sont présents !",
+    "noStudents": "Aucun étudiant.",
+    "noResults": "Aucun résultat pour \"{{search}}\".",
+    "noAttendanceForSession": "Aucune présence enregistrée pour cette séance."
+  },
+  "sessions": {
+    "page": {
+      "title": "Séances",
+      "subtitle": "{{filtered}} / {{total}} séances",
+      "subtitleAll": "{{total}} séances",
+      "info": "Liste de toutes les séances pour la matière sélectionnée avec vue des présences, saisie manuelle, suppression et export PDF.",
+      "searchPlaceholder": "Rechercher des séances...",
+      "emptySearch": "Aucune séance pour \"{{search}}\".",
+      "emptyType": "Aucune séance de type \"{{type}}\".",
+      "empty": "Aucune séance créée pour cette matière.",
+      "selectSubject": "Sélectionnez une matière",
+      "exportPdf": "Exporter en PDF",
+      "refresh": "Actualiser la liste",
+      "deleteConfirmLabel": "Supprimer"
+    },
+    "toasts": {
+      "deleted": "Séance supprimée avec succès",
+      "deleteError": "Erreur lors de la suppression de la séance",
+      "pdfError": "Erreur lors de la génération du PDF"
+    },
+    "confirm": {
+      "deleteTitle": "Supprimer la séance",
+      "deleteDesc": "Cette action supprimera définitivement la séance et toutes les présences enregistrées. Cette action est irréversible."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Créer un code QR",
+      "subtitle": "Code QR valable {{minutes}} minutes · Le jeton est renouvelé périodiquement",
+      "info": "Générez un code QR pour une séance spécifique — les étudiants le scannent avec leur caméra pour enregistrer leur présence. Le jeton se renouvelle automatiquement pour la sécurité.",
+      "subjectLabel": "Matière",
+      "typeLabel": "Type de séance",
+      "numberLabel": "Numéro de séance",
+      "numberPlaceholder": "ex. 1, 2, 3...",
+      "creating": "Création...",
+      "createBtn": "Créer le code QR",
+      "errInvalidNumber": "Saisissez un numéro de séance valide",
+      "errGenerate": "Erreur lors de la création du code QR",
+      "activeQRs": "Codes QR actifs ({{count}})",
+      "noActiveQRs": "Aucun code QR actif",
+      "noActiveQRsHint": "Créez un nouveau code"
+    }
+  }
+}

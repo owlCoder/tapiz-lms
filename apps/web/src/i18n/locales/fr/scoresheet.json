@@ -1,0 +1,35 @@
+{
+  "page": {
+    "title": "Feuilles de notes",
+    "subtitle": "Éditeur visuel tabulaire pour enregistrer et analyser les notes",
+    "info": "Éditeur tabulaire pour saisir et suivre les notes des étudiants par matière. Ajoutez des colonnes, saisissez les valeurs et suivez l'historique des modifications par version.",
+    "empty": "Aucune feuille pour cette matière",
+    "createFirst": "Créer la première feuille",
+    "transferDone": "Transfert terminé"
+  },
+  "history": {
+    "title": "Historique des modifications",
+    "subtitle": "Historique des versions de la feuille enregistrées"
+  },
+  "newSheet": "Nouvelle feuille",
+  "sheetTab": "Feuille",
+  "statsTab": "Statistiques",
+  "exportExcel": "Exporter en Excel",
+  "exportPdf": "Exporter en PDF",
+  "transferPoints": "Transférer les points",
+  "transferTooltip": "Transférer les points d'une version précédente vers la version actuelle",
+  "historyTooltip": "Voir toutes les versions précédentes et les modifications",
+  "changeLog": "Journal des modifications",
+  "modal": {
+    "title": "Nouvelle feuille",
+    "subtitle": "Créer une nouvelle feuille avec des colonnes",
+    "nameLabel": "Nom de la feuille",
+    "namePlaceholder": "ex. Examen partiel 1",
+    "yearLabel": "Année académique",
+    "yearPlaceholder": "ex. 2025-2026",
+    "create": "Créer"
+  },
+  "quiz": {
+    "attemptNumber": "#{{number}}"
+  }
+}

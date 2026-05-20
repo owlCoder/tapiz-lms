@@ -1,0 +1,73 @@
+{
+  "scan": {
+    "page": {
+      "title": "Scanner le code QR",
+      "subtitle": "Pointez votre caméra vers le code QR sur l'écran de l'enseignant",
+      "info": "Scannez le code QR que l'enseignant affiche sur le projecteur ou l'écran pour enregistrer votre présence. Pointez votre caméra vers le code et attendez la confirmation."
+    },
+    "camera": {
+      "inactive": "Caméra inactive",
+      "noAccess": "Impossible d'accéder à la caméra",
+      "starting": "Démarrage de la caméra",
+      "retry": "Réessayer",
+      "stopping": "Arrêt"
+    }
+  },
+  "status": {
+    "label": "// statut du système",
+    "loading": "Chargement…",
+    "unavailable": "Statut indisponible",
+    "someDown": "Un ou plusieurs services indisponibles.",
+    "allOk": "Tous les systèmes opérationnels.",
+    "degraded": "Certains systèmes sont dégradés.",
+    "path": "/status",
+    "noIncidents": "AUCUN INCIDENT",
+    "activeIncident": "INCIDENT ACTIF",
+    "updated": "Mis à jour : {{time}}",
+    "sections": {
+      "services": "Services",
+      "activeIncidents": "Incidents actifs",
+      "history": "Historique des incidents"
+    },
+    "empty": {
+      "noIncidents": "Aucun incident enregistré.",
+      "noServices": "Données des services indisponibles."
+    },
+    "serviceStatus": {
+      "operational": "Opérationnel",
+      "degraded": "Dégradé",
+      "down": "Indisponible"
+    },
+    "incidentStatus": {
+      "investigating": "En cours d'investigation",
+      "identified": "Identifié",
+      "monitoring": "Surveillance en cours",
+      "resolved": "Résolu"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Satisfait",
+      "Rizik": "À risque",
+      "Nedovoljno": "Insuffisant"
+    }
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// journal des modifications",
+    "title": "Journal des modifications",
+    "subtitle": "Toutes les modifications, améliorations et corrections — par ordre chronologique.",
+    "badges": {
+      "new": "NOUVEAU",
+      "improved": "AMÉLIORÉ",
+      "fix": "CORRECTION"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "BETA",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "Journal des modifications indisponible.",
+    "back": "Retour"
+  }
+}

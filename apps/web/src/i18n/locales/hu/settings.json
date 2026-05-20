@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "account": "Fiók",
+    "updates": "Frissítések",
+    "info": "Infó"
+  },
+  "sections": {
+    "account": "Fiók",
+    "updates": "Frissítések",
+    "appInfo": "Alkalmazásinformáció"
+  },
+  "account": {
+    "security": "Biztonság",
+    "changePassword": "Jelszó módosítása",
+    "changePasswordDesc": "Frissítse bejelentkezési jelszavát. Erős jelszó ajánlott.",
+    "activeSession": "Aktív munkamenet",
+    "activeSessionDesc": "Jelenlegi bejelentkezési adatok megtekintése.",
+    "personalData": "Személyes adatok",
+    "editData": "Adatok szerkesztése",
+    "editDataDescAssistant": "Módosítsa keresztnevét, vezetéknevét vagy e-mail-címét.",
+    "editDataDescStudent": "Módosítsa keresztnevét, vezetéknevét vagy csoportszámát.",
+    "deactivate": "Fiók deaktiválása",
+    "deactivateDesc": "Véglegesen letiltja a hozzáférést. Az adatok megmaradnak."
+  },
+  "profile": {
+    "title": "Fiókadatok szerkesztése",
+    "descAssistant": "Frissítse keresztnevét, vezetéknevét vagy e-mail-címét.",
+    "descStudent": "Frissítse keresztnevét, vezetéknevét vagy csoportszámát.",
+    "firstName": "Keresztnév",
+    "firstNamePlaceholder": "Adja meg a keresztnevet",
+    "lastName": "Vezetéknév",
+    "lastNamePlaceholder": "Adja meg a vezetéknevet",
+    "email": "E-mail",
+    "emailPlaceholder": "Adja meg az e-mail-t",
+    "group": "Csoport (opcionális)",
+    "groupPlaceholder": "pl. 1",
+    "save": "Változtatások mentése",
+    "errors": {
+      "nameRequired": "A keresztnév és a vezetéknév kötelező",
+      "groupRange": "A csoportszámnak 1 és 100 közé kell esnie",
+      "updateError": "Hiba az adatok frissítésekor"
+    }
+  },
+  "deactivation": {
+    "title": "Fiók deaktiválása",
+    "description": "Ez a művelet végleges és nem vonható vissza. Adja meg jelenlegi jelszavát a deaktiválás megerősítéséhez.",
+    "currentPassword": "Jelenlegi jelszó",
+    "confirm": "Fiók deaktiválása",
+    "errors": {
+      "passwordRequired": "Adja meg a jelszót a megerősítéshez",
+      "deactivateError": "Hiba a fiók deaktiválásakor"
+    }
+  },
+  "password": {
+    "title": "Jelszó módosítása",
+    "description": "Adja meg jelenlegi jelszavát és válasszon újat.",
+    "currentPassword": "Jelenlegi jelszó",
+    "newPassword": "Új jelszó",
+    "minChars": "Legalább 6 karakter",
+    "confirmPassword": "Új jelszó megerősítése",
+    "errors": {
+      "minLength": "Az új jelszónak legalább 6 karakteresnek kell lennie",
+      "noMatch": "A jelszavak nem egyeznek",
+      "changeError": "Hiba a jelszó módosításakor"
+    }
+  }
+}

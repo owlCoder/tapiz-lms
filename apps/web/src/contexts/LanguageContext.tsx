@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import i18n, { loadAndSwitch } from '../i18n/config'
 
-export type Language = 'sr' | 'sr-Cyrl' | 'en'
+export type Language = 'sr' | 'sr-Cyrl' | 'en' | 'hu' | 'fr';
 
 interface LanguageContextValue {
   language: Language

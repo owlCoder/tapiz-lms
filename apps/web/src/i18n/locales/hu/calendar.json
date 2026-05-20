@@ -1,0 +1,22 @@
+{
+  "page": {
+    "title": "Foglalkozásnaptár",
+    "subtitle": "Az összes foglalkozás áttekintése tárgyak szerint",
+    "info": "Az összes foglalkozás áttekintése dátum és tárgy szerint rendezve.",
+    "empty": "Nincs létrehozott foglalkozás"
+  },
+  "shared": {
+    "today": "Ma",
+    "loading": "Betöltés...",
+    "noSessions": "Ebben a hónapban nincs foglalkozás",
+    "session": "foglalkozás",
+    "sessions": "foglalkozás",
+    "present": "Jelen",
+    "absent": "Hiányzó",
+    "noDateSelected": "Nincs kiválasztott dátum",
+    "clickDate": "Kattintson egy foglalkozással rendelkező dátumra",
+    "sessionNumber": "#{{number}}. foglalkozás",
+    "attendanceRecorded": "Jelenlét rögzítve",
+    "noAttendance": "Nincs jelenlét"
+  }
+}

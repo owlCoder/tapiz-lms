@@ -1,0 +1,94 @@
+{
+  "universities": {
+    "title": "Egyetemek",
+    "subtitle": "{{count}} {{label}} · Licenc- és tervkezelés",
+    "toggleOpen": "Új egyetem",
+    "toggleClose": "Bezárás",
+    "info": "Az összes egyetem áttekintése adatokkal, tervvel és licenckezeléssel.",
+    "section": "EGYETEMI LISTA",
+    "columns": {
+      "name": "NÉV",
+      "short": "RÖVIDÍTÉS",
+      "city": "VÁROS",
+      "plan": "TERV",
+      "license": "LICENC",
+      "actions": "MŰVELETEK"
+    },
+    "empty": "Nincs egyetem",
+    "confirm": {
+      "deleteTitle": "\"{{name}}\" törlése?",
+      "deleteDesc": "Ez a művelet visszafordíthatatlan. Az egyetemhez kapcsolódó összes adat elvész.",
+      "delete": "Törlés"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Aktív",
+      "inactive": "Inaktív",
+      "licenseActive": "Aktív",
+      "archived": "Archivált"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Intézmény"
+    },
+    "filters": {
+      "label": "Szűrők:",
+      "allUniversities": "Összes egyetem",
+      "allFaculties": "Összes kar",
+      "majorPlaceholder": "Szak (pl. CS)"
+    },
+    "searchPlaceholder": "Keresés...",
+    "fields": {
+      "name": "Név",
+      "shortName": "Rövid név",
+      "city": "Város (opcionális)",
+      "university": "Egyetem",
+      "faculty": "Kar",
+      "plan": "Terv",
+      "planExpires": "Lejárat (opcionális)",
+      "licenseExpires": "Licenc lejárta (opcionális)",
+      "licenseActive": "Licenc aktív",
+      "email": "E-mail",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
+      "password": "Jelszó"
+    },
+    "placeholders": {
+      "university": "Pl. Újvidéki Egyetem",
+      "universityShort": "Pl. UNS",
+      "city": "Pl. Újvidék",
+      "faculty": "Pl. Műszaki Tudományok Kara",
+      "facultyShort": "Pl. FTN"
+    },
+    "options": {
+      "noLink": "— Nincs link —",
+      "noFaculty": "— Nincs kar —",
+      "selectUniversity": "— Válasszon egyetemet —",
+      "selectFaculty": "— Válasszon kart —"
+    },
+    "actions": {
+      "edit": "Szerkesztés",
+      "license": "Licenc",
+      "delete": "Törlés",
+      "institution": "Intézmény",
+      "faculty": "Kar",
+      "deactivate": "Deaktiválás",
+      "activate": "Aktiválás",
+      "create": "Létrehozás",
+      "change": "Módosítás"
+    },
+    "errors": {
+      "createError": "Hiba a rekord létrehozásakor.",
+      "createErrorCheck": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
+      "deleteDataLost": "Ez a művelet visszafordíthatatlan. A rekordhoz kapcsolódó összes adat elvész.",
+      "enrollmentWarn": "Ez a művelet törli a hallgató korábbi beiratkozási adatait."
+    },
+    "forms": {
+      "newUniversity": "ÚJ EGYETEM",
+      "newFaculty": "ÚJ KAR",
+      "newManager": "ÚJ KARI MENEDZSER"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-export type Lang = 'sr' | 'sr-Cyrl' | 'en'
+export type Lang = 'sr' | 'sr-Cyrl' | 'en' | 'hu' | 'fr';
 
 export type Namespace =
   | 'common'
@@ -78,6 +78,42 @@ const loaders: Record<Lang, NsLoaders> = {
     calendar:      () => import('./locales/en/calendar.json'),
     misc:          () => import('./locales/en/misc.json'),
   },
+  hu: {
+  common:        () => import('./locales/hu/common.json'),
+  landing:       () => import('./locales/hu/landing.json'),
+  auth:          () => import('./locales/hu/auth.json'),
+  dashboard:     () => import('./locales/hu/dashboard.json'),
+  analytics:     () => import('./locales/hu/analytics.json'),
+  attendance:    () => import('./locales/hu/attendance.json'),
+  scoresheet:    () => import('./locales/hu/scoresheet.json'),
+  subjects:      () => import('./locales/hu/subjects.json'),
+  knowledge:     () => import('./locales/hu/knowledge.json'),
+  forms:         () => import('./locales/hu/forms.json'),
+  admin:         () => import('./locales/hu/admin.json'),
+  settings:      () => import('./locales/hu/settings.json'),
+  onboarding:    () => import('./locales/hu/onboarding.json'),
+  notifications: () => import('./locales/hu/notifications.json'),
+  calendar:      () => import('./locales/hu/calendar.json'),
+  misc:          () => import('./locales/hu/misc.json'),
+},
+fr: {
+  common:        () => import('./locales/fr/common.json'),
+  landing:       () => import('./locales/fr/landing.json'),
+  auth:          () => import('./locales/fr/auth.json'),
+  dashboard:     () => import('./locales/fr/dashboard.json'),
+  analytics:     () => import('./locales/fr/analytics.json'),
+  attendance:    () => import('./locales/fr/attendance.json'),
+  scoresheet:    () => import('./locales/fr/scoresheet.json'),
+  subjects:      () => import('./locales/fr/subjects.json'),
+  knowledge:     () => import('./locales/fr/knowledge.json'),
+  forms:         () => import('./locales/fr/forms.json'),
+  admin:         () => import('./locales/fr/admin.json'),
+  settings:      () => import('./locales/fr/settings.json'),
+  onboarding:    () => import('./locales/fr/onboarding.json'),
+  notifications: () => import('./locales/fr/notifications.json'),
+  calendar:      () => import('./locales/fr/calendar.json'),
+  misc:          () => import('./locales/fr/misc.json'),
+},
 }
 
 const initialLang = (localStorage.getItem('ev-lang') as Lang) ?? 'sr'

@@ -1,0 +1,35 @@
+{
+  "page": {
+    "title": "Pontlapok",
+    "subtitle": "Táblázatos vizuális szerkesztő pontok rögzítéséhez és elemzéséhez",
+    "info": "Táblázatos szerkesztő hallgatói pontok tárgyankénti beviteléhez és nyomon követéséhez. Adjon hozzá oszlopokat, vigyen be cellaértékeket és kövesse a változástörténetet verzió szerint.",
+    "empty": "Nincs lap ehhez a tárgyhoz",
+    "createFirst": "Első lap létrehozása",
+    "transferDone": "Átvitel kész"
+  },
+  "history": {
+    "title": "Változástörténet",
+    "subtitle": "Mentett lap-verzió előzmények"
+  },
+  "newSheet": "Új lap",
+  "sheetTab": "Lap",
+  "statsTab": "Statisztikák",
+  "exportExcel": "Exportálás Excelbe",
+  "exportPdf": "Exportálás PDF-be",
+  "transferPoints": "Pontok átvitele",
+  "transferTooltip": "Pontok átvitele egy korábbi lapverzióból az aktuálisba",
+  "historyTooltip": "Az összes korábbi verzió és változás megtekintése",
+  "changeLog": "Változásnapló",
+  "modal": {
+    "title": "Új lap",
+    "subtitle": "Új lap létrehozása oszlopokkal",
+    "nameLabel": "Lap neve",
+    "namePlaceholder": "pl. Félévi dolgozat 1",
+    "yearLabel": "Tanév",
+    "yearPlaceholder": "pl. 2025-2026",
+    "create": "Létrehozás"
+  },
+  "quiz": {
+    "attemptNumber": "#{{number}}"
+  }
+}

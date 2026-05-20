@@ -1,0 +1,30 @@
+{
+  "bell": {
+    "title": "Értesítések",
+    "new": "új",
+    "markAll": "Összes megjelölése",
+    "empty": "Nincs új értesítés"
+  },
+  "modal": {
+    "title": "Értesítés küldése",
+    "noSubjects": "Nincs aktív tárgy.",
+    "subjectLabel": "Tárgy",
+    "recipientLabel": "Címzett",
+    "allStudents": "Összes beiratkozott hallgató",
+    "individual": "Egyéni",
+    "searchStudents": "Hallgatók keresése...",
+    "loadingStudents": "Betöltés...",
+    "noStudents": "Nincs hallgató.",
+    "messageLabel": "Üzenet",
+    "messagePlaceholder": "Értesítés szövege...",
+    "charCount": "{{count}} / 500",
+    "sendError": "Küldési hiba. Kérjük, próbálja újra.",
+    "successTitle": "Értesítés elküldve",
+    "successMessage": "Megkapta: {{count}} {{label}}",
+    "cancel": "Mégse",
+    "send": "Küldés",
+    "close": "Bezárás",
+    "studentLabel_one": "hallgató",
+    "studentLabel_other": "hallgató"
+  }
+}

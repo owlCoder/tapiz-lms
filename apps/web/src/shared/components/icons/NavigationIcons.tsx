@@ -109,3 +109,10 @@ export const GraduationCap = ({ size = 18, className, style }: IconProps) => (
     <path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5" />
   </svg>
 );
+
+export const Globe = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </svg>
+);

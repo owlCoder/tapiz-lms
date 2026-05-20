@@ -1,0 +1,73 @@
+{
+  "step": "Étape {{index}} sur {{total}}",
+  "back": "Retour",
+  "skip": "Passer le guide",
+  "welcome": {
+    "description": "Tapiz est une plateforme de suivi des présences et d'analyse pour les étudiants. Ce guide vous accompagne dans la configuration de base pour votre première matière.",
+    "features": {
+      "subjects": "Matières",
+      "subjectsDesc": "Organiser l'enseignement par matières",
+      "students": "Étudiants",
+      "studentsDesc": "Gérer les étudiants et les inscriptions",
+      "sessions": "Séances et présences",
+      "sessionsDesc": "Suivre les présences par séance",
+      "qr": "Scanner QR",
+      "qrDesc": "Suivi rapide des présences"
+    },
+    "start": "Démarrer le guide Tapiz"
+  },
+  "session": {
+    "infoText": "Nous allons créer la séance n°1 pour la matière {{name}} avec le type \"Travaux pratiques\". Vous pourrez ajouter d'autres séances plus tard dans le menu Séances.",
+    "rowSubject": "Matière",
+    "rowCount": "Nombre de séances",
+    "rowType": "Type de séance",
+    "rowTypeValue": "Travaux pratiques",
+    "create": "Créer la séance",
+    "creating": "Création...",
+    "errorDefault": "Erreur lors de la création de la séance."
+  },
+  "subject": {
+    "alreadyExists": "La matière existe déjà",
+    "alreadyExistsDesc": "{{name}} — vous pouvez continuer avec elle ou en créer une nouvelle.",
+    "nameLabel": "Nom de la matière",
+    "namePlaceholder": "ex. Systèmes de bases de données",
+    "codeLabel": "Code",
+    "codePlaceholder": "ex. DB401",
+    "thresholdLabel": "Max. absences",
+    "create": "Créer la matière",
+    "creating": "Création...",
+    "continueWith": "Continuer avec : {{name}}",
+    "errorRequired": "Saisissez le nom et le code de la matière.",
+    "errorDefault": "Erreur lors de la création de la matière."
+  },
+  "adminGuide": {
+    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "title": "Guide — Panneau d'administration",
+    "intro": "En tant que super administrateur, vous avez un accès complet à tous les modules du système. Voici un bref aperçu des sections principales.",
+    "note": "Remarque",
+    "noteText": "La suppression d'une université ou d'une faculté peut affecter les données des enseignants et des étudiants liés à ces institutions. Vérifiez toujours avant de supprimer.",
+    "close": "Fermer",
+    "sections": {
+      "universities": { "title": "Universités", "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Institution) et gérez les licences." },
+      "faculties": { "title": "Facultés", "desc": "Pour chaque université, vous pouvez créer des facultés et leur attribuer un plan et une licence." },
+      "assistants": { "title": "Enseignants", "desc": "Consultez tous les enseignants inscrits, modifiez leur plan et leur affiliation institutionnelle." },
+      "students": { "title": "Étudiants", "desc": "Activez ou désactivez les étudiants et modifiez leur faculté." },
+      "managers": { "title": "Responsables", "desc": "Créez des comptes de responsables de faculté et affectez-les aux facultés." }
+    }
+  },
+  "fmGuide": {
+    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "title": "Guide — Panneau du responsable de faculté",
+    "intro": "En tant que responsable de faculté, vous gérez le personnel et les étudiants de votre faculté. Voici un aperçu des fonctions principales.",
+    "note": "Remarque",
+    "noteText": "Les actions que vous effectuez s'appliquent exclusivement aux enseignants et aux étudiants de votre faculté. Pour les modifications au niveau institutionnel, contactez le super administrateur.",
+    "close": "Fermer",
+    "sections": {
+      "assistants": { "title": "Enseignants", "desc": "Gérez le personnel enseignant : ajoutez de nouveaux enseignants, modifiez les données et activez/désactivez les comptes." },
+      "students": { "title": "Étudiants", "desc": "Consultez les étudiants de votre faculté, activez-les et désactivez-les selon les besoins." },
+      "departments": { "title": "Départements et chaires", "desc": "Organisez la structure de la faculté — créez des départements et des chaires auxquels les enseignants sont affectés." },
+      "security": { "title": "Sécurité du compte", "desc": "Votre compte requiert une authentification à deux facteurs (TOTP). Conservez vos codes de récupération en lieu sûr." },
+      "settings": { "title": "Paramètres", "desc": "Modifiez vos données personnelles, votre mot de passe ou consultez les sessions actives dans la section Paramètres." }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "universities": {
+    "title": "Universités",
+    "subtitle": "{{count}} {{label}} · Gestion des licences et des plans",
+    "toggleOpen": "Nouvelle université",
+    "toggleClose": "Fermer",
+    "info": "Aperçu de toutes les universités avec données, gestion des plans et des licences.",
+    "section": "LISTE DES UNIVERSITÉS",
+    "columns": {
+      "name": "NOM",
+      "short": "ABRÉV.",
+      "city": "VILLE",
+      "plan": "PLAN",
+      "license": "LICENCE",
+      "actions": "ACTIONS"
+    },
+    "empty": "Aucune université",
+    "confirm": {
+      "deleteTitle": "Supprimer \"{{name}}\" ?",
+      "deleteDesc": "Cette action est irréversible. Toutes les données associées à cette université seront perdues.",
+      "delete": "Supprimer"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif",
+      "licenseActive": "Actif",
+      "archived": "Archivé"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Institution"
+    },
+    "filters": {
+      "label": "Filtres :",
+      "allUniversities": "Toutes les universités",
+      "allFaculties": "Toutes les facultés",
+      "majorPlaceholder": "Filière (ex. CS)"
+    },
+    "searchPlaceholder": "Rechercher...",
+    "fields": {
+      "name": "Nom",
+      "shortName": "Nom abrégé",
+      "city": "Ville (optionnel)",
+      "university": "Université",
+      "faculty": "Faculté",
+      "plan": "Plan",
+      "planExpires": "Expiration (optionnel)",
+      "licenseExpires": "Expiration de la licence (optionnel)",
+      "licenseActive": "Licence active",
+      "email": "E-mail",
+      "firstName": "Prénom",
+      "lastName": "Nom de famille",
+      "password": "Mot de passe"
+    },
+    "placeholders": {
+      "university": "Ex. Université de Novi Sad",
+      "universityShort": "Ex. UNS",
+      "city": "Ex. Novi Sad",
+      "faculty": "Ex. Faculté des Sciences Techniques",
+      "facultyShort": "Ex. FTN"
+    },
+    "options": {
+      "noLink": "— Aucun lien —",
+      "noFaculty": "— Aucune faculté —",
+      "selectUniversity": "— Sélectionner une université —",
+      "selectFaculty": "— Sélectionner une faculté —"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "license": "Licence",
+      "delete": "Supprimer",
+      "institution": "Institution",
+      "faculty": "Faculté",
+      "deactivate": "Désactiver",
+      "activate": "Activer",
+      "create": "Créer",
+      "change": "Modifier"
+    },
+    "errors": {
+      "createError": "Erreur lors de la création de l'enregistrement.",
+      "createErrorCheck": "Erreur lors de la création. Vérifiez les données.",
+      "deleteDataLost": "Cette action est irréversible. Toutes les données associées à cet enregistrement seront perdues.",
+      "enrollmentWarn": "Cette action supprime les données d'inscription précédentes de l'étudiant."
+    },
+    "forms": {
+      "newUniversity": "NOUVELLE UNIVERSITÉ",
+      "newFaculty": "NOUVELLE FACULTÉ",
+      "newManager": "NOUVEAU RESPONSABLE DE FACULTÉ"
+    }
+  }
+}

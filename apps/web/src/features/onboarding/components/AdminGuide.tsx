@@ -49,7 +49,7 @@ export function AdminGuide({ open, onClose }: Props) {
           ))}
 
           <div className="border border-warn/40 bg-warn/5 p-3.5">
-            <div className="font-mono text-[10px] tracking-[.1em] uppercase text-warn mb-1">{t("adminGuide.note")}</div>
+            <div className="font-mono text-[10px] tracking-widest uppercase text-warn mb-1">{t("adminGuide.note")}</div>
             <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
               {t("adminGuide.noteText")}
             </p>

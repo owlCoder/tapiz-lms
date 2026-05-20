@@ -1,0 +1,22 @@
+{
+  "page": {
+    "title": "Calendrier des séances",
+    "subtitle": "Aperçu de toutes les séances par matière",
+    "info": "Aperçu de toutes les séances organisées par date et par matière.",
+    "empty": "Aucune séance créée"
+  },
+  "shared": {
+    "today": "Aujourd'hui",
+    "loading": "Chargement...",
+    "noSessions": "Aucune séance ce mois-ci",
+    "session": "séance",
+    "sessions": "séances",
+    "present": "Présent",
+    "absent": "Absent",
+    "noDateSelected": "Aucune date sélectionnée",
+    "clickDate": "Cliquez sur une date avec des séances",
+    "sessionNumber": "Séance n°{{number}}",
+    "attendanceRecorded": "Présence enregistrée",
+    "noAttendance": "Aucune présence"
+  }
+}

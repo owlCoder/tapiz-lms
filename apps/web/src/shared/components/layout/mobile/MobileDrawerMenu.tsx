@@ -118,13 +118,13 @@ export const MobileDrawerMenu = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-y-auto py-2">
-              <div className="px-4 py-3 flex items-center gap-3 border-b border-border mb-2">
+              <div className="px-4 py-3 flex items-center gap-3 border-b border-border mb-2 relative">
                 <UserInitialsAvatar
                   firstName={user?.firstName}
                   lastName={user?.lastName}
                   size="lg"
                 />
-                <div>
+                <div className="flex-1 min-w-0">
                   <p className="text-base font-semibold text-txt-1">
                     {user?.firstName} {user?.lastName}
                   </p>

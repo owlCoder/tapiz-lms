@@ -1,0 +1,67 @@
+{
+  "nav": {
+    "account": "Compte",
+    "updates": "Mises à jour",
+    "info": "Infos"
+  },
+  "sections": {
+    "account": "Compte",
+    "updates": "Mises à jour",
+    "appInfo": "Informations sur l'application"
+  },
+  "account": {
+    "security": "Sécurité",
+    "changePassword": "Changer le mot de passe",
+    "changePasswordDesc": "Mettez à jour votre mot de passe de connexion. Un mot de passe robuste est recommandé.",
+    "activeSession": "Session active",
+    "activeSessionDesc": "Voir les détails de connexion actuels.",
+    "personalData": "Données personnelles",
+    "editData": "Modifier les données",
+    "editDataDescAssistant": "Modifiez votre prénom, nom ou adresse e-mail.",
+    "editDataDescStudent": "Modifiez votre prénom, nom ou numéro de groupe.",
+    "deactivate": "Désactiver le compte",
+    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées."
+  },
+  "profile": {
+    "title": "Modifier les données du compte",
+    "descAssistant": "Mettez à jour votre prénom, nom ou adresse e-mail.",
+    "descStudent": "Mettez à jour votre prénom, nom ou numéro de groupe.",
+    "firstName": "Prénom",
+    "firstNamePlaceholder": "Saisissez le prénom",
+    "lastName": "Nom de famille",
+    "lastNamePlaceholder": "Saisissez le nom",
+    "email": "E-mail",
+    "emailPlaceholder": "Saisissez l'e-mail",
+    "group": "Groupe (optionnel)",
+    "groupPlaceholder": "ex. 1",
+    "save": "Enregistrer les modifications",
+    "errors": {
+      "nameRequired": "Le prénom et le nom sont obligatoires",
+      "groupRange": "Le numéro de groupe doit être compris entre 1 et 100",
+      "updateError": "Erreur lors de la mise à jour des données"
+    }
+  },
+  "deactivation": {
+    "title": "Désactiver le compte",
+    "description": "Cette action est permanente et irréversible. Saisissez votre mot de passe actuel pour confirmer la désactivation.",
+    "currentPassword": "Mot de passe actuel",
+    "confirm": "Désactiver le compte",
+    "errors": {
+      "passwordRequired": "Saisissez le mot de passe pour confirmer",
+      "deactivateError": "Erreur lors de la désactivation du compte"
+    }
+  },
+  "password": {
+    "title": "Changer le mot de passe",
+    "description": "Saisissez votre mot de passe actuel et choisissez-en un nouveau.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "minChars": "Minimum 6 caractères",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "errors": {
+      "minLength": "Le nouveau mot de passe doit contenir au moins 6 caractères",
+      "noMatch": "Les mots de passe ne correspondent pas",
+      "changeError": "Erreur lors du changement de mot de passe"
+    }
+  }
+}

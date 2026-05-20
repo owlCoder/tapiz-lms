@@ -1,0 +1,73 @@
+{
+  "scan": {
+    "page": {
+      "title": "QR kód beolvasása",
+      "subtitle": "Irányítsa kameráját az oktató képernyőjén lévő QR kódra",
+      "info": "Olvassa be a QR kódot, amelyet az oktató a projektoron vagy a monitoron jelenít meg, a jelenlét rögzítéséhez. Irányítsa kameráját a kódra és várja meg a megerősítést."
+    },
+    "camera": {
+      "inactive": "Kamera nem aktív",
+      "noAccess": "Nem sikerült hozzáférni a kamerához",
+      "starting": "Kamera indítása",
+      "retry": "Újra próbálkozás",
+      "stopping": "Leállítás"
+    }
+  },
+  "status": {
+    "label": "// rendszer állapota",
+    "loading": "Betöltés…",
+    "unavailable": "Állapot nem elérhető",
+    "someDown": "Egy vagy több szolgáltatás nem elérhető.",
+    "allOk": "Minden rendszer működőképes.",
+    "degraded": "Egyes rendszerek leromlott állapotban vannak.",
+    "path": "/status",
+    "noIncidents": "NINCSENEK INCIDENSEK",
+    "activeIncident": "AKTÍV INCIDENS",
+    "updated": "Frissítve: {{time}}",
+    "sections": {
+      "services": "Szolgáltatások",
+      "activeIncidents": "Aktív incidensek",
+      "history": "Incidens előzmények"
+    },
+    "empty": {
+      "noIncidents": "Nincsenek rögzített incidensek.",
+      "noServices": "A szolgáltatásadatok nem elérhetők."
+    },
+    "serviceStatus": {
+      "operational": "Működőképes",
+      "degraded": "Leromlott",
+      "down": "Nem elérhető"
+    },
+    "incidentStatus": {
+      "investigating": "Vizsgálat folyamatban",
+      "identified": "Azonosítva",
+      "monitoring": "Figyelés alatt",
+      "resolved": "Megoldva"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Teljesítette",
+      "Rizik": "Veszélyzónában",
+      "Nedovoljno": "Elégtelen"
+    }
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// változásnapló",
+    "title": "Változásnapló",
+    "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
+    "badges": {
+      "new": "ÚJ",
+      "improved": "FEJLESZTVE",
+      "fix": "JAVÍTÁS"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "BETA",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "A változásnapló nem elérhető.",
+    "back": "Vissza"
+  }
+}

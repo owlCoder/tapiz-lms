@@ -1,0 +1,198 @@
+{
+  "page": {
+    "title": "Jelenlétanalitika",
+    "subtitle": "Részletes jelenlételemzés és hallgatói statisztikák tárgyak szerint",
+    "info": "Jelenlét áttekintése a kiválasztott tárgyhoz.",
+    "empty": "Válasszon tárgyat az analitika megtekintéséhez",
+    "emptyType": "Nincs adat a kiválasztott foglalkozástípushoz."
+  },
+  "tabs": {
+    "overview": "Áttekintés",
+    "ranking": "Rangsor",
+    "table": "Táblázat",
+    "reports": "Jelentések",
+    "compare": "Összehasonlítás",
+    "studentTrend": "Hallgatói trendek"
+  },
+  "kpi": {
+    "enrolledStudents": "Beiratkozott hallgatók",
+    "sessionCount": "Megtartott foglalkozások",
+    "avgAttendance": "Átlagos jelenlét",
+    "total": "összesen",
+    "inNorm": "Normon belül (≤{{threshold}} hiányz.)",
+    "outOf": "{{count}} hallgatóból"
+  },
+  "charts": {
+    "trend": {
+      "title": "Jelenléti trend foglalkozásonként",
+      "subtitle": "Az összes rögzített jelenlét trendje foglalkozásonként",
+      "session": "T{{number}}",
+      "dataset": "Jelen lévő hallgatók",
+      "movingAvg": "Mozgóátlag",
+      "yAxis": "Rögzített jelenlétek száma",
+      "noData": "Nincs elérhető jelenléti adat"
+    },
+    "distribution": {
+      "title": "Hallgatói jelenlét megoszlása",
+      "subtitle": "Hallgatók száma jelenlétarány szerint — norma ≤{{threshold}} hiányzás",
+      "dataset": "Hallgatók",
+      "tooltip": "{{count}} hallgató",
+      "noData": "Nincs elérhető megoszlási adat"
+    },
+    "cumulative": {
+      "title": "Kumulatív jelenléti előrehaladás",
+      "subtitle": "Összes rögzített jelenlét foglalkozásonként",
+      "session": "{{number}}. foglalkozás",
+      "dataset": "Kumulatív jelenlét",
+      "tooltip": "Összes jelenlét: {{count}}",
+      "yAxis": "Rögzített jelenlétek száma",
+      "noData": "Nincs elérhető jelenléti adat"
+    },
+    "absenceSpikes": {
+      "title": "Szokatlan hiányzási trend",
+      "subtitle": "Szokatlanul magas hiányzású foglalkozások (piros oszlopok > 20%)",
+      "session": "{{number}}. foglalkozás",
+      "dataset": "Hiányzási arány (%)",
+      "tooltipNoData": "Nincs adat",
+      "tooltip": "{{pct}}% hiányzó ({{count}} hallgató)",
+      "yAxis": "Hiányzások (%)",
+      "noData": "Nincs elérhető jelenléti adat",
+      "noStudents": "Nincs beiratkozott hallgató"
+    },
+    "trendCompare": {
+      "noData": "Nincs elérhető jelenléti megoszlási adat"
+    },
+    "distCompare": {
+      "noData": "Nincs elérhető jelenléti megoszlási adat",
+      "tooltip": "{{label}}: {{count}} hallgató"
+    }
+  },
+  "table": {
+    "student": "Hallgató",
+    "index": "Azonosító",
+    "attendance": "Jelenlét",
+    "percent": "%",
+    "status": "Státusz",
+    "searchPlaceholder": "Keresés név / azonosító alapján...",
+    "noResults": "Nincs találat a megadott szűrőre.",
+    "showing": "{{shown}} / {{total}} hallgató megjelenítve",
+    "noStudents": "Nincs a szűrőknek megfelelő hallgató"
+  },
+  "dotGrid": {
+    "kicker": "Jelenlét foglalkozásonként",
+    "present": "Jelen",
+    "absent": "Hiányzó",
+    "title": "{{type}} foglalkozás {{number}}: {{status}}"
+  },
+  "atRisk": {
+    "allOk": "Minden hallgató a normán belül van",
+    "allOkSub": "Egyetlen hallgató sem lépte túl a hiányzási küszöböt",
+    "absShort": "jelen.",
+    "remaining": "Még {{count}} megengedett"
+  },
+  "comparePage": {
+    "title": "Tárgyi összehasonlítás",
+    "subtitle": "Jelenléti analitika összehasonlítása két tárgy között",
+    "info": "Hasonlítsa össze a jelenlétet, trendeket és veszélyeztetett hallgatókat két tárgy között. Hasznos az órai részvétel különbségeinek azonosításához.",
+    "selectTitle": "Tárgyak kiválasztása",
+    "selectSubtitle": "Válasszon két tárgyat a részletes összehasonlításhoz",
+    "selectBoth": "Válasszon mindkét tárgyat az összehasonlítás megtekintéséhez",
+    "conclusionTitle": "Összehasonlítás következtetése",
+    "distTitle": "Jelenlét megoszlása",
+    "distSubtitle": "Hallgatók száma jelenlétarány szerint (20%-os csoportokba rendezve)",
+    "trendTitle": "Jelenléti trend",
+    "trendSubtitle": "Jelenlévők aránya foglalkozásonként",
+    "atRiskSubtitle": "Hiányzási küszöböt túllépett hallgatók",
+    "avgBetterA": "{{name}}-nek jobb az átlagos jelenléte ({{a}}% / {{b}}%).",
+    "avgBetterB": "{{name}}-nek jobb az átlagos jelenléte ({{b}}% / {{a}}%).",
+    "avgEqual": "Mindkét tárgynak egyenlő az átlagos jelenléte.",
+    "riskFewerA": "{{name}}-nél kevesebb a veszélyeztetett hallgató ({{a}} / {{b}}).",
+    "riskFewerB": "{{name}}-nél kevesebb a veszélyeztetett hallgató ({{b}} / {{a}}).",
+    "riskEqual": "Mindkét tárgynak ugyanannyi veszélyeztetett hallgatója van."
+  },
+  "reportsPage": {
+    "title": "Időszakos jelentések",
+    "subtitle": "Heti és havi jelenléti áttekintés és veszélyeztetett hallgatók az összes tárgynál",
+    "info": "Heti vagy havi jelentések generálása az összes tárgyhoz — automatikusan kiemeli azokat a tárgyakat, amelyeknél hallgatók közel vannak a hiányzási küszöbhöz vagy meghaladták azt."
+  },
+  "compare": {
+    "subjectA": "A tárgy",
+    "subjectB": "B tárgy",
+    "threshold": "Küszöb: {{count}} hiányzás",
+    "enrolled": "Beiratkozott",
+    "sessions": "Foglalkozások",
+    "avgAttendance": "Átlagos jelenlét",
+    "enrolledStudents": "Beiratkozott hallgatók",
+    "heldSessions": "Megtartott foglalkozások",
+    "atRiskStudents": "Veszélyeztetett hallgatók",
+    "totalPresences": "Összes jelenlét",
+    "avgAbsences": "Átlagos hiányzások",
+    "title": "Közvetlen összehasonlítás",
+    "subtitle": "Fő mutatók egymás melletti áttekintése",
+    "thresholds": "küszöb {{a}} / {{b}}",
+    "more": "Több",
+    "less": "Kevesebb",
+    "equal": "egyenlő",
+    "vs": "VS",
+    "selectSubject": "— Válasszon tárgyat —",
+    "selectSession": "— Válasszon foglalkozást —",
+    "sessionOption": "#{{number}} — {{type}}"
+  },
+  "subjectAttendance": {
+    "noData": "A hallgató nincs beiratkozva vagy nincs adat",
+    "threshold": "Küszöb: {{count}}",
+    "atRisk": "Veszélyzónában: {{absences}} hiányzás (engedélyezett {{threshold}})",
+    "inNorm": "Normán belül: {{absences}} hiányzás",
+    "all": "ÖSSZES",
+    "trendLabel": "Jelenléti trend (4 foglalkozásonkénti csoportok{{type}})",
+    "trendType": " · {{type}}",
+    "trendTooltipType": "Megmutatja a '{{type}}' jelenlétét 4 egymást követő foglalkozásonkénti csoportokban",
+    "trendTooltipAll": "Megmutatja az összes jelenlétet 4 egymást követő foglalkozásonkénti csoportokban (típustól függetlenül)",
+    "present": "Jelen"
+  },
+  "reports": {
+    "generate": "Jelentés generálása",
+    "refresh": "Jelentés frissítése",
+    "loading": "Betöltés...",
+    "hint": "Kattintson a 'Jelentés generálása' gombra az elemzés megtekintéséhez",
+    "hintSub": "Heti — utolsó 7 nap · Havi — utolsó 30 nap",
+    "weekly": "Heti",
+    "monthly": "Havi",
+    "sessionType": "Foglalkozás típusa:",
+    "allTypes": "Összes típus",
+    "collapseAll": "Összes összecsukása",
+    "expandAll": "Összes kinyitása",
+    "atRiskAlert_one": "{{count}} hallgató elérte vagy meghaladta az engedélyezett hiányzási küszöböt!",
+    "atRiskAlert_other": "{{count}} hallgató elérte vagy meghaladta az engedélyezett hiányzási küszöböt!",
+    "atRiskSub": "A veszélyeztetett hallgatókkal rendelkező tárgyak automatikusan megjelennek alább.",
+    "emptyType": "Nincs adat a \"{{type}}\" foglalkozástípushoz.",
+    "emptyPeriod": "Nincs tárgy erre az időszakra.",
+    "countType_one": "{{count}} tárgy a \"{{type}}\" típushoz",
+    "countType_other": "{{count}} tárgy a \"{{type}}\" típushoz"
+  },
+  "reportCard": {
+    "tabOverview": "Áttekintés",
+    "tabAtRisk": "Veszélyeztetett hallgatók",
+    "avg": "átlag",
+    "edge": "határon",
+    "trendTitle": "Válaszok trendje foglalkozásonként",
+    "trendDesc": "Felette = 50% válasz - zöld jelölő, alatta 50% sárga jelölő",
+    "noData": "Nincs adat a kiválasztott tárgyhoz",
+    "lowestSessions": "Legalacsonyabb válaszú foglalkozások",
+    "sessionLabel": "T{{number}}",
+    "sessionCount": "{{count}} / {{total}} ({{pct}}%)",
+    "kpiAvg": "Átlagos jelenlét",
+    "kpiEdge": "Küszöbön",
+    "kpiExceeded": "Küszöböt túllépte",
+    "kpiTotal": "Összes beiratkozott",
+    "atRiskTitle": "Hallgatók a küszöb határán vagy azon túl",
+    "scopedNote": "— szűkítve erre: \"{{type}}\"",
+    "colStudent": "Hallgató",
+    "colAttendance": "Jelenlét",
+    "colStatus": "Státusz",
+    "exceeded": "Túllépte",
+    "remaining": "Még {{count}} megengedett",
+    "allOkType": "Senki nincs a küszöb határán a \"{{type}}\" típushoz.",
+    "allOkAll": "Minden hallgató rendben — senki nincs a küszöb határán."
+  }
+}
