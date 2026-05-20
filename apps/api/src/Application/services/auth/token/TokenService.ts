@@ -1,7 +1,6 @@
 import jwt from "jsonwebtoken";
 import { ITokenService } from "../../../../Domain/services/auth/token/ITokenService";
-
-const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
+import { JWT_SECRET } from "../../../../shared/config";
 
 export class TokenService implements ITokenService {
   generateToken(

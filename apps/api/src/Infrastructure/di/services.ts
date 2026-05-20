@@ -39,7 +39,8 @@ import { PostService }                   from "../../Application/services/post/P
 import { MaterialBaseService }           from "../../Application/services/material/MaterialBaseService";
 import { MaterialAttachmentService }     from "../../Application/services/material/MaterialAttachmentService";
 import { MaterialService }               from "../../Application/services/material/MaterialService";
-import { QuizBaseService }               from "../../Application/services/knowledge/QuizBaseService";
+import { QuizService }                   from "../../Application/services/knowledge/QuizService";
+import { QuestionBankService }           from "../../Application/services/knowledge/QuestionBankService";
 import { PracticalActivityBaseService }  from "../../Application/services/knowledge/PracticalActivityBaseService";
 import { ReportBaseService }             from "../../Application/services/report/ReportBaseService";
 import { ScoresheetVersionBaseService }  from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
@@ -61,7 +62,8 @@ export interface AppServices {
   scoreSheetService:       ScoreSheetService;
   postService:             PostService;
   materialService:         MaterialService;
-  quizService:             QuizBaseService;
+  quizService:             QuizService;
+  bankService:             QuestionBankService;
   practicalService:        PracticalActivityBaseService;
   reportService:           ReportBaseService;
   sheetVersionService:     ScoresheetVersionBaseService;
@@ -137,7 +139,8 @@ export function buildServices(r: AppRepositories): AppServices {
   );
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
-  const quizService      = new QuizBaseService(r.quizRepo, r.quizRepo, r.quizRepo, r.questionBankRepo, r.questionBankRepo, r.questionBankRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const bankService      = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionBankRepo);
+  const quizService      = new QuizService(r.quizRepo, r.quizRepo, r.quizRepo, r.questionBankRepo, r.columnRepo, r.rowRepo, r.cellRepo);
   const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService);
 
   // ── Other ─────────────────────────────────────────────────────────────────────
@@ -151,7 +154,7 @@ export function buildServices(r: AppRepositories): AppServices {
   return {
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
-    postService, materialService, quizService, practicalService,
+    postService, materialService, quizService, bankService, practicalService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
   };
 }

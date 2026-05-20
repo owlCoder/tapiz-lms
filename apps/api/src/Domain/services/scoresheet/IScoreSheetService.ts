@@ -1,9 +1,9 @@
-﻿import { ICellService } from "../scoresheet/ICellService";
-import { IColumnService } from "../scoresheet/IColumnService";
-import { IRowService } from "../scoresheet/IRowService";
-import { ISheetService } from "../scoresheet/ISheetService";
-import { IEnrollmentService } from "../scoresheet/shared/IEnrollmentService";
-import { ITransferService } from "../scoresheet/transfer/ITransferService";
+﻿import { ICellService } from "./ICellService";
+import { IColumnService } from "./IColumnService";
+import { IRowService } from "./IRowService";
+import { ISheetService } from "./ISheetService";
+import { IEnrollmentService } from "./shared/IEnrollmentService";
+import { ITransferService } from "./transfer/ITransferService";
 import { Result } from "../../../shared/result";
 import { StudentSheetView } from "../../dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../dto/scoresheet/SubjectWithSheets";

@@ -6,8 +6,9 @@ import type { PostPage } from "../../../Domain/repositories/post/IPostRepository
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
+import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
 
-export class PostBaseService {
+export class PostBaseService implements IPostBaseService {
   constructor(private readonly postRepo: IPostRepository) {}
 
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {

@@ -1,4 +1,4 @@
-import type { IPostService } from "../../../Domain/services/facades/IPostService";
+import type { IPostService } from "../../../Domain/services/post/IPostService";
 import type { Result } from "../../../shared/result";
 import type { Post } from "../../../Domain/models/Post";
 import type { PostAttachment } from "../../../Domain/models/PostAttachment";
@@ -6,13 +6,13 @@ import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
 import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
-import type { PostBaseService } from "./PostBaseService";
-import type { PostAttachmentService } from "./PostAttachmentService";
+import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
+import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 
 export class PostService implements IPostService {
   constructor(
-    private readonly base: PostBaseService,
-    private readonly attachment: PostAttachmentService,
+    private readonly base: IPostBaseService,
+    private readonly attachment: IPostAttachmentService,
   ) {}
 
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit); }

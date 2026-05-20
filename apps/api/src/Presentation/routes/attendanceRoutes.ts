@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, requireBody, requireIntQuery, parsePageQuery } from "../middleware/params";
-import { IAttendanceService } from "../../Domain/services/facades/IAttendanceService";
+import { IAttendanceService } from "../../Domain/services/attendance/IAttendanceService";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();

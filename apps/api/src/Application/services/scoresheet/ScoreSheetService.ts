@@ -1,4 +1,4 @@
-import type { IScoreSheetService } from "../../../Domain/services/facades/IScoreSheetService";
+import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
 import type { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import type { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
 import type { IRowService } from "../../../Domain/services/scoresheet/IRowService";

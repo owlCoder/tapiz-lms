@@ -1,4 +1,4 @@
-import type { IAuthService, AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/facades/IAuthService";
+import type { IAuthService, AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
 import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
 import type { RegisterStudentDto } from "../../../Domain/dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../../Domain/dto/auth/ChangePasswordDto";

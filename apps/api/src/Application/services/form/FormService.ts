@@ -1,4 +1,4 @@
-import type { IFormService } from "../../../Domain/services/facades/IFormService";
+import type { IFormService } from "../../../Domain/services/form/IFormService";
 import type { IFormBaseService } from "../../../Domain/services/form/IFormBaseService";
 import type { IFormResponseService } from "../../../Domain/services/form/IFormResponseService";
 import type { IFormPublicService } from "../../../Domain/services/form/IFormPublicService";

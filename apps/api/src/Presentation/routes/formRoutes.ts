@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IFormService } from "../../Domain/services/facades/IFormService";
+import type { IFormService } from "../../Domain/services/form/IFormService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";

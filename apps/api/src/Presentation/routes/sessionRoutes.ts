@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intQuery } from "../middleware/params";
-import { ISessionService } from "../../Domain/services/facades/ISessionService";
+import { ISessionBaseService } from "../../Domain/services/session/ISessionBaseService";
 import { SessionType } from "../../Domain/types";
 
 const VALID_SESSION_TYPES: SessionType[] = [
@@ -13,7 +13,7 @@ const VALID_SESSION_TYPES: SessionType[] = [
   "Konsultacije",
 ];
 
-export function createSessionRouter(sessionService: ISessionService): Hono {
+export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   const r = new Hono();
   const svc = sessionService;
 

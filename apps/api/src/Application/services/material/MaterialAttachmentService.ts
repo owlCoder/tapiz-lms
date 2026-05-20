@@ -5,8 +5,9 @@ import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 
-export class MaterialAttachmentService {
+export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
     private readonly materialRepo: IMaterialRepository,
     private readonly attachmentRepo: IMaterialAttachmentRepository,

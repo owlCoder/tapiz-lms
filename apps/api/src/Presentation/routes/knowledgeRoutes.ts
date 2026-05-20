@@ -3,11 +3,13 @@ import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
-import type { IQuizService } from "../../Domain/services/facades/IQuizService";
-import type { IPracticalActivityService } from "../../Domain/services/facades/IPracticalActivityService";
+import type { IQuizService } from "../../Domain/services/knowledge/IQuizService";
+import type { IQuestionBankService } from "../../Domain/services/knowledge/IQuestionBankService";
+import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
+  bankService: IQuestionBankService,
   practicalService: IPracticalActivityService,
 ): Hono {
   const r = new Hono();
@@ -20,7 +22,7 @@ export function createKnowledgeRouter(
   r.get("/banks/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
     const subjectId = intParam(c.req.param("subjectId"));
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
-    const result = await quizService.getBanks(subjectId);
+    const result = await bankService.getBanks(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -29,7 +31,7 @@ export function createKnowledgeRouter(
   r.get("/banks/:bankId", authenticate, authorize("assistant"), async (c) => {
     const bankId = intParam(c.req.param("bankId"));
     if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
-    const result = await quizService.getBankDetail(bankId);
+    const result = await bankService.getBankDetail(bankId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -40,7 +42,7 @@ export function createKnowledgeRouter(
     if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
     const count = parseInt(c.req.query("count") ?? "10", 10);
     if (isNaN(count) || count < 1 || count > 100) return sendError(c, "count mora biti između 1 i 100", 400);
-    const result = await quizService.drawRandomQuestions(bankId, count);
+    const result = await bankService.drawRandomQuestions(bankId, count);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -54,7 +56,7 @@ export function createKnowledgeRouter(
     try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON", 400); }
     if (!body.name?.trim()) return sendError(c, "Naziv banke je obavezan", 400);
 
-    const result = await quizService.createBank(c.get("user").sub, subjectId, { name: body.name });
+    const result = await bankService.createBank(c.get("user").sub, subjectId, { name: body.name });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
@@ -67,7 +69,7 @@ export function createKnowledgeRouter(
     let body: { name?: string };
     try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON", 400); }
 
-    const result = await quizService.updateBank(c.get("user").sub, bankId, body);
+    const result = await bankService.updateBank(c.get("user").sub, bankId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -77,7 +79,7 @@ export function createKnowledgeRouter(
     const bankId = intParam(c.req.param("bankId"));
     if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
 
-    const result = await quizService.deleteBank(c.get("user").sub, bankId);
+    const result = await bankService.deleteBank(c.get("user").sub, bankId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Banka pitanja obrisana" });
   });
@@ -94,7 +96,7 @@ export function createKnowledgeRouter(
     let body: any;
     try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON", 400); }
 
-    const result = await quizService.addQuestion(c.get("user").sub, bankId, body);
+    const result = await bankService.addQuestion(c.get("user").sub, bankId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
@@ -108,7 +110,7 @@ export function createKnowledgeRouter(
     let body: any;
     try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON", 400); }
 
-    const result = await quizService.updateQuestion(c.get("user").sub, bankId, questionId, body);
+    const result = await bankService.updateQuestion(c.get("user").sub, bankId, questionId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -119,7 +121,7 @@ export function createKnowledgeRouter(
     const questionId = intParam(c.req.param("questionId"));
     if (isNaN(bankId) || isNaN(questionId)) return sendError(c, "Neispravan ID", 400);
 
-    const result = await quizService.deleteQuestion(c.get("user").sub, bankId, questionId);
+    const result = await bankService.deleteQuestion(c.get("user").sub, bankId, questionId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Pitanje obrisano" });
   });

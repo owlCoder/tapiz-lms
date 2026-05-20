@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IMaterialService } from "../../Domain/services/facades/IMaterialService";
+import type { IMaterialService } from "../../Domain/services/material/IMaterialService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";

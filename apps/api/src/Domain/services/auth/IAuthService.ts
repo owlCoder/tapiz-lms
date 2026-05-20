@@ -4,7 +4,7 @@ import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../dto/auth/ChangePasswordDto";
 import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
-import type { TotpSetupResult, TwoFactorMethod } from "../auth/twofa/ITwoFactorService";
+import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
 
 export interface AdminProfileDto {
   id: number;

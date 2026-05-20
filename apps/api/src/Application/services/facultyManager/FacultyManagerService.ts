@@ -1,6 +1,5 @@
 import bcrypt from "bcryptjs";
-
-const SALT_ROUNDS = Number(process.env.SALT_ROUNDS ?? 12);
+import { SALT_ROUNDS } from "../../../shared/config";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IScoreSheetService } from "../../Domain/services/facades/IScoreSheetService";
+import type { IScoreSheetService } from "../../Domain/services/scoresheet/IScoreSheetService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, intQuery } from "../middleware/params";

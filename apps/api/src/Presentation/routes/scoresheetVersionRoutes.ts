@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, requireBody, requireIntQuery } from "../middleware/params";
-import { IScoresheetVersionService } from "../../Domain/services/facades/IScoresheetVersionService";
+import { IScoresheetVersionService } from "../../Domain/services/scoresheet/version/IScoresheetVersionService";
 
 export function createSheetVersionRouter(versionService: IScoresheetVersionService): Hono {
   const r = new Hono();

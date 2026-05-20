@@ -1,4 +1,4 @@
-import type { IMaterialService } from "../../../Domain/services/facades/IMaterialService";
+import type { IMaterialService } from "../../../Domain/services/material/IMaterialService";
 import type { Result } from "../../../shared/result";
 import type { Material } from "../../../Domain/models/Material";
 import type { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
@@ -7,13 +7,13 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialPage } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import type { MaterialBaseService } from "./MaterialBaseService";
-import type { MaterialAttachmentService } from "./MaterialAttachmentService";
+import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
+import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 
 export class MaterialService implements IMaterialService {
   constructor(
-    private readonly base: MaterialBaseService,
-    private readonly attachment: MaterialAttachmentService,
+    private readonly base: IMaterialBaseService,
+    private readonly attachment: IMaterialAttachmentService,
   ) {}
 
   getBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> { return this.base.getBySubject(subjectId, page, limit); }

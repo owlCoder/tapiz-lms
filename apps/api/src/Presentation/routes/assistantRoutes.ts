@@ -1,6 +1,6 @@
 // src/Presentation/routes/assistantRoutes.ts
 import { Hono } from "hono";
-import type { IAssistantService } from "../../Domain/services/facades/IAssistantService";
+import type { IAssistantService } from "../../Domain/services/assistant/IAssistantService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 

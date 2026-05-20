@@ -2,9 +2,9 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, parsePageQuery } from "../middleware/params";
-import { IStudentService } from "../../Domain/services/facades/IStudentService";
+import { IStudentBaseService } from "../../Domain/services/student/IStudentBaseService";
 
-export function createStudentRouter(studentService: IStudentService): Hono {
+export function createStudentRouter(studentService: IStudentBaseService): Hono {
   const r = new Hono();
   const svc = studentService;
 

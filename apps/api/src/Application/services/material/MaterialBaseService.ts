@@ -6,8 +6,9 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialPage, IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
+import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
 
-export class MaterialBaseService {
+export class MaterialBaseService implements IMaterialBaseService {
   constructor(private readonly materialRepo: IMaterialRepository) {}
 
   getBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> {

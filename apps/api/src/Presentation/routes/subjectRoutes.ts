@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { intParam, parsePageQuery } from "../middleware/params";
-import { ISubjectService } from "../../Domain/services/facades/ISubjectService";
+import { ISubjectService } from "../../Domain/services/subject/ISubjectService";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
   const r = new Hono();

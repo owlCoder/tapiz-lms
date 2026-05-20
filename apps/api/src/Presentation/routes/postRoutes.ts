@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { IPostService } from "../../Domain/services/facades/IPostService";
+import type { IPostService } from "../../Domain/services/post/IPostService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";

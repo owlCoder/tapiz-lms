@@ -1,4 +1,4 @@
-import type { IAttendanceService } from "../../../Domain/services/facades/IAttendanceService";
+import type { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
 import type { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import type { IAttendanceStatisticsService } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
 import type { Result } from "../../../shared/result";

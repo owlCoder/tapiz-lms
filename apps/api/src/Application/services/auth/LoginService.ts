@@ -16,8 +16,7 @@ import type { IFacultyManagerRepository } from "../../../Domain/repositories/adm
 
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { PlanType } from "../../../Domain/types";
-
-const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
+import { JWT_SECRET } from "../../../shared/config";
 
 // Isti bcrypt delay kada korisnik ne postoji — sprečava timing napad koji otkriva validne emailove
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";

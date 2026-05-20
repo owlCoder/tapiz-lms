@@ -1,13 +1,12 @@
 import { Hono } from "hono";
-import type { IAuthService } from "../../Domain/services/facades/IAuthService";
+import type { IAuthService } from "../../Domain/services/auth/IAuthService";
 import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "../../shared/config";
 type AnyPayload = any;
-
-const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
 
 export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();

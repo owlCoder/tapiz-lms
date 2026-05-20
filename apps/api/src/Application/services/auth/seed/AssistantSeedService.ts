@@ -3,8 +3,7 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantSeedService } from "../../../../Domain/services/auth/seed/IAssistantSeedService";
-
-const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS ?? "10");
+import { SALT_ROUNDS } from "../../../../shared/config";
 
 export class AssistantSeedService implements IAssistantSeedService {
   constructor(private readonly assistantRepo: IAssistantRepository) {}

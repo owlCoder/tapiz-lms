@@ -1,4 +1,4 @@
-import type { ISubjectService } from "../../../Domain/services/facades/ISubjectService";
+import type { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
 import type { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import type { ISubjectAssistantService } from "../../../Domain/services/subject/ISubjectAssistantService";
 import type { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";

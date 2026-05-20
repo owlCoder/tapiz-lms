@@ -5,8 +5,9 @@ import { PostAttachment } from "../../../Domain/models/PostAttachment";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
 import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 
-export class PostAttachmentService {
+export class PostAttachmentService implements IPostAttachmentService {
   constructor(
     private readonly postRepo: IPostRepository,
     private readonly attachmentRepo: IPostAttachmentRepository,

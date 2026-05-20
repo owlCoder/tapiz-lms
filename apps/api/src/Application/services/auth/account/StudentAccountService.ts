@@ -8,8 +8,8 @@ import { IStudentBaseRepository } from "../../../../Domain/repositories/student/
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
 
-const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
 const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
 
 export class StudentAccountService implements IStudentAccountService {
@@ -121,7 +121,7 @@ export class StudentAccountService implements IStudentAccountService {
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
-    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
     await this.emailService.sendPasswordResetLink(email, resetLink);
     return Ok(undefined);
   }

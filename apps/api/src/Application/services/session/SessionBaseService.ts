@@ -23,7 +23,7 @@ import { db } from "../../../Infrastructure/db/index";
 import { attendances } from "../../../Infrastructure/db/schema";
 import { eq, count } from "drizzle-orm";
 
-const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
+import { QR_EXPIRY_SEC } from "../../../shared/config";
 const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Laboratorijske vežbe", "Konsultacije"];
 const qrImageKey = (sessionId: number) => `session:qr:${sessionId}`;
 
@@ -61,7 +61,7 @@ export class SessionBaseService implements ISessionBaseService {
     if (!deactivateResult.ok) return deactivateResult;
 
     const token = crypto.randomUUID();
-    const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
+    const expiresAt = new Date(Date.now() + QR_EXPIRY_SEC * 1000);
 
     const refetchResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (!refetchResult.ok) return refetchResult;

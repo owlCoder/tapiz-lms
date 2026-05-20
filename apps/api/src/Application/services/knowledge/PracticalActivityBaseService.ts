@@ -15,7 +15,7 @@ import type {
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
-import type { IPracticalActivityService } from "../../../Domain/services/facades/IPracticalActivityService";
+import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(

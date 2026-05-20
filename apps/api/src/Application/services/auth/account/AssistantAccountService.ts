@@ -7,8 +7,7 @@ import { IAssistantRepository } from "../../../../Domain/repositories/assistant/
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-
-const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
+import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
 
 export class AssistantAccountService implements IAssistantAccountService {
   constructor(
@@ -72,7 +71,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
-    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
     await this.emailService.sendPasswordResetLink(email, resetLink);
     return Ok(undefined);
   }

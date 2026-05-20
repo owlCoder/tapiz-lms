@@ -7,9 +7,8 @@ import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/I
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
-import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/facades/IAuthService";
-
-const JWT_SECRET = process.env.JWT_SECRET ?? "secret";
+import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
+import { JWT_SECRET } from "../../../shared/config";
 
 export interface IAdminAuthService {
   getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>>;
