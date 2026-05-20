@@ -43,19 +43,42 @@
       "title": "Sessions",
       "subtitle": "{{filtered}} / {{total}} sessions",
       "subtitleAll": "{{total}} sessions",
-      "info": "List of all sessions for the selected subject.",
+      "info": "List of all sessions for the selected subject with attendance view, manual entry, delete and PDF export.",
       "searchPlaceholder": "Search sessions...",
       "emptySearch": "No sessions for \"{{search}}\".",
       "emptyType": "No sessions of type \"{{type}}\".",
-      "empty": "No sessions created for this subject."
+      "empty": "No sessions created for this subject.",
+      "selectSubject": "Select a subject",
+      "exportPdf": "Export to PDF",
+      "refresh": "Refresh list",
+      "deleteConfirmLabel": "Delete"
     },
     "toasts": {
       "deleted": "Session successfully deleted",
-      "deleteError": "Error deleting session"
+      "deleteError": "Error deleting session",
+      "pdfError": "Error generating PDF"
     },
     "confirm": {
       "deleteTitle": "Delete session",
-      "deleteDesc": "This action will permanently delete the session and all recorded attendances for it."
+      "deleteDesc": "This action will permanently delete the session and all recorded attendances for it. This cannot be undone."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Create QR code",
+      "subtitle": "QR code valid for {{minutes}} minutes · Token rotates periodically",
+      "info": "Generate a QR code for a specific session — students scan it with their camera to record attendance. The token rotates automatically for security.",
+      "subjectLabel": "Subject",
+      "typeLabel": "Session type",
+      "numberLabel": "Session number",
+      "numberPlaceholder": "e.g. 1, 2, 3...",
+      "creating": "Creating...",
+      "createBtn": "Create QR code",
+      "errInvalidNumber": "Enter a valid session number",
+      "errGenerate": "Error creating QR code",
+      "activeQRs": "Active QR codes ({{count}})",
+      "noActiveQRs": "No active QR codes",
+      "noActiveQRsHint": "Create a new code"
     }
   }
 }

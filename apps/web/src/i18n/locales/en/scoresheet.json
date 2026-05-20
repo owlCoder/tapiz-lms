@@ -1,4 +1,16 @@
 {
+  "page": {
+    "title": "Score sheets",
+    "subtitle": "Tabular visual editor for recording and analyzing scores",
+    "info": "Tabular editor for entering and tracking student scores by subject. Add columns, enter cell values and track change history by version.",
+    "empty": "No sheets for this subject",
+    "createFirst": "Create first sheet",
+    "transferDone": "Transfer complete"
+  },
+  "history": {
+    "title": "Change history",
+    "subtitle": "Saved sheet version history"
+  },
   "newSheet": "New sheet",
   "sheetTab": "Sheet",
   "statsTab": "Statistics",

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
@@ -13,14 +14,14 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "oral";
 
-const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
-  { id: "banks",    label: "Banka pitanja",    icon: <Icon.Book size={14} /> },
-  { id: "quizzes",  label: "Kvizovi",           icon: <Icon.CheckSquare size={14} /> },
-  { id: "practical",label: "Praktična provera", icon: <Icon.FileUpload size={14} /> },
-  { id: "oral",     label: "Usmeni ispit",       icon: <Icon.GraduationCap size={14} /> },
-];
-
 export default function KnowledgePage() {
+  const { t } = useTranslation("knowledge");
+  const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
+    { id: "banks",    label: t("tabs.banks"),    icon: <Icon.Book size={14} /> },
+    { id: "quizzes",  label: t("tabs.quizzes"),  icon: <Icon.CheckSquare size={14} /> },
+    { id: "practical",label: t("tabs.practical"), icon: <Icon.FileUpload size={14} /> },
+    { id: "oral",     label: t("tabs.oral"),      icon: <Icon.GraduationCap size={14} /> },
+  ];
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const subjects = rawSubjects
     .filter(s => s.isActive !== false)
@@ -41,13 +42,13 @@ export default function KnowledgePage() {
         ) : (
           <div className="flex flex-col gap-3">
             <PageHeader
-              title="Provera znanja"
-              subtitle="Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata"
+              title={t("page.title")}
+              subtitle={t("page.subtitle")}
               icon={<Icon.CheckSquare size={20} />}
             />
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Icon.Info size={14} className="shrink-0 mt-0.5" />
-              <p>Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Za usmene odbrane koristite tab <strong>Usmeni ispit</strong> za nasumično izvlačenje pitanja.</p>
+              <p>{t("page.info")}</p>
             </div>
           </div>
         )}
@@ -60,7 +61,7 @@ export default function KnowledgePage() {
         ) : subjects.length === 0 ? (
           <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
             <Icon.Book size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nemate aktivnih predmeta.</p>
+            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("page.noSubjects")}</p>
           </div>
         ) : (
           <>

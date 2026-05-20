@@ -40,22 +40,45 @@
   },
   "sessions": {
     "page": {
-      "title": "Termini",
-      "subtitle": "{{filtered}} / {{total}} termina",
-      "subtitleAll": "{{total}} termina",
-      "info": "Lista svih termina za izabrani predmet.",
-      "searchPlaceholder": "Pretražite termin...",
-      "emptySearch": "Nema termina za \"{{search}}\".",
-      "emptyType": "Nema termina tipa \"{{type}}\".",
-      "empty": "Nema kreiranih termina za ovaj predmet."
+      "title": "Термини",
+      "subtitle": "{{filtered}} / {{total}} термина",
+      "subtitleAll": "{{total}} термина",
+      "info": "Списак свих термина за изабрани предмет са прегледом присутних студената, ручним уносом, брисањем и PDF извозом.",
+      "searchPlaceholder": "Претражите термин...",
+      "emptySearch": "Нема термина за \"{{search}}\".",
+      "emptyType": "Нема термина типа \"{{type}}\".",
+      "empty": "Нема креираних термина за овај предмет.",
+      "selectSubject": "Одаберите предмет",
+      "exportPdf": "Извоз у PDF",
+      "refresh": "Освежавање листе",
+      "deleteConfirmLabel": "Брисање"
     },
     "toasts": {
-      "deleted": "Termin je uspešno obrisan",
-      "deleteError": "Greška pri brisanju termina"
+      "deleted": "Термин је успешно обрисан",
+      "deleteError": "Грешка при брисању термина",
+      "pdfError": "Грешка при генерисању PDF-а"
     },
     "confirm": {
-      "deleteTitle": "Brisanje termina",
-      "deleteDesc": "Ova akcija će trajno obrisati termin i sva evidentirana prisustva za njega."
+      "deleteTitle": "Брисање термина",
+      "deleteDesc": "Ова акција ће трајно обрисати термин и сва евидентирана присустава за њега. Радња се не може поништити."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Креирање QR кода",
+      "subtitle": "QR код важи {{minutes}} минута · Токен се периодично мења",
+      "info": "Генеришите QR код за одређени термин — студенти га скенирају камером да евидентирају присуство. Токен се аутоматски мења ради безбедности.",
+      "subjectLabel": "Предмет",
+      "typeLabel": "Тип термина",
+      "numberLabel": "Број термина",
+      "numberPlaceholder": "нпр. 1, 2, 3...",
+      "creating": "Креирање...",
+      "createBtn": "Креирање QR кода",
+      "errInvalidNumber": "Унесите валидан број термина",
+      "errGenerate": "Грешка при креирању QR кода",
+      "activeQRs": "Активни QR кодови ({{count}})",
+      "noActiveQRs": "Нема активних QR кодова",
+      "noActiveQRsHint": "Потребно је креирати нови код"
     }
   }
 }

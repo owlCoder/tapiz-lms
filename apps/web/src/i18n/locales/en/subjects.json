@@ -230,6 +230,55 @@
     "toastRemoveError": "Error removing assistant",
     "toastRemoved": "Assistant removed"
   },
+  "materialsPage": {
+    "title": "Materials",
+    "subtitle": "Teaching materials and files organized by subject",
+    "info": "Add teaching materials, presentations and files for the subject. Students can download materials for subjects they're enrolled in.",
+    "noSubjects": "You have no active subjects."
+  },
+  "postsPage": {
+    "title": "Posts",
+    "subtitle": "Announcements and information for students by subject",
+    "info": "Create posts and announcements for students enrolled in the subject. Posts can contain text and files stored in cloud storage.",
+    "noSubjects": "You have no active subjects."
+  },
+  "studentsPage": {
+    "title": "Registered students",
+    "subtitleSearch": "{{count}} results for \"{{search}}\"",
+    "subtitleAll": "{{count}} students total",
+    "info": "Overview of all registered students with search, data editing, adding new students and password reset.",
+    "newStudent": "New student",
+    "refresh": "Refresh list",
+    "searchPlaceholder": "Search students...",
+    "empty": "No students matching the search.",
+    "resetTitle": "Reset password",
+    "resetDesc": "Password for student {{name}} will be reset to the default value.",
+    "resetConfirm": "Confirm",
+    "toastUpdated": "Student data successfully updated",
+    "toastUpdateError": "Error updating student",
+    "toastAdded": "Student successfully added",
+    "toastAddError": "Error adding student",
+    "toastResetError": "Error resetting password"
+  },
+  "trendPage": {
+    "title": "Student detail view",
+    "subtitle": "Attendance by sessions, weeks and subject progress",
+    "info": "Detailed attendance and progress view per student — weekly activity, scores by subject and attendance history. Select a student on the left.",
+    "panelTitle": "Students",
+    "panelSubtitle": "Select a student to view activity",
+    "filterHint": "Filter by major, enrollment year, subject or search",
+    "searchPlaceholder": "E.g: PR 5 or PR 5/2025",
+    "clearSearch": "Clear search",
+    "allMajors": "All majors",
+    "allYears": "All years",
+    "allSubjects": "All subjects",
+    "loadingSubject": "Loading subject data...",
+    "subjectsCount": "{{count}} subjects in system",
+    "selectStudent": "Select a student from the list",
+    "selectStudentHint": "You will see a detailed attendance overview by subject",
+    "loadingSubjects": "Loading subjects...",
+    "noSubjects": "You have no subjects"
+  },
   "enrollment": {
     "enrolledTitle": "Enrolled",
     "availableTitle": "Available",

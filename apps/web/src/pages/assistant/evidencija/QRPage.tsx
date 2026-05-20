@@ -1,5 +1,6 @@
 // Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance/hooks/useSessionQueries";
 import { qk } from "../../../shared/queryKeys";
@@ -15,6 +16,7 @@ import { RollingQRCard } from "../../../features/attendance/components/qr/Rollin
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 
 export default function QRPage() {
+  const { t } = useTranslation("attendance");
   const qc = useQueryClient();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
@@ -32,7 +34,7 @@ export default function QRPage() {
   const handleGenerate = async () => {
     if (!subjectId || !sessionNumber) return;
     const num = parseInt(sessionNumber);
-    if (isNaN(num) || num < 1) { setError("Unesite validan broj termina"); return; }
+    if (isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
     setLoading(true); setError(null);
     try {
       const res = await sessionService.generate(subjectId, num, sessionType);
@@ -44,7 +46,7 @@ export default function QRPage() {
       qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      setError(err.response?.data?.message ?? "Greška pri kreiranju QR koda");
+      setError(err.response?.data?.message ?? t("qr.page.errGenerate"));
     } finally { setLoading(false); }
   };
 
@@ -75,26 +77,23 @@ export default function QRPage() {
       <div className="mx-auto space-y-5">
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
-          title="Kreiranje QR koda"
-          subtitle={`QR kod važi ${parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60} minuta · Token se periodicno menja`}
+          title={t("qr.page.title")}
+          subtitle={t("qr.page.subtitle", { minutes: parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60 })}
         />
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Generišite QR kod za odredeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se
-            automatski menja radi bezbednosti i važi ograniceno vreme.
-          </p>
+          <p>{t("qr.page.info")}</p>
         </div>
 
         <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div>
-              <p className="text-sm mb-1">Predmet</p>
+              <p className="text-sm mb-1">{t("qr.page.subjectLabel")}</p>
               <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="w-full" />
             </div>
             <div>
-              <p className="text-sm mb-1">Tip termina</p>
+              <p className="text-sm mb-1">{t("qr.page.typeLabel")}</p>
               <select
                 className="input-field w-full"
                 value={sessionType}
@@ -106,9 +105,9 @@ export default function QRPage() {
               </select>
             </div>
             <div>
-              <p className="text-sm mb-1">Broj termina</p>
+              <p className="text-sm mb-1">{t("qr.page.numberLabel")}</p>
               <input
-                type="number" min="1" className="input-field w-full" placeholder="npr. 1, 2, 3..."
+                type="number" min="1" className="input-field w-full" placeholder={t("qr.page.numberPlaceholder")}
                 value={sessionNumber}
                 onChange={(e) => setSessionNumber(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
@@ -116,7 +115,7 @@ export default function QRPage() {
             </div>
             <div>
               <Button variant="primary" fullWidth onClick={handleGenerate} disabled={!subjectId} loading={loading} icon={<QrCode size={15} />} size="lg">
-                {loading ? "Kreiranje..." : "Kreiranje QR koda"}
+                {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
               </Button>
             </div>
           </div>
@@ -145,7 +144,7 @@ export default function QRPage() {
         {!loadingActive && sortedActiveQRs.length > 0 && (
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-wider px-1">
-              Aktivni QR kodovi ({sortedActiveQRs.length})
+              {t("qr.page.activeQRs", { count: sortedActiveQRs.length })}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {sortedActiveQRs.map((q) => (
@@ -165,8 +164,8 @@ export default function QRPage() {
         {subjectId && !loadingActive && sortedActiveQRs.length === 0 && (
           <div className="card text-center py-8">
             <QrCode size={40} className="mx-auto mb-3 text-primary-700 opacity-70" />
-            <p className="text-sm">Nema aktivnih QR kodova</p>
-            <p className="text-xs mt-1">Potrebno je kreirati novi kod</p>
+            <p className="text-sm">{t("qr.page.noActiveQRs")}</p>
+            <p className="text-xs mt-1">{t("qr.page.noActiveQRsHint")}</p>
           </div>
         )}
       </div>

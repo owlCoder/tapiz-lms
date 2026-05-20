@@ -1,4 +1,16 @@
 {
+  "page": {
+    "title": "Provera znanja",
+    "subtitle": "Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata",
+    "info": "Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Za usmene odbrane koristite tab Usmeni ispit za nasumično izvlačenje pitanja.",
+    "noSubjects": "Nemate aktivnih predmeta."
+  },
+  "tabs": {
+    "banks": "Banka pitanja",
+    "quizzes": "Kvizovi",
+    "practical": "Praktična provera",
+    "oral": "Usmeni ispit"
+  },
   "banks": {
     "allBanks": "Sve banke",
     "title": "Banke pitanja ({{count}})",

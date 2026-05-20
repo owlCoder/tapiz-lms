@@ -43,19 +43,42 @@
       "title": "Termini",
       "subtitle": "{{filtered}} / {{total}} termina",
       "subtitleAll": "{{total}} termina",
-      "info": "Lista svih termina za izabrani predmet.",
+      "info": "Lista svih termina za izabrani predmet sa pregledom prisutnih studenata, ručnim unosom, brisanjem i PDF izvozom.",
       "searchPlaceholder": "Pretražite termin...",
       "emptySearch": "Nema termina za \"{{search}}\".",
       "emptyType": "Nema termina tipa \"{{type}}\".",
-      "empty": "Nema kreiranih termina za ovaj predmet."
+      "empty": "Nema kreiranih termina za ovaj predmet.",
+      "selectSubject": "Odaberite predmet",
+      "exportPdf": "Izvoz u PDF",
+      "refresh": "Osvežavanje liste",
+      "deleteConfirmLabel": "Brisanje"
     },
     "toasts": {
       "deleted": "Termin je uspešno obrisan",
-      "deleteError": "Greška pri brisanju termina"
+      "deleteError": "Greška pri brisanju termina",
+      "pdfError": "Greška pri generisanju PDF-a"
     },
     "confirm": {
       "deleteTitle": "Brisanje termina",
-      "deleteDesc": "Ova akcija će trajno obrisati termin i sva evidentirana prisustva za njega."
+      "deleteDesc": "Ova akcija će trajno obrisati termin i sva evidentirana prisustva za njega. Radnja se ne može poništiti."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Kreiranje QR koda",
+      "subtitle": "QR kod važi {{minutes}} minuta · Token se periodicno menja",
+      "info": "Generišite QR kod za odredeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
+      "subjectLabel": "Predmet",
+      "typeLabel": "Tip termina",
+      "numberLabel": "Broj termina",
+      "numberPlaceholder": "npr. 1, 2, 3...",
+      "creating": "Kreiranje...",
+      "createBtn": "Kreiranje QR koda",
+      "errInvalidNumber": "Unesite validan broj termina",
+      "errGenerate": "Greška pri kreiranju QR koda",
+      "activeQRs": "Aktivni QR kodovi ({{count}})",
+      "noActiveQRs": "Nema aktivnih QR kodova",
+      "noActiveQRsHint": "Potrebno je kreirati novi kod"
     }
   }
 }

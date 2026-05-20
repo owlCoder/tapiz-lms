@@ -221,6 +221,55 @@
     "toastRemoveError": "Greška pri uklanjanju",
     "toastRemoved": "Asistent uklonjen"
   },
+  "materialsPage": {
+    "title": "Materijali",
+    "subtitle": "Nastavni materijali i fajlovi organizovani po predmetima",
+    "info": "Dodajte nastavne materijale, prezentacije i fajlove vezane za predmet. Studenti mogu preuzimati materijale u okviru predmeta na koji su upisani.",
+    "noSubjects": "Nemate aktivnih predmeta."
+  },
+  "postsPage": {
+    "title": "Objave",
+    "subtitle": "Obaveštenja i informacije za studente po predmetima",
+    "info": "Kreirajte objave i obaveštenja za studente upisane na predmet. Objave mogu sadržati tekst i fajlove koji se čuvaju u cloud skladištu.",
+    "noSubjects": "Nemate aktivnih predmeta."
+  },
+  "studentsPage": {
+    "title": "Registrovani studenti",
+    "subtitleSearch": "{{count}} rezultata za upit \"{{search}}\"",
+    "subtitleAll": "{{count}} studenata ukupno",
+    "info": "Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka, dodavanja novih studenata i resetovanja lozinke.",
+    "newStudent": "Novi student",
+    "refresh": "Osvežavanje liste",
+    "searchPlaceholder": "Pretražite studente...",
+    "empty": "Nema studenata koji odgovaraju pretrazi.",
+    "resetTitle": "Resetovanje lozinke",
+    "resetDesc": "Lozinka studenta {{name}} biće resetovana na podrazumevanu vrednost.",
+    "resetConfirm": "Potvrdi",
+    "toastUpdated": "Podaci studenta su uspešno ažurirani",
+    "toastUpdateError": "Greška pri ažuriranju",
+    "toastAdded": "Student je uspešno dodat",
+    "toastAddError": "Greška pri dodavanju studenta",
+    "toastResetError": "Greška pri resetovanju"
+  },
+  "trendPage": {
+    "title": "Pregled detalja o studentu",
+    "subtitle": "Prisustvo po terminima, sedmicama i napredak po predmetima",
+    "info": "Detaljan pregled prisustva i napretka po studentu — sedmična aktivnost, poeni po predmetima i istorija pohađanja tokom semestra. Odaberite studenta na levoj strani.",
+    "panelTitle": "Studenti",
+    "panelSubtitle": "Odaberite studenta za prikaz aktivnosti",
+    "filterHint": "Filtrirajte po smeru, godini upisa, predmetu ili pretražite",
+    "searchPlaceholder": "Npr: PR 5  ili  PR 5/2025",
+    "clearSearch": "Obriši pretragu",
+    "allMajors": "Svi smerovi",
+    "allYears": "Sve godine",
+    "allSubjects": "Svi predmeti",
+    "loadingSubject": "Učitavanje podataka o predmetu...",
+    "subjectsCount": "{{count}} predmeta u sistemu",
+    "selectStudent": "Odaberite studenta sa liste",
+    "selectStudentHint": "Videcete detaljan pregled prisustva po predmetima",
+    "loadingSubjects": "Učitavanje predmeta...",
+    "noSubjects": "Nemate nijedan predmet"
+  },
   "enrollment": {
     "enrolledTitle": "Upisani",
     "availableTitle": "Dostupni",

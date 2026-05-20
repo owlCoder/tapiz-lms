@@ -1,5 +1,6 @@
 // Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAttendances } from "../../../features/attendance/hooks/useAttendanceQueries";
 import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
@@ -28,6 +29,7 @@ const ATTENDANCE_PER_PAGE = 10;
 
 export default function AttendancesPage() {
   "use no memo";
+  const { t } = useTranslation("attendance");
   const qc = useQueryClient();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -71,10 +73,10 @@ export default function AttendancesPage() {
 
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
-      showToast("Prisustvo dodato", true);
+      showToast(t("toasts.added"), true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Greška pri dodavanju", false);
+      showToast(ax.response?.data?.message ?? t("toasts.addError"), false);
     }
   };
 
@@ -89,7 +91,7 @@ export default function AttendancesPage() {
       showToast(res.data.message, true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? "Greška pri grupnom dodavanju", false);
+      showToast(ax.response?.data?.message ?? t("toasts.bulkAddError"), false);
     }
   };
 
@@ -101,8 +103,8 @@ export default function AttendancesPage() {
       );
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
-      showToast("Prisustvo obrisano", true);
-    } catch { showToast("Greška pri brisanju", false); }
+      showToast(t("toasts.deleted"), true);
+    } catch { showToast(t("toasts.deleteError"), false); }
   };
 
   const handleDelete = async () => {
@@ -120,7 +122,7 @@ export default function AttendancesPage() {
     if (!selectedSubject) return;
     setExporting(true);
     try { await exportAttendances(filtered, selectedSubject); }
-    catch { showToast("Greška pri generisanju PDF-a", false); }
+    catch { showToast(t("toasts.pdfError"), false); }
     finally { setExporting(false); }
   };
 
@@ -170,9 +172,9 @@ export default function AttendancesPage() {
     <Layout wide>
       {confirmDelete && (
         <ConfirmDialog
-          title="Brisanje prisustva"
-          description={<>Prisustvo studenta <span className="font-medium text-gray-800">{confirmDelete.student.firstName} {confirmDelete.student.lastName}</span> za <span className="font-medium text-gray-800">Termin #{confirmDelete.session.sessionNumber}</span> bice trajno obrisano.</>}
-          confirmLabel="Brisanje" loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
+          title={t("confirm.deleteTitle")}
+          description={t("confirm.deleteDesc", { name: `${confirmDelete.student.firstName} ${confirmDelete.student.lastName}`, number: confirmDelete.session.sessionNumber })}
+          confirmLabel={t("confirm.deleteTitle")} loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
           danger
           icon={<Trash size={22} className="text-red-500" />}
         />
@@ -180,7 +182,7 @@ export default function AttendancesPage() {
       {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title="Prisustva" subtitle={isLoading ? "" : `${filtered.length} evidentiranih prisustva`}
+        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: filtered.length })}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               <SubjectSelector
@@ -196,10 +198,7 @@ export default function AttendancesPage() {
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Sva evidentirana prisustva za izabrani predmet, bez obzira na to da li su unesena putem QR koda ili ručno.
-            Možete dodavati i brisati zapise, kao i izvoziti tabelu u PDF.
-          </p>
+          <p>{t("page.info")}</p>
         </div>
 
         {subjectId && isLoading && (
@@ -249,7 +248,7 @@ export default function AttendancesPage() {
                   icon={<Pdf size={16} />}
                   className="w-full md:w-auto"
                 >
-                  {exporting ? "Generisanje..." : "Izvoz prisustva u PDF"}
+                  {t("exportPdf")}
                 </Button>
               </div>
             )}
@@ -259,9 +258,9 @@ export default function AttendancesPage() {
         {isLoading ? (
           <SkeletonTable rows={8} cols={5} />
         ) : !subjectId ? (
-          <EmptyState message="Odaberite predmet" />
+          <EmptyState message={t("page.selectSubject")} />
         ) : filtered.length === 0 ? (
-          <EmptyState message="Nema evidentiranih prisustva." />
+          <EmptyState message={t("page.empty")} />
         ) : (
           <div key={attendancePage} className="animate-fade-in-up">
             <AttendanceTable

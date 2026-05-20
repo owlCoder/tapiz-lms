@@ -1,4 +1,16 @@
 {
+  "page": {
+    "title": "Tabele poena",
+    "subtitle": "Tabelarni vizuelni editor za evidenciju i analizu poena",
+    "info": "Tabelarni editor za unos i pracenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u celije i pratite istoriju izmena po verzijama.",
+    "empty": "Nema tabela za ovaj predmet",
+    "createFirst": "Kreirajte prvu tabelu",
+    "transferDone": "Prenos završen"
+  },
+  "history": {
+    "title": "Istorija izmena",
+    "subtitle": "Sačuvane istorije verzija tabele"
+  },
   "newSheet": "Nova tabela",
   "sheetTab": "Tabela",
   "statsTab": "Statistika",

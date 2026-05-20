@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { useStudents, useUpdateStudent, useResetStudentPassword, useCreateStudent } from "../../../features/students/hooks/useStudentQueries";
@@ -22,6 +23,7 @@ import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkele
 const LIMIT = 12;
 
 export default function StudentsPage() {
+  const { t } = useTranslation("subjects");
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -68,7 +70,7 @@ export default function StudentsPage() {
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greška pri resetovanju", false);
+        showToast(axiosErr.response?.data?.message ?? t("studentsPage.toastResetError"), false);
         setConfirmStudent(null);
       },
     });
@@ -80,12 +82,12 @@ export default function StudentsPage() {
       { id: editStudent.id, data },
       {
         onSuccess: () => {
-          showToast("Podaci studenta su uspešno ažurirani", true);
+          showToast(t("studentsPage.toastUpdated"), true);
           setEditStudent(null);
         },
         onError: (err: unknown) => {
           const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-          showToast(axiosErr.response?.data?.message ?? "Greška pri ažuriranju", false);
+          showToast(axiosErr.response?.data?.message ?? t("studentsPage.toastUpdateError"), false);
         },
       },
     );
@@ -102,12 +104,12 @@ export default function StudentsPage() {
   }) => {
     createStudent.mutate(data, {
       onSuccess: () => {
-        showToast("Student je uspešno dodat", true);
+        showToast(t("studentsPage.toastAdded"), true);
         setAddStudentOpen(false);
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
-        showToast(axiosErr.response?.data?.message ?? "Greška pri dodavanju studenta", false);
+        showToast(axiosErr.response?.data?.message ?? t("studentsPage.toastAddError"), false);
       },
     });
   };
@@ -122,21 +124,9 @@ export default function StudentsPage() {
     <Layout wide>
       {confirmStudent && (
         <ConfirmDialog
-          title="Resetovanje lozinke"
-          description={
-            <>
-              Lozinka studenta{" "}
-              <span className="font-medium text-gray-800">
-                {confirmStudent.firstName} {confirmStudent.lastName}
-              </span>{" "}
-              bice resetovana na{" "}
-              <span className="font-mono font-medium text-gray-800">
-                {import.meta.env.VITE_DEFAULT_STUDENT_PASSWORD}
-              </span>
-              .
-            </>
-          }
-          confirmLabel="Potvrdi"
+          title={t("studentsPage.resetTitle")}
+          description={t("studentsPage.resetDesc", { name: `${confirmStudent.firstName} ${confirmStudent.lastName}` })}
+          confirmLabel={t("studentsPage.resetConfirm")}
           loading={resetPassword.isPending}
           onConfirm={handleResetConfirm}
           onCancel={() => setConfirmStudent(null)}
@@ -162,12 +152,12 @@ export default function StudentsPage() {
         ) : (
           <>
             <PageHeader
-              title="Registrovani studenti"
+              title={t("studentsPage.title")}
               icon={<Users size={18} className="text-primary-600 mt-1" />}
               subtitle={
                 search
-                  ? `${total} rezultata za upit "${search}"`
-                  : `${total} studenata ukupno`
+                  ? t("studentsPage.subtitleSearch", { count: total, search })
+                  : t("studentsPage.subtitleAll", { count: total })
               }
               action={
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -178,7 +168,7 @@ export default function StudentsPage() {
                       icon={<UserPlus size={15} />}
                       className="flex-1 sm:flex-initial"
                     >
-                      Novi&nbsp;student
+                      {t("studentsPage.newStudent")}
                     </Button>
                     <Button
                       variant="secondary"
@@ -187,13 +177,13 @@ export default function StudentsPage() {
                       icon={<Refresh size={15} />}
                       className="flex-1 sm:flex-initial"
                     >
-                      Osvežavanje&nbsp;liste
+                      {t("studentsPage.refresh")}
                     </Button>
                   </div>
                   <SearchInput
                     value={search}
                     onChange={handleSearchChange}
-                    placeholder="Pretražite studente..."
+                    placeholder={t("studentsPage.searchPlaceholder")}
                     className="w-full sm:w-80"
                   />
                 </div>
@@ -202,10 +192,7 @@ export default function StudentsPage() {
 
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Info size={14} className="shrink-0 mt-0.5" />
-              <p>
-                Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka, dodavanja novih studenata
-                i resetovanja lozinke.
-              </p>
+              <p>{t("studentsPage.info")}</p>
             </div>
 
             {addStudentOpen && (
@@ -217,7 +204,7 @@ export default function StudentsPage() {
             )}
 
             {students.length === 0 ? (
-              <EmptyState message="Nema studenata koji odgovaraju pretrazi." />
+              <EmptyState message={t("studentsPage.empty")} />
             ) : (
               <div className="animate-fade-in-up">
                 <StudentTable

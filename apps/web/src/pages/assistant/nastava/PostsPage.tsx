@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { AssistantPostList } from "../../../features/posts/components/AssistantPostList";
@@ -9,6 +10,7 @@ import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQuerie
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function PostsPage() {
+  const { t } = useTranslation("subjects");
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const subjects = rawSubjects
     .filter(s => s.isActive !== false)
@@ -29,13 +31,13 @@ export default function PostsPage() {
         ) : (
           <div className="flex flex-col gap-3">
             <PageHeader
-              title="Objave"
-              subtitle="Obaveštenja i informacije za studente po predmetima"
+              title={t("postsPage.title")}
+              subtitle={t("postsPage.subtitle")}
               icon={<Icon.Clipboard size={20} />}
             />
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Icon.Info size={14} className="shrink-0 mt-0.5" />
-              <p>Kreirajte objave i obaveštenja za studente upisane na predmet. Objave mogu sadržati tekst i fajlove koji se čuvaju u cloud skladištu.</p>
+              <p>{t("postsPage.info")}</p>
             </div>
           </div>
         )}
@@ -48,7 +50,7 @@ export default function PostsPage() {
         ) : subjects.length === 0 ? (
           <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
             <Icon.Book size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nemate aktivnih predmeta.</p>
+            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("postsPage.noSubjects")}</p>
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">

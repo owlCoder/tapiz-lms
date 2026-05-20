@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { AssistantMaterialList } from "../../../features/materials/components/AssistantMaterialList";
@@ -9,6 +10,7 @@ import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQuerie
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function MaterialsPage() {
+  const { t } = useTranslation("subjects");
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const subjects = rawSubjects
     .filter(s => s.isActive !== false)
@@ -29,13 +31,13 @@ export default function MaterialsPage() {
         ) : (
           <div className="flex flex-col gap-3">
             <PageHeader
-              title="Materijali"
-              subtitle="Nastavni materijali i fajlovi organizovani po predmetima"
+              title={t("materialsPage.title")}
+              subtitle={t("materialsPage.subtitle")}
               icon={<Icon.Layers size={20} />}
             />
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
               <Icon.Info size={14} className="shrink-0 mt-0.5" />
-              <p>Dodajte nastavne materijale, prezentacije i fajlove vezane za predmet. Studenti mogu preuzimati materijale u okviru predmeta na koji su upisani.</p>
+              <p>{t("materialsPage.info")}</p>
             </div>
           </div>
         )}
@@ -48,7 +50,7 @@ export default function MaterialsPage() {
         ) : subjects.length === 0 ? (
           <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
             <Icon.Layers size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nemate aktivnih predmeta.</p>
+            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("materialsPage.noSubjects")}</p>
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">

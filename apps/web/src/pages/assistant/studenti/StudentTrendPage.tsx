@@ -1,5 +1,6 @@
 // Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { useStudents } from "../../../features/students/hooks/useStudentQueries";
@@ -13,6 +14,7 @@ import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleto
 const PAGE_SIZE = 5;
 
 export default function StudentTrendPage() {
+  const { t } = useTranslation("subjects");
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 400);
   const [selectedSmer, setSelectedSmer] = useState<string>("");
@@ -104,16 +106,13 @@ export default function StudentTrendPage() {
         <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
           <PageHeader
             icon={<User size={18} className="text-primary-600 mt-1" />}
-            title="Pregled detalja o studentu"
-            subtitle="Prisustvo po terminima, sedmicama i napredak po predmetima"
+            title={t("trendPage.title")}
+            subtitle={t("trendPage.subtitle")}
           />
 
           <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
             <Info size={14} className="shrink-0 mt-0.5" />
-            <p>
-              Detaljan pregled prisustva i napretka po studentu — sedmicna aktivnost, poeni po predmetima i istorija
-              pohadanja tokom semestra. Odaberite studenta na levoj strani.
-            </p>
+            <p>{t("trendPage.info")}</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -126,20 +125,20 @@ export default function StudentTrendPage() {
                     <User size={16} />
                   </div>
                   <div>
-                    <div className="font-display text-sm font-semibold text-txt-1">Studenti</div>
-                    <div className="kicker mt-0.5 text-txt-3">Odaberite studenta za prikaz aktivnosti</div>
+                    <div className="font-display text-sm font-semibold text-txt-1">{t("trendPage.panelTitle")}</div>
+                    <div className="kicker mt-0.5 text-txt-3">{t("trendPage.panelSubtitle")}</div>
                   </div>
                 </div>
 
                 <div className="p-4 space-y-3">
-                  <div className="kicker text-txt-4">Filtrirajte po smeru, godini upisa, predmetu ili pretražite</div>
+                  <div className="kicker text-txt-4">{t("trendPage.filterHint")}</div>
 
                   <div className="space-y-2">
                     <div className="relative">
                       <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-txt-4" />
                       <input
                         type="text"
-                        placeholder="Npr: PR 5  ili  PR 5/2025"
+                        placeholder={t("trendPage.searchPlaceholder")}
                         className="w-full pl-8 pr-8 py-1.5 bg-ink-300 border border-border text-xs text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400"
                         value={search}
                         onChange={(e) => handleSearchChange(e.target.value)}
@@ -148,7 +147,7 @@ export default function StudentTrendPage() {
                         <button
                           onClick={resetFilters}
                           className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2"
-                          title="Obriši pretragu"
+                          title={t("trendPage.clearSearch")}
                         >
                           <X size={13} />
                         </button>
@@ -161,7 +160,7 @@ export default function StudentTrendPage() {
                         onChange={(e) => handleFilterChange(() => setSelectedSmer(e.target.value))}
                         className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                       >
-                        <option value="">Svi smerovi</option>
+                        <option value="">{t("trendPage.allMajors")}</option>
                         {smerOptions.map((s) => (<option key={s} value={s}>{s}</option>))}
                       </select>
                       <select
@@ -169,7 +168,7 @@ export default function StudentTrendPage() {
                         onChange={(e) => handleFilterChange(() => setSelectedYear(e.target.value))}
                         className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                       >
-                        <option value="">Sve godine</option>
+                        <option value="">{t("trendPage.allYears")}</option>
                         {yearOptions.map((y) => (<option key={y} value={y}>{y}</option>))}
                       </select>
                     </div>
@@ -183,13 +182,13 @@ export default function StudentTrendPage() {
                       }
                       className="w-full px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
                     >
-                      <option value="">Svi predmeti</option>
+                      <option value="">{t("trendPage.allSubjects")}</option>
                       {subjectOptions.map((sub) => (<option key={sub.id} value={sub.id}>{sub.name} {sub.academicYear}</option>))}
                     </select>
                   </div>
 
                   {isSubjectFilterLoading && (
-                    <div className="kicker text-txt-4">Učitavanje podataka o predmetu...</div>
+                    <div className="kicker text-txt-4">{t("trendPage.loadingSubject")}</div>
                   )}
 
                   <StudentPicker
@@ -222,7 +221,7 @@ export default function StudentTrendPage() {
                       </div>
                       <div className="mt-2 flex items-center gap-1 kicker text-txt-4">
                         <Book size={11} />
-                        <span>{subjects.length} predmeta u sistemu</span>
+                        <span>{t("trendPage.subjectsCount", { count: subjects.length })}</span>
                       </div>
                     </div>
                   )}
@@ -235,22 +234,22 @@ export default function StudentTrendPage() {
               {!selectedStudent && !loadingStudents && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
                   <User size={36} className="mb-3 opacity-30" />
-                  <p className="text-sm text-txt-3">Odaberite studenta sa liste</p>
-                  <p className="kicker mt-1 text-txt-4">Videcete detaljan pregled prisustva po predmetima</p>
+                  <p className="text-sm text-txt-3">{t("trendPage.selectStudent")}</p>
+                  <p className="kicker mt-1 text-txt-4">{t("trendPage.selectStudentHint")}</p>
                 </div>
               )}
 
               {selectedStudent && loadingSubjects && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
                   <div className="w-5 h-5 border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
-                  <span className="kicker text-txt-4">Učitavanje predmeta...</span>
+                  <span className="kicker text-txt-4">{t("trendPage.loadingSubjects")}</span>
                 </div>
               )}
 
               {selectedStudent && !loadingSubjects && subjects.length === 0 && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
                   <Book size={28} className="mb-2 opacity-30" />
-                  <span className="text-sm text-txt-3">Nemate nijedan predmet</span>
+                  <span className="text-sm text-txt-3">{t("trendPage.noSubjects")}</span>
                 </div>
               )}
 

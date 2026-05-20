@@ -1,5 +1,6 @@
 // Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
@@ -30,6 +31,7 @@ import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkele
 const SESSIONS_PER_PAGE = 10;
 
 export default function SessionsPage() {
+  const { t } = useTranslation("attendance");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [modalSession, setModalSession] = useState<Session | null>(null);
   const [typeFilter, setTypeFilter] = useState<SessionType | null>(null);
@@ -78,8 +80,8 @@ export default function SessionsPage() {
   const handleDeleteConfirm = () => {
     if (!confirmDeleteId) return;
     deleteMutation.mutate(confirmDeleteId, {
-      onSuccess: () => showToast("Termin je uspešno obrisan", true),
-      onError: () => showToast("Greška pri brisanju termina", false),
+      onSuccess: () => showToast(t("sessions.toasts.deleted"), true),
+      onError: () => showToast(t("sessions.toasts.deleteError"), false),
       onSettled: () => setConfirmDeleteId(null),
     });
   };
@@ -87,8 +89,8 @@ export default function SessionsPage() {
   const subtitle = isLoading
     ? ""
     : effectiveFilter || pageSearch
-      ? `${filteredSessions.length} / ${sessions.length} termina`
-      : `${sessions.length} termina`;
+      ? t("sessions.page.subtitle", { filtered: filteredSessions.length, total: sessions.length })
+      : t("sessions.page.subtitleAll", { total: sessions.length });
 
 
   const queryClient = useQueryClient();
@@ -108,7 +110,7 @@ export default function SessionsPage() {
         subjectName,
       );
     } catch {
-      showToast("Greška pri generisanju PDF-a", false);
+      showToast(t("sessions.toasts.pdfError"), false);
     }
   };
 
@@ -118,13 +120,9 @@ export default function SessionsPage() {
 
       {confirmDeleteId && (
         <ConfirmDialog
-          title="Brisanje termina"
-          description={
-            <>Ova akcija će trajno obrisati termin i{" "}
-              <span className="font-semibold text-gray-700">sva evidentirana prisustva</span>{" "}
-              za njega. Radnja se ne može poništiti.</>
-          }
-          confirmLabel="Brisanje"
+          title={t("sessions.confirm.deleteTitle")}
+          description={t("sessions.confirm.deleteDesc")}
+          confirmLabel={t("sessions.page.deleteConfirmLabel")}
           danger
           loading={deleteMutation.isPending}
           icon={<Trash size={20} className="text-red-500" />}
@@ -145,7 +143,7 @@ export default function SessionsPage() {
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
-          title="Termini"
+          title={t("sessions.page.title")}
           subtitle={subtitle}
           action={
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -157,7 +155,7 @@ export default function SessionsPage() {
                   icon={<Pdf size={15} />}
                   className="flex-1 sm:flex-initial"
                 >
-                  Izvoz&nbsp;u&nbsp;PDF
+                  {t("sessions.page.exportPdf")}
                 </Button>
                 <Button
                   variant="secondary"
@@ -167,7 +165,7 @@ export default function SessionsPage() {
                   icon={<Refresh size={15} />}
                   className="flex-1 sm:flex-initial"
                 >
-                  Osvežavanje&nbsp;liste
+                  {t("sessions.page.refresh")}
                 </Button>
               </div>
               <SubjectSelector
@@ -183,18 +181,15 @@ export default function SessionsPage() {
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Lista svih termina za izabrani predmet sa mogućnošću pregleda evidentiranih studenata po terminu, ručnog
-            unosa prisustva, brisanja termina i PDF izvoza.
-          </p>
+          <p>{t("sessions.page.info")}</p>
         </div>
 
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />
         ) : !subjectId ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Odaberite predmet" />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.selectSubject")} />
         ) : sessions.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message="Nema kreiranih termina za ovaj predmet." />
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.empty")} />
         ) : (
           <>
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -207,8 +202,8 @@ export default function SessionsPage() {
             {filteredSessions.length === 0 ? (
               <EmptyState icon={<Info size={24} className="text-primary-700" />}
                 message={pageSearch
-                  ? `Nema termina za "${pageSearch}".`
-                  : `Nema termina tipa "${effectiveFilter}".`}
+                  ? t("sessions.page.emptySearch", { search: pageSearch })
+                  : t("sessions.page.emptyType", { type: effectiveFilter })}
               />
             ) : (
               <div className="animate-fade-in-up">

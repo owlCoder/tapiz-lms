@@ -1,5 +1,6 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Table, Plus, History, Info } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet/components/sheet/SheetActionBar";
@@ -20,6 +21,7 @@ import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/compone
 import { VersionHistoryContent } from "../../../features/scoresheet/components/VersionHistoryPanel";
 
 export default function ScoreSheetsPage() {
+  const { t } = useTranslation("scoresheet");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
@@ -77,7 +79,7 @@ export default function ScoreSheetsPage() {
         onCloseTransfer={() => actions.setShowTransfer(false)}
         onTransferDone={() => {
           if (activeSheetId) {
-            actions.showToast("Prenos završen", true);
+            actions.showToast(t("page.transferDone"), true);
             // Refetch fresh data after transfer
             void actions.handleRefetchSheet();
           }
@@ -91,8 +93,8 @@ export default function ScoreSheetsPage() {
       <div className="space-y-5">
         <PageHeader
           icon={<Table size={18} className="text-primary-600 mt-1" />}
-          title="Tabele poena"
-          subtitle="Tabelarni vizuelni editor za evidenciju i analizu poena"
+          title={t("page.title")}
+          subtitle={t("page.subtitle")}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {sheet && (
@@ -112,10 +114,7 @@ export default function ScoreSheetsPage() {
 
         <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-primary-50 border border-primary-100 text-xs text-primary-700">
           <Info size={14} className="shrink-0 mt-0.5" />
-          <p>
-            Tabelarni editor za unos i pracenje poena studenata po predmetu. Dodajte kolone (numericke, tekstualne ili
-            formule), unosite vrednosti u celije i pratite istoriju izmena po verzijama.
-          </p>
+          <p>{t("page.info")}</p>
         </div>
 
         {subjectId && (
@@ -143,9 +142,9 @@ export default function ScoreSheetsPage() {
             {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
               <div className="text-center text-gray-400 py-12 card">
                 <Table size={36} className="mx-auto mb-3 opacity-30" />
-                <p className="text-sm mb-3">Nema tabela za ovaj predmet</p>
+                <p className="text-sm mb-3">{t("page.empty")}</p>
                 <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
-                  Kreirajte prvu tabelu
+                  {t("page.createFirst")}
                 </Button>
               </div>
             )}
@@ -186,7 +185,7 @@ export default function ScoreSheetsPage() {
       </div>
 
       {actions.showHistory && sheet && (
-        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title="Istorija izmena" subtitle="Sačuvane istorije verzija tabele" size="lg">
+        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title={t("history.title")} subtitle={t("history.subtitle")} size="lg">
           <VersionHistoryContent
             sheet={sheet}
             onRestore={actions.handleRestoreVersion}
