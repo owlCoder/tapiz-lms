@@ -7,8 +7,8 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { UserCheck, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
+import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SearchInput } from "../../shared/components/shared/SearchInput";
 import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/students/FMStudentTableRow";
 import { FMStudentSkeletonRows } from "../../features/facultyManager/components/students/FMStudentSkeletonRows";
 
@@ -43,14 +43,10 @@ export default function FMStudentsPage() {
 
         <InfoBanner text={t("fm.students.info")} />
 
-        <SearchInput
+        <AdminSearchInput
           value={search}
           onChange={setSearch}
           placeholder={t("shared.searchPlaceholder")}
-          style={{ width: 340 }}
-          inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
-          iconClassName="text-txt-4"
-          clearable={false}
         />
 
         <section>

@@ -8,9 +8,9 @@ import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { CheckSquare, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
+import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
 import { FilterBar } from "../../features/admin/components/FilterBar";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SearchInput } from "../../shared/components/shared/SearchInput";
 import { ManagerCreateForm } from "../../features/admin/components/managers/ManagerCreateForm";
 import { ManagerTableRow, type FacultyManager } from "../../features/admin/components/managers/ManagerTableRow";
 import { ManagerSkeletonRows } from "../../features/admin/components/managers/ManagerSkeletonRows";
@@ -146,14 +146,10 @@ export default function AdminFacultyManagersPage() {
           onFaculty={(id) => setFilterFacId(id)}
         />
 
-        <SearchInput
+        <AdminSearchInput
           value={search}
           onChange={setSearch}
           placeholder={t("shared.searchPlaceholder")}
-          style={{ width: 340 }}
-          inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
-          iconClassName="text-txt-4"
-          clearable={false}
         />
 
         <section>
