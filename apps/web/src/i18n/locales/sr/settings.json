@@ -54,7 +54,12 @@
   "updates": {
     "checking": "Provera u toku...",
     "checkUpdates": "Provera ažuriranja",
-    "upToDate": "Aplikacija je ažurna"
+    "upToDate": "Aplikacija je ažurna",
+    "tagChecking": "// SISTEM · AŽURIRANJE",
+    "tagUpToDate": "// SISTEM · AŽURAN",
+    "descIdle": "Redovnim ažuriranjem Tapiz sistema obezbeđujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisničkog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija.",
+    "descChecking": "Provera servera za najnoviju verziju u toku...",
+    "descUpToDate": "Vec koristite poslednju dostupnu verziju Tapiz sistema."
   },
   "password": {
     "title": "Promena lozinke",

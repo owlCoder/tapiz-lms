@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { Book, CheckCircle, RefreshCw } from "../../../shared/components/icons";
 
 declare const __APP_VERSION__: string;
@@ -12,7 +12,7 @@ const LATEST_FEATURES = [
 ];
 
 export function UpdateCheckPage() {
-  const { t } = useTranslation("settings");
+  const { t } = useNamespace("settings");
   const [status, setStatus] = useState<"idle" | "checking" | "success">("idle");
   const [progress, setProgress] = useState(0);
 
@@ -69,7 +69,7 @@ export function UpdateCheckPage() {
           color: isSuccess ? "var(--color-good)" : "var(--color-primary-300)",
           marginBottom: 6,
         }}>
-          {isSuccess ? "// SISTEM · AŽURAN" : "// SISTEM · AŽURIRANJE"}
+          {isSuccess ? t("updates.tagUpToDate") : t("updates.tagChecking")}
         </div>
 
         {/* Title */}
@@ -93,9 +93,9 @@ export function UpdateCheckPage() {
           marginBottom: 20,
           maxWidth: 360,
         }}>
-          {status === "idle" && "Redovnim ažuriranjem Tapiz sistema obezbedujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisnickog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija."}
-          {status === "checking" && "Provera servera za najnoviju verziju u toku..."}
-          {status === "success" && "Vec koristite poslednju dostupnu verziju Tapiz sistema."}
+          {status === "idle" && t("updates.descIdle")}
+          {status === "checking" && t("updates.descChecking")}
+          {status === "success" && t("updates.descUpToDate")}
         </p>
 
         {/* Progress bar */}

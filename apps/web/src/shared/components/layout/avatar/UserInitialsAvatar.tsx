@@ -1,5 +1,5 @@
 // Square brutalist avatar — flat ink surface, accent initial, design-token colors
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../i18n/useNamespace";
 export const UserInitialsAvatar = ({
   firstName,
   lastName,
@@ -9,7 +9,7 @@ export const UserInitialsAvatar = ({
   lastName?: string;
   size?: "sm" | "md" | "lg";
 }) => {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
   const initials = `${firstName?.charAt(0) || ""}${lastName?.charAt(0) || ""}`.toUpperCase();
 
   const dims = { sm: 28, md: 40, lg: 48 }[size];

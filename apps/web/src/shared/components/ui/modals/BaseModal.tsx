@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { createPortal } from "react-dom";
 import { X } from "../../icons";
 
@@ -22,7 +22,7 @@ const sizeClass: Record<NonNullable<BaseModalProps["size"]>, string> = {
 };
 
 export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xShown = false, size = "md" }: BaseModalProps) {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
   if (!isOpen) return null;
 
   return createPortal(

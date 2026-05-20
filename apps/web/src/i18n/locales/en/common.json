@@ -105,7 +105,13 @@
     "deactivate": "Deactivate",
     "create": "Create",
     "change": "Change",
-    "remove": "Remove"
+    "remove": "Remove",
+    "errorBoundary": {
+      "label": "Application error",
+      "title": "Something went wrong.",
+      "description": "The page could not render correctly. Refreshing usually restores the current session.",
+      "refresh": "Refresh page"
+    }
   },
   "language": {
     "label": "Language",

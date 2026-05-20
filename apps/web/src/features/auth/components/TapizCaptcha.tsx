@@ -1,29 +1,22 @@
 import { useState } from "react";
 import {
-  Mail,
-  Edit,
-  Book,
-  Trophy,
-  Calendar,
-  BarChart,
-  Clipboard,
-  CheckCircle,
+  Mail, Edit, Book, Trophy, Calendar, BarChart, Clipboard, CheckCircle,
 } from "../../../shared/components/icons";
+import { useNamespace } from "../../../i18n/useNamespace";
 
 type CaptchaIcon = {
   id: string;
-  label: string;
   icon: React.ReactNode;
 };
 
 const ALL_ICONS: CaptchaIcon[] = [
-  { id: "pencil",     label: "Olovka",   icon: <Edit size={28}      className="w-7 h-7" /> },
-  { id: "book",       label: "Knjiga",   icon: <Book size={28}      className="w-7 h-7" /> },
-  { id: "graduation", label: "Trofej",   icon: <Trophy size={28}    className="w-7 h-7" /> },
-  { id: "calendar",   label: "Kalendar", icon: <Calendar size={28}  className="w-7 h-7" /> },
-  { id: "chart",      label: "Grafikon", icon: <BarChart size={28}  className="w-7 h-7" /> },
-  { id: "clipboard",  label: "Tabla",    icon: <Clipboard size={28} className="w-7 h-7" /> },
-  { id: "mail",       label: "Pošta",    icon: <Mail size={28}      className="w-7 h-7" /> },
+  { id: "pencil",     icon: <Edit size={28}      className="w-7 h-7" /> },
+  { id: "book",       icon: <Book size={28}      className="w-7 h-7" /> },
+  { id: "graduation", icon: <Trophy size={28}    className="w-7 h-7" /> },
+  { id: "calendar",   icon: <Calendar size={28}  className="w-7 h-7" /> },
+  { id: "chart",      icon: <BarChart size={28}  className="w-7 h-7" /> },
+  { id: "clipboard",  icon: <Clipboard size={28} className="w-7 h-7" /> },
+  { id: "mail",       icon: <Mail size={28}      className="w-7 h-7" /> },
 ];
 
 function shuffle<T>(arr: T[]): T[] {
@@ -42,6 +35,7 @@ interface Props {
 }
 
 export function TapizCaptcha({ onVerified }: Props) {
+  const { t } = useNamespace("auth");
   const [challenge, setChallenge] = useState(() => buildCaptcha());
   const [selected, setSelected] = useState<string | null>(null);
   const [verified, setVerified] = useState(false);
@@ -69,18 +63,18 @@ export function TapizCaptcha({ onVerified }: Props) {
       style={{ animation: "var(--animate-fade-in-up)", animationDelay: "260ms" }}
     >
       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-        Provera sigurnosti
+        {t("captcha.title")}
       </p>
       {verified ? (
         <div className="flex items-center gap-2 py-2 text-green-600">
           <CheckCircle size={20} />
-          <span className="text-sm font-medium">Verifikacija uspešna</span>
+          <span className="text-sm font-medium">{t("captcha.verified")}</span>
         </div>
       ) : (
         <>
           <p className="text-sm text-gray-700 mb-3">
-            Izaberite:{" "}
-            <span className="font-bold text-primary-700">{challenge.target.label}</span>
+            {t("captcha.prompt")}{" "}
+            <span className="font-bold text-primary-700">{t(`captcha.icons.${challenge.target.id}`)}</span>
           </p>
           <div
             className={`grid grid-cols-4 gap-2 ${wrongAnim ? "shake-captcha" : ""}`}
@@ -101,13 +95,15 @@ export function TapizCaptcha({ onVerified }: Props) {
                     }`}
                 >
                   <div className="text-current">{icon.icon}</div>
-                  <span className="text-[10px] font-medium leading-none text-center">{icon.label}</span>
+                  <span className="text-[10px] font-medium leading-none text-center">
+                    {t(`captcha.icons.${icon.id}`)}
+                  </span>
                 </button>
               );
             })}
           </div>
           <p className="text-[11px] text-gray-400 mt-2">
-            Tapiz sistem verifikacije: Odaberite tačnu ikonu
+            {t("captcha.footer")}
           </p>
         </>
       )}

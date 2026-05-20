@@ -105,7 +105,13 @@
     "deactivate": "Deaktiviraj",
     "create": "Kreiraj",
     "change": "Promeni",
-    "remove": "Ukloni"
+    "remove": "Ukloni",
+    "errorBoundary": {
+      "label": "Greška aplikacije",
+      "title": "Nešto je pošlo po zlu.",
+      "description": "Stranica se nije mogla prikazati ispravno. Osvežavanje obično vraća sesiju.",
+      "refresh": "Osveži stranicu"
+    }
   },
   "language": {
     "label": "Jezik",

@@ -105,7 +105,13 @@
     "deactivate": "Désactiver",
     "create": "Créer",
     "change": "Modifier",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "errorBoundary": {
+      "label": "Erreur d'application",
+      "title": "Une erreur est survenue.",
+      "description": "La page n'a pas pu s'afficher correctement. L'actualisation restaure généralement la session.",
+      "refresh": "Actualiser la page"
+    }
   },
   "language": {
     "label": "Langue",

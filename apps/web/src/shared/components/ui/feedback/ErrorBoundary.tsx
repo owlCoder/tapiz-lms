@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -30,20 +31,19 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 }
 
 function DefaultErrorFallback() {
+  const { t } = useTranslation("common");
   return (
     <main className="min-h-screen bg-ink-100 text-txt-1 flex items-center justify-center px-4">
       <section className="w-full max-w-md border border-border bg-ink-200 p-6">
-        <p className="font-mono text-[10px] tracking-[.16em] uppercase text-warn">Application error</p>
-        <h1 className="mt-2 text-xl font-semibold">Something went wrong.</h1>
-        <p className="mt-2 text-sm text-txt-3">
-          The page could not render correctly. Refreshing usually restores the current session.
-        </p>
+        <p className="font-mono text-[10px] tracking-[.16em] uppercase text-warn">{t("common.errorBoundary.label")}</p>
+        <h1 className="mt-2 text-xl font-semibold">{t("common.errorBoundary.title")}</h1>
+        <p className="mt-2 text-sm text-txt-3">{t("common.errorBoundary.description")}</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
           className="mt-5 px-4 py-2 text-sm font-semibold bg-primary-300 text-ink-900 hover:bg-primary-200"
         >
-          Refresh page
+          {t("common.errorBoundary.refresh")}
         </button>
       </section>
     </main>

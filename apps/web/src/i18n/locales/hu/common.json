@@ -105,7 +105,13 @@
     "deactivate": "Deaktiválás",
     "create": "Létrehozás",
     "change": "Módosítás",
-    "remove": "Eltávolítás"
+    "remove": "Eltávolítás",
+    "errorBoundary": {
+      "label": "Alkalmazáshiba",
+      "title": "Valami hiba történt.",
+      "description": "Az oldal nem tudott megfelelően betölteni. A frissítés általában helyreállítja a munkamenetet.",
+      "refresh": "Oldal frissítése"
+    }
   },
   "language": {
     "label": "Nyelv",

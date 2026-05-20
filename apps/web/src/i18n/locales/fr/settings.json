@@ -67,6 +67,11 @@
   "updates": {
     "checking": "Vérification...",
     "checkUpdates": "Vérifier les mises à jour",
-    "upToDate": "L'application est à jour"
+    "upToDate": "L'application est à jour",
+    "tagChecking": "// SYSTÈME · MISE À JOUR",
+    "tagUpToDate": "// SYSTÈME · À JOUR",
+    "descIdle": "Les mises à jour régulières garantissent les derniers correctifs de sécurité, les optimisations de performances et les améliorations. Cliquez pour vérifier si une nouvelle version est disponible.",
+    "descChecking": "Vérification du serveur pour la dernière version en cours...",
+    "descUpToDate": "Vous utilisez déjà la dernière version disponible de Tapiz."
   }
 }

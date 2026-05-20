@@ -1,6 +1,6 @@
 // Prikaz aktivne sesije unutar podsekcije Bezbednost u Nalogu.
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { jwtDecode } from "jwt-decode";
 import { Shield, Clock, Monitor, Smartphone, Tablet, CheckCircle, X, LogOut } from "../icons";
@@ -85,7 +85,7 @@ const CELL_STYLE: React.CSSProperties = {
 };
 
 export function SessionsSubSection({ onBack }: Props) {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
   const { user, logout } = useAuth();
   const [currentSession] = useState<SessionInfo | null>(() => {
     const token = localStorage.getItem("token");

@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { Row } from "../../../../shared/types/StatsRow";
 
@@ -46,7 +45,7 @@ interface ActiveStatusProps {
 type StatusBadgeProps = AttendanceStatusProps | VariantLabelProps | ActiveStatusProps;
 
 export function StatusBadge(props: StatusBadgeProps) {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
   const { t: tAdmin } = useNamespace("admin");
 
   if ("status" in props && props.status !== undefined) {

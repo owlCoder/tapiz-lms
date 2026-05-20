@@ -54,7 +54,12 @@
   "updates": {
     "checking": "Checking...",
     "checkUpdates": "Check for updates",
-    "upToDate": "Application is up to date"
+    "upToDate": "Application is up to date",
+    "tagChecking": "// SYSTEM · CHECKING",
+    "tagUpToDate": "// SYSTEM · UP TO DATE",
+    "descIdle": "Regular updates ensure the latest security patches, performance optimizations and improvements. Click the button to check for a new version.",
+    "descChecking": "Checking server for the latest version...",
+    "descUpToDate": "You are already using the latest available version of Tapiz."
   },
   "password": {
     "title": "Change password",
