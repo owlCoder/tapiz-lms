@@ -148,14 +148,14 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         </div>
         {!isFormOpen && (
           <Button icon={<Icon.Plus size={15} />} onClick={openNew}>
-            Dodaj pitanje
+            {t("banks.addQuestion")}
           </Button>
         )}
       </div>
 
       {isFormOpen && (
         <QuestionInlineForm
-          title={editingQuestion ? "Uredi pitanje" : "Novo pitanje"}
+          title={editingQuestion ? t("banks.editQuestionTitle") : t("banks.newQuestion")}
           form={form}
           setForm={setForm}
           onSubmit={() => editingQuestion ? updateMutation.mutate() : addMutation.mutate()}
@@ -368,7 +368,7 @@ function QuestionInlineForm({
               icon={<Icon.Plus size={11} />}
               onClick={() => setForm(f => ({ ...f, options: [...f.options, { text: "", is_correct: false }] }))}
             >
-              Dodaj opciju
+              {t("banks.addOption")}
             </Button>
           </div>
           {form.options.map((opt, i) => (
@@ -428,10 +428,10 @@ function QuestionInlineForm({
           loading={isPending}
           onClick={onSubmit}
         >
-          Sačuvaj
+          {t("banks.saveQuestion")}
         </Button>
         <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
-          Odustani
+          {t("banks.cancel")}
         </Button>
       </div>
     </div>

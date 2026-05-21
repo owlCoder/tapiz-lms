@@ -106,6 +106,12 @@
     "create": "Kreiraj",
     "change": "Promeni",
     "remove": "Ukloni",
+    "add": "Dodaj",
+    "download": "Preuzmi",
+    "copy": "Kopiraj",
+    "upload": "Dodaj fajl",
+    "uploading": "Slanje...",
+    "saveChanges": "Sačuvaj izmene",
     "errorBoundary": {
       "label": "Greška aplikacije",
       "title": "Nešto je pošlo po zlu.",

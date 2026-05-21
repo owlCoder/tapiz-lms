@@ -226,7 +226,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
             loading={uploadingFile}
             onClick={() => fileInputRef.current?.click()}
           >
-            {uploadingFile ? "Slanje..." : "Dodaj fajl"}
+            {uploadingFile ? t("materials.uploading") : t("materials.addFile")}
           </Button>
         </div>
         <input ref={fileInputRef} type="file" accept={ALLOWED_ACCEPT} className="hidden" onChange={handleFileSelect} />
@@ -288,7 +288,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Sačuvaj izmene" : "Kreiraj materijal"}
+          {isEdit ? t("materials.saveChanges") : t("materials.createMaterial")}
         </Button>
         <Button
           variant="ghost"

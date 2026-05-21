@@ -1,4 +1,5 @@
 // Header bar for the AttendanceModal showing session info and close button.
+import { useTranslation } from "react-i18next";
 import { Users, X } from "../../../../shared/components/icons";
 import type { Session } from "../../../../shared/models/Session";
 
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function AttendanceModalHeader({ session, onClose }: Props) {
+  const { t } = useTranslation("common");
   return (
     <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
       <div className="flex items-center gap-3">
@@ -19,7 +21,7 @@ export function AttendanceModalHeader({ session, onClose }: Props) {
           <p className="text-xs text-gray-400">{session.sessionType}</p>
         </div>
       </div>
-      <button onClick={onClose} title="Zatvori"
+      <button onClick={onClose} title={t("common.close")}
         className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 transition-colors">
         <X size={14} />
       </button>

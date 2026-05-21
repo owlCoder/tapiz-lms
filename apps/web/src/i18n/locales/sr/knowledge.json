@@ -24,12 +24,16 @@
     "questions_one": "{{count}} pitanje",
     "questions_other": "{{count}} pitanja",
     "newQuestion": "Novo pitanje",
+    "addQuestion": "Dodaj pitanje",
     "editQuestion": "Uredi",
+    "editQuestionTitle": "Uredi pitanje",
     "deleteQuestion": "Obriši",
     "deleteQuestionTitle": "Obrisati pitanje?",
     "deleteQuestionConfirm": "Obriši",
     "questionPlaceholder": "Unesite tekst pitanja...",
-    "explanationPlaceholder": "Opciono objašnjenje..."
+    "explanationPlaceholder": "Opciono objašnjenje...",
+    "addOption": "Dodaj opciju",
+    "saveQuestion": "Sačuvaj"
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",
@@ -130,7 +134,12 @@
     "downloadTitle": "Preuzmi",
     "deleteFileTitle": "Obriši",
     "deleteFileConfirmTitle": "Obrisati fajl zadatka?",
-    "deleteFileConfirmDesc": "Fajl će biti trajno obrisan."
+    "deleteFileConfirmDesc": "Fajl će biti trajno obrisan.",
+    "addFile": "Dodaj fajl",
+    "uploading": "Slanje...",
+    "saveGrade": "Sačuvaj ocenu",
+    "studentDeleteFileTitle": "Obrisati fajl?",
+    "studentDeleteFileConfirmDesc": "Fajl će biti trajno obrisan."
   },
   "attempt": {
     "loading": "Učitavanje kviza...",

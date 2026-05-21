@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
@@ -16,6 +17,7 @@ interface MaterialAttachmentListProps {
 }
 
 export function MaterialAttachmentList({ attachments, onDownload, onDelete, deletingId }: MaterialAttachmentListProps) {
+  const { t } = useTranslation("common");
   if (attachments.length === 0) return null;
 
   return (
@@ -38,7 +40,7 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
               variant="ghost"
               size="xs"
               icon={<Icon.Download size={11} />}
-              title="Preuzmi"
+              title={t("common.download")}
               onClick={() => onDownload(att.id)}
             />
             {onDelete && (
@@ -46,7 +48,7 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
                 variant="ghost"
                 size="xs"
                 icon={<Icon.Trash size={11} />}
-                title="Obriši"
+                title={t("common.delete")}
                 loading={deletingId === att.id}
                 onClick={() => onDelete(att.id)}
               />

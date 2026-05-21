@@ -51,31 +51,31 @@ export function SubjectForm({
       <div className="space-y-3">
         {/* Naziv — pun red */}
         <div>
-          <label className="label">Naziv predmeta</label>
-          <input className="input-field w-full" placeholder="npr. Osnove programiranja" value={name} onChange={(e) => onNameChange(e.target.value)} />
+          <label className="label">{t("form.nameLabel")}</label>
+          <input className="input-field w-full" placeholder={t("form.namePlaceholder")} value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
 
         {/* Ostali atributi — 4 kolone na većim ekranima */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label className="label">Šifra predmeta</label>
-            <input className="input-field w-full" placeholder="npr. ODP" value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
+            <label className="label">{t("form.codeLabel")}</label>
+            <input className="input-field w-full" placeholder={t("form.codePlaceholder")} value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
           </div>
           <div>
-            <label className="label">Akademska godina</label>
+            <label className="label">{t("form.academicYearLabel")}</label>
             <select className="input-field w-full" value={academicYear || currentYear} onChange={(e) => onAcademicYearChange(e.target.value)}>
               {YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>{y}{y === currentYear ? " (trenutna)" : ""}</option>
+                <option key={y} value={y}>{y}{y === currentYear ? ` ${t("form.currentYear")}` : ""}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="label">Maks. broj izostanaka</label>
-            <input className="input-field w-full" type="number" min={0} max={999} step={1} placeholder="npr. 5"
+            <label className="label">{t("form.absenceThresholdLabel")}</label>
+            <input className="input-field w-full" type="number" min={0} max={999} step={1} placeholder={t("form.absencePlaceholder")}
               value={absenceThreshold} onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))} />
           </div>
           <div>
-            <label className="label">Smer</label>
+            <label className="label">{t("form.majorLabel")}</label>
             {mode === "create" ? (
               <div className="flex items-center gap-2">
                 <select

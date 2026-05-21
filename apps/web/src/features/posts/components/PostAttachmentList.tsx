@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import type { PostAttachmentDto } from "../models/PostAttachmentDto";
@@ -16,6 +17,7 @@ interface PostAttachmentListProps {
 }
 
 export function PostAttachmentList({ attachments, onDownload, onDelete, deletingId }: PostAttachmentListProps) {
+  const { t } = useTranslation("common");
   if (attachments.length === 0) return null;
 
   return (
@@ -38,7 +40,7 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
               variant="ghost"
               size="xs"
               icon={<Icon.Download size={11} />}
-              title="Preuzmi"
+              title={t("common.download")}
               onClick={() => onDownload(att.id)}
             />
             {onDelete && (
@@ -46,11 +48,11 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
                 variant="ghost"
                 size="xs"
                 icon={<Icon.Trash size={11} />}
-                title="Obriši"
+                title={t("common.delete")}
                 loading={deletingId === att.id}
                 onClick={() => onDelete(att.id)}
               >
-                Obriši
+                {t("common.delete")}
               </Button>
             )}
           </div>

@@ -185,7 +185,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
             loading={uploadingFile}
             onClick={() => fileInputRef.current?.click()}
           >
-            {uploadingFile ? "Slanje..." : "Dodaj fajl"}
+            {uploadingFile ? t("posts.uploading") : t("posts.addFile")}
           </Button>
         </div>
         <input ref={fileInputRef} type="file" accept={ALLOWED_ACCEPT} className="hidden" onChange={handleFileSelect} />
@@ -270,7 +270,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
           loading={saveMutation.isPending}
           onClick={() => { setError(null); saveMutation.mutate(); }}
         >
-          {isEdit ? "Sačuvaj izmene" : "Kreiraj objavu"}
+          {isEdit ? t("posts.saveChanges") : t("posts.createPost")}
         </Button>
         <Button
           variant="ghost"

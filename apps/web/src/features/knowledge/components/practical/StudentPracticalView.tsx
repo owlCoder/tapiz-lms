@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
@@ -116,6 +117,7 @@ export function StudentPracticalView({ subjectId }: Props) {
 }
 
 function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number; uploadOpen: boolean }) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteFileId, setConfirmDeleteFileId] = useState<number | null>(null);
@@ -195,7 +197,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
                 </div>
                 <Button size="xs" variant="ghost" icon={<Icon.Download size={12} />}
                   loading={downloadAttachmentMutation.isPending}
-                  onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
+                  onClick={() => downloadAttachmentMutation.mutate(att.id)} title={t("practical.downloadTitle")} />
               </div>
             ))}
           </div>
@@ -215,7 +217,7 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
               <Button size="xs" variant="ghost" icon={<Icon.Plus size={12} />}
                 loading={uploadMutation.isPending}
                 onClick={() => fileInputRef.current?.click()}>
-                Dodaj fajl
+                {t("practical.addFile")}
               </Button>
             </>
           )}
@@ -237,10 +239,10 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
                 <div className="flex gap-1.5">
                   <Button size="xs" variant="ghost" icon={<Icon.Download size={12} />}
                     loading={downloadFileMutation.isPending}
-                    onClick={() => downloadFileMutation.mutate(f.id)} title="Preuzmi" />
+                    onClick={() => downloadFileMutation.mutate(f.id)} title={t("practical.downloadTitle")} />
                   {uploadOpen && (
                     <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                      onClick={() => setConfirmDeleteFileId(f.id)} title="Obriši" />
+                      onClick={() => setConfirmDeleteFileId(f.id)} title={t("practical.deleteFileTitle")} />
                   )}
                 </div>
               </div>
@@ -262,9 +264,9 @@ function ActivityDetailExpanded({ activityId, uploadOpen }: { activityId: number
 
       {confirmDeleteFileId !== null && (
         <ConfirmDialog
-          title="Obrisati fajl?"
-          description="Fajl će biti trajno obrisan."
-          confirmLabel="Obriši"
+          title={t("practical.studentDeleteFileTitle")}
+          description={t("practical.studentDeleteFileConfirmDesc")}
+          confirmLabel={t("practical.delete")}
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}

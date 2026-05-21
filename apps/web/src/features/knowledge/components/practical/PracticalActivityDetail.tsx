@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
@@ -30,6 +31,7 @@ function formatDate(d: string | null) {
 }
 
 export function PracticalActivityDetail({ activityId, subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
@@ -120,7 +122,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
             }} />
             <Button size="xs" variant="ghost" icon={<Icon.Plus size={12} />} loading={uploadMutation.isPending}
               onClick={() => fileInputRef.current?.click()}>
-              Dodaj fajl
+              {t("practical.addFile")}
             </Button>
           </div>
         </div>
@@ -140,9 +142,9 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
                 <div className="flex gap-1.5">
                   <Button size="xs" variant="ghost" icon={<Icon.Download size={12} />}
                     loading={downloadAttachmentMutation.isPending}
-                    onClick={() => downloadAttachmentMutation.mutate(att.id)} title="Preuzmi" />
+                    onClick={() => downloadAttachmentMutation.mutate(att.id)} title={t("practical.downloadTitle")} />
                   <Button size="xs" variant="outline-danger" icon={<Icon.Trash size={12} />}
-                    onClick={() => setConfirmDeleteAttId(att.id)} title="Obriši" />
+                    onClick={() => setConfirmDeleteAttId(att.id)} title={t("practical.deleteFileTitle")} />
                 </div>
               </div>
             ))}
@@ -192,9 +194,9 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
 
       {confirmDeleteAttId !== null && (
         <ConfirmDialog
-          title="Obrisati fajl zadatka?"
-          description="Fajl će biti trajno obrisan."
-          confirmLabel="Obriši"
+          title={t("practical.deleteFileConfirmTitle")}
+          description={t("practical.deleteFileConfirmDesc")}
+          confirmLabel={t("practical.delete")}
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteAttachmentMutation.isPending}
@@ -214,6 +216,7 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
   onGraded: () => void;
   onDownloadFile: (fileId: number) => void;
 }) {
+  const { t } = useTranslation("knowledge");
   const [score, setScore] = useState(submission.score?.toString() ?? "");
   const [comment, setComment] = useState(submission.comment ?? "");
 
@@ -258,7 +261,7 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
             {submission.files.map(f => (
               <div key={f.id} className="flex items-center justify-between">
                 <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>{f.fileName}</span>
-                <Button size="xs" variant="ghost" icon={<Icon.Download size={11} />} onClick={() => onDownloadFile(f.id)} title="Preuzmi" />
+                <Button size="xs" variant="ghost" icon={<Icon.Download size={11} />} onClick={() => onDownloadFile(f.id)} title={t("practical.downloadTitle")} />
               </div>
             ))}
           </div>
@@ -299,10 +302,10 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
               loading={gradeMutation.isPending}
               onClick={() => gradeMutation.mutate()}
             >
-              Sačuvaj ocenu
+              {t("practical.saveGrade")}
             </Button>
             <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancelGrade} disabled={gradeMutation.isPending}>
-              Odustani
+              {t("practical.cancel")}
             </Button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 // Step 1: Display QR code and manual secret for the user to scan.
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
 import { Check, Shield, X, ArrowRight } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
+  const { t } = useTranslation("common");
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [qrError, setQrError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -64,7 +66,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         <p className="text-gray-500 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod ručno u auth aplikaciju:</p>
         <div className="mt-3 p-3 bg-gray-50 rounded-xl flex items-center gap-2">
           <code className="flex-1 font-mono text-xs text-gray-700 break-all">{secret}</code>
-          <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-gray-200 transition-colors" title="Kopiraj">
+          <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-gray-200 transition-colors" title={t("common.copy")}>
             {copied ? <Check size={14} className="text-green-600" /> : (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />

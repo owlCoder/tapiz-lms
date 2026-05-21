@@ -1,5 +1,6 @@
 // VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
@@ -30,6 +31,7 @@ const PAGE_SIZE = 3;
 
 export function VersionHistoryContent({ sheet, onRestore, onRequestClose, currentSheet }: Props) {
   const { t } = useNamespace("scoresheet");
+  const { t: tc } = useTranslation("common");
   const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [restoring, setRestoring] = useState<number | null>(null);
@@ -172,7 +174,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                 onClick={() => setCompareBase(null)}
                 className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap"
               >
-                Otkaži
+                {tc("common.cancel")}
               </button>
             </div>
           )}

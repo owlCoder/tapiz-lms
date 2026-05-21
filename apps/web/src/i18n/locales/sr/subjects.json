@@ -33,7 +33,16 @@
   },
   "form": {
     "savingChanges": "Čuvanje izmena",
-    "confirm": "Potvrdi"
+    "confirm": "Potvrdi",
+    "nameLabel": "Naziv predmeta",
+    "namePlaceholder": "npr. Osnove programiranja",
+    "codeLabel": "Šifra predmeta",
+    "codePlaceholder": "npr. ODP",
+    "academicYearLabel": "Akademska godina",
+    "currentYear": "(trenutna)",
+    "absenceThresholdLabel": "Maks. broj izostanaka",
+    "absencePlaceholder": "npr. 5",
+    "majorLabel": "Smer"
   },
   "students": {
     "page": {
@@ -155,7 +164,11 @@
     "uploadError": "Greška pri preuzimanju fajla",
     "titlePlaceholder": "Unesite naslov materijala",
     "descPlaceholder": "Kratak opis materijala (opciono)",
-    "tagsPlaceholder": "npr. Predavanja, Vežbe, Ispiti (opciono)"
+    "tagsPlaceholder": "npr. Predavanja, Vežbe, Ispiti (opciono)",
+    "addFile": "Dodaj fajl",
+    "uploading": "Slanje...",
+    "saveChanges": "Sačuvaj izmene",
+    "createMaterial": "Kreiraj materijal"
   },
   "posts": {
     "downloadError": "Greška pri preuzimanju fajla",

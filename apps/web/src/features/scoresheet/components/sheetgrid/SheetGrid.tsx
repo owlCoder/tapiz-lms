@@ -131,8 +131,8 @@ export function SheetGrid({  sheet,
         {isEmpty ? (
           <div className="text-center text-gray-400 py-12">
             <Table size={36} className="mx-auto mb-3 opacity-30" />
-            <p className="text-sm mb-1">Prazna tabela</p>
-            <p className="text-xs">Dodajte kolone i studente</p>
+            <p className="text-sm mb-1">{t("grid.emptyTitle")}</p>
+            <p className="text-xs">{t("grid.emptyDesc")}</p>
           </div>
         ) : (
           <div className="relative">

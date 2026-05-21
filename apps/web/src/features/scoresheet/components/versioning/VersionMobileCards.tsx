@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -30,6 +31,7 @@ export function VersionMobileCards({
   compareLoading,
 }: Props) {
   const { t } = useNamespace("scoresheet");
+  const { t: tc } = useTranslation("common");
   if (versions.length === 0) {
     return (
       <div className="block md:hidden text-center text-gray-400 text-sm py-10">
@@ -114,7 +116,7 @@ export function VersionMobileCards({
                     onClick={() => onDelete(v)}
                     disabled={deleting === v.id}
                     className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors disabled:opacity-50"
-                    title="Obriši"
+                    title={tc("common.delete")}
                   >
                     {deleting === v.id
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin block" />

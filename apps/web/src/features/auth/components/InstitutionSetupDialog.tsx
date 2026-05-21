@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../hooks/useAuth";
@@ -26,6 +27,7 @@ function SelectWrap({ children }: { children: React.ReactNode }) {
 const sS = "w-full appearance-none border border-border bg-ink-300 px-3 py-2.5 text-sm text-txt-1 font-mono outline-none transition focus:border-primary-300 focus:ring-1 focus:ring-primary-300/30";
 
 export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
+  const { t } = useTranslation("common");
   const { login, user } = useAuth();
 
   const [universities, setUniversities] = useState<{ id: number; name: string; shortName: string }[]>([]);
@@ -152,7 +154,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             loading={saving}
             disabled={!univId || !facId}
           >
-            Sačuvaj
+            {t("common.save")}
           </Button>
         </div>
       </div>

@@ -23,7 +23,9 @@
   "changeLog": "Spisak izmena",
   "grid": {
     "scrollLeft": "Skroluj levo",
-    "scrollRight": "Skroluj desno"
+    "scrollRight": "Skroluj desno",
+    "emptyTitle": "Prazna tabela",
+    "emptyDesc": "Dodajte kolone i studente"
   },
   "versionHistory": {
     "restoring": "Vraćanje verzije...",
