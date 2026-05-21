@@ -127,7 +127,7 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Oldalak keresése...",
+    "placeholder": "Keresse az oldalt, fogalmat...",
     "noResults": "Nincs találat",
     "typeToSearch": "Írjon a kereséshez",
     "recent": "Legutóbbi",

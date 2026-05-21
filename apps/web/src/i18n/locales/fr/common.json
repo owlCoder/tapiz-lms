@@ -127,7 +127,7 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Rechercher des pages...",
+    "placeholder": "Rechercher une page, un terme...",
     "noResults": "Aucun résultat",
     "typeToSearch": "Tapez pour rechercher",
     "recent": "Récent",

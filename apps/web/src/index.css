@@ -108,6 +108,9 @@
   }
 }
 
+.cmd-input::placeholder { color: var(--color-txt-4); opacity: 1; }
+.cmd-input::selection   { background: rgba(94,231,255,0.15); }
+
 /* ════════════════════════════════════════════════════════════════
    LIGHT MODE OVERRIDES
    ════════════════════════════════════════════════════════════════ */
@@ -219,6 +222,11 @@ html:not(.dark) {
   input:focus, textarea:focus {
     border-color: var(--color-primary-300) !important;
     box-shadow: inset 3px 0 0 0 var(--color-signal-400), 0 0 0 1px var(--color-primary-300) !important;
+    outline: none !important;
+  }
+  .cmd-input:focus {
+    border-color: transparent !important;
+    box-shadow: none !important;
     outline: none !important;
   }
 

@@ -79,59 +79,41 @@ const displayItems: SearchResult[] = useMemo(() => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center"
-      style={{ background: "rgba(5,6,8,0.80)", backdropFilter: "blur(2px)", paddingTop: "10vh" }}
+      className="fixed inset-0 z-50 flex items-start sm:items-start justify-center px-4 sm:px-0"
+      style={{ background: "rgba(5,6,8,0.80)", backdropFilter: "blur(2px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div
-        className="w-full"
-        style={{
-          maxWidth: 520,
-          background: "var(--color-ink-200)",
-          border: "1px solid var(--color-border-hi)",
-          borderTop: "2px solid var(--color-primary-300)",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.8)",
-          animation: "var(--animate-scale-in)",
-        }}
-      >
-        {/* Input */}
-        <div
-          className="flex items-center gap-3 px-4 py-3"
-          style={{ borderBottom: "1px solid var(--color-border-hi)" }}
-        >
-          <Search size={15} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+      <div className="cmd-panel w-full max-w-130 bg-ink-200 border border-border-hi border-t-2 border-t-primary-300 shadow-2xl animate-scale-in">
+
+        {/* Input row */}
+        <div className="flex items-center gap-3 px-4 h-13 border-b border-border-hi bg-ink-100 focus-within:outline-none focus-within:ring-0 focus-within:shadow-none">
+          <Search size={15} className="shrink-0 text-primary-400" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("commandPalette.placeholder")}
-            style={{
-              flex: 1, background: "transparent", border: "none", outline: "none",
-              fontFamily: "var(--font-mono)", fontSize: 13, color: "var(--color-txt-1)",
-            }}
+            className="cmd-input flex-1 bg-transparent border-none outline-none ring-0 focus:outline-none focus:ring-0 font-mono text-[13px] text-txt-1 tracking-tight"
           />
-          {query
-            ? <button onClick={() => setQuery("")} style={{ color: "var(--color-txt-4)", flexShrink: 0, lineHeight: 1 }}><X size={13} /></button>
-            : null
-          }
-          <kbd style={{
-            fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)",
-            background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)",
-            padding: "2px 6px", flexShrink: 0, letterSpacing: "0.08em",
-          }}>ESC</kbd>
+          {query && (
+            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none">
+              <X size={13} />
+            </button>
+          )}
+          <kbd className="font-mono text-[9px] text-txt-4 bg-ink-300 border border-border-hi px-1.5 py-0.5 shrink-0 tracking-widest">
+            ESC
+          </kbd>
         </div>
 
         {/* Section label */}
         {sectionLabel && (
-          <div style={{
-            padding: "10px 16px 4px", display: "flex", alignItems: "center", justifyContent: "space-between",
-          }}>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-primary-300)" }}>
+          <div className="flex items-center justify-between px-4 pt-3 pb-1">
+            <span className="font-mono text-[9px] font-bold tracking-[0.14em] uppercase text-primary-400">
               {sectionLabel}
             </span>
             {showRecent && (
-              <button onClick={() => clearRecent()} style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer", letterSpacing: "0.06em" }}>
+              <button onClick={() => clearRecent()} className="text-txt-4 hover:text-txt-2 leading-none">
                 <X size={11} />
               </button>
             )}
@@ -139,12 +121,9 @@ const displayItems: SearchResult[] = useMemo(() => {
         )}
 
         {/* Results */}
-        <div style={{ maxHeight: 360, overflowY: "auto" }}>
+        <div className="max-h-90 overflow-y-auto">
           {displayItems.length === 0 && (
-            <div style={{
-              padding: "36px 16px", textAlign: "center",
-              fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-txt-4)",
-            }}>
+            <div className="py-9 text-center font-mono text-[11px] text-txt-4">
               {t("commandPalette.noResults")}
             </div>
           )}
@@ -157,53 +136,35 @@ const displayItems: SearchResult[] = useMemo(() => {
                 key={item.to || item.label}
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate_to(item)}
-                style={{
-                  display: "flex", alignItems: "center", gap: 10, width: "100%",
-                  padding: "10px 16px",
-                  background: isActive ? "var(--color-ink-300)" : "transparent",
-                  borderLeft: isActive ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                  border: "none",
-                  cursor: "pointer", textAlign: "left",
-                }}
+                className={`flex items-center gap-3 w-full px-4 py-2.5 text-left cursor-pointer border-l-2 transition-none ${isActive ? "bg-ink-300 border-l-primary-400" : "bg-transparent border-l-transparent"}`}
               >
-                <span style={{ color: isActive ? "var(--color-primary-300)" : "var(--color-txt-4)", flexShrink: 0 }}>
+                <span className={`shrink-0 ${isActive ? "text-primary-400" : "text-txt-4"}`}>
                   {icon}
                 </span>
-                <span style={{ flex: 1 }}>
-                  <span style={{
-                    fontFamily: "var(--font-mono)", fontSize: 12,
-                    color: isActive ? "var(--color-txt-1)" : "var(--color-txt-2)",
-                  }}>
+                <span className="flex-1 flex items-baseline gap-2">
+                  <span className={`font-mono text-[12px] ${isActive ? "text-txt-1" : "text-txt-2"}`}>
                     {item.label}
                   </span>
                   {item.group && (
-                    <span style={{
-                      fontFamily: "var(--font-mono)", fontSize: 10,
-                      color: "var(--color-txt-4)", marginLeft: 8, letterSpacing: "0.06em",
-                    }}>
+                    <span className="font-mono text-[10px] text-txt-4 tracking-wide">
                       {item.group}
                     </span>
                   )}
                 </span>
-                {isActive && <ArrowRight size={11} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />}
+                {isActive && <ArrowRight size={11} className="shrink-0 text-primary-400" />}
               </button>
             );
           })}
         </div>
 
         {/* Footer */}
-        <div
-          className="flex items-center gap-4 px-4 py-2"
-          style={{ borderTop: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}
-        >
+        <div className="flex items-center gap-4 px-4 py-2 border-t border-border bg-ink-300">
           {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
-            <span key={key} style={{ display: "flex", alignItems: "center", gap: 4 }}>
-              <kbd style={{
-                fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)",
-                background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)",
-                padding: "1px 5px",
-              }}>{key}</kbd>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-4)" }}>{label}</span>
+            <span key={key} className="flex items-center gap-1.5">
+              <kbd className="font-mono text-[9px] text-txt-4 bg-ink-400 border border-border-hi px-1.5 py-0.5 tracking-wide">
+                {key}
+              </kbd>
+              <span className="font-mono text-[10px] text-txt-4">{label}</span>
             </span>
           ))}
         </div>

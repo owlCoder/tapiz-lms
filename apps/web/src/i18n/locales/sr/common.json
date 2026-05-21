@@ -127,7 +127,7 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Pretraži stranice...",
+    "placeholder": "Pretražite stranicu, pojam...",
     "noResults": "Nema rezultata",
     "typeToSearch": "Ukucajte za pretragu stranica",
     "recent": "Nedavno",
