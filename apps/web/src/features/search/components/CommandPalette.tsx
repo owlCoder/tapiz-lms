@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAtom, useSetAtom } from "jotai";
-import { commandPaletteOpenAtom, recentSearchesAtom, addRecentSearchAtom } from "../../../store/commandPaletteAtom";
+import { commandPaletteOpenAtom, recentSearchesAtom, addRecentSearchAtom, clearRecentSearchesAtom } from "../../../store/commandPaletteAtom";
 import { useSearch, type SearchResult } from "../hooks/useSearch";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Search, X, Clock, ArrowRight } from "../../../shared/components/icons";
@@ -14,14 +14,20 @@ interface Props {
 
 export function CommandPalette({ navItems }: Props) {
   const { t } = useNamespace("common");
-  const [open, setOpen] = useAtom(commandPaletteOpenAtom);
+  const [open, setOpenRaw] = useAtom(commandPaletteOpenAtom);
   const [recentSearches] = useAtom(recentSearchesAtom);
   const addRecent = useSetAtom(addRecentSearchAtom);
+  const clearRecent = useSetAtom(clearRecentSearchesAtom);
   const navigate = useNavigate();
 
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const setOpen = useCallback((val: boolean) => {
+    if (val) { setQuery(""); setActiveIdx(0); }
+    setOpenRaw(val);
+  }, [setOpenRaw]);
 
   const results = useSearch(query, navItems);
 
@@ -44,14 +50,10 @@ const displayItems: SearchResult[] = useMemo(() => {
   }, [query, results, showRecent, recentSearches, allFlat]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
+    if (!open) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 30);
+    return () => clearTimeout(t);
   }, [open]);
-
-  useEffect(() => { setActiveIdx(0); }, [query]);
 
   const navigate_to = useCallback((item: SearchResult) => {
     if (!item.to) return;
@@ -73,7 +75,7 @@ const displayItems: SearchResult[] = useMemo(() => {
     ? null
     : showRecent
       ? t("commandPalette.recent")
-      : t("commandPalette.suggested") ?? "PREPORUČENO";
+      : t("commandPalette.suggested");
 
   return createPortal(
     <div
@@ -123,12 +125,16 @@ const displayItems: SearchResult[] = useMemo(() => {
         {/* Section label */}
         {sectionLabel && (
           <div style={{
-            padding: "10px 16px 4px",
-            fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 700,
-            letterSpacing: "0.14em", textTransform: "uppercase",
-            color: "var(--color-primary-300)",
+            padding: "10px 16px 4px", display: "flex", alignItems: "center", justifyContent: "space-between",
           }}>
-            {sectionLabel}
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-primary-300)" }}>
+              {sectionLabel}
+            </span>
+            {showRecent && (
+              <button onClick={() => clearRecent()} style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--color-txt-4)", background: "none", border: "none", cursor: "pointer", letterSpacing: "0.06em" }}>
+                <X size={11} />
+              </button>
+            )}
           </div>
         )}
 

@@ -169,8 +169,9 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 px-4 pt-6 pb-24 overflow-x-hidden">
-        <div key={location.pathname} style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+      <main className="sm:hidden flex-1 pb-24 overflow-x-hidden">
+        <PageSearchBar />
+        <div key={location.pathname} className="px-4 pt-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
           {children}
         </div>
       </main>

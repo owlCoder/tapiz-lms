@@ -46,6 +46,8 @@ export const MobileDrawerMenu = ({
     { value: 'sr',      label: t('language.sr'),     short: t('language.srShort') },
     { value: 'sr-Cyrl', label: t('language.srCyrl'), short: t('language.srCyrlShort') },
     { value: 'en',      label: t('language.en'),     short: t('language.enShort') },
+    { value: 'hu',      label: t('language.hu'),     short: t('language.huShort') },
+    { value: 'fr',      label: t('language.fr'),     short: t('language.frShort') },
   ];
 
   if (navItems.length === 0) return null;
@@ -231,7 +233,7 @@ export const MobileDrawerMenu = ({
                       {t("language.label")}
                     </p>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-5 gap-1.5">
                     {LANG_OPTIONS.map(opt => {
                       const active = opt.value === language;
                       return (

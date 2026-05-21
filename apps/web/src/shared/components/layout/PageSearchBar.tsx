@@ -8,39 +8,24 @@ export function PageSearchBar() {
   const setOpen = useSetAtom(commandPaletteOpenAtom);
 
   return (
-    <div
-      className="sticky top-0 z-20 -mx-6 mb-6 px-6 py-3"
-      style={{
-        background: "rgba(17, 21, 30, 0.75)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--color-border)",
-      }}
+    <div className="sticky top-0 z-20 mb-6 py-3 px-4 border-b border-border flex justify-center"
+      style={{ background: "var(--color-ink-100)" }}
     >
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 px-3 py-2 text-left"
+        className="flex w-full sm:max-w-xl items-center gap-3 px-4 h-9 text-left cursor-text"
         style={{
-          background: "var(--color-ink-400)",
+          background: "var(--color-ink-300)",
           border: "1px solid var(--color-border-hi)",
-          color: "var(--color-txt-3)",
-          cursor: "text",
+          borderLeft: "2px solid var(--color-primary-400)",
         }}
       >
-        <Search size={14} style={{ flexShrink: 0 }} />
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, flex: 1 }}>
+        <Search size={14} className="shrink-0 text-primary-400" />
+        <span className="font-mono text-[12px] flex-1 tracking-tight text-txt-3">
           {t("commandPalette.placeholder")}
         </span>
-        <kbd
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 10,
-            color: "var(--color-txt-4)",
-            background: "var(--color-ink-300)",
-            border: "1px solid var(--color-border)",
-            padding: "2px 6px",
-            flexShrink: 0,
-          }}
+        <kbd className="font-mono text-[9px] text-txt-4 border border-border-hi px-1.5 py-0.5 shrink-0 tracking-wide"
+          style={{ background: "var(--color-ink-400)" }}
         >
           Ctrl+K
         </kbd>

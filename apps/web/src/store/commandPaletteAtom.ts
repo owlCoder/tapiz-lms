@@ -18,3 +18,8 @@ export const addRecentSearchAtom = atom(null, (_get, set, query: string) => {
     return next;
   });
 });
+
+export const clearRecentSearchesAtom = atom(null, (_get, set) => {
+  localStorage.removeItem(STORAGE_KEY);
+  set(recentSearchesAtom, []);
+});
