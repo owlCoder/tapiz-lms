@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
@@ -38,6 +39,7 @@ function emptyForm() {
 }
 
 export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm = false }: Props) {
+  const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(autoOpenForm);
   const [editingQuestion, setEditingQuestion] = useState<QuestionDetailDto | null>(null);
@@ -182,13 +184,13 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                   <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <Button size="xs" variant="ghost" icon={<Icon.Edit size={12} />} onClick={() => openEdit(q)} title="Uredi" />
+                  <Button size="xs" variant="ghost" icon={<Icon.Edit size={12} />} onClick={() => openEdit(q)} title={t("banks.editQuestion")} />
                   <Button
                     size="xs"
                     variant="outline-danger"
                     icon={<Icon.Trash size={12} />}
                     onClick={() => setConfirmDeleteQ(q)}
-                    title="Obriši"
+                    title={t("banks.deleteQuestion")}
                   />
                 </div>
               </div>
@@ -221,9 +223,9 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
 
       {confirmDeleteQ && (
         <ConfirmDialog
-          title="Obrisati pitanje?"
+          title={t("banks.deleteQuestionTitle")}
           description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" će biti trajno obrisano.`}
-          confirmLabel="Obriši"
+          confirmLabel={t("banks.deleteQuestionConfirm")}
           danger
           icon={<Icon.Trash size={16} />}
           loading={deleteMutation.isPending}
@@ -254,6 +256,7 @@ function QuestionInlineForm({
   onCancel: () => void;
   isPending: boolean;
 }) {
+  const { t } = useTranslation("knowledge");
   const canSubmit =
     form.text.trim() &&
     (form.type === "truefalse" || (form.options.length >= 2 && form.options.some(o => o.is_correct)));
@@ -287,19 +290,19 @@ function QuestionInlineForm({
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Tip pitanja</label>
         <div className="flex gap-2 flex-wrap">
-          {(["single", "multiple", "truefalse"] as QuestionType[]).map(t => (
+          {(["single", "multiple", "truefalse"] as QuestionType[]).map(qtype => (
             <button
-              key={t}
+              key={qtype}
               type="button"
-              onClick={() => setForm(f => ({ ...f, type: t }))}
+              onClick={() => setForm(f => ({ ...f, type: qtype }))}
               className="px-3 py-1.5 text-xs"
               style={{
-                background: form.type === t ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                border: `1px solid ${form.type === t ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                color: form.type === t ? "var(--color-primary-300)" : "var(--color-txt-3)",
+                background: form.type === qtype ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
+                border: `1px solid ${form.type === qtype ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
+                color: form.type === qtype ? "var(--color-primary-300)" : "var(--color-txt-3)",
               }}
             >
-              {TYPE_LABELS[t]}
+              {TYPE_LABELS[qtype]}
             </button>
           ))}
         </div>
@@ -313,7 +316,7 @@ function QuestionInlineForm({
           onChange={e => setForm(f => ({ ...f, text: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none resize-none"
           style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-          placeholder="Unesite tekst pitanja..."
+          placeholder={t("banks.questionPlaceholder")}
         />
       </div>
 
@@ -413,7 +416,7 @@ function QuestionInlineForm({
           onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
           className="w-full px-3 py-2 text-sm outline-none resize-none"
           style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
-          placeholder="Opciono objašnjenje..."
+          placeholder={t("banks.explanationPlaceholder")}
         />
       </div>
 

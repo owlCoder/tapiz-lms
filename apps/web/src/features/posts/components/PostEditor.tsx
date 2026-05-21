@@ -3,6 +3,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 interface PostEditorProps {
   content: string;
@@ -47,6 +48,7 @@ function Divider() {
 }
 
 export function PostEditor({ content, onChange, readOnly = false, placeholder = "Unesite sadržaj objave..." }: PostEditorProps) {
+  const { t } = useTranslation("subjects");
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ codeBlock: { HTMLAttributes: { class: "tiptap-code-block" } } }),
@@ -95,28 +97,28 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
         <ToolbarButton
           active={editor.isActive("bold")}
           onClick={() => editor.chain().focus().toggleBold().run()}
-          title="Podebljano (Ctrl+B)"
+          title={t("posts.editor.bold")}
         >
           <span className="font-bold">B</span>
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("italic")}
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          title="Kurziv (Ctrl+I)"
+          title={t("posts.editor.italic")}
         >
           <span className="italic">I</span>
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("strike")}
           onClick={() => editor.chain().focus().toggleStrike().run()}
-          title="Precrtano"
+          title={t("posts.editor.strike")}
         >
           <span className="line-through">S</span>
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("code")}
           onClick={() => editor.chain().focus().toggleCode().run()}
-          title="Inline kod"
+          title={t("posts.editor.code")}
         >
           <span style={{ fontFamily: "monospace" }}>`</span>
         </ToolbarButton>
@@ -126,21 +128,21 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
         <ToolbarButton
           active={editor.isActive("heading", { level: 1 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-          title="Naslov 1"
+          title={t("posts.editor.heading1")}
         >
           H1
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("heading", { level: 2 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-          title="Naslov 2"
+          title={t("posts.editor.heading2")}
         >
           H2
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("heading", { level: 3 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-          title="Naslov 3"
+          title={t("posts.editor.heading3")}
         >
           H3
         </ToolbarButton>
@@ -150,28 +152,28 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
         <ToolbarButton
           active={editor.isActive("bulletList")}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          title="Lista sa tačkama"
+          title={t("posts.editor.bulletList")}
         >
           •≡
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("orderedList")}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          title="Numerisana lista"
+          title={t("posts.editor.orderedList")}
         >
           1≡
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("blockquote")}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
-          title="Citat"
+          title={t("posts.editor.blockquote")}
         >
           ❝
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("codeBlock")}
           onClick={() => editor.chain().focus().toggleCodeBlock().run()}
-          title="Blok koda"
+          title={t("posts.editor.codeBlock")}
         >
           {"</>"}
         </ToolbarButton>
@@ -180,13 +182,13 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
 
         <ToolbarButton
           onClick={() => editor.chain().focus().undo().run()}
-          title="Poništi (Ctrl+Z)"
+          title={t("posts.editor.undo")}
         >
           ↩
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().redo().run()}
-          title="Ponovi (Ctrl+Y)"
+          title={t("posts.editor.redo")}
         >
           ↪
         </ToolbarButton>

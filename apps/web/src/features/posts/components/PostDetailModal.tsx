@@ -1,4 +1,5 @@
 ﻿import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
@@ -13,6 +14,7 @@ interface PostDetailModalProps {
 }
 
 export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
+  const { t } = useTranslation("subjects");
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId ?? 0),
     queryFn: () => postService.get(postId!).then(r => r.data),
@@ -36,7 +38,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
       isOpen={postId != null}
       onClose={onClose}
       title={post?.title ?? "Objava"}
-      subtitle="PREGLED OBJAVE"
+      subtitle={t("posts.preview")}
       icon={<Icon.FileText size={18} />}
       size="xl"
       xShown

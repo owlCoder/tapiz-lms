@@ -1,8 +1,9 @@
-﻿// Score sheet statistics panel showing per-column averages and distributions.
+﻿import { useTranslation } from "react-i18next";
 import { numVal } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
+  const { t } = useTranslation("scoresheet");
   const numCols = sheet.columns.filter((c) => c.type !== "text");
   if (numCols.length === 0)
     return (
@@ -104,7 +105,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             {pct !== null && (
               <div className="mb-3">
                 <div className="flex justify-between text-xs text-gray-500 mb-1">
-                  <span>Prosečan učinak</span>
+                  <span>{t("averagePerformance")}</span>
                   <span>{pct}%</span>
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-2">

@@ -108,12 +108,12 @@ export default function FMDepartmentsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Departments */}
           <section>
-            <SectionHeader num="01" title="DEPARTMANI" />
+            <SectionHeader num="01" title={t("departments.sectionDepts")} />
             <div className="border border-border">
               <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
                 <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
-                    {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
+                    {[t("fm.departments.columns.name"), t("fm.departments.columns.short"), t("fm.departments.columns.actions")].map((h) => (
                       <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                     ))}
                   </tr>
@@ -175,7 +175,7 @@ export default function FMDepartmentsPage() {
             <div className="flex items-center justify-between mb-2">
               <SectionHeader
                 num="02"
-                title={selectedDeptObj ? `KATEDRE · ${selectedDeptObj.shortName ?? selectedDeptObj.name}` : "KATEDRE"}
+                title={selectedDeptObj ? `${t("departments.sectionChairs")} · ${selectedDeptObj.shortName ?? selectedDeptObj.name}` : t("departments.sectionChairs")}
               />
               {selectedDept && (
                 <Button variant="outline-secondary" size="xs" icon={<Plus size={12} />}
@@ -206,7 +206,7 @@ export default function FMDepartmentsPage() {
               <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
                 <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
-                    {["NAZIV", "KRATKO IME", "AKCIJE"].map((h) => (
+                    {[t("fm.departments.columns.name"), t("fm.departments.columns.short"), t("fm.departments.columns.actions")].map((h) => (
                       <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                     ))}
                   </tr>

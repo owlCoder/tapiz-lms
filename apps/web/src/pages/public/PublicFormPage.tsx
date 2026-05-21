@@ -174,7 +174,7 @@ export default function PublicFormPage() {
         {form!.closeAt && (
           <div className="flex items-center gap-2.5 px-4 py-3 bg-primary-100 border border-primary-700 rounded-xl text-sm text-primary-700">
             <Icon.Clock size={14} className="shrink-0" />
-            <span>Forma je otvorena do <strong>{fmtDateTime(form!.closeAt)}</strong></span>
+            <span>{t("public.openUntil")} <strong>{fmtDateTime(form!.closeAt)}</strong></span>
           </div>
         )}
         { }
@@ -210,7 +210,7 @@ export default function PublicFormPage() {
             {q.type === "text" && (
               <input
                 className="input-field w-full"
-                placeholder="Vaš odgovor..."
+                placeholder={t("public.textPlaceholder")}
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -220,7 +220,7 @@ export default function PublicFormPage() {
               <textarea
                 className="input-field w-full resize-none"
                 rows={3}
-                placeholder="Vaš odgovor..."
+                placeholder={t("public.textPlaceholder")}
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />
@@ -230,7 +230,7 @@ export default function PublicFormPage() {
               <input
                 type="number"
                 className="input-field w-full"
-                placeholder="0"
+                placeholder={t("public.numberPlaceholder")}
                 value={(answers[q.id!] as string) ?? ""}
                 onChange={e => setAnswer(q.id!, e.target.value)}
               />

@@ -184,7 +184,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               type="number"
               min={1}
               max={300}
-              placeholder="npr. 55"
+              placeholder={t("students.add.indexPlaceholder")}
               value={form.indexNumber}
               onChange={(e) => setField("indexNumber", e.target.value)}
             />
@@ -215,7 +215,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
               type="number"
               min={1}
               max={100}
-              placeholder="1–100"
+              placeholder={t("students.add.groupPlaceholder")}
               value={form.grupa}
               onChange={(e) => setField("grupa", e.target.value)}
             />
@@ -228,7 +228,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <label className="label">{t("students.add.lastNameLabel")}</label>
             <input
               className="input-field w-full"
-              placeholder="Jovanovic"
+              placeholder={t("students.add.lastNamePlaceholder")}
               value={form.lastName}
               onChange={(e) => setField("lastName", e.target.value)}
             />
@@ -238,7 +238,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <label className="label">{t("students.add.firstNameLabel")}</label>
             <input
               className="input-field w-full"
-              placeholder="Danijel"
+              placeholder={t("students.add.firstNamePlaceholder")}
               value={form.firstName}
               onChange={(e) => setField("firstName", e.target.value)}
             />
@@ -260,7 +260,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
             <input
               className="input-field w-full font-mono text-sm"
               type="email"
-              placeholder="prezime.pr55.2020@uns.ac.rs"
+              placeholder={t("students.add.emailPlaceholder")}
               value={form.email}
               onChange={(e) => setEmailField(e.target.value)}
             />

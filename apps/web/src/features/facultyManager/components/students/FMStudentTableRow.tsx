@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function FMStudentTableRow({ s, onToggleActive }: Props) {
+  const { t } = useTranslation("admin");
   const active = s.isActive !== false;
   const smerLabel = s.smer ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}` : "—";
   const toggleBtn = (
@@ -26,7 +28,7 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
       variant={active ? "outline-danger" : "outline-success"} size="xs"
       icon={active ? <UserMinus size={12} /> : <UserCheck size={12} />}
       onClick={() => onToggleActive(s)}>
-      {active ? "Deaktiviraj" : "Aktiviraj"}
+      {active ? t("shared.actions.deactivate") : t("shared.actions.activate")}
     </Button>
   );
   return (

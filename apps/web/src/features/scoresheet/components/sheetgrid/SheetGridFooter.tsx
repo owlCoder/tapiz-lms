@@ -1,4 +1,5 @@
-// Footer row below the grid showing column totals or averages.
+import { useTranslation } from "react-i18next";
+
 interface SheetGridFooterProps {
   visibleRowsCount: number;
   totalRowsCount: number;
@@ -12,6 +13,7 @@ export function SheetGridFooter({
   visibleColsCount,
   hiddenCount,
 }: SheetGridFooterProps) {
+  const { t } = useTranslation("scoresheet");
   return (
     <div className="px-4 py-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
       <span>
@@ -21,7 +23,7 @@ export function SheetGridFooter({
         {" · "}{visibleColsCount} kolona
         {hiddenCount > 0 ? ` (${hiddenCount} skriveno)` : ""}
       </span>
-      <span>Dupli klik na ćeliju za izmenu</span>
+      <span>{t("toolbar.doubleClickHint")}</span>
     </div>
   );
 }

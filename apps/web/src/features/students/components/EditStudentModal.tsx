@@ -127,7 +127,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               className="input-field w-full font-mono text-sm"
               value={form.email}
               onChange={(e) => set("email", e.target.value)}
-              placeholder="email@example.com"
+              placeholder={t("students.edit.emailPlaceholder")}
               type="email"
             />
           </div>
@@ -140,7 +140,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 className="input-field w-full uppercase"
                 value={form.smer}
                 onChange={(e) => set("smer", e.target.value.toUpperCase())}
-                placeholder="PR"
+                placeholder={t("students.edit.majorPlaceholder")}
                 maxLength={10}
               />
             </div>
@@ -151,7 +151,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 value={form.indexNumber}
                 onChange={(e) => set("indexNumber", e.target.value)}
                 type="number"
-                placeholder="123"
+                placeholder={t("students.edit.indexPlaceholder")}
               />
             </div>
             <div>
@@ -161,7 +161,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 value={form.enrollmentYear}
                 onChange={(e) => set("enrollmentYear", e.target.value)}
                 type="number"
-                placeholder="2023"
+                placeholder={t("students.edit.yearPlaceholder")}
               />
             </div>
             <div>
@@ -173,7 +173,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
                 type="number"
                 min="1"
                 max="100"
-                placeholder="—"
+                placeholder={t("students.edit.groupPlaceholder")}
               />
             </div>
           </div>

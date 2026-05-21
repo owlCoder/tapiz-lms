@@ -14,15 +14,30 @@
   "newSheet": "Nova tabela",
   "sheetTab": "Tabela",
   "statsTab": "Statistika",
+  "averagePerformance": "Prosečan učinak",
   "exportExcel": "Izvoz u Excel",
   "exportPdf": "Izvoz u PDF",
   "transferPoints": "Prenos poena",
   "transferTooltip": "Prenesi poene iz prethodne verzije tabele u trenutnu",
   "historyTooltip": "Pregledaj sve prethodne verzije i izmene ove tabele",
   "changeLog": "Spisak izmena",
+  "grid": {
+    "scrollLeft": "Skroluj levo",
+    "scrollRight": "Skroluj desno"
+  },
+  "versionHistory": {
+    "restoring": "Vraćanje verzije...",
+    "restoreTitle": "Vraćanje verzije",
+    "restoreLabel": "Vraćanje"
+  },
+  "pagination": {
+    "prev": "Prethodna",
+    "next": "Sledeća"
+  },
   "toolbar": {
     "searchPlaceholder": "Pretražite tabelu...",
     "shiftEnterHint": "Shift+Enter za prelazak u novi red u tekst koloni",
+    "doubleClickHint": "Dupli klik na ćeliju za izmenu",
     "transferredPoints": "Preneti poeni",
     "saving": "Čuvanje...",
     "unhideAll": "Prikaži sve ({{count}})",

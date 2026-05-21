@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { quizService } from "../../services/knowledgeService";
@@ -8,6 +9,7 @@ import { Bar } from "react-chartjs-2";
 import type { StudentAttemptRowDto } from "../../models/Quiz";
 
 function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose: () => void }) {
+  const { t } = useTranslation("knowledge");
   const { data, isLoading } = useQuery({
     queryKey: qk.quizAttemptResultAssistant(attemptId),
     queryFn: () => quizService.getAttemptResultForAssistant(attemptId).then(r => r.data),
@@ -19,7 +21,7 @@ function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose
         <div className="flex items-center gap-2">
           <Icon.CheckSquare size={13} style={{ color: "var(--color-primary-300)" }} />
           <span className="text-xs font-semibold" style={{ color: "var(--color-txt-2)" }}>
-            Pregled odgovora
+            {t("quiz.colReview")}
             {data && (
               <span className="ml-2 font-mono font-normal" style={{ color: data.percentage >= 50 ? "var(--color-good)" : "var(--color-warn)" }}>
                 {data.score}/{data.maxScore} bod. ({data.percentage}%)
@@ -159,6 +161,7 @@ function groupByStudent(submissions: StudentAttemptRowDto[]): StudentGroup[] {
 }
 
 export function QuizResults({ quizId, quizTitle }: Props) {
+  const { t } = useTranslation("knowledge");
   const [expandedStudentId, setExpandedStudentId] = useState<number | null>(null);
   const [viewAttemptId, setViewAttemptId] = useState<number | null>(null);
 
@@ -248,11 +251,11 @@ export function QuizResults({ quizId, quizTitle }: Props) {
               }}
             >
               <span />
-              <span>Student</span>
-              <span>Indeks</span>
-              <span>Poeni</span>
+              <span>{t("quiz.colStudent")}</span>
+              <span>{t("quiz.colIndex")}</span>
+              <span>{t("quiz.colPoints")}</span>
               <span>%</span>
-              <span>Predata</span>
+              <span>{t("quiz.colSubmitted")}</span>
               <span />
             </div>
 
@@ -316,7 +319,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                     {!hasMultiple && g.best.submittedAt && (
                       <button
                         onClick={e => { e.stopPropagation(); setViewAttemptId(viewAttemptId === g.best.attemptId ? null : g.best.attemptId); }}
-                        title="Pregled odgovora"
+                        title={t("quiz.colReview")}
                         style={{
                           color: viewAttemptId === g.best.attemptId ? "var(--color-primary-300)" : "var(--color-txt-4)",
                           display: "flex", alignItems: "center", justifyContent: "center",
@@ -362,7 +365,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
                             {a.submittedAt && (
                               <button
                                 onClick={() => setViewAttemptId(viewAttemptId === a.attemptId ? null : a.attemptId)}
-                                title="Pregled odgovora"
+                                title={t("quiz.colReview")}
                                 style={{
                                   color: viewAttemptId === a.attemptId ? "var(--color-primary-300)" : "var(--color-txt-4)",
                                   display: "flex", alignItems: "center", justifyContent: "center",

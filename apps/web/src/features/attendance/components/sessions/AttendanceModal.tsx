@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { CheckCircle, X } from "../../../../shared/components/icons";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
@@ -21,6 +22,7 @@ interface Props {
 }
 
 export function AttendanceModal({ session, subjectId, enrolledStudents, onClose }: Props) {
+  const { t } = useTranslation("attendance");
   const [tab, setTab] = useState<AttendanceTab>("svi");
   const [attendances, setAttendances] = useState<Attendance[]>([]);
   const [loading, setLoading] = useState(true);
@@ -150,7 +152,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
               {/* Search */}
               {presentCount + absentCount > 0 && (
                 <div className="px-5 pt-3 pb-0 shrink-0">
-                  <SearchInput value={search} onChange={setSearch} placeholder="Pretražite po imenu, smeru, indeksu..." />
+                  <SearchInput value={search} onChange={setSearch} placeholder={t("modal.searchPlaceholder")} />
                 </div>
               )}
 

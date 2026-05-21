@@ -55,7 +55,7 @@ export default function FMStudentsPage() {
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME I PREZIME", "EMAIL", "SMER / INDEKS", "STATUS", "AKCIJE"].map((h) => (
+                  {[t("fm.students.columns.name"), t("fm.students.columns.email"), t("fm.students.columns.major"), t("fm.students.columns.status"), t("fm.students.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>

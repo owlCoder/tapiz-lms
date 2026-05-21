@@ -125,7 +125,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
       {restoringFull && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl gap-3">
           <span className="w-8 h-8 rounded-full border-4 border-primary-200 border-t-primary-600 animate-spin" />
-          <p className="text-sm font-medium text-gray-700">Vraćanje verzije...</p>
+          <p className="text-sm font-medium text-gray-700">{t("versionHistory.restoring")}</p>
           <p className="text-xs text-gray-400">Molimo sačekajte</p>
         </div>
       )}
@@ -236,7 +236,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
       {confirmRestore && (
         <ConfirmDialog
-          title="Vraćanje verzije"
+          title={t("versionHistory.restoreTitle")}
           description={
             <>
               Da li želite da vratite tabelu na verziju{" "}
@@ -245,7 +245,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
               Trenutno stanje će biti izgubljeno ako nije sačuvano.
             </>
           }
-          confirmLabel="Vraćanje"
+          confirmLabel={t("versionHistory.restoreLabel")}
           loading={restoring === confirmRestore.id}
           onConfirm={handleRestore}
           onCancel={() => setConfirmRestore(null)}

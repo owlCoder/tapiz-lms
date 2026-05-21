@@ -101,7 +101,7 @@ export default function AdminStudentsPage() {
         <AdminSearchInput
           value={search}
           onChange={(v) => { setSearch(v); setPage(1); }}
-          placeholder="Pretraga po imenu, email-u ili broju indeksa..."
+          placeholder={t("students.searchPlaceholder")}
           width={380}
         />
 
@@ -111,7 +111,7 @@ export default function AdminStudentsPage() {
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME I PREZIME", "EMAIL", "INDEKS", "STATUS", "INSTITUCIJA", "AKCIJE"].map((h) => (
+                  {[t("students.columns.name"), t("students.columns.email"), t("students.columns.index"), t("students.columns.status"), t("students.columns.institution"), t("students.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>

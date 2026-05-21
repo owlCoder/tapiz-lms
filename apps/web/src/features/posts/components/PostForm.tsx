@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
@@ -31,6 +32,7 @@ interface PostFormProps {
 }
 
 export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inline = false }: PostFormProps) {
+  const { t } = useTranslation("subjects");
   const qc    = useQueryClient();
   const isEdit = post != null;
 
@@ -149,7 +151,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
           type="text"
           value={title}
           onChange={e => { setTitle(e.target.value); setError(null); }}
-          placeholder="Unesite naslov objave"
+          placeholder={t("posts.titlePlaceholder")}
           className="px-3 py-2 text-sm w-full"
           style={{
             background: "var(--color-ink-300)",

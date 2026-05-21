@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Edit, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
@@ -30,15 +31,16 @@ interface Props {
 }
 
 export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange, onEdit, onToggleActive, onSaveEdit, onCancelEdit, editPending, departments, editChairs, editChairsLoading }: Props) {
+  const { t } = useTranslation("admin");
   const active = a.isActive !== false;
   const actions = (
     <div className="flex gap-1.5">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(a)}>Izmeni</Button>
+      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(a)}>{t("shared.actions.edit")}</Button>
       <Button
         variant={active ? "outline-danger" : "outline-success"} size="xs"
         icon={active ? <UserMinus size={12} /> : <UserCheck size={12} />}
         onClick={() => onToggleActive(a)}>
-        {active ? "Deaktiviraj" : "Aktiviraj"}
+        {active ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
     </div>
   );

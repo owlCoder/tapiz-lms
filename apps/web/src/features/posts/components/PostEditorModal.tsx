@@ -150,7 +150,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
             type="text"
             value={title}
             onChange={e => { setTitle(e.target.value); setError(null); }}
-            placeholder="Unesite naslov objave"
+            placeholder={t("posts.titlePlaceholder")}
             className="px-3 py-2 text-sm w-full"
             style={{
               background: "var(--color-ink-300)",

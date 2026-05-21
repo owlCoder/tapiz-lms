@@ -158,7 +158,7 @@ export default function AdminFacultyManagersPage() {
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME", "EMAIL", "INSTITUCIJA", "STATUS", "AKCIJE"].map((h) => (
+                  {[t("facultyManagers.columns.name"), t("facultyManagers.columns.email"), t("facultyManagers.columns.institution"), t("facultyManagers.columns.status"), t("facultyManagers.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>

@@ -1,4 +1,5 @@
 ﻿import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostForm } from "./PostForm";
 import { PostAttachmentList } from "./PostAttachmentList";
@@ -44,6 +45,7 @@ function AssistantPostRow({
   post, isEditing, subjectId, invalidateKey,
   onStartEdit, onCancelEdit, onDelete, onTogglePublish,
 }: AssistantPostRowProps) {
+  const { t } = useTranslation("subjects");
   const [editPost, setEditPost]   = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
   const { showToast } = useToast();
@@ -155,7 +157,7 @@ function AssistantPostRow({
           >
             {post.isPublished ? "Nacrt" : "Objavi"}
           </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>Obriši</Button>
+          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>{t("posts.delete")}</Button>
         </div>
       </div>
 
@@ -179,6 +181,7 @@ interface AssistantPostListProps {
 }
 
 export function AssistantPostList({ subjectId }: AssistantPostListProps) {
+  const { t } = useTranslation("subjects");
   const qc = useQueryClient();
 
   const [page, setPage]           = useState(1);
@@ -308,9 +311,9 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       {/* Delete confirm */}
       {deleteId != null && (
         <ConfirmDialog
-          title="Brisanje objave"
-          description="Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove."
-          confirmLabel="Obriši"
+          title={t("posts.deleteTitle")}
+          description={t("posts.deleteDesc")}
+          confirmLabel={t("posts.delete")}
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(deleteId)}
           onCancel={() => setDeleteId(null)}

@@ -1,5 +1,6 @@
 // Virtualised scrollable grid rendering rows and columns of a score sheet.
 import { useRef, useDeferredValue, useState, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { SheetToolbar } from "./SheetToolbar";
 import { SheetTableHeader } from "./SheetTableHeader";
 import { SheetVirtualRows } from "./SheetVirtualRows";
@@ -64,6 +65,7 @@ export function SheetGrid({  sheet,
   onAddCol,
 }: Props) {
   "use no memo";
+  const { t } = useTranslation("scoresheet");
   const scrollRef = useRef<HTMLDivElement>(null);
   const deferredSearch = useDeferredValue(searchQuery);
   const isFiltering = deferredSearch !== searchQuery;
@@ -139,7 +141,7 @@ export function SheetGrid({  sheet,
               <button
                 onClick={scrollLeft}
                 className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-white/90 hover:bg-primary-50 border border-gray-200 rounded-r-lg shadow-md text-gray-500 hover:text-primary-600 transition-all"
-                title="Skroluj levo"
+                title={t("grid.scrollLeft")}
                 style={{ marginTop: -12 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -152,7 +154,7 @@ export function SheetGrid({  sheet,
               <button
                 onClick={scrollRight}
                 className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-white/90 hover:bg-primary-50 border border-gray-200 rounded-l-lg shadow-md text-gray-500 hover:text-primary-600 transition-all"
-                title="Skroluj desno"
+                title={t("grid.scrollRight")}
                 style={{ marginTop: -12 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

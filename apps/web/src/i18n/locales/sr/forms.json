@@ -96,7 +96,10 @@
   "public": {
     "requiredField": "Ovo polje je obavezno",
     "submitting": "Slanje...",
-    "submit": "Pošalji odgovore"
+    "submit": "Pošalji odgovore",
+    "openUntil": "Forma je otvorena do",
+    "textPlaceholder": "Vaš odgovor...",
+    "numberPlaceholder": "0"
   },
   "empty": "Nema formi",
   "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",

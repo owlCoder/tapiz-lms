@@ -43,7 +43,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
       <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
         Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite.
       </div>
-      <Button variant="primary" fullWidth onClick={onDone} icon={<Check size={14} />}>Autentifikator aplikacija je sada aktivna</Button>
+      <Button variant="primary" fullWidth onClick={onDone} icon={<Check size={14} />}>{t("login.totpSetup.activated")}</Button>
     </div>
   );
 }

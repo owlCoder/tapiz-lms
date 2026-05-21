@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 export function BackToTop() {
+  const { t } = useTranslation("common");
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -17,7 +19,7 @@ export function BackToTop() {
       onClick={scrollToTop}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      aria-label="Nazad na vrh"
+      aria-label={t("backToTop")}
       style={{
         position: "fixed",
         bottom: "28px",

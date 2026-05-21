@@ -98,6 +98,7 @@
     "empty": "Nema asistenata",
     "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
     "searchPlaceholder": "Pretraga po imenu ili email-u...",
+    "columns": { "name": "IME I PREZIME", "email": "EMAIL", "institution": "INSTITUCIJA", "status": "STATUS", "actions": "AKCIJE" },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
       "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
@@ -118,6 +119,7 @@
     "toggleOpen": "Novi fakultet",
     "toggleClose": "Zatvori",
     "info": "Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci.",
+    "columns": { "name": "NAZIV", "short": "KRATKO", "plan": "PLAN", "license": "LICENCA", "actions": "AKCIJE" },
     "confirm": {
       "deleteTitle": "Obrisati \"{{name}}\"?",
       "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni.",
@@ -158,7 +160,8 @@
     "section": "LISTA STUDENATA",
     "empty": "Nema studenata",
     "info": "Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga.",
-    "searchPlaceholder": "Pretraga po imenu ili email-u...",
+    "searchPlaceholder": "Pretraga po imenu, email-u ili broju indeksa...",
+    "columns": { "name": "IME I PREZIME", "email": "EMAIL", "index": "INDEKS", "status": "STATUS", "institution": "INSTITUCIJA", "actions": "AKCIJE" },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
       "deactivateDesc": "Student neće moći da se prijavi na sistem.",
@@ -176,6 +179,7 @@
     "toggleOpen": "Novi menadžer",
     "toggleClose": "Zatvori",
     "info": "Pregled i upravljanje faculty menadžerima — kreiranje naloga, izmena podataka i kontrola pristupa.",
+    "columns": { "name": "IME", "email": "EMAIL", "institution": "INSTITUCIJA", "status": "STATUS", "actions": "AKCIJE" },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
       "deactivateDesc": "Menadžer neće moći da se prijavi na sistem.",
@@ -205,9 +209,11 @@
     "assistants": {
       "title": "Asistenti fakulteta",
       "subtitle": "Nastavno osoblje · {{count}} asistenata",
+      "section": "LISTA ASISTENATA",
       "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
       "toggleOpen": "Novi asistent",
       "toggleClose": "Zatvori",
+      "columns": { "name": "IME I PREZIME", "email": "EMAIL", "status": "STATUS", "actions": "AKCIJE" },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
         "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
@@ -221,6 +227,7 @@
       "title": "Studenti fakulteta",
       "subtitle": "Pregled i aktivacija · {{count}} studenata",
       "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
+      "columns": { "name": "IME I PREZIME", "email": "EMAIL", "major": "SMER / INDEKS", "status": "STATUS", "actions": "AKCIJE" },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
         "deactivateDesc": "Student neće moći da se prijavi na sistem.",
@@ -232,6 +239,7 @@
     },
     "departments": {
       "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
+      "columns": { "name": "NAZIV", "short": "KRATKO IME", "actions": "AKCIJE" },
       "toggleOpenDept": "Novi departman",
       "toggleCloseDept": "Zatvori",
       "toggleOpenChair": "Nova katedra",

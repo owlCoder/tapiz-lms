@@ -23,7 +23,13 @@
     "empty": "Nema banki pitanja.",
     "questions_one": "{{count}} pitanje",
     "questions_other": "{{count}} pitanja",
-    "newQuestion": "Novo pitanje"
+    "newQuestion": "Novo pitanje",
+    "editQuestion": "Uredi",
+    "deleteQuestion": "Obriši",
+    "deleteQuestionTitle": "Obrisati pitanje?",
+    "deleteQuestionConfirm": "Obriši",
+    "questionPlaceholder": "Unesite tekst pitanja...",
+    "explanationPlaceholder": "Opciono objašnjenje..."
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",
@@ -86,7 +92,12 @@
     "results": "Rezultati",
     "edit": "Izmeni",
     "duplicate": "Duplikat",
-    "copyPrefix": "Kopija — "
+    "copyPrefix": "Kopija — ",
+    "colStudent": "Student",
+    "colIndex": "Indeks",
+    "colPoints": "Poeni",
+    "colSubmitted": "Predata",
+    "colReview": "Pregled odgovora"
   },
   "practical": {
     "allActivities": "Sve aktivnosti",
@@ -114,7 +125,12 @@
     "attachments": "{{count}} fajlova zadatka",
     "uploadRange": "Upload: {{from}} — {{to}}",
     "open": "Otvori",
-    "edit": "Izmeni"
+    "edit": "Izmeni",
+    "gradeButton": "Oceni",
+    "downloadTitle": "Preuzmi",
+    "deleteFileTitle": "Obriši",
+    "deleteFileConfirmTitle": "Obrisati fajl zadatka?",
+    "deleteFileConfirmDesc": "Fajl će biti trajno obrisan."
   },
   "attempt": {
     "loading": "Učitavanje kviza...",

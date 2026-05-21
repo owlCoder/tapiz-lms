@@ -1,15 +1,10 @@
 // Filter strip: zero/low/all pills with icons, search input, CSV export button.
+import { useTranslation } from "react-i18next";
 import { Download, Alert, Users, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
-
-const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [
-  { id: "zero", label: "Nula prisustva", icon: <UserMinus size={13} />, tooltip: "Studenti koji nisu evidentirani ni na jednom terminu" },
-  { id: "low",  label: "Ispod 25%",      icon: <Alert size={13} />,     tooltip: "Studenti cija je stopa prisustva ispod 25% od ukupnog broja termina" },
-  { id: "all",  label: "Svi studenti",   icon: <Users size={13} />,     tooltip: "Prikaži sve upisane studente bez filtriranja" },
-];
 
 interface Props {
   filter: AbsenceFilter;
@@ -25,6 +20,12 @@ export function AbsenceFilterBar({
   filter, search, exporting, hasData,
   onFilterChange, onSearchChange, onExport,
 }: Props) {
+  const { t } = useTranslation("attendance");
+  const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [
+    { id: "zero", label: t("absences.filterZero"), icon: <UserMinus size={13} />, tooltip: t("absences.filterZeroTooltip") },
+    { id: "low",  label: t("absences.filterLow"),  icon: <Alert size={13} />,     tooltip: t("absences.filterLowTooltip") },
+    { id: "all",  label: t("absences.filterAll"),  icon: <Users size={13} />,     tooltip: "" },
+  ];
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
       {/* Filter tabs — same style as SubjectDetailPanel / AttendancesPage */}
@@ -51,7 +52,7 @@ export function AbsenceFilterBar({
           <SearchInput
             value={search}
             onChange={onSearchChange}
-            placeholder="Pretraga po imenu, indeksu..."
+            placeholder={t("absences.searchPlaceholder")}
           />
         </div>
         <Button

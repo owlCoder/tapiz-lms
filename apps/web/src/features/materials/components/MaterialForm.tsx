@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -31,6 +32,7 @@ interface MaterialFormProps {
 }
 
 export function MaterialForm({ subjectId, material, onDone, onCancel, invalidateKey, inline = false, folderSuggestions = [] }: MaterialFormProps) {
+  const { t } = useTranslation("subjects");
   const qc     = useQueryClient();
   const isEdit = material != null;
 
@@ -148,7 +150,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           type="text"
           value={title}
           onChange={e => { setTitle(e.target.value); setError(null); }}
-          placeholder="Unesite naslov materijala"
+          placeholder={t("materials.titlePlaceholder")}
           className="px-3 py-2 text-sm w-full"
           style={{
             background: "var(--color-ink-300)",
@@ -169,7 +171,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
         <textarea
           value={description}
           onChange={e => setDescription(e.target.value)}
-          placeholder="Kratak opis materijala (opciono)"
+          placeholder={t("materials.descPlaceholder")}
           rows={2}
           className="px-3 py-2 text-sm w-full resize-none"
           style={{
@@ -193,7 +195,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           list="folder-suggestions"
           value={folder}
           onChange={e => setFolder(e.target.value)}
-          placeholder="npr. Predavanja, Vežbe, Ispiti (opciono)"
+          placeholder={t("materials.tagsPlaceholder")}
           className="px-3 py-2 text-sm w-full"
           style={{
             background: "var(--color-ink-300)",

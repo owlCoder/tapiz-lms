@@ -134,23 +134,23 @@ export default function FMAssistantsPage() {
         <AdminSearchInput
           value={search}
           onChange={setSearch}
-          placeholder="Pretraga po imenu ili email-u..."
+          placeholder={t("assistants.searchPlaceholder")}
         />
 
         <section>
-          <SectionHeader num="01" title="LISTA ASISTENATA" />
+          <SectionHeader num="01" title={t("fm.assistants.section")} />
           <div className="border border-border">
             <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
-                  {["IME I PREZIME", "EMAIL", "STATUS", "AKCIJE"].map((h) => (
+                  {[t("fm.assistants.columns.name"), t("fm.assistants.columns.email"), t("fm.assistants.columns.status"), t("fm.assistants.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? <FMAssistantSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">Nema asistenata</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("assistants.empty")}</td></tr>
                 ) : filtered.map((a) => (
                   <FMAssistantTableRow
                     key={a.id} a={a}
