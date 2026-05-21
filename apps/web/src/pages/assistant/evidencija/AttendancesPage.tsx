@@ -1,4 +1,4 @@
-// Assistant page showing all attendance records for a subject with export.
+﻿// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -11,7 +11,6 @@ import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSele
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { SessionAttendancePanel } from "../../../features/attendance/components/attendance/SessionAttendancePanel";
 import { AttendanceFilters } from "../../../features/attendance/components/attendance/AttendanceFilters";
@@ -38,7 +37,7 @@ export default function AttendancesPage() {
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
   const { exportAttendances } = usePdfExport();
   const [attendancePage, setAttendancePage] = useState(1);
 
@@ -180,7 +179,6 @@ export default function AttendancesPage() {
           icon={<Trash size={22} className="text-red-500" />}
         />
       )}
-      {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: filtered.length })}

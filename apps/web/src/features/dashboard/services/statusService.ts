@@ -1,9 +1,11 @@
+import { env } from "../../../lib/env";
+
 type ServiceStatus = "operational" | "degraded" | "outage";
 
 export interface ServiceRow { name: string; status: ServiceStatus; latency: number | null; }
 export interface StatusData { updated_at: string; services: ServiceRow[]; }
 
-const base = () => import.meta.env.VITE_API_URL ?? "";
+const base = () => env.VITE_API_URL;
 
 export const statusService = {
   getStatus: (): Promise<StatusData> =>

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+﻿import { useState, useCallback } from "react";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -6,7 +6,6 @@ import { useMySubjects, useSubjectStudents, useInactiveSubjects, useActivateSubj
 import { qk } from "../../../shared/queryKeys";
 import { subjectService } from "../../../features/subjects/services/subjectService";
 import Layout from "../../../shared/components/layout/UILayout";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useSubjectForm } from "../../../features/subjects/hooks/useSubjectForm";
@@ -52,7 +51,7 @@ export default function SubjectsPage() {
   const [availablePage, setAvailablePage] = useState(1);
   const [enrolledPage, setEnrolledPage] = useState(1);
   const [panelTab, setPanelTab] = useState<PanelTab>("studenti");
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
   const form = useSubjectForm();
 
   const [availableFilters, setAvailableFilters] = useState({ smer: "", enrollmentYear: "", search: "" });
@@ -196,7 +195,6 @@ export default function SubjectsPage() {
 
   return (
     <Layout wide>
-      {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       {confirmDeactivate && (
         <ConfirmDialog icon={<X className="text-red-800" size={20} />} title={t("confirm.archiveTitle")} danger

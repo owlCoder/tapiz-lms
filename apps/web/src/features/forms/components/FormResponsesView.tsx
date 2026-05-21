@@ -1,4 +1,4 @@
-// Full responses panel with stats, table, and export actions.
+﻿// Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
@@ -8,7 +8,6 @@ import { formService } from "../services/formService";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../../features/forms/hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";
@@ -32,7 +31,7 @@ export function FormResponsesView({ form, onBack }: Props) {
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
   const [exportingExcel, setExportingExcel] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   useEffect(() => {
     formService.getResponses(form.id)
@@ -101,7 +100,6 @@ export function FormResponsesView({ form, onBack }: Props) {
 
   return (
     <>
-      {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       {detailIdx !== null && data && (
         <DetailModal

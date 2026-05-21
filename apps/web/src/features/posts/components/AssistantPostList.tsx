@@ -1,10 +1,9 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostForm } from "./PostForm";
 import { PostAttachmentList } from "./PostAttachmentList";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
@@ -47,7 +46,7 @@ function AssistantPostRow({
 }: AssistantPostRowProps) {
   const [editPost, setEditPost]   = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -171,7 +170,6 @@ function AssistantPostRow({
         />
       )}
     </div>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }
@@ -194,6 +192,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
     queryKey: qk.postsBySubject(subjectId, page, PAGE_SIZE),
     queryFn: () => postService.listBySubject(subjectId, page, PAGE_SIZE).then(r => r.data),
     placeholderData: prev => prev,
+    staleTime: 2 * 60 * 1000,
   });
 
   const posts      = data?.data      ?? [];

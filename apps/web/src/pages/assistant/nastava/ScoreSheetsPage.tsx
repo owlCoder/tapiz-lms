@@ -1,4 +1,4 @@
-// Assistant page for building and editing score sheets with columns, formulas, and versioning.
+﻿// Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Table, Plus, History } from "../../../shared/components/icons";
@@ -8,7 +8,6 @@ import { SheetContent } from "../../../features/scoresheet/components/sheet/Shee
 import { SheetList } from "../../../features/scoresheet/components/sheet/SheetList";
 import { SheetModalsRenderer } from "../../../features/scoresheet/components/sheet/SheetModalsRenderer";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet/hooks/useSheetQueries";
 import { useCellSaveQueue, useColumnDragDrop } from "../../../features/scoresheet/hooks/useSpreadsheets";
@@ -64,7 +63,6 @@ export default function ScoreSheetsPage() {
 
   return (
     <Layout wide>
-      {actions.toast && <Toast message={actions.toast.message} ok={actions.toast.ok} />}
 
       <SheetModalsRenderer
         showNewSheet={actions.showNewSheet}

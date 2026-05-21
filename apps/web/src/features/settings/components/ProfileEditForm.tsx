@@ -1,11 +1,24 @@
 // Form for editing the current user's basic profile data.
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SInput } from "./shared/SInput";
 import { ErrBanner } from "./shared/ErrBanner";
 import { X, Check, User } from "../../../shared/components/icons";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../../../features/settings/hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields, type ProfileAssistantFields } from "../schemas/settingsSchemas";
+
+const labelStyle = {
+  display: "block",
+  fontFamily: "var(--font-mono)",
+  fontSize: 9,
+  fontWeight: 600,
+  letterSpacing: "0.15em",
+  textTransform: "uppercase" as const,
+  color: "var(--color-txt-4)",
+  marginBottom: 6,
+};
 
 interface Props {
   isAssistant: boolean;
@@ -17,81 +30,95 @@ interface Props {
   onSuccess: () => void;
 }
 
-export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName, initialEmail, initialGrupa, onBack, onSuccess }: Props) {
+function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail, onBack, onSuccess }: Omit<Props, "isAssistant" | "initialGrupa">) {
   const { t } = useNamespace('settings');
-  const [firstName, setFirstName] = useState(initialFirstName);
-  const [lastName, setLastName] = useState(initialLastName);
-  const [email, setEmail] = useState(initialEmail ?? "");
-  const [grupa, setGrupa] = useState(initialGrupa != null ? String(initialGrupa) : "");
-  const [error, setError] = useState<string | null>(null);
-
-  const updateStudent = useUpdateStudentProfile();
+  const [serverError, setServerError] = useState<string | null>(null);
   const updateAssistant = useUpdateAssistantProfile();
-  const isPending = updateStudent.isPending || updateAssistant.isPending;
 
-  const handleSave = async () => {
-    setError(null);
-    if (!firstName.trim() || !lastName.trim()) {
-      setError(t("profile.errors.nameRequired"));
-      return;
-    }
+  const { register, handleSubmit } = useForm<ProfileAssistantFields>({
+    resolver: zodResolver(profileAssistantSchema),
+    defaultValues: { firstName: initialFirstName, lastName: initialLastName, email: initialEmail ?? "" },
+  });
+
+  const onValid = async (data: ProfileAssistantFields) => {
+    setServerError(null);
     try {
-      if (isAssistant) {
-        await updateAssistant.mutateAsync({ firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() || undefined });
-      } else {
-        const grupaNum = grupa.trim() === "" ? null : parseInt(grupa.trim(), 10);
-        if (grupa.trim() !== "" && (isNaN(grupaNum!) || grupaNum! < 1 || grupaNum! > 100)) {
-          setError(t("profile.errors.groupRange"));
-          return;
-        }
-        await updateStudent.mutateAsync({ firstName: firstName.trim(), lastName: lastName.trim(), grupa: grupaNum });
-      }
+      await updateAssistant.mutateAsync({ firstName: data.firstName.trim(), lastName: data.lastName.trim(), email: data.email?.trim() || undefined });
       onSuccess();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? t("profile.errors.updateError"));
+      setServerError(ax.response?.data?.message ?? t("profile.errors.updateError"));
     }
   };
 
   return (
+    <div className="space-y-3">
+      <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateAssistant.isPending} {...register("firstName")} /></div>
+      <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateAssistant.isPending} {...register("lastName")} /></div>
+      <div><label style={labelStyle}>{t("profile.email")}</label><input type="email" className="input-field" style={{ width: "100%" }} placeholder={t("profile.emailPlaceholder")} disabled={updateAssistant.isPending} {...register("email")} /></div>
+      {serverError && <ErrBanner msg={serverError} />}
+      <div className="flex gap-2 pt-1">
+        <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateAssistant.isPending}>{t("common.cancel")}</Button>
+        <Button variant="primary" fullWidth loading={updateAssistant.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>
+      </div>
+    </div>
+  );
+}
+
+function StudentProfileForm({ initialFirstName, initialLastName, initialGrupa, onBack, onSuccess }: Omit<Props, "isAssistant" | "initialEmail">) {
+  const { t } = useNamespace('settings');
+  const [serverError, setServerError] = useState<string | null>(null);
+  const updateStudent = useUpdateStudentProfile();
+
+  const { register, handleSubmit } = useForm<ProfileStudentFields>({
+    resolver: zodResolver(profileStudentSchema),
+    defaultValues: { firstName: initialFirstName, lastName: initialLastName, grupa: initialGrupa != null ? String(initialGrupa) : "" },
+  });
+
+  const onValid = async (data: ProfileStudentFields) => {
+    setServerError(null);
+    try {
+      const grupaNum = data.grupa ? parseInt(data.grupa, 10) : null;
+      await updateStudent.mutateAsync({ firstName: data.firstName.trim(), lastName: data.lastName.trim(), grupa: grupaNum });
+      onSuccess();
+    } catch (err: unknown) {
+      const ax = err as import("axios").AxiosError<{ message?: string }>;
+      setServerError(ax.response?.data?.message ?? t("profile.errors.updateError"));
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateStudent.isPending} {...register("firstName")} /></div>
+      <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateStudent.isPending} {...register("lastName")} /></div>
+      <div><label style={labelStyle}>{t("profile.group")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.groupPlaceholder")} disabled={updateStudent.isPending} {...register("grupa")} /></div>
+      {serverError && <ErrBanner msg={serverError} />}
+      <div className="flex gap-2 pt-1">
+        <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateStudent.isPending}>{t("common.cancel")}</Button>
+        <Button variant="primary" fullWidth loading={updateStudent.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>
+      </div>
+    </div>
+  );
+}
+
+export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName, initialEmail, initialGrupa, onBack, onSuccess }: Props) {
+  const { t } = useNamespace('settings');
+
+  return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
       <div className="flex items-center gap-3 mb-5">
-        <div style={{
-          width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
-          background: "var(--color-icon-bg)", border: "1px solid var(--color-border-hi)",
-          color: "var(--color-primary-300)",
-        }}>
+        <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}>
           <User size={18} />
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>
-            {t("profile.title")}
-          </div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
-            {isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}
-          </div>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>{t("profile.title")}</div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>{isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}</div>
         </div>
       </div>
-
-      <div className="space-y-3">
-        <SInput label={t("profile.firstName")} value={firstName} onChange={setFirstName} placeholder={t("profile.firstNamePlaceholder")} disabled={isPending} />
-        <SInput label={t("profile.lastName")} value={lastName} onChange={setLastName} placeholder={t("profile.lastNamePlaceholder")} disabled={isPending} />
-        {isAssistant && (
-          <SInput label={t("profile.email")} type="email" value={email} onChange={setEmail} placeholder={t("profile.emailPlaceholder")} disabled={isPending} />
-        )}
-        {!isAssistant && (
-          <SInput label={t("profile.group")} value={grupa} onChange={setGrupa} placeholder={t("profile.groupPlaceholder")} disabled={isPending} />
-        )}
-        {error && <ErrBanner msg={error} />}
-        <div className="flex gap-2 pt-1">
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={isPending}>
-            {t("common.cancel")}
-          </Button>
-          <Button variant="primary" fullWidth loading={isPending} icon={<Check size={14} />} onClick={handleSave}>
-            {t("profile.save")}
-          </Button>
-        </div>
-      </div>
+      {isAssistant
+        ? <AssistantProfileForm initialFirstName={initialFirstName} initialLastName={initialLastName} initialEmail={initialEmail} onBack={onBack} onSuccess={onSuccess} />
+        : <StudentProfileForm initialFirstName={initialFirstName} initialLastName={initialLastName} initialGrupa={initialGrupa} onBack={onBack} onSuccess={onSuccess} />
+      }
     </div>
   );
 }

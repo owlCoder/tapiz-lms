@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { env } from "../../lib/env";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -75,7 +76,7 @@ export default function StatusPage() {
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
 
   useEffect(() => {
-    const base = import.meta.env.VITE_API_URL ?? "";
+    const base = env.VITE_API_URL;
     fetch(`${base}/status`)
       .then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<StatusData>; })
       .then(d  => { setData(d); setLoading(false); })

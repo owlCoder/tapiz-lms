@@ -1,41 +1,40 @@
 import { useNamespace } from '../../i18n/useNamespace';
-// pages/auth/ResetPasswordPage.tsx
-// Reads ?token= from URL, shows a new-password form, and calls confirmPasswordReset.
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-
 import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
+import { resetPasswordSchema, type ResetPasswordFields } from "../../features/auth/schemas/authSchemas";
 
 export default function ResetPasswordPage() {
   const { t } = useNamespace('auth');
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") ?? "";
 
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async () => {
+  const { register, handleSubmit, watch, formState: { isSubmitting } } = useForm<ResetPasswordFields>({
+    resolver: zodResolver(resetPasswordSchema),
+  });
+
+  const newPassword = watch("newPassword", "");
+  const confirmPassword = watch("confirmPassword", "");
+
+  const onValid = async (data: ResetPasswordFields) => {
     if (!token) { setError(t("resetPassword.errors.noToken")); return; }
-    if (newPassword.length < 6) { setError(t("resetPassword.errors.minLength")); return; }
-    if (newPassword !== confirmPassword) { setError(t("resetPassword.errors.noMatch")); return; }
-    setLoading(true);
     setError("");
     try {
-      await authService.confirmPasswordReset(token, newPassword);
+      await authService.confirmPasswordReset(token, data.newPassword);
       setSuccess(true);
     } catch {
       setError(t("resetPassword.errors.invalidLink"));
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -43,10 +42,8 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left panel */}
       <LoginLeftPanel />
 
-      {/* Right panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
 
@@ -103,7 +100,6 @@ export default function ResetPasswordPage() {
                   </div>
                 )}
 
-                {/* New password */}
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <p className="pb-1">{t("resetPassword.newPassword")}</p>
                   <div className="relative">
@@ -114,9 +110,8 @@ export default function ResetPasswordPage() {
                       type={showNew ? "text" : "password"}
                       className="input-field pl-10 pr-10"
                       placeholder="••••••••"
-                      value={newPassword}
-                      onChange={(e) => { setNewPassword(e.target.value); setError(""); }}
                       autoComplete="new-password"
+                      {...register("newPassword")}
                     />
                     <button
                       type="button"
@@ -130,7 +125,6 @@ export default function ResetPasswordPage() {
                   <PasswordStrength password={newPassword} />
                 </div>
 
-                {/* Confirm password */}
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
                   <p className="pb-1">{t("resetPassword.confirmPassword")}</p>
                   <div className="relative">
@@ -141,10 +135,8 @@ export default function ResetPasswordPage() {
                       type={showConfirm ? "text" : "password"}
                       className="input-field pl-10 pr-10"
                       placeholder="••••••••"
-                      value={confirmPassword}
-                      onChange={(e) => { setConfirmPassword(e.target.value); setError(""); }}
-                      onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                       autoComplete="new-password"
+                      {...register("confirmPassword")}
                     />
                     <button
                       type="button"
@@ -168,12 +160,12 @@ export default function ResetPasswordPage() {
                     variant="primary"
                     fullWidth
                     size="lg"
-                    onClick={handleSubmit}
-                    loading={loading}
+                    onClick={handleSubmit(onValid)}
+                    loading={isSubmitting}
                     icon={<LockIcon size={15} />}
-                    iconRight={!loading ? <ArrowRight size={15} /> : undefined}
+                    iconRight={!isSubmitting ? <ArrowRight size={15} /> : undefined}
                   >
-                    {loading ? t("resetPassword.saving") : t("resetPassword.submit")}
+                    {isSubmitting ? t("resetPassword.saving") : t("resetPassword.submit")}
                   </Button>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { Column } from "../../../shared/models/Column";
+import { env } from "../../../lib/env";
 
-const EXCEL_API = () => import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
+const EXCEL_API = () => env.VITE_EXCEL_API_URL;
 
 export interface ExcelExportPayload {
   sheetName: string;

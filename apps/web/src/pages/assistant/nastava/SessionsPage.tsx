@@ -1,4 +1,4 @@
-// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
+﻿// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
@@ -17,7 +17,6 @@ import { TypeFilterBar } from "../../../features/attendance/components/sessions/
 import { SessionsDesktopTable } from "../../../features/attendance/components/sessions/desktop/SessionsDesktopTable";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { useToast } from "../../../shared/hooks/useToast";
 import { Pdf, Refresh, Trash } from "../../../shared/components/icons/ActionIcons";
 import { SessionsMobileCards } from "../../../features/attendance/components/sessions/mobile/SessionMobileCard";
@@ -39,7 +38,7 @@ export default function SessionsPage() {
   const [sessionsPage, setSessionsPage] = useState(1);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [pageSearch, setPageSearch] = useState("");
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const { data: sessions = [], isLoading, isFetching } = useSessions(subjectId); const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const allStudents = enrolledRaw.map((ss) => ss.student);
@@ -117,7 +116,6 @@ export default function SessionsPage() {
 
   return (
     <Layout wide>
-      {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       {confirmDeleteId && (
         <ConfirmDialog

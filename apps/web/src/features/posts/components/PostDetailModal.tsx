@@ -1,8 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import * as Icon from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
@@ -18,8 +17,9 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     queryKey: qk.post(postId ?? 0),
     queryFn: () => postService.get(postId!).then(r => r.data),
     enabled: postId != null,
+    staleTime: 5 * 60 * 1000,
   });
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -84,7 +84,6 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
         </div>
       )}
     </BaseModal>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }

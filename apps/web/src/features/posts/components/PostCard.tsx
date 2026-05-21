@@ -1,8 +1,7 @@
-import { useTranslation } from "react-i18next";
+﻿import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { PostAttachmentList } from "./PostAttachmentList";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { postService } from "../services/postService";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { PostSummaryDto } from "../models/PostSummaryDto";
@@ -30,7 +29,7 @@ interface PostCardProps {
 
 export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onTogglePublish }: PostCardProps) {
   const { t } = useTranslation("subjects");
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -138,7 +137,6 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
         )}
       </div>
     </div>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }

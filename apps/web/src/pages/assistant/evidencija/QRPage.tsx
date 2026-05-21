@@ -1,5 +1,6 @@
 // Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
+import { env } from "../../../lib/env";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance/hooks/useSessionQueries";
@@ -79,7 +80,7 @@ export default function QRPage() {
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title={t("qr.page.title")}
-          subtitle={t("qr.page.subtitle", { minutes: parseInt(import.meta.env.VITE_QR_EXPIRY ?? "300") / 60 })}
+          subtitle={t("qr.page.subtitle", { minutes: parseInt(env.VITE_QR_EXPIRY ?? "300") / 60 })}
         />
 
         <InfoBanner text={t("qr.page.info")} />

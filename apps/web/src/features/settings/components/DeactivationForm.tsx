@@ -1,10 +1,13 @@
 // Form to initiate account deactivation with a confirmation step.
-import { useState, useRef, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRef, useEffect, useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { ErrBanner } from "./shared/ErrBanner";
 import { X, Alert, Ban } from "../../../shared/components/icons";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
 
 interface DeactivationFormProps {
   onBack: () => void;
@@ -13,36 +16,30 @@ interface DeactivationFormProps {
 
 export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps) {
   const { t } = useNamespace('settings');
-  const [deactPw, setDeactPw] = useState("");
-  const [deactErr, setDeactErr] = useState<string | null>(null);
-  const [deactLoading, setDeactLoading] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const { register, handleSubmit, formState: { isSubmitting } } = useForm<DeactivationFields>({
+    resolver: zodResolver(deactivationSchema),
+  });
+
+  const { ref: rhfRef, ...rest } = register("password");
 
   useEffect(() => {
     setTimeout(() => inputRef.current?.focus(), 60);
   }, []);
 
-  const handleDeactivate = async () => {
-    if (!deactPw) {
-      setDeactErr(t("deactivation.errors.passwordRequired"));
-      return;
-    }
-    setDeactLoading(true);
-    setDeactErr(null);
+  const onValid = async (data: DeactivationFields) => {
+    setServerError(null);
     try {
-      if (isAssistant) {
-        await authService.deactivateAccount(deactPw);
-      } else {
-        await authService.deactivateStudentAccount(deactPw);
-      }
+      if (isAssistant) await authService.deactivateAccount(data.password);
+      else await authService.deactivateStudentAccount(data.password);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       window.location.href = "/login";
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setDeactErr(ax.response?.data?.message ?? t("deactivation.errors.deactivateError"));
-    } finally {
-      setDeactLoading(false);
+      setServerError(ax.response?.data?.message ?? t("deactivation.errors.deactivateError"));
     }
   };
 
@@ -72,25 +69,23 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
             {t("deactivation.currentPassword")}
           </label>
           <input
-            ref={inputRef}
             type="password"
-            value={deactPw}
-            onChange={(e) => setDeactPw(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleDeactivate()}
             placeholder="••••••••"
             className="input-field"
             style={{ width: "100%", borderColor: "rgba(255,122,77,0.4)" }}
-            disabled={deactLoading}
+            disabled={isSubmitting}
+            ref={(el) => { rhfRef(el); (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = el; }}
+            {...rest}
           />
         </div>
 
-        {deactErr && <ErrBanner msg={deactErr} />}
+        {serverError && <ErrBanner msg={serverError} />}
 
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" fullWidth loading={deactLoading} icon={<Alert size={14} />} onClick={handleDeactivate}>
+          <Button variant="danger" fullWidth loading={isSubmitting} icon={<Alert size={14} />} onClick={handleSubmit(onValid)}>
             {t("deactivation.confirm")}
           </Button>
         </div>

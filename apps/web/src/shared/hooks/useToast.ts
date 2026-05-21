@@ -1,19 +1,14 @@
-// Hook managing a single auto-clearing toast notification.
-import { useState, useCallback } from "react";
-
-interface ToastState {
-  message: string;
-  ok: boolean;
-  durationMs: number;
-}
+import { useSetAtom } from "jotai";
+import { useCallback } from "react";
+import { toastAtom } from "../../store/toastAtom";
 
 export function useToast(durationMs = 5000) {
-  const [toast, setToast] = useState<ToastState | null>(null);
+  const setToast = useSetAtom(toastAtom);
 
   const showToast = useCallback((message: string, ok: boolean) => {
     setToast({ message, ok, durationMs });
     setTimeout(() => setToast(null), durationMs);
-  }, [durationMs]);
+  }, [setToast, durationMs]);
 
-  return { toast, showToast };
+  return { showToast };
 }

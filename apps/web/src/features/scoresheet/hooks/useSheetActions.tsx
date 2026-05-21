@@ -1,4 +1,4 @@
-// Hook encapsulating all data-mutation actions for the score-sheets page.
+﻿// Hook encapsulating all data-mutation actions for the score-sheets page.
 import { useCallback, useState, ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -11,8 +11,9 @@ import { excelService } from "../services/excelService";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
+import { env } from "../../../lib/env";
 
-const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
+const PDF_API = env.VITE_PDF_API_URL;
 
 interface Confirm {
   title: string;
@@ -30,7 +31,7 @@ export function useSheetActions(
   setActiveSheetId: (id: number | null) => void,
 ) {
   const qc = useQueryClient();
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
   const { t } = useNamespace("scoresheet");
 
   const [confirm, setConfirm]           = useState<Confirm | null>(null);
@@ -198,7 +199,7 @@ export function useSheetActions(
   }, [qc, activeSheetId]);
 
   return {
-    toast, showToast,
+    showToast,
     confirm, setConfirm,
     exportingPdf, exportingExcel,
     editingCol, setEditingCol,

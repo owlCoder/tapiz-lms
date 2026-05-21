@@ -1,36 +1,33 @@
 import { useNamespace } from '../../i18n/useNamespace';
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
-
 import { authService } from "../../services/authService";
 import { Mail, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { Button } from "../../shared/components/ui/forms/Button";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { TapizCaptcha } from "../../features/auth/components/TapizCaptcha";
+import { forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth/schemas/authSchemas";
+import { useState } from "react";
 
 export default function ForgotPasswordPage() {
   const { t } = useNamespace('auth');
-  const [email, setEmail] = useState("");
   const [captchaPassed, setCaptchaPassed] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async () => {
+  const { register, handleSubmit, getValues, formState: { isSubmitting } } = useForm<ForgotPasswordFields>({
+    resolver: zodResolver(forgotPasswordSchema),
+  });
+
+  const onValid = async (data: ForgotPasswordFields) => {
     if (!captchaPassed) return;
-    if (!email.trim()) {
-      setError(t("forgotPassword.errors.emptyEmail"));
-      return;
-    }
-    setLoading(true);
     setError("");
     try {
-      await authService.requestPasswordReset(email.trim().toLowerCase());
+      await authService.requestPasswordReset(data.email.trim().toLowerCase());
       setSuccess(true);
     } catch {
       setError(t("forgotPassword.errors.sendError"));
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -38,7 +35,6 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex">
       <LoginLeftPanel />
 
-      {/* Right panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12" style={{ background: "var(--color-ink-100)" }}>
         <div
           className="w-full max-w-90"
@@ -51,7 +47,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h2 className="text-xl font-bold text-gray-900">{t("forgotPassword.success.title")}</h2>
               <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
-                {t("forgotPassword.success.message", { email })}
+                {t("forgotPassword.success.message", { email: getValues("email") })}
               </p>
               <Link
                 to="/login"
@@ -98,13 +94,8 @@ export default function ForgotPasswordPage() {
                       type="email"
                       className="input-field pl-10"
                       placeholder="prezime.pr1.2026@uns.ac.rs"
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        setError("");
-                      }}
-                      onKeyDown={(e) => e.key === "Enter" && captchaPassed && handleSubmit()}
                       autoComplete="email"
+                      {...register("email")}
                     />
                   </div>
                 </div>
@@ -112,18 +103,17 @@ export default function ForgotPasswordPage() {
                 <TapizCaptcha onVerified={() => setCaptchaPassed(true)} />
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "320ms" }}>
-                  
                   <Button
                     variant="primary"
                     fullWidth
                     size="lg"
-                    onClick={handleSubmit}
-                    loading={loading}
+                    onClick={handleSubmit(onValid)}
+                    loading={isSubmitting}
                     icon={<Mail size={15} />}
-                    iconRight={!loading ? <ArrowRight size={15} /> : undefined}
+                    iconRight={!isSubmitting ? <ArrowRight size={15} /> : undefined}
                     disabled={!captchaPassed}
                   >
-                    {loading ? t("forgotPassword.sending") : t("forgotPassword.submit")}
+                    {isSubmitting ? t("forgotPassword.sending") : t("forgotPassword.submit")}
                   </Button>
                 </div>
               </div>

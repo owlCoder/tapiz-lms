@@ -1,10 +1,12 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-// components/auth/LoginForm.tsx
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-
 import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
+import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
+import { useState } from "react";
 
 interface LoginFormProps {
   loading: boolean;
@@ -14,19 +16,14 @@ interface LoginFormProps {
   onErrorClear: () => void;
 }
 
-export default function LoginForm({
-  loading,
-  error,
-  shake,
-  onSubmit,
-  onErrorClear,
-}: LoginFormProps) {
+export default function LoginForm({ loading, error, shake, onSubmit, onErrorClear }: LoginFormProps) {
   const { t } = useNamespace('auth');
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
+  const { register, handleSubmit } = useForm<LoginFields>({
+    resolver: zodResolver(loginSchema),
+  });
 
-  const handleSubmit = () => onSubmit(email, password);
+  const onValid = (data: LoginFields) => onSubmit(data.email, data.password);
 
   return (
     <>
@@ -35,7 +32,7 @@ export default function LoginForm({
         <p className="text-gray-400 mt-1 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 
-      {import.meta.env.VITE_DEV_ENV === "true" && (
+      {env.VITE_DEV_ENV === "true" && (
         <div
           className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800"
           style={{ animation: "var(--animate-scale-in)" }}
@@ -49,7 +46,6 @@ export default function LoginForm({
             <p className="text-primary-700 text-xs mt-2">
               {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
             </p>
-
             <br />
             <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>
             <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
@@ -83,11 +79,8 @@ export default function LoginForm({
               type="email"
               className="input-field pl-10"
               placeholder="prezime.pr1.2026@uns.ac.rs"
-              value={email}
-              onChange={(e) => { setEmail(e.target.value); onErrorClear(); }}
-              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-              required
               autoComplete="email"
+              {...register("email", { onChange: () => onErrorClear() })}
             />
           </div>
         </div>
@@ -102,11 +95,8 @@ export default function LoginForm({
               type={showPw ? "text" : "password"}
               className="input-field pl-10 pr-10"
               placeholder="••••••••"
-              value={password}
-              onChange={(e) => { setPassword(e.target.value); onErrorClear(); }}
-              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-              required
               autoComplete="current-password"
+              {...register("password", { onChange: () => onErrorClear() })}
             />
             <button
               type="button"
@@ -124,7 +114,7 @@ export default function LoginForm({
             variant="primary"
             fullWidth
             size="lg"
-            onClick={handleSubmit}
+            onClick={handleSubmit(onValid)}
             loading={loading}
             icon={<LockIcon size={15} />}
             iconRight={!loading ? <ArrowRight size={15} /> : undefined}

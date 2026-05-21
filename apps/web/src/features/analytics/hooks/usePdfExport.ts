@@ -4,8 +4,9 @@ import type { Attendance } from "../../../shared/models/Attendance";
 import { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { Subject } from "../../../shared/models/Subject";
 import { SessionExportRow } from "../../../shared/models/SessionExportRow";
+import { env } from "../../../lib/env";
 
-const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "";
+const PDF_API = env.VITE_PDF_API_URL;
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
   const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -6,7 +6,6 @@ import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { useStudents, useUpdateStudent, useResetStudentPassword, useCreateStudent } from "../../../features/students/hooks/useStudentQueries";
 import { qk } from "../../../shared/queryKeys";
 import Layout from "../../../shared/components/layout/UILayout";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
@@ -45,7 +44,7 @@ export default function StudentsPage() {
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
   const [addStudentOpen, setAddStudentOpen] = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -142,7 +141,6 @@ export default function StudentsPage() {
           onCancel={() => setEditStudent(null)}
         />
       )}
-      {toast && <Toast message={toast.message} ok={toast.ok} />}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isLoading ? (

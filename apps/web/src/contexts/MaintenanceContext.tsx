@@ -2,8 +2,9 @@
 // polled every 10 s so all clients reflect the real server state.
 import { useState, useEffect, useCallback, ReactNode } from "react";
 import { Ctx } from "../features/dashboard/hooks/useMaintenance";
+import { env } from "../lib/env";
 
-const API_BASE = import.meta.env.VITE_API_URL ?? "/api";
+const API_BASE = env.VITE_API_URL;
 const POLL_INTERVAL_MS = 10_000;
 
 interface StatusResponse {

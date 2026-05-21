@@ -1,8 +1,9 @@
 // Helper hook for exporting form responses to PDF and Excel via external APIs.
 import { FormResponsesData } from "../models/FormResponsesData";
+import { env } from "../../../lib/env";
 
-const PDF_API = import.meta.env.VITE_PDF_API_URL ?? "https://evident-pdf-api.vercel.app";
-const EXCEL_API = import.meta.env.VITE_EXCEL_API_URL ?? "https://evident-excel-api.vercel.app";
+const PDF_API = env.VITE_PDF_API_URL;
+const EXCEL_API = env.VITE_EXCEL_API_URL;
 
 interface FormExportPayload {
   formTitle: string;

@@ -3,6 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   useNotifications as useNotificationsQuery,
   useUnreadCount,
+  NOTIF_PAGE,
+  NOTIF_LIMIT,
 } from "./useNotificationQueries";
 import { qk } from "../../../shared/queryKeys";
 import { notificationService } from "../../../services/notificationService";
@@ -23,7 +25,7 @@ export function useNotifications() {
     try {
       await notificationService.markAllRead();
       qc.setQueryData<PageResult<AppNotification>>(
-        [...qk.notifications(), 1, 50],
+        [...qk.notifications(), NOTIF_PAGE, NOTIF_LIMIT],
         (prev) => prev ? { ...prev, data: prev.data.map((n) => ({ ...n, isRead: true })) } : prev,
       );
       qc.setQueryData(qk.notifUnread(), 0);
@@ -34,7 +36,7 @@ export function useNotifications() {
     try {
       await notificationService.markOneRead(id);
       qc.setQueryData<PageResult<AppNotification>>(
-        [...qk.notifications(), 1, 50],
+        [...qk.notifications(), NOTIF_PAGE, NOTIF_LIMIT],
         (prev) => prev ? { ...prev, data: prev.data.map((n) => (n.id === id ? { ...n, isRead: true } : n)) } : prev,
       );
       qc.setQueryData<number>(qk.notifUnread(), (prev) =>

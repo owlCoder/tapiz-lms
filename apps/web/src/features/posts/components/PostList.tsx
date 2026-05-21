@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
@@ -8,7 +8,6 @@ import { PostDetailModal } from "./PostDetailModal";
 import { PostEditorModal } from "./PostEditorModal";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
@@ -39,11 +38,12 @@ function extractPlainText(content: unknown): string {
 function StudentPostCard({ postId }: { postId: number }) {
   const { t } = useTranslation("subjects");
   const [expanded, setExpanded] = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId),
     queryFn: () => postService.get(postId).then(r => r.data),
+    staleTime: 5 * 60 * 1000,
   });
 
   const handleDownload = async (attachmentId: number) => {
@@ -130,7 +130,6 @@ function StudentPostCard({ postId }: { postId: number }) {
         )}
       </div>
     </div>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }
@@ -149,6 +148,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
     queryKey: qk.postsBySubject(subjectId, page, PAGE_SIZE),
     queryFn: () => postService.listBySubject(subjectId, page, PAGE_SIZE).then(r => r.data),
     placeholderData: prev => prev,
+    staleTime: 2 * 60 * 1000,
   });
 
   const posts      = data?.data      ?? [];

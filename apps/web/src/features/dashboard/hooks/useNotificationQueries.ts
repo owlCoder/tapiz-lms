@@ -3,7 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { notificationService } from "../../../services/notificationService";
 import { qk } from "../../../shared/queryKeys";
 
-export function useNotifications(isStudent = false, page = 1, limit = 50) {
+export const NOTIF_PAGE = 1;
+export const NOTIF_LIMIT = 50;
+
+export function useNotifications(isStudent = false, page = NOTIF_PAGE, limit = NOTIF_LIMIT) {
   return useQuery({
     queryKey: [...qk.notifications(), page, limit],
     queryFn: () => notificationService.getAll(page, limit).then((r) => r.data),

@@ -1,6 +1,7 @@
 // Axios instance with auth-token injection and proactive JWT refresh interceptors.
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
+import { env } from "../lib/env";
 
 interface JwtClaims {
   exp: number;
@@ -33,7 +34,7 @@ async function tryRefreshToken(): Promise<string | null> {
   if (!refreshInFlight) {
     refreshInFlight = axios
       .post<{ token: string; role: string; firstName: string; lastName: string }>(
-        `${import.meta.env.VITE_API_URL ?? "/api"}/auth/refresh`,
+        `${env.VITE_API_URL}/auth/refresh`,
         {},
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
       )
@@ -58,7 +59,7 @@ async function tryRefreshToken(): Promise<string | null> {
 }
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? "/api",
+  baseURL: env.VITE_API_URL,
   headers: { "Content-Type": "application/json" },
 });
 

@@ -1,11 +1,24 @@
 // Form for changing the current user's password.
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SInput } from "./shared/SInput";
 import { ErrBanner } from "./shared/ErrBanner";
 import { X, Check, LockIcon } from "../../../shared/components/icons";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
+
+const fieldStyle = {
+  display: "block",
+  fontFamily: "var(--font-mono)",
+  fontSize: 9,
+  fontWeight: 600,
+  letterSpacing: "0.15em",
+  textTransform: "uppercase" as const,
+  color: "var(--color-txt-4)",
+  marginBottom: 6,
+};
 
 interface PasswordFormProps {
   onBack: () => void;
@@ -14,29 +27,23 @@ interface PasswordFormProps {
 
 export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
   const { t } = useNamespace('settings');
-  const [pwCurrent, setPwCurrent] = useState("");
-  const [pwNew, setPwNew] = useState("");
-  const [pwConfirm, setPwConfirm] = useState("");
-  const [pwLoading, setPwLoading] = useState(false);
-  const [pwError, setPwError] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
 
-  const resetPwForm = () => {
-    setPwCurrent(""); setPwNew(""); setPwConfirm(""); setPwError(null);
-  };
+  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<PasswordChangeFields>({
+    resolver: zodResolver(passwordChangeSchema),
+  });
 
-  const handlePasswordSave = async () => {
-    setPwError(null);
-    if (pwNew.length < 6) { setPwError(t("password.errors.minLength")); return; }
-    if (pwNew !== pwConfirm) { setPwError(t("password.errors.noMatch")); return; }
-    setPwLoading(true);
+  const onValid = async (data: PasswordChangeFields) => {
+    setServerError(null);
     try {
-      if (isAssistant) await authService.changePasswordAssistant(pwCurrent, pwNew);
-      else await authService.changePassword(pwCurrent, pwNew);
+      if (isAssistant) await authService.changePasswordAssistant(data.pwCurrent, data.pwNew);
+      else await authService.changePassword(data.pwCurrent, data.pwNew);
+      reset();
       onBack();
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setPwError(ax.response?.data?.message ?? t("password.errors.changeError"));
-    } finally { setPwLoading(false); }
+      setServerError(ax.response?.data?.message ?? t("password.errors.changeError"));
+    }
   };
 
   return (
@@ -60,15 +67,24 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       </div>
 
       <div className="space-y-3">
-        <SInput label={t("password.currentPassword")} type="password" value={pwCurrent} onChange={setPwCurrent} placeholder="••••••••" disabled={pwLoading} />
-        <SInput label={t("password.newPassword")} type="password" value={pwNew} onChange={setPwNew} placeholder={t("password.minChars")} disabled={pwLoading} />
-        <SInput label={t("password.confirmPassword")} type="password" value={pwConfirm} onChange={setPwConfirm} placeholder="••••••••" disabled={pwLoading} />
-        {pwError && <ErrBanner msg={pwError} />}
+        <div>
+          <label style={fieldStyle}>{t("password.currentPassword")}</label>
+          <input type="password" className="input-field" style={{ width: "100%" }} placeholder="••••••••" disabled={isSubmitting} {...register("pwCurrent")} />
+        </div>
+        <div>
+          <label style={fieldStyle}>{t("password.newPassword")}</label>
+          <input type="password" className="input-field" style={{ width: "100%" }} placeholder={t("password.minChars")} disabled={isSubmitting} {...register("pwNew")} />
+        </div>
+        <div>
+          <label style={fieldStyle}>{t("password.confirmPassword")}</label>
+          <input type="password" className="input-field" style={{ width: "100%" }} placeholder="••••••••" disabled={isSubmitting} {...register("pwConfirm")} />
+        </div>
+        {serverError && <ErrBanner msg={serverError} />}
         <div className="flex gap-2 pt-1">
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { resetPwForm(); onBack(); }}>
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { reset(); onBack(); }}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" fullWidth loading={pwLoading} icon={<Check size={14} />} onClick={handlePasswordSave}>
+          <Button variant="primary" fullWidth loading={isSubmitting} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>
             {t("password.title")}
           </Button>
         </div>

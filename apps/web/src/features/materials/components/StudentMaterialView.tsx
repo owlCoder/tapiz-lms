@@ -1,7 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import * as Icon from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
 import { materialService } from "../services/materialService";
@@ -22,7 +21,7 @@ function timeAgo(iso: string): string {
 }
 
 function MaterialCard({ material }: { material: MaterialSummaryDto }) {
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -73,7 +72,6 @@ function MaterialCard({ material }: { material: MaterialSummaryDto }) {
         </div>
       </div>
     </div>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }
@@ -126,6 +124,7 @@ export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
     queryKey: qk.materialsGrouped(subjectId),
     queryFn: () => materialService.listBySubjectGrouped(subjectId).then(r => r.data),
     placeholderData: prev => prev,
+    staleTime: 2 * 60 * 1000,
   });
 
   const grouped = new Map<string, MaterialSummaryDto[]>();

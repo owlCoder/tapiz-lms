@@ -1,4 +1,4 @@
-import { useState, ReactNode } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/auth/AuthUser";
 import type { UserRole } from "../types/UserRole";
@@ -81,6 +81,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("user");
     setUser(null);
   };
+
+  useEffect(() => {
+    function checkExpiry() {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+      try {
+        const { exp } = jwtDecode<{ exp: number }>(token);
+        if (exp * 1000 <= Date.now()) logout();
+      } catch {
+        logout();
+      }
+    }
+
+    const id = setInterval(checkExpiry, 60_000);
+    const onVisible = () => { if (document.visibilityState === "visible") checkExpiry(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isLoading }}>

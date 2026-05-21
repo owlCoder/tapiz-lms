@@ -7,5 +7,6 @@ export function useForms() {
   return useQuery({
     queryKey: qk.forms(),
     queryFn: () => formService.list().then((r) => r.data),
+    staleTime: 5 * 60 * 1000,
   });
 }

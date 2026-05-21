@@ -1,10 +1,9 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialForm } from "./MaterialForm";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Toast } from "../../../shared/components/ui/feedback/Toast";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
@@ -48,7 +47,7 @@ function MaterialRow({
   const { t } = useTranslation("subjects");
   const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit]   = useState(false);
-  const { toast, showToast } = useToast();
+  const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -171,7 +170,6 @@ function MaterialRow({
         />
       )}
     </div>
-    {toast && <Toast message={toast.message} ok={toast.ok} durationMs={toast.durationMs} />}
     </>
   );
 }
@@ -269,6 +267,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
     queryKey: qk.materialsGrouped(subjectId),
     queryFn: () => materialService.listBySubjectGrouped(subjectId).then(r => r.data),
     placeholderData: prev => prev,
+    staleTime: 2 * 60 * 1000,
   });
 
   const total = allMaterials.length;
