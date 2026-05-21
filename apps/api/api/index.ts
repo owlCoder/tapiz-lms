@@ -10,8 +10,11 @@ import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanc
 export const config = { runtime: "nodejs" };
 
 const app = new Hono();
-const allowedOrigins = process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? ["*"];
-app.use("*", cors({ origin: allowedOrigins }));
+const allowedOrigins = process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? [];
+app.use("*", cors({
+  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
+  credentials: true,
+}));
 
 registerRoutes(app, db);
 
