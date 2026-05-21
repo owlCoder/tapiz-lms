@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
@@ -66,6 +67,8 @@ export default function ChangelogPage() {
   }, []);
 
   return (
+    <>
+    <SEOHead title="Changelog" description="Istorija promena i novih funkcionalnosti Tapiz LMS platforme." canonical="/changelog" />
     <div className="min-h-screen" style={{ background: "var(--color-ink-100)" }}>
       {/* Nav */}
       <header className="border-b" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
@@ -151,5 +154,6 @@ export default function ChangelogPage() {
 
       </div>
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { useNamespace } from '../../i18n/useNamespace';
+import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -110,6 +111,8 @@ export default function RegisterPage() {
   
 
   return (
+    <>
+    <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
     <div className="flex min-h-screen bg-ink-100">
       {/* -- Left brand panel ----------------------------------- */}
       <div
@@ -437,5 +440,6 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

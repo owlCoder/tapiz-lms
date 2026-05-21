@@ -1,3 +1,4 @@
+import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { Navbar, Hero, Features, CTA, Footer } from "../../features/landing/components";
 import { FAQ } from "../../features/landing/components/sections/FAQ";
 import { BackToTop } from "../../features/landing/components/footer/BackToTop";
@@ -8,6 +9,11 @@ import { FadeIn } from "../../features/landing/components/FadeIn";
 
 export default function LandingPage() {
   return (
+    <>
+    <SEOHead
+      description="Tapiz LMS — moderna platforma za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi. Jednostavno, brzo, pouzdano."
+      canonical="/"
+    />
     <div className="landing-shell min-h-screen overflow-x-hidden">
       <style>{`
         html { scroll-behavior: smooth; }
@@ -122,5 +128,6 @@ export default function LandingPage() {
       <Footer />
       <BackToTop />
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { useNamespace } from '../../i18n/useNamespace';
+import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -126,6 +127,8 @@ export default function LoginPage() {
   };
 
   return (
+    <>
+    <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
     <div className="min-h-screen flex" style={{background:"var(--color-ink-100)"}}>
       <LoginLeftPanel />
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border" style={{background:"var(--color-ink-100)"}}>
@@ -169,5 +172,6 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
