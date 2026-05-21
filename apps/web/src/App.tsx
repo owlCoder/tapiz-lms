@@ -9,6 +9,7 @@ import MaintenancePage from "./pages/public/MaintenancePage";
 import { ErrorBoundary } from "./shared/components/ui/feedback/ErrorBoundary";
 import { SkeletonBanner } from "./shared/components/ui/skeleton/CardSkeletons";
 import { ensureNamespace, type Namespace } from "./i18n/config";
+import { env } from "./lib/env";
 
 // Preloads i18n namespace(s) alongside the JS chunk so the page renders with translations immediately
 function lazyWithNs<T extends React.ComponentType<unknown>>(
@@ -116,6 +117,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <Suspense fallback={<PageSkeleton />}>
+        {env.VITE_DEV_ENV === "true" && (
+          <div className="fixed bottom-3 right-3 z-50 bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-0.5 rounded shadow select-none pointer-events-none">
+            DEV
+          </div>
+        )}
         <LanguagePickerModal />
         <MaintenanceGate>
           <Routes>
