@@ -232,7 +232,7 @@ export default function StudentTrendPage() {
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
                   <User size={36} className="mb-3 opacity-30" />
                   <p className="text-sm text-txt-3">{t("trendPage.selectStudent")}</p>
-                  <p className="kicker mt-1 text-txt-4">{t("trendPage.selectStudentHint")}</p>
+                  <p className="kicker mt-1 text-txt-4 text-center">{t("trendPage.selectStudentHint")}</p>
                 </div>
               )}
 

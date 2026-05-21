@@ -125,7 +125,7 @@
       "empty": "Nema kreiranih termina za ovaj predmet.",
       "selectSubject": "Odaberite predmet",
       "exportPdf": "Izvoz u PDF",
-      "refresh": "Osvežavanje liste",
+      "refresh": "Osveži listu",
       "deleteConfirmLabel": "Brisanje"
     },
     "toasts": {

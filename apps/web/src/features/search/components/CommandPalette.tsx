@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAtom, useSetAtom } from "jotai";
 import { commandPaletteOpenAtom, recentSearchesAtom, addRecentSearchAtom, clearRecentSearchesAtom } from "../../../store/commandPaletteAtom";
 import { useSearch, type SearchResult } from "../hooks/useSearch";
+import { useSearchExtras } from "../hooks/useSearchExtras";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Search, X, Clock, ArrowRight } from "../../../shared/components/icons";
 import type { NavEntry } from "../../../types/NavItem";
@@ -29,7 +30,18 @@ export function CommandPalette({ navItems }: Props) {
     setOpenRaw(val);
   }, [setOpenRaw]);
 
-  const results = useSearch(query, navItems);
+  const navResults = useSearch(query, navItems);
+  const extraResults = useSearchExtras(query);
+  const results = useMemo(() => {
+    if (!query) return [];
+    const seen = new Set<string>();
+    return [...navResults, ...extraResults].filter((r) => {
+      const key = r.to + r.label;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [query, navResults, extraResults]);
 
   // Suggested items when no query — first 5 nav items
   const allFlat = useMemo<SearchResult[]>(() => {
