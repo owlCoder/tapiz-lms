@@ -125,5 +125,13 @@
     "enShort": "EN",
     "huShort": "HU",
     "frShort": "FR"
+  },
+  "commandPalette": {
+    "placeholder": "Search pages...",
+    "noResults": "No results found",
+    "typeToSearch": "Type to search pages",
+    "recent": "Recent",
+    "navigate": "navigate",
+    "select": "select"
   }
 }

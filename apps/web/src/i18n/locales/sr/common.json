@@ -125,5 +125,13 @@
     "enShort": "EN",
     "huShort": "HU",
     "frShort": "FR"
+  },
+  "commandPalette": {
+    "placeholder": "Pretraži stranice...",
+    "noResults": "Nema rezultata",
+    "typeToSearch": "Ukucajte za pretragu stranica",
+    "recent": "Nedavno",
+    "navigate": "navigacija",
+    "select": "odaberi"
   }
 }

@@ -1,6 +1,8 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
 import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { CommandPalette } from "../../../features/search/components/CommandPalette";
+import { useCommandPalette } from "../../../features/search/hooks/useCommandPalette";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
@@ -9,6 +11,7 @@ import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
+import { PageSearchBar } from "./PageSearchBar";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 import { FMGuide } from "../../../features/onboarding/components/FMGuide";
@@ -28,6 +31,8 @@ export default function Layout({
   const { t } = useNamespace('common');
   const navigate = useNavigate();
   const location = useLocation();
+
+  useCommandPalette();
 
   const [showSettings, setShowSettings] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -150,12 +155,15 @@ export default function Layout({
 
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
-          <div
-            key={location.pathname}
-            className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6 py-6`}
-            style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
-          >
-            {children}
+          <div className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6`}>
+            <PageSearchBar />
+            <div
+              key={location.pathname}
+              className="pb-6"
+              style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
+            >
+              {children}
+            </div>
           </div>
         </main>
       </div>
@@ -166,6 +174,8 @@ export default function Layout({
           {children}
         </div>
       </main>
+
+      <CommandPalette navItems={navItems} />
 
       {showScrollTop && (
         <button

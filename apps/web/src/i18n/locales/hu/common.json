@@ -125,5 +125,13 @@
     "enShort": "EN",
     "huShort": "HU",
     "frShort": "FR"
+  },
+  "commandPalette": {
+    "placeholder": "Oldalak keresése...",
+    "noResults": "Nincs találat",
+    "typeToSearch": "Írjon a kereséshez",
+    "recent": "Legutóbbi",
+    "navigate": "navigálás",
+    "select": "kiválasztás"
   }
 }
