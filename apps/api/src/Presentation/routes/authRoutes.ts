@@ -4,6 +4,12 @@ import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorServ
 import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import {
+  loginSchema, registerStudentSchema, changePasswordSchema,
+  requestPasswordResetSchema, confirmPasswordResetSchema,
+  updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema,
+} from "../schemas/authSchemas";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../../shared/config";
 type AnyPayload = any;
@@ -13,21 +19,26 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   const svc = authService;
 
   r.post("/register", async (c) => {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa } = await c.req.json();
-    if (!smer || !indexNumber || !enrollmentYear || !lastName || !firstName || !email || !password)
-      return sendError(c, "Sva polja su obavezna", 400);
+    const body = await parseBody(c, registerStudentSchema);
+    if (!body) return c.res;
     const result = await svc.registerStudent({
-      smer, indexNumber: parseInt(indexNumber), enrollmentYear: parseInt(enrollmentYear),
-      lastName, firstName, email, password,
-      grupa: grupa !== undefined && grupa !== null ? parseInt(grupa) : null,
+      smer: body.smer,
+      indexNumber: parseInt(String(body.indexNumber)),
+      enrollmentYear: parseInt(String(body.enrollmentYear)),
+      lastName: body.lastName,
+      firstName: body.firstName,
+      email: body.email,
+      password: body.password,
+      grupa: body.grupa ?? null,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Registracija uspešna" }, 201);
   });
 
   r.post("/login", async (c) => {
-    const { email, password } = await c.req.json();
-    const result = await svc.login(email, password);
+    const body = await parseBody(c, loginSchema);
+    if (!body) return c.res;
+    const result = await svc.login(body.email, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -83,17 +94,17 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.post("/change-password", authenticate, authorize("student"), async (c) => {
-    const { currentPassword, newPassword } = await c.req.json();
-    if (!currentPassword || !newPassword) return sendError(c, "Sva polja su obavezna", 400);
-    const result = await svc.changeStudentPassword(c.get("user").sub, { currentPassword, newPassword });
+    const body = await parseBody(c, changePasswordSchema);
+    if (!body) return c.res;
+    const result = await svc.changeStudentPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno promenjena" });
   });
 
   r.post("/change-password-assistant", authenticate, authorize("assistant"), async (c) => {
-    const { currentPassword, newPassword } = await c.req.json();
-    if (!currentPassword || !newPassword) return sendError(c, "Sva polja su obavezna", 400);
-    const result = await svc.changeAssistantPassword(c.get("user").sub, { currentPassword, newPassword });
+    const body = await parseBody(c, changePasswordSchema);
+    if (!body) return c.res;
+    const result = await svc.changeAssistantPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno promenjena" });
   });
@@ -105,16 +116,17 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.patch("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
-    const { firstName, lastName, email, universityId, facultyId } = await c.req.json();
-    const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName, lastName, email, universityId: universityId ?? undefined, facultyId: facultyId ?? undefined });
+    const body = await parseBody(c, updateAssistantProfileSchema);
+    if (!body) return c.res;
+    const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, email: body.email, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
   });
 
   r.post("/deactivate-account", authenticate, authorize("assistant"), async (c) => {
-    const { password } = await c.req.json();
-    if (!password) return sendError(c, "Lozinka je obavezna", 400);
-    const result = await svc.deactivateAssistant(c.get("user").sub, password);
+    const body = await parseBody(c, deactivateSchema);
+    if (!body) return c.res;
+    const result = await svc.deactivateAssistant(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Nalog je deaktiviran" });
   });
@@ -126,17 +138,17 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.patch("/student-profile", authenticate, authorize("student"), async (c) => {
-    const { firstName, lastName, grupa, universityId, facultyId } = await c.req.json();
-    const grupaVal = grupa !== undefined ? (grupa === null ? null : parseInt(String(grupa), 10)) : undefined;
-    const result = await svc.updateStudentProfile(c.get("user").sub, { firstName, lastName, grupa: grupaVal, universityId: universityId ?? undefined, facultyId: facultyId ?? undefined });
+    const body = await parseBody(c, updateStudentProfileSchema);
+    if (!body) return c.res;
+    const result = await svc.updateStudentProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, grupa: body.grupa ?? null, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
   });
 
   r.post("/deactivate-student-account", authenticate, authorize("student"), async (c) => {
-    const { password } = await c.req.json();
-    if (!password) return sendError(c, "Lozinka je obavezna", 400);
-    const result = await svc.deactivateStudent(c.get("user").sub, password);
+    const body = await parseBody(c, deactivateSchema);
+    if (!body) return c.res;
+    const result = await svc.deactivateStudent(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Nalog je deaktiviran" });
   });
@@ -155,16 +167,16 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.post("/request-password-reset", async (c) => {
-    const { email } = await c.req.json();
-    if (!email) return sendError(c, "Email je obavezan", 400);
-    await svc.requestPasswordReset(email);
+    const body = await parseBody(c, requestPasswordResetSchema);
+    if (!body) return c.res;
+    await svc.requestPasswordReset(body.email);
     return c.json({ message: "Ako email postoji, link za reset je poslat" });
   });
 
   r.post("/confirm-password-reset", async (c) => {
-    const { token, newPassword } = await c.req.json();
-    if (!token || !newPassword) return sendError(c, "Token i nova lozinka su obavezni", 400);
-    const result = await svc.confirmPasswordReset(token, newPassword);
+    const body = await parseBody(c, confirmPasswordResetSchema);
+    if (!body) return c.res;
+    const result = await svc.confirmPasswordReset(body.token, body.newPassword);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno resetovana" });
   });

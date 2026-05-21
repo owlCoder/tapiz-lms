@@ -1,17 +1,11 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import { intQuery } from "../middleware/params";
 import { ISessionBaseService } from "../../Domain/services/session/ISessionBaseService";
 import { SessionType } from "../../Domain/types";
-
-const VALID_SESSION_TYPES: SessionType[] = [
-  "Predavanja",
-  "Računarske vežbe",
-  "Auditorne vežbe",
-  "Laboratorijske vežbe",
-  "Konsultacije",
-];
+import { generateSessionSchema, invalidateSessionSchema } from "../schemas/sessionSchemas";
 
 export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   const r = new Hono();
@@ -26,15 +20,13 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   });
 
   r.post("/generate", authenticate, authorize("assistant"), async (c) => {
-    const { sessionNumber, subjectId, sessionType } = await c.req.json();
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
-    if (sessionType && !VALID_SESSION_TYPES.includes(sessionType as SessionType))
-      return sendError(c, `Neispravan tip termina. Dozvoljeno: ${VALID_SESSION_TYPES.join(", ")}`, 400);
+    const body = await parseBody(c, generateSessionSchema);
+    if (!body) return c.res;
     const result = await svc.generateQR(
       c.get("user").sub,
-      parseInt(subjectId),
-      parseInt(sessionNumber),
-      (sessionType as SessionType) ?? "Računarske vežbe",
+      parseInt(String(body.subjectId)),
+      parseInt(String(body.sessionNumber ?? 1)),
+      (body.sessionType as SessionType) ?? "Računarske vežbe",
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -79,11 +71,9 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   });
 
   r.post("/invalidate", authenticate, authorize("assistant"), async (c) => {
-    const { sessionId } = await c.req.json();
-    if (!sessionId) return sendError(c, "sessionId je obavezan", 400);
-    const parsedId = parseInt(sessionId);
-    if (isNaN(parsedId)) return sendError(c, "Neispravan ID termina", 400);
-    const result = await svc.deactivateSession(c.get("user").sub, parsedId);
+    const body = await parseBody(c, invalidateSessionSchema);
+    if (!body) return c.res;
+    const result = await svc.deactivateSession(c.get("user").sub, parseInt(String(body.sessionId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });
   });

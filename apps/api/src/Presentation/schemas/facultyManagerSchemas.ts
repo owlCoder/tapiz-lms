@@ -1,0 +1,43 @@
+import { z } from "zod";
+
+export const createDepartmentSchema = z.object({
+  name: z.string().min(1).max(100),
+  shortName: z.string().max(20).optional(),
+});
+
+export const updateDepartmentSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  shortName: z.string().max(20).optional(),
+});
+
+export const createChairSchema = z.object({
+  departmentId: z.number().int().positive(),
+  name: z.string().min(1).max(100),
+  shortName: z.string().max(20).optional(),
+});
+
+export const updateChairSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  shortName: z.string().max(20).optional(),
+});
+
+export const createAssistantSchema = z.object({
+  firstName: z.string().min(1).max(50),
+  lastName: z.string().min(1).max(50),
+  email: z.string().email(),
+  password: z.string().min(6),
+  departmentId: z.number().int().optional(),
+  chairId: z.number().int().optional(),
+});
+
+export const updateAssistantSchema = z.object({
+  firstName: z.string().min(1).max(50).optional(),
+  lastName: z.string().min(1).max(50).optional(),
+  email: z.string().email().optional(),
+  departmentId: z.number().int().nullable().optional(),
+  chairId: z.number().int().nullable().optional(),
+});
+
+export const activateSchema = z.object({
+  isActive: z.boolean(),
+});

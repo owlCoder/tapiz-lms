@@ -1,8 +1,13 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import { intParam, parsePageQuery } from "../middleware/params";
 import { ISubjectService } from "../../Domain/services/subject/ISubjectService";
+import {
+  createSubjectSchema, updateSubjectSchema, reorderSchema,
+  enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
+} from "../schemas/subjectSchemas";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
   const r = new Hono();
@@ -62,18 +67,17 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const { name, code, academicYear, absenceThreshold, smer } = await c.req.json();
-    if (!name || !code) return sendError(c, "Naziv i šifra su obavezni", 400);
-    const result = await svc.create(c.get("user").sub, { name, code, academicYear, absenceThreshold, smer });
+    const body = await parseBody(c, createSubjectSchema);
+    if (!body) return c.res;
+    const result = await svc.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
 
   r.patch("/reorder", authenticate, authorize("assistant"), async (c) => {
-    const { orderedIds } = await c.req.json();
-    if (!Array.isArray(orderedIds) || orderedIds.length === 0)
-      return sendError(c, "orderedIds mora biti neprazan niz", 400);
-    const result = await svc.reorder(c.get("user").sub, orderedIds);
+    const body = await parseBody(c, reorderSchema);
+    if (!body) return c.res;
+    const result = await svc.reorder(c.get("user").sub, body.orderedIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Redosled predmeta sačuvan" });
   });
@@ -85,7 +89,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.update(c.get("user").sub, intParam(c.req.param("id")), await c.req.json());
+    const body = await parseBody(c, updateSubjectSchema);
+    if (!body) return c.res;
+    const result = await svc.update(c.get("user").sub, intParam(c.req.param("id")), body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -103,19 +109,18 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/:id/enroll", authenticate, authorize("assistant"), async (c) => {
-    const { studentId } = await c.req.json();
-    if (!studentId) return sendError(c, "studentId je obavezan", 400);
-    const result = await svc.enrollStudent(c.get("user").sub, intParam(c.req.param("id")), parseInt(studentId));
+    const body = await parseBody(c, enrollStudentSchema);
+    if (!body) return c.res;
+    const result = await svc.enrollStudent(c.get("user").sub, intParam(c.req.param("id")), parseInt(String(body.studentId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Student upisan na predmet" });
   });
 
   r.post("/:id/enroll-bulk", authenticate, authorize("assistant"), async (c) => {
-    const { studentIds } = await c.req.json();
-    if (!Array.isArray(studentIds) || studentIds.length === 0)
-      return sendError(c, "studentIds mora biti neprazan niz", 400);
+    const body = await parseBody(c, enrollStudentsBulkSchema);
+    if (!body) return c.res;
     const subjectId = intParam(c.req.param("id"));
-    const ids = (studentIds as unknown[]).map(id => parseInt(String(id)));
+    const ids = body.studentIds.map(id => parseInt(String(id)));
     const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { enrolled, duplicates } = result.value;
@@ -135,9 +140,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
-    const { assistantId } = await c.req.json();
-    if (!assistantId) return sendError(c, "assistantId je obavezan", 400);
-    const result = await svc.addAssistant(c.get("user").sub, intParam(c.req.param("id")), parseInt(assistantId));
+    const body = await parseBody(c, addAssistantSchema);
+    if (!body) return c.res;
+    const result = await svc.addAssistant(c.get("user").sub, intParam(c.req.param("id")), parseInt(String(body.assistantId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent dodat na predmet" }, 201);
   });

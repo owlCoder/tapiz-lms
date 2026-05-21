@@ -1,9 +1,15 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import { intParam, parsePageQuery } from "../middleware/params";
 import type { IAdminService } from "../../Domain/services/admin/IAdminService";
 import type { IInstitutionService } from "../../Domain/services/institution/IInstitutionService";
+import {
+  createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
+  updateInstitutionSchema, updateStudentFacultySchema,
+  createUniversitySchema, updateUniversitySchema,
+} from "../schemas/adminSchemas";
 
 export function createAdminRouter(adminService: IAdminService, institutionService: IInstitutionService): Hono {
   const r = new Hono();
@@ -27,17 +33,9 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.post("/faculty-managers", async (c) => {
-    const body = await c.req.json();
-    if (!body.facultyId || !body.email || !body.firstName || !body.lastName || !body.password) {
-      return sendError(c, "Sva polja su obavezna", 400);
-    }
-    const result = await adminService.createFacultyManager({
-      facultyId: body.facultyId,
-      email: body.email,
-      firstName: body.firstName,
-      lastName: body.lastName,
-      password: body.password,
-    });
+    const body = await parseBody(c, createFacultyManagerSchema);
+    if (!body) return c.res;
+    const result = await adminService.createFacultyManager(body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { passwordHash: _, ...safe } = result.value;
     return c.json(safe, 201);
@@ -45,7 +43,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/faculty-managers/:id", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateFacultyManagerSchema);
+    if (!body) return c.res;
     const result = await adminService.updateFacultyManager(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Menadžer ažuriran" });
@@ -53,7 +52,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/faculty-managers/:id/activate", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, activateSchema);
+    if (!body) return c.res;
     const result = await adminService.updateFacultyManager(id, { isActive: body.isActive });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Status menadžera ažuriran" });
@@ -87,7 +87,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/assistants/:id/institution", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateInstitutionSchema);
+    if (!body) return c.res;
     const result = await adminService.updateAssistantInstitution(id, {
       universityId: body.universityId ?? null,
       facultyId: body.facultyId ?? null,
@@ -100,7 +101,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/assistants/:id/activate", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, activateSchema);
+    if (!body) return c.res;
     const result = await adminService.activateAssistant(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Status asistenta ažuriran" });
@@ -121,7 +123,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/students/:id/activate", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, activateSchema);
+    if (!body) return c.res;
     const result = await adminService.activateStudent(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Status studenta ažuriran" });
@@ -129,7 +132,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/students/:id/faculty", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateStudentFacultySchema);
+    if (!body) return c.res;
     const result = await adminService.updateStudentFaculty(id, body.universityId ?? null, body.facultyId ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Fakultet studenta promenjen. Prethodni podaci su obrisani." });
@@ -151,8 +155,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.post("/universities", async (c) => {
-    const body = await c.req.json();
-    if (!body.name || !body.shortName) return sendError(c, "name i shortName su obavezni", 400);
+    const body = await parseBody(c, createUniversitySchema);
+    if (!body) return c.res;
     const result = await institutionService.createUniversity({ name: body.name, shortName: body.shortName, city: body.city ?? null, country: null, contactEmail: null, website: null, plan: "starter", licenseActive: null, licenseExpiresAt: null, licenseUpdatedAt: null, isActive: true });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -160,7 +164,8 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   r.patch("/universities/:id", async (c) => {
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateUniversitySchema);
+    if (!body) return c.res;
     const result = await institutionService.updateUniversity(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

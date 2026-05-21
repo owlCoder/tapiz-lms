@@ -3,6 +3,8 @@ import { Hono } from "hono";
 import type { IAssistantService } from "../../Domain/services/assistant/IAssistantService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import { updateInstitutionSchema } from "../schemas/adminSchemas";
 
 export function createAssistantRouter(assistantService: IAssistantService): Hono {
   const r = new Hono();
@@ -14,7 +16,8 @@ export function createAssistantRouter(assistantService: IAssistantService): Hono
   });
 
   r.patch("/me/institution", authenticate, authorize("assistant"), async (c) => {
-    const body = await c.req.json();
+    const body = await parseBody(c, updateInstitutionSchema);
+    if (!body) return c.res;
     const data = {
       universityId: body.universityId ?? null,
       facultyId: body.facultyId ?? null,

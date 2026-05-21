@@ -1,8 +1,14 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import { intParam } from "../middleware/params";
 import type { IFacultyManagerService } from "../../Domain/services/facultyManager/IFacultyManagerService";
+import {
+  createDepartmentSchema, updateDepartmentSchema,
+  createChairSchema, updateChairSchema,
+  createAssistantSchema, updateAssistantSchema, activateSchema,
+} from "../schemas/facultyManagerSchemas";
 
 export function createFacultyManagerRouter(fmService: IFacultyManagerService): Hono {
   const r = new Hono();
@@ -35,8 +41,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const user = c.get("user");
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
-    const body = await c.req.json();
-    if (!body.name) return sendError(c, "Naziv je obavezan", 400);
+    const body = await parseBody(c, createDepartmentSchema);
+    if (!body) return c.res;
     const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -47,7 +53,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateDepartmentSchema);
+    if (!body) return c.res;
     const result = await fmService.updateDepartment(id, facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -79,8 +86,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const user = c.get("user");
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
-    const body = await c.req.json();
-    if (!body.departmentId || !body.name) return sendError(c, "departmentId i name su obavezni", 400);
+    const body = await parseBody(c, createChairSchema);
+    if (!body) return c.res;
     const result = await fmService.createChair(body.departmentId, facultyId, body.name, body.shortName);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -91,7 +98,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateChairSchema);
+    if (!body) return c.res;
     const result = await fmService.updateChair(id, facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -132,10 +140,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const user = c.get("user");
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
-    const body = await c.req.json();
-    if (!body.firstName || !body.lastName || !body.email || !body.password) {
-      return sendError(c, "Sva polja su obavezna", 400);
-    }
+    const body = await parseBody(c, createAssistantSchema);
+    if (!body) return c.res;
     const result = await fmService.createAssistant(facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -146,7 +152,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, updateAssistantSchema);
+    if (!body) return c.res;
     const result = await fmService.updateAssistant(id, facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent ažuriran" });
@@ -157,7 +164,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, activateSchema);
+    if (!body) return c.res;
     const result = await fmService.activateAssistant(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Status asistenta ažuriran" });
@@ -189,7 +197,8 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     const facultyId = user.facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
     const id = intParam(c.req.param("id"));
-    const body = await c.req.json();
+    const body = await parseBody(c, activateSchema);
+    if (!body) return c.res;
     const result = await fmService.activateStudent(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Status studenta ažuriran" });

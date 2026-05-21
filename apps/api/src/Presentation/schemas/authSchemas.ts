@@ -1,0 +1,51 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.string().min(1).email(),
+  password: z.string().min(1),
+});
+
+export const registerStudentSchema = z.object({
+  smer: z.string().min(1).max(100),
+  indexNumber: z.union([z.string().regex(/^\d+$/), z.number().int().positive()]),
+  enrollmentYear: z.union([z.string().regex(/^\d{4}$/), z.number().int().min(2000).max(2100)]),
+  lastName: z.string().min(1).max(50),
+  firstName: z.string().min(1).max(50),
+  email: z.string().email(),
+  password: z.string().min(6),
+  grupa: z.number().int().nullable().optional(),
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1),
+  newPassword: z.string().min(6),
+});
+
+export const requestPasswordResetSchema = z.object({
+  email: z.string().email(),
+});
+
+export const confirmPasswordResetSchema = z.object({
+  token: z.string().min(1),
+  newPassword: z.string().min(6),
+});
+
+export const updateAssistantProfileSchema = z.object({
+  firstName: z.string().min(1).max(50).optional(),
+  lastName: z.string().min(1).max(50).optional(),
+  email: z.string().email().optional().or(z.literal("")),
+  universityId: z.number().int().optional(),
+  facultyId: z.number().int().optional(),
+});
+
+export const updateStudentProfileSchema = z.object({
+  firstName: z.string().min(1).max(50).optional(),
+  lastName: z.string().min(1).max(50).optional(),
+  grupa: z.number().int().nullable().optional(),
+  universityId: z.number().int().optional(),
+  facultyId: z.number().int().optional(),
+});
+
+export const deactivateSchema = z.object({
+  password: z.string().min(1),
+});

@@ -3,7 +3,9 @@ import type { IFormService } from "../../Domain/services/form/IFormService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import { intParam } from "../middleware/params";
+import { createFormSchema, updateFormSchema, submitResponseSchema, updateResponseSchema } from "../schemas/formSchemas";
 
 export function createFormRouter(formService: IFormService): Hono {
   const r = new Hono();
@@ -16,9 +18,9 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), requireFeature("forms"), async (c) => {
-    const { title, description, questions, openAt, closeAt } = await c.req.json();
-    if (!title) return sendError(c, "Naslov je obavezan", 400);
-    const result = await svc.create(c.get("user").sub, { title, description, questions, openAt, closeAt });
+    const body = await parseBody(c, createFormSchema);
+    if (!body) return c.res;
+    const result = await svc.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
@@ -31,10 +33,10 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.post("/public/:token/submit", async (c) => {
-    const { answers } = await c.req.json();
-    if (!answers || typeof answers !== "object") return sendError(c, "Odgovori su obavezni", 400);
+    const body = await parseBody(c, submitResponseSchema);
+    if (!body) return c.res;
     const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
-    const result = await svc.submitResponse(c.req.param("token"), answers, ip);
+    const result = await svc.submitResponse(c.req.param("token"), body.answers as Record<string, string | string[]>, ip);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Odgovor je sačuvan" }, 201);
   });
@@ -47,8 +49,9 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { title, description, questions, isActive, openAt, closeAt } = await c.req.json();
-    const result = await svc.update(intParam(c.req.param("id")), { title, description, questions, isActive, openAt, closeAt });
+    const body = await parseBody(c, updateFormSchema);
+    if (!body) return c.res;
+    const result = await svc.update(intParam(c.req.param("id")), body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma ažurirana" });
   });
@@ -66,9 +69,9 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
-    const { answers } = await c.req.json();
-    if (!answers || typeof answers !== "object") return sendError(c, "Odgovori su obavezni", 400);
-    const result = await svc.updateResponse(intParam(c.req.param("responseId")), c.get("user").sub, answers);
+    const body = await parseBody(c, updateResponseSchema);
+    if (!body) return c.res;
+    const result = await svc.updateResponse(intParam(c.req.param("responseId")), c.get("user").sub, body.answers as Record<string, string | string[]>);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
     return c.json({ message: "Odgovor ažuriran" });
