@@ -67,6 +67,7 @@ const AdminDepartmentsPage     = lazyWithNs(() => import("./pages/admin/AdminDep
 const AdminAssistantsPage      = lazyWithNs(() => import("./pages/admin/AdminAssistantsPage"), ['admin']);
 const AdminStudentsPage        = lazyWithNs(() => import("./pages/admin/AdminStudentsPage"), ['admin']);
 const AdminFacultyManagersPage = lazyWithNs(() => import("./pages/admin/AdminFacultyManagersPage"), ['admin']);
+const AdminStatusPage          = lazyWithNs(() => import("./pages/admin/AdminStatusPage"), ['admin']);
 
 // Faculty Manager pages
 const FMDashboardPage    = lazyWithNs(() => import("./pages/faculty-manager/FMDashboardPage"), ['dashboard']);
@@ -170,6 +171,7 @@ export default function App() {
           <Route path="/super-admin/assistants"   element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminAssistantsPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/super-admin/students"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminStudentsPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/super-admin/managers"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminFacultyManagersPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/status"      element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminStatusPage /></ProtectedRoute></ErrorBoundary>} />
 
           {/* Faculty Manager */}
           <Route path="/faculty-manager"              element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMDashboardPage /></ProtectedRoute></ErrorBoundary>} />

@@ -33,6 +33,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.layers } },
     { kind: "item", item: { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard } },
     { kind: "item", item: { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
     {
       kind: "group",
       group: {

@@ -73,4 +73,17 @@ export const adminService = {
   activateFacultyManager: (id: number, isActive: boolean) =>
     apiClient.patch(`${BASE}/faculty-managers/${id}/activate`, { isActive }),
   deleteFacultyManager: (id: number) => apiClient.delete(`${BASE}/faculty-managers/${id}`),
+
+  // ── Status / Incidents ────────────────────────────────────────────────────
+  getAdminIncidents: () => apiClient.get("/status/admin/incidents"),
+  createIncident: (data: { title: string; severity?: string; status?: string; updates?: { message: string }[] }) =>
+    apiClient.post("/status/admin/incidents", data),
+  updateIncident: (id: number, data: { title?: string; severity?: string; status?: string; resolvedAt?: string | null; translations?: object }) =>
+    apiClient.patch(`/status/admin/incidents/${id}`, data),
+  deleteIncident: (id: number) => apiClient.delete(`/status/admin/incidents/${id}`),
+  createIncidentUpdate: (incidentId: number, message: string) =>
+    apiClient.post(`/status/admin/incidents/${incidentId}/updates`, { message }),
+  updateIncidentUpdate: (id: number, data: { message?: string; translations?: object }) =>
+    apiClient.patch(`/status/admin/updates/${id}`, data),
+  deleteIncidentUpdate: (id: number) => apiClient.delete(`/status/admin/updates/${id}`),
 };

@@ -33,6 +33,7 @@ export const Icons = {
   formIcon:    <Icon.FormIcon size={18} />,
   grades:      <Icon.BarChart size={18} />,
   activity:    <Icon.ActivityMenu size={18} />,
+  zap:         <Icon.Zap size={18} />,
   compare:     <Icon.Compare size={18} />,
   intersect:   <Icon.Intersect size={18} />,
   repeat:      <Icon.Repeat size={18} />,

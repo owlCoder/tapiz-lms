@@ -103,6 +103,7 @@ export {
   RefreshCw,
   Database,
   Activity,
+  Zap,
   Server,
   Cpu,
   HardDrive

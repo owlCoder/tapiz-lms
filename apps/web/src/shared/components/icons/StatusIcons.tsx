@@ -47,6 +47,12 @@ export const Cpu = ({ size = 16, className, style }: IconProps) => (
   </svg>
 );
 
+export const Zap = ({ size = 16, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);
+
 export const HardDrive = ({ size = 16, className, style }: IconProps) => (
   <svg {...base(null, size, style)} className={className}>
     <line x1="22" y1="12" x2="2" y2="12" />

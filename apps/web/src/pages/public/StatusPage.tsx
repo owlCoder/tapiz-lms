@@ -77,11 +77,11 @@ export default function StatusPage() {
 
   useEffect(() => {
     const base = env.VITE_API_URL;
-    fetch(`${base}/status`)
+    fetch(`${base}/status?lang=${language}`)
       .then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<StatusData>; })
       .then(d  => { setData(d); setLoading(false); })
       .catch(() => { setError(true); setLoading(false); });
-  }, []);
+  }, [language]);
 
   const allOk           = data?.services.every(s => s.status === "operational") ?? false;
   const anyOutage       = data?.services.some(s => s.status === "outage") ?? false;

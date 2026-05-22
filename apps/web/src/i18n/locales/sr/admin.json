@@ -250,5 +250,35 @@
         "deleteLabel": "Obriši"
       }
     }
+  },
+  "status": {
+    "pageTitle": "Status — Incidenti",
+    "subtitle": "Upravljanje incidentima i javnim statusom platforme",
+    "info": "Incidenti su vidljivi svim korisnicima na javnoj status stranici. Naslovi i poruke se unose na srpskom, a prevodi se dodaju ručno po jeziku.",
+    "sectionList": "Lista incidenata",
+    "newIncident": "Novi incident",
+    "noIncidents": "Nema incidenata.",
+    "titleField": "Naslov (sr)",
+    "titlePlaceholder": "Npr. Povišena latencija storage servisa",
+    "severity": "Ozbiljnost",
+    "statusLabel": "Status",
+    "firstMessage": "Prva poruka ažuriranja (opciono)",
+    "firstMessagePlaceholder": "Istraživanje u toku…",
+    "cancel": "Otkaži",
+    "create": "Kreiraj",
+    "titleTranslations": "Prevodi naslova",
+    "saveTitleTranslations": "Sačuvaj prevode naslova",
+    "updates": "Ažuriranja",
+    "noUpdates": "Nema ažuriranja.",
+    "saveMessageTranslation": "Sačuvaj prevod poruke",
+    "newUpdatePlaceholder": "Nova poruka ažuriranja (sr)…",
+    "add": "Dodaj",
+    "markResolved": "Označi kao rešen",
+    "deleteIncident": "Obriši incident",
+    "delete": "Obriši",
+    "deleteIncidentTitle": "Obriši incident",
+    "deleteIncidentDesc": "Da li si siguran da želiš da obrišeš {{title}}? Sva ažuriranja će biti obrisana.",
+    "deleteUpdateTitle": "Obriši ažuriranje",
+    "deleteUpdateDesc": "Da li si siguran da želiš da obrišeš ovo ažuriranje?"
   }
 }
