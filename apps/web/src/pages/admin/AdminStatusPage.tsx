@@ -8,7 +8,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Plus, Trash, Check, X, ChevronDown, Zap } from "../../shared/components/icons";
+import { Plus, Trash, Check, X, ChevronDown, Zap, Info } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { adminInputClass as iS, adminLabelClass as lS } from "../../features/admin/components/adminFormStyles";
 import { Field } from "../../features/admin/components/Field";
@@ -72,7 +72,7 @@ function TranslationFields({ original, value, onChange }: {
         {LANGS.map(lang => (
           <button
             key={lang}
-            onClick={() => setActiveTab(lang)}
+            onClick={e => { e.stopPropagation(); setActiveTab(lang); }}
             className="px-3 py-1.5 font-mono text-[10px] tracking-wider transition-colors"
             style={{
               color: activeTab === lang ? "var(--color-txt-1)" : "var(--color-txt-4)",
@@ -145,6 +145,121 @@ function NewIncidentForm({ onClose }: { onClose: () => void }) {
           onClick={() => create.mutate()} loading={create.isPending} disabled={!form.title.trim()}>
           {t("status.create")}
         </Button>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Single update entry on the timeline ───────────────────────────────── */
+function UpdateRow({ upd, editMessage, onEditMessage, onSaveMessage, savingMessage,
+  translations, onChangeTranslations, onSaveTranslations, savingTranslations,
+  onDelete, saveLabel, saveTranslationLabel }: {
+  upd: Update;
+  editMessage: string;
+  onEditMessage: (v: string) => void;
+  onSaveMessage: () => void;
+  savingMessage: boolean;
+  translations: Langs;
+  onChangeTranslations: (v: Langs) => void;
+  onSaveTranslations: () => void;
+  savingTranslations: boolean;
+  onDelete: () => void;
+  saveLabel: string;
+  saveTranslationLabel: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const time = new Date(upd.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const date = new Date(upd.createdAt).toLocaleDateString([], { day: "2-digit", month: "short" });
+
+  return (
+    <div className="relative pl-6 mb-3">
+      {/* dot */}
+      <span className="absolute left-0 top-1.75 w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center"
+        style={{ background: "var(--color-ink-200)", borderColor: "var(--color-border)", zIndex: 1 }}>
+        <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-primary)" }} />
+      </span>
+
+      {/* compact header row */}
+      <div className="flex items-start gap-2 group">
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 font-mono text-[9px] leading-tight mb-0.5"
+            style={{ color: "var(--color-txt-3)" }}>
+            <span>{time}</span>
+            <span style={{ color: "var(--color-txt-4)" }}>·</span>
+            <span>{date}</span>
+          </div>
+          <p className="text-[12px] leading-snug cursor-pointer select-none"
+            style={{ color: "var(--color-txt-1)" }}
+            onClick={() => setExpanded(o => !o)}>
+            {editMessage}
+          </p>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button className="rounded-full p-0.5 transition-colors"
+            title="Detalji i prevodi"
+            style={{ color: expanded ? "var(--color-primary)" : "var(--color-txt-2)" }}
+            onClick={() => setExpanded(o => !o)}>
+            <Info size={13} />
+          </button>
+          <button className="text-red-400 hover:text-red-300 transition-colors"
+            onClick={onDelete}>
+            <Trash size={12} />
+          </button>
+        </div>
+      </div>
+
+      {/* expandable edit area */}
+      <div style={{
+        display: "grid",
+        gridTemplateRows: expanded ? "1fr" : "0fr",
+        transition: "grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1)",
+      }}>
+        <div style={{ overflow: "hidden" }}>
+          <div className="mt-2 flex flex-col gap-2">
+            {/* existing translations — read only */}
+            {Object.entries(LANG_LABELS).some(([k]) => translations[k as keyof Langs]) && (
+              <div className="p-2.5" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
+                <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: "var(--color-txt-4)" }}>Prevodi</div>
+                <div className="flex flex-col gap-1.5">
+                  {(Object.entries(LANG_LABELS) as [keyof Langs, string][]).map(([k, label]) =>
+                    translations[k] ? (
+                      <div key={k} className="flex gap-2 items-start">
+                        <span className="font-mono text-[9px] tracking-widest uppercase shrink-0 pt-0.5 w-8" style={{ color: "var(--color-txt-4)" }}>{k === "sr-Cyrl" ? "СР" : k.toUpperCase()}</span>
+                        <span className="text-[11px] leading-snug" style={{ color: "var(--color-txt-2)" }}>{translations[k]}</span>
+                      </div>
+                    ) : null
+                  )}
+                </div>
+              </div>
+            )}
+            {/* edit form */}
+            <div className="p-3 flex flex-col gap-2" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
+              <div className="flex items-start gap-2">
+                <textarea className={`${iS} flex-1 resize-none text-[11px]`} rows={2}
+                  value={editMessage}
+                  onChange={e => onEditMessage(e.target.value)} />
+                <Button variant="primary" size="xs" icon={<Check size={12} />}
+                  onClick={onSaveMessage}
+                  loading={savingMessage}
+                  disabled={!editMessage.trim() || editMessage.trim() === upd.message}>
+                  {saveLabel}
+                </Button>
+              </div>
+              <TranslationFields
+                original={editMessage || upd.message}
+                value={translations}
+                onChange={onChangeTranslations}
+              />
+              <div className="flex justify-end">
+                <Button variant="primary" size="xs" icon={<Check size={12} />}
+                  onClick={onSaveTranslations}
+                  loading={savingTranslations}>
+                  {saveTranslationLabel}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -324,39 +439,29 @@ function IncidentRow({ incident }: { incident: Incident }) {
                 {t("status.noUpdates")}
               </div>
             )}
-            {incident.updates.map(upd => (
-              <div key={upd.id} className="mb-4 p-3" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <textarea className={`${iS} flex-1 resize-none text-[11px]`} rows={2}
-                    value={editMessages[upd.id] ?? upd.message}
-                    onChange={e => setEditMessages(prev => ({ ...prev, [upd.id]: e.target.value }))} />
-                  <div className="flex flex-col gap-1 shrink-0">
-                    <Button variant="primary" size="xs" icon={<Check size={12} />}
-                      onClick={() => saveUpdateMessage.mutate(upd.id)}
-                      loading={saveUpdateMessage.isPending}
-                      disabled={!editMessages[upd.id]?.trim() || editMessages[upd.id]?.trim() === upd.message}>
-                      {t("status.save")}
-                    </Button>
-                    <button className="text-red-400 hover:text-red-300 transition-colors self-center"
-                      onClick={() => setDeleteTarget({ kind: "update", id: upd.id })}>
-                      <Trash size={13} />
-                    </button>
-                  </div>
-                </div>
-                <TranslationFields
-                  original={editMessages[upd.id] || upd.message}
-                  value={updateTranslations[upd.id] ?? {}}
-                  onChange={v => setUpdateTranslations(prev => ({ ...prev, [upd.id]: v }))}
+            <div className="relative">
+              {/* vertical timeline line */}
+              {incident.updates.length > 0 && (
+                <div className="absolute left-1.75 top-2 bottom-2" style={{ width: 1, background: "var(--color-border)" }} />
+              )}
+              {incident.updates.map(upd => (
+                <UpdateRow
+                  key={upd.id}
+                  upd={upd}
+                  editMessage={editMessages[upd.id] ?? upd.message}
+                  onEditMessage={v => setEditMessages(prev => ({ ...prev, [upd.id]: v }))}
+                  onSaveMessage={() => saveUpdateMessage.mutate(upd.id)}
+                  savingMessage={saveUpdateMessage.isPending}
+                  translations={updateTranslations[upd.id] ?? {}}
+                  onChangeTranslations={v => setUpdateTranslations(prev => ({ ...prev, [upd.id]: v }))}
+                  onSaveTranslations={() => saveUpdateTranslations.mutate(upd.id)}
+                  savingTranslations={saveUpdateTranslations.isPending}
+                  onDelete={() => setDeleteTarget({ kind: "update", id: upd.id })}
+                  saveLabel={t("status.save")}
+                  saveTranslationLabel={t("status.saveMessageTranslation")}
                 />
-                <div className="flex justify-end mt-2">
-                  <Button variant="primary" size="xs" icon={<Check size={12} />}
-                    onClick={() => saveUpdateTranslations.mutate(upd.id)}
-                    loading={saveUpdateTranslations.isPending}>
-                    {t("status.saveMessageTranslation")}
-                  </Button>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
 
             {/* Add update */}
             <div className="flex gap-2 mt-1">
