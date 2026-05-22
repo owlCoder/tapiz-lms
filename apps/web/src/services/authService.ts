@@ -83,7 +83,7 @@ export const authService = {
     apiClient.post<{ token: string; expiresIn: number }>("/auth/qr/generate", {}),
 
   qrConfirm: (token: string) =>
-    apiClient.post<{ ok: boolean }>("/auth/qr/confirm", { token }),
+    apiClient.post<{ ok: boolean }>("/auth/qr/confirm", { token }, { headers: { "X-Tapiz-Client": "qr-confirm" } }),
 
   qrPoll: (token: string) =>
     apiClient.get<{ status: "pending" | "expired" | "confirmed"; token?: string; role?: string; firstName?: string; lastName?: string }>(

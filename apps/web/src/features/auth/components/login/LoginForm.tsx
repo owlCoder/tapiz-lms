@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon } from "../../../../shared/components/icons";
+import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
 import { useState, lazy, Suspense } from "react";
@@ -41,15 +41,17 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         <button
           type="button"
           onClick={() => setTab("password")}
-          className={`flex-1 py-2 transition-colors ${tab === "password" ? "bg-primary-700 text-white" : "text-gray-500 hover:bg-gray-50"}`}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "password" ? "bg-primary-700 text-white" : "bg-gray-50 text-gray-500 hover:bg-gray-100"}`}
         >
+          <LockIcon size={14} />
           {t("login.tabPassword", "Lozinka")}
         </button>
         <button
           type="button"
           onClick={() => setTab("qr")}
-          className={`flex-1 py-2 transition-colors ${tab === "qr" ? "bg-primary-700 text-white" : "text-gray-500 hover:bg-gray-50"}`}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "qr" ? "bg-primary-700 text-white" : "bg-gray-50 text-gray-500 hover:bg-gray-100"}`}
         >
+          <QrCode size={14} />
           {t("login.tabQr", "QR kod")}
         </button>
       </div>

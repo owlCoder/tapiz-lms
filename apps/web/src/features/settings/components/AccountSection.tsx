@@ -9,12 +9,13 @@ import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../../../features/settings/hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../../../features/settings/hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, LockIcon, Shield } from "../../../shared/components/icons";
+import { Ban, ChevronRight, Edit, LockIcon, QrCode, Shield } from "../../../shared/components/icons";
 import { SRow } from "./shared/SRow";
 import { SettingsCard } from "./shared/SettingsCard";
 import { DeactivationForm } from "./DeactivationForm";
 import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
 import { ProfileEditForm } from "./ProfileEditForm";
+import { QrScannerModal } from "./QrScannerModal";
 
 
 export function AccountSection() {
@@ -35,6 +36,7 @@ export function AccountSection() {
   const [deactView, setDeactView] = useState<"menu" | "form">("menu");
   const [editView, setEditView] = useState(false);
   const [showSessions, setShowSessions] = useState(false);
+  const [showQrScanner, setShowQrScanner] = useState(false);
 
   const isLoading = isSuperAdmin ? adminLoading : isFacultyManager ? fmLoading : profileLoading;
 
@@ -145,8 +147,17 @@ export function AccountSection() {
             twoFactorEnabled={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorEnabled ?? undefined}
             twoFactorMethod={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorMethod ?? undefined}
           />
+          <SRow
+            icon={<QrCode size={18} />}
+            label={t("account.qrLogin")}
+            desc={t("account.qrLoginDesc")}
+            onClick={() => setShowQrScanner(true)}
+            right={<ChevronRight size={14} className="text-gray-400" />}
+          />
         </div>
       </SettingsCard>
+
+      {showQrScanner && <QrScannerModal onClose={() => setShowQrScanner(false)} />}
 
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>
