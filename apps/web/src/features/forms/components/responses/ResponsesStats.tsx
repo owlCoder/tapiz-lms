@@ -10,7 +10,7 @@ interface ResponsesStatsProps {
 export function ResponsesStats({ responses, questionsCount }: ResponsesStatsProps) {
   const { t, i18n } = useTranslation("forms");
   const lastResponseDate = responses.length
-    ? new Date(responses[responses.length - 1].submittedAt)
+    ? new Date(Math.max(...responses.map(r => new Date(r.submittedAt).getTime())))
         .toLocaleDateString(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric" })
     : "-";
 
