@@ -12,7 +12,12 @@ import {
 } from "../schemas/authSchemas";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../../shared/config";
+import { randomUUID } from "crypto";
+import { getValkeyClient } from "../../Infrastructure/cache/valkeyClient";
 type AnyPayload = any;
+
+const QR_TTL = 120; // sekundi
+const QR_PREFIX = "qr:";
 
 export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
@@ -222,6 +227,63 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { token, role, firstName, lastName, recoveryCodes } = result.value;
     return c.json({ token, role, firstName, lastName, recoveryCodes });
+  });
+
+  // QR login — generisanje tokena (desktop)
+  r.post("/qr/generate", async (c) => {
+    const token = randomUUID();
+    const redis = getValkeyClient();
+    // status: "pending" | "confirmed:<jwt>"
+    await redis.setex(`${QR_PREFIX}${token}`, QR_TTL, "pending");
+    return c.json({ token, expiresIn: QR_TTL });
+  });
+
+  // QR login — potvrda (mobilni, mora biti ulogovan)
+  r.post("/qr/confirm", authenticate, async (c) => {
+    const { token } = await c.req.json();
+    if (!token || typeof token !== "string") return sendError(c, "token je obavezan", 400);
+    const redis = getValkeyClient();
+    const val = await redis.get(`${QR_PREFIX}${token}`);
+    if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
+    if (val !== "pending") return sendError(c, "QR kod je već iskorišćen", 409);
+
+    const user = c.get("user") as AnyPayload;
+    // Čuvamo JWT korisnika koji je potvrdio — desktop ga preuzima
+    const confirmPayload = JSON.stringify({
+      sub: user.sub, email: user.email, role: user.role,
+      firstName: user.firstName, lastName: user.lastName,
+      plan: user.plan ?? null,
+      universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
+      facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
+      departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
+    });
+    // Generišemo svež JWT (8h) za desktop sesiju
+    const desktopToken = jwt.sign(JSON.parse(confirmPayload), JWT_SECRET, { expiresIn: "8h" });
+    // Čuvamo ga u Valkey; desktop polling ga preuzima (TTL 60s dovoljno)
+    await redis.setex(`${QR_PREFIX}${token}`, 60, `confirmed:${desktopToken}`);
+    return c.json({ ok: true });
+  });
+
+  // QR login — polling (desktop)
+  r.get("/qr/poll/:token", async (c) => {
+    const token = c.req.param("token");
+    const redis = getValkeyClient();
+    const val = await redis.get(`${QR_PREFIX}${token}`);
+    if (!val) return c.json({ status: "expired" });
+    if (val === "pending") return c.json({ status: "pending" });
+    // format: "confirmed:<jwt>"
+    const jwtToken = val.slice("confirmed:".length);
+    let payload: AnyPayload;
+    try { payload = jwt.verify(jwtToken, JWT_SECRET); } catch { return c.json({ status: "expired" }); }
+    // Jednokratno preuzimanje — brišemo ključ
+    await redis.del(`${QR_PREFIX}${token}`);
+    return c.json({
+      status: "confirmed",
+      token: jwtToken,
+      role: payload.role,
+      firstName: payload.firstName,
+      lastName: payload.lastName,
+    });
   });
 
   return r;
