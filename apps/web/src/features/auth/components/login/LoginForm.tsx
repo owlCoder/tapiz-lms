@@ -37,11 +37,12 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         <p className="text-gray-400 mt-1 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 
-      <div className="flex rounded-xl border border-border overflow-hidden mb-6 text-sm font-medium">
+      <div className="flex border border-border overflow-hidden mb-6 text-sm font-medium" style={{ background: "var(--color-ink-300)" }}>
         <button
           type="button"
           onClick={() => setTab("password")}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "password" ? "bg-primary-700 text-white" : "bg-gray-50 text-gray-500 hover:bg-gray-100"}`}
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors"
+          style={tab === "password" ? { background: "var(--color-primary-700)", color: "#fff" } : { background: "transparent", color: "var(--color-txt-3)" }}
         >
           <LockIcon size={14} />
           {t("login.tabPassword", "Lozinka")}
@@ -49,7 +50,8 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         <button
           type="button"
           onClick={() => setTab("qr")}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "qr" ? "bg-primary-700 text-white" : "bg-gray-50 text-gray-500 hover:bg-gray-100"}`}
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors"
+          style={tab === "qr" ? { background: "var(--color-primary-700)", color: "#fff" } : { background: "transparent", color: "var(--color-txt-3)" }}
         >
           <QrCode size={14} />
           {t("login.tabQr", "QR kod")}

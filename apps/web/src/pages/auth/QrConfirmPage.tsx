@@ -40,11 +40,9 @@ export default function QrConfirmPage() {
         )}
         {status === "success" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5">
-                <path d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-success, #16a34a)" strokeWidth="2.5">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
             <div>
               <p className="text-lg font-bold text-gray-900">{t("login.qr.success")}</p>
               <p className="text-sm text-gray-500 mt-1">{message}</p>
@@ -54,11 +52,9 @@ export default function QrConfirmPage() {
         )}
         {status === "error" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="2.5">
-                <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
-              </svg>
-            </div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2.5">
+              <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
+            </svg>
             <div>
               <p className="text-lg font-bold text-gray-900">{t("login.errors.loginError")}</p>
               <p className="text-sm text-gray-500 mt-1">{message}</p>

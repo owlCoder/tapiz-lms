@@ -133,36 +133,30 @@ export function QrScannerModal({ onClose }: Props) {
 
           {status === "camera-denied" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
-                </svg>
-              </div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2">
+                <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
+              </svg>
               <p className="text-sm text-txt-2">{t("account.qrScanError")}</p>
             </div>
           )}
 
           {status === "success" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5">
-                  <path d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-success, #16a34a)" strokeWidth="2.5">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
               <p className="text-sm text-txt-2">{message}</p>
             </div>
           )}
 
           {status === "error" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
-                </svg>
-              </div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2">
+                <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
+              </svg>
               <p className="text-sm text-txt-2">{message}</p>
               <button
-                onClick={() => { setStatus("scanning"); /* ponovo startuj kameru */ window.location.reload(); }}
+                onClick={() => { setStatus("scanning"); window.location.reload(); }}
                 className="text-sm font-medium text-primary-500 hover:text-primary-400 transition-colors"
               >
                 {t("account.qrScanning")}
