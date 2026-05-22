@@ -227,3 +227,7 @@ CREATE INDEX idx_activity_submissions_activity ON activity_submissions (activity
 
 -- ── submission_files ─────────────────────────────────────────
 CREATE INDEX idx_submission_files_submission ON submission_files (submission_id);
+
+-- ── incident_updates ─────────────────────────────────────────
+-- getIncidentsFull loads updates ordered by created_at per incident
+CREATE INDEX idx_incident_updates_incident ON incident_updates (incident_id, created_at);

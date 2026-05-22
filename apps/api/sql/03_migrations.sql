@@ -169,72 +169,132 @@ ALTER TABLE assistants
   DROP COLUMN IF EXISTS "planUpdatedAt";
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- Tapiz LMS · Status stranica — DDL + seed podaci
--- Pokrenuti jednom na produkcijskoj bazi
+-- Napomena: incidents i incident_updates tabele su definisane u 01_create.sql
+-- 03_migrations.sql sadrži samo dev seed sa realističnim podacima i prevodima
 -- ─────────────────────────────────────────────────────────────────────────────
 
--- Enum tipovi
-CREATE TYPE incident_severity AS ENUM ('minor', 'major', 'critical');
-CREATE TYPE incident_status   AS ENUM ('investigating', 'identified', 'monitoring', 'resolved');
+-- ─── Dev seed: briše stare i umeće realističnu istoriju incidenata sa prevodima
 
--- Tabela incidenata
-CREATE TABLE IF NOT EXISTS incidents (
-  id          SERIAL PRIMARY KEY,
-  title       VARCHAR(200) NOT NULL,
-  severity    incident_severity NOT NULL DEFAULT 'minor',
-  status      incident_status   NOT NULL DEFAULT 'investigating',
-  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  resolved_at TIMESTAMPTZ
-);
+DELETE FROM incident_updates;
+DELETE FROM incidents;
+ALTER SEQUENCE incidents_id_seq RESTART WITH 1;
+ALTER SEQUENCE incident_updates_id_seq RESTART WITH 1;
 
--- Tabela ažuriranja po incidentu
-CREATE TABLE IF NOT EXISTS incident_updates (
-  id          SERIAL PRIMARY KEY,
-  incident_id INTEGER NOT NULL REFERENCES incidents(id) ON DELETE CASCADE,
-  message     TEXT NOT NULL,
-  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+INSERT INTO incidents (id, title, translations, severity, status, created_at, resolved_at) VALUES
+  (1,
+   'Povišena latencija storage servisa',
+   '{"en":"Elevated Storage Service Latency","fr":"Latence élevée du service de stockage","hu":"Megnövekedett tárolási szolgáltatás késleltetése","sr-Cyrl":"Повишена латенција storage сервиса"}',
+   'minor', 'resolved', '2026-05-14 10:15:00+02', '2026-05-14 13:50:00+02'),
 
--- ─── Seed: istorija incidenata ────────────────────────────────────────────────
+  (2,
+   'Kratkotrajna nedostupnost REST API-ja',
+   '{"en":"Brief REST API Outage","fr":"Brève indisponibilité de l''API REST","hu":"Rövid REST API kiesés","sr-Cyrl":"Краткотрајна недоступност REST API-ја"}',
+   'major', 'resolved', '2026-05-08 02:31:00+02', '2026-05-08 03:02:00+02'),
 
-INSERT INTO incidents (id, title, severity, status, created_at, resolved_at) VALUES
-  (1, 'Povišena latencija storage servisa',        'minor',  'resolved',      '2026-05-14 12:15:00+02', '2026-05-14 15:50:00+02'),
-  (2, 'Kratkotrajna nedostupnost REST API-a',      'minor',  'resolved',      '2026-05-08 03:31:00+02', '2026-05-08 03:47:00+02'),
-  (3, 'Sporadični timeout-i na QR skeniranju',     'minor',  'resolved',      '2026-04-29 10:55:00+02', '2026-04-29 11:20:00+02'),
-  (4, 'Kašnjenje email notifikacija',              'minor',  'resolved',      '2026-04-12 08:10:00+02', '2026-04-12 09:35:00+02'),
-  (5, 'Usporeno učitavanje bodovnih tabela',       'minor',  'resolved',      '2026-03-21 14:00:00+02', '2026-03-21 15:10:00+02')
-ON CONFLICT (id) DO NOTHING;
+  (3,
+   'Sporadični timeout-i pri QR skeniranju',
+   '{"en":"Sporadic Timeouts During QR Scanning","fr":"Délais d''attente sporadiques lors du scan QR","hu":"Szórványos időtúllépések QR-szkennelés közben","sr-Cyrl":"Спорадични тимаути при QR скенирању"}',
+   'minor', 'resolved', '2026-04-29 09:55:00+02', '2026-04-29 11:20:00+02'),
 
--- Resetuj sekvencu da novi unosi ne kolid+u
+  (4,
+   'Kašnjenje u isporuci email obaveštenja',
+   '{"en":"Email Notification Delivery Delays","fr":"Retards dans la livraison des notifications e-mail","hu":"E-mail értesítések kézbesítési késései","sr-Cyrl":"Кашњење у испоруци имејл обавештења"}',
+   'minor', 'resolved', '2026-04-12 07:10:00+02', '2026-04-12 08:40:00+02'),
+
+  (5,
+   'Usporeno učitavanje bodovnih tabela',
+   '{"en":"Slow Score Sheet Loading","fr":"Chargement lent des feuilles de notes","hu":"Lassú pontlap betöltés","sr-Cyrl":"Успорено учитавање табела поена"}',
+   'minor', 'resolved', '2026-03-21 13:00:00+02', '2026-03-21 14:15:00+02'),
+
+  (6,
+   'Prekid sinhronizacije kalendara',
+   '{"en":"Calendar Sync Disruption","fr":"Interruption de la synchronisation du calendrier","hu":"Naptár szinkronizációs zavar","sr-Cyrl":"Прекид синхронизације календара"}',
+   'major', 'resolved', '2026-03-05 08:00:00+02', '2026-03-05 10:30:00+02'),
+
+  (7,
+   'Greška pri generisanju PDF izveštaja',
+   '{"en":"PDF Report Generation Error","fr":"Erreur lors de la génération des rapports PDF","hu":"PDF-jelentés generálási hiba","sr-Cyrl":"Грешка при генерисању PDF извештаја"}',
+   'minor', 'resolved', '2026-02-18 15:20:00+02', '2026-02-18 16:05:00+02');
+
 SELECT setval('incidents_id_seq', (SELECT MAX(id) FROM incidents));
 
-INSERT INTO incident_updates (incident_id, message, created_at) VALUES
+INSERT INTO incident_updates (incident_id, message, translations, created_at) VALUES
+
   -- Incident 1: storage latency
-  (1, 'Identifikovan problem sa cloud storage provajderom. Tim radi na rešenju.',        '2026-05-14 14:32:00+02'),
-  (1, 'Povećan broj sporih odgovora pri preuzimanju fajlova. Istraživanje u toku.',      '2026-05-14 14:15:00+02'),
-  (1, 'Problem rešen. Provajder potvrdio normalan rad svih čvorova.',                    '2026-05-14 15:50:00+02'),
+  (1, 'Primećen povećan broj sporih odgovora pri preuzimanju fajlova. Istraživanje pokrenuto.',
+      '{"en":"Increased number of slow responses observed when downloading files. Investigation started.","fr":"Un nombre accru de réponses lentes a été observé lors du téléchargement de fichiers. Enquête lancée.","hu":"Megnövekedett számú lassú válasz észlelhető fájlletöltéskor. Vizsgálat elindítva.","sr-Cyrl":"Примећен повећан број спорих одговора при преузимању фајлова. Истрага покренута."}',
+      '2026-05-14 10:15:00+02'),
+  (1, 'Identifikovan problem kod cloud storage provajdera. Tim radi na rešenju zajedno sa provajderom.',
+      '{"en":"Issue identified at the cloud storage provider. Team is working on a resolution with the provider.","fr":"Problème identifié chez le fournisseur de stockage cloud. L''équipe travaille sur une résolution avec le fournisseur.","hu":"Probléma azonosítva a felhőtárhely-szolgáltatónál. A csapat a megoldáson dolgozik a szolgáltatóval közösen.","sr-Cyrl":"Идентификован проблем код cloud storage провајдера. Тим ради на решењу заједно са провајдером."}',
+      '2026-05-14 11:40:00+02'),
+  (1, 'Incident rešen. Provajder potvrdio normalan rad svih čvorova. Latencija se vratila na uobičajene vrednosti.',
+      '{"en":"Incident resolved. Provider confirmed normal operation of all nodes. Latency has returned to normal values.","fr":"Incident résolu. Le fournisseur a confirmé le fonctionnement normal de tous les nœuds. La latence est revenue à des valeurs normales.","hu":"Az incidens megoldódott. A szolgáltató megerősítette az összes csomópont normál működését. A késleltetés visszatért a szokásos értékekre.","sr-Cyrl":"Инцидент решен. Провајдер потврдио нормалан рад свих чворова. Латенција се вратила на уобичајене вредности."}',
+      '2026-05-14 13:50:00+02'),
 
   -- Incident 2: API outage
-  (2, 'API vraćen u normalan rad. Uzrok: planirano ažuriranje baze podataka.',           '2026-05-08 03:47:00+02'),
-  (2, 'API nedostupan tokom migracije baze podataka. Korisnici ne mogu da se prijave.',  '2026-05-08 03:31:00+02'),
+  (2, 'REST API nedostupan. Korisnici ne mogu da se prijave ni da koriste aplikaciju. Tim hitno istražuje.',
+      '{"en":"REST API unavailable. Users cannot log in or use the application. Team is investigating urgently.","fr":"L''API REST est indisponible. Les utilisateurs ne peuvent pas se connecter ni utiliser l''application. L''équipe enquête d''urgence.","hu":"A REST API nem érhető el. A felhasználók nem tudnak bejelentkezni vagy használni az alkalmazást. A csapat sürgősen vizsgálja.","sr-Cyrl":"REST API недоступан. Корисници не могу да се пријаве нити да користе апликацију. Тим хитно истражује."}',
+      '2026-05-08 02:31:00+02'),
+  (2, 'Identifikovan uzrok: neočekivana greška tokom automatskog ažuriranja baze podataka. Rollback u toku.',
+      '{"en":"Root cause identified: unexpected error during automatic database update. Rollback in progress.","fr":"Cause identifiée : erreur inattendue lors de la mise à jour automatique de la base de données. Retour arrière en cours.","hu":"Kiváltó ok azonosítva: váratlan hiba az automatikus adatbázis-frissítés során. Visszaállítás folyamatban.","sr-Cyrl":"Идентификован узрок: неочекивана грешка током аутоматског ажурирања базе података. Rollback у току."}',
+      '2026-05-08 02:48:00+02'),
+  (2, 'Servis vraćen u normalan rad. Svi podaci su očuvani. Sprovedena dodatna provera integriteta baze.',
+      '{"en":"Service restored to normal operation. All data preserved. Additional database integrity check performed.","fr":"Service rétabli en fonctionnement normal. Toutes les données sont préservées. Une vérification supplémentaire de l''intégrité de la base de données a été effectuée.","hu":"A szolgáltatás visszaállt a normál működésre. Minden adat megőrzött. Kiegészítő adatbázis-integritás ellenőrzés elvégezve.","sr-Cyrl":"Сервис враћен у нормалан рад. Сви подаци су очувани. Спроведена додатна провера интегритета базе."}',
+      '2026-05-08 03:02:00+02'),
 
   -- Incident 3: QR timeouts
-  (3, 'Problem rešen. Objavljena nova verzija sa optimizacijom QR validacije.',          '2026-04-29 11:20:00+02'),
-  (3, 'Identifikovana greška u validaciji QR tokena pod visokim opterećenjem.',          '2026-04-29 11:05:00+02'),
-  (3, 'Prijavljeni sporadični timeout-i pri skeniranju QR koda. Istraživanje u toku.',   '2026-04-29 10:55:00+02'),
+  (3, 'Prijavljeni sporadični timeout-i pri skeniranju QR koda na predavanjima. Istraživanje u toku.',
+      '{"en":"Sporadic timeouts reported during QR code scanning at lectures. Investigation in progress.","fr":"Des délais d''attente sporadiques ont été signalés lors du scan des QR codes en cours. Enquête en cours.","hu":"Szórványos időtúllépéseket jelentettek QR-kód szkennelése közben előadásokon. Vizsgálat folyamatban.","sr-Cyrl":"Пријављени спорадични тимаути при скенирању QR кода на предавањима. Истрага у току."}',
+      '2026-04-29 09:55:00+02'),
+  (3, 'Identifikovana greška u validaciji QR tokena pod visokim opterećenjem (>80 istovremenih skeniranja).',
+      '{"en":"Error identified in QR token validation under high load (>80 simultaneous scans).","fr":"Erreur identifiée dans la validation des jetons QR sous haute charge (>80 scans simultanés).","hu":"Hiba azonosítva a QR token validációban nagy terhelés esetén (>80 egyidejű szkennelés).","sr-Cyrl":"Идентификована грешка у валидацији QR токена под великим оптерећењем (>80 истовремених скенирања)."}',
+      '2026-04-29 10:50:00+02'),
+  (3, 'Objavljena zakrpa. QR validacija radi stabilno. Preporučujemo ažuriranje mobilne aplikacije.',
+      '{"en":"Patch released. QR validation working stably. Mobile app update recommended.","fr":"Correctif publié. La validation QR fonctionne de manière stable. Mise à jour de l''application mobile recommandée.","hu":"Javítás kiadva. QR-validáció stabilan működik. Mobilalkalmazás frissítés ajánlott.","sr-Cyrl":"Објављена закрпа. QR валидација ради стабилно. Препоручујемо ажурирање мобилне апликације."}',
+      '2026-04-29 11:20:00+02'),
 
   -- Incident 4: email delays
-  (4, 'Email notifikacije rade normalno. Provajder rešio redove poruka.',                '2026-04-12 09:35:00+02'),
-  (4, 'Kašnjenje u isporuci email obaveštenja do 15 minuta. Istraživanje u toku.',       '2026-04-12 08:10:00+02'),
+  (4, 'Kašnjenje u isporuci email obaveštenja do 20 minuta. Problem prijavljen email provajderu.',
+      '{"en":"Email notification delivery delay of up to 20 minutes. Issue reported to email provider.","fr":"Retard de livraison des notifications e-mail allant jusqu''à 20 minutes. Problème signalé au fournisseur e-mail.","hu":"E-mail értesítések kézbesítési késése akár 20 percig. A problémát jelentettük az e-mail szolgáltatónak.","sr-Cyrl":"Кашњење у испоруци имејл обавештења до 20 минута. Проблем пријављен имејл провајдеру."}',
+      '2026-04-12 07:10:00+02'),
+  (4, 'Email provajder potvrdio preopterećenje redova poruka. Kapacitet se povećava.',
+      '{"en":"Email provider confirmed message queue overload. Capacity is being increased.","fr":"Le fournisseur e-mail a confirmé une surcharge de la file de messages. La capacité est en cours d''augmentation.","hu":"Az e-mail szolgáltató megerősítette az üzenetsor-túlterhelést. A kapacitás növelése folyamatban van.","sr-Cyrl":"Имејл провајдер потврдио преоптерећење редова порука. Капацитет се повећава."}',
+      '2026-04-12 07:55:00+02'),
+  (4, 'Email isporuka normalizovana. Zaostale poruke poslate. Monitoring nastavlja praćenje.',
+      '{"en":"Email delivery normalized. Backlogged messages sent. Monitoring continues.","fr":"La livraison des e-mails est normalisée. Les messages en attente ont été envoyés. La surveillance continue.","hu":"Az e-mail kézbesítés normalizálódott. A hátralékos üzenetek elküldve. A monitorozás folytatódik.","sr-Cyrl":"Имејл испорука нормализована. Заостале поруке послате. Мониторинг наставља праћење."}',
+      '2026-04-12 08:40:00+02'),
 
-  -- Incident 5: score sheets slow
-  (5, 'Performanse bodovnih tabela vraćene na normalan nivo posle optimizacije upita.',  '2026-03-21 15:10:00+02'),
-  (5, 'Usporeno učitavanje tabela sa više od 200 studenata. Tim optimizuje upite.',      '2026-03-21 14:00:00+02');
+  -- Incident 5: slow score sheets
+  (5, 'Usporeno učitavanje bodovnih tabela za predmete sa više od 150 studenata. Tim analizuje upite.',
+      '{"en":"Slow loading of score sheets for subjects with more than 150 students. Team analyzing queries.","fr":"Chargement lent des feuilles de notes pour les matières avec plus de 150 étudiants. L''équipe analyse les requêtes.","hu":"Lassú pontlap betöltés 150 feletti hallgatói létszámú tantárgyaknál. A csapat az adatbázis-lekérdezéseket elemzi.","sr-Cyrl":"Успорено учитавање табела поена за предмете са више од 150 студената. Тим анализује упите."}',
+      '2026-03-21 13:00:00+02'),
+  (5, 'Identifikovan neefikasan upit bez indeksa pri spajanju tabela ocena i prisustva. Optimizacija u toku.',
+      '{"en":"Inefficient unindexed query identified when joining grade and attendance tables. Optimization in progress.","fr":"Requête inefficace sans index identifiée lors de la jointure des tables de notes et de présences. Optimisation en cours.","hu":"Nem indexelt, nem hatékony lekérdezés azonosítva az érdemjegy- és jelenléti táblák illesztésekor. Optimalizálás folyamatban.","sr-Cyrl":"Идентификован нееfikасан упит без индекса при спајању табела оцена и присуства. Оптимизација у току."}',
+      '2026-03-21 13:45:00+02'),
+  (5, 'Optimizacija završena. Vreme učitavanja smanjeno sa ~8s na ~0.4s za tabele sa 500 studenata.',
+      '{"en":"Optimization complete. Load time reduced from ~8s to ~0.4s for tables with 500 students.","fr":"Optimisation terminée. Le temps de chargement est passé de ~8s à ~0,4s pour les tableaux avec 500 étudiants.","hu":"Az optimalizálás befejezve. A betöltési idő ~8s-ről ~0,4s-re csökkent 500 hallgatós táblázatoknál.","sr-Cyrl":"Оптимизација завршена. Време учитавања смањено са ~8s на ~0,4s за табеле са 500 студената."}',
+      '2026-03-21 14:15:00+02'),
 
--- Pokreni ovo da bi svi incidenti bili zatvoreni i sistemi radili normalno
--- (nema aktivnih incidenata = stranica prikazuje "Svi sistemi rade normalno")
+  -- Incident 6: calendar sync
+  (6, 'Sinhronizacija kalendara između nastavnih planova i termina prestala da radi. Korisnici prijavljuju nestale termine.',
+      '{"en":"Calendar synchronization between course plans and sessions stopped working. Users reporting missing sessions.","fr":"La synchronisation du calendrier entre les plans de cours et les séances a cessé de fonctionner. Les utilisateurs signalent des séances manquantes.","hu":"A naptár szinkronizáció a tantervek és foglalkozások között leállt. Felhasználók hiányzó foglalkozásokat jeleznek.","sr-Cyrl":"Синхронизација календара између наставних планова и термина престала да ради. Корисници пријављују нестале термине."}',
+      '2026-03-05 08:00:00+02'),
+  (6, 'Uzrok: greška u webhook handleru nakon deploy-a v2.3.1. Hitni rollback pokrenut.',
+      '{"en":"Cause: bug in webhook handler after v2.3.1 deploy. Emergency rollback initiated.","fr":"Cause : bug dans le gestionnaire de webhook après le déploiement de la v2.3.1. Retour arrière d''urgence initié.","hu":"Ok: hiba a webhook kezelőben a v2.3.1 telepítés után. Vészhelyzeti visszaállítás megkezdve.","sr-Cyrl":"Узрок: грешка у webhook handler-у након deploy-а v2.3.1. Хитни rollback покренут."}',
+      '2026-03-05 08:55:00+02'),
+  (6, 'Rollback uspešan. Sinhronizacija obnovljena. Nedostajući termini automatski regenerisani iz nastavnih planova.',
+      '{"en":"Rollback successful. Sync restored. Missing sessions automatically regenerated from course plans.","fr":"Retour arrière réussi. Synchronisation rétablie. Les séances manquantes ont été automatiquement régénérées à partir des plans de cours.","hu":"A visszaállítás sikeres. A szinkronizáció helyreállt. A hiányzó foglalkozások automatikusan újragenerálva a tantervekből.","sr-Cyrl":"Rollback успешан. Синхронизација обновљена. Недостајући термини аутоматски регенерисани из наставних планова."}',
+      '2026-03-05 10:30:00+02'),
 
-UPDATE incidents
-SET status = 'resolved',
-    resolved_at = COALESCE(resolved_at, NOW())
-WHERE status != 'resolved';
+  -- Incident 7: PDF generation error
+  (7, 'Greška pri generisanju PDF izveštaja za predmete sa dijakritičkim znacima u nazivu.',
+      '{"en":"Error generating PDF reports for subjects with diacritical characters in the name.","fr":"Erreur lors de la génération de rapports PDF pour les matières contenant des caractères diacritiques dans leur nom.","hu":"Hiba a PDF-jelentések generálásakor az ékezetes karaktereket tartalmazó tantárgyneveknél.","sr-Cyrl":"Грешка при генерисању PDF извештаја за предмете са дијакритичким знаковима у називу."}',
+      '2026-02-18 15:20:00+02'),
+  (7, 'Identifikovano: PDF renderer ne podržava UTF-8 fontove ispravno. Zamena fonta u toku.',
+      '{"en":"Identified: PDF renderer does not handle UTF-8 fonts correctly. Font replacement in progress.","fr":"Identifié : le moteur de rendu PDF ne gère pas correctement les polices UTF-8. Remplacement de la police en cours.","hu":"Azonosítva: a PDF renderelő nem kezeli helyesen az UTF-8 betűkészleteket. Betűkészlet-csere folyamatban.","sr-Cyrl":"Идентификовано: PDF renderer не подржава UTF-8 фонтове исправно. Замена фонта у току."}',
+      '2026-02-18 15:45:00+02'),
+  (7, 'Zakrpa primenjena. PDF izveštaji se generišu ispravno za sve skupove znakova.',
+      '{"en":"Patch applied. PDF reports now generate correctly for all character sets.","fr":"Correctif appliqué. Les rapports PDF se génèrent désormais correctement pour tous les jeux de caractères.","hu":"Javítás alkalmazva. A PDF-jelentések most már helyesen generálódnak minden karakterkészletnél.","sr-Cyrl":"Закрпа примењена. PDF извештаји се генеришу исправно за све скупове знакова."}',
+      '2026-02-18 16:05:00+02');
+
+SELECT setval('incident_updates_id_seq', (SELECT MAX(id) FROM incident_updates));

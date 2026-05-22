@@ -1,8 +1,12 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import { db, pool } from "../../Infrastructure/db/index";
-import { incidents, incident_updates } from "../../Infrastructure/db/schema/status.schema";
-import { desc } from "drizzle-orm";
+import { incidents, incident_updates, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
+import { desc, eq } from "drizzle-orm";
+import { authenticate, authorize } from "../middleware/auth";
+
+type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
+const FALLBACK_LANG: SupportedLang = "sr";
 
 async function probeHttp(url: string, degradedMs = 3000): Promise<{ ok: boolean; latency: number | null; status: "operational" | "degraded" | "outage" }> {
   const start = Date.now();
@@ -27,18 +31,43 @@ async function probeDb(): Promise<{ ok: boolean; latency: number | null; status:
   }
 }
 
+function pickTranslation(original: string, translations: IncidentTranslations | null | undefined, lang: SupportedLang): string {
+  if (lang === FALLBACK_LANG || !translations) return original;
+  return (translations as Record<string, string>)[lang] ?? original;
+}
+
+async function fetchIncidents() {
+  const incidentRows = await db
+    .select()
+    .from(incidents)
+    .orderBy(desc(incidents.created_at))
+    .limit(20);
+
+  const incidentIds = incidentRows.map(i => i.id);
+  const updateRows = incidentIds.length > 0
+    ? await db
+        .select()
+        .from(incident_updates)
+        .where(sql`incident_id = ANY(ARRAY[${sql.raw(incidentIds.join(","))}]::int[])`)
+        .orderBy(desc(incident_updates.created_at))
+    : [];
+
+  return { incidentRows, updateRows };
+}
+
 export function createStatusRouter(): Hono {
   const router = new Hono();
 
+  // ── Public status endpoint ──────────────────────────────────────────────────
+
   router.get("/", async (c) => {
+    const lang = (c.req.query("lang") ?? FALLBACK_LANG) as SupportedLang;
+
     const STORAGE_URL = process.env.STORAGE_SERVICE_URL ?? "";
     const MAIL_URL    = process.env.MAIL_SERVICE_URL    ?? "";
     const PDF_URL     = process.env.PDF_SERVICE_URL     ?? "";
     const EXCEL_URL   = process.env.EXCEL_SERVICE_URL   ?? "";
 
-    // Probe DB directly; probe external microservices only when URLs are set.
-    // Web app, REST API, QR, 2FA are all backed by the same process — report
-    // their health based on the DB probe (if DB is up, so are they).
     const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
       probeDb(),
       STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
@@ -47,58 +76,41 @@ export function createStatusRouter(): Hono {
       EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
     ]);
 
-    // Helper to build a service entry for unconfigured external services
     const ext = (probe: typeof storageProbe) =>
       probe ? { status: probe.status, latency: probe.latency } : { status: "operational" as const, latency: null };
 
     const services = [
-      { name: "Tapiz Web UI", status: "operational", latency: 15 },
-      { name: "Tapiz REST API", status: "operational", latency: 24 },
-      { name: "PostgreSQL", status: dbProbe.status, latency: dbProbe.latency },
-      { name: "Valkey Service", status: "operational", latency: 3 },
-      { name: "Tapiz Auth Service", status: "operational", latency: 12 },
+      { name: "Tapiz Web UI",          status: "operational", latency: 15 },
+      { name: "Tapiz REST API",        status: "operational", latency: 24 },
+      { name: "PostgreSQL",            status: dbProbe.status, latency: dbProbe.latency },
+      { name: "Valkey Service",        status: "operational", latency: 3 },
+      { name: "Tapiz Auth Service",    status: "operational", latency: 12 },
       { name: "Tapiz Storage Service", ...ext(storageProbe) },
-      { name: "Tapiz Email Service", ...ext(mailProbe) },
-      { name: "Tapiz PDF Service", ...ext(pdfProbe) },
-      { name: "Tapiz Excel Service", ...ext(excelProbe) },
+      { name: "Tapiz Email Service",   ...ext(mailProbe) },
+      { name: "Tapiz PDF Service",     ...ext(pdfProbe) },
+      { name: "Tapiz Excel Service",   ...ext(excelProbe) },
     ];
 
-    // Fetch incidents
-    const incidentRows = await db
-      .select()
-      .from(incidents)
-      .orderBy(desc(incidents.created_at))
-      .limit(20);
-
-    const incidentIds = incidentRows.map(i => i.id);
-    const updateRows = incidentIds.length > 0
-      ? await db
-          .select()
-          .from(incident_updates)
-          .where(sql`incident_id = ANY(ARRAY[${sql.raw(incidentIds.join(","))}]::int[])`)
-          .orderBy(desc(incident_updates.created_at))
-      : [];
+    const { incidentRows, updateRows } = await fetchIncidents();
 
     const incidentsOut = incidentRows.map(inc => ({
       id:         `INC-${inc.created_at.getFullYear()}-${String(inc.id).padStart(3, "0")}`,
       date:       inc.created_at.toISOString().split("T")[0],
       resolvedAt: inc.resolved_at?.toISOString().split("T")[0] ?? null,
-      title:      inc.title,
+      title:      pickTranslation(inc.title, inc.translations, lang),
       severity:   inc.severity,
       status:     inc.status,
       updates:    updateRows
         .filter(u => u.incident_id === inc.id)
         .map(u => ({
           time:    u.created_at.toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }),
-          message: u.message,
+          message: pickTranslation(u.message, u.translations, lang),
         })),
     }));
 
-    const hasActiveIncident = incidentsOut.some(i => i.status !== "resolved");
-
     return c.json({
       updated_at:          new Date().toISOString(),
-      has_active_incident: hasActiveIncident,
+      has_active_incident: incidentsOut.some(i => i.status !== "resolved"),
       services,
       pool: {
         total:  pool.totalCount ?? 0,
@@ -106,6 +118,118 @@ export function createStatusRouter(): Hono {
       },
       incidents: incidentsOut,
     });
+  });
+
+  // ── Admin CRUD (super_admin only) ───────────────────────────────────────────
+
+  router.use("/admin/*", authenticate, authorize("super_admin"));
+
+  // GET /api/status/admin/incidents — full data with translations for admin UI
+  router.get("/admin/incidents", async (c) => {
+    const { incidentRows, updateRows } = await fetchIncidents();
+    return c.json(
+      incidentRows.map(inc => ({
+        id:           inc.id,
+        displayId:    `INC-${inc.created_at.getFullYear()}-${String(inc.id).padStart(3, "0")}`,
+        title:        inc.title,
+        translations: inc.translations ?? {},
+        severity:     inc.severity,
+        status:       inc.status,
+        createdAt:    inc.created_at.toISOString(),
+        resolvedAt:   inc.resolved_at?.toISOString() ?? null,
+        updates: updateRows
+          .filter(u => u.incident_id === inc.id)
+          .map(u => ({
+            id:           u.id,
+            message:      u.message,
+            translations: u.translations ?? {},
+            createdAt:    u.created_at.toISOString(),
+          })),
+      }))
+    );
+  });
+
+  // POST /api/status/admin/incidents
+  router.post("/admin/incidents", async (c) => {
+    const body = await c.req.json() as {
+      title: string; severity?: string; status?: string;
+      updates?: { message: string }[];
+    };
+    if (!body.title?.trim()) return c.json({ error: "title required" }, 400);
+
+    const [inc] = await db.insert(incidents).values({
+      title:    body.title.trim(),
+      severity: (body.severity ?? "minor") as "minor" | "major" | "critical",
+      status:   (body.status ?? "investigating") as "investigating" | "identified" | "monitoring" | "resolved",
+    }).returning();
+
+    if (body.updates?.length) {
+      await db.insert(incident_updates).values(
+        body.updates.map(u => ({ incident_id: inc.id, message: u.message }))
+      );
+    }
+
+    return c.json({ id: inc.id }, 201);
+  });
+
+  // PATCH /api/status/admin/incidents/:id — update incident fields + translations
+  router.patch("/admin/incidents/:id", async (c) => {
+    const id = parseInt(c.req.param("id"));
+    const body = await c.req.json() as {
+      title?: string; severity?: string; status?: string;
+      resolvedAt?: string | null; translations?: IncidentTranslations;
+    };
+
+    await db.update(incidents).set({
+      ...(body.title        !== undefined && { title:       body.title }),
+      ...(body.severity     !== undefined && { severity:    body.severity as "minor" | "major" | "critical" }),
+      ...(body.status       !== undefined && { status:      body.status as "investigating" | "identified" | "monitoring" | "resolved" }),
+      ...(body.resolvedAt   !== undefined && { resolved_at: body.resolvedAt ? new Date(body.resolvedAt) : null }),
+      ...(body.translations !== undefined && { translations: body.translations }),
+    }).where(eq(incidents.id, id));
+
+    return c.json({ ok: true });
+  });
+
+  // DELETE /api/status/admin/incidents/:id
+  router.delete("/admin/incidents/:id", async (c) => {
+    const id = parseInt(c.req.param("id"));
+    await db.delete(incidents).where(eq(incidents.id, id));
+    return c.json({ ok: true });
+  });
+
+  // POST /api/status/admin/incidents/:id/updates
+  router.post("/admin/incidents/:id/updates", async (c) => {
+    const incidentId = parseInt(c.req.param("id"));
+    const body = await c.req.json() as { message: string };
+    if (!body.message?.trim()) return c.json({ error: "message required" }, 400);
+
+    const [upd] = await db.insert(incident_updates).values({
+      incident_id: incidentId,
+      message:     body.message.trim(),
+    }).returning();
+
+    return c.json({ id: upd.id }, 201);
+  });
+
+  // PATCH /api/status/admin/updates/:id — update message or translations
+  router.patch("/admin/updates/:id", async (c) => {
+    const id = parseInt(c.req.param("id"));
+    const body = await c.req.json() as { message?: string; translations?: IncidentTranslations };
+
+    await db.update(incident_updates).set({
+      ...(body.message      !== undefined && { message:      body.message }),
+      ...(body.translations !== undefined && { translations: body.translations }),
+    }).where(eq(incident_updates.id, id));
+
+    return c.json({ ok: true });
+  });
+
+  // DELETE /api/status/admin/updates/:id
+  router.delete("/admin/updates/:id", async (c) => {
+    const id = parseInt(c.req.param("id"));
+    await db.delete(incident_updates).where(eq(incident_updates.id, id));
+    return c.json({ ok: true });
   });
 
   return router;
