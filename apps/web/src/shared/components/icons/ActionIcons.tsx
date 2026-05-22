@@ -67,6 +67,12 @@ export const X = ({ size = 14, className, style }: IconProps) => (
 );
 
 
+export const Menu = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} strokeWidth={2} className={className}>
+    <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+  </svg>
+);
+
 export const Grid = ({ size = 14, className, style }: IconProps) => (
   <svg {...base(null, size, style)} strokeWidth={2} className={className}>
     <rect x="3" y="3" width="7" height="7" />

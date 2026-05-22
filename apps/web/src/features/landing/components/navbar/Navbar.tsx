@@ -2,111 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
-import { LogoMark } from "../../../../shared/components/icons";
+import { LogoMark, ChevronDown, Sun, Moon, Menu, X, CreditCard, HelpCircle, NavQrAttendance, NavScoresheet, NavAnalytics, NavSecurity } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-      style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-      <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-
-function PricingIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="5" width="20" height="14" rx="2" />
-      <path d="M2 10h20" />
-    </svg>
-  );
-}
-
-function FaqIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function ProductIcon1() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
-      <polyline points="14,16 16,18 20,13" />
-    </svg>
-  );
-}
-
-function ProductIcon2() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18M3 14h18M9 9v9M15 9v9" strokeWidth="1.3" />
-    </svg>
-  );
-}
-
-function ProductIcon3() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18" /><path d="M7 16l4-5 4 3 5-6" />
-    </svg>
-  );
-}
-
-function ProductIcon4() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
-      <path d="M9 12l2 2 4-4" />
-    </svg>
-  );
-}
-
-const PRODUCT_ICONS = [<ProductIcon1 />, <ProductIcon2 />, <ProductIcon3 />, <ProductIcon4 />];
+const PRODUCT_ICONS = [<NavQrAttendance />, <NavScoresheet />, <NavAnalytics />, <NavSecurity />];
 
 
 export function Navbar() {
@@ -161,7 +61,7 @@ export function Navbar() {
 
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <LogoMark size={28} className="bg-primary-900 text-white light-logo" />
+            <LogoMark size={28} className="bg-primary-900 light-logo" />
             <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
           </Link>
 
@@ -178,7 +78,7 @@ export function Navbar() {
                 className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150"
                 style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
               >
-                {t("navbar.product")} <ChevronIcon open={productOpen} />
+                {t("navbar.product")} <ChevronDown size={11} style={{ transform: productOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
               </button>
 
               <div
@@ -227,8 +127,8 @@ export function Navbar() {
             </div>
 
             {[
-              { label: t("navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
-              { label: t("navbar.faq"), href: "#faq", icon: <FaqIcon /> },
+              { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard /> },
+              { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle /> },
             ].map((item) => (
               <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
                 <span className="opacity-60">{item.icon}</span>
@@ -246,7 +146,7 @@ export function Navbar() {
               className="p-2 transition-colors duration-150"
               style={{ color: "var(--color-txt-4)", background: "transparent", border: "none", cursor: "pointer" }}
             >
-              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+              {theme === "dark" ? <Sun /> : <Moon />}
             </button>
 
             {!isLoading && !isAuthenticated && (
@@ -282,7 +182,7 @@ export function Navbar() {
                   transform: mobileOpen ? "rotate(90deg)" : "rotate(0deg)",
                 }}
               >
-                {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
               </span>
             </button>
           </div>

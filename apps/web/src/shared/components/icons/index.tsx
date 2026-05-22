@@ -14,6 +14,12 @@ export {
   FileUpload,
   GraduationCap,
   Globe,
+  CreditCard,
+  HelpCircle,
+  NavQrAttendance,
+  NavScoresheet,
+  NavAnalytics,
+  NavSecurity,
 } from "./NavigationIcons";
 
 export {
@@ -31,7 +37,8 @@ export {
   RotateCcw,
   Pdf,
   Printer,
-  ExternalLink
+  ExternalLink,
+  Menu,
 } from "./ActionIcons";
 
 export {
@@ -77,6 +84,8 @@ export {
 export {
   Gear,
   Clock,
+  Sun,
+  Moon,
 } from "./SettingsIcons";
 
 export { LogoMark } from "./LogoIcons";

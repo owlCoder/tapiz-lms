@@ -116,3 +116,47 @@ export const Globe = ({ size = 18, className, style }: IconProps) => (
     <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
   </svg>
 );
+
+export const CreditCard = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.8}>
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="M2 10h20" />
+  </svg>
+);
+
+export const HelpCircle = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.8}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const NavQrAttendance = ({ size = 15, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.8}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="5.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="16.5" y="5.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="5.5" y="16.5" width="2" height="2" rx=".4" fill="currentColor" stroke="none" />
+    <polyline points="14,16 16,18 20,13" />
+  </svg>
+);
+
+export const NavScoresheet = ({ size = 15, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.3}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18M3 14h18M9 9v9M15 9v9" />
+  </svg>
+);
+
+export const NavAnalytics = ({ size = 15, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.8}>
+    <path d="M3 3v18h18" /><path d="M7 16l4-5 4 3 5-6" />
+  </svg>
+);
+
+export const NavSecurity = ({ size = 15, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.8}>
+    <path d="M12 2L4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6L12 2Z" />
+    <path d="M9 12l2 2 4-4" />
+  </svg>
+);
