@@ -22,7 +22,7 @@ export function WhyTapiz() {
   const COLS = COLS_KEYS.map(k => t(`whyTapiz.columns.${k}`));
 
   return (
-    <section style={{ background: "var(--color-ink-100)" }} className="py-20 px-4 sm:px-6">
+    <section style={{ background: "var(--color-ink-100)" }} className="py-12 sm:py-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
 
         <div className="mb-12">

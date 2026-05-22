@@ -228,7 +228,7 @@ export function Features() {
   const tab = TABS[active];
 
   return (
-    <section id="features" style={{ background: "var(--color-ink-100)" }} className="py-24 px-4 sm:px-6">
+    <section id="features" style={{ background: "var(--color-ink-100)" }} className="py-12 sm:py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
@@ -243,12 +243,12 @@ export function Features() {
         </div>
 
         {/* Tab bar */}
-        <div className="flex mb-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
+        <div className="flex overflow-x-auto mb-0 scrollbar-none" style={{ borderBottom: "1px solid var(--color-border)" }}>
           {TABS.map((tabItem, i) => (
             <button
               key={tabItem.id}
               onClick={() => setActive(i)}
-              className="relative flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors duration-150"
+              className="relative flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
               style={{
                 color: active === i ? "var(--color-txt-1)" : "var(--color-txt-4)",
                 background: "transparent",
