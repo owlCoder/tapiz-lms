@@ -20,7 +20,7 @@ export function createMaintenanceRouter(maintenanceService: IMaintenanceService)
   });
 
   // POST /api/maintenance/start — assistant only
-  r.post("/start", authenticate, authorize("assistant"), async (c) => {
+  r.post("/start", authenticate, authorize("super_admin"), async (c) => {
     const user = c.get("user");
     const body = await c.req.json().catch(() => ({}));
     const durationMinutes = Number(body.durationMinutes);
@@ -32,7 +32,7 @@ export function createMaintenanceRouter(maintenanceService: IMaintenanceService)
   });
 
   // POST /api/maintenance/stop — assistant only
-  r.post("/stop", authenticate, authorize("assistant"), async (c) => {
+  r.post("/stop", authenticate, authorize("super_admin"), async (c) => {
     await maintenanceService.stop();
     return c.json({ isActive: false });
   });
