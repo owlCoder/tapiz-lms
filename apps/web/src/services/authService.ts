@@ -78,4 +78,15 @@ export const authService = {
 
   deactivateStudentAccount: (password: string) =>
     apiClient.post("/auth/deactivate-student-account", { password }),
+
+  qrGenerate: () =>
+    apiClient.post<{ token: string; expiresIn: number }>("/auth/qr/generate", {}),
+
+  qrConfirm: (token: string) =>
+    apiClient.post<{ ok: boolean }>("/auth/qr/confirm", { token }),
+
+  qrPoll: (token: string) =>
+    apiClient.get<{ status: "pending" | "expired" | "confirmed"; token?: string; role?: string; firstName?: string; lastName?: string }>(
+      `/auth/qr/poll/${token}`
+    ),
 };

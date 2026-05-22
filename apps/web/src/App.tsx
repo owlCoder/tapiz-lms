@@ -25,6 +25,7 @@ const LoginPage          = lazyWithNs(() => import("./pages/auth/LoginPage"), ['
 const RegisterPage       = lazyWithNs(() => import("./pages/auth/RegisterPage"), ['auth']);
 const ForgotPasswordPage = lazyWithNs(() => import("./pages/auth/ForgotPasswordPage"), ['auth']);
 const ResetPasswordPage  = lazyWithNs(() => import("./pages/auth/ResetPasswordPage"), ['auth']);
+const QrConfirmPage      = lazyWithNs(() => import("./pages/auth/QrConfirmPage"), ['auth']);
 
 const StudentDashboard    = lazyWithNs(() => import("./pages/student/StudentDashboard"), ['dashboard', 'subjects']);
 const ScanPage            = lazyWithNs(() => import("./pages/student/evidencija/ScanPage"), ['misc']);
@@ -131,6 +132,7 @@ export default function App() {
           <Route path="/register"        element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
           <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPasswordPage /></PublicOnlyRoute>} />
           <Route path="/reset-password"  element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
+          <Route path="/qr-confirm"      element={<QrConfirmPage />} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
           <Route path="/status"    element={<StatusPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
