@@ -12,6 +12,7 @@ import { Plus, Trash, Check, X, ChevronDown, Zap } from "../../shared/components
 import { adminService } from "../../features/admin/services/adminService";
 import { adminInputClass as iS, adminLabelClass as lS } from "../../features/admin/components/adminFormStyles";
 import { Field } from "../../features/admin/components/Field";
+import { useLanguage } from "../../shared/hooks/useLanguage";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 type Severity = "minor" | "major" | "critical";
@@ -33,6 +34,10 @@ const LANG_LABELS: Record<keyof Langs, string> = {
   "sr-Cyrl": "Српски (ћирилица)",
 };
 const LANGS = Object.keys(LANG_LABELS) as (keyof Langs)[];
+
+function localizedText(original: string, translations: Langs, lang: string): string {
+  return translations[lang as keyof Langs] || original;
+}
 
 const SEV_COLOR: Record<Severity, string> = { minor: "#BA7517", major: "#D4537E", critical: "#D4537E" };
 const STA_COLOR: Record<Status, string>   = { investigating: "#BA7517", identified: "#BA7517", monitoring: "#378ADD", resolved: "#1D9E75" };
@@ -148,6 +153,7 @@ function NewIncidentForm({ onClose }: { onClose: () => void }) {
 /* ─── Single incident row ────────────────────────────────────────────────── */
 function IncidentRow({ incident }: { incident: Incident }) {
   const { t } = useTranslation("admin");
+  const { language } = useLanguage();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [titleTranslations, setTitleTranslations] = useState<Langs>(incident.translations ?? {});
@@ -156,9 +162,24 @@ function IncidentRow({ incident }: { incident: Incident }) {
   );
   const [newMsg, setNewMsg] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<{ kind: "incident" } | { kind: "update"; id: number } | null>(null);
+  const [editTitle, setEditTitle] = useState(incident.title);
+  const [editMessages, setEditMessages] = useState<Record<number, string>>(
+    Object.fromEntries(incident.updates.map(u => [u.id, u.message]))
+  );
+
+  const saveIncidentTitle = useMutation({
+    mutationFn: () => adminService.updateIncident(incident.id, { title: editTitle.trim() }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "incidents"] }),
+  });
 
   const saveIncidentTranslations = useMutation({
     mutationFn: () => adminService.updateIncident(incident.id, { translations: titleTranslations }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "incidents"] }),
+  });
+
+  const saveUpdateMessage = useMutation({
+    mutationFn: (updateId: number) =>
+      adminService.updateIncidentUpdate(updateId, { message: editMessages[updateId]?.trim() }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "incidents"] }),
   });
 
@@ -209,7 +230,7 @@ function IncidentRow({ incident }: { incident: Incident }) {
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <span className="w-2 h-2 rounded-full shrink-0" style={{ background: SEV_COLOR[incident.severity] }} />
           <div className="min-w-0">
-            <span className="font-semibold text-sm block truncate" style={{ color: "var(--color-txt-1)" }}>{incident.title}</span>
+            <span className="font-semibold text-sm block truncate" style={{ color: "var(--color-txt-1)" }}>{localizedText(incident.title, incident.translations, language)}</span>
             <span className="font-mono text-[10px]" style={{ color: "var(--color-txt-4)" }}>{incident.displayId}</span>
           </div>
         </div>
@@ -219,7 +240,7 @@ function IncidentRow({ incident }: { incident: Incident }) {
           <ChevronDown size={14} style={{
             color: "var(--color-txt-4)",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
-            transition: "transform 250ms ease",
+            transition: "transform 420ms cubic-bezier(0.4, 0, 0.2, 1)",
           }} />
         </div>
       </div>
@@ -228,7 +249,7 @@ function IncidentRow({ incident }: { incident: Incident }) {
       <div style={{
         display: "grid",
         gridTemplateRows: open ? "1fr" : "0fr",
-        transition: "grid-template-rows 250ms ease",
+        transition: "grid-template-rows 420ms cubic-bezier(0.4, 0, 0.2, 1)",
         background: "var(--color-ink-200)",
       }}>
         <div style={{ overflow: "hidden" }}>
@@ -261,13 +282,26 @@ function IncidentRow({ incident }: { incident: Incident }) {
             </div>
           </div>
 
-          {/* Title translations */}
+          {/* Title — primary + translations */}
           <div>
+            <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: "var(--color-txt-4)" }}>
+              {t("status.titleField")}
+            </div>
+            <div className="flex gap-2 mb-2">
+              <input className={`${iS} flex-1`} value={editTitle}
+                onChange={e => setEditTitle(e.target.value)} />
+              <Button variant="primary" size="xs" icon={<Check size={12} />}
+                onClick={() => saveIncidentTitle.mutate()}
+                loading={saveIncidentTitle.isPending}
+                disabled={!editTitle.trim() || editTitle.trim() === incident.title}>
+                {t("status.save")}
+              </Button>
+            </div>
             <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: "var(--color-txt-4)" }}>
               {t("status.titleTranslations")}
             </div>
             <TranslationFields
-              original={incident.title}
+              original={editTitle || incident.title}
               value={titleTranslations}
               onChange={setTitleTranslations}
             />
@@ -292,15 +326,25 @@ function IncidentRow({ incident }: { incident: Incident }) {
             )}
             {incident.updates.map(upd => (
               <div key={upd.id} className="mb-4 p-3" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                <div className="flex items-start justify-between gap-2 mb-1">
-                  <span className="font-mono text-[11px]" style={{ color: "var(--color-txt-2)" }}>{upd.message}</span>
-                  <button className="shrink-0 text-red-400 hover:text-red-300 transition-colors"
-                    onClick={() => setDeleteTarget({ kind: "update", id: upd.id })}>
-                    <Trash size={13} />
-                  </button>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <textarea className={`${iS} flex-1 resize-none text-[11px]`} rows={2}
+                    value={editMessages[upd.id] ?? upd.message}
+                    onChange={e => setEditMessages(prev => ({ ...prev, [upd.id]: e.target.value }))} />
+                  <div className="flex flex-col gap-1 shrink-0">
+                    <Button variant="primary" size="xs" icon={<Check size={12} />}
+                      onClick={() => saveUpdateMessage.mutate(upd.id)}
+                      loading={saveUpdateMessage.isPending}
+                      disabled={!editMessages[upd.id]?.trim() || editMessages[upd.id]?.trim() === upd.message}>
+                      {t("status.save")}
+                    </Button>
+                    <button className="text-red-400 hover:text-red-300 transition-colors self-center"
+                      onClick={() => setDeleteTarget({ kind: "update", id: upd.id })}>
+                      <Trash size={13} />
+                    </button>
+                  </div>
                 </div>
                 <TranslationFields
-                  original={upd.message}
+                  original={editMessages[upd.id] || upd.message}
                   value={updateTranslations[upd.id] ?? {}}
                   onChange={v => setUpdateTranslations(prev => ({ ...prev, [upd.id]: v }))}
                 />
