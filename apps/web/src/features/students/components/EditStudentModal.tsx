@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Student } from "../../../shared/models/Student";
 import { Edit, X, Check } from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 
 interface Props {
   student: Student;
@@ -90,11 +91,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
         </div>
 
         {}
-        {error && (
-          <div className="mb-4 p-3" style={{ background: "color-mix(in srgb, var(--color-warn) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warn) 30%, transparent)", color: "var(--color-warn)", fontSize: 13 }}>
-            {error}
-          </div>
-        )}
+        <FormError message={error} className="mb-4" />
 
         {}
         <div className="space-y-3">

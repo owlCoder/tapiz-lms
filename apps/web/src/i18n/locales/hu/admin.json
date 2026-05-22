@@ -97,6 +97,7 @@
     "info": "Az összes oktató áttekintése kereséssel, intézményváltással és fiókaktiválással. A terv a kartól öröklődik.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "OKTATÓK LISTÁJA",
+    "columns": { "name": "NÉV", "email": "E-MAIL", "institution": "INTÉZMÉNY", "status": "STÁTUSZ", "actions": "MŰVELETEK" },
     "empty": "Nincs oktató",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
@@ -116,6 +117,7 @@
     "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
     "sectionUniversity": "EGYETEM KIVÁLASZTÁSA",
     "section": "KAROK LISTÁJA",
+    "columns": { "name": "NÉV", "short": "RÖVID", "plan": "CSOMAG", "license": "LICENC", "actions": "MŰVELETEK" },
     "universityLabel": "Egyetem",
     "empty": "Nincs kar",
     "confirm": {
@@ -158,6 +160,7 @@
     "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel és fiókstátusz-változtatással.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "HALLGATÓK LISTÁJA",
+    "columns": { "name": "NÉV", "email": "E-MAIL", "index": "AZONOSÍTÓ", "status": "STÁTUSZ", "institution": "INTÉZMÉNY", "actions": "MŰVELETEK" },
     "empty": "Nincs hallgató",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
@@ -175,6 +178,7 @@
     "toggleClose": "Bezárás",
     "info": "Kari menedzserek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
     "section": "MENEDZSEREK LISTÁJA",
+    "columns": { "name": "NÉV", "email": "E-MAIL", "institution": "INTÉZMÉNY", "status": "STÁTUSZ", "actions": "MŰVELETEK" },
     "empty": "Nincs menedzser",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
@@ -204,6 +208,8 @@
     },
     "assistants": {
       "title": "Kari asszisztensek",
+      "section": "OKTATÓK LISTÁJA",
+      "columns": { "name": "NÉV", "email": "E-MAIL", "status": "STÁTUSZ", "actions": "MŰVELETEK" },
       "subtitle": "Oktatói személyzet · {{count}} asszisztens",
       "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
       "toggleOpen": "Új asszisztens",
@@ -221,6 +227,7 @@
       "title": "Kari hallgatók",
       "subtitle": "Áttekintés és aktiválás · {{count}} hallgató",
       "info": "Az összes kari hallgató áttekintése kereséssel és fiókstátusz-változtatással.",
+      "columns": { "name": "NÉV", "email": "E-MAIL", "major": "SZAK / AZONOSÍTÓ", "status": "STÁTUSZ", "actions": "MŰVELETEK" },
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
@@ -232,6 +239,7 @@
     },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
+      "columns": { "name": "NÉV", "short": "RÖVID NÉV", "actions": "MŰVELETEK" },
       "toggleOpenDept": "Új tanszék",
       "toggleCloseDept": "Bezárás",
       "toggleOpenChair": "Új szék",

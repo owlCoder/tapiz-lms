@@ -1,16 +1,29 @@
 [
   {
+    "version": "26.5.22",
+    "date": "2026-05-22",
+    "tag": "release",
+    "changes": [
+      { "type": "new",      "key": "v26_5_22_qr_login" },
+      { "type": "improved", "key": "v26_5_22_qr_icons_tabs" },
+      { "type": "improved", "key": "v26_5_22_navbar_icons" },
+      { "type": "improved", "key": "v26_5_22_dark_tabs" },
+      { "type": "fix",      "key": "v26_5_22_mobile_drawer_icons" },
+      { "type": "improved", "key": "v26_5_22_lang_short" }
+    ]
+  },
+  {
     "version": "26.5.18",
     "date": "2026-05-18",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Sekcija 'O aplikaciji' u podešavanjima — verzija platforme, status sistema i linkovi" },
-      { "type": "improved", "text": "Mobilni meni otvara se sa glatkijom animacijom i zaključava skrolovanje" },
-      { "type": "improved", "text": "Navigacija — ikonice pored svih linkova u zaglavlju i dnu stranice" },
-      { "type": "improved", "text": "Cenovnik sada dolazi pre sekcije sa čestim pitanjima" },
-      { "type": "improved", "text": "Hero sekcija — mockup se animira i lebdi pri skrolovanju" },
-      { "type": "fix",      "text": "Dugačak naziv predmeta u tabelama više se ne prelama u dve linije" },
-      { "type": "fix",      "text": "Stranica se više ne može horizontalno pomerati na mobilnim uređajima" }
+      { "type": "new",      "key": "v26_5_18_about_section" },
+      { "type": "improved", "key": "v26_5_18_mobile_menu_anim" },
+      { "type": "improved", "key": "v26_5_18_nav_icons" },
+      { "type": "improved", "key": "v26_5_18_pricing_order" },
+      { "type": "improved", "key": "v26_5_18_hero_anim" },
+      { "type": "fix",      "key": "v26_5_18_long_subject_name" },
+      { "type": "fix",      "key": "v26_5_18_horizontal_scroll" }
     ]
   },
   {
@@ -18,16 +31,16 @@
     "date": "2026-05-16",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Potpuno redizajnirana početna stranica — moderniji izgled, brže učitavanje" },
-      { "type": "new",      "text": "Padajući meni Proizvod sa kratkim opisima svake funkcionalnosti" },
-      { "type": "new",      "text": "Status stranica — pregled zdravlja svih servisa i istorija incidenata" },
-      { "type": "new",      "text": "Changelog stranica dostupna svim korisnicima na /changelog" },
-      { "type": "new",      "text": "Dijalozi sa Politikom privatnosti i Uslovima korišćenja" },
-      { "type": "new",      "text": "Mobilni meni sa svim linkovima i akcijama" },
-      { "type": "improved", "text": "Sekcija Funkcionalnosti organizovana u tabove: Asistenti, Studenti, Bezbednost" },
-      { "type": "improved", "text": "Zaglavlje i podnožje stranice vizuelno su objedinjeni" },
-      { "type": "improved", "text": "Sekcije se postepeno prikazuju pri skrolovanju" },
-      { "type": "fix",      "text": "Srpska slova (č, ć, š, ž, đ) ispravno prikazana na svim stranicama za prijavu" }
+      { "type": "new",      "key": "v26_5_16_landing_redesign" },
+      { "type": "new",      "key": "v26_5_16_product_menu" },
+      { "type": "new",      "key": "v26_5_16_status_page" },
+      { "type": "new",      "key": "v26_5_16_changelog_page" },
+      { "type": "new",      "key": "v26_5_16_legal_dialogs" },
+      { "type": "new",      "key": "v26_5_16_mobile_menu" },
+      { "type": "improved", "key": "v26_5_16_features_tabs" },
+      { "type": "improved", "key": "v26_5_16_header_footer" },
+      { "type": "improved", "key": "v26_5_16_scroll_reveal" },
+      { "type": "fix",      "key": "v26_5_16_serbian_chars" }
     ]
   },
   {
@@ -35,11 +48,11 @@
     "date": "2026-05-10",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Animirane kartice funkcionalnosti na početnoj stranici" },
-      { "type": "new",      "text": "Prikaz ključnih statistika platforme u realnom vremenu" },
-      { "type": "improved", "text": "Sve kartice imaju ujednačen izgled i odziv na hover" },
-      { "type": "improved", "text": "Naziv platforme standardizovan na 'Tapiz LMS' na svim stranicama" },
-      { "type": "fix",      "text": "Logo platforme prikazuje ispravnu boju na svetloj i tamnoj temi" }
+      { "type": "new",      "key": "v26_5_10_feature_cards" },
+      { "type": "new",      "key": "v26_5_10_stats" },
+      { "type": "improved", "key": "v26_5_10_card_hover" },
+      { "type": "improved", "key": "v26_5_10_brand_name" },
+      { "type": "fix",      "key": "v26_5_10_logo_color" }
     ]
   },
   {
@@ -47,13 +60,13 @@
     "date": "2026-05-04",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Provera znanja — kvizovi sa višestrukim izborom, tačno/netačno i otvorenim odgovorima" },
-      { "type": "new",      "text": "Banke pitanja — kreiranje i ponovna upotreba pitanja po predmetu" },
-      { "type": "new",      "text": "Praktični zadaci — upload studentskih radova i pregled od strane asistenta" },
-      { "type": "new",      "text": "Sistem objava sa podrškom za fajlove iz OneDrive-a" },
-      { "type": "improved", "text": "Administracija — potvrda pre svakog trajnog brisanja podataka" },
-      { "type": "improved", "text": "Arhiviranje i vraćanje odeljenja i katedri bez gubitka podataka" },
-      { "type": "fix",      "text": "Studenti ne mogu videti tačne odgovore pre predaje kviza" }
+      { "type": "new",      "key": "v26_5_4_knowledge_quizzes" },
+      { "type": "new",      "key": "v26_5_4_question_banks" },
+      { "type": "new",      "key": "v26_5_4_practical_tasks" },
+      { "type": "new",      "key": "v26_5_4_posts" },
+      { "type": "improved", "key": "v26_5_4_admin_confirm" },
+      { "type": "improved", "key": "v26_5_4_archive_restore" },
+      { "type": "fix",      "key": "v26_5_4_quiz_answers" }
     ]
   },
   {
@@ -61,11 +74,11 @@
     "date": "2026-04-22",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Dvofaktorska autentikacija (TOTP) — podrška za Google Authenticator i slične aplikacije" },
-      { "type": "new",      "text": "Rezervni kodovi za pristup nalogu bez autentifikator aplikacije" },
-      { "type": "new",      "text": "Pregled aktivnih sesija — vidite s kojih uređaja je nalog prijavljen i možete ih odjaviti" },
-      { "type": "improved", "text": "QR kod za evidenciju osvežava se svakih 30 sekundi umesto svakog minuta" },
-      { "type": "fix",      "text": "Vizuelna povratna informacija pri unosu pogrešnog dvofaktorskog koda" }
+      { "type": "new",      "key": "v26_4_22_2fa" },
+      { "type": "new",      "key": "v26_4_22_backup_codes" },
+      { "type": "new",      "key": "v26_4_22_sessions" },
+      { "type": "improved", "key": "v26_4_22_qr_refresh" },
+      { "type": "fix",      "key": "v26_4_22_2fa_feedback" }
     ]
   },
   {
@@ -73,11 +86,11 @@
     "date": "2026-04-15",
     "tag": "release",
     "changes": [
-      { "type": "new",      "text": "Poređenje sesija — prikaz prisustva dva termina istog predmeta jednim pogledom" },
-      { "type": "new",      "text": "Poređenje predmeta — grafički prikaz prisustva i bodova za više predmeta" },
-      { "type": "new",      "text": "Stranica trenda studenta — napredak kroz ceo semestar na jednom mestu" },
-      { "type": "improved", "text": "Izveštaji o izostancima dostupni i u PDF formatu" },
-      { "type": "fix",      "text": "Filteri na listama studenata pamte izabrane vrednosti pri povratku na stranicu" }
+      { "type": "new",      "key": "v26_4_15_session_compare" },
+      { "type": "new",      "key": "v26_4_15_subject_compare" },
+      { "type": "new",      "key": "v26_4_15_student_trend" },
+      { "type": "improved", "key": "v26_4_15_absence_pdf" },
+      { "type": "fix",      "key": "v26_4_15_filters_persist" }
     ]
   },
   {
@@ -85,11 +98,11 @@
     "date": "2026-04-10",
     "tag": "beta",
     "changes": [
-      { "type": "new", "text": "Inicijalno lansiranje Tapiz LMS beta platforme" },
-      { "type": "new", "text": "QR evidencija prisustva sa vremenski ograničenim kodom" },
-      { "type": "new", "text": "Bodovne tabele sa automatskim zbirom i CSV exportom" },
-      { "type": "new", "text": "Analitika prisustva po predmetu i studentu" },
-      { "type": "new", "text": "Četiri korisničke uloge — student, asistent, menadžer, administrator" }
+      { "type": "new", "key": "v26_4_10_launch" },
+      { "type": "new", "key": "v26_4_10_qr_attendance" },
+      { "type": "new", "key": "v26_4_10_scoresheets" },
+      { "type": "new", "key": "v26_4_10_analytics" },
+      { "type": "new", "key": "v26_4_10_roles" }
     ]
   }
 ]

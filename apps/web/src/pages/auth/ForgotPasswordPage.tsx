@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { Mail, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
+import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "../../shared/components/icons";
+import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { TapizCaptcha } from "../../features/auth/components/TapizCaptcha";
@@ -74,15 +75,7 @@ export default function ForgotPasswordPage() {
               </div>
 
               <div className="space-y-4">
-                {error && (
-                  <div
-                    className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700"
-                    style={{ animation: "var(--animate-scale-in)" }}
-                  >
-                    <Alert size={15} className="shrink-0 mt-0.5" />
-                    {error}
-                  </div>
-                )}
+                <FormError message={error} />
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <p className="pb-1">{t("forgotPassword.emailLabel")}</p>

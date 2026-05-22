@@ -9,7 +9,8 @@ import { Step0 } from "../../features/auth/components/register/Step0";
 import { Step1Institution } from "../../features/auth/components/register/Step1Institution";
 import { Step1 } from "../../features/auth/components/register/Step1";
 import { Step2 } from "../../features/auth/components/register/Step2";
-import { CheckCircle, Check, Alert, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
+import { CheckCircle, Check, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
+import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -333,23 +334,7 @@ export default function RegisterPage() {
               </p>
             </div>
 
-            {error && (
-              <div
-                className="mb-5 flex items-start gap-2.5 border border-[rgba(255,122,77,.25)] border-l-[3px] border-l-warn bg-[rgba(255,122,77,.08)] px-3.5 py-3"
-                style={{ animation: "var(--animate-fade-in-up)" }}
-              >
-                <span className="mt-px shrink-0 text-warn">
-                  <Alert size={14} />
-                </span>
-
-                <span
-                  className="text-xs text-warn"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  {error}
-                </span>
-              </div>
-            )}
+            <FormError message={error} className="mb-5" />
 
             {step === 0 && <Step0 form={form} set={set} />}
 

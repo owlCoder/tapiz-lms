@@ -119,7 +119,7 @@ export default function AdminDepartmentsPage() {
                 value={selectedUnivId ?? ""}
                 onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setSelectedFacId(null); setSelectedDeptId(null); setShowDeptForm(false); setShowChairForm(false); setEditTarget(null); }}
               >
-                <option value="">— Odaberi —</option>
+                <option value="">{t("shared.options.selectUniversity")}</option>
                 {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
               </select>
             </div>
@@ -135,7 +135,7 @@ export default function AdminDepartmentsPage() {
                     value={selectedFacId ?? ""}
                     onChange={(e) => { setSelectedFacId(e.target.value ? Number(e.target.value) : null); setSelectedDeptId(null); setShowDeptForm(false); setShowChairForm(false); setEditTarget(null); }}
                   >
-                    <option value="">— Odaberi —</option>
+                    <option value="">{t("shared.options.selectFaculty")}</option>
                     {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
                   </select>
                 )}

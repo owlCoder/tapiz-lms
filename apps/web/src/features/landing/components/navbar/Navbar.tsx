@@ -13,7 +13,7 @@ export function Navbar() {
   const { t } = useNamespace('landing');
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
+  const [, setScrolled] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -51,11 +51,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        style={scrolled
-          ? { background: "color-mix(in srgb, var(--color-ink-200) 88%, transparent)", borderBottom: "1px solid var(--color-border)", backdropFilter: "blur(12px)" }
-          : { background: "color-mix(in srgb, var(--color-ink-100) 70%, transparent)", borderBottom: "1px solid transparent", backdropFilter: "blur(8px)" }
-        }
+        className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white backdrop-blur-4xl opacity-95"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 

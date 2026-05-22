@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "../../../../features/attendance/services/sessionService";
-import { ChevronRight, Alert } from "../../../../shared/components/icons";
+import { ChevronRight } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 
 interface SessionStepProps {
   subjectId: number;
@@ -49,7 +50,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
         ))}
       </div>
 
-      {error && <p className="text-xs text-red-600 bg-red-50 rounded-lg px-3 py-2 flex gap-x-2"><Alert size={16} /> {error}</p>}
+      <FormError message={error} />
 
       <button
         onClick={handleCreate}

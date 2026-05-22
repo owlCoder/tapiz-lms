@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../hooks/useAuth";
 import { Check, Layers, ChevronDown } from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { Button } from "../../../shared/components/ui/forms/Button";
 
 export const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
@@ -141,7 +142,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             </div>
           </div>
 
-          {error && <p className="font-mono text-[11px] text-warn">{error}</p>}
+          <FormError message={error} />
         </div>
 
         {/* Footer */}

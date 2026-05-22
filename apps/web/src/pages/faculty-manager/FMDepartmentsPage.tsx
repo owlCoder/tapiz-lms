@@ -89,7 +89,7 @@ export default function FMDepartmentsPage() {
 
         {showDeptCreate && (
           <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
-            <SectionHeader num="+" title="NOVI DEPARTMAN" />
+            <SectionHeader num="+" title={t("departments.newDept").toUpperCase()} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label={t("departments.nameLabel")}>
                 <input className={iS} value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} />

@@ -10,6 +10,8 @@ dist-ssr/
 .env.local
 .env.*.local
 
+*graphify*
+
 # Logs
 *.log
 npm-debug.log*

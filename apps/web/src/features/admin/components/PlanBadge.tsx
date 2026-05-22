@@ -8,7 +8,7 @@ export function PlanBadge({ plan }: { plan: string }) {
       : plan === "pro"
         ? "bg-signal-400/20 text-signal-400"
         : "bg-ink-400/60 text-txt-4";
-  const label = t(`adminShared.plans.${plan}`, { defaultValue: plan });
+  const label = t(`shared.plans.${plan}`, { defaultValue: plan });
 
   return (
     <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>

@@ -1,8 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
 
-import { Check, Alert, ArrowLeft, Shield } from "../../../../shared/components/icons";
+import { Check, ArrowLeft, Shield } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 
 type TwoFaMode = "otp" | "recovery";
 
@@ -72,11 +73,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <h1 className="text-xl font-bold text-gray-900">{t("login.twoFactor.recovery.title")}</h1>
           <p className="text-gray-400 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
         </div>
-        {error && (
-          <div className="mb-4 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700">
-            <div className="pt-0.5 shrink-0"><Alert size={15} /></div>{error}
-          </div>
-        )}
+        <FormError message={error} className="mb-4" />
         <div className="mb-4">
           <label className="text-sm font-medium text-gray-700 mb-2 block">{t("login.twoFactor.recovery.label")}</label>
           <input autoFocus className="input-field font-mono tracking-widest text-center text-lg"
@@ -112,11 +109,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
       </div>
 
       <div style={shake ? { animation: "shake 0.45s ease both" } : undefined}>
-        {error && (
-          <div className="mb-5 flex items-start bg-red-100 border-red-300 gap-2.5 px-4 py-3 rounded-xl text-sm text-red-700" style={{ animation: "scaleIn 0.2s ease both" }}>
-            <div className="pt-0.5 shrink-0"><Alert size={15} /></div>{error}
-          </div>
-        )}
+        <FormError message={error} className="mb-5" />
         <div className="mb-2">
           <p className="text-sm font-medium text-gray-700 mb-3">{t("login.twoFactor.enterCode")}</p>
           <div className="flex gap-2.5 justify-between">

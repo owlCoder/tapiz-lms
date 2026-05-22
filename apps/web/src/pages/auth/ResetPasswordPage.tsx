@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
+import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
@@ -90,15 +91,7 @@ export default function ResetPasswordPage() {
               </div>
 
               <div className="space-y-4">
-                {error && (
-                  <div
-                    className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700"
-                    style={{ animation: "var(--animate-scale-in)" }}
-                  >
-                    <div className="pt-0.5 shrink-0"><Alert size={15} /></div>
-                    {error}
-                  </div>
-                )}
+                <FormError message={error} />
 
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <p className="pb-1">{t("resetPassword.newPassword")}</p>

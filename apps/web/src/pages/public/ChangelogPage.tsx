@@ -3,10 +3,11 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
+import { ensureNamespace } from "../../i18n/config";
 
 interface ChangeEntry {
   type: "new" | "improved" | "fix";
-  text: string;
+  key: string;
 }
 
 interface Release {
@@ -48,14 +49,25 @@ function TagBadge({ tag, label }: { tag: string; label: string }) {
   );
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("sr-Latn-RS", { year: "numeric", month: "long", day: "numeric" });
+const LOCALE_MAP: Record<string, string> = {
+  sr: "sr-Latn-RS",
+  "sr-Cyrl": "sr-Cyrl-RS",
+  en: "en-GB",
+  hu: "hu-HU",
+  fr: "fr-FR",
+};
+
+function formatDate(iso: string, lang: string) {
+  const locale = LOCALE_MAP[lang] ?? "sr-Latn-RS";
+  return new Date(iso).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
 }
 
 export default function ChangelogPage() {
-  const { t } = useTranslation("misc");
+  const { t, i18n } = useTranslation(["misc", "changelog"]);
   const [releases, setReleases] = useState<Release[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => { ensureNamespace("changelog"); }, [i18n.language]);
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
 
@@ -76,9 +88,9 @@ export default function ChangelogPage() {
           <Link to="/" className="flex items-center gap-2.5">
             <LogoMark size={24} className="bg-primary-900 text-white" />
             <span className="font-display font-bold text-sm" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
-            <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>{t("changelog.path")}</span>
+            <span className="text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>{t("misc:changelog.path")}</span>
           </Link>
-          <Link to="/" className="text-sm transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-3)" }}>← {t("changelog.back")}</Link>
+          <Link to="/" className="text-sm transition-colors hover:text-primary-300" style={{ color: "var(--color-txt-3)" }}>← {t("misc:changelog.back")}</Link>
         </div>
       </header>
 
@@ -86,12 +98,12 @@ export default function ChangelogPage() {
 
         {/* Header */}
         <div className="mb-12">
-          <div className="kicker text-primary-300 mb-3">{t("changelog.label")}</div>
+          <div className="kicker text-primary-300 mb-3">{t("misc:changelog.label")}</div>
           <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] leading-tight text-txt-1 mb-3">
-            {t("changelog.title")}
+            {t("misc:changelog.title")}
           </h1>
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-            {t("changelog.subtitle")}
+            {t("misc:changelog.subtitle")}
           </p>
         </div>
 
@@ -105,7 +117,7 @@ export default function ChangelogPage() {
 
         {!loading && releases.length === 0 && (
           <div className="text-center py-20 font-mono text-sm" style={{ color: "var(--color-txt-4)" }}>
-            {t("changelog.empty")}
+            {t("misc:changelog.empty")}
           </div>
         )}
 
@@ -130,10 +142,10 @@ export default function ChangelogPage() {
                       <span className="font-display font-black text-base" style={{ color: "var(--color-txt-1)" }}>
                         v{release.version}
                       </span>
-                      <TagBadge tag={release.tag} label={t(`changelog.tags.${release.tag}`, { defaultValue: release.tag.toUpperCase() })} />
+                      <TagBadge tag={release.tag} label={t(`misc:changelog.tags.${release.tag}`, { defaultValue: release.tag.toUpperCase() })} />
                     </div>
                     <span className="text-[11px] font-mono" style={{ color: "var(--color-txt-4)" }}>
-                      {formatDate(release.date)}
+                      {formatDate(release.date, i18n.language)}
                     </span>
                   </div>
 
@@ -141,8 +153,8 @@ export default function ChangelogPage() {
                   <div className="p-5 flex flex-col gap-2.5">
                     {release.changes.map((change, ci) => (
                       <div key={ci} className="flex items-start gap-3">
-                        <TypeBadge type={change.type} label={t(`changelog.badges.${change.type}`, { defaultValue: change.type.toUpperCase() })} />
-                        <span className="text-sm leading-snug" style={{ color: "var(--color-txt-2)" }}>{change.text}</span>
+                        <TypeBadge type={change.type} label={t(`misc:changelog.badges.${change.type}`, { defaultValue: change.type.toUpperCase() })} />
+                        <span className="text-sm leading-snug" style={{ color: "var(--color-txt-2)" }}>{t(`changelog:${change.key}`, { defaultValue: change.key })}</span>
                       </div>
                     ))}
                   </div>

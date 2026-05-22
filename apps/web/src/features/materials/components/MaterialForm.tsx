@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
 import { Button } from "../../../shared/components/ui/forms/Button";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import * as Icon from "../../../shared/components/icons";
 import { materialService } from "../services/materialService";
 import type { MaterialDetailDto } from "../models/MaterialDetailDto";
@@ -275,9 +276,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
         )}
       </div>
 
-      {error && (
-        <p className="text-xs" style={{ color: "var(--color-danger, #f87171)" }}>{error}</p>
-      )}
+      <FormError message={error} />
 
       {/* Actions */}
       <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid var(--color-border)" }}>

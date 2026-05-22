@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
 import { Button } from "../../../shared/components/ui/forms/Button";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import * as Icon from "../../../shared/components/icons";
 import { postService } from "../services/postService";
 import type { PostDetailDto } from "../models/PostDetailDto";
@@ -257,9 +258,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
         </span>
       </label>
 
-      {error && (
-        <p className="text-xs" style={{ color: "var(--color-danger, #f87171)" }}>{error}</p>
-      )}
+      <FormError message={error} />
 
       {/* Actions */}
       <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid var(--color-border)" }}>

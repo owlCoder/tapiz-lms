@@ -91,7 +91,7 @@ export default function AdminFacultiesPage() {
               value={selectedUnivId ?? ""}
               onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setShowCreate(false); setActiveRow(null); }}
             >
-              <option value="">— Odaberi —</option>
+              <option value="">{t("shared.options.selectUniversity")}</option>
               {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
             </select>
           </div>

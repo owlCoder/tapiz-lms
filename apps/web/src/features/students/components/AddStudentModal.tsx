@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { UserPlus, X, Check, Info, ChevronDown, Eye, EyeOff } from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { SMERS, YEARS, generateEmail } from "../../../utils/register";
 
 interface AddStudentForm {
@@ -150,11 +151,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
         </div>
       </div>
 
-      {error && (
-        <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
-          {error}
-        </div>
-      )}
+      <FormError message={error} className="mb-4" />
 
       <div className="space-y-3">
         {/* PRVI RED: Smer, Broj indeksa, Godina upisa, Grupa */}

@@ -63,8 +63,8 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
   const ref = useRef<HTMLDivElement>(null)
 
   const OPTIONS: Option[] = [
-    { value: 'sr',      label: t('language.sr'),      short: t('language.srShort') },
-    { value: 'sr-Cyrl', label: t('language.srCyrl'),  short: t('language.srCyrlShort') },
+    { value: 'sr',      label: t('language.sr'),       short: t('language.srShort') },
+    { value: 'sr-Cyrl', label: t('language.srCyrl'),   short: t('language.srCyrlShort') },
     { value: 'en',      label: t('language.en'),       short: t('language.enShort') },
     { value: 'hu',      label: t('language.hu'),       short: t('language.huShort') },
     { value: 'fr',      label: t('language.fr'),       short: t('language.frShort') },
@@ -94,7 +94,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         </button>
         {open && (
           <div
-            className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 z-50 min-w-40 overflow-hidden"
+            className="absolute bottom-full mb-1 ml-20 z-50 min-w-52 overflow-hidden"
             style={dropdownStyle}
           >
             {OPTIONS.map(opt => (
@@ -122,7 +122,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         </button>
         {open && (
           <div
-            className="absolute bottom-full mb-1 left-0 z-50 min-w-40 overflow-hidden"
+            className="absolute bottom-full mb-1 left-0 z-50 min-w-44 overflow-hidden"
             style={dropdownStyle}
           >
             {OPTIONS.map(opt => (

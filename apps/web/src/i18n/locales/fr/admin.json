@@ -97,6 +97,7 @@
     "info": "Vue d'ensemble de tous les assistants avec recherche, changement d'institution et activation de compte. Le plan est hérité de la faculté.",
     "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "section": "LISTE DES ASSISTANTS",
+    "columns": { "name": "NOM ET PRÉNOM", "email": "E-MAIL", "institution": "INSTITUTION", "status": "STATUT", "actions": "ACTIONS" },
     "empty": "Aucun assistant",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
@@ -116,6 +117,7 @@
     "info": "Gestion des facultés par université — modification des données, des plans et des licences.",
     "sectionUniversity": "SÉLECTION DE L'UNIVERSITÉ",
     "section": "LISTE DES FACULTÉS",
+    "columns": { "name": "NOM", "short": "ABRÉV.", "plan": "PLAN", "license": "LICENCE", "actions": "ACTIONS" },
     "universityLabel": "Université",
     "empty": "Aucune faculté",
     "confirm": {
@@ -158,6 +160,7 @@
     "info": "Vue d'ensemble de tous les étudiants enregistrés avec recherche, modification des données et changement de statut de compte.",
     "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "section": "LISTE DES ÉTUDIANTS",
+    "columns": { "name": "NOM ET PRÉNOM", "email": "E-MAIL", "index": "NUMÉRO", "status": "STATUT", "institution": "INSTITUTION", "actions": "ACTIONS" },
     "empty": "Aucun étudiant",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
@@ -175,6 +178,7 @@
     "toggleClose": "Fermer",
     "info": "Vue d'ensemble et gestion des responsables de faculté — création de compte, modification des données et contrôle d'accès.",
     "section": "LISTE DES MANAGERS",
+    "columns": { "name": "NOM", "email": "E-MAIL", "institution": "INSTITUTION", "status": "STATUT", "actions": "ACTIONS" },
     "empty": "Aucun manager",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
@@ -204,6 +208,8 @@
     },
     "assistants": {
       "title": "Assistants de la faculté",
+      "section": "LISTE DES ASSISTANTS",
+      "columns": { "name": "NOM ET PRÉNOM", "email": "E-MAIL", "status": "STATUT", "actions": "ACTIONS" },
       "subtitle": "Personnel enseignant · {{count}} assistants",
       "info": "Vue d'ensemble et gestion des assistants — création de compte, édition et contrôle d'accès.",
       "toggleOpen": "Nouvel assistant",
@@ -221,6 +227,7 @@
       "title": "Étudiants de la faculté",
       "subtitle": "Vue d'ensemble et activation · {{count}} étudiants",
       "info": "Vue d'ensemble de tous les étudiants de la faculté avec recherche et changement de statut.",
+      "columns": { "name": "NOM ET PRÉNOM", "email": "E-MAIL", "major": "FILIÈRE / NUMÉRO", "status": "STATUT", "actions": "ACTIONS" },
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
         "deactivateDesc": "L'étudiant ne pourra plus se connecter au système.",
@@ -232,6 +239,7 @@
     },
     "departments": {
       "info": "Gérez les départements et les chaires — créez, consultez et supprimez les unités organisationnelles de la faculté.",
+      "columns": { "name": "NOM", "short": "ABRÉV.", "actions": "ACTIONS" },
       "toggleOpenDept": "Nouveau département",
       "toggleCloseDept": "Fermer",
       "toggleOpenChair": "Nouvelle chaire",

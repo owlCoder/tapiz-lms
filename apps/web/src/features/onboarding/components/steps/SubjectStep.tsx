@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { subjectService } from "../../../../features/subjects/services/subjectService";
 import { getCurrentAcademicYear } from "../../../../utils/academicYear";
-import { CheckCircle, Alert, ChevronRight } from "../../../../shared/components/icons";
+import { CheckCircle, ChevronRight } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 
 interface SubjectStepProps {
   onNext: (subjectId: number, subjectName: string) => void;
@@ -58,7 +59,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
           </div>
         </div>
       </div>
-      {error && <p className="text-xs text-red-600 bg-red-50 rounded-lg px-3 py-2 flex gap-x-2"><Alert size={16} /> {error}</p>}
+      <FormError message={error} />
       <div className="flex flex-col gap-2">
         <button onClick={handleCreate} disabled={loading} className="btn-primary w-full flex items-center justify-center gap-2">
           {loading ? (<><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />{t("subject.creating")}</>) : (<>{t("subject.create")} <ChevronRight size={16} /></>)}

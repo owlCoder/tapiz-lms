@@ -20,7 +20,7 @@ export function FacultyLicenseFormCell({ form, onChange, onSave, onCancel, isPen
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Field label={t("shared.fields.plan")}>
           <select className={iS} value={form.plan} onChange={(e) => onChange({ ...form, plan: e.target.value })}>
-            {PLAN_TYPES.map((p) => <option key={p} value={p}>{t(`adminShared.plans.${p}`)}</option>)}
+            {PLAN_TYPES.map((p) => <option key={p} value={p}>{t(`shared.plans.${p}`)}</option>)}
           </select>
         </Field>
         <Field label={t("shared.fields.licenseExpires")}>

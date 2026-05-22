@@ -1,5 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { X, Check } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field } from "../Field";
@@ -30,7 +31,7 @@ export function UniversityCreateForm({ form, onChange, onSave, onCancel, isPendi
           <input className={iS} value={form.city} onChange={(e) => onChange({ ...form, city: e.target.value })} placeholder={t("shared.placeholders.city")} />
         </Field>
       </div>
-      {isError && <p className="text-warn text-xs font-mono">{t("shared.errors.createError")}</p>}
+      <FormError message={isError ? t("shared.errors.createError") : null} />
       <div className="flex gap-2 justify-end">
         <Button variant="secondary" icon={<X size={14} />} onClick={onCancel}>{t("common.cancel")}</Button>
         <Button variant="primary" icon={<Check size={14} />} onClick={onSave} loading={isPending}>{t("common.save")}</Button>
