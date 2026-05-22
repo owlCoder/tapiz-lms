@@ -13,7 +13,7 @@ import { PracticalActivityList } from "../../../features/knowledge/components/pr
 import { ExamDrawView } from "../../../features/knowledge/components/theoretical/ExamDrawView";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
-type KnowledgeTab = "banks" | "quizzes" | "practical" | "oral";
+type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
 
 export default function KnowledgePage() {
   const { t } = useTranslation("knowledge");
@@ -21,7 +21,7 @@ export default function KnowledgePage() {
     { id: "banks",    label: t("tabs.banks"),    icon: <Icon.Book size={14} /> },
     { id: "quizzes",  label: t("tabs.quizzes"),  icon: <Icon.CheckSquare size={14} /> },
     { id: "practical",label: t("tabs.practical"), icon: <Icon.FileUpload size={14} /> },
-    { id: "oral",     label: t("tabs.oral"),      icon: <Icon.GraduationCap size={14} /> },
+    { id: "examDraw", label: t("tabs.examDraw"),   icon: <Icon.GraduationCap size={14} /> },
   ];
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const subjects = rawSubjects
@@ -116,7 +116,7 @@ export default function KnowledgePage() {
                   {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
                   {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
                   {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
-                  {activeTab === "oral"      && <ExamDrawView subjectId={resolvedId} />}
+                  {activeTab === "examDraw"  && <ExamDrawView subjectId={resolvedId} />}
                 </div>
               </div>
             )}

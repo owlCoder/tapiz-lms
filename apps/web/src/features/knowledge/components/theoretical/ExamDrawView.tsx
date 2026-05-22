@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
 import type { QuestionDrawDto } from "../../models/QuestionBank";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function ExamDrawView({ subjectId }: Props) {
+  const { t } = useTranslation("knowledge");
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [count, setCount]                   = useState(1);
   const [drawKey, setDrawKey]               = useState(0);
@@ -37,7 +39,7 @@ export function ExamDrawView({ subjectId }: Props) {
       setDrawn(res.data);
       setDrawKey(k => k + 1);
     } catch {
-      setError("Greška pri izvlačenju pitanja.");
+      setError(t("examDraw.errorDraw"));
     } finally {
       setLoading(false);
     }
@@ -53,7 +55,7 @@ export function ExamDrawView({ subjectId }: Props) {
     <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
       <Icon.GraduationCap size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
       <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-        Nema banki pitanja za ovaj predmet. Kreirajte banku u tabu &ldquo;Banka pitanja&rdquo;.
+        {t("examDraw.noBanks")}
       </p>
     </div>
   );
@@ -67,7 +69,7 @@ export function ExamDrawView({ subjectId }: Props) {
       >
         <div className="flex flex-col gap-1 min-w-45">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-            Banka pitanja
+            {t("examDraw.bankLabel")}
           </label>
           <select
             className="px-3 py-2 text-sm"
@@ -89,7 +91,7 @@ export function ExamDrawView({ subjectId }: Props) {
           >
             {banks.map(b => (
               <option key={b.id} value={b.id}>
-                {b.name} ({b.questionCount} pit.)
+                {b.name} ({t("examDraw.questionsCount", { count: b.questionCount })})
               </option>
             ))}
           </select>
@@ -97,10 +99,10 @@ export function ExamDrawView({ subjectId }: Props) {
 
         <div className="flex flex-col gap-1">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-            Broj pitanja
+            {t("examDraw.countLabel")}
             {activeBank && (
               <span className="ml-1 normal-case font-normal" style={{ color: "var(--color-txt-4)" }}>
-                (max {maxCount})
+                ({t("examDraw.maxCount", { count: maxCount })})
               </span>
             )}
           </label>
@@ -125,7 +127,7 @@ export function ExamDrawView({ subjectId }: Props) {
           className="flex items-center gap-2"
         >
           <Icon.Refresh size={14} spinning={loading} />
-          {drawn ? "Izvuci ponovo" : "Izvuci pitanja"}
+          {drawn ? t("examDraw.drawAgain") : t("examDraw.draw")}
         </Button>
       </div>
 
@@ -146,13 +148,13 @@ export function ExamDrawView({ subjectId }: Props) {
       {drawn && (
         <div key={drawKey} className="flex flex-col gap-3">
           <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-            Izvučena pitanja — {drawn.length}
+            {t("examDraw.drawnTitle", { count: drawn.length })}
           </p>
 
           {drawn.length === 0 ? (
             <div className="py-8 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
               <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-                Banka nema dovoljno pitanja.
+                {t("examDraw.notEnough")}
               </p>
             </div>
           ) : (

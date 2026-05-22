@@ -2,14 +2,26 @@
   "page": {
     "title": "Knowledge assessment",
     "subtitle": "Quizzes, question banks and activities for grading students",
-    "info": "Create question banks and quizzes for students, track results and organize practical knowledge checks. For oral defenses use the Oral exam tab for random question draws.",
+    "info": "Create question banks and quizzes for students, track results and organize practical knowledge checks. Use the Exam questions tab to randomly draw questions for oral exams.",
     "noSubjects": "You have no active subjects."
   },
   "tabs": {
     "banks": "Question banks",
     "quizzes": "Quizzes",
     "practical": "Practical assessment",
-    "oral": "Oral exam"
+    "examDraw": "Exam questions"
+  },
+  "examDraw": {
+    "bankLabel": "Question bank",
+    "countLabel": "Number of questions",
+    "maxCount": "max {{count}}",
+    "questionsCount": "{{count}} q.",
+    "draw": "Draw questions",
+    "drawAgain": "Draw again",
+    "drawnTitle": "Drawn questions — {{count}}",
+    "noBanks": "No question banks for this subject. Create a bank in the Question banks tab.",
+    "notEnough": "The bank does not have enough questions.",
+    "errorDraw": "Error drawing questions."
   },
   "banks": {
     "allBanks": "All banks",

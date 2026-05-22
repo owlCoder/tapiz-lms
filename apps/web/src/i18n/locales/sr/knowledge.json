@@ -2,14 +2,26 @@
   "page": {
     "title": "Provera znanja",
     "subtitle": "Kvizovi, banke pitanja i aktivnosti za ocenjivanje studenata",
-    "info": "Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Za usmene odbrane koristite tab Usmeni ispit za nasumično izvlačenje pitanja.",
+    "info": "Kreirajte banke pitanja i kvizove za studente, pratite rezultate i organizujte praktičnu proveru znanja. Koristite tab Ispitna pitanja za nasumično izvlačenje pitanja na usmenim ispitima.",
     "noSubjects": "Nemate aktivnih predmeta."
   },
   "tabs": {
     "banks": "Banka pitanja",
     "quizzes": "Kvizovi",
     "practical": "Praktična provera",
-    "oral": "Usmeni ispit"
+    "examDraw": "Ispitna pitanja"
+  },
+  "examDraw": {
+    "bankLabel": "Banka pitanja",
+    "countLabel": "Broj pitanja",
+    "maxCount": "maks {{count}}",
+    "questionsCount": "{{count}} pit.",
+    "draw": "Izvuci pitanja",
+    "drawAgain": "Izvuci ponovo",
+    "drawnTitle": "Izvučena pitanja — {{count}}",
+    "noBanks": "Nema banki pitanja za ovaj predmet. Kreirajte banku u tabu Banka pitanja.",
+    "notEnough": "Banka nema dovoljno pitanja.",
+    "errorDraw": "Greška pri izvlačenju pitanja."
   },
   "banks": {
     "allBanks": "Sve banke",

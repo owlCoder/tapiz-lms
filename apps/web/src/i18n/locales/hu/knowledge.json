@@ -2,14 +2,26 @@
   "page": {
     "title": "Tudásfelmérés",
     "subtitle": "Kvízek, kérdésbankok és tevékenységek hallgatók értékeléséhez",
-    "info": "Hozzon létre kérdésbankokat és kvízeket hallgatóknak, kövesse nyomon az eredményeket és szervezzen gyakorlati tudásellenőrzéseket. Szóbeli vizsgákon használja a Szóbeli vizsga fület véletlenszerű kérdéshúzáshoz.",
+    "info": "Hozzon létre kérdésbankokat és kvízeket hallgatóknak, kövesse az eredményeket és szervezzen gyakorlati tudásellenőrzéseket. A Vizsgakérdések fülön véletlenszerűen húzhat kérdéseket szóbeli vizsgákhoz.",
     "noSubjects": "Nincs aktív tárgyad."
   },
   "tabs": {
     "banks": "Kérdésbankok",
     "quizzes": "Kvízek",
     "practical": "Gyakorlati felmérés",
-    "oral": "Szóbeli vizsga"
+    "examDraw": "Vizsgakérdések"
+  },
+  "examDraw": {
+    "bankLabel": "Kérdésbank",
+    "countLabel": "Kérdések száma",
+    "maxCount": "max {{count}}",
+    "questionsCount": "{{count}} k.",
+    "draw": "Kérdések húzása",
+    "drawAgain": "Újra húz",
+    "drawnTitle": "Húzott kérdések — {{count}}",
+    "noBanks": "Nincsenek kérdésbankok ehhez a tárgyhoz. Hozzon létre egyet a Kérdésbankok fülön.",
+    "notEnough": "A bankban nincs elég kérdés.",
+    "errorDraw": "Hiba a kérdések húzásakor."
   },
   "banks": {
     "allBanks": "Összes bank",
