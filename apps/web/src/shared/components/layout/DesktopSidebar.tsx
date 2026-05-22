@@ -330,7 +330,7 @@ export function DesktopSidebar({
               {Icons.gear}
             </button>
 
-            <LanguageSwitcher variant="compact" collapsed={collapsed} />
+            <LanguageSwitcher variant="compact" collapsed={true} />
 
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
