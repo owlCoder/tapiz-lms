@@ -33,7 +33,16 @@
   },
   "form": {
     "savingChanges": "Чување измена",
-    "confirm": "Потврди"
+    "confirm": "Потврди",
+    "nameLabel": "Назив предмета",
+    "namePlaceholder": "нпр. Основе програмирања",
+    "codeLabel": "Шифра предмета",
+    "codePlaceholder": "нпр. ОДП",
+    "academicYearLabel": "Академска година",
+    "currentYear": "(тренутна)",
+    "absenceThresholdLabel": "Макс. број изостанака",
+    "absencePlaceholder": "нпр. 5",
+    "majorLabel": "Смер"
   },
   "students": {
     "page": {
@@ -78,7 +87,12 @@
       "errYear": "Година уписа је обавезна.",
       "errYearNum": "Година уписа мора бити број.",
       "errYearRange": "Година уписа није валидна.",
-      "errGroup": "Број групе мора бити између 1 и 100."
+      "errGroup": "Број групе мора бити између 1 и 100.",
+      "emailPlaceholder": "email@example.com",
+      "majorPlaceholder": "ПР",
+      "indexPlaceholder": "123",
+      "yearPlaceholder": "2023",
+      "groupPlaceholder": "—"
     },
     "add": {
       "title": "Додавање студента",
@@ -107,7 +121,12 @@
       "errYear": "Година уписа мора бити између 2012 и {{max}}.",
       "errGroup": "Број групе мора бити између 1 и 100.",
       "errEmail": "Email адреса није исправна.",
-      "errPassword": "Лозинка мора имати најмање 6 карактера."
+      "errPassword": "Лозинка мора имати најмање 6 карактера.",
+      "indexPlaceholder": "нпр. 55",
+      "groupPlaceholder": "1–100",
+      "lastNamePlaceholder": "Јовановић",
+      "firstNamePlaceholder": "Данијел",
+      "emailPlaceholder": "prezime.pr55.2020@uns.ac.rs"
     }
   },
   "grades": {
@@ -142,7 +161,14 @@
     "item_other": "{{count}} ставки",
     "moveUp": "Помери горе",
     "moveDown": "Помери доле",
-    "uploadError": "Грешка при преузимању фајла"
+    "uploadError": "Грешка при преузимању фајла",
+    "titlePlaceholder": "Унесите наслов материјала",
+    "descPlaceholder": "Кратак опис материјала (опционо)",
+    "tagsPlaceholder": "нпр. Предавања, Вежбе, Испити (опционо)",
+    "addFile": "Додај фајл",
+    "uploading": "Слање...",
+    "saveChanges": "Сачувај измене",
+    "createMaterial": "Креирај материјал"
   },
   "posts": {
     "downloadError": "Грешка при преузимању фајла",
@@ -177,7 +203,17 @@
     "newModalTitle": "Нова објава",
     "uploadError": "Грешка при upload-у фајла",
     "deleteFileError": "Грешка при брисању фајла",
-    "allowedFormats": "Дозвољени формати: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
+    "allowedFormats": "Дозвољени формати: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
+    "titlePlaceholder": "Унесите наслов објаве",
+    "preview": "ПРЕГЛЕД ОБЈАВЕ",
+    "uploading": "Слање...",
+    "saveChanges": "Сачувај измене",
+    "editor": {
+      "bold": "Подебљано (Ctrl+B)", "italic": "Куrziv (Ctrl+I)", "strike": "Прецртано",
+      "code": "Inline код", "heading1": "Наслов 1", "heading2": "Наслов 2", "heading3": "Наслов 3",
+      "bulletList": "Lista са тачкама", "orderedList": "Нумерисана листа", "blockquote": "Цитат",
+      "codeBlock": "Блок кода", "undo": "Поништи (Ctrl+Z)", "redo": "Понови (Ctrl+Y)"
+    }
   },
   "selfEnrollment": {
     "tabAvailable": "Доступни",

@@ -121,6 +121,9 @@
   "public": {
     "requiredField": "Ce champ est obligatoire",
     "submitting": "Envoi en cours...",
-    "submit": "Envoyer les réponses"
+    "submit": "Envoyer les réponses",
+    "openUntil": "Formulaire ouvert jusqu'au",
+    "textPlaceholder": "Votre réponse...",
+    "numberPlaceholder": "0"
   }
 }

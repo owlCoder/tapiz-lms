@@ -23,7 +23,17 @@
     "empty": "No question banks.",
     "questions_one": "{{count}} question",
     "questions_other": "{{count}} questions",
-    "newQuestion": "New question"
+    "newQuestion": "Nouvelle question",
+    "addQuestion": "Ajouter une question",
+    "editQuestion": "Modifier",
+    "editQuestionTitle": "Modifier la question",
+    "deleteQuestion": "Supprimer",
+    "deleteQuestionTitle": "Supprimer la question ?",
+    "deleteQuestionConfirm": "Supprimer",
+    "questionPlaceholder": "Entrez le texte de la question...",
+    "explanationPlaceholder": "Explication facultative...",
+    "addOption": "Ajouter une option",
+    "saveQuestion": "Enregistrer"
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
@@ -86,7 +96,12 @@
     "results": "Results",
     "edit": "Edit",
     "duplicate": "Duplicate",
-    "copyPrefix": "Copy — "
+    "copyPrefix": "Copie — ",
+    "colStudent": "Étudiant",
+    "colIndex": "Indice",
+    "colPoints": "Points",
+    "colSubmitted": "Soumis",
+    "colReview": "Révision des réponses"
   },
   "practical": {
     "allActivities": "All activities",
@@ -113,8 +128,17 @@
     "submissions": "{{count}} submissions",
     "attachments": "{{count}} task files",
     "uploadRange": "Upload: {{from}} — {{to}}",
-    "open": "Open",
-    "edit": "Edit"
+    "open": "Ouvrir",
+    "edit": "Modifier",
+    "downloadTitle": "Télécharger",
+    "deleteFileTitle": "Supprimer",
+    "deleteFileConfirmTitle": "Supprimer le fichier de tâche ?",
+    "deleteFileConfirmDesc": "Le fichier sera définitivement supprimé.",
+    "addFile": "Ajouter un fichier",
+    "uploading": "Envoi en cours...",
+    "saveGrade": "Enregistrer la note",
+    "studentDeleteFileTitle": "Supprimer le fichier ?",
+    "studentDeleteFileConfirmDesc": "Le fichier sera définitivement supprimé."
   },
   "attempt": {
     "loading": "Chargement du quiz...",

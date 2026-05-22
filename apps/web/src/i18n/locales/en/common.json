@@ -106,6 +106,12 @@
     "create": "Create",
     "change": "Change",
     "remove": "Remove",
+    "add": "Add",
+    "download": "Download",
+    "copy": "Copy",
+    "upload": "Add file",
+    "uploading": "Uploading...",
+    "saveChanges": "Save changes",
     "errorBoundary": {
       "label": "Application error",
       "title": "Something went wrong.",

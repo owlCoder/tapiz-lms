@@ -106,6 +106,12 @@
     "create": "Létrehozás",
     "change": "Módosítás",
     "remove": "Eltávolítás",
+    "add": "Hozzáadás",
+    "download": "Letöltés",
+    "copy": "Másolás",
+    "upload": "Fájl hozzáadása",
+    "uploading": "Feltöltés...",
+    "saveChanges": "Változtatások mentése",
     "errorBoundary": {
       "label": "Alkalmazáshiba",
       "title": "Valami hiba történt.",

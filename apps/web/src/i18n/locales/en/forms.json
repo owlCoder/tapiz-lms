@@ -95,7 +95,10 @@
   "public": {
     "requiredField": "This field is required",
     "submitting": "Submitting...",
-    "submit": "Submit answers"
+    "submit": "Submit answers",
+    "openUntil": "Form is open until",
+    "textPlaceholder": "Your answer...",
+    "numberPlaceholder": "0"
   },
   "empty": "No forms",
   "emptyHint": "Create your first form to start collecting responses.",

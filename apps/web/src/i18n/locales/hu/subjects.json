@@ -33,7 +33,16 @@
   },
   "form": {
     "savingChanges": "Módosítások mentése",
-    "confirm": "Megerősítés"
+    "confirm": "Megerősítés",
+    "nameLabel": "Tantárgy neve",
+    "namePlaceholder": "pl. Programozás alapjai",
+    "codeLabel": "Tantárgy kódja",
+    "codePlaceholder": "pl. PA1",
+    "academicYearLabel": "Tanév",
+    "currentYear": "(aktuális)",
+    "absenceThresholdLabel": "Max. hiányzás",
+    "absencePlaceholder": "pl. 5",
+    "majorLabel": "Szak"
   },
   "students": {
     "page": {
@@ -78,7 +87,12 @@
       "errYear": "A felvétel éve kötelező.",
       "errYearNum": "A felvétel évének számnak kell lennie.",
       "errYearRange": "A felvétel éve nem érvényes.",
-      "errGroup": "A csoportszámnak 1 és 100 között kell lennie."
+      "errGroup": "A csoportszámnak 1 és 100 között kell lennie.",
+      "emailPlaceholder": "email@example.com",
+      "majorPlaceholder": "IF",
+      "indexPlaceholder": "123",
+      "yearPlaceholder": "2023",
+      "groupPlaceholder": "—"
     },
     "add": {
       "title": "Hallgató hozzáadása",
@@ -107,7 +121,12 @@
       "errYear": "A felvétel évének 2012 és {{max}} között kell lennie.",
       "errGroup": "A csoportszámnak 1 és 100 között kell lennie.",
       "errEmail": "Az email cím nem érvényes.",
-      "errPassword": "A jelszónak legalább 6 karakterből kell állnia."
+      "errPassword": "A jelszónak legalább 6 karakterből kell állnia.",
+      "indexPlaceholder": "pl. 55",
+      "groupPlaceholder": "1–100",
+      "lastNamePlaceholder": "Kovács",
+      "firstNamePlaceholder": "János",
+      "emailPlaceholder": "kovacs.if55.2020@example.com"
     }
   },
   "grades": {
@@ -142,7 +161,14 @@
     "item_other": "{{count}} elem",
     "moveUp": "Feljebb",
     "moveDown": "Lejjebb",
-    "uploadError": "Hiba a fájl feltöltésekor"
+    "uploadError": "Hiba a fájl feltöltésekor",
+    "titlePlaceholder": "Adja meg az anyag címét",
+    "descPlaceholder": "Rövid leírás (opcionális)",
+    "tagsPlaceholder": "pl. Előadások, Gyakorlatok, Vizsgák (opcionális)",
+    "addFile": "Fájl hozzáadása",
+    "uploading": "Feltöltés...",
+    "saveChanges": "Változtatások mentése",
+    "createMaterial": "Anyag létrehozása"
   },
   "posts": {
     "downloadError": "Hiba a fájl letöltésekor",
@@ -177,7 +203,17 @@
     "newModalTitle": "Új bejegyzés",
     "uploadError": "Hiba a fájl feltöltésekor",
     "deleteFileError": "Hiba a fájl törlésekor",
-    "allowedFormats": "Engedélyezett formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
+    "allowedFormats": "Engedélyezett formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
+    "titlePlaceholder": "Adja meg a bejegyzés címét",
+    "preview": "ELŐNÉZET",
+    "uploading": "Feltöltés...",
+    "saveChanges": "Változtatások mentése",
+    "editor": {
+      "bold": "Félkövér (Ctrl+B)", "italic": "Dőlt (Ctrl+I)", "strike": "Áthúzott",
+      "code": "Inline kód", "heading1": "1. fejléc", "heading2": "2. fejléc", "heading3": "3. fejléc",
+      "bulletList": "Felsorolás", "orderedList": "Számozott lista", "blockquote": "Idézet",
+      "codeBlock": "Kódblokk", "undo": "Visszavonás (Ctrl+Z)", "redo": "Újra (Ctrl+Y)"
+    }
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",

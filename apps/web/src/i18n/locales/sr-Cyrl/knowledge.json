@@ -23,7 +23,17 @@
     "empty": "Нема банки питања.",
     "questions_one": "{{count}} питање",
     "questions_other": "{{count}} питања",
-    "newQuestion": "Ново питање"
+    "newQuestion": "Ново питање",
+    "addQuestion": "Додај питање",
+    "editQuestion": "Уреди",
+    "editQuestionTitle": "Уреди питање",
+    "deleteQuestion": "Обриши",
+    "deleteQuestionTitle": "Обрисати питање?",
+    "deleteQuestionConfirm": "Обриши",
+    "questionPlaceholder": "Унесите текст питања...",
+    "explanationPlaceholder": "Опционо објашњење...",
+    "addOption": "Додај опцију",
+    "saveQuestion": "Сачувај"
   },
   "quiz": {
     "noAttempts": "Нисте решавали овај квиз.",
@@ -86,7 +96,12 @@
     "results": "Резултати",
     "edit": "Измени",
     "duplicate": "Дупликат",
-    "copyPrefix": "Копија — "
+    "copyPrefix": "Копија — ",
+    "colStudent": "Студент",
+    "colIndex": "Индекс",
+    "colPoints": "Поени",
+    "colSubmitted": "Предата",
+    "colReview": "Преглед одговора"
   },
   "practical": {
     "allActivities": "Све активности",
@@ -114,7 +129,16 @@
     "attachments": "{{count}} фајлова задатка",
     "uploadRange": "Упload: {{from}} — {{to}}",
     "open": "Отвори",
-    "edit": "Измени"
+    "edit": "Измени",
+    "downloadTitle": "Преузми",
+    "deleteFileTitle": "Обриши",
+    "deleteFileConfirmTitle": "Обрисати фајл задатка?",
+    "deleteFileConfirmDesc": "Фајл ће бити трајно обрисан.",
+    "addFile": "Додај фајл",
+    "uploading": "Слање...",
+    "saveGrade": "Сачувај оцену",
+    "studentDeleteFileTitle": "Обрисати фајл?",
+    "studentDeleteFileConfirmDesc": "Фајл ће бити трајно обрисан."
   },
   "attempt": {
     "loading": "Учитавање квиза...",

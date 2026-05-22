@@ -33,7 +33,16 @@
   },
   "form": {
     "savingChanges": "Saving changes",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "nameLabel": "Subject name",
+    "namePlaceholder": "e.g. Introduction to Programming",
+    "codeLabel": "Subject code",
+    "codePlaceholder": "e.g. IP1",
+    "academicYearLabel": "Academic year",
+    "currentYear": "(current)",
+    "absenceThresholdLabel": "Max. absences",
+    "absencePlaceholder": "e.g. 5",
+    "majorLabel": "Major"
   },
   "students": {
     "page": {
@@ -78,7 +87,12 @@
       "errYear": "Enrollment year is required.",
       "errYearNum": "Enrollment year must be a number.",
       "errYearRange": "Enrollment year is not valid.",
-      "errGroup": "Group number must be between 1 and 100."
+      "errGroup": "Group number must be between 1 and 100.",
+      "emailPlaceholder": "email@example.com",
+      "majorPlaceholder": "CS",
+      "indexPlaceholder": "123",
+      "yearPlaceholder": "2023",
+      "groupPlaceholder": "—"
     },
     "add": {
       "title": "Add student",
@@ -107,7 +121,12 @@
       "errYear": "Enrollment year must be between 2012 and {{max}}.",
       "errGroup": "Group number must be between 1 and 100.",
       "errEmail": "Email address is not valid.",
-      "errPassword": "Password must have at least 6 characters."
+      "errPassword": "Password must have at least 6 characters.",
+      "indexPlaceholder": "e.g. 55",
+      "groupPlaceholder": "1–100",
+      "lastNamePlaceholder": "Smith",
+      "firstNamePlaceholder": "John",
+      "emailPlaceholder": "lastname.cs55.2020@example.com"
     }
   },
   "grades": {
@@ -142,7 +161,14 @@
     "item_other": "{{count}} items",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "uploadError": "Error uploading file"
+    "uploadError": "Error uploading file",
+    "titlePlaceholder": "Enter material title",
+    "descPlaceholder": "Short description (optional)",
+    "tagsPlaceholder": "e.g. Lectures, Exercises, Exams (optional)",
+    "addFile": "Add file",
+    "uploading": "Uploading...",
+    "saveChanges": "Save changes",
+    "createMaterial": "Create material"
   },
   "posts": {
     "downloadError": "Error downloading file",
@@ -177,7 +203,17 @@
     "newModalTitle": "New post",
     "uploadError": "Error uploading file",
     "deleteFileError": "Error deleting file",
-    "allowedFormats": "Allowed formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
+    "allowedFormats": "Allowed formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
+    "titlePlaceholder": "Enter post title",
+    "preview": "POST PREVIEW",
+    "uploading": "Uploading...",
+    "saveChanges": "Save changes",
+    "editor": {
+      "bold": "Bold (Ctrl+B)", "italic": "Italic (Ctrl+I)", "strike": "Strikethrough",
+      "code": "Inline code", "heading1": "Heading 1", "heading2": "Heading 2", "heading3": "Heading 3",
+      "bulletList": "Bullet list", "orderedList": "Numbered list", "blockquote": "Blockquote",
+      "codeBlock": "Code block", "undo": "Undo (Ctrl+Z)", "redo": "Redo (Ctrl+Y)"
+    }
   },
   "selfEnrollment": {
     "tabAvailable": "Available",

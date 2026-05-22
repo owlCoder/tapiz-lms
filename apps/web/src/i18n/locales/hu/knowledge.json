@@ -23,7 +23,17 @@
     "empty": "Nincs kérdésbank.",
     "questions_one": "{{count}} kérdés",
     "questions_other": "{{count}} kérdés",
-    "newQuestion": "Új kérdés"
+    "newQuestion": "Új kérdés",
+    "addQuestion": "Kérdés hozzáadása",
+    "editQuestion": "Szerkesztés",
+    "editQuestionTitle": "Kérdés szerkesztése",
+    "deleteQuestion": "Törlés",
+    "deleteQuestionTitle": "Kérdés törlése?",
+    "deleteQuestionConfirm": "Törlés",
+    "questionPlaceholder": "Kérdés szövegének megadása...",
+    "explanationPlaceholder": "Opcionális magyarázat...",
+    "addOption": "Lehetőség hozzáadása",
+    "saveQuestion": "Mentés"
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",
@@ -86,7 +96,12 @@
     "results": "Eredmények",
     "edit": "Szerkesztés",
     "duplicate": "Másolás",
-    "copyPrefix": "Másolat — "
+    "copyPrefix": "Másolat — ",
+    "colStudent": "Hallgató",
+    "colIndex": "Index",
+    "colPoints": "Pontok",
+    "colSubmitted": "Beküldve",
+    "colReview": "Válaszok áttekintése"
   },
   "practical": {
     "allActivities": "Összes tevékenység",
@@ -114,7 +129,16 @@
     "attachments": "{{count}} feladatfájl",
     "uploadRange": "Feltöltés: {{from}} — {{to}}",
     "open": "Megnyitás",
-    "edit": "Szerkesztés"
+    "edit": "Szerkesztés",
+    "downloadTitle": "Letöltés",
+    "deleteFileTitle": "Törlés",
+    "deleteFileConfirmTitle": "Feladatfájl törlése?",
+    "deleteFileConfirmDesc": "A fájl véglegesen törlődik.",
+    "addFile": "Fájl hozzáadása",
+    "uploading": "Feltöltés...",
+    "saveGrade": "Értékelés mentése",
+    "studentDeleteFileTitle": "Fájl törlése?",
+    "studentDeleteFileConfirmDesc": "A fájl véglegesen törlődik."
   },
   "attempt": {
     "loading": "Kvíz betöltése...",

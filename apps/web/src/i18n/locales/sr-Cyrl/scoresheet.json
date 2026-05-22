@@ -20,9 +20,26 @@
   "transferTooltip": "Пренеси поене из претходне верзије табеле у тренутну",
   "historyTooltip": "Прегледај све претходне верзије и измене ове табеле",
   "changeLog": "Списак измена",
+  "averagePerformance": "Просечан учинак",
+  "grid": {
+    "scrollLeft": "Скролуј лево",
+    "scrollRight": "Скролуј десно",
+    "emptyTitle": "Празна табела",
+    "emptyDesc": "Додајте колоне и студенте"
+  },
+  "versionHistory": {
+    "restoring": "Враћање верзије...",
+    "restoreTitle": "Враћање верзије",
+    "restoreLabel": "Враћање"
+  },
+  "pagination": {
+    "prev": "Претходна",
+    "next": "Следећа"
+  },
   "toolbar": {
     "searchPlaceholder": "Претражите табелу...",
     "shiftEnterHint": "Shift+Enter за прелазак у нови ред у текст колони",
+    "doubleClickHint": "Dupli klik na ćeliju za izmenu",
     "transferredPoints": "Пренети поени",
     "saving": "Чување...",
     "unhideAll": "Прикажи све ({{count}})",

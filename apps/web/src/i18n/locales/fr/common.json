@@ -106,6 +106,12 @@
     "create": "Créer",
     "change": "Modifier",
     "remove": "Supprimer",
+    "add": "Ajouter",
+    "download": "Télécharger",
+    "copy": "Copier",
+    "upload": "Ajouter un fichier",
+    "uploading": "Envoi en cours...",
+    "saveChanges": "Enregistrer les modifications",
     "errorBoundary": {
       "label": "Erreur d'application",
       "title": "Une erreur est survenue.",

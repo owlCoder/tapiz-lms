@@ -20,9 +20,26 @@
   "transferTooltip": "Pontok átvitele egy korábbi lapverzióból az aktuálisba",
   "historyTooltip": "Az összes korábbi verzió és változás megtekintése",
   "changeLog": "Változásnapló",
+  "averagePerformance": "Átlagos teljesítmény",
+  "grid": {
+    "scrollLeft": "Görgetés balra",
+    "scrollRight": "Görgetés jobbra",
+    "emptyTitle": "Üres lap",
+    "emptyDesc": "Adjon hozzá oszlopokat és hallgatókat"
+  },
+  "versionHistory": {
+    "restoring": "Verzió visszaállítása...",
+    "restoreTitle": "Verzió visszaállítása",
+    "restoreLabel": "Visszaállítás"
+  },
+  "pagination": {
+    "prev": "Előző",
+    "next": "Következő"
+  },
   "toolbar": {
     "searchPlaceholder": "Táblázat keresése...",
     "shiftEnterHint": "Shift+Enter az új sor beszúrásához szöveg oszlopokban",
+    "doubleClickHint": "Dupla kattintás a cellára a szerkesztéshez",
     "transferredPoints": "Átvitt pontok",
     "saving": "Mentés...",
     "unhideAll": "Összes megjelenítése ({{count}})",

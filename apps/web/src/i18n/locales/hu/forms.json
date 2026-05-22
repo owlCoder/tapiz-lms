@@ -121,6 +121,9 @@
   "public": {
     "requiredField": "Ez a mező kötelező",
     "submitting": "Küldés...",
-    "submit": "Válaszok elküldése"
+    "submit": "Válaszok elküldése",
+    "openUntil": "Az űrlap nyitva van eddig",
+    "textPlaceholder": "Az Ön válasza...",
+    "numberPlaceholder": "0"
   }
 }

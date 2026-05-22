@@ -23,7 +23,17 @@
     "empty": "No question banks.",
     "questions_one": "{{count}} question",
     "questions_other": "{{count}} questions",
-    "newQuestion": "New question"
+    "newQuestion": "New question",
+    "addQuestion": "Add question",
+    "editQuestion": "Edit",
+    "editQuestionTitle": "Edit question",
+    "deleteQuestion": "Delete",
+    "deleteQuestionTitle": "Delete question?",
+    "deleteQuestionConfirm": "Delete",
+    "questionPlaceholder": "Enter question text...",
+    "explanationPlaceholder": "Optional explanation...",
+    "addOption": "Add option",
+    "saveQuestion": "Save"
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
@@ -86,7 +96,12 @@
     "results": "Results",
     "edit": "Edit",
     "duplicate": "Duplicate",
-    "copyPrefix": "Copy — "
+    "copyPrefix": "Copy — ",
+    "colStudent": "Student",
+    "colIndex": "Index",
+    "colPoints": "Points",
+    "colSubmitted": "Submitted",
+    "colReview": "Answer review"
   },
   "practical": {
     "allActivities": "All activities",
@@ -114,7 +129,16 @@
     "attachments": "{{count}} task files",
     "uploadRange": "Upload: {{from}} — {{to}}",
     "open": "Open",
-    "edit": "Edit"
+    "edit": "Edit",
+    "downloadTitle": "Download",
+    "deleteFileTitle": "Delete",
+    "deleteFileConfirmTitle": "Delete task file?",
+    "deleteFileConfirmDesc": "The file will be permanently deleted.",
+    "addFile": "Add file",
+    "uploading": "Uploading...",
+    "saveGrade": "Save grade",
+    "studentDeleteFileTitle": "Delete file?",
+    "studentDeleteFileConfirmDesc": "The file will be permanently deleted."
   },
   "attempt": {
     "loading": "Loading quiz...",

@@ -33,7 +33,16 @@
   },
   "form": {
     "savingChanges": "Enregistrement des modifications",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "nameLabel": "Nom de la matière",
+    "namePlaceholder": "ex. Introduction à la programmation",
+    "codeLabel": "Code de la matière",
+    "codePlaceholder": "ex. IP1",
+    "academicYearLabel": "Année académique",
+    "currentYear": "(actuelle)",
+    "absenceThresholdLabel": "Max. absences",
+    "absencePlaceholder": "ex. 5",
+    "majorLabel": "Filière"
   },
   "students": {
     "page": {
@@ -78,7 +87,12 @@
       "errYear": "L'année d'inscription est requise.",
       "errYearNum": "L'année d'inscription doit être un nombre.",
       "errYearRange": "L'année d'inscription n'est pas valide.",
-      "errGroup": "Le numéro de groupe doit être compris entre 1 et 100."
+      "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
+      "emailPlaceholder": "email@example.com",
+      "majorPlaceholder": "INFO",
+      "indexPlaceholder": "123",
+      "yearPlaceholder": "2023",
+      "groupPlaceholder": "—"
     },
     "add": {
       "title": "Ajouter un étudiant",
@@ -107,7 +121,12 @@
       "errYear": "L'année d'inscription doit être comprise entre 2012 et {{max}}.",
       "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
       "errEmail": "L'adresse e-mail n'est pas valide.",
-      "errPassword": "Le mot de passe doit comporter au moins 6 caractères."
+      "errPassword": "Le mot de passe doit comporter au moins 6 caractères.",
+      "indexPlaceholder": "ex. 55",
+      "groupPlaceholder": "1–100",
+      "lastNamePlaceholder": "Dupont",
+      "firstNamePlaceholder": "Jean",
+      "emailPlaceholder": "dupont.info55.2020@example.com"
     }
   },
   "grades": {
@@ -142,7 +161,14 @@
     "item_other": "{{count}} éléments",
     "moveUp": "Monter",
     "moveDown": "Descendre",
-    "uploadError": "Erreur lors du téléversement"
+    "uploadError": "Erreur lors du téléversement",
+    "titlePlaceholder": "Entrez le titre du matériel",
+    "descPlaceholder": "Courte description (optionnelle)",
+    "tagsPlaceholder": "ex. Cours, Exercices, Examens (optionnel)",
+    "addFile": "Ajouter un fichier",
+    "uploading": "Envoi en cours...",
+    "saveChanges": "Enregistrer les modifications",
+    "createMaterial": "Créer le matériel"
   },
   "posts": {
     "downloadError": "Erreur lors du téléchargement du fichier",
@@ -177,7 +203,17 @@
     "newModalTitle": "Nouvelle publication",
     "uploadError": "Erreur lors du téléversement",
     "deleteFileError": "Erreur lors de la suppression du fichier",
-    "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT"
+    "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
+    "titlePlaceholder": "Entrez le titre de la publication",
+    "preview": "APERÇU",
+    "uploading": "Envoi en cours...",
+    "saveChanges": "Enregistrer les modifications",
+    "editor": {
+      "bold": "Gras (Ctrl+B)", "italic": "Italique (Ctrl+I)", "strike": "Barré",
+      "code": "Code en ligne", "heading1": "Titre 1", "heading2": "Titre 2", "heading3": "Titre 3",
+      "bulletList": "Liste à puces", "orderedList": "Liste numérotée", "blockquote": "Citation",
+      "codeBlock": "Bloc de code", "undo": "Annuler (Ctrl+Z)", "redo": "Rétablir (Ctrl+Y)"
+    }
   },
   "list": {
     "emptyActive": "Vous n'avez aucune matière active.",

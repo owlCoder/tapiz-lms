@@ -20,9 +20,26 @@
   "transferTooltip": "Transfer points from a previous sheet version to the current one",
   "historyTooltip": "View all previous versions and changes to this sheet",
   "changeLog": "Change log",
+  "averagePerformance": "Average performance",
+  "grid": {
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "emptyTitle": "Empty sheet",
+    "emptyDesc": "Add columns and students"
+  },
+  "versionHistory": {
+    "restoring": "Restoring version...",
+    "restoreTitle": "Restore version",
+    "restoreLabel": "Restore"
+  },
+  "pagination": {
+    "prev": "Previous",
+    "next": "Next"
+  },
   "toolbar": {
     "searchPlaceholder": "Search table...",
     "shiftEnterHint": "Shift+Enter to insert a new line in text columns",
+    "doubleClickHint": "Double-click a cell to edit",
     "transferredPoints": "Transferred points",
     "saving": "Saving...",
     "unhideAll": "Show all ({{count}})",

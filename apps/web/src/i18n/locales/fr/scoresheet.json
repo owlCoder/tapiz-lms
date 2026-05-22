@@ -20,9 +20,26 @@
   "transferTooltip": "Transférer les points d'une version précédente vers la version actuelle",
   "historyTooltip": "Voir toutes les versions précédentes et les modifications",
   "changeLog": "Journal des modifications",
+  "averagePerformance": "Performance moyenne",
+  "grid": {
+    "scrollLeft": "Faire défiler à gauche",
+    "scrollRight": "Faire défiler à droite",
+    "emptyTitle": "Feuille vide",
+    "emptyDesc": "Ajoutez des colonnes et des étudiants"
+  },
+  "versionHistory": {
+    "restoring": "Restauration en cours...",
+    "restoreTitle": "Restaurer la version",
+    "restoreLabel": "Restaurer"
+  },
+  "pagination": {
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
   "toolbar": {
     "searchPlaceholder": "Rechercher dans le tableau...",
     "shiftEnterHint": "Shift+Enter pour insérer une nouvelle ligne dans les colonnes texte",
+    "doubleClickHint": "Double-cliquez sur une cellule pour la modifier",
     "transferredPoints": "Points transférés",
     "saving": "Enregistrement...",
     "unhideAll": "Tout afficher ({{count}})",
