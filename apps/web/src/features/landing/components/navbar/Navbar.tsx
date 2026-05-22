@@ -159,7 +159,7 @@ export function Navbar() {
             )}
 
             {!isLoading && isAuthenticated && (
-              <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
+              <Link to="/login" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
                 {t("navbar.dashboard")}
               </Link>
             )}
