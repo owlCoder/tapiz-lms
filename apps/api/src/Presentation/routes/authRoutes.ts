@@ -240,6 +240,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   // QR login — potvrda (mobilni, mora biti ulogovan)
   r.post("/qr/confirm", authenticate, async (c) => {
+    if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, "Nevažeći zahtev", 403);
     const { token } = await c.req.json();
     if (!token || typeof token !== "string") return sendError(c, "token je obavezan", 400);
     const redis = getValkeyClient();
