@@ -143,6 +143,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         style={{ color: open ? 'var(--color-txt-1)' : 'var(--color-txt-3)', background: 'transparent', border: 'none', cursor: 'pointer' }}
       >
         <Globe size={14} />
+        <span className="font-mono text-xs font-bold">{current.short}</span>
         <ChevronIcon open={open} />
       </button>
       {open && (
