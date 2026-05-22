@@ -235,8 +235,8 @@ export function Navbar() {
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
           <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("navbar.sections.navigation")}</div>
           {[
-            { label: t("navbar.pricing"), href: "#pricing", icon: <PricingIcon /> },
-            { label: t("navbar.faq"), href: "#faq", icon: <FaqIcon /> },
+            { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard /> },
+            { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle /> },
           ].map((item) => (
             <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
               className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
