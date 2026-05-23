@@ -16,4 +16,5 @@ export interface AuthUser {
   facultyName?: string | null;
   departmentId?: number | null;
   chairId?: number | null;
+  facultyLogoUrl?: string | null;
 }

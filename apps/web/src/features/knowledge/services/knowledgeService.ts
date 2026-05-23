@@ -1,7 +1,7 @@
 ﻿import apiClient from "../../../services/apiClient";
 import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto } from "../models/QuestionBank";
 import type {
-  QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto,
+  QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
 } from "../models/Quiz";
 import type {
   PracticalActivitySummaryDto, PracticalActivityDetailDto,
@@ -89,6 +89,9 @@ export const quizService = {
 
   getResults: (quizId: number) =>
     apiClient.get<QuizResultsSummaryDto>(`/knowledge/quizzes/${quizId}/results`),
+
+  getQuestionStats: (quizId: number) =>
+    apiClient.get<QuizQuestionStatsDto>(`/knowledge/quizzes/${quizId}/question-stats`),
 
   // Student
   start: (quizId: number) =>

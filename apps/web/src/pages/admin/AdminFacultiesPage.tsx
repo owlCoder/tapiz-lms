@@ -61,6 +61,7 @@ export default function AdminFacultiesPage() {
     setLicForm({ plan: f.plan, licenseActive: f.licenseActive ?? false, licenseExpiresAt: f.licenseExpiresAt?.slice(0, 10) ?? "" });
     setActiveRow({ type: "license", f });
   };
+  const openLogo = (f: Faculty) => setActiveRow({ type: "logo", f });
 
   const selectedUniv = universities.find((u) => u.id === selectedUnivId);
 
@@ -127,7 +128,7 @@ export default function AdminFacultiesPage() {
                       key={f.id} f={f} activeRow={activeRow}
                       nameForm={nameForm} onNameFormChange={setNameForm}
                       licForm={licForm} onLicFormChange={setLicForm}
-                      onEdit={openEdit} onLicense={openLicense} onDelete={setDeleteTarget}
+                      onEdit={openEdit} onLicense={openLicense} onLogo={openLogo} onDelete={setDeleteTarget}
                       onSaveEdit={() => editMutation.mutate(f.id)}
                       onSaveLicense={() => licenseMutation.mutate(f.id)}
                       onCancel={() => setActiveRow(null)}

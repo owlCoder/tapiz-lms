@@ -198,6 +198,23 @@ export function useSheetActions(
     await qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
   }, [qc, activeSheetId]);
 
+  const handleLockToggle = useCallback(async (currentlyLocked: boolean) => {
+    if (!activeSheetId) return;
+    try {
+      if (currentlyLocked) {
+        await scoreSheetService.unlock(activeSheetId);
+      } else {
+        await scoreSheetService.lock(activeSheetId);
+      }
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (p) =>
+        p ? { ...p, isLocked: !currentlyLocked } : p,
+      );
+      showToast(currentlyLocked ? t("toasts.unlocked") : t("toasts.locked"), true);
+    } catch {
+      showToast(t("toasts.lockError"), false);
+    }
+  }, [qc, activeSheetId, showToast, t]);
+
   return {
     showToast,
     confirm, setConfirm,
@@ -211,6 +228,6 @@ export function useSheetActions(
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
     handleAddRow, handleDeleteSheet, handleCreateSheet,
-    handleExcelExport, handlePdfExport, handleRefetchSheet,
+    handleExcelExport, handlePdfExport, handleRefetchSheet, handleLockToggle,
   };
 }

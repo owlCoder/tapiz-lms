@@ -53,13 +53,19 @@
     "hide": "Sakrij kolonu",
     "delete": "Obriši kolonu"
   },
+  "lock": "Zaključaj",
+  "unlock": "Otključaj",
+  "lockedBanner": "Tabela je zaključana — izmene nisu dozvoljene.",
   "toasts": {
     "columnDeleted": "Kolona obrisana.",
     "columnUpdated": "Kolona ažurirana.",
     "xlsxCreated": "Excel fajl kreiran.",
     "xlsxError": "Proverite vezu sa Evident XLSX API servisom.",
     "pdfCreated": "PDF fajl kreiran.",
-    "pdfError": "Proverite vezu sa Evident PDF API servisom."
+    "pdfError": "Proverite vezu sa Evident PDF API servisom.",
+    "locked": "Tabela zaključana.",
+    "unlocked": "Tabela otključana.",
+    "lockError": "Greška pri zaključavanju tabele."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",

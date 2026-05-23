@@ -20,6 +20,7 @@ interface JwtClaims {
   facultyName?: string | null;
   departmentId?: number | null;
   chairId?: number | null;
+  facultyLogoUrl?: string | null;
 }
 
 export interface AuthContextType {
@@ -70,6 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       facultyName: decoded.facultyName ?? null,
       departmentId: decoded.departmentId ?? null,
       chairId: decoded.chairId ?? null,
+      facultyLogoUrl: decoded.facultyLogoUrl ?? null,
     };
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(authUser));

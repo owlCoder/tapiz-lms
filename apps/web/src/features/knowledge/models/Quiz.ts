@@ -85,3 +85,19 @@ export interface QuizResultsSummaryDto {
   distribution: { range: string; count: number }[];
   submissions: StudentAttemptRowDto[];
 }
+
+export interface QuestionStatEntry {
+  questionId: number;
+  questionText: string;
+  totalAnswers: number;
+  correctCount: number;
+  incorrectCount: number;
+  correctPercentage: number;
+  difficulty: "easy" | "medium" | "hard";
+}
+
+export interface QuizQuestionStatsDto {
+  quizId: number;
+  totalAttempts: number;
+  questions: QuestionStatEntry[];
+}

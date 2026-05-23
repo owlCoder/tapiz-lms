@@ -7,6 +7,7 @@ import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../../shared/components/icons";
 import { Bar } from "react-chartjs-2";
 import type { StudentAttemptRowDto } from "../../models/Quiz";
+import { QuizQuestionStats } from "./QuizQuestionStats";
 
 function AttemptAnswerPanel({ attemptId, onClose }: { attemptId: number; onClose: () => void }) {
   const { t } = useTranslation("knowledge");
@@ -162,6 +163,7 @@ function groupByStudent(submissions: StudentAttemptRowDto[]): StudentGroup[] {
 
 export function QuizResults({ quizId, quizTitle }: Props) {
   const { t } = useTranslation("knowledge");
+  const [activeTab, setActiveTab] = useState<"submissions" | "question-stats">("submissions");
   const [expandedStudentId, setExpandedStudentId] = useState<number | null>(null);
   const [viewAttemptId, setViewAttemptId] = useState<number | null>(null);
 
@@ -193,6 +195,27 @@ export function QuizResults({ quizId, quizTitle }: Props) {
         <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Rezultati kviza</p>
       </div>
 
+      <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+        {([
+          { id: "submissions" as const, label: "Predaje", icon: <Icon.FileText size={13} /> },
+          { id: "question-stats" as const, label: "Statistike pitanja", icon: <Icon.BarChart size={13} /> },
+        ]).map(tab => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              activeTab === tab.id ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            {tab.icon}
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "question-stats" && <QuizQuestionStats quizId={quizId} />}
+
+      {activeTab === "submissions" && <>
       <div className="grid grid-cols-3 gap-3">
         {[
           { label: "Studenata", value: groups.length },
@@ -388,6 +411,7 @@ export function QuizResults({ quizId, quizTitle }: Props) {
           </div>
         )}
       </div>
+      </>}
     </div>
   );
 }

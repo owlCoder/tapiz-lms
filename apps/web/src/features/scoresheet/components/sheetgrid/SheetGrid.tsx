@@ -9,6 +9,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { Table } from "../../../../shared/components/icons";
+import { StudentProgressModal } from "../StudentProgressModal";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;
@@ -19,6 +20,8 @@ interface Props {
   visibleCols: Column[];
   hiddenCount: number;
   savingCell: boolean;
+  isLocked: boolean;
+  subjectId: number;
   dragOverColId: number | null;
   onCellSave: (rowId: number, colId: number, v: string) => void;
   onRenameCol: (id: number, name: string) => void;
@@ -45,6 +48,8 @@ export function SheetGrid({  sheet,
   visibleCols,
   hiddenCount,
   savingCell,
+  isLocked,
+  subjectId,
   searchQuery,
   onSearchChange,
   sortConfig,
@@ -69,6 +74,7 @@ export function SheetGrid({  sheet,
   const scrollRef = useRef<HTMLDivElement>(null);
   const deferredSearch = useDeferredValue(searchQuery);
   const isFiltering = deferredSearch !== searchQuery;
+  const [progressStudent, setProgressStudent] = useState<{ id: number; name: string } | null>(null);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -116,11 +122,20 @@ export function SheetGrid({  sheet,
 
   return (
     <>
+      {progressStudent && (
+        <StudentProgressModal
+          subjectId={subjectId}
+          studentId={progressStudent.id}
+          studentName={progressStudent.name}
+          onClose={() => setProgressStudent(null)}
+        />
+      )}
       <SheetToolbar
         searchQuery={searchQuery}
         onSearchChange={onSearchChange}
         savingCell={savingCell}
         hiddenCount={hiddenCount}
+        isLocked={isLocked}
         onUnhideAll={onUnhideAll}
         onImportStudents={onImportStudents}
         onAddRow={onAddRow}
@@ -188,6 +203,7 @@ export function SheetGrid({  sheet,
                   virtualizer={rowVirtualizer}
                   onCellSave={onCellSave}
                   onDeleteRow={onDeleteRow}
+                  onStudentClick={(id, name) => setProgressStudent({ id, name })}
                 />
               </table>
             </div>

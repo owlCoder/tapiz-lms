@@ -759,3 +759,7 @@ html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-
 .tiptap-readonly .ProseMirror strong { color: var(--color-txt-1); font-weight: 700; }
 .tiptap-editor .ProseMirror em,
 .tiptap-readonly .ProseMirror em { color: var(--color-txt-2); }
+
+/* Faculty branding logo */
+.faculty-logo { filter: none; }
+html.dark .faculty-logo { filter: invert(1); }

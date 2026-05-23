@@ -39,6 +39,7 @@ export {
   Printer,
   ExternalLink,
   Menu,
+  Image,
 } from "./ActionIcons";
 
 export {

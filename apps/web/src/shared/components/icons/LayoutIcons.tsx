@@ -38,6 +38,7 @@ export const Icons = {
   intersect:   <Icon.Intersect size={18} />,
   repeat:      <Icon.Repeat size={18} />,
   info:        <Icon.Info size={16} />,
+  todos:       <Icon.CheckSquare size={18} />,
   eyeOff:      <Icon.EyeOff size={18} />,
   userMinus:   <Icon.UserMinus size={18} />,
   fileText:    <Icon.FileText size={18} />,

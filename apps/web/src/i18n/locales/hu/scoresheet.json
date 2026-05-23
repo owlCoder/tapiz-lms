@@ -53,13 +53,19 @@
     "hide": "Oszlop elrejtése",
     "delete": "Oszlop törlése"
   },
+  "lock": "Zárolás",
+  "unlock": "Feloldás",
+  "lockedBanner": "A táblázat zárolva van — a szerkesztés nem engedélyezett.",
   "toasts": {
     "columnDeleted": "Oszlop törölve.",
     "columnUpdated": "Oszlop frissítve.",
     "xlsxCreated": "Excel fájl létrehozva.",
     "xlsxError": "Ellenőrizze az Evident XLSX API szolgáltatással való kapcsolatot.",
     "pdfCreated": "PDF fájl létrehozva.",
-    "pdfError": "Ellenőrizze az Evident PDF API szolgáltatással való kapcsolatot."
+    "pdfError": "Ellenőrizze az Evident PDF API szolgáltatással való kapcsolatot.",
+    "locked": "Táblázat zárolva.",
+    "unlocked": "Zárolás feloldva.",
+    "lockError": "Hiba a zárolás során."
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",

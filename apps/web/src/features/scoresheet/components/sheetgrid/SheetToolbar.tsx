@@ -8,6 +8,7 @@ interface SheetToolbarProps {
   onSearchChange: (v: string) => void;
   savingCell: boolean;
   hiddenCount: number;
+  isLocked: boolean;
   onUnhideAll: () => void;
   onImportStudents: () => void;
   onAddRow: () => void;
@@ -19,6 +20,7 @@ export function SheetToolbar({
   onSearchChange,
   savingCell,
   hiddenCount,
+  isLocked,
   onUnhideAll,
   onImportStudents,
   onAddRow,
@@ -81,19 +83,22 @@ export function SheetToolbar({
         <Button
           variant="secondary"
           onClick={onImportStudents}
+          disabled={isLocked}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
           <UserPlus size={14} />{t("toolbar.importStudents")}
         </Button>
         <button
           onClick={onAddRow}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all"
+          disabled={isLocked}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Plus size={14} />{t("toolbar.addRow")}
         </button>
         <button
           onClick={onAddCol}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all"
+          disabled={isLocked}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Plus size={14} />{t("toolbar.addCol")}
         </button>

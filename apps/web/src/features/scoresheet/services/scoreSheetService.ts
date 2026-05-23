@@ -54,4 +54,10 @@ export const scoreSheetService = {
 
   restoreSnapshot: (sheetId: number, snapshot: import("../../../shared/models/SheetFull").SheetFull) =>
     apiClient.post(`/score-sheets/${sheetId}/restore-snapshot`, { snapshot }),
+
+  lock: (sheetId: number) =>
+    apiClient.patch(`/score-sheets/${sheetId}/lock`, {}),
+
+  unlock: (sheetId: number) =>
+    apiClient.patch(`/score-sheets/${sheetId}/unlock`, {}),
 };

@@ -283,6 +283,16 @@ export function DesktopSidebar({
                       ].filter(Boolean).join(" · ")}
                     </div>
                   )}
+                  {user?.facultyLogoUrl && (
+                    <div className="mt-2">
+                      <img
+                        src={user.facultyLogoUrl}
+                        alt="Faculty logo"
+                        className="faculty-logo"
+                        style={{ height: 40, width: "auto", maxWidth: 160, objectFit: "contain" }}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex shrink-0 my-auto items-center gap-0.5">

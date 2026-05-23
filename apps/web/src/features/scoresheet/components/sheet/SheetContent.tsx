@@ -6,6 +6,7 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { Table, BarChart } from "../../../../shared/components/icons";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
+import { SheetLockedBanner } from "./SheetLockedBanner";
 
 interface SheetLayoutProps {
   activeTab: "grid" | "stats";
@@ -40,13 +41,15 @@ export interface SheetContentProps {
   sheet: SheetFull;
   visibleCols: Column[];
   savingCell: boolean;
+  isLocked: boolean;
+  subjectId: number;
   layout: SheetLayoutProps;
   columnActions: SheetColumnActions;
   rowActions: SheetRowActions;
   dragHandlers: SheetDragHandlers;
 }
 
-export function SheetContent({ sheet, visibleCols, savingCell, layout, columnActions, rowActions, dragHandlers }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subjectId, layout, columnActions, rowActions, dragHandlers }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -56,8 +59,12 @@ export function SheetContent({ sheet, visibleCols, savingCell, layout, columnAct
     [sheet.rows, visibleCols, sortConfig, searchQuery],
   );
 
+  const noop = () => {};
+
   return (
     <>
+      {isLocked && <SheetLockedBanner />}
+
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
           {(["grid", "stats"] as const).map((tab) => (
@@ -81,16 +88,22 @@ export function SheetContent({ sheet, visibleCols, savingCell, layout, columnAct
       {layout.activeTab === "grid" && (
         <SheetGrid
           sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
+          subjectId={subjectId}
           dragOverColId={dragHandlers.dragOverColId}
-          onCellSave={rowActions.onCellSave} onRenameCol={columnActions.onRenameCol}
+          onCellSave={isLocked ? noop : rowActions.onCellSave}
+          onRenameCol={columnActions.onRenameCol}
           onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
           onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
           onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
-          onDeleteRow={rowActions.onDeleteRow} onUnhideAll={columnActions.onUnhideAll}
-          onImportStudents={rowActions.onImportStudents} onAddRow={rowActions.onAddRow}
-          onAddCol={columnActions.onAddCol} rows={processedRows}
+          onDeleteRow={isLocked ? noop : rowActions.onDeleteRow}
+          onUnhideAll={columnActions.onUnhideAll}
+          onImportStudents={isLocked ? noop : rowActions.onImportStudents}
+          onAddRow={isLocked ? noop : rowActions.onAddRow}
+          onAddCol={isLocked ? noop : columnActions.onAddCol}
+          rows={processedRows}
           searchQuery={searchQuery} onSearchChange={setSearchQuery}
           sortConfig={sortConfig} onSort={setSortConfig}
+          isLocked={isLocked}
         />
       )}
 

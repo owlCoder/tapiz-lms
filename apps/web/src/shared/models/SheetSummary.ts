@@ -5,6 +5,7 @@ export interface SheetSummary {
   name: string;
   academicYear: string;
   isActive: boolean;
+  isLocked: boolean;
   createdAt: string;
   columns: Column[];
 }

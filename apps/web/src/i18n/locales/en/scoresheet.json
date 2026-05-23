@@ -53,13 +53,19 @@
     "hide": "Hide column",
     "delete": "Delete column"
   },
+  "lock": "Lock",
+  "unlock": "Unlock",
+  "lockedBanner": "Sheet is locked — edits are not allowed.",
   "toasts": {
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",
     "xlsxCreated": "Excel file created.",
     "xlsxError": "Check connection to Evident XLSX API service.",
     "pdfCreated": "PDF file created.",
-    "pdfError": "Check connection to Evident PDF API service."
+    "pdfError": "Check connection to Evident PDF API service.",
+    "locked": "Sheet locked.",
+    "unlocked": "Sheet unlocked.",
+    "lockError": "Error locking sheet."
   },
   "confirm": {
     "deleteColTitle": "Delete column",

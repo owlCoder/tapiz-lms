@@ -59,7 +59,8 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
 
 export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"), to: "/assistant", icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
 
     {
       kind: "group",

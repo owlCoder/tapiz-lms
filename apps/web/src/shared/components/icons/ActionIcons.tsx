@@ -139,3 +139,11 @@ export const ExternalLink = ({ size = 14, className, style }: IconProps) => (
     <line x1="10" y1="14" x2="21" y2="3" />
   </svg>
 );
+
+export const Image = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+    <circle cx="8.5" cy="8.5" r="1.5" />
+    <polyline points="21 15 16 10 5 21" />
+  </svg>
+);

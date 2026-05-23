@@ -51,6 +51,7 @@ const AnalyticsPage           = lazyWithNs(() => import("./pages/assistant/anali
 const ReportsPage             = lazyWithNs(() => import("./pages/assistant/analitika/ReportsPage"), ['analytics']);
 const SubjectComparisonPage   = lazyWithNs(() => import("./pages/assistant/analitika/SubjectComparisonPage"), ['analytics']);
 const FormsPage               = lazyWithNs(() => import("./pages/assistant/forme/FormsPage"), ['forms']);
+const TodosPage               = lazyWithNs(() => import("./pages/assistant/TodosPage"), ['common']);
 
 const PublicFormPage   = lazyWithNs(() => import("./pages/public/PublicFormPage"), ['forms']);
 const LandingPage      = lazyWithNs(() => import("./pages/public/LandingPage"), ['landing']);
@@ -162,6 +163,7 @@ export default function App() {
           <Route path="/assistant/posts"             element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><PostsPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/assistant/materials"         element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><MaterialsPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/assistant/knowledge"         element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><KnowledgePage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/assistant/todos"             element={<ErrorBoundary><ProtectedRoute requiredRole="assistant"><TodosPage /></ProtectedRoute></ErrorBoundary>} />
 
           {/* Super Admin */}
           <Route path="/super-admin"              element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminDashboardPage /></ProtectedRoute></ErrorBoundary>} />

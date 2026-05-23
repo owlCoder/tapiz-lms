@@ -53,13 +53,19 @@
     "hide": "Masquer la colonne",
     "delete": "Supprimer la colonne"
   },
+  "lock": "Verrouiller",
+  "unlock": "Déverrouiller",
+  "lockedBanner": "La feuille est verrouillée — les modifications ne sont pas autorisées.",
   "toasts": {
     "columnDeleted": "Colonne supprimée.",
     "columnUpdated": "Colonne mise à jour.",
     "xlsxCreated": "Fichier Excel créé.",
     "xlsxError": "Vérifiez la connexion au service Evident XLSX API.",
     "pdfCreated": "Fichier PDF créé.",
-    "pdfError": "Vérifiez la connexion au service Evident PDF API."
+    "pdfError": "Vérifiez la connexion au service Evident PDF API.",
+    "locked": "Feuille verrouillée.",
+    "unlocked": "Feuille déverrouillée.",
+    "lockError": "Erreur lors du verrouillage."
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
