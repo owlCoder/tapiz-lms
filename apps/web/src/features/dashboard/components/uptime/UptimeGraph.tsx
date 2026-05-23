@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { env } from "../../../../lib/env";
 import styles from "./UptimeGraph.module.css";
 
@@ -41,6 +42,7 @@ function UptimeDot({ day }: { day: UptimeDay }) {
 }
 
 export function UptimeGraph() {
+  const { t } = useTranslation("misc");
   const [services, setServices] = useState<UptimeService[] | null>(null);
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function UptimeGraph() {
         <span className={styles.legendItem}><span className={styles.legendDot} style={{ background: "#1D9E75" }} />100%</span>
         <span className={styles.legendItem}><span className={styles.legendDot} style={{ background: "#BA7517" }} />90–99%</span>
         <span className={styles.legendItem}><span className={styles.legendDot} style={{ background: "#D4537E" }} />{"<90%"}</span>
-        <span className={styles.legendItem}><span className={styles.legendDot} style={{ background: "var(--color-ink-400)" }} />Nema podataka</span>
+        <span className={styles.legendItem}><span className={styles.legendDot} style={{ background: "var(--color-ink-400)" }} />{t("status.uptimeNoData")}</span>
       </div>
     </div>
   );

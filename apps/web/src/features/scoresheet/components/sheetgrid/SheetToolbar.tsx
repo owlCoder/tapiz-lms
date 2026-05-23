@@ -1,5 +1,5 @@
 // Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info } from "../../../../shared/components/icons";
+import { Search, X, Eye, UserPlus, Plus, Info, LockIcon } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -13,6 +13,7 @@ interface SheetToolbarProps {
   onImportStudents: () => void;
   onAddRow: () => void;
   onAddCol: () => void;
+  onLockToggle: () => void;
 }
 
 export function SheetToolbar({
@@ -25,6 +26,7 @@ export function SheetToolbar({
   onImportStudents,
   onAddRow,
   onAddCol,
+  onLockToggle,
 }: SheetToolbarProps) {
   const { t } = useNamespace("scoresheet");
   return (
@@ -87,6 +89,13 @@ export function SheetToolbar({
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
           <UserPlus size={14} />{t("toolbar.importStudents")}
+        </Button>
+        <Button
+          variant={isLocked ? "warning" : "secondary"}
+          onClick={onLockToggle}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
+        >
+          <LockIcon size={14} />{isLocked ? t("unlock") : t("lock")}
         </Button>
         <button
           onClick={onAddRow}

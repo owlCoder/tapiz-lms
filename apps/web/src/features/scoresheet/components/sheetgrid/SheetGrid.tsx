@@ -36,6 +36,7 @@ interface Props {
   onImportStudents: () => void;
   onAddRow: () => void;
   onAddCol: () => void;
+  onLockToggle: () => void;
   rows: SheetFull["rows"];
   searchQuery: string;
   onSearchChange: (v: string) => void;
@@ -68,6 +69,7 @@ export function SheetGrid({  sheet,
   onImportStudents,
   onAddRow,
   onAddCol,
+  onLockToggle,
 }: Props) {
   "use no memo";
   const { t } = useTranslation("scoresheet");
@@ -140,6 +142,7 @@ export function SheetGrid({  sheet,
         onImportStudents={onImportStudents}
         onAddRow={onAddRow}
         onAddCol={onAddCol}
+        onLockToggle={onLockToggle}
       />
 
       <div className="card p-0 overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>

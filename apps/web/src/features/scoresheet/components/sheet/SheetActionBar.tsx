@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Repeat, History, Pdf, Table, LockIcon } from "../../../../shared/components/icons";
+import { Repeat, History, Pdf, Table } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Tooltip } from "../../../../shared/components/ui/Tooltip";
 
@@ -8,13 +8,11 @@ interface SheetActionBarProps {
   onPdfExport: () => void;
   onTransfer: () => void;
   onHistory: () => void;
-  onLockToggle: () => void;
   exportingExcel: boolean;
   exportingPdf: boolean;
-  isLocked: boolean;
 }
 
-export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHistory, onLockToggle, exportingExcel, exportingPdf, isLocked }: SheetActionBarProps) {
+export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHistory, exportingExcel, exportingPdf }: SheetActionBarProps) {
   const { t } = useNamespace('scoresheet');
   return (
     <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-row sm:flex-wrap sm:gap-2 sm:w-auto">
@@ -34,14 +32,6 @@ export function SheetActionBar({ onExcelExport, onPdfExport, onTransfer, onHisto
           {t("changeLog")}
         </Button>
       </Tooltip>
-      <Button
-        variant={isLocked ? "warning" : "secondary"}
-        onClick={onLockToggle}
-        icon={<LockIcon size={14} />}
-        className="w-full sm:w-auto"
-      >
-        {isLocked ? t("unlock") : t("lock")}
-      </Button>
     </div>
   );
 }

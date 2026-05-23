@@ -85,7 +85,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
         setAttachments(prev => [...prev, res.data]);
         qc.invalidateQueries({ queryKey: invalidateKey });
       } catch {
-        setError("Greška pri upload-u fajla");
+        setError(t("materials.uploadError"));
       } finally {
         setUploadingFile(false);
       }
@@ -102,7 +102,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       await materialService.deleteAttachment(material.id, attachmentId);
       setAttachments(prev => prev.filter(a => a.id !== attachmentId));
     } catch {
-      setError("Greška pri brisanju fajla");
+      setError(t("materials.deleteFileError"));
     } finally {
       setDeletingId(null);
     }
@@ -113,7 +113,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       const res = await materialService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      setError("Greška pri preuzimanju fajla");
+      setError(t("materials.downloadError"));
     }
   };
 
@@ -133,10 +133,10 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
           </div>
           <div>
             <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
-              {isEdit ? "Izmena materijala" : "Novi materijal"}
+              {isEdit ? t("materials.formTitleEdit") : t("materials.formTitleNew")}
             </p>
             <p className="text-[10px] uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
-              {isEdit ? "IZMENA" : "KREIRANJE"}
+              {isEdit ? t("materials.saveChanges") : t("materials.createMaterial")}
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       {/* Title */}
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-          Naslov *
+          {t("materials.labelTitle")} *
         </label>
         <input
           type="text"
@@ -167,7 +167,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       {/* Description */}
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-          Opis
+          {t("materials.labelDesc")}
         </label>
         <textarea
           value={description}
@@ -189,7 +189,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       {/* Folder */}
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-          Folder
+          {t("materials.labelFolder")}
         </label>
         <input
           type="text"
@@ -218,7 +218,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
-            Priloženi fajlovi
+            {t("materials.labelFiles")}
           </label>
           <Button
             variant="muted-primary"
@@ -241,7 +241,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
               deletingId={deletingId}
             />
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("materials.noFiles")}</p>
           )
         ) : (
           pendingFiles.length > 0 ? (
@@ -271,7 +271,7 @@ export function MaterialForm({ subjectId, material, onDone, onCancel, invalidate
               ))}
             </div>
           ) : (
-            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>Nema priloženih fajlova.</p>
+            <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("materials.noFiles")}</p>
           )
         )}
       </div>

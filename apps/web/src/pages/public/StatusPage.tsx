@@ -211,7 +211,7 @@ export default function StatusPage() {
         {/* ── Uptime graph ── */}
         {!loading && !error && (
           <div className="mb-10 sm:mb-12">
-            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>Uptime — poslednjih 30 dana</h2>
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>{t("status.uptimeTitle")}</h2>
             <UptimeGraph />
           </div>
         )}

@@ -46,12 +46,12 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
   return (
     <div className="group flex items-start gap-3 px-4 py-3 border-b border-border last:border-b-0 bg-ink-200 hover:bg-ink-300 transition-colors">
       <button
-        onClick={() => onToggle(todo.id, !todo.isDone)}
+        onClick={() => onToggle(todo.id, !todo.is_done)}
         className="mt-0.5 shrink-0 w-4 h-4 rounded border border-border bg-ink-100 flex items-center justify-center transition-colors hover:border-primary-300"
-        style={todo.isDone ? { background: "var(--color-primary-300)", borderColor: "var(--color-primary-300)" } : undefined}
-        aria-label={todo.isDone ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
+        style={todo.is_done ? { background: "var(--color-primary-300)", borderColor: "var(--color-primary-300)" } : undefined}
+        aria-label={todo.is_done ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
       >
-        {todo.isDone && <Check size={10} className="text-white" />}
+        {todo.is_done && <Check size={10} className="text-white" />}
       </button>
 
       <div className="flex-1 min-w-0">
@@ -83,7 +83,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
         ) : (
           <p
             className="text-sm text-txt-1 whitespace-pre-wrap wrap-break-word leading-relaxed cursor-pointer"
-            style={todo.isDone ? { opacity: 0.45, textDecoration: "line-through" } : undefined}
+            style={todo.is_done ? { opacity: 0.45, textDecoration: "line-through" } : undefined}
             onDoubleClick={() => setEditing(true)}
           >
             {todo.content}

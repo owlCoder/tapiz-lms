@@ -45,7 +45,7 @@ export default function TodosPage() {
     }
   };
 
-  const doneCount = todos.filter((t) => t.isDone).length;
+  const doneCount = todos.filter((t) => t.is_done).length;
 
   return (
     <Layout>

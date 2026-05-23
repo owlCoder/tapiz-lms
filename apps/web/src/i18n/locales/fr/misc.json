@@ -43,7 +43,9 @@
       "identified": "Identifié",
       "monitoring": "Surveillance en cours",
       "resolved": "Résolu"
-    }
+    },
+    "uptimeTitle": "Uptime — 30 derniers jours",
+    "uptimeNoData": "Aucune donnée"
   },
   "attendance": {
     "status": {

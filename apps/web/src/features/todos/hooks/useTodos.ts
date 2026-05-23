@@ -28,11 +28,11 @@ export function useTodoMutations() {
     optimisticUpdate((prev) => [...prev, res.data]);
   };
 
-  const toggle = async (id: number, isDone: boolean) => {
+  const toggle = async (id: number, is_done: boolean) => {
     optimisticUpdate((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, isDone } : t)),
+      prev.map((t) => (t.id === id ? { ...t, is_done } : t)),
     );
-    await todoService.update(id, { isDone });
+    await todoService.update(id, { is_done: is_done });
     await invalidate();
   };
 

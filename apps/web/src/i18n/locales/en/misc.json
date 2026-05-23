@@ -43,7 +43,9 @@
       "identified": "Identified",
       "monitoring": "Monitoring",
       "resolved": "Resolved"
-    }
+    },
+    "uptimeTitle": "Uptime — last 30 days",
+    "uptimeNoData": "No data"
   },
   "attendance": {
     "status": {

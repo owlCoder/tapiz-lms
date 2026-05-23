@@ -1,7 +1,7 @@
 export interface TodoSummaryDto {
   id: number;
   content: string;
-  isDone: boolean;
+  is_done: boolean;
   position: number;
   createdAt: string;
 }
@@ -12,6 +12,6 @@ export interface CreateTodoDto {
 
 export interface UpdateTodoDto {
   content?: string;
-  isDone?: boolean;
+  is_done?: boolean;
   position?: number;
 }

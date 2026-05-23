@@ -102,10 +102,8 @@ export default function ScoreSheetsPage() {
                   onPdfExport={actions.handlePdfExport}
                   onTransfer={() => actions.setShowTransfer(true)}
                   onHistory={() => actions.setShowHistory(true)}
-                  onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
                   exportingExcel={actions.exportingExcel}
                   exportingPdf={actions.exportingPdf}
-                  isLocked={sheet.isLocked}
                 />
               )}
               <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-90" />
@@ -156,6 +154,7 @@ export default function ScoreSheetsPage() {
                 savingCell={savingCell}
                 isLocked={sheet.isLocked}
                 subjectId={subjectId!}
+                onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
                 layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
                 columnActions={{
                   onRenameCol: actions.handleRenameCol,

@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
@@ -16,7 +16,7 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
 
 export default function KnowledgePage() {
-  const { t } = useTranslation("knowledge");
+  const { t } = useNamespace("knowledge");
   const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
     { id: "banks",    label: t("tabs.banks"),    icon: <Icon.Book size={14} /> },
     { id: "quizzes",  label: t("tabs.quizzes"),  icon: <Icon.CheckSquare size={14} /> },

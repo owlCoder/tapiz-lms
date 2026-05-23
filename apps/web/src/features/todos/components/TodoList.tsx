@@ -11,8 +11,8 @@ interface Props {
 
 export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
   const { t } = useTranslation("misc");
-  const pending = todos.filter((t) => !t.isDone);
-  const done = todos.filter((t) => t.isDone);
+  const pending = todos.filter((t) => !t.is_done);
+  const done = todos.filter((t) => t.is_done);
 
   if (todos.length === 0) {
     return (

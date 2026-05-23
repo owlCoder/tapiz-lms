@@ -43,7 +43,9 @@
       "identified": "Identifikovan",
       "monitoring": "Praćenje",
       "resolved": "Rešeno"
-    }
+    },
+    "uptimeTitle": "Uptime — poslednjih 30 dana",
+    "uptimeNoData": "Nema podataka"
   },
   "attendance": {
     "status": {

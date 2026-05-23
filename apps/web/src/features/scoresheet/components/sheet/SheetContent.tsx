@@ -47,9 +47,10 @@ export interface SheetContentProps {
   columnActions: SheetColumnActions;
   rowActions: SheetRowActions;
   dragHandlers: SheetDragHandlers;
+  onLockToggle: () => void;
 }
 
-export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subjectId, layout, columnActions, rowActions, dragHandlers }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subjectId, layout, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -104,6 +105,7 @@ export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subject
           searchQuery={searchQuery} onSearchChange={setSearchQuery}
           sortConfig={sortConfig} onSort={setSortConfig}
           isLocked={isLocked}
+          onLockToggle={onLockToggle}
         />
       )}
 

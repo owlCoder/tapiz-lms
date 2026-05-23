@@ -43,7 +43,9 @@
       "identified": "Azonosítva",
       "monitoring": "Figyelés alatt",
       "resolved": "Megoldva"
-    }
+    },
+    "uptimeTitle": "Uptime — az utóbbi 30 nap",
+    "uptimeNoData": "Nincs adat"
   },
   "attendance": {
     "status": {
