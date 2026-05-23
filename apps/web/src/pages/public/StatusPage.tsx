@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
+import { UptimeGraph } from "../../features/dashboard/components/uptime/UptimeGraph";
 
 /* ─── Types ──────────────────────────────────────────────── */
 type ServiceStatus    = "operational" | "degraded" | "outage";
@@ -206,6 +207,14 @@ export default function StatusPage() {
             }
           </div>
         </div>
+
+        {/* ── Uptime graph ── */}
+        {!loading && !error && (
+          <div className="mb-10 sm:mb-12">
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>Uptime — poslednjih 30 dana</h2>
+            <UptimeGraph />
+          </div>
+        )}
 
         {/* ── Active incidents ── */}
         {!loading && !error && activeIncidents.length > 0 && (

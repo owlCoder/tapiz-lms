@@ -40,3 +40,10 @@ export interface QuestionDrawDto {
   type: "single" | "multiple" | "truefalse";
   points: number;
 }
+
+export interface QuestionTagDto {
+  id: number;
+  bank_id: number;
+  name: string;
+  color: string;
+}

@@ -6,6 +6,8 @@ import { bankService } from "../../services/knowledgeService";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { BankTagsPanel } from "./BankTagsPanel";
+import { QuestionTagSelector } from "./QuestionTagSelector";
 import * as Icon from "../../../../shared/components/icons";
 import type { QuestionDetailDto } from "../../models/QuestionBank";
 
@@ -17,12 +19,6 @@ interface Props {
 }
 
 type QuestionType = "single" | "multiple" | "truefalse";
-
-const TYPE_LABELS: Record<QuestionType, string> = {
-  single: "Jedan tačan odgovor",
-  multiple: "Više tačnih odgovora",
-  truefalse: "Tačno/Netačno",
-};
 
 function emptyForm() {
   return {
@@ -49,6 +45,11 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
   const { data: bank, isLoading } = useQuery({
     queryKey: qk.questionBank(bankId),
     queryFn: () => bankService.get(bankId).then(r => r.data),
+  });
+
+  const { data: bankTags = [] } = useQuery({
+    queryKey: qk.bankTags(bankId),
+    queryFn: () => bankService.listTags(bankId).then(r => r.data),
   });
 
   const addMutation = useMutation({
@@ -179,7 +180,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-mono mb-1" style={{ color: "var(--color-txt-4)" }}>
-                    #{i + 1} · {TYPE_LABELS[q.type]} · {q.points} {q.points === 1 ? "bod" : "boda"}
+                    #{i + 1} · {t(`banks.typeLabels.${q.type}`)} · {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
                   </p>
                   <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
                 </div>
@@ -216,10 +217,18 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                   Objašnjenje: {q.explanation}
                 </p>
               )}
+              <QuestionTagSelector
+                questionId={q.id}
+                bankId={bankId}
+                bankTags={bankTags}
+                questionTags={[]}
+              />
             </div>
           ))}
         </div>
       )}
+
+      <BankTagsPanel bankId={bankId} />
 
       {confirmDeleteQ && (
         <ConfirmDialog
@@ -302,7 +311,7 @@ function QuestionInlineForm({
                 color: form.type === qtype ? "var(--color-primary-300)" : "var(--color-txt-3)",
               }}
             >
-              {TYPE_LABELS[qtype]}
+              {t(`banks.typeLabels.${qtype}`)}
             </button>
           ))}
         </div>
@@ -351,7 +360,7 @@ function QuestionInlineForm({
                   color: form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-txt-3)",
                 }}
               >
-                {v === "true" ? "Tačno" : "Netačno"}
+                {v === "true" ? t("banks.tfTrue") : t("banks.tfFalse")}
               </button>
             ))}
           </div>

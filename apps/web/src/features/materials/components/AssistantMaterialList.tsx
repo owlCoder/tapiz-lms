@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { MaterialForm } from "./MaterialForm";
 import { MaterialAttachmentList } from "./MaterialAttachmentList";
+import { MaterialPublicLinkDialog } from "./MaterialPublicLinkDialog";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../shared/components/icons";
@@ -45,8 +46,9 @@ function MaterialRow({
   folderSuggestions, onStartEdit, onCancelEdit, onDelete, onMoveUp, onMoveDown,
 }: MaterialRowProps) {
   const { t } = useTranslation("subjects");
-  const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
-  const [loadingEdit, setLoadingEdit]   = useState(false);
+  const [editMaterial, setEditMaterial]       = useState<MaterialDetailDto | null>(null);
+  const [loadingEdit, setLoadingEdit]         = useState(false);
+  const [showPublicLink, setShowPublicLink]   = useState(false);
   const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
@@ -154,8 +156,13 @@ function MaterialRow({
           >
             {t("materials.edit")}
           </Button>
+          <Button variant="secondary" size="xs" onClick={() => setShowPublicLink(true)}>{t("materials.publicLink.button")}</Button>
           <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>{t("materials.delete")}</Button>
         </div>
+
+        {showPublicLink && (
+          <MaterialPublicLinkDialog materialId={material.id} onClose={() => setShowPublicLink(false)} />
+        )}
       </div>
 
       {isEditing && editMaterial && (

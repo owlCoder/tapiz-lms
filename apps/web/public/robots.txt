@@ -13,4 +13,4 @@ Disallow: /faculty-manager
 Disallow: /forms/
 Disallow: /reset-password
 
-Sitemap: https://tapizlabs.com/sitemap.xml
+Sitemap: https://tapiz.site/sitemap.xml

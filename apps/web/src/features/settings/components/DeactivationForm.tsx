@@ -36,7 +36,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       else await authService.deactivateStudentAccount(data.password);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      window.location.href = "/login";
+      window.location.assign("/login");
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
       setServerError(ax.response?.data?.message ?? t("deactivation.errors.deactivateError"));

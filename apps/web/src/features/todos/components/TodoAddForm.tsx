@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus } from "../../../shared/components/icons";
 
 interface Props {
@@ -6,6 +7,7 @@ interface Props {
 }
 
 export function TodoAddForm({ onCreate }: Props) {
+  const { t } = useTranslation("misc");
   const [value, setValue] = useState("");
 
   const submit = () => {
@@ -25,7 +27,7 @@ export function TodoAddForm({ onCreate }: Props) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Novi zadatak... (Enter za dodavanje)"
+        placeholder={t("todos.placeholder")}
         rows={2}
         className="flex-1 resize-none rounded border border-border bg-ink-200 px-3 py-2 text-sm text-txt-1 placeholder:text-txt-4 focus:outline-none focus:ring-2 focus:ring-primary-300/40 focus:border-primary-300 transition-colors"
       />
@@ -34,7 +36,7 @@ export function TodoAddForm({ onCreate }: Props) {
         disabled={!value.trim()}
         className="flex items-center gap-1.5 px-3 py-2 rounded bg-primary-300 text-white text-sm font-medium hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity shrink-0"
       >
-        <Plus size={14} /> Dodaj
+        <Plus size={14} /> {t("todos.add")}
       </button>
     </div>
   );

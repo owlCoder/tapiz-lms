@@ -168,7 +168,26 @@
     "addFile": "Ajouter un fichier",
     "uploading": "Envoi en cours...",
     "saveChanges": "Enregistrer les modifications",
-    "createMaterial": "Créer le matériel"
+    "createMaterial": "Créer le matériel",
+    "publicLink": {
+      "button": "Lien public",
+      "title": "Lien public vers le matériel",
+      "loading": "Chargement...",
+      "copy": "Copier",
+      "statusExpired": "Expiré",
+      "statusActive": "Actif jusqu'au {{date}}",
+      "statusUnlimited": "Sans expiration",
+      "expiryLabel": "Date d'expiration (optionnel)",
+      "generate": "Générer le lien",
+      "regenerate": "Régénérer",
+      "revoke": "Révoquer",
+      "saving": "...",
+      "toastCreated": "Lien public créé",
+      "toastCreateError": "Échec de la création du lien",
+      "toastRevoked": "Lien révoqué",
+      "toastRevokeError": "Échec de la révocation du lien",
+      "toastCopied": "Lien copié"
+    }
   },
   "posts": {
     "downloadError": "Erreur lors du téléchargement du fichier",

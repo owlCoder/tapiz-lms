@@ -1,4 +1,13 @@
 {
+  "v26_5_23_public_material_link": "Public material link — share a material folder with students without login, with optional expiry",
+  "v26_5_23_form_response_stats": "Form response statistics — pie charts for choice questions, word cloud for text answers",
+  "v26_5_23_sheet_lock": "Score sheet locking — prevent edits while a sheet is locked",
+  "v26_5_23_assistant_todos": "Assistant to-do list — personal tasks with checkbox and inline editing",
+  "v26_5_23_student_progress": "Student progress over time — line chart of total points across academic years",
+  "v26_5_23_quiz_question_stats": "Per-question quiz statistics — correct answer rate and difficulty badge (easy/medium/hard)",
+  "v26_5_23_question_tags": "Question bank tags — label topics/difficulty and use balanced selection when creating a quiz",
+  "v26_5_23_faculty_logo": "Faculty logo — upload an image displayed in the sidebar instead of the faculty name",
+  "v26_5_23_uptime_graph": "Uptime graph on status page — 30 days per service, color-coded by availability",
   "v26_5_22_qr_login": "QR login — scan a QR code for quick passwordless authentication",
   "v26_5_22_qr_icons_tabs": "QR login — tab icons, translations for 5 languages, dark mode fix",
   "v26_5_22_navbar_icons": "Navigation icons loaded from shared library instead of local SVG functions",

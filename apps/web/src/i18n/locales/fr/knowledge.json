@@ -45,7 +45,24 @@
     "questionPlaceholder": "Entrez le texte de la question...",
     "explanationPlaceholder": "Explication facultative...",
     "addOption": "Ajouter une option",
-    "saveQuestion": "Enregistrer"
+    "saveQuestion": "Enregistrer",
+    "typeLabels": {
+      "single": "Une seule bonne réponse",
+      "multiple": "Plusieurs bonnes réponses",
+      "truefalse": "Vrai/Faux"
+    },
+    "pointSingular": "pt",
+    "pointPlural": "pts",
+    "tfTrue": "Vrai",
+    "tfFalse": "Faux",
+    "tags": {
+      "panelTitle": "Étiquettes de la banque",
+      "empty": "Aucune étiquette",
+      "deleteTitle": "Supprimer l'étiquette",
+      "namePlaceholder": "Nom de l'étiquette",
+      "add": "Ajouter",
+      "addTagTitle": "Ajouter une étiquette"
+    }
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
@@ -113,7 +130,10 @@
     "colIndex": "Indice",
     "colPoints": "Points",
     "colSubmitted": "Soumis",
-    "colReview": "Révision des réponses"
+    "colReview": "Révision des réponses",
+    "byTags": "Par étiquettes",
+    "tagDistribTitle": "Sélection équilibrée par étiquettes",
+    "tagDistribApply": "Appliquer la distribution"
   },
   "practical": {
     "allActivities": "All activities",

@@ -97,6 +97,7 @@ export default function QrLoginPanel() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
     return stopPolling;
     // eslint-disable-next-line react-hooks/exhaustive-deps

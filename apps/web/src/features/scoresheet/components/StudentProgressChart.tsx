@@ -85,7 +85,6 @@ export function StudentProgressChart({ entries }: Props) {
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries]);
 
   return <canvas ref={canvasRef} style={{ width: "100%", height: "100%" }} />;

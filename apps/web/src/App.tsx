@@ -53,7 +53,8 @@ const SubjectComparisonPage   = lazyWithNs(() => import("./pages/assistant/anali
 const FormsPage               = lazyWithNs(() => import("./pages/assistant/forme/FormsPage"), ['forms']);
 const TodosPage               = lazyWithNs(() => import("./pages/assistant/TodosPage"), ['common']);
 
-const PublicFormPage   = lazyWithNs(() => import("./pages/public/PublicFormPage"), ['forms']);
+const PublicFormPage      = lazyWithNs(() => import("./pages/public/PublicFormPage"), ['forms']);
+const PublicMaterialPage  = lazyWithNs(() => import("./pages/public/PublicMaterialPage"), ['common']);
 const LandingPage      = lazyWithNs(() => import("./pages/public/LandingPage"), ['landing']);
 const StatusPage       = lazyWithNs(() => import("./pages/public/StatusPage"), ['misc']);
 const ChangelogPage    = lazyWithNs(() => import("./pages/public/ChangelogPage"), ['misc']);
@@ -136,6 +137,7 @@ export default function App() {
           <Route path="/reset-password"  element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
           <Route path="/qr-confirm"      element={<QrConfirmPage />} />
           <Route path="/forms/:token" element={<PublicFormPage />} />
+          <Route path="/public/materials/:token" element={<PublicMaterialPage />} />
           <Route path="/status"    element={<StatusPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
 

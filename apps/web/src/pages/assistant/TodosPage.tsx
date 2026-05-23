@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { CheckSquare } from "../../shared/components/icons";
@@ -7,6 +8,7 @@ import { TodoAddForm } from "../../features/todos/components/TodoAddForm";
 import { useToast } from "../../shared/hooks/useToast";
 
 export default function TodosPage() {
+  const { t } = useTranslation("misc");
   const { data: todos = [], isLoading } = useTodos();
   const { create, toggle, updateContent, remove } = useTodoMutations();
   const { showToast } = useToast();
@@ -15,7 +17,7 @@ export default function TodosPage() {
     try {
       await create(content);
     } catch {
-      showToast("Greška pri dodavanju zadatka.", false);
+      showToast(t("todos.errorCreate"), false);
     }
   };
 
@@ -23,7 +25,7 @@ export default function TodosPage() {
     try {
       await toggle(id, isDone);
     } catch {
-      showToast("Greška pri ažuriranju zadatka.", false);
+      showToast(t("todos.errorUpdate"), false);
     }
   };
 
@@ -31,7 +33,7 @@ export default function TodosPage() {
     try {
       await updateContent(id, content);
     } catch {
-      showToast("Greška pri izmeni zadatka.", false);
+      showToast(t("todos.errorEdit"), false);
     }
   };
 
@@ -39,7 +41,7 @@ export default function TodosPage() {
     try {
       await remove(id);
     } catch {
-      showToast("Greška pri brisanju zadatka.", false);
+      showToast(t("todos.errorDelete"), false);
     }
   };
 
@@ -50,11 +52,11 @@ export default function TodosPage() {
       <div className="space-y-5 max-w-2xl">
         <PageHeader
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
-          title="Moje obaveze"
+          title={t("todos.title")}
           subtitle={
             todos.length > 0
-              ? `${doneCount} / ${todos.length} završeno`
-              : "Lična lista zadataka"
+              ? t("todos.subtitleProgress", { done: doneCount, total: todos.length })
+              : t("todos.subtitle")
           }
         />
 

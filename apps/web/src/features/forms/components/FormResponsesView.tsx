@@ -15,6 +15,7 @@ import { FormResponsesHeaderActions } from "./responses/FormResponsesHeaderActio
 import { ResponsesLoadingSkeleton } from "./responses/LoadingSkeleton";
 import { ResponsesStats } from "./responses/ResponsesStats";
 import { ResponsesTable } from "./responses/ResponsesTable";
+import { FormResponseStatsView } from "./responses/FormResponseStatsView";
 
 interface Props {
   form: Form;
@@ -28,6 +29,7 @@ export function FormResponsesView({ form, onBack }: Props) {
   const [data, setData] = useState<FormResponsesData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [activeTab, setActiveTab] = useState<"tabela" | "statistika">("tabela");
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
   const [exportingExcel, setExportingExcel] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
@@ -131,25 +133,48 @@ export function FormResponsesView({ form, onBack }: Props) {
           }
         />
 
-        {loading && <ResponsesLoadingSkeleton />}
-        {error && <ErrorState />}
+        <div className="flex gap-1 border-b" style={{ borderColor: "var(--color-border)" }}>
+          {(["tabela", "statistika"] as const).map(tab => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className="px-4 py-2 text-sm font-medium capitalize"
+              style={{
+                color: activeTab === tab ? "var(--color-primary, #6366f1)" : "var(--color-txt-3)",
+                borderBottom: activeTab === tab ? "2px solid var(--color-primary, #6366f1)" : "2px solid transparent",
+              }}
+            >
+              {tab === "tabela" ? "Tabela" : "Statistika"}
+            </button>
+          ))}
+        </div>
 
-        {!loading && !error && data && (
+        {activeTab === "tabela" && (
           <>
-            {responses.length === 0 ? (
-              <EmptyResponses onCopyLink={copyLink} />
-            ) : (
+            {loading && <ResponsesLoadingSkeleton />}
+            {error && <ErrorState />}
+            {!loading && !error && data && (
               <>
-                <ResponsesTable
-                  responses={responses}
-                  questions={questions}
-                  onViewDetails={(idx) => setDetailIdx(idx)}
-                  onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
-                />
-                <ResponsesStats responses={responses} questionsCount={questions.length} />
+                {responses.length === 0 ? (
+                  <EmptyResponses onCopyLink={copyLink} />
+                ) : (
+                  <>
+                    <ResponsesTable
+                      responses={responses}
+                      questions={questions}
+                      onViewDetails={(idx) => setDetailIdx(idx)}
+                      onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
+                    />
+                    <ResponsesStats responses={responses} questionsCount={questions.length} />
+                  </>
+                )}
               </>
             )}
           </>
+        )}
+
+        {activeTab === "statistika" && (
+          <FormResponseStatsView formId={form.id} />
         )}
       </div>
     </>

@@ -132,5 +132,25 @@
       "title": "Foglalkozások összehasonlítása",
       "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között"
     }
+  },
+  "todos": {
+    "title": "Teendőim",
+    "subtitle": "Személyes feladatlista",
+    "subtitleProgress": "{{done}} / {{total}} kész",
+    "placeholder": "Új feladat... (Enter a hozzáadáshoz)",
+    "add": "Hozzáad",
+    "empty": "Még nincs feladat. Add hozzá az elsőt!",
+    "pending": "Függőben ({{count}})",
+    "done": "Kész ({{count}})",
+    "ariaToggleOn": "Jelöld befejezetlenként",
+    "ariaToggleOff": "Jelöld befejezettként",
+    "ariaEdit": "Szerkesztés",
+    "ariaDelete": "Törlés",
+    "errorCreate": "Nem sikerült hozzáadni a feladatot.",
+    "errorUpdate": "Nem sikerült frissíteni a feladatot.",
+    "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
+    "errorDelete": "Nem sikerült törölni a feladatot.",
+    "save": "Mentés",
+    "cancel": "Mégse"
   }
 }

@@ -1,4 +1,13 @@
 {
+  "v26_5_23_public_material_link": "Javni link za materijale — delite folder sa studentima bez logovanja, sa opcionalnim isticanjem",
+  "v26_5_23_form_response_stats": "Vizuelni pregled odgovora forme — pie grafovi za pitanja sa izborom, word cloud za tekstualne odgovore",
+  "v26_5_23_sheet_lock": "Zaključavanje bodovne tabele — sprečava izmene dok je tabela zaključana",
+  "v26_5_23_assistant_todos": "TODO lista za asistenta — lični zadaci sa checkboxom i inline editovanjem",
+  "v26_5_23_student_progress": "Napredak studenta kroz vreme — linijski grafikon ukupnih bodova po akademskim godinama",
+  "v26_5_23_quiz_question_stats": "Statistika po pitanju u kvizu — procenat tačnih odgovora i oznaka težine (lako/srednje/teško)",
+  "v26_5_23_question_tags": "Tagovi za pitanja u banci — označavanje tema/težine i balansirani izbor pri kreiranju kviza",
+  "v26_5_23_faculty_logo": "Logo fakulteta — upload slike koji se prikazuje u bočnoj traci umesto naziva",
+  "v26_5_23_uptime_graph": "Graf uptime-a na status stranici — 30 dana po servisu u boji prema dostupnosti",
   "v26_5_22_qr_login": "QR prijava — skeniranje QR koda za brzu autentikaciju bez lozinke",
   "v26_5_22_qr_icons_tabs": "QR prijava — ikonice na tabovima, prevodi za 5 jezika, dark mode ispravka",
   "v26_5_22_navbar_icons": "Navigacione ikone učitavaju se iz deljene biblioteke umesto lokalnih SVG funkcija",

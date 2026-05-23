@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
+  const { t } = useTranslation("misc");
   const pending = todos.filter((t) => !t.isDone);
   const done = todos.filter((t) => t.isDone);
 
@@ -18,7 +20,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
         <div className="w-10 h-10 rounded-full bg-ink-300 flex items-center justify-center mb-3">
           <span className="text-xl">✓</span>
         </div>
-        <p className="text-sm text-txt-3">Nema zadataka. Dodaj prvi!</p>
+        <p className="text-sm text-txt-3">{t("todos.empty")}</p>
       </div>
     );
   }
@@ -28,7 +30,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
       {pending.length > 0 && (
         <div>
           <div className="px-1 mb-1 text-[11px] font-semibold uppercase tracking-widest text-txt-4">
-            Na čekanju ({pending.length})
+            {t("todos.pending", { count: pending.length })}
           </div>
           <div className="border border-border overflow-hidden">
             {pending.map((todo) => (
@@ -47,7 +49,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
       {done.length > 0 && (
         <div>
           <div className="px-1 mb-1 text-[11px] font-semibold uppercase tracking-widest text-txt-4">
-            Završeno ({done.length})
+            {t("todos.done", { count: done.length })}
           </div>
           <div className="border border-border overflow-hidden">
             {done.map((todo) => (

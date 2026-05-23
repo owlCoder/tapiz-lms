@@ -1,4 +1,13 @@
 {
+  "v26_5_23_public_material_link": "Lien public pour les supports — partagez un dossier avec les étudiants sans connexion, avec expiration optionnelle",
+  "v26_5_23_form_response_stats": "Statistiques visuelles des réponses — graphiques circulaires pour les questions à choix, nuage de mots pour les réponses texte",
+  "v26_5_23_sheet_lock": "Verrouillage de la feuille de notes — empêche les modifications pendant que la feuille est verrouillée",
+  "v26_5_23_assistant_todos": "Liste de tâches de l'assistant — tâches personnelles avec case à cocher et modification en ligne",
+  "v26_5_23_student_progress": "Progression de l'étudiant dans le temps — graphique linéaire des points totaux par année académique",
+  "v26_5_23_quiz_question_stats": "Statistiques par question de quiz — taux de bonnes réponses et badge de difficulté (facile/moyen/difficile)",
+  "v26_5_23_question_tags": "Étiquettes pour les questions de la banque — marquage des thèmes/difficultés et sélection équilibrée lors de la création d'un quiz",
+  "v26_5_23_faculty_logo": "Logo de la faculté — téléchargez une image affichée dans la barre latérale à la place du nom",
+  "v26_5_23_uptime_graph": "Graphique de disponibilité sur la page de statut — 30 jours par service, codé par couleur selon la disponibilité",
   "v26_5_22_qr_login": "Connexion QR — scannez un code QR pour une authentification rapide sans mot de passe",
   "v26_5_22_qr_icons_tabs": "Connexion QR — icônes sur les onglets, traductions pour 5 langues, correction du mode sombre",
   "v26_5_22_navbar_icons": "Icônes de navigation chargées depuis la bibliothèque partagée au lieu de fonctions SVG locales",

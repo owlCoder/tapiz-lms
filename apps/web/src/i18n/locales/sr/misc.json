@@ -154,5 +154,25 @@
     "estimatedTime": "Procenjeno preostalo vreme",
     "min": "min",
     "sec": "sek"
+  },
+  "todos": {
+    "title": "Moje obaveze",
+    "subtitle": "Lična lista zadataka",
+    "subtitleProgress": "{{done}} / {{total}} završeno",
+    "placeholder": "Novi zadatak... (Enter za dodavanje)",
+    "add": "Dodaj",
+    "empty": "Nema zadataka. Dodaj prvi!",
+    "pending": "Na čekanju ({{count}})",
+    "done": "Završeno ({{count}})",
+    "ariaToggleOn": "Označi kao neriješeno",
+    "ariaToggleOff": "Označi kao riješeno",
+    "ariaEdit": "Izmeni",
+    "ariaDelete": "Obriši",
+    "errorCreate": "Greška pri dodavanju zadatka.",
+    "errorUpdate": "Greška pri ažuriranju zadatka.",
+    "errorEdit": "Greška pri izmeni zadatka.",
+    "errorDelete": "Greška pri brisanju zadatka.",
+    "save": "Sačuvaj",
+    "cancel": "Odustani"
   }
 }

@@ -10,13 +10,11 @@ export default function QrConfirmPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const token = params.get("token") ?? "";
-  const [status, setStatus] = useState<"confirming" | "success" | "error">("confirming");
-  const [message, setMessage] = useState("");
-
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  const [status, setStatus] = useState<"confirming" | "success" | "error">(() => token ? "confirming" : "error");
+  const [message, setMessage] = useState(() => token ? "" : t("login.qr.confirmError"));
 
   useEffect(() => {
-    if (!token) { setStatus("error"); setMessage(t("login.qr.confirmError")); return; }
+    if (!token) return;
     authService.qrConfirm(token)
       .then(() => { setStatus("success"); setMessage(t("login.qr.confirmSuccess")); })
       .catch((err) => {
@@ -28,6 +26,8 @@ export default function QrConfirmPage() {
       });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
+
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-ink-100)" }}>

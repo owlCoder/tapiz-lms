@@ -45,7 +45,24 @@
     "questionPlaceholder": "Унесите текст питања...",
     "explanationPlaceholder": "Опционо објашњење...",
     "addOption": "Додај опцију",
-    "saveQuestion": "Сачувај"
+    "saveQuestion": "Сачувај",
+    "typeLabels": {
+      "single": "Један тачан одговор",
+      "multiple": "Више тачних одговора",
+      "truefalse": "Тачно/Нетачно"
+    },
+    "pointSingular": "бод",
+    "pointPlural": "бода",
+    "tfTrue": "Тачно",
+    "tfFalse": "Нетачно",
+    "tags": {
+      "panelTitle": "Тагови банке",
+      "empty": "Нема тагова",
+      "deleteTitle": "Обриши таг",
+      "namePlaceholder": "Назив тага",
+      "add": "Додај",
+      "addTagTitle": "Додај таг"
+    }
   },
   "quiz": {
     "noAttempts": "Нисте решавали овај квиз.",
@@ -113,7 +130,10 @@
     "colIndex": "Индекс",
     "colPoints": "Поени",
     "colSubmitted": "Предата",
-    "colReview": "Преглед одговора"
+    "colReview": "Преглед одговора",
+    "byTags": "По таговима",
+    "tagDistribTitle": "Балансирани избор по таговима",
+    "tagDistribApply": "Примени дистрибуцију"
   },
   "practical": {
     "allActivities": "Све активности",

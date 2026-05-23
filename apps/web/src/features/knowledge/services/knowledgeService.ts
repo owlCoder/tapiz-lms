@@ -1,5 +1,5 @@
 ﻿import apiClient from "../../../services/apiClient";
-import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto } from "../models/QuestionBank";
+import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
 } from "../models/Quiz";
@@ -46,6 +46,21 @@ export const bankService = {
 
   drawRandom: (bankId: number, count: number) =>
     apiClient.get<QuestionDrawDto[]>(`/knowledge/banks/${bankId}/random?count=${count}`),
+
+  listTags: (bankId: number) =>
+    apiClient.get<QuestionTagDto[]>(`/knowledge/banks/${bankId}/tags`),
+
+  createTag: (bankId: number, name: string, color?: string) =>
+    apiClient.post<QuestionTagDto>(`/knowledge/banks/${bankId}/tags`, { name, color }),
+
+  deleteTag: (tagId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/tags/${tagId}`),
+
+  setQuestionTags: (questionId: number, tagIds: number[]) =>
+    apiClient.put<{ message: string }>(`/knowledge/questions/${questionId}/tags`, { tagIds }),
+
+  drawByDistribution: (bankId: number, distribution: { tagId: number; count: number }[]) =>
+    apiClient.post<QuestionDrawDto[]>(`/knowledge/banks/${bankId}/draw-by-distribution`, { distribution }),
 };
 
 // ── Quizzes ────────────────────────────────────────────────────────────────────

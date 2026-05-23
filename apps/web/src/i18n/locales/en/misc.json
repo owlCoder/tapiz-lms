@@ -154,5 +154,25 @@
     "estimatedTime": "Estimated remaining time",
     "min": "min",
     "sec": "sec"
+  },
+  "todos": {
+    "title": "My to-dos",
+    "subtitle": "Personal task list",
+    "subtitleProgress": "{{done}} / {{total}} completed",
+    "placeholder": "New task... (Enter to add)",
+    "add": "Add",
+    "empty": "No tasks yet. Add the first one!",
+    "pending": "Pending ({{count}})",
+    "done": "Done ({{count}})",
+    "ariaToggleOn": "Mark as incomplete",
+    "ariaToggleOff": "Mark as complete",
+    "ariaEdit": "Edit",
+    "ariaDelete": "Delete",
+    "errorCreate": "Failed to add task.",
+    "errorUpdate": "Failed to update task.",
+    "errorEdit": "Failed to edit task.",
+    "errorDelete": "Failed to delete task.",
+    "save": "Save",
+    "cancel": "Cancel"
   }
 }

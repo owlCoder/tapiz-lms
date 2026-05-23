@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Trash, Edit, Check, X } from "../../../shared/components/icons";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
+  const { t } = useTranslation("misc");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(todo.content);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -47,7 +49,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
         onClick={() => onToggle(todo.id, !todo.isDone)}
         className="mt-0.5 shrink-0 w-4 h-4 rounded border border-border bg-ink-100 flex items-center justify-center transition-colors hover:border-primary-300"
         style={todo.isDone ? { background: "var(--color-primary-300)", borderColor: "var(--color-primary-300)" } : undefined}
-        aria-label={todo.isDone ? "Označi kao neriješeno" : "Označi kao riješeno"}
+        aria-label={todo.isDone ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
       >
         {todo.isDone && <Check size={10} className="text-white" />}
       </button>
@@ -68,19 +70,19 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
                 onClick={commitEdit}
                 className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded bg-primary-300 text-white hover:opacity-90 transition-opacity"
               >
-                <Check size={10} /> Sačuvaj
+                <Check size={10} /> {t("todos.save")}
               </button>
               <button
                 onClick={cancelEdit}
                 className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded border border-border text-txt-3 hover:bg-ink-400 transition-colors"
               >
-                <X size={10} /> Odustani
+                <X size={10} /> {t("todos.cancel")}
               </button>
             </div>
           </div>
         ) : (
           <p
-            className="text-sm text-txt-1 whitespace-pre-wrap break-words leading-relaxed cursor-pointer"
+            className="text-sm text-txt-1 whitespace-pre-wrap wrap-break-word leading-relaxed cursor-pointer"
             style={todo.isDone ? { opacity: 0.45, textDecoration: "line-through" } : undefined}
             onDoubleClick={() => setEditing(true)}
           >
@@ -94,14 +96,14 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
           <button
             onClick={() => setEditing(true)}
             className="p-1 rounded text-txt-4 hover:text-txt-1 hover:bg-ink-400 transition-colors"
-            aria-label="Izmeni"
+            aria-label={t("todos.ariaEdit")}
           >
             <Edit size={13} />
           </button>
           <button
             onClick={() => onDelete(todo.id)}
             className="p-1 rounded text-txt-4 hover:text-warn hover:bg-ink-400 transition-colors"
-            aria-label="Obriši"
+            aria-label={t("todos.ariaDelete")}
           >
             <Trash size={13} />
           </button>

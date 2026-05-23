@@ -45,7 +45,24 @@
     "questionPlaceholder": "Enter question text...",
     "explanationPlaceholder": "Optional explanation...",
     "addOption": "Add option",
-    "saveQuestion": "Save"
+    "saveQuestion": "Save",
+    "typeLabels": {
+      "single": "Single correct answer",
+      "multiple": "Multiple correct answers",
+      "truefalse": "True/False"
+    },
+    "pointSingular": "pt",
+    "pointPlural": "pts",
+    "tfTrue": "True",
+    "tfFalse": "False",
+    "tags": {
+      "panelTitle": "Bank tags",
+      "empty": "No tags",
+      "deleteTitle": "Delete tag",
+      "namePlaceholder": "Tag name",
+      "add": "Add",
+      "addTagTitle": "Add tag"
+    }
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
@@ -113,7 +130,10 @@
     "colIndex": "Index",
     "colPoints": "Points",
     "colSubmitted": "Submitted",
-    "colReview": "Answer review"
+    "colReview": "Answer review",
+    "byTags": "By tags",
+    "tagDistribTitle": "Balanced selection by tags",
+    "tagDistribApply": "Apply distribution"
   },
   "practical": {
     "allActivities": "All activities",

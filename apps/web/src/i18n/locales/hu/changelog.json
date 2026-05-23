@@ -1,4 +1,13 @@
 {
+  "v26_5_23_public_material_link": "Nyilvános anyaglink — osszon meg mappát hallgatókkal bejelentkezés nélkül, opcionális lejárattal",
+  "v26_5_23_form_response_stats": "Vizuális válaszstatisztika — kördiagramok választásos kérdésekhez, szófelhő szöveges válaszokhoz",
+  "v26_5_23_sheet_lock": "Pontlap zárolása — megakadályozza a szerkesztést, amíg a lap zárolva van",
+  "v26_5_23_assistant_todos": "Asszisztensi teendőlista — személyes feladatok jelölőnégyzettel és helyszíni szerkesztéssel",
+  "v26_5_23_student_progress": "Hallgató haladása időben — vonaldiagram az összes pontszámról tanévek szerint",
+  "v26_5_23_quiz_question_stats": "Kérdésenkénti kvizstatisztika — helyes válaszok aránya és nehézségi jelvény (könnyű/közepes/nehéz)",
+  "v26_5_23_question_tags": "Kérdésbank-címkék — témák/nehézség jelölése és kiegyensúlyozott kiválasztás kviz létrehozásakor",
+  "v26_5_23_faculty_logo": "Kar logója — töltsön fel képet, amely az oldalsávban jelenik meg a kar neve helyett",
+  "v26_5_23_uptime_graph": "Rendelkezésre állási grafikon az állapotoldalon — 30 nap szolgáltatásonként, elérhetőség szerint színkódolva",
   "v26_5_22_qr_login": "QR bejelentkezés — QR-kód beolvasása gyors, jelszó nélküli hitelesítéshez",
   "v26_5_22_qr_icons_tabs": "QR bejelentkezés — ikonok a füleken, fordítások 5 nyelven, sötét mód javítás",
   "v26_5_22_navbar_icons": "Navigációs ikonok a megosztott könyvtárból töltődnek be helyi SVG függvények helyett",

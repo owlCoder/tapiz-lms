@@ -132,5 +132,25 @@
       "title": "Comparaison de séances",
       "subtitle": "Comparez la présence des étudiants entre deux séances"
     }
+  },
+  "todos": {
+    "title": "Mes tâches",
+    "subtitle": "Liste de tâches personnelles",
+    "subtitleProgress": "{{done}} / {{total}} terminées",
+    "placeholder": "Nouvelle tâche... (Entrée pour ajouter)",
+    "add": "Ajouter",
+    "empty": "Aucune tâche. Ajoutez la première !",
+    "pending": "En attente ({{count}})",
+    "done": "Terminées ({{count}})",
+    "ariaToggleOn": "Marquer comme non terminée",
+    "ariaToggleOff": "Marquer comme terminée",
+    "ariaEdit": "Modifier",
+    "ariaDelete": "Supprimer",
+    "errorCreate": "Échec de l'ajout de la tâche.",
+    "errorUpdate": "Échec de la mise à jour de la tâche.",
+    "errorEdit": "Échec de la modification de la tâche.",
+    "errorDelete": "Échec de la suppression de la tâche.",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
   }
 }

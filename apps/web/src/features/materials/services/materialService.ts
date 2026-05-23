@@ -45,4 +45,19 @@ export const materialService = {
 
   reorder: (orderedIds: number[]) =>
     apiClient.post<{ message: string }>(`/materials/reorder`, { orderedIds }),
+
+  getPublicToken: (materialId: number) =>
+    apiClient.get<{ token: string; expiresAt: string | null } | null>(`/materials/${materialId}/public-token`),
+
+  createPublicToken: (materialId: number, expiresAt?: string | null) =>
+    apiClient.post<{ token: string; expiresAt: string | null }>(`/materials/${materialId}/public-token`, { expiresAt }),
+
+  revokePublicToken: (materialId: number) =>
+    apiClient.delete<{ message: string }>(`/materials/${materialId}/public-token`),
+
+  getPublicMaterial: (token: string) =>
+    apiClient.get<{
+      id: number; title: string; description: string; folder: string;
+      attachments: Array<MaterialAttachmentDto & { downloadUrl: string | null }>;
+    }>(`/public/materials/${token}`),
 };

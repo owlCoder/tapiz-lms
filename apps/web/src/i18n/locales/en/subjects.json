@@ -168,7 +168,26 @@
     "addFile": "Add file",
     "uploading": "Uploading...",
     "saveChanges": "Save changes",
-    "createMaterial": "Create material"
+    "createMaterial": "Create material",
+    "publicLink": {
+      "button": "Public link",
+      "title": "Public material link",
+      "loading": "Loading...",
+      "copy": "Copy",
+      "statusExpired": "Expired",
+      "statusActive": "Active until {{date}}",
+      "statusUnlimited": "No expiry",
+      "expiryLabel": "Expiry date (optional)",
+      "generate": "Generate link",
+      "regenerate": "Regenerate",
+      "revoke": "Revoke",
+      "saving": "...",
+      "toastCreated": "Public link created",
+      "toastCreateError": "Failed to create link",
+      "toastRevoked": "Link revoked",
+      "toastRevokeError": "Failed to revoke link",
+      "toastCopied": "Link copied"
+    }
   },
   "posts": {
     "downloadError": "Error downloading file",

@@ -41,8 +41,9 @@ export function QrScannerModal({ onClose }: Props) {
       setStatus("success");
       setMessage(t("account.qrScanSuccess"));
       setTimeout(handleClose, 2000);
-    } catch (err: any) {
-      const msg = err?.response?.data?.error ?? "";
+    } catch (err: unknown) {
+      const ax = err as import("axios").AxiosError<{ error?: string }>;
+      const msg = ax?.response?.data?.error ?? "";
       setStatus("error");
       if (msg.includes("iskorišćen") || msg.includes("used")) setMessage(t("account.qrScanUsed"));
       else if (msg.includes("istekao") || msg.includes("expired")) setMessage(t("account.qrScanExpired"));

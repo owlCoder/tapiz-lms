@@ -168,7 +168,26 @@
     "addFile": "Dodaj fajl",
     "uploading": "Slanje...",
     "saveChanges": "Sačuvaj izmene",
-    "createMaterial": "Kreiraj materijal"
+    "createMaterial": "Kreiraj materijal",
+    "publicLink": {
+      "button": "Javni link",
+      "title": "Javni link za materijal",
+      "loading": "Učitavanje...",
+      "copy": "Kopiraj",
+      "statusExpired": "Istekao",
+      "statusActive": "Aktivan do {{date}}",
+      "statusUnlimited": "Bez ograničenja",
+      "expiryLabel": "Datum isteka (opciono)",
+      "generate": "Generiši link",
+      "regenerate": "Regeneriši",
+      "revoke": "Opozovi",
+      "saving": "...",
+      "toastCreated": "Javni link kreiran",
+      "toastCreateError": "Greška pri kreiranju linka",
+      "toastRevoked": "Link opozvan",
+      "toastRevokeError": "Greška pri opozivanju linka",
+      "toastCopied": "Link kopiran"
+    }
   },
   "posts": {
     "downloadError": "Greška pri preuzimanju fajla",

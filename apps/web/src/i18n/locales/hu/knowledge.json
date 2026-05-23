@@ -45,7 +45,24 @@
     "questionPlaceholder": "Kérdés szövegének megadása...",
     "explanationPlaceholder": "Opcionális magyarázat...",
     "addOption": "Lehetőség hozzáadása",
-    "saveQuestion": "Mentés"
+    "saveQuestion": "Mentés",
+    "typeLabels": {
+      "single": "Egyetlen helyes válasz",
+      "multiple": "Több helyes válasz",
+      "truefalse": "Igaz/Hamis"
+    },
+    "pointSingular": "pont",
+    "pointPlural": "pont",
+    "tfTrue": "Igaz",
+    "tfFalse": "Hamis",
+    "tags": {
+      "panelTitle": "Bank-címkék",
+      "empty": "Nincsenek címkék",
+      "deleteTitle": "Címke törlése",
+      "namePlaceholder": "Címke neve",
+      "add": "Hozzáad",
+      "addTagTitle": "Címke hozzáadása"
+    }
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",
@@ -113,7 +130,10 @@
     "colIndex": "Index",
     "colPoints": "Pontok",
     "colSubmitted": "Beküldve",
-    "colReview": "Válaszok áttekintése"
+    "colReview": "Válaszok áttekintése",
+    "byTags": "Címkék szerint",
+    "tagDistribTitle": "Kiegyensúlyozott kiválasztás címkék szerint",
+    "tagDistribApply": "Elosztás alkalmazása"
   },
   "practical": {
     "allActivities": "Összes tevékenység",

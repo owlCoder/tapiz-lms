@@ -25,6 +25,7 @@ export default function ResetPasswordPage() {
     resolver: zodResolver(resetPasswordSchema),
   });
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const newPassword = watch("newPassword", "");
   const confirmPassword = watch("confirmPassword", "");
 

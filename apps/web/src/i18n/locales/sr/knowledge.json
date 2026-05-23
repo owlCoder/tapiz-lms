@@ -45,7 +45,24 @@
     "questionPlaceholder": "Unesite tekst pitanja...",
     "explanationPlaceholder": "Opciono objašnjenje...",
     "addOption": "Dodaj opciju",
-    "saveQuestion": "Sačuvaj"
+    "saveQuestion": "Sačuvaj",
+    "typeLabels": {
+      "single": "Jedan tačan odgovor",
+      "multiple": "Više tačnih odgovora",
+      "truefalse": "Tačno/Netačno"
+    },
+    "pointSingular": "bod",
+    "pointPlural": "boda",
+    "tfTrue": "Tačno",
+    "tfFalse": "Netačno",
+    "tags": {
+      "panelTitle": "Tagovi banke",
+      "empty": "Nema tagova",
+      "deleteTitle": "Obriši tag",
+      "namePlaceholder": "Naziv taga",
+      "add": "Dodaj",
+      "addTagTitle": "Dodaj tag"
+    }
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",
@@ -113,7 +130,10 @@
     "colIndex": "Indeks",
     "colPoints": "Poeni",
     "colSubmitted": "Predata",
-    "colReview": "Pregled odgovora"
+    "colReview": "Pregled odgovora",
+    "byTags": "Po tagovima",
+    "tagDistribTitle": "Balansirani izbor po tagovima",
+    "tagDistribApply": "Primeni distribuciju"
   },
   "practical": {
     "allActivities": "Sve aktivnosti",

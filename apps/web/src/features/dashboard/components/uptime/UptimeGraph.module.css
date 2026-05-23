@@ -1,0 +1,84 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  color: var(--color-txt-3);
+  width: 10rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+
+.dot {
+  width: 12px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: default;
+  position: relative;
+}
+
+.dot:hover {
+  opacity: 0.8;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-ink-900);
+  color: var(--color-txt-1);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.625rem;
+  padding: 4px 8px;
+  white-space: nowrap;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.tooltipDate {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.625rem;
+  color: var(--color-txt-4);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}

@@ -2,6 +2,7 @@
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormResponsesData } from "../models/FormResponsesData";
+import { FormResponseStatsDto } from "../models/FormResponseStats";
 import apiClient from "../../../services/apiClient";
 
 export const formService = {
@@ -33,6 +34,7 @@ export const formService = {
   delete: (id: number) => apiClient.delete<{ message: string }>(`/forms/${id}`),
 
   getResponses: (id: number) => apiClient.get<FormResponsesData>(`/forms/${id}/responses`),
+  getResponseStats: (id: number) => apiClient.get<FormResponseStatsDto>(`/forms/${id}/response-stats`),
 
   deleteResponse: (formId: number, responseId: number) =>
     apiClient.delete<{ message: string }>(`/forms/${formId}/responses/${responseId}`),

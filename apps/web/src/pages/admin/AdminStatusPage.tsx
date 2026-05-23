@@ -221,7 +221,7 @@ function UpdateRow({ upd, editMessage, onEditMessage, onSaveMessage, savingMessa
               <div className="p-2.5" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
                 <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: "var(--color-txt-4)" }}>Prevodi</div>
                 <div className="flex flex-col gap-1.5">
-                  {(Object.entries(LANG_LABELS) as [keyof Langs, string][]).map(([k, label]) =>
+                  {(Object.entries(LANG_LABELS) as [keyof Langs, string][]).map(([k]) =>
                     translations[k] ? (
                       <div key={k} className="flex gap-2 items-start">
                         <span className="font-mono text-[9px] tracking-widest uppercase shrink-0 pt-0.5 w-8" style={{ color: "var(--color-txt-4)" }}>{k === "sr-Cyrl" ? "СР" : k.toUpperCase()}</span>

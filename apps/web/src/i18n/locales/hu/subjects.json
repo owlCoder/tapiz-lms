@@ -168,7 +168,26 @@
     "addFile": "Fájl hozzáadása",
     "uploading": "Feltöltés...",
     "saveChanges": "Változtatások mentése",
-    "createMaterial": "Anyag létrehozása"
+    "createMaterial": "Anyag létrehozása",
+    "publicLink": {
+      "button": "Nyilvános link",
+      "title": "Nyilvános anyaglink",
+      "loading": "Betöltés...",
+      "copy": "Másolás",
+      "statusExpired": "Lejárt",
+      "statusActive": "Aktív {{date}}-ig",
+      "statusUnlimited": "Nincs lejárat",
+      "expiryLabel": "Lejárati dátum (opcionális)",
+      "generate": "Link generálása",
+      "regenerate": "Újragenerálás",
+      "revoke": "Visszavonás",
+      "saving": "...",
+      "toastCreated": "Nyilvános link létrehozva",
+      "toastCreateError": "Nem sikerült létrehozni a linket",
+      "toastRevoked": "Link visszavonva",
+      "toastRevokeError": "Nem sikerült visszavonni a linket",
+      "toastCopied": "Link másolva"
+    }
   },
   "posts": {
     "downloadError": "Hiba a fájl letöltésekor",

@@ -9,7 +9,7 @@ import { Checkbox } from "../../../../shared/components/ui/forms/Checkbox";
 import { RadioButton } from "../../../../shared/components/ui/forms/RadioButton";
 import * as Icon from "../../../../shared/components/icons";
 import type { QuizDetailDto } from "../../models/Quiz";
-import type { QuestionBankSummaryDto } from "../../models/QuestionBank";
+import type { QuestionBankSummaryDto, QuestionTagDto } from "../../models/QuestionBank";
 import { NewScoreColumnForm } from "./NewScoreColumnForm";
 
 const INPUT_STYLE = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
@@ -53,6 +53,25 @@ export function QuizInlineForm({ mode, subjectId, banks, form, setForm, editingQ
     queryFn: () => bankService.get(selectedBankId!).then(r => r.data),
     enabled: !!selectedBankId,
   });
+
+  const { data: bankTags = [] } = useQuery<QuestionTagDto[]>({
+    queryKey: qk.bankTags(selectedBankId ?? 0),
+    queryFn: () => bankService.listTags(selectedBankId!).then(r => r.data),
+    enabled: !!selectedBankId,
+  });
+
+  const [tagDistribution, setTagDistribution] = useState<Record<number, string>>({});
+  const [showTagDistrib, setShowTagDistrib] = useState(false);
+
+  const drawByTagDistribution = async () => {
+    if (!selectedBankId) return;
+    const distribution = bankTags
+      .map(tag => ({ tagId: tag.id, count: parseInt(tagDistribution[tag.id] ?? "0") || 0 }))
+      .filter(d => d.count > 0);
+    if (distribution.length === 0) return;
+    const res = await bankService.drawByDistribution(selectedBankId, distribution);
+    setForm(f => ({ ...f, selectedQuestionIds: res.data.map(q => q.id) }));
+  };
 
   const { data: sheets = [] } = useQuery({
     queryKey: ["scoreSheets", subjectId],
@@ -275,7 +294,32 @@ export function QuizInlineForm({ mode, subjectId, banks, form, setForm, editingQ
                 onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
                 {t("quiz.clearAll")}
               </Button>
+              {bankTags.length > 0 && (
+                <Button size="xs" variant="ghost" onClick={() => setShowTagDistrib(v => !v)}>
+                  {t("quiz.byTags")}
+                </Button>
+              )}
             </div>
+
+            {showTagDistrib && bankTags.length > 0 && (
+              <div style={{ border: "1px solid var(--color-border-hi)", padding: "0.5rem 0.75rem", marginBottom: "0.5rem" }}>
+                <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>{t("quiz.tagDistribTitle")}</p>
+                {bankTags.map(tag => (
+                  <div key={tag.id} className="flex items-center gap-2 mb-1">
+                    <span className="text-xs min-w-20" style={{ color: tag.color, fontWeight: 600 }}>{tag.name}</span>
+                    <input
+                      type="number" min={0} style={{ width: 56, ...INPUT_STYLE, padding: "2px 6px", fontSize: "0.75rem" }}
+                      value={tagDistribution[tag.id] ?? ""}
+                      onChange={e => setTagDistribution(d => ({ ...d, [tag.id]: e.target.value }))}
+                      placeholder="0"
+                    />
+                  </div>
+                ))}
+                <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={drawByTagDistribution}>
+                  {t("quiz.tagDistribApply")}
+                </Button>
+              </div>
+            )}
             <div className="space-y-1 max-h-48 overflow-y-auto">
               {allQuestionsInBank.map(q => {
                 const selected = form.selectedQuestionIds.includes(q.id);
