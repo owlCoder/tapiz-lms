@@ -235,3 +235,12 @@ CREATE INDEX idx_assistant_todos_assistant ON assistant_todos (assistant_id);
 -- ── incident_updates ─────────────────────────────────────────
 -- getIncidentsFull loads updates ordered by created_at per incident
 CREATE INDEX idx_incident_updates_incident ON incident_updates (incident_id, created_at);
+
+-- ── question_tags ─────────────────────────────────────────────
+CREATE INDEX idx_question_tags_bank                   ON question_tags (bank_id);
+CREATE INDEX idx_question_tag_assignments_question    ON question_tag_assignments (question_id);
+CREATE INDEX idx_question_tag_assignments_tag         ON question_tag_assignments (tag_id);
+
+-- ── material_public_tokens ────────────────────────────────────
+CREATE INDEX idx_material_public_tokens_material ON material_public_tokens (material_id);
+CREATE INDEX idx_material_public_tokens_token    ON material_public_tokens (token);

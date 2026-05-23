@@ -1,14 +1,50 @@
-﻿import { Result } from "../../../shared/result";
+﻿import { Result, Ok } from "../../../shared/result";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
-import { IFormResponseService } from "../../../Domain/services/form/IFormResponseService";
+import { IFormResponseService, FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormResponseService implements IFormResponseService {
   constructor(private formResponseRepo: IFormResponseRepository) {}
 
   async getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
     return this.formResponseRepo.getResponses(formId);
+  }
+
+  async getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>> {
+    const dataResult = await this.formResponseRepo.getResponses(formId);
+    if (!dataResult.ok) return dataResult;
+    if (!dataResult.value) return Ok(null);
+
+    const { questions, responses } = dataResult.value;
+    const stats = questions.map(q => {
+      const qKey = String(q.id);
+      const allAnswers = responses
+        .map(r => r.answers[qKey])
+        .filter(a => a !== undefined && a !== null && a !== "");
+
+      if (q.type === "text") {
+        return { id: q.id, text: q.label, type: q.type, totalResponses: allAnswers.length, answers: allAnswers.flat() as string[] };
+      }
+
+      const opts = Array.isArray(q.options) ? q.options as string[] : [];
+      const counts = new Map<string, number>(opts.map(o => [o, 0]));
+      for (const ans of allAnswers) {
+        const vals = Array.isArray(ans) ? ans : [ans];
+        for (const v of vals) {
+          counts.set(v as string, (counts.get(v as string) ?? 0) + 1);
+        }
+      }
+      const total = allAnswers.length;
+      return {
+        id: q.id, text: q.label, type: q.type, totalResponses: total,
+        options: Array.from(counts.entries()).map(([text, count]) => ({
+          text, count, percentage: total > 0 ? Math.round((count / total) * 100) : 0,
+        })),
+      };
+    });
+
+    return Ok({ questions: stats });
   }
 
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {

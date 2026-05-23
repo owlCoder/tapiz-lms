@@ -38,9 +38,11 @@ import { PostAttachmentService }         from "../../Application/services/post/P
 import { PostService }                   from "../../Application/services/post/PostService";
 import { MaterialBaseService }           from "../../Application/services/material/MaterialBaseService";
 import { MaterialAttachmentService }     from "../../Application/services/material/MaterialAttachmentService";
+import { MaterialPublicTokenService }    from "../../Application/services/material/MaterialPublicTokenService";
 import { MaterialService }               from "../../Application/services/material/MaterialService";
 import { QuizService }                   from "../../Application/services/knowledge/QuizService";
 import { QuestionBankService }           from "../../Application/services/knowledge/QuestionBankService";
+import { QuestionTagService }            from "../../Application/services/knowledge/QuestionTagService";
 import { PracticalActivityBaseService }  from "../../Application/services/knowledge/PracticalActivityBaseService";
 import { ReportBaseService }             from "../../Application/services/report/ReportBaseService";
 import { ScoresheetVersionBaseService }  from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
@@ -63,9 +65,11 @@ export interface AppServices {
   notificationService:     NotificationBaseService;
   scoreSheetService:       ScoreSheetService;
   postService:             PostService;
-  materialService:         MaterialService;
+  materialService:             MaterialService;
+  materialPublicTokenService:  MaterialPublicTokenService;
   quizService:             QuizService;
   bankService:             QuestionBankService;
+  questionTagService:      QuestionTagService;
   practicalService:        PracticalActivityBaseService;
   reportService:           ReportBaseService;
   sheetVersionService:     ScoresheetVersionBaseService;
@@ -139,11 +143,13 @@ export function buildServices(r: AppRepositories): AppServices {
     new MaterialBaseService(r.materialRepo),
     new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService),
   );
+  const materialPublicTokenService = new MaterialPublicTokenService(r.materialRepo, r.materialAttachmentRepo, r.materialPublicTokenRepo, storageService);
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
-  const bankService      = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionBankRepo);
-  const quizService      = new QuizService(r.quizRepo, r.quizRepo, r.quizRepo, r.questionBankRepo, r.columnRepo, r.rowRepo, r.cellRepo);
-  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService);
+  const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionBankRepo);
+  const quizService        = new QuizService(r.quizRepo, r.quizRepo, r.quizRepo, r.questionBankRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService);
+  const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionBankRepo);
 
   // ── Other ─────────────────────────────────────────────────────────────────────
   const reportService       = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo);
@@ -158,7 +164,7 @@ export function buildServices(r: AppRepositories): AppServices {
   return {
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
-    postService, materialService, quizService, bankService, practicalService,
+    postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, questionTagService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
     todoService,
   };

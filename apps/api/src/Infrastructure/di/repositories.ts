@@ -24,7 +24,9 @@ import { PostRepository }                 from "../repositories/post/PostReposit
 import { PostAttachmentRepository }       from "../repositories/post/PostAttachmentRepository";
 import { MaterialRepository }             from "../repositories/material/MaterialRepository";
 import { MaterialAttachmentRepository }   from "../repositories/material/MaterialAttachmentRepository";
+import { MaterialPublicTokenRepository }  from "../repositories/material/MaterialPublicTokenRepository";
 import { QuestionBankRepository }         from "../repositories/knowledge/QuestionBankRepository";
+import { QuestionTagRepository }          from "../repositories/knowledge/QuestionTagRepository";
 import { QuizRepository }                 from "../repositories/knowledge/QuizRepository";
 import { PracticalActivityRepository }    from "../repositories/knowledge/PracticalActivityRepository";
 import { SuperAdminRepository }           from "../repositories/SuperAdminRepository";
@@ -59,9 +61,11 @@ export interface AppRepositories {
   subjectEnrollmentRepo:  SubjectEnrollmentRepository;
   postRepo:               PostRepository;
   postAttachmentRepo:     PostAttachmentRepository;
-  materialRepo:           MaterialRepository;
-  materialAttachmentRepo: MaterialAttachmentRepository;
+  materialRepo:                MaterialRepository;
+  materialAttachmentRepo:      MaterialAttachmentRepository;
+  materialPublicTokenRepo:     MaterialPublicTokenRepository;
   questionBankRepo:       QuestionBankRepository;
+  questionTagRepo:        QuestionTagRepository;
   quizRepo:               QuizRepository;
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
@@ -98,9 +102,11 @@ export function buildRepositories(db: Db): AppRepositories {
     subjectEnrollmentRepo:  new SubjectEnrollmentRepository(db),
     postRepo:               new PostRepository(db),
     postAttachmentRepo:     new PostAttachmentRepository(db),
-    materialRepo:           new MaterialRepository(db),
-    materialAttachmentRepo: new MaterialAttachmentRepository(db),
+    materialRepo:                new MaterialRepository(db),
+    materialAttachmentRepo:      new MaterialAttachmentRepository(db),
+    materialPublicTokenRepo:     new MaterialPublicTokenRepository(db),
     questionBankRepo:       new QuestionBankRepository(db),
+    questionTagRepo:        new QuestionTagRepository(db),
     quizRepo:               new QuizRepository(db),
     practicalRepo:          new PracticalActivityRepository(db),
     superAdminRepo:         new SuperAdminRepository(db),

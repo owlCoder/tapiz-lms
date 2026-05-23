@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, text, timestamp, index,
+  pgTable, serial, varchar, integer, text, timestamp, index, uuid,
 } from "drizzle-orm/pg-core";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
@@ -32,5 +32,17 @@ export const materialAttachments = pgTable("material_attachments", {
   index("idx_material_attachments_material").on(t.material_id),
 ]);
 
-export type MaterialRow           = typeof materials.$inferSelect;
-export type MaterialAttachmentRow = typeof materialAttachments.$inferSelect;
+export const materialPublicTokens = pgTable("material_public_tokens", {
+  id:          serial("id").primaryKey(),
+  token:       uuid("token").notNull().unique().defaultRandom(),
+  material_id: integer("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
+  expires_at:  timestamp("expires_at", { withTimezone: true }),
+  created_at:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_material_public_tokens_material").on(t.material_id),
+  index("idx_material_public_tokens_token").on(t.token),
+]);
+
+export type MaterialRow                = typeof materials.$inferSelect;
+export type MaterialAttachmentRow      = typeof materialAttachments.$inferSelect;
+export type MaterialPublicTokenRow     = typeof materialPublicTokens.$inferSelect;

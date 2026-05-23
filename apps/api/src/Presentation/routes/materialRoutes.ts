@@ -1,11 +1,24 @@
 import { Hono } from "hono";
 import type { IMaterialService } from "../../Domain/services/material/IMaterialService";
+import type { IMaterialPublicTokenService } from "../../Domain/services/material/IMaterialPublicTokenService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { intParam } from "../middleware/params";
 
-export function createMaterialRouter(materialService: IMaterialService): Hono {
+export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenService): Hono {
+  const r = new Hono();
+
+  r.get("/:token", async (c) => {
+    const result = await tokenService.getPublicMaterial(c.req.param("token"));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  return r;
+}
+
+export function createMaterialRouter(materialService: IMaterialService, tokenService: IMaterialPublicTokenService): Hono {
   const r = new Hono();
 
   // ── GET /subject/:subjectId/grouped — sve grupe za predmet (po folderima) ─────
@@ -157,6 +170,34 @@ export function createMaterialRouter(materialService: IMaterialService): Hono {
     const result = await materialService.deleteAttachment(c.get("user").sub, materialId, attachmentId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Fajl obrisan" });
+  });
+
+  // ── Public token routes ───────────────────────────────────────────────────────
+
+  r.post("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
+    const id = intParam(c.req.param("id"));
+    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const body = await c.req.json().catch(() => ({})) as { expiresAt?: string | null };
+    const expiresAt = body.expiresAt ? new Date(body.expiresAt) : null;
+    const result = await tokenService.createToken(c.get("user").sub, id, expiresAt);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
+  r.get("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
+    const id = intParam(c.req.param("id"));
+    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const result = await tokenService.getToken(c.get("user").sub, id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.delete("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
+    const id = intParam(c.req.param("id"));
+    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const result = await tokenService.revokeToken(c.get("user").sub, id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Token opozvan" });
   });
 
   return r;

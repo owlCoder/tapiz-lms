@@ -20,7 +20,8 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/api/score-sheets",  routers.scoreSheet);
   app.route("/api/forms",         routers.form);
   app.route("/api/posts",         routers.post);
-  app.route("/api/materials",     routers.material);
+  app.route("/api/materials",           routers.material);
+  app.route("/api/public/materials",    routers.publicMaterial);
   app.route("/api/knowledge",     routers.knowledge);
   app.route("/api/institutions",    routers.institution);
   app.route("/api/admin",           routers.admin);

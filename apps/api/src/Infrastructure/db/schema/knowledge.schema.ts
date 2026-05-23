@@ -152,6 +152,24 @@ export const submissionFiles = pgTable("submission_files", {
   index("idx_submission_files_submission").on(t.submission_id),
 ]);
 
+export const questionTags = pgTable("question_tags", {
+  id:      serial("id").primaryKey(),
+  bank_id: integer("bank_id").notNull().references(() => questionBanks.id, { onDelete: "cascade" }),
+  name:    varchar("name", { length: 50 }).notNull(),
+  color:   varchar("color", { length: 7 }).notNull().default("#6366f1"),
+}, (t) => [
+  index("idx_question_tags_bank").on(t.bank_id),
+  uniqueIndex("idx_question_tags_bank_name").on(t.bank_id, t.name),
+]);
+
+export const questionTagAssignments = pgTable("question_tag_assignments", {
+  question_id: integer("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
+  tag_id:      integer("tag_id").notNull().references(() => questionTags.id, { onDelete: "cascade" }),
+}, (t) => [
+  index("idx_question_tag_assignments_question").on(t.question_id),
+  index("idx_question_tag_assignments_tag").on(t.tag_id),
+]);
+
 export type QuestionBankRow       = typeof questionBanks.$inferSelect;
 export type QuestionRow           = typeof questions.$inferSelect;
 export type QuestionOptionRow     = typeof questionOptions.$inferSelect;
@@ -163,3 +181,5 @@ export type PracticalActivityRow  = typeof practicalActivities.$inferSelect;
 export type ActivityAttachmentRow = typeof activityAttachments.$inferSelect;
 export type ActivitySubmissionRow = typeof activitySubmissions.$inferSelect;
 export type SubmissionFileRow     = typeof submissionFiles.$inferSelect;
+export type QuestionTagRow        = typeof questionTags.$inferSelect;
+export type QuestionTagAssignmentRow = typeof questionTagAssignments.$inferSelect;

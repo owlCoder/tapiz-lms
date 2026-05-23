@@ -1,4 +1,49 @@
 -- ══════════════════════════════════════════════════════════════
+-- Feature 7 — Tagovi za pitanja u banci
+-- ══════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS question_tags (
+  id       SERIAL       PRIMARY KEY,
+  bank_id  INTEGER      NOT NULL REFERENCES question_banks(id) ON DELETE CASCADE,
+  name     VARCHAR(50)  NOT NULL,
+  color    VARCHAR(7)   NOT NULL DEFAULT '#6366f1',
+  UNIQUE(bank_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS question_tag_assignments (
+  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+  tag_id      INTEGER NOT NULL REFERENCES question_tags(id) ON DELETE CASCADE,
+  PRIMARY KEY (question_id, tag_id)
+);
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature 1 — Javni link za materijale
+-- ══════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS material_public_tokens (
+  id          SERIAL      PRIMARY KEY,
+  token       UUID        NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+  material_id INTEGER     NOT NULL REFERENCES materials(id) ON DELETE CASCADE,
+  expires_at  TIMESTAMPTZ NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_material_public_tokens_material ON material_public_tokens(material_id);
+CREATE INDEX IF NOT EXISTS idx_material_public_tokens_token    ON material_public_tokens(token);
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature 8 — Uptime checks
+-- ══════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS uptime_checks (
+  id               SERIAL       PRIMARY KEY,
+  service_name     VARCHAR(100) NOT NULL,
+  status           VARCHAR(20)  NOT NULL,
+  response_time_ms INTEGER,
+  checked_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ══════════════════════════════════════════════════════════════
 -- Feature 9 — Branding logo za fakultet
 -- ══════════════════════════════════════════════════════════════
 

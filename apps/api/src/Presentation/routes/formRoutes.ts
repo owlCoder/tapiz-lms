@@ -68,6 +68,12 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/:id/response-stats", authenticate, authorize("assistant"), async (c) => {
+    const result = await svc.getResponseStats(intParam(c.req.param("id")));
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateResponseSchema);
     if (!body) return c.res;

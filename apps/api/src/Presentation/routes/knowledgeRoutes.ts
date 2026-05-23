@@ -6,11 +6,13 @@ import { intParam } from "../middleware/params";
 import type { IQuizService } from "../../Domain/services/knowledge/IQuizService";
 import type { IQuestionBankService } from "../../Domain/services/knowledge/IQuestionBankService";
 import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { IQuestionTagService } from "../../Domain/services/knowledge/IQuestionTagService";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
   bankService: IQuestionBankService,
   practicalService: IPracticalActivityService,
+  tagService?: IQuestionTagService,
 ): Hono {
   const r = new Hono();
 
@@ -436,6 +438,58 @@ export function createKnowledgeRouter(
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Ocena sačuvana" });
   });
+
+  // ═══════════════════════════════════════════════════════════════════
+  // QUESTION TAGS (Feature 7)
+  // ═══════════════════════════════════════════════════════════════════
+
+  if (tagService) {
+    r.get("/banks/:bankId/tags", authenticate, authorize("assistant"), async (c) => {
+      const bankId = intParam(c.req.param("bankId"));
+      if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
+      const result = await tagService.listTags(bankId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value);
+    });
+
+    r.post("/banks/:bankId/tags", authenticate, authorize("assistant"), async (c) => {
+      const bankId = intParam(c.req.param("bankId"));
+      if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
+      const body = await c.req.json() as { name: string; color?: string };
+      if (!body.name?.trim()) return sendError(c, "name je obavezan", 400);
+      const result = await tagService.createTag(bankId, c.get("user").sub, body.name.trim(), body.color);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value, 201);
+    });
+
+    r.delete("/tags/:tagId", authenticate, authorize("assistant"), async (c) => {
+      const tagId = intParam(c.req.param("tagId"));
+      if (isNaN(tagId)) return sendError(c, "tagId mora biti broj", 400);
+      const result = await tagService.deleteTag(tagId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json({ message: "Tag obrisan" });
+    });
+
+    r.put("/questions/:questionId/tags", authenticate, authorize("assistant"), async (c) => {
+      const questionId = intParam(c.req.param("questionId"));
+      if (isNaN(questionId)) return sendError(c, "questionId mora biti broj", 400);
+      const body = await c.req.json() as { tagIds: number[] };
+      if (!Array.isArray(body.tagIds)) return sendError(c, "tagIds mora biti niz", 400);
+      const result = await tagService.setQuestionTags(questionId, c.get("user").sub, body.tagIds);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json({ message: "Tagovi postavljeni" });
+    });
+
+    r.post("/banks/:bankId/draw-by-distribution", authenticate, authorize("assistant"), async (c) => {
+      const bankId = intParam(c.req.param("bankId"));
+      if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
+      const body = await c.req.json() as { distribution: { tagId: number; count: number }[] };
+      if (!Array.isArray(body.distribution)) return sendError(c, "distribution mora biti niz", 400);
+      const result = await tagService.drawByDistribution(bankId, c.get("user").sub, body.distribution);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value);
+    });
+  }
 
   return r;
 }

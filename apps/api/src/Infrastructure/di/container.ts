@@ -7,7 +7,7 @@ import { createAuthRouter }           from "../../Presentation/routes/authRoutes
 import { createAttendanceRouter }     from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter }      from "../../Presentation/routes/assistantRoutes";
 import { createFormRouter }           from "../../Presentation/routes/formRoutes";
-import { createMaterialRouter }       from "../../Presentation/routes/materialRoutes";
+import { createMaterialRouter, createPublicMaterialRouter } from "../../Presentation/routes/materialRoutes";
 import { createNotificationRouter }   from "../../Presentation/routes/notificationRoutes";
 import { createPostRouter }           from "../../Presentation/routes/postRoutes";
 import { createReportRouter }         from "../../Presentation/routes/reportRoutes";
@@ -31,6 +31,7 @@ export interface AppRouters {
   assistant:      Hono;
   form:           Hono;
   material:       Hono;
+  publicMaterial: Hono;
   notification:   Hono;
   post:           Hono;
   report:         Hono;
@@ -58,7 +59,8 @@ export function buildContainer(db: Db): AppRouters {
     attendance:     createAttendanceRouter(services.attendanceService),
     assistant:      createAssistantRouter(services.assistantService),
     form:           createFormRouter(services.formService),
-    material:       createMaterialRouter(services.materialService),
+    material:       createMaterialRouter(services.materialService, services.materialPublicTokenService),
+    publicMaterial: createPublicMaterialRouter(services.materialPublicTokenService),
     notification:   createNotificationRouter(services.notificationService),
     post:           createPostRouter(services.postService),
     report:         createReportRouter(services.reportService),
@@ -69,7 +71,7 @@ export function buildContainer(db: Db): AppRouters {
     versionHistory: createSheetVersionRouter(services.sheetVersionService),
     health:         createHealthRouter(),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
-    knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService),
+    knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService),
     admin:          createAdminRouter(services.adminService, services.institutionService),
     facultyManager: createFacultyManagerRouter(services.fmService),

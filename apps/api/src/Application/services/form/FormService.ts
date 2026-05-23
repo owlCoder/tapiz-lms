@@ -9,6 +9,7 @@ import type { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto"
 import type { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import type { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
 import type { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
+import type { FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormService implements IFormService {
   constructor(
@@ -24,6 +25,7 @@ export class FormService implements IFormService {
   delete(formId: number, assistantId: number): Promise<Result<boolean>> { return this.base.delete(formId, assistantId); }
 
   getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId); }
+  getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStats(formId); }
   submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> { return this.response.submitResponse(token, answers, ip); }
   deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> { return this.response.deleteResponse(responseId, assistantId); }
   updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> { return this.response.updateResponse(responseId, assistantId, answers); }

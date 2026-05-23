@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import { db, pool } from "../../Infrastructure/db/index";
-import { incidents, incident_updates, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
-import { desc, eq } from "drizzle-orm";
+import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
+import { desc, eq, lt } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
 
 type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
@@ -118,6 +118,78 @@ export function createStatusRouter(): Hono {
       },
       incidents: incidentsOut,
     });
+  });
+
+  // ── Vercel cron: run uptime check every hour ─────────────────────────────
+  router.get("/run-uptime-check", async (c) => {
+    if (c.req.header("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+
+    const STORAGE_URL = process.env.STORAGE_SERVICE_URL ?? "";
+    const MAIL_URL    = process.env.MAIL_SERVICE_URL    ?? "";
+    const PDF_URL     = process.env.PDF_SERVICE_URL     ?? "";
+    const EXCEL_URL   = process.env.EXCEL_SERVICE_URL   ?? "";
+
+    const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
+      probeDb(),
+      STORAGE_URL ? probeHttp(STORAGE_URL + "/health") : null,
+      MAIL_URL    ? probeHttp(MAIL_URL    + "/health") : null,
+      PDF_URL     ? probeHttp(PDF_URL     + "/health") : null,
+      EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health") : null,
+    ]);
+
+    const now = new Date();
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    await db.delete(uptime_checks).where(lt(uptime_checks.checked_at, thirtyDaysAgo));
+
+    const rows = [
+      { service_name: "Tapiz REST API",        status: "up" as const, response_time_ms: dbProbe.latency ?? null },
+      { service_name: "PostgreSQL",            status: dbProbe.ok ? "up" as const : "down" as const, response_time_ms: dbProbe.latency ?? null },
+      ...(STORAGE_URL ? [{ service_name: "Tapiz Storage Service", status: storageProbe!.ok ? "up" as const : "down" as const, response_time_ms: storageProbe!.latency ?? null }] : []),
+      ...(MAIL_URL    ? [{ service_name: "Tapiz Email Service",   status: mailProbe!.ok   ? "up" as const : "down" as const, response_time_ms: mailProbe!.latency   ?? null }] : []),
+      ...(PDF_URL     ? [{ service_name: "Tapiz PDF Service",     status: pdfProbe!.ok    ? "up" as const : "down" as const, response_time_ms: pdfProbe!.latency    ?? null }] : []),
+      ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok  ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency  ?? null }] : []),
+    ];
+
+    await db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now })));
+    return c.json({ ok: true, checked: rows.length });
+  });
+
+  // ── Public uptime stats ───────────────────────────────────────────────────
+  router.get("/uptime", async (c) => {
+    const days = Math.min(parseInt(c.req.query("days") ?? "30"), 90);
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+
+    const rows = await db
+      .select()
+      .from(uptime_checks)
+      .where(lt(since, uptime_checks.checked_at));
+
+    const byService = new Map<string, Map<string, { total: number; up: number; sumMs: number }>>();
+    for (const row of rows) {
+      if (!byService.has(row.service_name)) byService.set(row.service_name, new Map());
+      const dateKey = row.checked_at.toISOString().split("T")[0];
+      const dayMap = byService.get(row.service_name)!;
+      if (!dayMap.has(dateKey)) dayMap.set(dateKey, { total: 0, up: 0, sumMs: 0 });
+      const d = dayMap.get(dateKey)!;
+      d.total++;
+      if (row.status === "up") d.up++;
+      if (row.response_time_ms) d.sumMs += row.response_time_ms;
+    }
+
+    const services = Array.from(byService.entries()).map(([name, dayMap]) => ({
+      name,
+      days: Array.from(dayMap.entries())
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([date, d]) => ({
+          date,
+          uptimePercentage: d.total > 0 ? Math.round((d.up / d.total) * 1000) / 10 : null,
+          avgResponseMs:    d.up > 0 ? Math.round(d.sumMs / d.up) : null,
+        })),
+    }));
+
+    return c.json({ services });
   });
 
   // ── Admin CRUD (super_admin only) ───────────────────────────────────────────

@@ -516,3 +516,36 @@ CREATE TABLE incident_updates (
   translations JSONB,
   created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+-- ── question_tags ─────────────────────────────────────────────
+CREATE TABLE question_tags (
+  id       SERIAL       PRIMARY KEY,
+  bank_id  INTEGER      NOT NULL REFERENCES question_banks(id) ON DELETE CASCADE,
+  name     VARCHAR(50)  NOT NULL,
+  color    VARCHAR(7)   NOT NULL DEFAULT '#6366f1',
+  UNIQUE(bank_id, name)
+);
+
+CREATE TABLE question_tag_assignments (
+  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+  tag_id      INTEGER NOT NULL REFERENCES question_tags(id) ON DELETE CASCADE,
+  PRIMARY KEY (question_id, tag_id)
+);
+
+-- ── material_public_tokens ────────────────────────────────────
+CREATE TABLE material_public_tokens (
+  id          SERIAL      PRIMARY KEY,
+  token       UUID        NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+  material_id INTEGER     NOT NULL REFERENCES materials(id) ON DELETE CASCADE,
+  expires_at  TIMESTAMPTZ NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── uptime_checks ─────────────────────────────────────────────
+CREATE TABLE uptime_checks (
+  id               SERIAL       PRIMARY KEY,
+  service_name     VARCHAR(100) NOT NULL,
+  status           VARCHAR(20)  NOT NULL,
+  response_time_ms INTEGER,
+  checked_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
