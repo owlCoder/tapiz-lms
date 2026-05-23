@@ -31,6 +31,8 @@ export const faculties = pgTable("faculties", {
   licenseExpiresAt: timestamp("license_expires_at", { withTimezone: true }),
   licenseUpdatedAt: timestamp("license_updated_at", { withTimezone: true }),
   isActive:         boolean("is_active").default(true),
+  logoUrl:          text("logo_url"),
+  logoFileId:       text("logo_file_id"),
   createdAt:        timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 

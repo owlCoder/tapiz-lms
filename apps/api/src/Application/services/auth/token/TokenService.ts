@@ -27,6 +27,7 @@ export class TokenService implements ITokenService {
       facultyName: institutionalContext?.facultyName ?? null,
       departmentId: institutionalContext?.departmentId ?? null,
       chairId: institutionalContext?.chairId ?? null,
+      facultyLogoUrl: institutionalContext?.facultyLogoUrl ?? null,
     };
     return jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
   }

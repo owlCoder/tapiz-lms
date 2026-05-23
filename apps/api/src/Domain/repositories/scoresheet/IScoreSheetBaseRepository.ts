@@ -7,4 +7,5 @@ export interface IScoreSheetBaseRepository {
   createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>>;
   deleteSheet(sheetId: number): Promise<Result<void>>;
   renameSheet(sheetId: number, name: string): Promise<Result<void>>;
+  setLocked(sheetId: number, locked: boolean): Promise<Result<void>>;
 }

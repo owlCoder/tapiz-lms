@@ -20,6 +20,8 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
     licenseExpiresAt: row.licenseExpiresAt,
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,
+    logoUrl: row.logoUrl ?? null,
+    logoFileId: row.logoFileId ?? null,
     createdAt: row.createdAt,
   };
 }

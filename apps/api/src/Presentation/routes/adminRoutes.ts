@@ -188,5 +188,27 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     return sendError(c, "universityId je obavezan", 400);
   });
 
+  r.post("/faculties/:id/logo", async (c) => {
+    const id = intParam(c.req.param("id"));
+    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    let form: FormData;
+    try { form = await c.req.formData(); } catch { return sendError(c, "Neispravan multipart/form-data zahtev", 400); }
+    const fileField = form.get("logo");
+    if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'logo' je obavezno", 400);
+    const file = fileField as File;
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const result = await institutionService.uploadFacultyLogo(id, file.name, file.type || "image/png", buffer);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.delete("/faculties/:id/logo", async (c) => {
+    const id = intParam(c.req.param("id"));
+    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const result = await institutionService.deleteFacultyLogo(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   return r;
 }

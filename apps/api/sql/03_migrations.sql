@@ -1,4 +1,33 @@
 -- ══════════════════════════════════════════════════════════════
+-- Feature 9 — Branding logo za fakultet
+-- ══════════════════════════════════════════════════════════════
+
+ALTER TABLE faculties ADD COLUMN IF NOT EXISTS logo_url     VARCHAR(500) NULL;
+ALTER TABLE faculties ADD COLUMN IF NOT EXISTS logo_file_id VARCHAR(500) NULL;
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature 3 — Zaključavanje sheet-a
+-- ══════════════════════════════════════════════════════════════
+
+ALTER TABLE score_sheets ADD COLUMN IF NOT EXISTS is_locked BOOLEAN NOT NULL DEFAULT FALSE;
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature 5 — TODO lista za asistenta
+-- ══════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS assistant_todos (
+  id           SERIAL        PRIMARY KEY,
+  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  content      TEXT          NOT NULL,
+  is_done      BOOLEAN       NOT NULL DEFAULT FALSE,
+  position     INTEGER       NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_assistant_todos_assistant ON assistant_todos (assistant_id);
+
+-- ══════════════════════════════════════════════════════════════
 -- ETAPA 1 — Plan sistem (ALTER TABLE assistants)
 -- ══════════════════════════════════════════════════════════════
 

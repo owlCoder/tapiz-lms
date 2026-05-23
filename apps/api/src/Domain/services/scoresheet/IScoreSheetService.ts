@@ -7,6 +7,9 @@ import { ITransferService } from "./transfer/ITransferService";
 import { Result } from "../../../shared/result";
 import { StudentSheetView } from "../../dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../dto/scoresheet/SubjectWithSheets";
+import { StudentProgressEntry } from "./ISheetService";
+
+export type { StudentProgressEntry };
 
 export interface IScoreSheetService extends
   ICellService,

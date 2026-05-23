@@ -200,6 +200,15 @@ export function createKnowledgeRouter(
     return c.json(result.value);
   });
 
+  // GET /knowledge/quizzes/:quizId/question-stats — statistike po pitanjima
+  r.get("/quizzes/:quizId/question-stats", authenticate, authorize("assistant"), async (c) => {
+    const quizId = intParam(c.req.param("quizId"));
+    if (isNaN(quizId)) return sendError(c, "quizId mora biti broj", 400);
+    const result = await quizService.getQuestionStats(quizId, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   // ═══════════════════════════════════════════════════════════════════
   // QUIZ ATTEMPTS (student)
   // ═══════════════════════════════════════════════════════════════════

@@ -23,6 +23,7 @@ export interface SheetFullView {
   id: number;
   name: string;
   academicYear: string;
+  isLocked?: boolean;
   subject: { id: number; name: string; code: string };
   columns: SheetColumnView[];
   rows: SheetRowView[];

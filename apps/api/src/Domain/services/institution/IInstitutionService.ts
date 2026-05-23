@@ -18,6 +18,8 @@ export interface IInstitutionService {
   updateFaculty(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>>;
   deleteFaculty(id: number): Promise<Result<void>>;
   setFacultyLicense(id: number, plan: Faculty["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<Faculty>>;
+  uploadFacultyLogo(id: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<Faculty>>;
+  deleteFacultyLogo(id: number): Promise<Result<Faculty>>;
 
   getDepartmentsByFaculty(facultyId: number): Promise<Result<Department[]>>;
   createDepartment(data: Omit<Department, "id" | "createdAt">): Promise<Result<Department>>;

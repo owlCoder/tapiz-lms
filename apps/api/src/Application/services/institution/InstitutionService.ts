@@ -9,6 +9,9 @@ import type { Chair } from "../../../Domain/models/Chair";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Err } from "../../../shared/result";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+
+const MAX_LOGO_SIZE = 2 * 1024 * 1024;
 
 export class InstitutionService implements IInstitutionService {
   constructor(
@@ -16,6 +19,7 @@ export class InstitutionService implements IInstitutionService {
     private readonly facultyRepo: IFacultyRepository,
     private readonly departmentRepo: IDepartmentRepository,
     private readonly chairRepo: IChairRepository,
+    private readonly storage: IFileStorageProvider,
   ) {}
 
   // ── Universities ────────────────────────────────────────────────────────────
@@ -81,6 +85,47 @@ export class InstitutionService implements IInstitutionService {
       licenseExpiresAt,
       licenseUpdatedAt: new Date(),
     });
+  }
+
+  async uploadFacultyLogo(id: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<Faculty>> {
+    if (mimeType !== "image/png") return Err("Logo mora biti PNG fajl", StatusByCode[ErrorCode.VALIDATION]);
+    if (buffer.byteLength > MAX_LOGO_SIZE) return Err("Logo ne sme biti veći od 2 MB", StatusByCode[ErrorCode.VALIDATION]);
+
+    const existing = await this.facultyRepo.findById(id);
+    if (!existing.ok) return existing;
+    if (!existing.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    if (existing.value.logoFileId) {
+      try { await this.storage.delete(existing.value.logoFileId); } catch { /* ignore */ }
+    }
+
+    let uploaded;
+    try {
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `faculty-logos`);
+    } catch (e) {
+      return Err(`Greška pri upload-u: ${e instanceof Error ? e.message : String(e)}`, StatusByCode[ErrorCode.INTERNAL]);
+    }
+
+    let logoUrl: string;
+    try {
+      logoUrl = await this.storage.getDownloadUrl(uploaded.fileId);
+    } catch {
+      logoUrl = uploaded.fileId;
+    }
+
+    return this.facultyRepo.update(id, { logoUrl, logoFileId: uploaded.fileId });
+  }
+
+  async deleteFacultyLogo(id: number): Promise<Result<Faculty>> {
+    const existing = await this.facultyRepo.findById(id);
+    if (!existing.ok) return existing;
+    if (!existing.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    if (existing.value.logoFileId) {
+      try { await this.storage.delete(existing.value.logoFileId); } catch { /* ignore */ }
+    }
+
+    return this.facultyRepo.update(id, { logoUrl: null, logoFileId: null });
   }
 
   // ── Departments ─────────────────────────────────────────────────────────────

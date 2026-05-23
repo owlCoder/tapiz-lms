@@ -47,9 +47,10 @@ export class LoginService implements ILoginService {
     }
     let facShortName: string | null = null;
     let facName: string | null = null;
+    let facLogoUrl: string | null = null;
     if (assistant.facultyId && this.facultyRepo) {
       const r = await this.facultyRepo.findById(assistant.facultyId);
-      if (r.ok) { facShortName = r.value?.shortName ?? null; facName = r.value?.name ?? null; }
+      if (r.ok) { facShortName = r.value?.shortName ?? null; facName = r.value?.name ?? null; facLogoUrl = r.value?.logoUrl ?? null; }
     }
 
     return this.tokenService.generateToken(
@@ -64,6 +65,7 @@ export class LoginService implements ILoginService {
         facultyName: facName,
         departmentId: assistant.departmentId,
         chairId: assistant.chairId,
+        facultyLogoUrl: facLogoUrl,
       },
     );
   }

@@ -33,6 +33,7 @@ import { UniversityRepository }           from "../repositories/institution/Univ
 import { FacultyRepository }              from "../repositories/institution/FacultyRepository";
 import { DepartmentRepository }           from "../repositories/institution/DepartmentRepository";
 import { ChairRepository }                from "../repositories/institution/ChairRepository";
+import { TodoRepository }                from "../repositories/todo/TodoRepository";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -69,6 +70,7 @@ export interface AppRepositories {
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
   chairRepo:              ChairRepository;
+  todoRepo:               TodoRepository;
 }
 
 export function buildRepositories(db: Db): AppRepositories {
@@ -107,5 +109,6 @@ export function buildRepositories(db: Db): AppRepositories {
     facultyRepo:            new FacultyRepository(db),
     departmentRepo:         new DepartmentRepository(db),
     chairRepo:              new ChairRepository(db),
+    todoRepo:               new TodoRepository(db),
   };
 }

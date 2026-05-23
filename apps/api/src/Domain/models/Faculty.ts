@@ -13,5 +13,7 @@ export interface Faculty {
   licenseExpiresAt: Date | null;
   licenseUpdatedAt: Date | null;
   isActive: boolean | null;
+  logoUrl: string | null;
+  logoFileId: string | null;
   createdAt: Date | null;
 }

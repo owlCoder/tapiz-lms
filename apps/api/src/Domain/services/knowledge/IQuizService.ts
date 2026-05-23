@@ -5,6 +5,22 @@ import type {
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
 } from "../../dto/knowledge/QuizDto";
 
+export interface QuestionStatEntry {
+  questionId: number;
+  questionText: string;
+  totalAnswers: number;
+  correctCount: number;
+  incorrectCount: number;
+  correctPercentage: number;
+  difficulty: "easy" | "medium" | "hard";
+}
+
+export interface QuestionStatsDto {
+  quizId: number;
+  totalAttempts: number;
+  questions: QuestionStatEntry[];
+}
+
 export interface IQuizService {
   getQuizzes(subjectId: number, assistantId?: number): Promise<Result<QuizSummaryDto[]>>;
   getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>>;
@@ -19,4 +35,5 @@ export interface IQuizService {
 
   getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>>;
   getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>>;
+  getQuestionStats(quizId: number, assistantId: number): Promise<Result<QuestionStatsDto>>;
 }

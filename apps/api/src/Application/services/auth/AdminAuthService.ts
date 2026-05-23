@@ -67,10 +67,12 @@ export class AdminAuthService implements IAdminAuthService {
       let fmPlan = "starter";
       let facShortName: string | null = null, facName: string | null = null;
       let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
+      let facLogoUrl: string | null = null;
       const fac = await this.facultyRepo.findById(fm.facultyId);
       if (fac.ok && fac.value) {
         facShortName = fac.value.shortName ?? null;
         facName = fac.value.name ?? null;
+        facLogoUrl = fac.value.logoUrl ?? null;
         univId = fac.value.universityId ?? null;
         if (fac.value.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
           fmPlan = fac.value.plan ?? "starter";
@@ -87,7 +89,7 @@ export class AdminAuthService implements IAdminAuthService {
         }
       }
       const token = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null },
+        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null, facultyLogoUrl: facLogoUrl },
         JWT_SECRET,
         { expiresIn: "8h" },
       );

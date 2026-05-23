@@ -34,6 +34,8 @@ CREATE TABLE faculties (
   license_expires_at  TIMESTAMPTZ,
   license_updated_at  TIMESTAMPTZ,
   is_active           BOOLEAN                  DEFAULT TRUE,
+  logo_url            VARCHAR(500),
+  logo_file_id        VARCHAR(500),
   created_at          TIMESTAMPTZ              DEFAULT NOW()
 );
 
@@ -217,6 +219,7 @@ CREATE TABLE score_sheets (
   name            VARCHAR(200)  NOT NULL,
   "academicYear"  VARCHAR(20)   NOT NULL,
   "isActive"      BOOLEAN       NOT NULL DEFAULT TRUE,
+  is_locked       BOOLEAN       NOT NULL DEFAULT FALSE,
   "createdAt"     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   subject_id      INTEGER       NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
@@ -478,6 +481,17 @@ CREATE TABLE submission_files (
   "mimeType"    VARCHAR(127)  NOT NULL DEFAULT 'application/octet-stream',
   size          INTEGER       NOT NULL DEFAULT 0,
   "uploadedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── assistant_todos ──────────────────────────────────────────
+CREATE TABLE assistant_todos (
+  id           SERIAL        PRIMARY KEY,
+  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  content      TEXT          NOT NULL,
+  is_done      BOOLEAN       NOT NULL DEFAULT FALSE,
+  position     INTEGER       NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 -- ── incidents ────────────────────────────────────────────────

@@ -48,9 +48,11 @@ import { MaintenanceService }            from "../../Application/services/mainte
 import { InstitutionService }            from "../../Application/services/institution/InstitutionService";
 import { AdminService }                  from "../../Application/services/admin/AdminService";
 import { FacultyManagerService }         from "../../Application/services/facultyManager/FacultyManagerService";
+import { TodoService }                   from "../../Application/services/todo/TodoService";
 
 export interface AppServices {
   authService:             AuthService;
+  todoService:             TodoService;
   twoFactorService:        TwoFactorService;
   assistantService:        AssistantBaseService;
   studentService:          StudentBaseService;
@@ -120,7 +122,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const sheetSvc        = new SheetService(r.sheetBaseRepo, r.subjectBaseRepo, r.assistantRepo, accessHelper, r.cellRepo, r.columnRepo, r.rowRepo);
   const columnSvc       = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper);
   const rowSvc          = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper);
-  const cellSvc         = new CellService(r.cellRepo, r.rowRepo, accessHelper);
+  const cellSvc         = new CellService(r.cellRepo, r.rowRepo, accessHelper, r.sheetBaseRepo);
   const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectBaseRepo, r.subjectEnrollmentRepo);
   const enrollmentSvc   = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc     = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);
@@ -147,14 +149,17 @@ export function buildServices(r: AppRepositories): AppServices {
   const reportService       = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo);
   const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo);
   const maintenanceService  = new MaintenanceService();
-  const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);
+  const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo, storageService);
   const adminService        = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
   const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo);
+
+  const todoService = new TodoService(r.todoRepo);
 
   return {
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
     postService, materialService, quizService, bankService, practicalService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
+    todoService,
   };
 }

@@ -113,4 +113,13 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
       return Err("Greška pri preimenovanju tabele", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async setLocked(sheetId: number, locked: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(scoreSheets).set({ isLocked: locked, updatedAt: new Date() }).where(eq(scoreSheets.id, sheetId));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri zaključavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

@@ -10,6 +10,7 @@ export const scoreSheets = pgTable("score_sheets", {
   name:         varchar("name", { length: 200 }).notNull(),
   academicYear: varchar("academicYear", { length: 20 }).notNull(),
   isActive:     boolean("isActive").notNull().default(true),
+  isLocked:     boolean("is_locked").notNull().default(false),
   createdAt:    timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:    timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
   subject_id:   integer("subject_id").notNull().references(() => subjects.id),

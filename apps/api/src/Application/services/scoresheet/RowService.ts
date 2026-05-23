@@ -23,6 +23,7 @@ export class RowService implements IRowService {
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
     return this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
       position: sheet.rows.length,
@@ -35,6 +36,8 @@ export class RowService implements IRowService {
     if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
     return this.rowRepo.deleteRow(rowId);
   }
 
