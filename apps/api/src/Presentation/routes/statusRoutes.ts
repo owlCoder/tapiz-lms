@@ -108,6 +108,30 @@ export function createStatusRouter(): Hono {
         })),
     }));
 
+    // Fire-and-forget uptime record (max one per hour per service)
+    const now = new Date();
+    const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
+    db.select({ checked_at: uptime_checks.checked_at })
+      .from(uptime_checks)
+      .where(lt(uptime_checks.checked_at, oneHourAgo))
+      .limit(1)
+      .then(recent => {
+        if (recent.length > 0) return;
+        const rows = [
+          { service_name: "Tapiz REST API",  status: "up" as const, response_time_ms: dbProbe.latency ?? null },
+          { service_name: "PostgreSQL",       status: dbProbe.ok ? "up" as const : "down" as const, response_time_ms: dbProbe.latency ?? null },
+          ...(STORAGE_URL ? [{ service_name: "Tapiz Storage Service", status: storageProbe!.ok ? "up" as const : "down" as const, response_time_ms: storageProbe!.latency ?? null }] : []),
+          ...(MAIL_URL    ? [{ service_name: "Tapiz Email Service",   status: mailProbe!.ok   ? "up" as const : "down" as const, response_time_ms: mailProbe!.latency   ?? null }] : []),
+          ...(PDF_URL     ? [{ service_name: "Tapiz PDF Service",     status: pdfProbe!.ok    ? "up" as const : "down" as const, response_time_ms: pdfProbe!.latency    ?? null }] : []),
+          ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok  ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency  ?? null }] : []),
+        ];
+        const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        db.delete(uptime_checks).where(lt(uptime_checks.checked_at, thirtyDaysAgo))
+          .then(() => db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now }))))
+          .catch(() => {});
+      })
+      .catch(() => {});
+
     return c.json({
       updated_at:          new Date().toISOString(),
       has_active_incident: incidentsOut.some(i => i.status !== "resolved"),
@@ -164,7 +188,7 @@ export function createStatusRouter(): Hono {
     const rows = await db
       .select()
       .from(uptime_checks)
-      .where(lt(since, uptime_checks.checked_at));
+      .where(sql`${uptime_checks.checked_at} >= ${since}`);
 
     const byService = new Map<string, Map<string, { total: number; up: number; sumMs: number }>>();
     for (const row of rows) {
