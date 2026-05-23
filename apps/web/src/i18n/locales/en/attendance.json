@@ -83,7 +83,11 @@
     "colStudent": "Student",
     "colIndex": "Index",
     "colAttendance": "Total attendance",
-    "colByType": "By type"
+    "colByType": "By type",
+    "kpiEnrolled": "Enrolled",
+    "kpiRegular": "Regular students",
+    "kpiSessions": "Total sessions",
+    "kpiOfEnrolled": "% of enrolled"
   },
   "sessionCard": {
     "active": "Active",

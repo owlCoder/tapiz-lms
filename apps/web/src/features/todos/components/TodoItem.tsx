@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Trash, Edit, Check, X } from "../../../shared/components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
 interface Props {
@@ -14,22 +15,19 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
   const { t } = useTranslation("misc");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(todo.content);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (editing) {
-      textareaRef.current?.focus();
-      textareaRef.current?.select();
+      inputRef.current?.focus();
+      inputRef.current?.select();
     }
   }, [editing]);
 
   const commitEdit = () => {
     const trimmed = draft.trim();
-    if (trimmed && trimmed !== todo.content) {
-      onUpdate(todo.id, trimmed);
-    } else {
-      setDraft(todo.content);
-    }
+    if (trimmed && trimmed !== todo.content) onUpdate(todo.id, trimmed);
+    else setDraft(todo.content);
     setEditing(false);
   };
 
@@ -39,51 +37,56 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commitEdit(); }
+    if (e.key === "Enter") { e.preventDefault(); commitEdit(); }
     if (e.key === "Escape") cancelEdit();
   };
 
   return (
-    <div className="group flex items-start gap-3 px-4 py-3 border-b border-border last:border-b-0 bg-ink-200 hover:bg-ink-300 transition-colors">
+    <div
+      className="group flex items-center gap-3 px-4 py-3 border-b border-border last:border-b-0 transition-colors"
+      style={{ background: "var(--color-ink-200)" }}
+      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)"}
+      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "var(--color-ink-200)"}
+    >
+      {/* Checkbox */}
       <button
         onClick={() => onToggle(todo.id, !todo.is_done)}
-        className="mt-0.5 shrink-0 w-4 h-4 rounded border border-border bg-ink-100 flex items-center justify-center transition-colors hover:border-primary-300"
-        style={todo.is_done ? { background: "var(--color-primary-300)", borderColor: "var(--color-primary-300)" } : undefined}
+        className="shrink-0 w-4 h-4 flex items-center justify-center border transition-colors"
+        style={todo.is_done
+          ? { background: "var(--color-primary-400)", borderColor: "var(--color-primary-400)" }
+          : { background: "var(--color-ink-300)", borderColor: "var(--color-border-hi)" }
+        }
         aria-label={todo.is_done ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
       >
-        {todo.is_done && <Check size={10} className="text-white" />}
+        {todo.is_done && <Check size={10} style={{ color: "#000" }} />}
       </button>
 
+      {/* Content */}
       <div className="flex-1 min-w-0">
         {editing ? (
-          <div className="flex flex-col gap-1.5">
-            <textarea
-              ref={textareaRef}
+          <div className="flex items-center gap-2">
+            <input
+              ref={inputRef}
+              type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={handleKeyDown}
-              rows={2}
-              className="w-full resize-none rounded border border-primary-300 bg-ink-100 px-2 py-1 text-sm text-txt-1 focus:outline-none focus:ring-2 focus:ring-primary-300/40"
+              className="flex-1 px-2 py-1 text-sm bg-ink-300 border border-primary-400 text-txt-1 focus:outline-none"
             />
-            <div className="flex gap-1.5">
-              <button
-                onClick={commitEdit}
-                className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded bg-primary-300 text-white hover:opacity-90 transition-opacity"
-              >
-                <Check size={10} /> {t("todos.save")}
-              </button>
-              <button
-                onClick={cancelEdit}
-                className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded border border-border text-txt-3 hover:bg-ink-400 transition-colors"
-              >
-                <X size={10} /> {t("todos.cancel")}
-              </button>
-            </div>
+            <Button variant="primary" size="sm" icon={<Check size={10} />} onClick={commitEdit}>
+              {t("todos.save")}
+            </Button>
+            <Button variant="ghost" size="sm" icon={<X size={10} />} onClick={cancelEdit}>
+              {t("todos.cancel")}
+            </Button>
           </div>
         ) : (
           <p
-            className="text-sm text-txt-1 whitespace-pre-wrap wrap-break-word leading-relaxed cursor-pointer"
-            style={todo.is_done ? { opacity: 0.45, textDecoration: "line-through" } : undefined}
+            className="text-sm wrap-break-word leading-relaxed"
+            style={{
+              color: todo.is_done ? "var(--color-txt-4)" : "var(--color-txt-1)",
+              textDecoration: todo.is_done ? "line-through" : undefined,
+            }}
             onDoubleClick={() => setEditing(true)}
           >
             {todo.content}
@@ -91,18 +94,25 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
         )}
       </div>
 
+      {/* Actions */}
       {!editing && (
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={() => setEditing(true)}
-            className="p-1 rounded text-txt-4 hover:text-txt-1 hover:bg-ink-400 transition-colors"
+            className="p-1.5 transition-colors"
+            style={{ color: "var(--color-txt-4)" }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)"}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
             aria-label={t("todos.ariaEdit")}
           >
             <Edit size={13} />
           </button>
           <button
             onClick={() => onDelete(todo.id)}
-            className="p-1 rounded text-txt-4 hover:text-warn hover:bg-ink-400 transition-colors"
+            className="p-1.5 transition-colors"
+            style={{ color: "var(--color-txt-4)" }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--color-danger, #f87171)"}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--color-txt-4)"}
             aria-label={t("todos.ariaDelete")}
           >
             <Trash size={13} />

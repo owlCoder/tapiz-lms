@@ -45,7 +45,9 @@
       "resolved": "Rešeno"
     },
     "uptimeTitle": "Uptime — poslednjih 30 dana",
-    "uptimeNoData": "Nema podataka"
+    "uptimeNoData": "Nema podataka",
+    "uptimeToday": "Danas",
+    "uptimeDaysAgo": "Pre {{count}} dana"
   },
   "attendance": {
     "status": {

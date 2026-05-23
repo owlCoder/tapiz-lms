@@ -28,8 +28,8 @@ export function ConfirmDialog({
   danger = false,
 }: ConfirmDialogProps) {
   const { t } = useTranslation("common");
-  const resolvedConfirm = confirmLabel ?? t("actions.confirm");
-  const resolvedCancel = cancelLabel ?? t("actions.cancel");
+  const resolvedConfirm = confirmLabel ?? t("common.confirm");
+  const resolvedCancel = cancelLabel ?? t("common.cancel");
   return createPortal(
     <div className="fixed inset-0 z-300 flex items-center justify-center px-4"
       style={{ background: "rgba(5,6,8,0.4)", backdropFilter: "blur(8px)" }}

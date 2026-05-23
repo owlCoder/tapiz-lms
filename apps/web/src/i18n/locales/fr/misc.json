@@ -45,7 +45,9 @@
       "resolved": "Résolu"
     },
     "uptimeTitle": "Uptime — 30 derniers jours",
-    "uptimeNoData": "Aucune donnée"
+    "uptimeNoData": "Aucune donnée",
+    "uptimeToday": "Aujourd'hui",
+    "uptimeDaysAgo": "Il y a {{count}} jours"
   },
   "attendance": {
     "status": {

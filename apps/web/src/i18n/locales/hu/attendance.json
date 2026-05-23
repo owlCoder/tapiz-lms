@@ -73,7 +73,11 @@
     "colStudent": "Hallgató",
     "colIndex": "Azonosító",
     "colAttendance": "Összes jelenlét",
-    "colByType": "Típus szerint"
+    "colByType": "Típus szerint",
+    "kpiEnrolled": "Beiratkozott",
+    "kpiRegular": "Rendszeres hallgatók",
+    "kpiSessions": "Összes foglalkozás",
+    "kpiOfEnrolled": "% a beiratkozottakból"
   },
   "sessionCard": {
     "active": "Aktív",

@@ -1,4 +1,5 @@
 // KPI strip: no-shows count, % of enrolled, total sessions scoped to filter.
+import { useTranslation } from "react-i18next";
 import { Users, Alert, CheckCircle } from "../../../../shared/components/icons";
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, filterLabel }: Props) {
+  const { t } = useTranslation("attendance");
   const pct = totalEnrolled > 0 ? Math.round((noShowCount / totalEnrolled) * 100) : 0;
   const safe = totalEnrolled - noShowCount;
 
@@ -19,7 +21,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
           <Users size={16} />
         </div>
         <div>
-          <div className="kicker text-txt-4">Upisanih</div>
+          <div className="kicker text-txt-4">{t("absences.kpiEnrolled")}</div>
           <div className="font-(--font-mono) text-xl text-txt-1">{totalEnrolled}</div>
         </div>
       </div>
@@ -31,7 +33,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
         <div>
           <div className="kicker text-txt-4">{filterLabel}</div>
           <div className="font-(--font-mono) text-xl text-warn">{noShowCount}</div>
-          <div className="font-(--font-mono) text-[10px] text-txt-4">{pct}% od upisanih</div>
+          <div className="font-(--font-mono) text-[10px] text-txt-4">{pct}{t("absences.kpiOfEnrolled")}</div>
         </div>
       </div>
 
@@ -40,9 +42,9 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
           <CheckCircle size={16} />
         </div>
         <div>
-          <div className="kicker text-txt-4">Redovni studenti</div>
+          <div className="kicker text-txt-4">{t("absences.kpiRegular")}</div>
           <div className="font-(--font-mono) text-xl text-signal-400">{safe}</div>
-          <div className="font-(--font-mono) text-[10px] text-txt-4">{totalEnrolled > 0 ? 100 - pct : 0}% od upisanih</div>
+          <div className="font-(--font-mono) text-[10px] text-txt-4">{totalEnrolled > 0 ? 100 - pct : 0}{t("absences.kpiOfEnrolled")}</div>
         </div>
       </div>
 
@@ -51,7 +53,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
           <span className="font-(--font-mono) text-sm">#</span>
         </div>
         <div>
-          <div className="kicker text-txt-4">Ukupno termina</div>
+          <div className="kicker text-txt-4">{t("absences.kpiSessions")}</div>
           <div className="font-(--font-mono) text-xl text-txt-1">{totalSessions}</div>
         </div>
       </div>

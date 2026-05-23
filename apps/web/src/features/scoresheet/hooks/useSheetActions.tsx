@@ -148,6 +148,7 @@ export function useSheetActions(
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
       title: t("confirm.deleteSheetTitle"), description: t("confirm.deleteSheetDesc"),
+      icon: <Trash size={18} className="text-red-600" />, danger: true,
       onConfirm: async () => {
         setConfirm(null);
         await scoreSheetService.delete(sheetId);

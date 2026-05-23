@@ -83,7 +83,11 @@
     "colStudent": "Студент",
     "colIndex": "Индекс",
     "colAttendance": "Укупно присуство",
-    "colByType": "По типу"
+    "colByType": "По типу",
+    "kpiEnrolled": "Уписаних",
+    "kpiRegular": "Редовни студенти",
+    "kpiSessions": "Укупно термина",
+    "kpiOfEnrolled": "% од уписаних"
   },
   "sessionCard": {
     "active": "Активан",

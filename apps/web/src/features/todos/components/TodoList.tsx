@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
+import { CheckSquare } from "../../../shared/components/icons";
 
 interface Props {
   todos: TodoSummaryDto[];
@@ -16,31 +17,23 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
 
   if (todos.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="w-10 h-10 rounded-full bg-ink-300 flex items-center justify-center mb-3">
-          <span className="text-xl">✓</span>
-        </div>
+      <div className="card flex flex-col items-center justify-center py-16 text-center gap-3">
+        <CheckSquare size={32} className="text-txt-4 opacity-40" />
         <p className="text-sm text-txt-3">{t("todos.empty")}</p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {pending.length > 0 && (
         <div>
-          <div className="px-1 mb-1 text-[11px] font-semibold uppercase tracking-widest text-txt-4">
+          <p className="kicker text-txt-4 mb-2">
             {t("todos.pending", { count: pending.length })}
-          </div>
+          </p>
           <div className="border border-border overflow-hidden">
             {pending.map((todo) => (
-              <TodoItem
-                key={todo.id}
-                todo={todo}
-                onToggle={onToggle}
-                onUpdate={onUpdate}
-                onDelete={onDelete}
-              />
+              <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
             ))}
           </div>
         </div>
@@ -48,18 +41,12 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
 
       {done.length > 0 && (
         <div>
-          <div className="px-1 mb-1 text-[11px] font-semibold uppercase tracking-widest text-txt-4">
+          <p className="kicker text-txt-4 mb-2">
             {t("todos.done", { count: done.length })}
-          </div>
+          </p>
           <div className="border border-border overflow-hidden">
             {done.map((todo) => (
-              <TodoItem
-                key={todo.id}
-                todo={todo}
-                onToggle={onToggle}
-                onUpdate={onUpdate}
-                onDelete={onDelete}
-              />
+              <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
             ))}
           </div>
         </div>

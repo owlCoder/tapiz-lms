@@ -83,7 +83,11 @@
     "colStudent": "Student",
     "colIndex": "Indeks",
     "colAttendance": "Ukupno prisustvo",
-    "colByType": "Po tipu"
+    "colByType": "Po tipu",
+    "kpiEnrolled": "Upisanih",
+    "kpiRegular": "Redovni studenti",
+    "kpiSessions": "Ukupno termina",
+    "kpiOfEnrolled": "% od upisanih"
   },
   "sessionCard": {
     "active": "Aktivan",

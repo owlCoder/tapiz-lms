@@ -51,7 +51,7 @@ export default function TodosPage() {
   const doneCount = todos.filter((t) => t.is_done).length;
 
   return (
-    <Layout>
+    <Layout wide>
       <div className="space-y-5">
         <PageHeader
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
@@ -70,7 +70,7 @@ export default function TodosPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-12 animate-pulse rounded border border-border bg-ink-200"
+                className="h-12 animate-pulse border border-border bg-ink-200"
               />
             ))}
           </div>

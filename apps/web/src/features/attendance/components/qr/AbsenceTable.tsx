@@ -92,7 +92,13 @@ function SortTh({
     >
       <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
         {children}
-        <span style={{ fontSize: 8, opacity: 0.7 }}>{active ? (sortDir === "asc" ? "?" : "?") : ""}</span>
+        {active && (
+          <svg width="8" height="8" viewBox="0 0 8 8" style={{ opacity: 0.7, flexShrink: 0 }}>
+            {sortDir === "asc"
+              ? <polyline points="1,6 4,2 7,6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              : <polyline points="1,2 4,6 7,2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />}
+          </svg>
+        )}
       </span>
     </th>
   );

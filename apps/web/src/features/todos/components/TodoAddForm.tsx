@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "../../../shared/components/icons";
+import { Button } from "../../../shared/components/ui/forms/Button";
 
 interface Props {
   onCreate: (content: string) => void;
@@ -22,22 +23,24 @@ export function TodoAddForm({ onCreate }: Props) {
   };
 
   return (
-    <div className="flex gap-2 items-end">
-      <textarea
+    <div className="flex flex-col sm:flex-row gap-2">
+      <input
+        type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("todos.placeholder")}
-        rows={2}
-        className="flex-1 resize-none rounded border border-border bg-ink-200 px-3 py-2 text-sm text-txt-1 placeholder:text-txt-4 focus:outline-none focus:ring-2 focus:ring-primary-300/40 focus:border-primary-300 transition-colors"
+        className="flex-1 px-3 py-2 text-sm bg-ink-200 border border-border-hi text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400 transition-colors"
       />
-      <button
+      <Button
+        variant="primary"
+        icon={<Plus size={14} />}
         onClick={submit}
         disabled={!value.trim()}
-        className="flex items-center gap-1.5 px-3 py-2 rounded bg-primary-300 text-white text-sm font-medium hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity shrink-0"
+        className="w-full sm:w-auto justify-center"
       >
-        <Plus size={14} /> {t("todos.add")}
-      </button>
+        {t("todos.add")}
+      </Button>
     </div>
   );
 }

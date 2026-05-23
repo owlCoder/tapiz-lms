@@ -45,7 +45,9 @@
       "resolved": "Megoldva"
     },
     "uptimeTitle": "Uptime — az utóbbi 30 nap",
-    "uptimeNoData": "Nincs adat"
+    "uptimeNoData": "Nincs adat",
+    "uptimeToday": "Ma",
+    "uptimeDaysAgo": "{{count}} napja"
   },
   "attendance": {
     "status": {

@@ -73,7 +73,11 @@
     "colStudent": "Étudiant",
     "colIndex": "Identifiant",
     "colAttendance": "Présence totale",
-    "colByType": "Par type"
+    "colByType": "Par type",
+    "kpiEnrolled": "Inscrits",
+    "kpiRegular": "Étudiants réguliers",
+    "kpiSessions": "Total des séances",
+    "kpiOfEnrolled": "% des inscrits"
   },
   "sessionCard": {
     "active": "Actif",
