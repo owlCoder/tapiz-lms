@@ -53,7 +53,7 @@ export function QuestionTagSelector({ questionId, bankId, bankTags, questionTags
                 <span>{t.name}</span>
               </label>
             ))}
-            <button className={styles.close} onClick={() => setOpen(false)}>Zatvori</button>
+            <button className={styles.close} onClick={() => setOpen(false)}>{t("attempt.close")}</button>
           </div>
         )}
       </div>

@@ -144,7 +144,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         <div>
           <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{bankName}</h3>
           <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-            {questions.length} {questions.length === 1 ? "pitanje" : "pitanja"}
+            {t("banks.questions_other", { count: questions.length })}
           </p>
         </div>
         {!isFormOpen && (
@@ -154,6 +154,8 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         )}
       </div>
 
+      <BankTagsPanel bankId={bankId} />
+
       {isFormOpen && (
         <QuestionInlineForm
           title={editingQuestion ? t("banks.editQuestionTitle") : t("banks.newQuestion")}
@@ -162,12 +164,15 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
           onSubmit={() => editingQuestion ? updateMutation.mutate() : addMutation.mutate()}
           onCancel={cancelForm}
           isPending={addMutation.isPending || updateMutation.isPending}
+          bankId={bankId}
+          bankTags={bankTags}
+          editingQuestionId={editingQuestion?.id ?? null}
         />
       )}
 
       {questions.length === 0 && !isFormOpen ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema pitanja u ovoj banci.</p>
+          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("banks.noQuestionsEmpty")}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -214,7 +219,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               </div>
               {q.explanation && (
                 <p className="text-xs italic pl-2" style={{ color: "var(--color-txt-4)" }}>
-                  Objašnjenje: {q.explanation}
+                  {t("banks.explanationPrefix")}{q.explanation}
                 </p>
               )}
               <QuestionTagSelector
@@ -227,8 +232,6 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
           ))}
         </div>
       )}
-
-      <BankTagsPanel bankId={bankId} />
 
       {confirmDeleteQ && (
         <ConfirmDialog
@@ -256,7 +259,7 @@ interface FormState {
 }
 
 function QuestionInlineForm({
-  title, form, setForm, onSubmit, onCancel, isPending,
+  title, form, setForm, onSubmit, onCancel, isPending, bankId, bankTags, editingQuestionId,
 }: {
   title: string;
   form: FormState;
@@ -264,6 +267,9 @@ function QuestionInlineForm({
   onSubmit: () => void;
   onCancel: () => void;
   isPending: boolean;
+  bankId: number;
+  bankTags: import("../../models/QuestionBank").QuestionTagDto[];
+  editingQuestionId: number | null;
 }) {
   const { t } = useTranslation("knowledge");
   const canSubmit =
@@ -297,7 +303,7 @@ function QuestionInlineForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Tip pitanja</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTypePitanja")}</label>
         <div className="flex gap-2 flex-wrap">
           {(["single", "multiple", "truefalse"] as QuestionType[]).map(qtype => (
             <button
@@ -318,7 +324,7 @@ function QuestionInlineForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Tekst pitanja</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTextPitanja")}</label>
         <textarea
           rows={3}
           value={form.text}
@@ -331,7 +337,7 @@ function QuestionInlineForm({
 
       <div className="flex gap-4 items-center">
         <div className="w-32">
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>Bodovi</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formBodovi")}</label>
           <input
             type="number"
             min={0.5}
@@ -346,7 +352,7 @@ function QuestionInlineForm({
 
       {form.type === "truefalse" && (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>Tačan odgovor</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTacanOdgovor")}</label>
           <div className="flex gap-2">
             {(["true", "false"] as const).map(v => (
               <button
@@ -370,7 +376,7 @@ function QuestionInlineForm({
       {form.type !== "truefalse" && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>Opcije odgovora</label>
+            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>{t("banks.formOpcijeOdgovora")}</label>
             <Button
               size="xs"
               variant="ghost"
@@ -417,7 +423,7 @@ function QuestionInlineForm({
 
       <div>
         <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>
-          Objašnjenje (opciono)
+          {t("banks.formObjasnjenje")}
         </label>
         <textarea
           rows={2}
@@ -428,6 +434,15 @@ function QuestionInlineForm({
           placeholder={t("banks.explanationPlaceholder")}
         />
       </div>
+
+      {editingQuestionId !== null && (
+        <QuestionTagSelector
+          questionId={editingQuestionId}
+          bankId={bankId}
+          bankTags={bankTags}
+          questionTags={[]}
+        />
+      )}
 
       <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
         <Button

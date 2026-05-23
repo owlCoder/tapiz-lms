@@ -53,7 +53,13 @@ export function UptimeGraph() {
   }, []);
 
   if (services === null) return null;
-  if (services.length === 0) return null;
+  if (services.length === 0) return (
+    <div className={styles.container}>
+      <p style={{ fontSize: "0.8125rem", color: "var(--color-txt-4)", padding: "0.5rem 0" }}>
+        {t("status.uptimeNoData")}
+      </p>
+    </div>
+  );
 
   return (
     <div className={styles.container}>

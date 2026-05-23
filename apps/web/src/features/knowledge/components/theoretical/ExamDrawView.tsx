@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
-import type { QuestionDrawDto } from "../../models/QuestionBank";
+import type { QuestionDrawDto, QuestionTagDto } from "../../models/QuestionBank";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../../shared/components/icons";
@@ -20,6 +20,8 @@ export function ExamDrawView({ subjectId }: Props) {
   const [drawn, setDrawn]                   = useState<QuestionDrawDto[] | null>(null);
   const [loading, setLoading]               = useState(false);
   const [error, setError]                   = useState<string | null>(null);
+  const [showTagDistrib, setShowTagDistrib] = useState(false);
+  const [tagDistribution, setTagDistribution] = useState<Record<number, string>>({});
 
   const { data: banks = [], isLoading: banksLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
@@ -30,12 +32,37 @@ export function ExamDrawView({ subjectId }: Props) {
   const activeBank      = banks.find(b => b.id === activeBankId);
   const maxCount        = activeBank?.questionCount ?? 1;
 
+  const { data: bankTags = [] } = useQuery<QuestionTagDto[]>({
+    queryKey: qk.bankTags(activeBankId ?? 0),
+    queryFn: () => bankService.listTags(activeBankId!).then(r => r.data),
+    enabled: !!activeBankId,
+  });
+
   async function handleDraw() {
     if (!activeBankId) return;
     setLoading(true);
     setError(null);
     try {
       const res = await bankService.drawRandom(activeBankId, Math.min(count, maxCount));
+      setDrawn(res.data);
+      setDrawKey(k => k + 1);
+    } catch {
+      setError(t("examDraw.errorDraw"));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDrawByDistribution() {
+    if (!activeBankId) return;
+    const distribution = bankTags
+      .map(tag => ({ tagId: tag.id, count: parseInt(tagDistribution[tag.id] ?? "0") || 0 }))
+      .filter(d => d.count > 0);
+    if (distribution.length === 0) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await bankService.drawByDistribution(activeBankId, distribution);
       setDrawn(res.data);
       setDrawKey(k => k + 1);
     } catch {
@@ -129,7 +156,45 @@ export function ExamDrawView({ subjectId }: Props) {
           <Icon.Refresh size={14} spinning={loading} />
           {drawn ? t("examDraw.drawAgain") : t("examDraw.draw")}
         </Button>
+
+        {bankTags.length > 0 && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setShowTagDistrib(v => !v)}
+          >
+            {t("quiz.byTags")}
+          </Button>
+        )}
       </div>
+
+      {showTagDistrib && bankTags.length > 0 && (
+        <div
+          className="p-3 space-y-2"
+          style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+            {t("quiz.tagDistribTitle")}
+          </p>
+          {bankTags.map(tag => (
+            <div key={tag.id} className="flex items-center gap-2">
+              <span className="text-xs min-w-24" style={{ color: tag.color, fontWeight: 600 }}>{tag.name}</span>
+              <input
+                type="number"
+                min={0}
+                className="w-14 px-2 py-1 text-xs outline-none"
+                style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+                value={tagDistribution[tag.id] ?? ""}
+                onChange={e => setTagDistribution(d => ({ ...d, [tag.id]: e.target.value }))}
+                placeholder="0"
+              />
+            </div>
+          ))}
+          <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={handleDrawByDistribution} disabled={loading}>
+            {t("quiz.tagDistribApply")}
+          </Button>
+        </div>
+      )}
 
       {error && (
         <p

@@ -2,12 +2,20 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { materialService } from "../services/materialService";
 import { useToast } from "../../../shared/hooks/useToast";
-import styles from "./MaterialPublicLinkDialog.module.css";
+import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
+import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../shared/components/icons";
 
 interface Props {
   materialId: number;
   onClose: () => void;
 }
+
+const INPUT_STYLE = {
+  background: "var(--color-ink-400)",
+  border: "1px solid var(--color-border-hi)",
+  color: "var(--color-txt-1)",
+};
 
 export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
   const { t } = useTranslation("subjects");
@@ -69,64 +77,77 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.dialog} onClick={e => e.stopPropagation()}>
-        <div className={styles.header}>
-          <span className={styles.title}>{t("materials.publicLink.title")}</span>
-          <button className={styles.close} onClick={onClose}>×</button>
-        </div>
-
-        {loading ? (
-          <div className={styles.loading}>{t("materials.publicLink.loading")}</div>
-        ) : (
-          <div className={styles.body}>
-            {token && (
-              <div className={styles.linkRow}>
-                <input
-                  className={styles.linkInput}
-                  value={publicUrl ?? ""}
-                  readOnly
-                  onClick={e => (e.target as HTMLInputElement).select()}
-                />
-                <button className={styles.copyBtn} onClick={handleCopy}>{t("materials.publicLink.copy")}</button>
-              </div>
-            )}
-
-            {token && (
-              <div className={styles.status}>
-                {isExpired
-                  ? <span className={styles.statusExpired}>{t("materials.publicLink.statusExpired")}</span>
-                  : expiresAt
-                  ? <span className={styles.statusActive}>{t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString() })}</span>
-                  : <span className={styles.statusActive}>{t("materials.publicLink.statusUnlimited")}</span>
-                }
-              </div>
-            )}
-
-            <div className={styles.expireRow}>
-              <label className={styles.label}>{t("materials.publicLink.expiryLabel")}</label>
+    <BaseModal
+      isOpen
+      onClose={onClose}
+      title={t("materials.publicLink.title")}
+      icon={<Icon.ExternalLink size={18} />}
+      xShown
+      size="md"
+    >
+      {loading ? (
+        <p className="text-sm py-4 text-center" style={{ color: "var(--color-txt-4)" }}>
+          {t("materials.publicLink.loading")}
+        </p>
+      ) : (
+        <div className="space-y-4">
+          {token && (
+            <div className="flex gap-2">
               <input
-                type="date"
-                className={styles.dateInput}
-                value={expiresInput}
-                onChange={e => setExpiresInput(e.target.value)}
-                min={new Date().toISOString().slice(0, 10)}
+                className="flex-1 min-w-0 px-3 py-2 text-xs outline-none"
+                style={{ ...INPUT_STYLE, fontFamily: "var(--font-mono, monospace)", color: "var(--color-txt-2)" }}
+                value={publicUrl ?? ""}
+                readOnly
+                onClick={e => (e.target as HTMLInputElement).select()}
               />
+              <Button size="sm" variant="secondary" icon={<Icon.Copy size={13} />} onClick={handleCopy}>
+                {t("materials.publicLink.copy")}
+              </Button>
             </div>
+          )}
 
-            <div className={styles.actions}>
-              <button className={styles.generateBtn} onClick={handleGenerate} disabled={saving}>
-                {saving ? t("materials.publicLink.saving") : token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
-              </button>
-              {token && (
-                <button className={styles.revokeBtn} onClick={handleRevoke} disabled={saving}>
-                  {t("materials.publicLink.revoke")}
-                </button>
-              )}
-            </div>
+          {token && (
+            <p className="text-sm">
+              {isExpired
+                ? <span style={{ color: "var(--color-danger)", fontWeight: 600 }}>{t("materials.publicLink.statusExpired")}</span>
+                : expiresAt
+                ? <span style={{ color: "var(--color-good)", fontWeight: 600 }}>{t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString() })}</span>
+                : <span style={{ color: "var(--color-good)", fontWeight: 600 }}>{t("materials.publicLink.statusUnlimited")}</span>
+              }
+            </p>
+          )}
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+              {t("materials.publicLink.expiryLabel")}
+            </label>
+            <input
+              type="date"
+              className="px-3 py-2 text-sm outline-none"
+              style={INPUT_STYLE}
+              value={expiresInput}
+              onChange={e => setExpiresInput(e.target.value)}
+              min={new Date().toISOString().slice(0, 10)}
+            />
           </div>
-        )}
-      </div>
-    </div>
+
+          <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+            <Button
+              icon={<Icon.ExternalLink size={13} />}
+              size="sm"
+              loading={saving}
+              onClick={handleGenerate}
+            >
+              {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
+            </Button>
+            {token && (
+              <Button variant="outline-danger" size="sm" icon={<Icon.Trash size={13} />} onClick={handleRevoke} disabled={saving}>
+                {t("materials.publicLink.revoke")}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </BaseModal>
   );
 }

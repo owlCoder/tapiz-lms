@@ -16,6 +16,7 @@ export default function TodosPage() {
   const handleCreate = async (content: string) => {
     try {
       await create(content);
+      showToast(t("todos.successCreate"), true);
     } catch {
       showToast(t("todos.errorCreate"), false);
     }
@@ -32,6 +33,7 @@ export default function TodosPage() {
   const handleUpdate = async (id: number, content: string) => {
     try {
       await updateContent(id, content);
+      showToast(t("todos.successEdit"), true);
     } catch {
       showToast(t("todos.errorEdit"), false);
     }
@@ -40,6 +42,7 @@ export default function TodosPage() {
   const handleDelete = async (id: number) => {
     try {
       await remove(id);
+      showToast(t("todos.successDelete"), true);
     } catch {
       showToast(t("todos.errorDelete"), false);
     }
@@ -49,7 +52,7 @@ export default function TodosPage() {
 
   return (
     <Layout>
-      <div className="space-y-5 max-w-2xl">
+      <div className="space-y-5">
         <PageHeader
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
           title={t("todos.title")}

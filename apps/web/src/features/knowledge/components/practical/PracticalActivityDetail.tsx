@@ -99,9 +99,9 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
           </span>
         </div>
         <div className="flex flex-wrap gap-4 text-xs" style={{ color: "var(--color-txt-4)" }}>
-          <span>Vidljiv: {formatDate(activity.visibleFrom)}</span>
-          <span>Upload: {formatDate(activity.uploadsOpenAt)} — {formatDate(activity.uploadsCloseAt)}</span>
-          <span>Maks. {activity.maxFileSizeMb} MB</span>
+          <span>{t("practical.visibleFrom")} {formatDate(activity.visibleFrom)}</span>
+          <span>{t("practical.uploadRange", { from: formatDate(activity.uploadsOpenAt), to: formatDate(activity.uploadsCloseAt) })}</span>
+          <span>{t("practical.maxSize", { size: activity.maxFileSizeMb })}</span>
         </div>
         {activity.description && (
           isJsonContent(activity.description)
@@ -113,7 +113,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
       {/* Task attachments */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>Fajlovi zadatka ({activity.attachments.length})</p>
+          <p className="text-xs font-semibold" style={{ color: "var(--color-txt-3)" }}>{t("practical.taskFiles", { count: activity.attachments.length })}</p>
           <div>
             <input ref={fileInputRef} type="file" className="hidden" onChange={e => {
               const f = e.target.files?.[0];
@@ -128,7 +128,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
         </div>
         {activity.attachments.length === 0 ? (
           <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            Nema priloženih fajlova.
+            {t("practical.noAttachments")}
           </p>
         ) : (
           <div className="space-y-1">
@@ -155,7 +155,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
       {/* Submissions */}
       <div>
         <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>
-          Predati radovi ({submissions.length})
+          {t("practical.submissions", { count: submissions.length })}
         </p>
         {subsLoading ? (
           <div className="space-y-2 animate-pulse">
@@ -170,7 +170,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: Props) {
           </div>
         ) : submissions.length === 0 ? (
           <p className="text-xs py-4 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            Nema predaja.
+            {t("practical.noSubmissions")}
           </p>
         ) : (
           <div className="space-y-2">
@@ -244,16 +244,16 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
           </div>
           <div className="flex items-center gap-2">
             {submission.score !== null && (
-              <span className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{submission.score} bod.</span>
+              <span className="text-sm font-semibold" style={{ color: "var(--color-good)" }}>{submission.score} {t("practical.scoreLabel")}</span>
             )}
             {!isGrading && (
-              <Button size="xs" variant="outline-primary" onClick={handleStartGrade}>Oceni</Button>
+              <Button size="xs" variant="outline-primary" onClick={handleStartGrade}>{t("practical.gradeButton")}</Button>
             )}
           </div>
         </div>
 
         {submission.comment && !isGrading && (
-          <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>Komentar: {submission.comment}</p>
+          <p className="text-xs italic" style={{ color: "var(--color-txt-3)" }}>{t("practical.commentPrefix")}{submission.comment}</p>
         )}
 
         {submission.files.length > 0 && (
@@ -273,10 +273,10 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
           className="px-4 py-3 space-y-3"
           style={{ borderTop: "1px solid var(--color-border-hi)", background: "var(--color-ink-200)" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>Ocena predaje</p>
+          <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>{t("practical.gradeSection")}</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Poeni</label>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>{t("practical.pointsLabel")}</label>
               <input
                 type="number"
                 value={score}
@@ -286,7 +286,7 @@ function SubmissionRow({ submission, isGrading, onStartGrade, onCancelGrade, onG
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>Komentar</label>
+              <label className="block text-xs font-semibold mb-1" style={{ color: "var(--color-txt-3)" }}>{t("practical.commentLabel")}</label>
               <input
                 value={comment}
                 onChange={e => setComment(e.target.value)}

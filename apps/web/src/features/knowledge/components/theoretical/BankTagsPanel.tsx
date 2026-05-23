@@ -4,6 +4,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { bankService } from "../../services/knowledgeService";
 import { qk } from "../../../../shared/queryKeys";
 import type { QuestionTagDto } from "../../models/QuestionBank";
+import { Button } from "../../../../shared/components/ui/forms/Button";
+import * as Icon from "../../../../shared/components/icons";
 import styles from "./BankTagsPanel.module.css";
 
 interface Props { bankId: number; }
@@ -61,13 +63,15 @@ export function BankTagsPanel({ bankId }: Props) {
           value={newColor}
           onChange={e => setNewColor(e.target.value)}
         />
-        <button
-          className={styles.addBtn}
-          disabled={!newName.trim() || createMutation.isPending}
+        <Button
+          size="sm"
+          icon={<Icon.Plus size={13} />}
+          disabled={!newName.trim()}
+          loading={createMutation.isPending}
           onClick={() => createMutation.mutate()}
         >
           {t("banks.tags.add")}
-        </button>
+        </Button>
       </div>
     </div>
   );
