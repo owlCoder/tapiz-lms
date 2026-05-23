@@ -137,16 +137,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
     return c.json(result.value);
   });
 
-  r.get("/subjects/:subjectId/students/:studentId/progress", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getStudentProgress(
-      c.get("user").sub,
-      intParam(c.req.param("subjectId")),
-      intParam(c.req.param("studentId")),
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
   r.patch("/:id/lock", authenticate, authorize("assistant"), async (c) => {
     const result = await svc.lockSheet(c.get("user").sub, intParam(c.req.param("id")));
     if (!result.ok) return sendError(c, result.error, result.statusCode);

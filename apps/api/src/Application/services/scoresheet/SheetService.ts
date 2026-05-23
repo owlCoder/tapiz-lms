@@ -8,7 +8,7 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
-import { ISheetService, StudentProgressEntry } from "../../../Domain/services/scoresheet/ISheetService";
+import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
 
@@ -218,47 +218,4 @@ export class SheetService implements ISheetService {
     return this.sheetBaseRepo.setLocked(sheetId, false);
   }
 
-  async getStudentProgress(assistantId: number, subjectId: number, studentId: number): Promise<Result<StudentProgressEntry[]>> {
-    if (!(await this.accessHelper.checkAccess(assistantId, subjectId)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-
-    const sheetsResult = await this.sheetBaseRepo.listBySubject(subjectId);
-    if (!sheetsResult.ok) return sheetsResult;
-
-    const entries: StudentProgressEntry[] = [];
-
-    for (const sheet of sheetsResult.value) {
-      const fullResult = await this.sheetBaseRepo.getSheetFull(sheet.id);
-      if (!fullResult.ok || !fullResult.value) continue;
-      const full = fullResult.value;
-
-      const row = full.rows.find(r => r.studentId === studentId);
-      if (!row) continue;
-
-      const computed = FormulaHelper.buildComputedCells(row.cells, full.columns);
-
-      const visibleCols = full.columns.filter(c => !c.isHidden);
-      let totalPoints = 0;
-      let maxPoints = 0;
-
-      for (const col of visibleCols) {
-        if (col.type === "number" || col.type === "formula") {
-          const val = parseFloat(computed[col.id] ?? "");
-          if (!isNaN(val)) totalPoints += val;
-          if (col.maxPoints != null) maxPoints += col.maxPoints;
-        }
-      }
-
-      entries.push({
-        academicYear: full.academicYear,
-        sheetId: full.id,
-        sheetName: full.name,
-        totalPoints: Math.round(totalPoints * 100) / 100,
-        maxPoints,
-      });
-    }
-
-    entries.sort((a, b) => a.academicYear.localeCompare(b.academicYear));
-    return Ok(entries);
-  }
 }
