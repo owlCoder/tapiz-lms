@@ -19,6 +19,7 @@ interface DetailModalProps {
   questions: Question[];
   index: number;
   isOwner?: boolean;
+  defaultEditing?: boolean;
   onClose: () => void;
   onPrev: (() => void) | null;
   onNext: (() => void) | null;
@@ -34,18 +35,26 @@ const isUrl = (value: string) => {
   }
 };
 
-export function DetailModal({ response, questions, index, isOwner, onClose, onPrev, onNext, onSave }: DetailModalProps) {
+const INPUT = {
+  background: "var(--color-ink-300)",
+  border: "1px solid var(--color-border-hi)",
+  color: "var(--color-txt-1)",
+  borderRadius: 0,
+  padding: "0.4rem 0.625rem",
+  fontSize: "0.875rem",
+  width: "100%",
+  outline: "none",
+} as const;
+
+export function DetailModal({ response, questions, index, isOwner, defaultEditing, onClose, onPrev, onNext, onSave }: DetailModalProps) {
   const { t, i18n } = useTranslation("forms");
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(defaultEditing ?? false);
   const [draft, setDraft] = useState<Record<string, string | string[]>>(() => ({ ...response.answers }));
   const [saving, setSaving] = useState(false);
 
-  /* eslint-disable react-hooks/set-state-in-effect */
   useLayoutEffect(() => {
-    setEditing(false);
     setDraft({ ...response.answers });
   }, [response]);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -85,13 +94,21 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
 
   return createPortal(
     <div className="fixed inset-0 z-9999 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={editing ? undefined : onClose} />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh]">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={editing ? undefined : onClose} />
+      <div
+        className="relative flex flex-col w-full max-w-lg max-h-[90vh]"
+        style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)" }}
+      >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
+        <div
+          className="flex items-center justify-between px-5 py-4 shrink-0"
+          style={{ borderBottom: "1px solid var(--color-border)" }}
+        >
           <div>
-            <p className="font-semibold text-gray-900 text-sm">{t("modal.responseTitle", { index: index + 1 })}</p>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="font-semibold text-sm" style={{ color: "var(--color-txt-1)" }}>
+              {t("modal.responseTitle", { index: index + 1 })}
+            </p>
+            <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
               {new Date(response.submittedAt).toLocaleString(i18n.language, {
                 day: "2-digit", month: "2-digit", year: "numeric",
                 hour: "2-digit", minute: "2-digit",
@@ -102,13 +119,18 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
             {isOwner && onSave && !editing && (
               <button
                 onClick={() => { setDraft({ ...response.answers }); setEditing(true); }}
-                className="flex items-center gap-1.5 text-xs font-medium text-primary-600 hover:text-primary-800 px-3 py-1.5 rounded-lg hover:bg-primary-50 transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 transition-colors"
+                style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
               >
-                <Icon.Edit size={13} /> Izmijeni
+                <Icon.Edit size={13} /> {t("modal.edit")}
               </button>
             )}
             {!editing && (
-              <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 hover:bg-gray-100 rounded-lg">
+              <button
+                onClick={onClose}
+                className="p-1.5 transition-colors"
+                style={{ color: "var(--color-txt-3)" }}
+              >
                 <Icon.X size={16} />
               </button>
             )}
@@ -125,7 +147,7 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
                 const selected = (val as string[] | undefined) ?? [];
                 return (
                   <div key={q.id}>
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{q.label}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--color-txt-4)" }}>{q.label}</p>
                     <div className="space-y-1.5">
                       {(q.options ?? []).map(opt => (
                         <label key={opt} className="flex items-center gap-2 cursor-pointer">
@@ -133,9 +155,9 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
                             type="checkbox"
                             checked={selected.includes(opt)}
                             onChange={() => toggleCheckbox(q.id, opt)}
-                            className="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                            style={{ accentColor: "var(--color-primary-400)" }}
                           />
-                          <span className="text-sm text-gray-700">{opt}</span>
+                          <span className="text-sm" style={{ color: "var(--color-txt-2)" }}>{opt}</span>
                         </label>
                       ))}
                     </div>
@@ -147,11 +169,11 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
                 const strVal = (val as string | undefined) ?? "";
                 return (
                   <div key={q.id}>
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{q.label}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--color-txt-4)" }}>{q.label}</p>
                     <select
                       value={strVal}
                       onChange={e => setField(q.id, e.target.value)}
-                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-300"
+                      style={INPUT}
                     >
                       <option value="">— odaberi —</option>
                       {(q.options ?? []).map(opt => (
@@ -165,12 +187,12 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
               if (q.type === "textarea") {
                 return (
                   <div key={q.id}>
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{q.label}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--color-txt-4)" }}>{q.label}</p>
                     <textarea
                       value={(val as string | undefined) ?? ""}
                       onChange={e => setField(q.id, e.target.value)}
                       rows={3}
-                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-300 resize-none"
+                      style={{ ...INPUT, resize: "none" }}
                     />
                   </div>
                 );
@@ -178,12 +200,12 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
 
               return (
                 <div key={q.id}>
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{q.label}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--color-txt-4)" }}>{q.label}</p>
                   <input
                     type={q.type === "number" ? "number" : "text"}
                     value={(val as string | undefined) ?? ""}
                     onChange={e => setField(q.id, e.target.value)}
-                    className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-300"
+                    style={INPUT}
                   />
                 </div>
               );
@@ -194,34 +216,41 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
             const display = Array.isArray(val) ? val.filter(Boolean) : val ? [val] : [];
             return (
               <div key={q.id}>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">{q.label}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: "var(--color-txt-4)" }}>{q.label}</p>
                 {display.length === 0 ? (
-                  <p className="text-sm text-gray-300 italic">Bez odgovora</p>
+                  <p className="text-sm italic" style={{ color: "var(--color-txt-4)" }}>Bez odgovora</p>
                 ) : display.length === 1 ? (
                   isUrl(String(display[0])) ? (
                     <a
                       href={String(display[0])}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-800 hover:underline bg-gray-50 rounded-xl px-3 py-2.5 break-all"
+                      className="flex items-center gap-1.5 text-sm break-all px-3 py-2.5"
+                      style={{ color: "var(--color-primary-400)", background: "var(--color-ink-300)", borderLeft: "2px solid var(--color-primary-600)" }}
                     >
                       <span>{display[0]}</span>
                       <Icon.ExternalLink size={12} className="shrink-0" />
                     </a>
                   ) : (
-                    <p className="text-sm text-gray-800 bg-gray-50 rounded-xl px-3 py-2.5 whitespace-pre-wrap">{display[0]}</p>
+                    <p
+                      className="text-sm px-3 py-2.5 whitespace-pre-wrap"
+                      style={{ color: "var(--color-txt-1)", background: "var(--color-ink-300)", borderLeft: "2px solid var(--color-border-hi)" }}
+                    >
+                      {display[0]}
+                    </p>
                   )
                 ) : (
                   <ul className="space-y-1">
                     {display.map((item, i) => (
-                      <li key={i} className="flex items-center gap-2 text-sm text-gray-800">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0" />
+                      <li key={i} className="flex items-center gap-2 text-sm" style={{ color: "var(--color-txt-1)" }}>
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--color-primary-400)" }} />
                         {isUrl(String(item)) ? (
                           <a
                             href={String(item)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-primary-600 hover:text-primary-800 hover:underline break-all"
+                            className="flex items-center gap-1 break-all"
+                            style={{ color: "var(--color-primary-400)" }}
                           >
                             <span>{item}</span>
                             <Icon.ExternalLink size={11} className="shrink-0" />
@@ -237,19 +266,24 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-5 py-3 border-t border-gray-100 shrink-0">
+        <div
+          className="flex items-center justify-between px-5 py-3 shrink-0"
+          style={{ borderTop: "1px solid var(--color-border)" }}
+        >
           {editing ? (
             <>
               <button
                 onClick={() => { setEditing(false); setDraft({ ...response.answers }); }}
-                className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100"
+                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 transition-colors"
+                style={{ color: "var(--color-txt-3)" }}
               >
                 <Icon.X size={13} /> {t("modal.cancel")}
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="flex items-center gap-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-60 transition-colors px-4 py-1.5 rounded-lg"
+                className="flex items-center gap-1.5 text-xs font-medium px-4 py-1.5 disabled:opacity-60 transition-colors"
+                style={{ background: "var(--color-primary-600)", color: "#fff" }}
               >
                 {saving ? t("modal.saving") : <><Icon.Check size={13} /> {t("modal.save")}</>}
               </button>
@@ -259,15 +293,17 @@ export function DetailModal({ response, questions, index, isOwner, onClose, onPr
               <button
                 onClick={onPrev ?? undefined}
                 disabled={!onPrev}
-                className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100 disabled:hover:bg-transparent"
+                className="flex items-center gap-1.5 text-xs font-medium disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-1.5"
+                style={{ color: "var(--color-txt-3)" }}
               >
                 <Icon.ChevronLeft size={14} /> Prethodni
               </button>
-              <span className="text-xs text-gray-400">← → navigacija</span>
+              <span className="text-xs" style={{ color: "var(--color-txt-4)" }}>← → navigacija</span>
               <button
                 onClick={onNext ?? undefined}
                 disabled={!onNext}
-                className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-1.5 rounded-lg hover:bg-gray-100 disabled:hover:bg-transparent"
+                className="flex items-center gap-1.5 text-xs font-medium disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-1.5"
+                style={{ color: "var(--color-txt-3)" }}
               >
                 Sledeći <Icon.ChevronRight size={14} />
               </button>

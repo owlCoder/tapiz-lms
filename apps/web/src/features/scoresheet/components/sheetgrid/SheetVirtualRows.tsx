@@ -11,7 +11,6 @@ interface SheetVirtualRowsProps {
   virtualizer: Virtualizer<HTMLDivElement, Element>;
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (rowId: number) => void;
-  onStudentClick?: (studentId: number, studentName: string) => void;
 }
 
 export function SheetVirtualRows({
@@ -20,7 +19,6 @@ export function SheetVirtualRows({
   virtualizer,
   onCellSave,
   onDeleteRow,
-  onStudentClick,
 }: SheetVirtualRowsProps) {
   const virtualItems = virtualizer.getVirtualItems();
   const totalHeight = virtualizer.getTotalSize();
@@ -42,7 +40,6 @@ export function SheetVirtualRows({
 
       {virtualItems.map((virtualRow) => {
         const row = rows[virtualRow.index];
-        const hasProgress = row.studentId != null;
         return (
           <tr
             key={row.id}
@@ -58,19 +55,9 @@ export function SheetVirtualRows({
                     className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
                   />
                 )}
-                {hasProgress && onStudentClick ? (
-                  <button
-                    onClick={() => onStudentClick(row.studentId!, row.studentName ?? "")}
-                    className="text-xs font-medium text-primary-300 hover:underline truncate text-left"
-                    title="Prikaži napredak"
-                  >
-                    {row.studentName || "—"}
-                  </button>
-                ) : (
-                  <span className="text-xs font-medium text-gray-800 truncate">
-                    {row.studentName || <span className="text-gray-300 italic">—</span>}
-                  </span>
-                )}
+                <span className="text-xs font-medium text-gray-800 truncate">
+                  {row.studentName || <span className="text-gray-300 italic">—</span>}
+                </span>
               </div>
             </td>
             <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">

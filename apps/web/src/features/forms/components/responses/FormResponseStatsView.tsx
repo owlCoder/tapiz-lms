@@ -1,79 +1,69 @@
-import { useEffect, useRef, useState } from "react";
-import { Chart, ArcElement, Tooltip, Legend, PieController } from "chart.js";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { formService } from "../../services/formService";
 import { FormQuestionStat, FormResponseStatsDto } from "../../models/FormResponseStats";
 import styles from "./FormResponseStatsView.module.css";
 
-Chart.register(PieController, ArcElement, Tooltip, Legend);
-
-const PIE_COLORS = [
-  "#6366f1","#f59e0b","#10b981","#ef4444","#3b82f6",
-  "#8b5cf6","#ec4899","#14b8a6","#f97316","#84cc16",
+const PALETTE = [
+  "#1eb5d4","#d4ff3a","#ff7a4d","#4dd6a3","#5ee7ff",
+  "#b8e620","#0e7088","#e4ff66","#38d4f0","#1496b3",
 ];
 
-function PieChart({ options }: { options: { text: string; count: number; percentage: number }[] }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    const chart = new Chart(ref.current, {
-      type: "pie",
-      data: {
-        labels: options.map(o => `${o.text} (${o.percentage}%)`),
-        datasets: [{ data: options.map(o => o.count), backgroundColor: PIE_COLORS }],
-      },
-      options: {
-        plugins: { legend: { position: "right", labels: { font: { size: 11 }, color: "var(--color-txt-2)" } } },
-        responsive: true,
-        maintainAspectRatio: true,
-      },
-    });
-    return () => chart.destroy();
-  }, [options]);
-  return <canvas ref={ref} className={styles.pieCanvas} />;
+function BarOption({ text, count, percentage, color }: { text: string; count: number; percentage: number; color: string }) {
+  return (
+    <div className={styles.barRow}>
+      <div className={styles.barLabel}>{text}</div>
+      <div className={styles.barTrack}>
+        <div className={styles.barFill} style={{ width: `${percentage}%`, backgroundColor: color }} />
+      </div>
+      <div className={styles.barMeta}>
+        <span className={styles.barCount}>{count}</span>
+        <span className={styles.barPct}>{percentage}%</span>
+      </div>
+    </div>
+  );
 }
 
-function WordCloud({ answers }: { answers: string[] }) {
-  const freq = new Map<string, number>();
-  for (const ans of answers) {
-    for (const word of ans.toLowerCase().split(/\s+/).filter(w => w.length > 2)) {
-      freq.set(word, (freq.get(word) ?? 0) + 1);
-    }
-  }
-  const sorted = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 40);
-  const max = sorted[0]?.[1] ?? 1;
+function TextAnswers({ answers }: { answers: string[] }) {
+  const { t } = useTranslation("forms");
+  const [expanded, setExpanded] = useState(false);
+  const shown = expanded ? answers : answers.slice(0, 5);
   return (
-    <div className={styles.wordCloud}>
-      {sorted.map(([word, count]) => (
-        <span
-          key={word}
-          className={styles.word}
-          style={{ fontSize: `${0.7 + (count / max) * 1.3}rem`, opacity: 0.5 + (count / max) * 0.5 }}
-        >
-          {word}
-        </span>
+    <div className={styles.textAnswers}>
+      {shown.map((a, i) => (
+        <div key={i} className={styles.textAnswer}>{a}</div>
       ))}
+      {answers.length > 5 && (
+        <button className={styles.showMore} onClick={() => setExpanded(e => !e)}>
+          {expanded ? t("statsView.showLess") : t("statsView.showMore", { count: answers.length - 5 })}
+        </button>
+      )}
     </div>
   );
 }
 
 function QuestionStatCard({ stat }: { stat: FormQuestionStat }) {
+  const { t } = useTranslation("forms");
+  const hasOptions = stat.options && stat.options.length > 0 && stat.totalResponses > 0;
+  const hasAnswers = stat.answers && stat.answers.length > 0;
+
   return (
     <div className={styles.card}>
       <div className={styles.cardHeader}>
         <span className={styles.cardTitle}>{stat.text}</span>
-        <span className={styles.cardCount}>{stat.totalResponses} odgovora</span>
+        <span className={styles.cardCount}>{stat.totalResponses} {t("statsView.responses")}</span>
       </div>
       {stat.totalResponses === 0 && (
-        <p className={styles.noData}>Nema odgovora</p>
+        <p className={styles.noData}>{t("statsView.noData")}</p>
       )}
-      {stat.options && stat.options.length > 0 && stat.totalResponses > 0 && (
-        <div className={styles.pieWrap}>
-          <PieChart options={stat.options} />
+      {hasOptions && (
+        <div className={styles.barList}>
+          {stat.options!.map((o, i) => (
+            <BarOption key={i} {...o} color={PALETTE[i % PALETTE.length]} />
+          ))}
         </div>
       )}
-      {stat.answers && stat.answers.length > 0 && (
-        <WordCloud answers={stat.answers} />
-      )}
+      {hasAnswers && <TextAnswers answers={stat.answers!} />}
     </div>
   );
 }
@@ -81,6 +71,7 @@ function QuestionStatCard({ stat }: { stat: FormQuestionStat }) {
 interface Props { formId: number; }
 
 export function FormResponseStatsView({ formId }: Props) {
+  const { t } = useTranslation("forms");
   const [stats, setStats] = useState<FormResponseStatsDto | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -99,7 +90,7 @@ export function FormResponseStatsView({ formId }: Props) {
   }
 
   if (!stats || stats.questions.length === 0) {
-    return <p className={styles.empty}>Nema statističkih podataka za ovu formu.</p>;
+    return <p className={styles.empty}>{t("statsView.empty")}</p>;
   }
 
   return (

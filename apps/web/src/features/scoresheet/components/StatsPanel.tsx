@@ -80,13 +80,13 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </p>
               </div>
               <div className="text-center p-2 bg-gray-50 rounded-lg">
-                <p className="text-lg font-bold text-emerald-600">{formatNumber(max)}</p>
+                <p className="text-lg font-bold" style={{ color: "var(--color-good, #4ade80)" }}>{formatNumber(max)}</p>
                 <p className="text-[10px] text-gray-400 uppercase tracking-wide">
                   Maks
                 </p>
               </div>
               <div className="text-center p-2 bg-gray-50 rounded-lg">
-                <p className="text-lg font-bold text-amber-600">{formatNumber(min)}</p>
+                <p className="text-lg font-bold" style={{ color: "var(--color-warn, #fb923c)" }}>{formatNumber(min)}</p>
                 <p className="text-[10px] text-gray-400 uppercase tracking-wide">
                   Min
                 </p>
@@ -112,7 +112,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   <div
                     className={`h-2 rounded-full ${pct >= 70 ? "bg-green-500/70" : pct >= 50 ? "bg-amber-500/70" : "bg-red-500/70"
                       }`}
-                    style={{ width: `${pct}%` }}
+                    style={{ width: `${Math.min(pct, 100)}%` }}
                   />
                 </div>
               </div>
@@ -125,7 +125,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 <div className="flex items-end gap-1 h-12">
                   {buckets.map((b, i) => {
                     const labels = ["0–25%", "25–50%", "50–75%", "75–100%"];
-                    const colors = ["#f87171", "#fb923c", "#facc15", "#4ade80"];
+                    const colors = ["var(--color-danger, #f87171)", "var(--color-warn, #fb923c)", "color-mix(in srgb, var(--color-warn, #fb923c) 50%, var(--color-good, #4ade80) 50%)", "var(--color-good, #4ade80)"];
                     return (
                       <div
                         key={i}

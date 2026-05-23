@@ -95,6 +95,13 @@
     "questions": "Questions",
     "lastResponse": "Dernière réponse"
   },
+  "statsView": {
+    "responses": "réponses",
+    "noData": "Aucune réponse",
+    "empty": "Aucune donnée statistique pour ce formulaire.",
+    "showMore": "Afficher {{count}} de plus",
+    "showLess": "Afficher moins"
+  },
   "table": {
     "date": "Date",
     "moreFields": "champs",
@@ -103,6 +110,7 @@
   },
   "modal": {
     "responseTitle": "Réponse n°{{index}}",
+    "edit": "Modifier",
     "cancel": "Annuler",
     "save": "Enregistrer",
     "saving": "Enregistrement..."

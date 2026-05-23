@@ -69,6 +69,13 @@
     "questions": "Questions",
     "lastResponse": "Last response"
   },
+  "statsView": {
+    "responses": "responses",
+    "noData": "No responses",
+    "empty": "No statistical data for this form.",
+    "showMore": "Show {{count}} more",
+    "showLess": "Show less"
+  },
   "table": {
     "date": "Date",
     "moreFields": "fields",
@@ -77,6 +84,7 @@
   },
   "modal": {
     "responseTitle": "Response #{{index}}",
+    "edit": "Edit",
     "cancel": "Cancel",
     "save": "Save",
     "saving": "Saving..."

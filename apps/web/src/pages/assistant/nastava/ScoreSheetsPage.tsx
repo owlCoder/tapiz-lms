@@ -153,7 +153,6 @@ export default function ScoreSheetsPage() {
                 visibleCols={visibleCols}
                 savingCell={savingCell}
                 isLocked={sheet.isLocked}
-                subjectId={subjectId!}
                 onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
                 layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
                 columnActions={{

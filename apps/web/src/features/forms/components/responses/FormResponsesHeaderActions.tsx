@@ -15,23 +15,19 @@ interface FormResponsesHeaderActionsProps {
 export function FormResponsesHeaderActions({ onCopyLink, onExportExcel, onExportPdf, onBack, hasResponses, exportingExcel, exportingPdf }: FormResponsesHeaderActionsProps) {
   const { t } = useNamespace('forms');
   return (
-    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:flex-wrap sm:gap-2">
+    <div className="flex flex-wrap gap-2">
       <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
         {t("back")}
       </Button>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
         {t("copyLink")}
       </Button>
-      {hasResponses && (
-        <>
-          <Button variant="secondary" icon={<Icon.Table size={14} />} onClick={onExportExcel} loading={exportingExcel}>
-            {t("exportExcel")}
-          </Button>
-          <Button variant="secondary" icon={<Icon.Download size={14} />} onClick={onExportPdf} loading={exportingPdf}>
-            {t("exportPdf")}
-          </Button>
-        </>
-      )}
+      <Button variant="secondary" icon={<Icon.Table size={14} />} onClick={onExportExcel} loading={exportingExcel} disabled={!hasResponses}>
+        {t("exportExcel")}
+      </Button>
+      <Button variant="secondary" icon={<Icon.Download size={14} />} onClick={onExportPdf} loading={exportingPdf} disabled={!hasResponses}>
+        {t("exportPdf")}
+      </Button>
     </div>
   );
 }

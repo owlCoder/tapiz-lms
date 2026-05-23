@@ -8,6 +8,7 @@ import { formService } from "../services/formService";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../../features/forms/hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
+import { Table, BarChart } from "../../../shared/components/icons";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";
@@ -31,6 +32,7 @@ export function FormResponsesView({ form, onBack }: Props) {
   const [error, setError] = useState(false);
   const [activeTab, setActiveTab] = useState<"tabela" | "statistika">("tabela");
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
+  const [detailStartEditing, setDetailStartEditing] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
   const { showToast } = useToast();
@@ -105,11 +107,13 @@ export function FormResponsesView({ form, onBack }: Props) {
 
       {detailIdx !== null && data && (
         <DetailModal
+          key={`${detailIdx}-${detailStartEditing}`}
           response={responses[detailIdx]}
           questions={questions}
           index={detailIdx}
           isOwner={isOwner}
-          onClose={() => setDetailIdx(null)}
+          defaultEditing={detailStartEditing}
+          onClose={() => { setDetailIdx(null); setDetailStartEditing(false); }}
           onPrev={detailIdx > 0 ? () => setDetailIdx(i => i! - 1) : null}
           onNext={detailIdx < responses.length - 1 ? () => setDetailIdx(i => i! + 1) : null}
           onSave={isOwner ? handleUpdateResponse : undefined}
@@ -133,18 +137,14 @@ export function FormResponsesView({ form, onBack }: Props) {
           }
         />
 
-        <div className="flex gap-1 border-b" style={{ borderColor: "var(--color-border)" }}>
+        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
           {(["tabela", "statistika"] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className="px-4 py-2 text-sm font-medium capitalize"
-              style={{
-                color: activeTab === tab ? "var(--color-primary, #6366f1)" : "var(--color-txt-3)",
-                borderBottom: activeTab === tab ? "2px solid var(--color-primary, #6366f1)" : "2px solid transparent",
-              }}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
             >
-              {tab === "tabela" ? "Tabela" : "Statistika"}
+              {tab === "tabela" ? <><Table size={13} />Tabela</> : <><BarChart size={13} />Statistika</>}
             </button>
           ))}
         </div>
@@ -162,7 +162,8 @@ export function FormResponsesView({ form, onBack }: Props) {
                     <ResponsesTable
                       responses={responses}
                       questions={questions}
-                      onViewDetails={(idx) => setDetailIdx(idx)}
+                      onViewDetails={(idx) => { setDetailStartEditing(false); setDetailIdx(idx); }}
+                      onEditResponse={isOwner ? (idx) => { setDetailStartEditing(true); setDetailIdx(idx); } : undefined}
                       onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
                     />
                     <ResponsesStats responses={responses} questionsCount={questions.length} />

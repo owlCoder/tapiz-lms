@@ -70,6 +70,13 @@
     "questions": "Pitanja",
     "lastResponse": "Poslednji odgovor"
   },
+  "statsView": {
+    "responses": "odgovora",
+    "noData": "Nema odgovora",
+    "empty": "Nema statističkih podataka za ovu formu.",
+    "showMore": "Prikaži još {{count}}",
+    "showLess": "Prikaži manje"
+  },
   "table": {
     "date": "Datum",
     "moreFields": "polja",
@@ -78,6 +85,7 @@
   },
   "modal": {
     "responseTitle": "Odgovor #{{index}}",
+    "edit": "Izmeni",
     "cancel": "Otkaži",
     "save": "Sačuvaj",
     "saving": "Čuvanje..."

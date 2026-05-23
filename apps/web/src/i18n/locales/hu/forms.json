@@ -95,6 +95,13 @@
     "questions": "Kérdések",
     "lastResponse": "Utolsó válasz"
   },
+  "statsView": {
+    "responses": "válasz",
+    "noData": "Nincs válasz",
+    "empty": "Nincs statisztikai adat ehhez az űrlaphoz.",
+    "showMore": "Még {{count}} mutatása",
+    "showLess": "Kevesebb mutatása"
+  },
   "table": {
     "date": "Dátum",
     "moreFields": "mező",
@@ -103,6 +110,7 @@
   },
   "modal": {
     "responseTitle": "{{index}}. válasz",
+    "edit": "Szerkesztés",
     "cancel": "Mégsem",
     "save": "Mentés",
     "saving": "Mentés..."

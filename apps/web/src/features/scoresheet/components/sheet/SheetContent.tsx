@@ -42,7 +42,6 @@ export interface SheetContentProps {
   visibleCols: Column[];
   savingCell: boolean;
   isLocked: boolean;
-  subjectId: number;
   layout: SheetLayoutProps;
   columnActions: SheetColumnActions;
   rowActions: SheetRowActions;
@@ -50,7 +49,7 @@ export interface SheetContentProps {
   onLockToggle: () => void;
 }
 
-export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subjectId, layout, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, savingCell, isLocked, layout, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -89,7 +88,6 @@ export function SheetContent({ sheet, visibleCols, savingCell, isLocked, subject
       {layout.activeTab === "grid" && (
         <SheetGrid
           sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
-          subjectId={subjectId}
           dragOverColId={dragHandlers.dragOverColId}
           onCellSave={isLocked ? noop : rowActions.onCellSave}
           onRenameCol={columnActions.onRenameCol}
