@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import { db } from "./Infrastructure/db/index";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
@@ -40,9 +41,11 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
 
 const app = new Hono();
 
+app.use("*", secureHeaders());
+
 const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? [];
 app.use("*", cors({
-  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
+  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : null),
   credentials: true,
 }));
 

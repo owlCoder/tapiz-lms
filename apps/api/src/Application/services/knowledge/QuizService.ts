@@ -229,7 +229,7 @@ export class QuizService implements IQuizService {
     const submitted = submissionsResult.value.filter(s => s.submittedAt !== null);
     if (submitted.length === 0) return Ok({ quizId, totalAttempts: 0, questions: [] });
 
-    const batchResult = await this.quizAttemptRepo.findAttemptAnswersBatch(submitted.map(a => a.id));
+    const batchResult = await this.quizAttemptRepo.findAttemptAnswersBatch(submitted.map(a => a.attemptId));
     if (!batchResult.ok) return batchResult;
 
     const statsMap = new Map<number, { text: string; total: number; correct: number }>();

@@ -86,7 +86,10 @@ export class TwoFactorService implements ITwoFactorService {
     // Only accept as email OTP if the stored code is a real 6-digit number
     // (not the TOTP sentinel "__totp__").
     if (cachedEntry && cachedEntry.code !== "__totp__") {
-      if (cachedEntry.code !== code)
+      const expected = Buffer.from(cachedEntry.code);
+      const provided = Buffer.from(code.padEnd(cachedEntry.code.length, "\0").slice(0, cachedEntry.code.length));
+      const match = expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
+      if (!match)
         return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
       await getValkeyClient().del(`2fa:${email}`);
       return Ok({ id: cachedEntry.id, role: cachedEntry.role });
@@ -227,6 +230,7 @@ export class TwoFactorService implements ITwoFactorService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
+      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       r.value.twoFactorEnabled = enabled;
       r.value.twoFactorMethod  = enabled ? method : "email";
       if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
@@ -235,6 +239,7 @@ export class TwoFactorService implements ITwoFactorService {
     }
     const r = await this.studentRepo.findByIdFull(userId);
     if (!r.ok) return r;
+    if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     r.value.twoFactorEnabled = enabled;
     r.value.twoFactorMethod  = enabled ? method : "email";
     if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
@@ -246,10 +251,12 @@ export class TwoFactorService implements ITwoFactorService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
+      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
     }
     const r = await this.studentRepo.findByIdFull(userId);
     if (!r.ok) return r;
+    if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
   }
 
@@ -260,10 +267,12 @@ export class TwoFactorService implements ITwoFactorService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
+      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       email = r.value.email;
     } else {
       const r = await this.studentRepo.findByIdFull(userId);
       if (!r.ok) return r;
+      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       email = r.value.email;
     }
     const { otpauthUrl, base32 } = await generateTOTPSetup(email, appName);
@@ -301,7 +310,8 @@ export class TwoFactorService implements ITwoFactorService {
     if (delta === null)
       return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
+    const hashedCodes: string[] = [];
+    for (const c of plainCodes) hashedCodes.push(await bcrypt.hash(c, BCRYPT_ROUNDS));
     await getValkeyClient().del(`totp-setup:super_admin:${userId}`);
     return Ok({ hashedCodes, secret, plainCodes });
   }
@@ -316,7 +326,8 @@ export class TwoFactorService implements ITwoFactorService {
     if (delta === null)
       return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
+    const hashedCodes: string[] = [];
+    for (const c of plainCodes) hashedCodes.push(await bcrypt.hash(c, BCRYPT_ROUNDS));
 
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);

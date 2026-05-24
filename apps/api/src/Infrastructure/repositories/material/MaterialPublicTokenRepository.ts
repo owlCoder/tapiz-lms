@@ -4,7 +4,7 @@ import { materialPublicTokens } from "../../db/schema";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
-import type { MaterialPublicToken } from "../../../Domain/models/MaterialPublicToken";
+import { MaterialPublicToken } from "../../../Domain/models/MaterialPublicToken";
 
 export class MaterialPublicTokenRepository implements IMaterialPublicTokenRepository {
   constructor(private readonly db: Db) {}

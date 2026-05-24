@@ -1,8 +1,9 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
+import * as crypto from "crypto";
 import { db, pool } from "../../Infrastructure/db/index";
 import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
-import { desc, eq, lt } from "drizzle-orm";
+import { desc, eq, gt, lt } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
 
 type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
@@ -113,7 +114,7 @@ export function createStatusRouter(): Hono {
     const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
     db.select({ checked_at: uptime_checks.checked_at })
       .from(uptime_checks)
-      .where(lt(uptime_checks.checked_at, oneHourAgo))
+      .where(gt(uptime_checks.checked_at, oneHourAgo))
       .limit(1)
       .then(recent => {
         if (recent.length > 0) return;
@@ -146,7 +147,12 @@ export function createStatusRouter(): Hono {
 
   // ── Vercel cron: run uptime check every hour ─────────────────────────────
   router.get("/run-uptime-check", async (c) => {
-    if (c.req.header("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
+    const authHeader = c.req.header("authorization") ?? "";
+    const cronSecret = process.env.CRON_SECRET ?? "";
+    const expected = `Bearer ${cronSecret}`;
+    const isAuthorized = authHeader.length === expected.length &&
+      crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected));
+    if (!isAuthorized) {
       return c.json({ error: "Unauthorized" }, 401);
     }
 

@@ -66,6 +66,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         ? await this.db
             .select({ activity_id: activitySubmissions.activity_id, cnt: count() })
             .from(activitySubmissions)
+            .where(inArray(activitySubmissions.activity_id, activityIds))
             .groupBy(activitySubmissions.activity_id)
         : [];
 

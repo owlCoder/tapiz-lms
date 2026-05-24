@@ -14,7 +14,10 @@ serve({ fetch: app.fetch, port: PORT }, () => {
   console.log(`[APIDOC] Running at http://localhost:${PORT}/api/docs`);
 });
 
-process.on("SIGTERM", async () => {
+async function shutdown() {
   await stopAttendanceFlushWorker().catch(console.error);
   await pool.end().catch(console.error);
-});
+}
+
+process.on("SIGTERM", shutdown);
+process.on("SIGINT",  () => shutdown().then(() => process.exit(0)));

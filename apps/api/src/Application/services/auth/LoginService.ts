@@ -35,23 +35,17 @@ export class LoginService implements ILoginService {
   ) {}
 
   private async buildAssistantToken(assistant: Assistant): Promise<string> {
-    const effectivePlan: PlanType = this.planService
-      ? await this.planService.resolveEffectivePlan(assistant)
-      : "starter";
+    const [effectivePlan, univRes, facRes] = await Promise.all([
+      this.planService ? this.planService.resolveEffectivePlan(assistant) : Promise.resolve("starter" as PlanType),
+      assistant.universityId && this.universityRepo ? this.universityRepo.findById(assistant.universityId) : Promise.resolve(null),
+      assistant.facultyId    && this.facultyRepo    ? this.facultyRepo.findById(assistant.facultyId)       : Promise.resolve(null),
+    ]);
 
-    let univShortName: string | null = null;
-    let univName: string | null = null;
-    if (assistant.universityId && this.universityRepo) {
-      const r = await this.universityRepo.findById(assistant.universityId);
-      if (r.ok) { univShortName = r.value?.shortName ?? null; univName = r.value?.name ?? null; }
-    }
-    let facShortName: string | null = null;
-    let facName: string | null = null;
-    let facLogoUrl: string | null = null;
-    if (assistant.facultyId && this.facultyRepo) {
-      const r = await this.facultyRepo.findById(assistant.facultyId);
-      if (r.ok) { facShortName = r.value?.shortName ?? null; facName = r.value?.name ?? null; facLogoUrl = r.value?.logoUrl ?? null; }
-    }
+    const univShortName = univRes?.ok ? (univRes.value?.shortName ?? null) : null;
+    const univName      = univRes?.ok ? (univRes.value?.name      ?? null) : null;
+    const facShortName  = facRes?.ok  ? (facRes.value?.shortName  ?? null) : null;
+    const facName       = facRes?.ok  ? (facRes.value?.name       ?? null) : null;
+    const facLogoUrl    = facRes?.ok  ? (facRes.value?.logoUrl    ?? null) : null;
 
     return this.tokenService.generateToken(
       assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName,
@@ -92,6 +86,8 @@ export class LoginService implements ILoginService {
           return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
         }
         return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      } else if (saResult.ok && !saResult.value) {
+        await bcrypt.compare(password, DUMMY_HASH);
       }
     }
 
@@ -112,6 +108,8 @@ export class LoginService implements ILoginService {
           return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
         }
         return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      } else if (fmResult.ok && !fmResult.value) {
+        await bcrypt.compare(password, DUMMY_HASH);
       }
     }
 
@@ -163,27 +161,20 @@ export class LoginService implements ILoginService {
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
     }
 
-    let studUnivShortName: string | null = null;
-    let studUnivName: string | null = null;
-    let studFacShortName: string | null = null;
-    let studFacName: string | null = null;
-    if (student.universityId && this.universityRepo) {
-      const r = await this.universityRepo.findById(student.universityId);
-      if (r.ok) { studUnivShortName = r.value?.shortName ?? null; studUnivName = r.value?.name ?? null; }
-    }
-    if (student.facultyId && this.facultyRepo) {
-      const r = await this.facultyRepo.findById(student.facultyId);
-      if (r.ok) { studFacShortName = r.value?.shortName ?? null; studFacName = r.value?.name ?? null; }
-    }
+    const [studUnivRes, studFacRes] = await Promise.all([
+      student.universityId && this.universityRepo ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
+      student.facultyId    && this.facultyRepo    ? this.facultyRepo.findById(student.facultyId)       : Promise.resolve(null),
+    ]);
     const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
-      universityId: student.universityId ?? null,
-      universityShortName: studUnivShortName,
-      universityName: studUnivName,
-      facultyId: student.facultyId ?? null,
-      facultyShortName: studFacShortName,
-      facultyName: studFacName,
-      departmentId: null,
-      chairId: null,
+      universityId:        student.universityId ?? null,
+      universityShortName: studUnivRes?.ok ? (studUnivRes.value?.shortName ?? null) : null,
+      universityName:      studUnivRes?.ok ? (studUnivRes.value?.name      ?? null) : null,
+      facultyId:           student.facultyId ?? null,
+      facultyShortName:    studFacRes?.ok  ? (studFacRes.value?.shortName  ?? null) : null,
+      facultyName:         studFacRes?.ok  ? (studFacRes.value?.name       ?? null) : null,
+      facultyLogoUrl:      null,
+      departmentId:        null,
+      chairId:             null,
     });
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
   }
@@ -209,27 +200,20 @@ export class LoginService implements ILoginService {
       if (!result.ok) return result;
       const student = result.value;
       if (!student || !student.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      let sv2UnivShortName: string | null = null;
-      let sv2UnivName: string | null = null;
-      let sv2FacShortName: string | null = null;
-      let sv2FacName: string | null = null;
-      if (student.universityId && this.universityRepo) {
-        const r = await this.universityRepo.findById(student.universityId);
-        if (r.ok) { sv2UnivShortName = r.value?.shortName ?? null; sv2UnivName = r.value?.name ?? null; }
-      }
-      if (student.facultyId && this.facultyRepo) {
-        const r = await this.facultyRepo.findById(student.facultyId);
-        if (r.ok) { sv2FacShortName = r.value?.shortName ?? null; sv2FacName = r.value?.name ?? null; }
-      }
+      const [sv2UnivRes, sv2FacRes] = await Promise.all([
+        student.universityId && this.universityRepo ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
+        student.facultyId    && this.facultyRepo    ? this.facultyRepo.findById(student.facultyId)       : Promise.resolve(null),
+      ]);
       const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
-        universityId: student.universityId ?? null,
-        universityShortName: sv2UnivShortName,
-        universityName: sv2UnivName,
-        facultyId: student.facultyId ?? null,
-        facultyShortName: sv2FacShortName,
-        facultyName: sv2FacName,
-        departmentId: null,
-        chairId: null,
+        universityId:        student.universityId ?? null,
+        universityShortName: sv2UnivRes?.ok ? (sv2UnivRes.value?.shortName ?? null) : null,
+        universityName:      sv2UnivRes?.ok ? (sv2UnivRes.value?.name      ?? null) : null,
+        facultyId:           student.facultyId ?? null,
+        facultyShortName:    sv2FacRes?.ok  ? (sv2FacRes.value?.shortName  ?? null) : null,
+        facultyName:         sv2FacRes?.ok  ? (sv2FacRes.value?.name       ?? null) : null,
+        facultyLogoUrl:      null,
+        departmentId:        null,
+        chairId:             null,
       });
       return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
     }
@@ -305,7 +289,29 @@ export class LoginService implements ILoginService {
     if (!result.ok) return result;
     const student = result.value;
     if (!student || !student.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName);
+    let univShortName: string | null = null;
+    let univName: string | null = null;
+    let facShortName: string | null = null;
+    let facName: string | null = null;
+    if (this.universityRepo && this.facultyRepo) {
+      const [univRes, facRes] = await Promise.all([
+        student.universityId ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
+        student.facultyId    ? this.facultyRepo.findById(student.facultyId)       : Promise.resolve(null),
+      ]);
+      if (univRes?.ok) { univShortName = univRes.value?.shortName ?? null; univName = univRes.value?.name ?? null; }
+      if (facRes?.ok)  { facShortName  = facRes.value?.shortName  ?? null; facName  = facRes.value?.name  ?? null; }
+    }
+    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
+      universityId: student.universityId ?? null,
+      universityShortName: univShortName,
+      universityName: univName,
+      facultyId: student.facultyId ?? null,
+      facultyShortName: facShortName,
+      facultyName: facName,
+      facultyLogoUrl: null,
+      departmentId: null,
+      chairId: null,
+    });
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
   }
 }

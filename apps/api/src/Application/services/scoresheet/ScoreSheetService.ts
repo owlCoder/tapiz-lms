@@ -33,6 +33,8 @@ export class ScoreSheetService implements IScoreSheetService {
   deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.deleteSheet(assistantId, sheetId); }
   renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> { return this.sheet.renameSheet(assistantId, sheetId, name); }
   restoreSnapshot(assistantId: number, sheetId: number, snapshot: SheetFullView): Promise<Result<void>> { return this.sheet.restoreSnapshot(assistantId, sheetId, snapshot); }
+  lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.lockSheet(assistantId, sheetId); }
+  unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.unlockSheet(assistantId, sheetId); }
 
   addColumn(assistantId: number, sheetId: number, name: string, type: string, maxPoints: number | null, formula: string | null): Promise<Result<ScoreColumn>> { return this.column.addColumn(assistantId, sheetId, name, type, maxPoints, formula); }
   updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> { return this.column.updateColumn(assistantId, colId, updates); }

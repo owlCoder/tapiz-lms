@@ -27,8 +27,8 @@ export class StudentAccountService implements IStudentAccountService {
     const currentYear = new Date().getFullYear();
     if (enrollmentYear < 2012 || enrollmentYear > currentYear)
       return Err(`Godina upisa mora biti između 2012 i ${currentYear}`, StatusByCode[ErrorCode.VALIDATION]);
-    if (password.length < 6)
-      return Err("Lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (password.length < 8)
+      return Err("Lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
 
     const emailResult = await this.studentRepo.findByEmail(email);
     if (!emailResult.ok) return emailResult;
@@ -60,12 +60,12 @@ export class StudentAccountService implements IStudentAccountService {
     student.passwordHash = await bcrypt.hash(DEFAULT_STUDENT_PASSWORD, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
-    return Ok(`Lozinka je resetovana na: ${DEFAULT_STUDENT_PASSWORD}`);
+    return Ok("Lozinka je uspešno resetovana");
   }
 
   async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (dto.newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
