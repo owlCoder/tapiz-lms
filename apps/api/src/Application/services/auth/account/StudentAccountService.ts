@@ -8,9 +8,7 @@ import { IStudentBaseRepository } from "../../../../Domain/repositories/student/
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_DOMAIN } from "../../../../shared/config";
-
-const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_DOMAIN, DEFAULT_STUDENT_PASSWORD } from "../../../../shared/config";
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(
@@ -53,7 +51,7 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async resetPassword(studentId: number): Promise<Result<string>> {
-    if(!DEFAULT_STUDENT_PASSWORD) return Err(".env ne sadrži podrazumevanu reset lozinku!");
+    if (!DEFAULT_STUDENT_PASSWORD) return Err(".env ne sadrži podrazumevanu reset lozinku!", StatusByCode[ErrorCode.INTERNAL]);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
