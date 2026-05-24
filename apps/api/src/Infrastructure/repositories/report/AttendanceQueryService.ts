@@ -63,8 +63,9 @@ export class AttendanceQueryService implements IReportQueryRepository {
     const map = new Map<number, SessionRow[]>();
     for (const r of result.rows as any[]) {
       const sid: number = r.subjectId;
-      if (!map.has(sid)) map.set(sid, []);
-      map.get(sid)!.push(r as SessionRow);
+      let arr = map.get(sid);
+      if (!arr) { arr = []; map.set(sid, arr); }
+      arr.push(r as SessionRow);
     }
     return map;
   }
@@ -94,8 +95,9 @@ export class AttendanceQueryService implements IReportQueryRepository {
     const map = new Map<number, EnrolledRow[]>();
     for (const r of result.rows as any[]) {
       const sid: number = r.subjectId;
-      if (!map.has(sid)) map.set(sid, []);
-      map.get(sid)!.push(r as EnrolledRow);
+      let arr = map.get(sid);
+      if (!arr) { arr = []; map.set(sid, arr); }
+      arr.push(r as EnrolledRow);
     }
     return map;
   }

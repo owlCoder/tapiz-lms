@@ -28,7 +28,7 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
             sheets: [],
           });
         }
-        map.get(row.subject_id)!.sheets.push({ id: row.sheet_id, name: row.sheet_name, academicYear: row.academicYear });
+        map.get(row.subject_id)?.sheets.push({ id: row.sheet_id, name: row.sheet_name, academicYear: row.academicYear });
       }
       return Ok(Array.from(map.values()));
     } catch {

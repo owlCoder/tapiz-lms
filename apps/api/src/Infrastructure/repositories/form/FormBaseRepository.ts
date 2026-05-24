@@ -128,7 +128,8 @@ export class FormBaseRepository implements IFormBaseRepository {
             existingQs
               .filter(exQ => newQsMap.has(exQ.id))
               .map(existingQ => {
-                const match = newQsMap.get(existingQ.id)!;
+                const match = newQsMap.get(existingQ.id);
+                if (!match) return Promise.resolve();
                 return tx.update(formQuestions).set({
                   label: match.label,
                   type: match.type ?? existingQ.type,

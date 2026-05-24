@@ -168,10 +168,10 @@ export class TwoFactorService implements ITwoFactorService {
               r.value.totpRecoveryCodes = JSON.stringify(hashed);
               await this.assistantRepo.update(r.value).catch(() => {});
             }
-          } else if (identity.role === "super_admin" && this.superAdminRepo) {
-            await this.superAdminRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
-          } else if (identity.role === "faculty_manager" && this.facultyManagerRepo) {
-            await this.facultyManagerRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
+          } else if (identity.role === "super_admin" && this.superAdminRepo && totpSecret) {
+            await this.superAdminRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
+          } else if (identity.role === "faculty_manager" && this.facultyManagerRepo && totpSecret) {
+            await this.facultyManagerRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
           } else {
             const r = await this.studentRepo.findByIdFull(identity.id);
             if (r.ok && r.value) {

@@ -29,7 +29,7 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
           sheetMap.set(r.sheet.id, s);
         }
         if (r.col) {
-          sheetMap.get(r.sheet.id)!.columns.push(Object.assign(new ScoreColumn(), r.col));
+          sheetMap.get(r.sheet.id)?.columns.push(Object.assign(new ScoreColumn(), r.col));
         }
       }
       return Ok(Array.from(sheetMap.values()));

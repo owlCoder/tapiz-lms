@@ -388,8 +388,9 @@ export class QuizRepository implements IQuizRepository {
         optsByQ.set(o.question_id, list);
       }
 
-      return Ok(answers.map(a => {
-        const q = qMap.get(a.question_id)!;
+      return Ok(answers.flatMap(a => {
+        const q = qMap.get(a.question_id);
+        if (!q) return [];
         const opts = optsByQ.get(a.question_id) ?? [];
         const selected = (a.selectedOptions as number[]) ?? [];
         const correctIds = opts.filter(o => o.is_correct).map(o => o.id);

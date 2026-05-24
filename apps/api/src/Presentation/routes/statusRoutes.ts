@@ -198,11 +198,11 @@ export function createStatusRouter(): Hono {
 
     const byService = new Map<string, Map<string, { total: number; up: number; sumMs: number }>>();
     for (const row of rows) {
-      if (!byService.has(row.service_name)) byService.set(row.service_name, new Map());
+      let dayMap = byService.get(row.service_name);
+      if (!dayMap) { dayMap = new Map(); byService.set(row.service_name, dayMap); }
       const dateKey = row.checked_at.toISOString().split("T")[0];
-      const dayMap = byService.get(row.service_name)!;
-      if (!dayMap.has(dateKey)) dayMap.set(dateKey, { total: 0, up: 0, sumMs: 0 });
-      const d = dayMap.get(dateKey)!;
+      let d = dayMap.get(dateKey);
+      if (!d) { d = { total: 0, up: 0, sumMs: 0 }; dayMap.set(dateKey, d); }
       d.total++;
       if (row.status === "up") d.up++;
       if (row.response_time_ms) d.sumMs += row.response_time_ms;
