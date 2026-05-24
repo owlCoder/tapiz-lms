@@ -2,7 +2,6 @@ import { useNamespace } from '../../i18n/useNamespace';
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth/hooks/useAuth";

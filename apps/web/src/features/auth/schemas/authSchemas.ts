@@ -10,7 +10,7 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  newPassword: z.string().min(6),
+  newPassword: z.string().min(8),
   confirmPassword: z.string().min(1),
 }).refine(d => d.newPassword === d.confirmPassword, {
   message: "Lozinke se ne poklapaju",

@@ -36,8 +36,8 @@ export const adminService = {
     apiClient.patch(`${INST}/admin/faculties/${id}`, data),
   deleteFaculty: (id: number) => apiClient.delete(`${INST}/admin/faculties/${id}`),
   setFacultyLicense: (id: number, data: object) => apiClient.patch(`${INST}/admin/faculties/${id}/license`, data),
-  uploadFacultyLogo: (id: number, formData: FormData) =>
-    apiClient.post(`${BASE}/faculties/${id}/logo`, formData, { headers: { "Content-Type": "multipart/form-data" } }),
+  uploadFacultyLogo: (id: number, data: { logoBase64: string }) =>
+  apiClient.post(`${BASE}/faculties/${id}/logo`, data),
   deleteFacultyLogo: (id: number) => apiClient.delete(`${BASE}/faculties/${id}/logo`),
 
   // ── Assistants ────────────────────────────────────────────────────────────

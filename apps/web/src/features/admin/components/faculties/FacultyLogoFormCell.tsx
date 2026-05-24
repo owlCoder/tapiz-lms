@@ -18,30 +18,86 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Helper: Konvertuje File u base64 string
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
+  // Helper: Opcionalna kompresija slike
+  const compressImage = (base64: string, maxWidth = 400, quality = 0.8): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const img = new window.Image(); // Koristi window.Image umesto new Image()
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth) {
+          height = (height * maxWidth) / width;
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx?.drawImage(img, 0, 0, width, height);
+        
+        const compressed = canvas.toDataURL("image/png", quality);
+        resolve(compressed);
+      };
+      img.onerror = reject;
+      img.src = base64;
+    });
+  };
+
   const uploadMutation = useMutation({
-    mutationFn: (f: File) => {
-      const fd = new FormData();
-      fd.append("logo", f);
-      return adminService.uploadFacultyLogo(facultyId, fd);
+    mutationFn: async (f: File) => {
+      let base64 = await fileToBase64(f);
+      
+      base64 = await compressImage(base64, 400, 0.6);
+      
+      return adminService.uploadFacultyLogo(facultyId, { logoBase64: base64 });
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); onClose(); },
+    onSuccess: () => { 
+      qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); 
+      onClose(); 
+    },
     onError: () => setError("Greška pri upload-u loga."),
   });
 
   const deleteMutation = useMutation({
     mutationFn: () => adminService.deleteFacultyLogo(facultyId),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); setPreview(null); setFile(null); onClose(); },
+    onSuccess: () => { 
+      qc.invalidateQueries({ queryKey: ["admin", "faculties"] }); 
+      setPreview(null); 
+      setFile(null); 
+      onClose(); 
+    },
     onError: () => setError("Greška pri brisanju loga."),
   });
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setError(null);
     const f = e.target.files?.[0];
     if (!f) return;
-    if (f.type !== "image/png") { setError("Dozvoljeni format: PNG."); return; }
-    if (f.size > 2 * 1024 * 1024) { setError("Maksimalna veličina: 2 MB."); return; }
+    
+    if (!f.type.includes("png") && !f.type.includes("jpeg") && !f.type.includes("jpg")) {
+      setError("Dozvoljeni formati: PNG i JPG/JPEG.");
+      return;
+    }
+    if (f.size > 2 * 1024 * 1024) { 
+      setError("Maksimalna veličina: 2 MB."); 
+      return; 
+    }
+    
     setFile(f);
-    setPreview(URL.createObjectURL(f));
+    const previewUrl = URL.createObjectURL(f);
+    setPreview(previewUrl);
   };
 
   return (
@@ -59,8 +115,9 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
             />
             {currentLogoUrl && !file && (
               <Button
-                variant="outline-danger" size="xs"
-                icon={<Trash size={12} />}
+                variant="outline-danger" 
+                size="xs"
+                icon={<Trash />}  // Bez size prop-a ako nije potreban
                 loading={deleteMutation.isPending}
                 onClick={() => deleteMutation.mutate()}
               >
@@ -75,15 +132,15 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
             className="flex items-center gap-2 px-3 py-4 border border-dashed border-border text-txt-4 text-xs cursor-pointer hover:border-primary-300 transition-colors"
             onClick={() => inputRef.current?.click()}
           >
-            <Image size={16} />
-            <span>Kliknite za odabir PNG loga (maks. 2 MB)</span>
+            <Image />  {/* Bez size prop-a */}
+            <span>Kliknite za odabir PNG ili JPG loga (maks. 2 MB)</span>
           </div>
         )}
 
         <input
           ref={inputRef}
           type="file"
-          accept="image/png"
+          accept="image/png,image/jpeg,image/jpg"
           className="hidden"
           onChange={handleFileChange}
         />
@@ -93,25 +150,36 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
         <div className="flex gap-2 flex-wrap">
           {!preview && (
             <Button size="xs" variant="secondary" onClick={() => inputRef.current?.click()}>
-              Odaberi PNG
+              Odaberi sliku
             </Button>
           )}
           {preview && file && (
             <>
               <Button
-                size="xs" variant="primary"
+                size="xs" 
+                variant="primary"
                 loading={uploadMutation.isPending}
                 onClick={() => uploadMutation.mutate(file)}
               >
                 Sačuvaj logo
               </Button>
-              <Button size="xs" variant="secondary" onClick={() => { setFile(null); setPreview(currentLogoUrl); }}>
+              <Button 
+                size="xs" 
+                variant="secondary" 
+                onClick={() => { 
+                  setFile(null); 
+                  setPreview(currentLogoUrl); 
+                  if (inputRef.current) inputRef.current.value = "";
+                }}
+              >
                 Otkaži
               </Button>
             </>
           )}
           {!file && (
-            <Button size="xs" variant="ghost" onClick={onClose}>Zatvori</Button>
+            <Button size="xs" variant="ghost" onClick={onClose}>
+              Zatvori
+            </Button>
           )}
         </div>
       </div>
