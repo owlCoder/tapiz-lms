@@ -154,8 +154,8 @@ export class FormBaseRepository implements IFormBaseRepository {
         }
       });
       return Ok(undefined);
-    } catch (e: any) {
-      if (e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    } catch (e: unknown) {
+      if (e instanceof Error && e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

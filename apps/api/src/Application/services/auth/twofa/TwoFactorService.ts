@@ -50,7 +50,7 @@ export class TwoFactorService implements ITwoFactorService {
     } catch {
       return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
-    try { await this.emailService.send2FACode(email, code); } catch { /* fire-and-forget */ }
+    try { await this.emailService.send2FACode(email, code); } catch (e) { console.error("[2FA] Greška pri slanju email koda:", e); }
     return Ok(undefined);
   }
 
