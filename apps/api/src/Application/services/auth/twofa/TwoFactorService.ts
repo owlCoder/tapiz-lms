@@ -126,13 +126,13 @@ export class TwoFactorService implements ITwoFactorService {
       if (!r.ok || !r.value) return "no_secret";
       totpSecret = r.value.totpSecret;
       totpRecoveryCodes = r.value.totpRecoveryCodes;
-    } else if (identity.role === "super_admin" as string) {
+    } else if (identity.role === "super_admin") {
       if (!this.superAdminRepo) return "no_secret";
       const r = await this.superAdminRepo.findById(identity.id);
       if (!r.ok || !r.value) return "no_secret";
       totpSecret = r.value.totpSecret ?? null;
       totpRecoveryCodes = r.value.totpRecoveryCodes ?? null;
-    } else if (identity.role === "faculty_manager" as string) {
+    } else if (identity.role === "faculty_manager") {
       if (!this.facultyManagerRepo) return "no_secret";
       const r = await this.facultyManagerRepo.findById(identity.id);
       if (!r.ok || !r.value) return "no_secret";
@@ -168,9 +168,9 @@ export class TwoFactorService implements ITwoFactorService {
               r.value.totpRecoveryCodes = JSON.stringify(hashed);
               await this.assistantRepo.update(r.value).catch(() => {});
             }
-          } else if (identity.role === "super_admin" as string && this.superAdminRepo) {
+          } else if (identity.role === "super_admin" && this.superAdminRepo) {
             await this.superAdminRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
-          } else if (identity.role === "faculty_manager" as string && this.facultyManagerRepo) {
+          } else if (identity.role === "faculty_manager" && this.facultyManagerRepo) {
             await this.facultyManagerRepo.updateTotp(identity.id, totpSecret!, JSON.stringify(hashed)).catch(() => {});
           } else {
             const r = await this.studentRepo.findByIdFull(identity.id);

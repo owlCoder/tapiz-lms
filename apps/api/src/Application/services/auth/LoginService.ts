@@ -82,7 +82,7 @@ export class LoginService implements ILoginService {
             return Ok({ requiresTotpSetup: true, tempToken, role: "super_admin", email, firstName: sa.firstName, lastName: sa.lastName });
           }
           await this.superAdminRepo.updateLastLogin(sa.id, new Date());
-          await this.twoFactorService.storeIdentity(email, { id: sa.id, role: "super_admin" as any });
+          await this.twoFactorService.storeIdentity(email, { id: sa.id, role: "super_admin" });
           return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
         }
         return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
@@ -104,7 +104,7 @@ export class LoginService implements ILoginService {
             return Ok({ requiresTotpSetup: true, tempToken, role: "faculty_manager", email, firstName: fm.firstName, lastName: fm.lastName });
           }
           await this.facultyManagerRepo.updateLastLogin(fm.id, new Date());
-          await this.twoFactorService.storeIdentity(email, { id: fm.id, role: "faculty_manager" as any });
+          await this.twoFactorService.storeIdentity(email, { id: fm.id, role: "faculty_manager" });
           return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
         }
         return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
