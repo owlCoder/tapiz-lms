@@ -22,7 +22,7 @@ export interface QuestionStatsDto {
 }
 
 export interface IQuizService {
-  getQuizzes(subjectId: number, assistantId?: number): Promise<Result<QuizSummaryDto[]>>;
+  getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>>;
   getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>>;
   createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>>;
   updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>>;

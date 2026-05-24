@@ -138,8 +138,7 @@ export function createKnowledgeRouter(
     if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
 
     const user = c.get("user");
-    const assistantId = user.role === "assistant" ? user.sub : undefined;
-    const result = await quizService.getQuizzes(subjectId, assistantId);
+    const result = await quizService.getQuizzes(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const quizzes = user.role === "student"
       ? result.value.filter(q => q.status === "open" || q.status === "closed")

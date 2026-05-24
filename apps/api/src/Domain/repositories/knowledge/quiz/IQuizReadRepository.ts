@@ -5,7 +5,7 @@ import type {
 } from "../../../dto/knowledge/QuizDto";
 
 export interface IQuizReadRepository {
-  findBySubject(subjectId: number, assistantId?: number): Promise<Result<QuizSummaryDto[]>>;
+  findBySubject(subjectId: number): Promise<Result<QuizSummaryDto[]>>;
   findById(id: number): Promise<Result<QuizDetailDto | null>>;
   isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
   getQuizQuestionIds(quizId: number): Promise<Result<number[]>>;

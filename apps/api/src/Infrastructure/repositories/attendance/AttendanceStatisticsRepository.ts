@@ -67,7 +67,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         switch (sortKey) {
           case "student": return sql`st."lastName" ${dir}, st."firstName" ${dir}`;
           case "index":   return sql`st."indexNumber"::int ${dir}, st."smer" ASC`;
-          case "count":   return sql`att_count ${dir}`;
+          case "count":
           case "ratio":   return sql`att_count ${dir}`;
           case "status": {
             // sort by absences ascending maps to status order Ispunio→Rizik→Nedovoljno

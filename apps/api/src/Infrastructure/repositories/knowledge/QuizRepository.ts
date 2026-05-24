@@ -40,7 +40,7 @@ function rowToAttempt(row: typeof quizAttempts.$inferSelect): QuizAttempt {
 export class QuizRepository implements IQuizRepository {
   constructor(private readonly db: Db) {}
 
-  async findBySubject(subjectId: number, _assistantId?: number): Promise<Result<QuizSummaryDto[]>> {
+  async findBySubject(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
     try {
       const rows = await this.db
         .select({

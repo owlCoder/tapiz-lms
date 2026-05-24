@@ -26,8 +26,8 @@ export class QuizService implements IQuizService {
     private readonly scoreCellRepo: IScoreCellRepository,
   ) {}
 
-  getQuizzes(subjectId: number, assistantId?: number): Promise<Result<QuizSummaryDto[]>> {
-    return this.quizReadRepo.findBySubject(subjectId, assistantId);
+  getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
+    return this.quizReadRepo.findBySubject(subjectId);
   }
 
   async getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> {
