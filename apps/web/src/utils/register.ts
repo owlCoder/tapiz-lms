@@ -3,19 +3,35 @@ export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
 /** Transliterates Serbian Cyrillic/Latin special chars to ASCII. */
 function transliterateSrb(str: string): string {
   return str
-    .replace(/đ/g, "dj").replace(/Đ/g, "dj")
-    .replace(/dž/g, "dz").replace(/Dž/g, "dz").replace(/DŽ/g, "dz")
+    // Прво: Ћирилица → Латиница (са дијакритицима)
+    .replace(/[аА]/g, "a").replace(/[бБ]/g, "b").replace(/[вВ]/g, "v")
+    .replace(/[гГ]/g, "g").replace(/[дД]/g, "d").replace(/[еЕ]/g, "e")
+    .replace(/[жЖ]/g, "ž").replace(/[зЗ]/g, "z").replace(/[иИ]/g, "i")
+    .replace(/[јЈ]/g, "j").replace(/[кК]/g, "k").replace(/[лЛ]/g, "l")
+    .replace(/[љЉ]/g, "lj")  // ← Љ → lj
+    .replace(/[мМ]/g, "m").replace(/[нН]/g, "n")
+    .replace(/[њЊ]/g, "nj")  // ← Њ → nj
+    .replace(/[оО]/g, "o").replace(/[пП]/g, "p").replace(/[рР]/g, "r")
+    .replace(/[сС]/g, "s").replace(/[тТ]/g, "t").replace(/[уУ]/g, "u")
+    .replace(/[фФ]/g, "f").replace(/[хХ]/g, "h").replace(/[цЦ]/g, "c")
+    .replace(/[чЧ]/g, "č").replace(/[ћЋ]/g, "ć")  // ← Ћ → ć
+    .replace(/[шШ]/g, "š")
+    .replace(/[џЏ]/g, "dž")  // ← Џ → dž
+    .replace(/[ђЂ]/g, "đ")   // ← Ђ → đ
+    
+    // Затим: Латинични дијакритици → ASCII
+    .replace(/đ/g, "dj")
+    .replace(/Đ/g, "dj")
+    .replace(/dž/g, "dz")
+    .replace(/Dž/g, "dz")
+    .replace(/DŽ/g, "dz")
+    .replace(/lj/g, "lj")     // Љ остаје lj (нема ASCII замену)
+    .replace(/nj/g, "nj")     // Њ остаје nj (нема ASCII замену)
     .replace(/[čćĆČ]/g, "c")
     .replace(/[šŠ]/g, "s")
     .replace(/[žŽ]/g, "z")
-    .replace(/[аА]/g, "a").replace(/[бБ]/g, "b").replace(/[вВ]/g, "v")
-    .replace(/[гГ]/g, "g").replace(/[дД]/g, "d").replace(/[еЕ]/g, "e")
-    .replace(/[жЖ]/g, "z").replace(/[зЗ]/g, "z").replace(/[иИ]/g, "i")
-    .replace(/[јЈ]/g, "j").replace(/[кК]/g, "k").replace(/[лЛ]/g, "l")
-    .replace(/[мМ]/g, "m").replace(/[нН]/g, "n").replace(/[оО]/g, "o")
-    .replace(/[пП]/g, "p").replace(/[рР]/g, "r").replace(/[сС]/g, "s")
-    .replace(/[тТ]/g, "t").replace(/[уУ]/g, "u").replace(/[фФ]/g, "f")
-    .replace(/[хХ]/g, "h").replace(/[цЦ]/g, "c").replace(/[шШ]/g, "s")
+    
+    // На крају: уклони све што није a-z или 0-9
     .replace(/[^a-z0-9]/gi, "");
 }
 
