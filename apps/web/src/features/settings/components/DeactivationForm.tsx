@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useEffect, useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { ErrBanner } from "./shared/ErrBanner";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { X, Alert, Ban } from "../../../shared/components/icons";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
@@ -79,7 +79,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
           />
         </div>
 
-        {serverError && <ErrBanner msg={serverError} />}
+        <FormError message={serverError ?? ""} />
 
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>

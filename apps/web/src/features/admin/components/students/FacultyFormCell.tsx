@@ -1,4 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
+import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
 import { X, Check } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Field } from "../Field";
@@ -23,9 +24,7 @@ export function FacultyFormCell({ universities, faculties, univId, facId, onUniv
   const { t } = useNamespace('admin');
   return (
     <td colSpan={6} className="px-5 py-4 bg-ink-200 border-t border-warn/40">
-      <div className="flex items-start gap-2 px-3 py-2.5 mb-4 bg-warn/10 border border-warn text-xs text-warn font-mono">
-        {t("shared.errors.enrollmentWarn")}
-      </div>
+      <InfoBanner variant="warn" text={t("shared.errors.enrollmentWarn")} className="mb-4" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label={t("shared.fields.university")}>
           <select className={iS} value={univId} onChange={(e) => onUnivChange(e.target.value ? Number(e.target.value) : "")}>

@@ -5,7 +5,8 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
-import { Alert, Check, Edit, Plus, X } from "../../../shared/components/icons";
+import { Check, Edit, Plus, X } from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 
 interface Props {
   initialForm?: Form;
@@ -107,11 +108,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         </div>
       </div>
 
-      {error && (
-        <div className="flex items-start gap-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
-          <Alert size={15} className="shrink-0 mt-0.5" /> {error}
-        </div>
-      )}
+      <FormError message={error ?? ""} />
 
       {/* Form meta */}
       <div className="card space-y-4">

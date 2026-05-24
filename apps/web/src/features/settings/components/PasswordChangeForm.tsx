@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { ErrBanner } from "./shared/ErrBanner";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { X, Check, LockIcon } from "../../../shared/components/icons";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
@@ -79,7 +79,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
           <label style={fieldStyle}>{t("password.confirmPassword")}</label>
           <input type="password" className="input-field" style={{ width: "100%" }} placeholder="••••••••" disabled={isSubmitting} {...register("pwConfirm")} />
         </div>
-        {serverError && <ErrBanner msg={serverError} />}
+        <FormError message={serverError ?? ""} />
         <div className="flex gap-2 pt-1">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { reset(); onBack(); }}>
             {t("common.cancel")}

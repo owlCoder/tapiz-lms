@@ -7,6 +7,7 @@ import type { QuestionDrawDto, QuestionTagDto } from "../../models/QuestionBank"
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 
 interface Props {
   subjectId: number;
@@ -196,18 +197,7 @@ export function ExamDrawView({ subjectId }: Props) {
         </div>
       )}
 
-      {error && (
-        <p
-          className="text-sm px-3 py-2"
-          style={{
-            color: "var(--color-danger)",
-            background: "rgba(255,80,80,0.08)",
-            border: "1px solid rgba(255,80,80,0.2)",
-          }}
-        >
-          {error}
-        </p>
-      )}
+      <FormError message={error ?? ""} />
 
       {/* Drawn questions — only text, no answers */}
       {drawn && (

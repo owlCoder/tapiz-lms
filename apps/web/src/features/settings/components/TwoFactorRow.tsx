@@ -4,7 +4,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
-import { ErrBanner } from "./shared/ErrBanner";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { FingerprintIcon, TwoFAIcon, Gear } from "../../../shared/components/icons";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -174,7 +174,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
         disabled={enabled === null || loading}
       />
 
-      {error && <ErrBanner msg={error} />}
+      <FormError message={error ?? ""} />
     </>
   );
 }

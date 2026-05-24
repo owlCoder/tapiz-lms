@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Check } from "../../../../shared/components/icons";
+import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
 interface Props {
@@ -40,9 +41,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         )}
         {copied ? t("login.totpSetup.copied") : t("login.totpSetup.copyRecoveryCodes")}
       </button>
-      <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">
-        Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite.
-      </div>
+      <InfoBanner variant="warn" text="Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite." />
       <Button variant="primary" fullWidth onClick={onDone} icon={<Check size={14} />}>{t("login.totpSetup.activated")}</Button>
     </div>
   );

@@ -12,7 +12,8 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { sessionService } from "../../../features/attendance/services/sessionService";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
-import { Alert, QrCode } from "../../../shared/components/icons";
+import { QrCode } from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { RollingQRCard } from "../../../features/attendance/components/qr/RollingQRCard";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
@@ -119,11 +120,7 @@ export default function QRPage() {
             </div>
           </div>
 
-          {error && (
-            <p className="text-xs text-red-600 bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2" style={{ animation: "var(--animate-shake)" }}>
-              <Alert size={13} className="text-red-500 shrink-0" /> {error}
-            </p>
-          )}
+          <FormError message={error ?? ""} />
         </div>
 
         {subjectId && loadingActive && (

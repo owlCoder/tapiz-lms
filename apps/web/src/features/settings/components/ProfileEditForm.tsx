@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { ErrBanner } from "./shared/ErrBanner";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { X, Check, User } from "../../../shared/components/icons";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../../../features/settings/hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -56,7 +56,7 @@ function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail,
       <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateAssistant.isPending} {...register("firstName")} /></div>
       <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateAssistant.isPending} {...register("lastName")} /></div>
       <div><label style={labelStyle}>{t("profile.email")}</label><input type="email" className="input-field" style={{ width: "100%" }} placeholder={t("profile.emailPlaceholder")} disabled={updateAssistant.isPending} {...register("email")} /></div>
-      {serverError && <ErrBanner msg={serverError} />}
+      <FormError message={serverError ?? ""} />
       <div className="flex gap-2 pt-1">
         <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateAssistant.isPending}>{t("common.cancel")}</Button>
         <Button variant="primary" fullWidth loading={updateAssistant.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>
@@ -92,7 +92,7 @@ function StudentProfileForm({ initialFirstName, initialLastName, initialGrupa, o
       <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateStudent.isPending} {...register("firstName")} /></div>
       <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateStudent.isPending} {...register("lastName")} /></div>
       <div><label style={labelStyle}>{t("profile.group")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.groupPlaceholder")} disabled={updateStudent.isPending} {...register("grupa")} /></div>
-      {serverError && <ErrBanner msg={serverError} />}
+      <FormError message={serverError ?? ""} />
       <div className="flex gap-2 pt-1">
         <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateStudent.isPending}>{t("common.cancel")}</Button>
         <Button variant="primary" fullWidth loading={updateStudent.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>

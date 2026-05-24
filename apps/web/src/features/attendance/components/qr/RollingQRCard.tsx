@@ -4,6 +4,7 @@ import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
 import type { SessionType } from "../../../../shared/models/Session";
 import { Ban, Shield, ArrowRight } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
 
@@ -278,13 +279,7 @@ export const RollingQRCard = memo(function RollingQRCard({
           </Button>
         </div>
 
-        {/* Error message */}
-        {error && (
-          <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs">
-            <Shield size={14} className="shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
+        <FormError message={error ?? ""} />
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../shared/components/icons";
+import { FormError } from "../../../shared/components/ui/feedback/FormError";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
 import type { PostDetailDto } from "../models/PostDetailDto";
@@ -262,12 +263,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
           </span>
         </label>
 
-        {/* Error */}
-        {error && (
-          <p className="text-xs" style={{ color: "var(--color-danger, #f87171)" }}>
-            {error}
-          </p>
-        )}
+        <FormError message={error ?? ""} />
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
