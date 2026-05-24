@@ -8,13 +8,10 @@ import type { IFacultyManagerRepository } from "../../../Domain/repositories/adm
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
+import type { IAdminAuthService } from "../../../Domain/services/auth/IAdminAuthService";
 import { JWT_SECRET } from "../../../shared/config";
 
-export interface IAdminAuthService {
-  getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>>;
-  initAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<TotpSetupResult>>;
-  confirmAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager", totpCode: string): Promise<Result<AdminTotpConfirmResult>>;
-}
+export type { IAdminAuthService };
 
 export class AdminAuthService implements IAdminAuthService {
   constructor(

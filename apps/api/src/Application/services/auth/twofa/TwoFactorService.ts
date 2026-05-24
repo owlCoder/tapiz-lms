@@ -310,9 +310,7 @@ export class TwoFactorService implements ITwoFactorService {
     if (delta === null)
       return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const hashedCodes: string[] = [];
-    for (const c of plainCodes) hashedCodes.push(await bcrypt.hash(c, BCRYPT_ROUNDS));
-    await getValkeyClient().del(`totp-setup:super_admin:${userId}`);
+    const hashedCodes: string[] = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
     return Ok({ hashedCodes, secret, plainCodes });
   }
 
@@ -326,8 +324,7 @@ export class TwoFactorService implements ITwoFactorService {
     if (delta === null)
       return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const hashedCodes: string[] = [];
-    for (const c of plainCodes) hashedCodes.push(await bcrypt.hash(c, BCRYPT_ROUNDS));
+    const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
 
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);

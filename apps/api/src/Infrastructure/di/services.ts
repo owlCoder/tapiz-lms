@@ -80,8 +80,14 @@ export interface AppServices {
 }
 
 export function buildServices(r: AppRepositories): AppServices {
-  const emailService    = new HttpEmailService();
-  const storageService  = new HttpFileStorageService();
+  const emailService    = new HttpEmailService({
+    baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
+    secret:  process.env.MAIL_SERVICE_SECRET ?? "",
+  });
+  const storageService  = new HttpFileStorageService({
+    baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
+    secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
+  });
 
   // ── Auth ────────────────────────────────────────────────────────────────────
   const planService          = new PlanService(r.universityRepo, r.facultyRepo);

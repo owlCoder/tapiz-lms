@@ -6,6 +6,7 @@ export const createSubjectSchema = z.object({
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   smer: z.string().optional(),
+  allowSelfEnrollment: z.boolean().optional(),
 });
 
 export const updateSubjectSchema = z.object({
@@ -14,6 +15,7 @@ export const updateSubjectSchema = z.object({
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   smer: z.string().optional(),
+  allowSelfEnrollment: z.boolean().optional(),
 });
 
 export const reorderSchema = z.object({
