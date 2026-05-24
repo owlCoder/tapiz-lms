@@ -21,7 +21,6 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,
     logoUrl: row.logoUrl ?? null,
-    logoFileId: row.logoFileId ?? null,
     createdAt: row.createdAt,
   };
 }
@@ -81,7 +80,8 @@ export class FacultyRepository implements IFacultyRepository {
       const [row] = await this.db.update(faculties).set(data).where(eq(faculties.id, id)).returning();
       if (!row) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok(rowToFaculty(row));
-    } catch {
+    } catch(err) {
+      console.log(err)
       return Err("Greška pri ažuriranju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
