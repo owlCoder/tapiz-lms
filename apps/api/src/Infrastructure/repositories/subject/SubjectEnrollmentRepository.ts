@@ -87,11 +87,11 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       }
       const where = and(...conditions);
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
+      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where);
       const rows = await this.db.select({
         id: students.id, smer: students.smer, indexNumber: students.indexNumber,
         enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
-      }).from(students).where(where as any)
+      }).from(students).where(where)
         .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
         .limit(query.limit).offset((query.page - 1) * query.limit);
 
@@ -149,7 +149,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const ss = Object.assign(new StudentSubject(), row);
       return Ok(ss);
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as any).code === "23505") {
+      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
       }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);

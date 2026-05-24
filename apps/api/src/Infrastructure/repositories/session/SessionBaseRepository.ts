@@ -96,7 +96,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         qrExpiresAt: data.qrExpiresAt!,
         isActive: data.isActive ?? true,
         sessionType: data.sessionType ?? "Računarske vežbe",
-        subject_id: (data.subject as any)?.id ?? (data as any).subject_id,
+        subject_id: data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id,
       };
       const [row] = await this.db.insert(sessions).values(insert).returning();
       const result = rowToSession(row);

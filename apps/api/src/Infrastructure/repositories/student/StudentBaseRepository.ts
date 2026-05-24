@@ -35,10 +35,10 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>> {
     try {
       const conditions: ReturnType<typeof eq>[] = [];
-      if (universityId) conditions.push(eq(students.universityId, universityId) as any);
-      if (facultyId) conditions.push(eq(students.facultyId, facultyId) as any);
-      if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()) as any);
-      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear) as any);
+      if (universityId) conditions.push(eq(students.universityId, universityId));
+      if (facultyId) conditions.push(eq(students.facultyId, facultyId));
+      if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()));
+      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
 
       let searchCondition: any = undefined;
       if (search?.trim()) {
@@ -64,7 +64,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       }
 
       const allConds = [...conditions, ...(searchCondition ? [searchCondition] : [])];
-      const where = allConds.length > 0 ? and(...allConds as any) : undefined;
+      const where = allConds.length > 0 ? and(...allConds) : undefined;
 
       const orderFn = sortDir === "desc" ? desc : asc;
       const primaryOrder = sortField === "indexNumber" ? orderFn(students.indexNumber)
@@ -74,7 +74,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       const secondaryOrder = sortField === "indexNumber" ? asc(students.lastName) : asc(students.firstName);
 
       const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
-      const rows = await this.db.select(PUBLIC_COLS).from(students).where(where as any)
+      const rows = await this.db.select(PUBLIC_COLS).from(students).where(where)
         .orderBy(primaryOrder, secondaryOrder)
         .limit(query.limit).offset((query.page - 1) * query.limit);
 
@@ -93,7 +93,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         universityId: students.universityId, facultyId: students.facultyId,
       }).from(students).where(eq(students.id, id)).limit(1);
       if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(rowToStudent(rows[0] as any));
+      return Ok(rowToStudent(rows[0]));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -167,7 +167,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
     try {
-      await this.db.update(students).set({ universityId, facultyId } as any).where(eq(students.id, id));
+      await this.db.update(students).set({ universityId, facultyId }).where(eq(students.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri promeni fakulteta studenta", StatusByCode[ErrorCode.INTERNAL]);
@@ -177,7 +177,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   async findByFaculty(facultyId: number): Promise<Result<Student[]>> {
     try {
       const rows = await this.db.select(PUBLIC_COLS).from(students)
-        .where(and(eq((students as any).facultyId, facultyId), eq(students.isActive, true)))
+        .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true)))
         .orderBy(asc(students.lastName), asc(students.firstName));
       return Ok(rows.map(rowToStudent));
     } catch {

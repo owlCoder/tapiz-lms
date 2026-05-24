@@ -8,7 +8,7 @@ import { IStudentBaseRepository } from "../../../../Domain/repositories/student/
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_DOMAIN } from "../../../../shared/config";
 
 const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
 
@@ -20,8 +20,8 @@ export class StudentAccountService implements IStudentAccountService {
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
     const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
-    if (!email.endsWith("@uns.ac.rs"))
-      return Err("Email mora završavati sa @uns.ac.rs", StatusByCode[ErrorCode.VALIDATION]);
+    if (!email.endsWith(ALLOWED_STUDENT_EMAIL_DOMAIN))
+      return Err(`Email mora završavati sa ${ALLOWED_STUDENT_EMAIL_DOMAIN}`, StatusByCode[ErrorCode.VALIDATION]);
     if (indexNumber < 1 || indexNumber > 300)
       return Err("Broj indeksa mora biti između 1 i 300", StatusByCode[ErrorCode.VALIDATION]);
     const currentYear = new Date().getFullYear();

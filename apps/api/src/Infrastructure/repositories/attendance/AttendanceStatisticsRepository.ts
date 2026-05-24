@@ -40,7 +40,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
               ORDER BY st."indexNumber" ASC`,
         ),
       ]);
-      const t = totals.rows[0] as any;
+      const t = totals.rows[0] as { students: number; sessions: number; attendances: number } | undefined;
       return Ok({
         totalStudents:    t?.students    ?? 0,
         totalSessions:    t?.sessions    ?? 0,
@@ -89,8 +89,9 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
                WHERE ss.subject_id = ${subjectId} ${searchCond}) AS cnt,
               (SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId})  AS sessions`,
       );
-      const total        = parseInt((metaResult.rows[0] as any)?.cnt      ?? "0");
-      const totalSessions = parseInt((metaResult.rows[0] as any)?.sessions ?? "0");
+      const meta = metaResult.rows[0] as { cnt?: string; sessions?: string } | undefined;
+      const total         = parseInt(meta?.cnt      ?? "0");
+      const totalSessions = parseInt(meta?.sessions ?? "0");
 
       const offset = (query.page - 1) * query.limit;
       const rows = await this.db.execute(
@@ -106,7 +107,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
             LIMIT ${query.limit} OFFSET ${offset}`,
       );
 
-      const data: StudentStatsRow[] = (rows.rows as any[]).map((r) => {
+      const data: StudentStatsRow[] = (rows.rows as Array<Record<string, unknown>>).map((r) => {
         const count = parseInt(r.att_count ?? "0");
         const absences = totalSessions - count;
         const ratio = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
@@ -171,7 +172,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       const sessionList = sessionResult.rows as { id: number; sessionNumber: number }[];
       const sessionNumbers = sessionList.map(s => s.sessionNumber);
 
-      const rows = (matrixResult.rows as any[]).map(r => ({
+      const rows = (matrixResult.rows as Array<Record<string, unknown>>).map(r => ({
         studentId:      parseInt(r.studentId),
         firstName:      r.firstName,
         lastName:       r.lastName,

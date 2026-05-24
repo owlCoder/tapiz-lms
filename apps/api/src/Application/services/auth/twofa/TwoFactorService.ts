@@ -194,8 +194,8 @@ export class TwoFactorService implements ITwoFactorService {
       const saResult = await this.superAdminRepo.findByEmail(email).catch(() => null);
       if (saResult?.ok && saResult.value) {
         const sa = saResult.value;
-        const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as any }, code);
-        if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as any });
+        const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] }, code);
+        if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] });
       }
     }
 
@@ -204,8 +204,8 @@ export class TwoFactorService implements ITwoFactorService {
       const fmResult = await this.facultyManagerRepo.findByEmail(email).catch(() => null);
       if (fmResult?.ok && fmResult.value) {
         const fm = fmResult.value;
-        const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as any }, code);
-        if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as any });
+        const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] }, code);
+        if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] });
       }
     }
 

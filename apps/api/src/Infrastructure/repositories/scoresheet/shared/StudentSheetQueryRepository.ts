@@ -21,7 +21,7 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
             ORDER BY s.name, sh.id`,
       );
       const map = new Map<number, SubjectWithSheets>();
-      for (const row of result.rows as any[]) {
+      for (const row of result.rows as Array<Record<string, unknown>>) {
         if (!map.has(row.subject_id)) {
           map.set(row.subject_id, {
             subject: { id: row.subject_id, name: row.subject_name, code: row.code, absenceThreshold: row.absenceThreshold },

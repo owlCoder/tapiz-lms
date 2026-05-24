@@ -61,7 +61,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
           ORDER BY se."sessionNumber" ASC`,
     );
     const map = new Map<number, SessionRow[]>();
-    for (const r of result.rows as any[]) {
+    for (const r of result.rows as Array<Record<string, unknown>>) {
       const sid: number = r.subjectId;
       let arr = map.get(sid);
       if (!arr) { arr = []; map.set(sid, arr); }
@@ -93,7 +93,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
           ORDER BY COUNT(a.id) ASC`,
     );
     const map = new Map<number, EnrolledRow[]>();
-    for (const r of result.rows as any[]) {
+    for (const r of result.rows as Array<Record<string, unknown>>) {
       const sid: number = r.subjectId;
       let arr = map.get(sid);
       if (!arr) { arr = []; map.set(sid, arr); }

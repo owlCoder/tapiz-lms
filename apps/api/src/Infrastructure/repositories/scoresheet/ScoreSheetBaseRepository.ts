@@ -53,16 +53,16 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
       const cells = cellsResult.rows as (typeof scoreCells.$inferSelect)[];
 
       const sheet = Object.assign(new ScoreSheet(), sheetRows[0].sheet);
-      if (sheetRows[0].subject) sheet.subject = Object.assign(new ScoreSheet(), sheetRows[0].subject) as any;
+      if (sheetRows[0].subject) sheet.subject = Object.assign(new Subject(), sheetRows[0].subject);
 
       const colMap = new Map(cols.map(c => [c.id, Object.assign(new ScoreColumn(), c)]));
       sheet.columns = Array.from(colMap.values());
 
       const cellsByRow = new Map<number, (typeof scoreCells.$inferSelect)[]>();
       for (const c of cells) {
-        const list = cellsByRow.get((c as any).row_id);
+        const list = cellsByRow.get((c as { row_id?: number }).row_id!);
         if (list) list.push(c);
-        else cellsByRow.set((c as any).row_id, [c]);
+        else cellsByRow.set((c as { row_id?: number }).row_id!, [c]);
       }
 
       sheet.rows = rows.map(r => {
@@ -87,8 +87,8 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         name: data.name!,
         academicYear: data.academicYear ?? "",
         isActive: data.isActive ?? true,
-        subject_id: (data.subject as any)?.id ?? (data as any).subject_id,
-        assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
+        subject_id: data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id,
+        assistant_id: data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id,
       }).returning();
       return Ok(Object.assign(new ScoreSheet(), row));
     } catch {

@@ -14,10 +14,10 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   async addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>> {
     try {
       const [row] = await this.db.insert(scoreColumns).values({
-        name: data.name!, type: (data.type ?? "number") as any,
+        name: data.name!, type: (data.type ?? "number") as typeof scoreColumns.$inferInsert["type"],
         formula: data.formula ?? null, position: data.position ?? 0,
         maxPoints: data.maxPoints ?? null, isHidden: data.isHidden ?? false,
-        sheet_id: (data.sheet as any)?.id ?? (data as any).sheet_id,
+        sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id,
       }).returning();
       return Ok(Object.assign(new ScoreColumn(), row));
     } catch {
@@ -27,7 +27,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async updateColumn(colId: number, updates: Partial<ScoreColumn>): Promise<Result<void>> {
     try {
-      await this.db.update(scoreColumns).set(updates as any).where(eq(scoreColumns.id, colId));
+      await this.db.update(scoreColumns).set(updates as Partial<typeof scoreColumns.$inferInsert>).where(eq(scoreColumns.id, colId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju kolone", StatusByCode[ErrorCode.INTERNAL]);

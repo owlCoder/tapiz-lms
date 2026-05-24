@@ -79,7 +79,7 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
       }).returning();
       return Ok(rowToFM(row));
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as any).code === "23505") {
+      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return Err("Email je već zauzet", StatusByCode[ErrorCode.CONFLICT]);
       }
       return Err("Greška pri kreiranju menadžera", StatusByCode[ErrorCode.INTERNAL]);

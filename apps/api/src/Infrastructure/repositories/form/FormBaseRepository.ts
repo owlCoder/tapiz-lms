@@ -78,7 +78,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as any) ?? [], position: q.position,
+          options: (q.options as unknown[]) ?? [], position: q.position,
         })),
       });
     } catch {
@@ -114,9 +114,9 @@ export class FormBaseRepository implements IFormBaseRepository {
           if (removedIds.length > 0) {
             const removedSet = new Set(removedIds.map(String));
             const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
-            const toUpdate = responses.filter(r => Object.keys(r.answers as any).some(k => removedSet.has(k)));
+            const toUpdate = responses.filter(r => Object.keys(r.answers as Record<string, unknown>).some(k => removedSet.has(k)));
             await Promise.all(toUpdate.map(resp => {
-              const answers = { ...(resp.answers as any) };
+              const answers = { ...(resp.answers as Record<string, unknown>) };
               for (const key of removedSet) delete answers[key];
               return tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
             }));

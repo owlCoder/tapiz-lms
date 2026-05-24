@@ -23,9 +23,17 @@ function rowToAssistant(row: AssistantSafe): Assistant {
 }
 
 function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSafe): Subject {
-  const s = Object.assign(new Subject(), row) as Subject;
-  s.academicYear = (row as any).academicYear ?? (row as any).academic_year ?? "";
-  s.sortOrder = (row as any).sortOrder ?? (row as any).sort_order ?? 0;
+  const s = new Subject();
+  s.id                  = row.id;
+  s.name                = row.name;
+  s.code                = row.code;
+  s.academicYear        = row.academicYear;
+  s.sortOrder           = row.sortOrder;
+  s.absenceThreshold    = row.absenceThreshold;
+  s.isActive            = row.isActive;
+  s.allowSelfEnrollment = row.allowSelfEnrollment;
+  s.smer                = row.smer;
+  s.createdAt           = row.createdAt;
   if (assistant) s.assistant = rowToAssistant(assistant);
   return s;
 }
@@ -96,7 +104,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
-        assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
+        assistant_id: data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
       const result = rowToSubject(row);

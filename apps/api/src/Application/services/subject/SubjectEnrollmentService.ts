@@ -90,7 +90,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const student = studentResult.value;
     const subject = subjectResult.value;
     if (student.facultyId != null) {
-      const subjectAssistantFacultyId = (subject.assistant as any)?.facultyId ?? null;
+      const subjectAssistantFacultyId = subject.assistant?.facultyId ?? null;
       if (subjectAssistantFacultyId != null && subjectAssistantFacultyId !== student.facultyId) {
         return Err("Ne možete se upisati na predmete drugog fakulteta", StatusByCode[ErrorCode.FORBIDDEN]);
       }

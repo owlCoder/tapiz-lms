@@ -24,10 +24,10 @@ export class FormResponseRepository implements IFormResponseRepository {
       return Ok({
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as any) ?? [], position: q.position,
+          options: (q.options as unknown[]) ?? [], position: q.position,
         })),
         responses: responses.map(r => ({
-          id: r.id, answers: r.answers as any, submittedAt: r.submittedAt,
+          id: r.id, answers: r.answers as Record<string, unknown>, submittedAt: r.submittedAt,
         })),
       });
     } catch {

@@ -129,7 +129,7 @@ export class AssistantRepository implements IAssistantRepository {
         .limit(query.limit)
         .offset((query.page - 1) * query.limit);
 
-      return Ok({ data: rows as any[], total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
+      return Ok({ data: rows, total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
     } catch {
       return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
