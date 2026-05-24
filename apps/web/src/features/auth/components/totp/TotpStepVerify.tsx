@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Alert, ArrowLeft, Check } from "../../../../shared/components/icons";
+import { ArrowLeft, Check } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 
 interface Props {
@@ -49,11 +50,7 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
         <h2 className="text-lg font-bold text-gray-900 mb-1">Potvrdite kod</h2>
         <p className="text-sm text-gray-500">Unesite 6-cifreni kod iz vaše autentifikator aplikacije.</p>
       </div>
-      {error && (
-        <div className="flex items-start bg-red-50 border border-red-200 gap-2 px-4 py-3 rounded-xl text-sm text-red-700">
-          <Alert size={14} className="mt-0.5 shrink-0" /> {error}
-        </div>
-      )}
+      <FormError message={error} />
       <div className="flex gap-2.5 justify-between">
         {digits.map((digit, i) => (
           <div key={i} className="flex-1">

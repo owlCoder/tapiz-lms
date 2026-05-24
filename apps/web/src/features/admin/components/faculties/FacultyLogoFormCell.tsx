@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { adminService } from "../../services/adminService";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Trash, Image } from "../../../../shared/components/icons";
+import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 
 interface Props {
   facultyId: number;
@@ -87,7 +88,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
           onChange={handleFileChange}
         />
 
-        {error && <p className="text-xs text-warn">{error}</p>}
+        <FormError message={error ?? ""} />
 
         <div className="flex gap-2 flex-wrap">
           {!preview && (
