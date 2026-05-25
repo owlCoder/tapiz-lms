@@ -6,6 +6,7 @@
     "start": "node dist/api/index.js",
     "dev": "nodemon --exec tsx src/index.ts",
     "build": "tsc && tsc-alias",
+    "vercel-build": "npm run build",
     "typecheck": "tsc --noEmit",
     "migrate:aliases": "node scripts/migrate-imports-to-alias.mjs"
   },

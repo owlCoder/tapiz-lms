@@ -2,15 +2,11 @@
   "version": 2,
   "builds": [
     { 
-      "src": "api/index.ts", 
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": ["src/**/*"],
-        "tsconfig": "tsconfig.json"
-      }
+      "src": "dist/api/index.js", 
+      "use": "@vercel/node"
     }
   ],
-  "routes": [{ "src": "/(.*)", "dest": "api/index.ts" }],
+  "routes": [{ "src": "/(.*)", "dest": "dist/api/index.js" }],
   "crons": [
     { "path": "/api/status/run-uptime-check", "schedule": "0 0 * * *" }
   ]

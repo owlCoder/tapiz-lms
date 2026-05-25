@@ -3,10 +3,10 @@ import "dotenv/config";
 import type { IncomingMessage, ServerResponse } from "http";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { db, pool } from "@Infrastructure/db/index";
-import { registerRoutes } from "@/app";
-import { stopAttendanceFlushWorker } from "@Infrastructure/cache/attendanceBuffer";
-import { getAppLogger } from "@Infrastructure/logging/appLogger";
+import { db, pool } from "../src/Infrastructure/db/index";
+import { registerRoutes } from "../src/app";
+import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
+import { getAppLogger } from "../src/Infrastructure/logging/appLogger";
 
 export const config = { runtime: "nodejs" };
 
