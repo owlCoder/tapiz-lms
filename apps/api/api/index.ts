@@ -1,5 +1,5 @@
+import 'module-alias/register';
 import "dotenv/config";
-
 import type { IncomingMessage, ServerResponse } from "http";
 import { Hono } from "hono";
 import { cors } from "hono/cors";

@@ -9,6 +9,14 @@
     "typecheck": "tsc --noEmit",
     "migrate:aliases": "node scripts/migrate-imports-to-alias.mjs"
   },
+  "_moduleAliases": {
+    "@Infrastructure": "./src/Infrastructure",
+    "@Domain": "./src/Domain",
+    "@Application": "./src/Application",
+    "@Presentation": "./src/Presentation",
+    "@shared": "./src/shared",
+    "@": "./src"
+  },
   "dependencies": {
     "@hono/node-server": "^2.0.4",
     "@hono/swagger-ui": "^0.6.1",
@@ -16,9 +24,10 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "fast-json-patch": "^3.1.1",
-    "hono": "^4.12.22",
+    "hono": "^4.12.23",
     "ioredis": "^5.10.1",
     "jsonwebtoken": "^9.0.3",
+    "module-alias": "^2.3.4",
     "otpauth": "^9.5.1",
     "pg": "^8.21.0",
     "qrcode": "^1.5.4",
