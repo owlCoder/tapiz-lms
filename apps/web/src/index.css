@@ -1,11 +1,11 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "./css/login-form.css";
 @import "./css/news.css";
 @import "./css/admin-tables.css";
 
 /* stylelint-disable */
 @theme {
-  /* ── Grid Brutalism — Electric Cyan + Signal Lime ─────────────── */
+  /*  Grid Brutalism  Electric Cyan + Signal Lime  */
   --color-ink-000: #050608;
   --color-ink-100: #06080c;
   --color-ink-200: #0c0f16;
@@ -19,7 +19,7 @@
   --color-txt-3: #6b7686;
   --color-txt-4: #7a8496;
 
-  /* Accent ramp — electric cyan replaces Prussian Navy */
+  /* Accent ramp  electric cyan replaces Prussian Navy */
   --color-primary-50:  #e8fbff;
   --color-primary-100: #c7f5ff;
   --color-primary-200: #99eeff;
@@ -40,9 +40,9 @@
   --color-warn: #ff7a4d;
   --color-good: #4dd6a3;
 
-  /* Icon background for icon containers — dark mode default */
+  /* Icon background for icon containers  dark mode default */
   --color-icon-bg: #03161c; /* = primary-950 */
-  /* btn-primary text color — dark mode: black on bright cyan */
+  /* btn-primary text color  dark mode: black on bright cyan */
   --btn-primary-color: #000;
 
   --font-display: 'IBM Plex Sans', system-ui, sans-serif;
@@ -114,9 +114,9 @@
 .cmd-input::placeholder { color: var(--color-txt-4); opacity: 1; }
 .cmd-input::selection   { background: rgba(94,231,255,0.15); }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    LIGHT MODE OVERRIDES
-   ════════════════════════════════════════════════════════════════ */
+    */
 html:not(.dark) {
   --color-ink-000: #ffffff;
   --color-ink-100: #f5f6f8;
@@ -144,16 +144,16 @@ html:not(.dark) {
   --color-warn: #dc4f1e;
   --color-good: #059669;
 
-  /* Icon background — light tint of primary for icon containers */
+  /* Icon background  light tint of primary for icon containers */
   --color-icon-bg: color-mix(in srgb, var(--color-primary-300) 12%, var(--color-ink-200));
 
   /* btn-primary text: black on dark (cyan bg), white on light (darker cyan bg) */
   --btn-primary-color: #fff;
 }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    BASE
-   ════════════════════════════════════════════════════════════════ */
+    */
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     border-color: var(--color-border, currentcolor);
@@ -293,7 +293,7 @@ html:not(.dark) {
     color: var(--color-primary-400) !important;
   }
 
-  /* Emerald → signal lime */
+  /* Emerald  signal lime */
   .bg-emerald-400, .bg-green-400 { background-color: var(--color-signal-400) !important; }
   .text-emerald-600, .text-green-600 { color: var(--color-good) !important; }
   .animate-pulse { animation: tz-pulse 1.8s ease-in-out infinite !important; }
@@ -354,9 +354,9 @@ html:not(.dark) {
   select:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 
-/* ════════════════════════════════════════════════════════════════
-   DARK MODE — primary surface overrides
-   ════════════════════════════════════════════════════════════════ */
+/* 
+   DARK MODE  primary surface overrides
+    */
 html.dark .bg-primary-50  { background-color: var(--color-primary-950) !important; }
 html.dark .bg-primary-100 { background-color: color-mix(in srgb, var(--color-primary-300) 5%, var(--color-ink-200)) !important; }
 html.dark .bg-primary-200 { background-color: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-200)) !important; }
@@ -364,9 +364,9 @@ html.dark .border-primary-100 { border-color: color-mix(in srgb, var(--color-pri
 html.dark .text-primary-700,
 html.dark .text-primary-800 { color: var(--color-primary-300) !important; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    KICKER
-   ════════════════════════════════════════════════════════════════ */
+    */
 .kicker {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -391,9 +391,9 @@ html.dark .text-primary-800 { color: var(--color-primary-300) !important; }
 .tz-pulse { animation: tz-pulse 1.8s ease-in-out infinite; }
 .tz-bar   { transform-origin: bottom; animation: tz-bar-grow .6s cubic-bezier(.4,1.4,.4,1) both; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    UTILITIES
-   ════════════════════════════════════════════════════════════════ */
+    */
 @utility btn-primary {
   display: inline-flex;
   align-items: center;
@@ -513,9 +513,9 @@ html.dark .text-primary-800 { color: var(--color-primary-300) !important; }
 @utility animate-delay-600  { animation-delay: 600ms; }
 @utility animate-delay-700  { animation-delay: 700ms; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    AUTH PANEL
-   ════════════════════════════════════════════════════════════════ */
+    */
 .auth-panel-bg {
   background: var(--color-ink-200);
   background-image:
@@ -525,9 +525,9 @@ html.dark .text-primary-800 { color: var(--color-primary-300) !important; }
 }
 .auth-panel-sweep { background: none !important; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    MOBILE NAV
-   ════════════════════════════════════════════════════════════════ */
+    */
 .mobile-nav-bar {
   background: rgba(12,15,22,0.35) !important;
   border-top-color: var(--color-border) !important;
@@ -536,9 +536,9 @@ html:not(.dark) .mobile-nav-bar {
   background: rgba(235,237,241,0.85) !important;
 }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    LIGHT MODE PATCHES
-   ════════════════════════════════════════════════════════════════ */
+    */
 html:not(.dark) {
   /* Select chevron in darker cyan for light backgrounds */
   select {
@@ -565,13 +565,13 @@ html:not(.dark) {
   }
 }
 
-/* Logo on light theme — keep bg dark so white squares stay visible */
+/* Logo on light theme  keep bg dark so white squares stay visible */
 html:not(.dark) .light-logo {
   background-color: var(--color-primary-700) !important;
   color: #fff !important;
 }
 
-/* Landing page — respects global theme */
+/* Landing page  respects global theme */
 .landing-shell {
   background: var(--color-ink-100);
   color: var(--color-txt-1);
@@ -596,7 +596,7 @@ html:not(.dark) .light-logo {
 .landing-shell .landing-accent {
   color: var(--color-primary-300) !important;
 }
-/* Dashboard mockup illustration — always dark regardless of theme */
+/* Dashboard mockup illustration  always dark regardless of theme */
 .dashboard-mockup-wrapper {
   --color-ink-000: #050608;
   --color-ink-100: #06080c;
@@ -606,7 +606,7 @@ html:not(.dark) .light-logo {
   --color-primary-300: #5ee7ff;
 }
 
-/* Landing — text/bg overrides in light mode for any remaining hardcoded white classes */
+/* Landing  text/bg overrides in light mode for any remaining hardcoded white classes */
 html:not(.dark) .landing-shell .text-white { color: var(--color-txt-1) !important; }
 html:not(.dark) .landing-shell .text-white\/90,
 html:not(.dark) .landing-shell .text-white\/80,
@@ -627,7 +627,7 @@ html:not(.dark) .landing-shell .bg-black\/60 { background-color: rgba(235,237,24
 html:not(.dark) .landing-shell .border-white\/10,
 html:not(.dark) .landing-shell .border-white\/15,
 html:not(.dark) .landing-shell .border-white\/20 { border-color: var(--color-border) !important; }
-/* Landing navbar — white background in light mode */
+/* Landing navbar  white background in light mode */
 html:not(.dark) .landing-nav {
   --color-ink-100: #ffffff;
   --color-ink-200: #ffffff;
@@ -638,9 +638,9 @@ html:not(.dark) .landing-shell .bg-white\/3,
 html:not(.dark) .landing-shell .bg-white\/4,
 html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-200) !important; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    LOADING SCREEN
-   ════════════════════════════════════════════════════════════════ */
+    */
 .track {
   position: relative; width: 280px; height: 60px;
   display: flex; align-items: center; justify-content: center; overflow: visible;
@@ -653,9 +653,9 @@ html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-
 .sliding-logo       { position: relative; z-index: 2; animation: slowSlideFade 5s ease-in-out infinite; }
 .sliding-logo > div { transition: all 0.3s ease; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    MISC
-   ════════════════════════════════════════════════════════════════ */
+    */
 .fade-in { animation: fade-in 0.2s ease-out; }
 
 ::-webkit-scrollbar               { width:0 !important; height:0 !important; background:transparent !important; }
@@ -665,9 +665,9 @@ html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-
 ::-webkit-scrollbar-corner        { background:transparent !important; display:none !important; }
 *                                 { scrollbar-width:none !important; -ms-overflow-style:none !important; }
 
-/* ════════════════════════════════════════════════════════════════
+/* 
    TIPTAP EDITOR
-   ════════════════════════════════════════════════════════════════ */
+    */
 .tiptap-editor .ProseMirror,
 .tiptap-readonly .ProseMirror {
   outline: none;
@@ -766,3 +766,4 @@ html:not(.dark) .landing-shell .bg-white\/5 { background-color: var(--color-ink-
 /* Faculty branding logo */
 .faculty-logo { filter: none; }
 html.dark .faculty-logo { filter: invert(1); }
+
