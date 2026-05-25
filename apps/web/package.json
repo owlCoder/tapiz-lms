@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:locales": "node scripts/audit-locales.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

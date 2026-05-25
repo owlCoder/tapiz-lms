@@ -1,5 +1,5 @@
 // Modal showing all answers for a single form response, with optional edit mode for the form owner.
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import * as Icon from "../../../../shared/components/icons";
@@ -51,10 +51,6 @@ export function DetailModal({ response, questions, index, isOwner, defaultEditin
   const [editing, setEditing] = useState(defaultEditing ?? false);
   const [draft, setDraft] = useState<Record<string, string | string[]>>(() => ({ ...response.answers }));
   const [saving, setSaving] = useState(false);
-
-  useLayoutEffect(() => {
-    setDraft({ ...response.answers });
-  }, [response]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {

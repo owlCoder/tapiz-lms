@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { AxiosError } from "axios";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -13,6 +14,7 @@ import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 import { compressImageToDataUrl } from "../../features/news/utils/imageCompression";
 import { useToast } from "../../shared/hooks/useToast";
 import { matchesQuery } from "../../utils/search";
+import { NewsComposer, NewsPostCard } from "../../features/news/components/admin";
 
 const DATA_IMAGE_REGEX = /(data:image\/[a-z0-9.+-]+;base64,[^)\s]+)/gi;
 
@@ -38,8 +40,6 @@ export default function AdminNewsPage() {
   const [summary, setSummary] = useState("");
   const [contentMarkdown, setContentMarkdown] = useState("");
   const [type, setType] = useState<NewsPostType>("news");
-  const [posts, setPosts] = useState<NewsPost[]>([]);
-  const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [imageBusy, setImageBusy] = useState(false);
   const [imageDataById, setImageDataById] = useState<Record<string, string>>({});
@@ -62,6 +62,21 @@ export default function AdminNewsPage() {
   }, [contentMarkdown, imageDataById]);
 
   const previewHtml = useMemo(() => renderMarkdownToHtml(contentForSubmit), [contentForSubmit]);
+  const {
+    data: posts = [],
+    isLoading: loading,
+    refetch: refetchPosts,
+  } = useQuery<NewsPost[]>({
+    queryKey: ["admin", "news-posts"],
+    queryFn: async () => {
+      try {
+        return await newsService.listAll();
+      } catch (error) {
+        showToast(toMessage(error) ?? t("news.toastLoadError"), false);
+        throw error;
+      }
+    },
+  });
   const filteredPosts = useMemo(() => {
     const value = query.trim();
     if (!value) return posts;
@@ -79,21 +94,6 @@ export default function AdminNewsPage() {
     setEditingId(null);
     setFormError(null);
   };
-
-  const load = async () => {
-    setLoading(true);
-    try {
-      setPosts(await newsService.listAll());
-    } catch (error) {
-      showToast(toMessage(error) ?? t("news.toastLoadError"), false);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    void load();
-  }, []);
 
   const openCreate = () => {
     resetForm();
@@ -143,7 +143,7 @@ export default function AdminNewsPage() {
       }
 
       closeComposer();
-      await load();
+      await refetchPosts();
     } catch (error) {
       const fallback = editingId ? t("news.toastUpdateError") : t("news.toastCreateError");
       showToast(toMessage(error) ?? fallback, false);
@@ -156,7 +156,7 @@ export default function AdminNewsPage() {
     try {
       await newsService.setPublished(id, next);
       showToast(next ? t("news.toastPublished") : t("news.toastUnpublished"), true);
-      await load();
+      await refetchPosts();
     } catch (error) {
       showToast(toMessage(error) ?? t("news.toastPublishError"), false);
     }
@@ -167,7 +167,7 @@ export default function AdminNewsPage() {
       await newsService.remove(id);
       showToast(t("news.toastDeleted"), true);
       if (editingId === id) closeComposer();
-      await load();
+      await refetchPosts();
     } catch (error) {
       showToast(toMessage(error) ?? t("news.toastDeleteError"), false);
     }
@@ -206,57 +206,26 @@ export default function AdminNewsPage() {
           <SectionHeader num="01" title={t("news.sectionKicker")} />
 
           {showComposer && (
-            <div className="border border-border bg-ink-200 p-4 mb-5 space-y-3 animate-fade-in-up">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-txt-1">
-                <Icon.Edit size={14} />
-                {editingId ? t("news.editPost") : t("news.newPost")}
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <input className="input-field" placeholder={t("news.titlePlaceholder")} value={title} onChange={(e) => setTitle(e.target.value)} />
-                <select className="input-field" value={type} onChange={(e) => setType(e.target.value as NewsPostType)}>
-                  {typeOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                  ))}
-                </select>
-              </div>
-              <input className="input-field" placeholder={t("news.summaryPlaceholder")} value={summary} onChange={(e) => setSummary(e.target.value)} />
-              <textarea
-                className="input-field min-h-48 news-markdown-input"
-                placeholder={t("news.contentPlaceholder")}
-                value={contentMarkdown}
-                onChange={(e) => setContentMarkdown(e.target.value)}
-              />
-              {formError && (
-                <div className="border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">
-                  {formError}
-                </div>
-              )}
-              <div className="flex flex-wrap items-center gap-2">
-                <label className={`btn-secondary inline-flex items-center gap-2 px-3 py-1.5 text-sm ${imageBusy ? "opacity-70 pointer-events-none" : "cursor-pointer"}`}>
-                  <Icon.Image size={14} />
-                  <span>{imageBusy ? t("news.compressing") : t("news.addImage")}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) void onAddImage(f);
-                      e.currentTarget.value = "";
-                    }}
-                  />
-                </label>
-              </div>
-              <div className="news-markdown-preview" dangerouslySetInnerHTML={{ __html: previewHtml }} />
-              <div className="flex gap-2 justify-end mt-3">
-                <Button variant="secondary" size="xs" icon={<Icon.X size={12} />} onClick={closeComposer}>
-                  {t("news.cancel")}
-                </Button>
-                <Button variant="primary" size="xs" icon={<Icon.Check size={12} />} onClick={() => void submitPost()} disabled={saving}>
-                  {saving ? t("news.saving") : editingId ? t("news.updatePost") : t("news.create")}
-                </Button>
-              </div>
-            </div>
+            <NewsComposer
+              editingId={editingId}
+              title={title}
+              summary={summary}
+              contentMarkdown={contentMarkdown}
+              type={type}
+              typeOptions={typeOptions}
+              formError={formError}
+              imageBusy={imageBusy}
+              previewHtml={previewHtml}
+              saving={saving}
+              onTitleChange={setTitle}
+              onSummaryChange={setSummary}
+              onContentChange={setContentMarkdown}
+              onTypeChange={setType}
+              onAddImage={(file) => void onAddImage(file)}
+              onCancel={closeComposer}
+              onSubmit={() => void submitPost()}
+              t={t}
+            />
           )}
 
           <div className="space-y-3">
@@ -294,33 +263,17 @@ export default function AdminNewsPage() {
                 {t("news.noResults")}
               </div>
             )}
-            {!loading && filteredPosts.map((post) => (
-              <article key={post.id} className="border border-border bg-ink-200 p-4 space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-semibold text-txt-1">{post.title}</div>
-                    <div className="text-xs text-txt-4">{new Date(post.createdAt).toLocaleString()}</div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button size="xs" variant="secondary" icon={<Icon.Edit size={12} />} onClick={() => openEdit(post)}>
-                      {t("news.edit")}
-                    </Button>
-                    <Button
-                      size="xs"
-                      variant={post.published ? "outline-secondary" : "success"}
-                      icon={post.published ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
-                      onClick={() => void togglePublish(post.id, !post.published)}
-                    >
-                      {post.published ? t("news.unpublish") : t("news.publish")}
-                    </Button>
-                    <Button size="xs" variant="danger" icon={<Icon.Trash size={12} />} onClick={() => void removePost(post.id)}>
-                      {t("news.delete")}
-                    </Button>
-                  </div>
-                </div>
-                <p className="text-xs text-txt-3">{post.summary}</p>
-              </article>
-            ))}
+            {!loading &&
+              filteredPosts.map((post) => (
+                <NewsPostCard
+                  key={post.id}
+                  post={post}
+                  onEdit={openEdit}
+                  onTogglePublish={(id, next) => void togglePublish(id, next)}
+                  onDelete={(id) => void removePost(id)}
+                  t={t}
+                />
+              ))}
           </div>
         </section>
       </div>

@@ -34,8 +34,9 @@ export interface AuthContextType {
 const FACULTY_LOGO_STORAGE_KEY = "facultyLogoUrl";
 
 function toStoredUser(user: AuthUser): Omit<AuthUser, "facultyLogoUrl"> {
-  const { facultyLogoUrl: _facultyLogoUrl, ...rest } = user;
-  return rest;
+  const storedUser = { ...user };
+  delete storedUser.facultyLogoUrl;
+  return storedUser;
 }
 
 function initAuthState(): AuthUser | null {
