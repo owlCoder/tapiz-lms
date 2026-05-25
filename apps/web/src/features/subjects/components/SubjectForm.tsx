@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Check, X } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { Edit, Plus } from "../../../shared/components/icons/ActionIcons";
+import { Edit, Plus } from "../../../shared/components/icons";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { SMERS } from "../../../utils/register";

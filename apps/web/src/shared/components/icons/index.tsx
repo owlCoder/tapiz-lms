@@ -109,3 +109,8 @@ export {
   Cpu,
   HardDrive
 } from "./StatusIcons"
+
+export {
+  Icons,
+  SectionIcons,
+} from "./LayoutIcons";

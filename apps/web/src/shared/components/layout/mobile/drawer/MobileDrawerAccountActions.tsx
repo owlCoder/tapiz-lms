@@ -1,4 +1,4 @@
-import { Icons } from "../../../icons/LayoutIcons";
+import { Icons } from "../../../icons";
 import type { ReactNode } from "react";
 import type { UserNavBarInfo } from "../../../../../types/UserNavBarInfo";
 

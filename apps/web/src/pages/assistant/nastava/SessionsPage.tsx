@@ -18,7 +18,7 @@ import { SessionsDesktopTable } from "../../../features/attendance/components/se
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Pdf, Refresh, Trash } from "../../../shared/components/icons/ActionIcons";
+import { Pdf, Refresh, Trash } from "../../../shared/components/icons";
 import { SessionsMobileCards } from "../../../features/attendance/components/sessions/mobile/SessionMobileCard";
 import { useDeleteSession, useSessions } from "../../../features/attendance/hooks/useSessionQueries";
 import { Button } from "../../../shared/components/ui/forms/Button";

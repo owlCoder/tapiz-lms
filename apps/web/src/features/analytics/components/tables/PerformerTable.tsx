@@ -5,7 +5,7 @@ import { pct } from "../../../../utils/math";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { SectionTitle } from "../../../../shared/components/shared/SectionTitle";
-import { Icons } from "../../../../shared/components/icons/LayoutIcons";
+import { Icons } from "../../../../shared/components/icons";
 
 
 interface Props {

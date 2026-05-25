@@ -5,7 +5,7 @@ import { SessionType } from "../../../../../constants/SessionTypes";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
 import { Users } from "../../../../../shared/components/icons";
-import { Trash } from "../../../../../shared/components/icons/ActionIcons";
+import { Trash } from "../../../../../shared/components/icons";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
 import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
 

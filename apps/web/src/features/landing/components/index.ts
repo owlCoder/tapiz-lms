@@ -1,5 +1,11 @@
 export { Navbar } from "./navbar/Navbar";
 export { Hero } from "./hero/Hero";
 export { Features } from "./sections/Features";
+export { FAQ } from "./sections/FAQ";
+export { PricingSection } from "./sections/PricingSection";
+export { BentoSection } from "./sections/BentoSection";
+export { WhyTapiz } from "./sections/WhyTapiz";
 export { CTA } from "./sections/CTA";
 export { Footer } from "./footer/Footer";
+export { BackToTop } from "./footer/BackToTop";
+export { FadeIn } from "./FadeIn";

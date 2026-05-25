@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, SectionIcons } from "../shared/components/icons/LayoutIcons";
+import { Icons, SectionIcons } from "../shared/components/icons";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [

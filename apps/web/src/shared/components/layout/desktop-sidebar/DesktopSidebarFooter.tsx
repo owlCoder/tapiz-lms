@@ -1,7 +1,7 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AuthUser } from "../../../../models/auth/AuthUser";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-import { Icons } from "../../icons/LayoutIcons";
+import { Icons } from "../../icons";
 import { NotificationBell } from "../../ui/feedback/NotificationBell";
 import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
 import {

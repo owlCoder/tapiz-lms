@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { Navbar } from "../../features/landing/components/navbar/Navbar";
+import { Navbar } from "../../features/landing/components";
 import { newsService } from "../../features/news/services/newsService";
 import type { NewsPost, NewsPostType } from "../../features/news/models/NewsPost";
 import { renderMarkdownToHtml } from "../../features/news/utils/markdown";

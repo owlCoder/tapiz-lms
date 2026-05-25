@@ -1,11 +1,17 @@
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { Navbar, Hero, Features, CTA, Footer } from "../../features/landing/components";
-import { FAQ } from "../../features/landing/components/sections/FAQ";
-import { BackToTop } from "../../features/landing/components/footer/BackToTop";
-import { PricingSection } from "../../features/landing/components/sections/PricingSection";
-import { BentoSection } from "../../features/landing/components/sections/BentoSection";
-import { WhyTapiz } from "../../features/landing/components/sections/WhyTapiz";
-import { FadeIn } from "../../features/landing/components/FadeIn";
+import {
+  Navbar,
+  Hero,
+  Features,
+  FAQ,
+  PricingSection,
+  BentoSection,
+  WhyTapiz,
+  FadeIn,
+  CTA,
+  Footer,
+  BackToTop,
+} from "../../features/landing/components";
 
 export default function LandingPage() {
   return (
