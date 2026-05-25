@@ -1,7 +1,7 @@
-﻿import { Result } from "../../../../shared/result";
-import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
-import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
-import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
+﻿import { Result } from "@shared/result";
+import { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
+import { RegisterStudentDto } from "@Domain/dto/auth/RegisterStudentDto";
+import { StudentProfileDto } from "@Domain/dto/common/StudentProfileDto";
 
 export interface IStudentAccountService {
   register(dto: RegisterStudentDto): Promise<Result<void>>;

@@ -1,7 +1,7 @@
-import { Assistant } from "./Assistant";
-import { Session } from "./Session";
-import { StudentSubject } from "./StudentSubject";
-import { SubjectAssistant } from "./SubjectAssistant";
+import { Assistant } from "@Domain/models/Assistant";
+import { Session } from "@Domain/models/Session";
+import { StudentSubject } from "@Domain/models/StudentSubject";
+import { SubjectAssistant } from "@Domain/models/SubjectAssistant";
 
 export class Subject {
   id!: number;

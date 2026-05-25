@@ -1,4 +1,4 @@
-import { Form } from "./Form";
+import { Form } from "@Domain/models/Form";
 
 export class FormResponse {
   id!: number;

@@ -1,12 +1,12 @@
-import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
-import type { Notification } from "../../../Domain/models/Notification";
-import { Result, Ok, Err } from "../../../shared/result";
-import { PageQuery, PageResult } from "../../../shared/pagination";
-import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
-import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
-import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { INotificationBaseService, SendNotificationDto } from "@Domain/services/notification/INotificationBaseService";
+import type { Notification } from "@Domain/models/Notification";
+import { Result, Ok, Err } from "@shared/result";
+import { PageQuery, PageResult } from "@shared/pagination";
+import { INotificationBaseRepository } from "@Domain/repositories/notification/INotificationBaseRepository";
+import { IEnrollmentQueryRepository } from "@Domain/repositories/subject/IEnrollmentQueryRepository";
+import { ISubjectAssistantBaseRepository } from "@Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { getOrSet, invalidate } from "@Infrastructure/cache/cacheHelper";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
 
 const UNREAD_TTL = 120;
 const unreadKey = (studentId: number) => `notif:unread:${studentId}`;

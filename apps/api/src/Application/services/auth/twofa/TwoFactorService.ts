@@ -1,20 +1,20 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { IEmailService } from "../../../../Domain/ports/IEmailService";
-import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
-import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import type { ISuperAdminRepository } from "../../../../Domain/repositories/admin/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "../../../../Domain/repositories/admin/IFacultyManagerRepository";
+import { StatusByCode, ErrorCode } from "@shared/errorCode";
+import { Result, Err, Ok } from "@shared/result";
+import { IEmailService } from "@Domain/ports/IEmailService";
+import { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
+import type { ISuperAdminRepository } from "@Domain/repositories/admin/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
-} from "../../../../Domain/services/auth/twofa/ITwoFactorService";
-import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { TwoFaEntry, TwoFaIdentity } from "../../../../Domain/types";
-import { generateCode } from "../../../../Domain/utils/generateCode";
-import type { ILogger } from "../../../../Domain/ports/ILogger";
-import { cacheKey } from "../../../../shared/cacheKey";
+} from "@Domain/services/auth/twofa/ITwoFactorService";
+import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
+import { TwoFaEntry, TwoFaIdentity } from "@Domain/types";
+import { generateCode } from "@Domain/utils/generateCode";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { cacheKey } from "@shared/cacheKey";
 
 const TWO_FA_TTL    = 15 * 60;   // 15 min — email OTP + TOTP identity window
 const TOTP_SETUP_TTL = 10 * 60;  // 10 min — TOTP setup confirmation window

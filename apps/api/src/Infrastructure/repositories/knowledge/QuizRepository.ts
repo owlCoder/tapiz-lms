@@ -1,12 +1,12 @@
 ﻿import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
-import type { Db } from "../../db/index";
+import type { Db } from "@Infrastructure/db/index";
 import {
   quizzes, quizQuestions, quizAttempts, attemptAnswers,
   questions, questionOptions, students,
-} from "../../db/schema";
-import { Quiz } from "../../../Domain/models/Quiz";
-import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
-import type { IQuizRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizRepository";
+} from "@Infrastructure/db/schema";
+import { Quiz } from "@Domain/models/Quiz";
+import { QuizAttempt } from "@Domain/models/QuizAttempt";
+import type { IQuizRepository } from "@Domain/repositories/knowledge/quiz/IQuizRepository";
 import type {
   QuizSummaryDto,
   QuizDetailDto,
@@ -15,9 +15,9 @@ import type {
   AttemptQuestionDto,
   StudentAttemptRowDto,
   AttemptAnswerResultDto,
-} from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+} from "@Domain/dto/knowledge/QuizDto";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Ok, Err, type Result } from "@shared/result";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();

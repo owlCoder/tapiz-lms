@@ -1,7 +1,7 @@
 // src/Infrastructure/cache/valkeyClient.ts
 import Redis from "ioredis";
-import type { ILogger } from "../../Domain/ports/ILogger";
-import { getAppLogger } from "../logging/appLogger";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { getAppLogger } from "@Infrastructure/logging/appLogger";
 
 let client: Redis | null = null;
 let valkeyLogger: ILogger | null = null;

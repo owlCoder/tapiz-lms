@@ -1,4 +1,4 @@
-import { getValkeyClient } from "./valkeyClient";
+import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
 
 export async function getOrSet<T>(
   key: string,

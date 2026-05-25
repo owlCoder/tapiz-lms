@@ -1,4 +1,4 @@
-import { QuestionOptions } from "./FormQuestionDto";
+import { QuestionOptions } from "@Domain/dto/forms/FormQuestionDto";
 
 export interface UpdateFormDto {
   title?: string;

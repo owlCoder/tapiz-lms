@@ -1,7 +1,7 @@
-﻿import { Result } from "../../../shared/result";
-import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
-import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
-import { IFormPublicService } from "../../../Domain/services/form/IFormPublicService";
+﻿import { Result } from "@shared/result";
+import { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
+import { IFormPublicRepository } from "@Domain/repositories/form/IFormPublicRepository";
+import { IFormPublicService } from "@Domain/services/form/IFormPublicService";
 
 export class FormPublicService implements IFormPublicService {
   constructor(private formPublicRepo: IFormPublicRepository) {}

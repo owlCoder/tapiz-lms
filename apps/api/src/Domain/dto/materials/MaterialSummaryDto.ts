@@ -1,4 +1,4 @@
-import type { MaterialAttachmentDto } from "./MaterialAttachmentDto";
+import type { MaterialAttachmentDto } from "@Domain/dto/materials/MaterialAttachmentDto";
 
 export interface MaterialSummaryDto {
   id: number;

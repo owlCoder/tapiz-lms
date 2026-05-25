@@ -1,6 +1,6 @@
 import { createMiddleware } from "hono/factory";
-import type { FeatureKey, PlanType } from "../../Domain/types";
-import { PLAN_LIMITS } from "../../Domain/types";
+import type { FeatureKey, PlanType } from "@Domain/types";
+import { PLAN_LIMITS } from "@Domain/types";
 
 function hasFeature(plan: PlanType, feature: FeatureKey): boolean {
   const limits = PLAN_LIMITS[plan];

@@ -1,11 +1,11 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
-import { PostAttachment } from "../../../Domain/models/PostAttachment";
-import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
-import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
-import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
-import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
+﻿import { Result, Ok, Err } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "@shared/fileUpload";
+import { PostAttachment } from "@Domain/models/PostAttachment";
+import type { IPostRepository } from "@Domain/repositories/post/IPostRepository";
+import type { IPostAttachmentRepository } from "@Domain/repositories/post/IPostAttachmentRepository";
+import type { IFileStorageProvider } from "@Domain/ports/IFileStorageProvider";
+import type { IPostAttachmentService } from "@Domain/services/post/IPostAttachmentService";
 
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(

@@ -1,10 +1,10 @@
 import { Hono } from "hono";
-import type { IMaterialService } from "../../Domain/services/material/IMaterialService";
-import type { IMaterialPublicTokenService } from "../../Domain/services/material/IMaterialPublicTokenService";
-import { authenticate, authorize } from "../middleware/auth";
-import { requireFeature } from "../middleware/planGuard";
-import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import type { IMaterialService } from "@Domain/services/material/IMaterialService";
+import type { IMaterialPublicTokenService } from "@Domain/services/material/IMaterialPublicTokenService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { requireFeature } from "@Presentation/middleware/planGuard";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { intParam } from "@Presentation/middleware/params";
 
 export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenService): Hono {
   const r = new Hono();

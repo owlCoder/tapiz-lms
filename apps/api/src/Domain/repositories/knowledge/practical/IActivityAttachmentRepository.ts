@@ -1,5 +1,5 @@
-import type { Result } from "../../../../shared/result";
-import type { ActivityAttachment } from "../../../models/ActivityAttachment";
+import type { Result } from "@shared/result";
+import type { ActivityAttachment } from "@Domain/models/ActivityAttachment";
 
 export interface IActivityAttachmentRepository {
   addAttachment(activityId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<ActivityAttachment>>;

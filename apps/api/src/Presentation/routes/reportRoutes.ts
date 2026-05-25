@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import type { IReportBaseService } from "../../Domain/services/report/IReportBaseService";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
+import type { IReportBaseService } from "@Domain/services/report/IReportBaseService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
 
 export function createReportRouter(reportService: IReportBaseService): Hono {
   const r = new Hono();

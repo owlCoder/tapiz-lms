@@ -1,11 +1,11 @@
 ﻿import { sql } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
-import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
-import { PageQuery, PageResult } from "../../../shared/pagination";
-import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+import type { Db } from "@Infrastructure/db/index";
+import { IAttendanceStatisticsRepository } from "@Domain/repositories/attendance/IAttendanceStatisticsRepository";
+import { AttendanceStats, AttendanceMatrix } from "@Domain/dto/attendance/AttendanceStats";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
+import { PageQuery, PageResult } from "@shared/pagination";
+import { StudentStatsRow } from "@Domain/dto/attendance/StudentStatsRow";
 
 function toStringSafe(value: unknown): string {
   return value == null ? "" : String(value);

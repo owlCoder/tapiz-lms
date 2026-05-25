@@ -1,12 +1,12 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Material } from "../../../Domain/models/Material";
-import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
-import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialSummaryDto";
-import type { MaterialPage, IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
-import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
-import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
+﻿import { Result, Ok, Err } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Material } from "@Domain/models/Material";
+import type { MaterialDetailDto } from "@Domain/dto/materials/MaterialDetailDto";
+import type { MaterialSummaryDto } from "@Domain/dto/materials/MaterialSummaryDto";
+import type { MaterialPage, IMaterialRepository } from "@Domain/repositories/material/IMaterialRepository";
+import type { CreateMaterialDto } from "@Domain/dto/materials/CreateMaterialDto";
+import type { UpdateMaterialDto } from "@Domain/dto/materials/UpdateMaterialDto";
+import type { IMaterialBaseService } from "@Domain/services/material/IMaterialBaseService";
 
 export class MaterialBaseService implements IMaterialBaseService {
   constructor(private readonly materialRepo: IMaterialRepository) {}

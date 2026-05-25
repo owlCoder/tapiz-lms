@@ -1,9 +1,9 @@
-import type { Result } from "../../../shared/result";
-import type { Quiz } from "../../models/Quiz";
+import type { Result } from "@shared/result";
+import type { Quiz } from "@Domain/models/Quiz";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
-} from "../../dto/knowledge/QuizDto";
+} from "@Domain/dto/knowledge/QuizDto";
 
 export interface QuestionStatEntry {
   questionId: number;

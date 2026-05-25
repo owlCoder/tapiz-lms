@@ -1,5 +1,5 @@
-import type { Result } from "../../../shared/result";
-import type { MaterialPublicToken } from "../../models/MaterialPublicToken";
+import type { Result } from "@shared/result";
+import type { MaterialPublicToken } from "@Domain/models/MaterialPublicToken";
 
 export interface IMaterialPublicTokenRepository {
   upsert(materialId: number, expiresAt: Date | null): Promise<Result<MaterialPublicToken>>;

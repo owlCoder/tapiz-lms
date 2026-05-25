@@ -2,10 +2,10 @@ import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
-import { db } from "./Infrastructure/db/index";
-import { errorHandler } from "./Presentation/middleware/errorHandler";
-import { buildContainer } from "./Infrastructure/di/container";
-import { docsHtml } from "./Presentation/docs";
+import { db } from "@Infrastructure/db/index";
+import { errorHandler } from "@Presentation/middleware/errorHandler";
+import { buildContainer } from "@Infrastructure/di/container";
+import { buildDocsHtml, type RouteDescriptor } from "@Presentation/docs";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
@@ -33,8 +33,9 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/api/status",        routers.status);
   app.route("/api/todos",         routers.todos);
 
-  app.get("/",          (c) => c.html(docsHtml));
-  app.get("/api/docs",  (c) => c.html(docsHtml));
+  const renderDocs = (): string => buildDocsHtml(app.routes as RouteDescriptor[]);
+  app.get("/",          (c) => c.html(renderDocs()));
+  app.get("/api/docs",  (c) => c.html(renderDocs()));
 
   app.onError(errorHandler);
 }

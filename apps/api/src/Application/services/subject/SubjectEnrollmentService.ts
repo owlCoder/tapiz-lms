@@ -1,15 +1,15 @@
-﻿import { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";
-import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { Subject } from "../../../Domain/models/Subject";
-import { StudentSubject } from "../../../Domain/models/StudentSubject";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
-import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { PageQuery, PageResult } from "../../../shared/pagination";
-import { Student } from "../../../Domain/models/Student";
-import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
+﻿import { ISubjectEnrollmentService } from "@Domain/services/subject/ISubjectEnrollmentService";
+import { ISubjectAssistantBaseRepository } from "@Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { Subject } from "@Domain/models/Subject";
+import { StudentSubject } from "@Domain/models/StudentSubject";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Err, Ok } from "@shared/result";
+import { ISubjectEnrollmentRepository } from "@Domain/repositories/subject/ISubjectEnrollmentRepository";
+import { ISubjectBaseRepository } from "@Domain/repositories/subject/ISubjectBaseRepository";
+import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
+import { PageQuery, PageResult } from "@shared/pagination";
+import { Student } from "@Domain/models/Student";
+import { addEnrolledStudent, removeEnrolledStudent } from "@Infrastructure/cache/scanCache";
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   constructor(

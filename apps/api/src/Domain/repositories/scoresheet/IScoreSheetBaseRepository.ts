@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { ScoreSheet } from "../../models/ScoreSheet";
+﻿import { Result } from "@shared/result";
+import { ScoreSheet } from "@Domain/models/ScoreSheet";
 
 export interface IScoreSheetBaseRepository {
   listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>>;

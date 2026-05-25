@@ -1,8 +1,8 @@
 import {
   pgTable, serial, varchar, integer, text, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
-import { assistants, students } from "./auth.schema";
-import { subjects } from "./subject.schema";
+import { assistants, students } from "@Infrastructure/db/schema/auth.schema";
+import { subjects } from "@Infrastructure/db/schema/subject.schema";
 
 export const notifications = pgTable("notifications", {
   id:               serial("id").primaryKey(),

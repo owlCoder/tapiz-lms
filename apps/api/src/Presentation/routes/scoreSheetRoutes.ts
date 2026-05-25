@@ -1,14 +1,14 @@
 import { Hono } from "hono";
-import type { IScoreSheetService } from "../../Domain/services/scoresheet/IScoreSheetService";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam, intQuery } from "../middleware/params";
+import type { IScoreSheetService } from "@Domain/services/scoresheet/IScoreSheetService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { parseBody } from "@Presentation/middleware/validate";
+import { intParam, intQuery } from "@Presentation/middleware/params";
 import {
   createSheetSchema, renameSheetSchema, restoreSnapshotSchema,
   addColumnSchema, updateColumnSchema, reorderColumnsSchema,
   setCellSchema, addRowSchema, transferSchema,
-} from "../schemas/scoreSheetSchemas";
+} from "@Presentation/schemas/scoreSheetSchemas";
 
 export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): Hono {
   const r = new Hono();

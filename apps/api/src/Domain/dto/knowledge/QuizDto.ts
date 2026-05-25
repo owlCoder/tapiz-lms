@@ -1,4 +1,4 @@
-import type { QuestionOptionDto } from "./QuestionBankDto";
+import type { QuestionOptionDto } from "@Domain/dto/knowledge/QuestionBankDto";
 
 export interface QuizSummaryDto {
   id: number;

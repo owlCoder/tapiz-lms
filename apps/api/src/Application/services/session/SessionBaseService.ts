@@ -1,31 +1,31 @@
 import QRCode from "qrcode";
-import type { ISessionBaseService } from "../../../Domain/services/session/ISessionBaseService";
-import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResult";
-import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
-import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
-import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import { IEmailService } from "../../../Domain/ports/IEmailService";
-import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
-import { SessionType } from "../../../Domain/types";
-import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
+import type { ISessionBaseService } from "@Domain/services/session/ISessionBaseService";
+import type { QRGenerateResult } from "@Domain/dto/common/QRGenerateResult";
+import type { ISessionBaseRepository } from "@Domain/repositories/session/ISessionBaseRepository";
+import type { ISubjectAssistantBaseRepository } from "@Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { Session } from "@Domain/models/Session";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Err, Ok } from "@shared/result";
+import { ISubjectBaseRepository } from "@Domain/repositories/subject/ISubjectBaseRepository";
+import { ISubjectEnrollmentRepository } from "@Domain/repositories/subject/ISubjectEnrollmentRepository";
+import { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import { IEmailService } from "@Domain/ports/IEmailService";
+import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
+import { SessionType } from "@Domain/types";
+import { flushForSession } from "@Infrastructure/cache/attendanceBuffer";
 import {
   setSessionScanCache,
   deleteSessionScanCache,
   warmEnrollmentCache,
   enrollmentSetKey,
-} from "../../../Infrastructure/cache/scanCache";
-import { db } from "../../../Infrastructure/db/index";
-import { attendances } from "../../../Infrastructure/db/schema";
+} from "@Infrastructure/cache/scanCache";
+import { db } from "@Infrastructure/db/index";
+import { attendances } from "@Infrastructure/db/schema";
 import { eq, count } from "drizzle-orm";
-import type { ILogger } from "../../../Domain/ports/ILogger";
-import { cacheKey } from "../../../shared/cacheKey";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { cacheKey } from "@shared/cacheKey";
 
-import { QR_EXPIRY_SEC } from "../../../shared/config";
+import { QR_EXPIRY_SEC } from "@shared/config";
 const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Laboratorijske vežbe", "Konsultacije"];
 const qrImageKey = (sessionId: number) => cacheKey("session", "qr", sessionId);
 

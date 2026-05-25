@@ -1,5 +1,5 @@
-import type { Result } from "../../../shared/result";
-import type { University } from "../../models/University";
+import type { Result } from "@shared/result";
+import type { University } from "@Domain/models/University";
 
 export interface IUniversityRepository {
   findAll(): Promise<Result<University[]>>;

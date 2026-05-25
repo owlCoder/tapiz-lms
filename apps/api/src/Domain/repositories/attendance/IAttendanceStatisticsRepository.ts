@@ -1,7 +1,7 @@
-﻿import { Result } from "../../../shared/result";
-import { AttendanceMatrix, AttendanceStats } from "../../dto/attendance/AttendanceStats";
-import { StudentStatsRow } from "../../dto/attendance/StudentStatsRow";
-import { PageQuery, PageResult } from "../../../shared/pagination";
+﻿import { Result } from "@shared/result";
+import { AttendanceMatrix, AttendanceStats } from "@Domain/dto/attendance/AttendanceStats";
+import { StudentStatsRow } from "@Domain/dto/attendance/StudentStatsRow";
+import { PageQuery, PageResult } from "@shared/pagination";
 
 export interface IAttendanceStatisticsRepository {
   getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>>;

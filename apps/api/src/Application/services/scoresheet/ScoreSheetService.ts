@@ -1,17 +1,17 @@
-import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
-import type { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
-import type { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
-import type { IRowService } from "../../../Domain/services/scoresheet/IRowService";
-import type { ICellService } from "../../../Domain/services/scoresheet/ICellService";
-import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
-import type { IEnrollmentService } from "../../../Domain/services/scoresheet/shared/IEnrollmentService";
-import type { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
-import type { Result } from "../../../shared/result";
-import type { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
-import type { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
-import type { ScoreSheet } from "../../../Domain/models/ScoreSheet";
-import type { ScoreColumn } from "../../../Domain/models/ScoreColumn";
-import type { ScoreRow } from "../../../Domain/models/ScoreRow";
+import type { IScoreSheetService } from "@Domain/services/scoresheet/IScoreSheetService";
+import type { ISheetService } from "@Domain/services/scoresheet/ISheetService";
+import type { IColumnService } from "@Domain/services/scoresheet/IColumnService";
+import type { IRowService } from "@Domain/services/scoresheet/IRowService";
+import type { ICellService } from "@Domain/services/scoresheet/ICellService";
+import type { IStudentSheetQueryService } from "@Domain/services/scoresheet/IStudentSheetQueryService";
+import type { IEnrollmentService } from "@Domain/services/scoresheet/shared/IEnrollmentService";
+import type { ITransferService } from "@Domain/services/scoresheet/transfer/ITransferService";
+import type { Result } from "@shared/result";
+import type { StudentSheetView, SheetFullView } from "@Domain/dto/scoresheet/ScoreSheetViewDto";
+import type { SubjectWithSheets } from "@Domain/dto/scoresheet/SubjectWithSheets";
+import type { ScoreSheet } from "@Domain/models/ScoreSheet";
+import type { ScoreColumn } from "@Domain/models/ScoreColumn";
+import type { ScoreRow } from "@Domain/models/ScoreRow";
 
 export class ScoreSheetService implements IScoreSheetService {
   constructor(

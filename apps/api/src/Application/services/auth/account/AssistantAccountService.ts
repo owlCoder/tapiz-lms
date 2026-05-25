@@ -1,13 +1,13 @@
 ﻿import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
-import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
-import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
-import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
-import { IEmailService } from "../../../../Domain/ports/IEmailService";
-import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
+import { Result, Err, Ok } from "@shared/result";
+import { StatusByCode, ErrorCode } from "@shared/errorCode";
+import { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
+import { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
+import { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import { IAssistantAccountService } from "@Domain/services/auth/account/IAssistantAccountService";
+import { IEmailService } from "@Domain/ports/IEmailService";
+import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
+import { SALT_ROUNDS, CLIENT_URL } from "@shared/config";
 
 export class AssistantAccountService implements IAssistantAccountService {
   constructor(

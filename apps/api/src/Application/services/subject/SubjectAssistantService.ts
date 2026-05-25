@@ -1,10 +1,10 @@
-﻿import { ISubjectAssistantService } from "../../../Domain/services/subject/ISubjectAssistantService";
-import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { Subject } from "../../../Domain/models/Subject";
-import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+﻿import { ISubjectAssistantService } from "@Domain/services/subject/ISubjectAssistantService";
+import { ISubjectAssistantBaseRepository } from "@Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { Subject } from "@Domain/models/Subject";
+import { SubjectAssistantDto } from "@Domain/dto/subject/SubjectAssistantDto";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Err, Ok } from "@shared/result";
+import { ISubjectBaseRepository } from "@Domain/repositories/subject/ISubjectBaseRepository";
 
 export class SubjectAssistantService implements ISubjectAssistantService {
   constructor(

@@ -1,10 +1,10 @@
-﻿import type { Result } from "../../../shared/result";
-import type { LoginResult } from "../../dto/auth/LoginResult";
-import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
-import type { ChangePasswordDto } from "../../dto/auth/ChangePasswordDto";
-import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
-import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
-import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
+﻿import type { Result } from "@shared/result";
+import type { LoginResult } from "@Domain/dto/auth/LoginResult";
+import type { RegisterStudentDto } from "@Domain/dto/auth/RegisterStudentDto";
+import type { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
+import type { StudentProfileDto } from "@Domain/dto/common/StudentProfileDto";
+import type { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
+import type { TotpSetupResult, TwoFactorMethod } from "@Domain/services/auth/twofa/ITwoFactorService";
 
 export interface AdminProfileDto {
   id: number;

@@ -1,6 +1,6 @@
-import type { Result } from "../../../shared/result";
-import type { AssistantTodo } from "../../models/AssistantTodo";
-import type { CreateTodoDto, UpdateTodoDto } from "../../dto/todos/TodoDto";
+import type { Result } from "@shared/result";
+import type { AssistantTodo } from "@Domain/models/AssistantTodo";
+import type { CreateTodoDto, UpdateTodoDto } from "@Domain/dto/todos/TodoDto";
 
 export interface ITodoService {
   list(assistantId: number): Promise<Result<AssistantTodo[]>>;

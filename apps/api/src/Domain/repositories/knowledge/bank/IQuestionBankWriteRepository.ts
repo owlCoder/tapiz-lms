@@ -1,9 +1,9 @@
-import type { Result } from "../../../../shared/result";
-import type { QuestionBank } from "../../../models/QuestionBank";
+import type { Result } from "@shared/result";
+import type { QuestionBank } from "@Domain/models/QuestionBank";
 import type {
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
-} from "../../../dto/knowledge/QuestionBankDto";
+} from "@Domain/dto/knowledge/QuestionBankDto";
 
 export interface IQuestionBankWriteRepository {
   create(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;

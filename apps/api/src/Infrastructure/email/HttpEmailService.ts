@@ -1,4 +1,4 @@
-import type { IEmailService, SessionSummaryData } from "../../Domain/ports/IEmailService";
+import type { IEmailService, SessionSummaryData } from "@Domain/ports/IEmailService";
 
 export interface EmailServiceConfig {
   baseUrl: string;

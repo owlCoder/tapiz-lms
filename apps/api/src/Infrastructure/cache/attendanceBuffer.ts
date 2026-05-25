@@ -1,11 +1,11 @@
 import { sql } from "drizzle-orm";
 import type Redis from "ioredis";
-import { getValkeyClient } from "./valkeyClient";
-import type { Db } from "../db/index";
-import type { ILogger } from "../../Domain/ports/ILogger";
-import { ATTENDANCE_FLUSH_INTERVAL_MS, ATTENDANCE_FLUSH_THRESHOLD } from "../../shared/config";
-import { cacheKey } from "../../shared/cacheKey";
-import { getAppLogger } from "../logging/appLogger";
+import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
+import type { Db } from "@Infrastructure/db/index";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { ATTENDANCE_FLUSH_INTERVAL_MS, ATTENDANCE_FLUSH_THRESHOLD } from "@shared/config";
+import { cacheKey } from "@shared/cacheKey";
+import { getAppLogger } from "@Infrastructure/logging/appLogger";
 
 let attendanceDb: Db | null = null;
 let attendanceLogger: ILogger | null = null;

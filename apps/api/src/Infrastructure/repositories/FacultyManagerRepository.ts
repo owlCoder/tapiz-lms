@@ -1,10 +1,10 @@
 import { eq, asc } from "drizzle-orm";
-import type { Db } from "../db/index";
-import { facultyManagers } from "../db/schema";
-import type { FacultyManager } from "../../Domain/models/FacultyManager";
-import type { IFacultyManagerRepository } from "../../Domain/repositories/admin/IFacultyManagerRepository";
-import { ErrorCode, StatusByCode } from "../../shared/errorCode";
-import { Result, Ok, Err } from "../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { facultyManagers } from "@Infrastructure/db/schema";
+import type { FacultyManager } from "@Domain/models/FacultyManager";
+import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 function rowToFM(row: typeof facultyManagers.$inferSelect): FacultyManager {
   return {

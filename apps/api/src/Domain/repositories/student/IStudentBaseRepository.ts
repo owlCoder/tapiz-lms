@@ -1,6 +1,6 @@
-﻿import { Result } from "../../../shared/result";
-import { PageQuery, PageResult } from "../../../shared/pagination";
-import { Student } from "../../models/Student";
+﻿import { Result } from "@shared/result";
+import { PageQuery, PageResult } from "@shared/pagination";
+import { Student } from "@Domain/models/Student";
 
 export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;

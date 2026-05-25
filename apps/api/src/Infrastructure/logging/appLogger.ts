@@ -1,5 +1,5 @@
-import type { ILogger } from "../../Domain/ports/ILogger";
-import { ConsoleLoggerService } from "./ConsoleLoggerService";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { ConsoleLoggerService } from "@Infrastructure/logging/ConsoleLoggerService";
 
 let appLogger: ILogger = new ConsoleLoggerService("App");
 

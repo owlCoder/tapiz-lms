@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { Subject } from "../../models/Subject";
+﻿import { Result } from "@shared/result";
+import { Subject } from "@Domain/models/Subject";
 
 export interface ISubjectBaseRepository {
   findAll(): Promise<Result<Subject[]>>;

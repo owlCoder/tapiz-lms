@@ -1,5 +1,5 @@
-import { Student } from "./Student";
-import { Subject } from "./Subject";
+import { Student } from "@Domain/models/Student";
+import { Subject } from "@Domain/models/Subject";
 
 export class StudentSubject {
   id!: number;

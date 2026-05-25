@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { ScoreRow } from "../../models/ScoreRow";
+﻿import { Result } from "@shared/result";
+import { ScoreRow } from "@Domain/models/ScoreRow";
 
 export interface IScoreRowRepository {
   addRow(data: Partial<ScoreRow>): Promise<Result<ScoreRow>>;

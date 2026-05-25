@@ -1,11 +1,11 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
-import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
-import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
-import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
-import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
-import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+﻿import { Result, Ok, Err } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "@shared/fileUpload";
+import { MaterialAttachment } from "@Domain/models/MaterialAttachment";
+import type { IMaterialRepository } from "@Domain/repositories/material/IMaterialRepository";
+import type { IMaterialAttachmentRepository } from "@Domain/repositories/material/IMaterialAttachmentRepository";
+import type { IFileStorageProvider } from "@Domain/ports/IFileStorageProvider";
+import type { IMaterialAttachmentService } from "@Domain/services/material/IMaterialAttachmentService";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(

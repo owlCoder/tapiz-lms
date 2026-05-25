@@ -1,15 +1,15 @@
-import type { IAuthService, AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
-import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
-import type { RegisterStudentDto } from "../../../Domain/dto/auth/RegisterStudentDto";
-import type { ChangePasswordDto } from "../../../Domain/dto/auth/ChangePasswordDto";
-import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
-import type { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
-import type { StudentProfileDto } from "../../../Domain/dto/common/StudentProfileDto";
-import type { Result } from "../../../shared/result";
-import type { IAssistantAccountService } from "../../../Domain/services/auth/account/IAssistantAccountService";
-import type { IStudentAccountService } from "../../../Domain/services/auth/account/IStudentAccountService";
-import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
-import type { IAdminAuthService } from "./AdminAuthService";
+import type { IAuthService, AdminProfileDto, AdminTotpConfirmResult } from "@Domain/services/auth/IAuthService";
+import type { ILoginService } from "@Domain/services/auth/ILoginService";
+import type { RegisterStudentDto } from "@Domain/dto/auth/RegisterStudentDto";
+import type { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
+import type { LoginResult } from "@Domain/dto/auth/LoginResult";
+import type { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
+import type { StudentProfileDto } from "@Domain/dto/common/StudentProfileDto";
+import type { Result } from "@shared/result";
+import type { IAssistantAccountService } from "@Domain/services/auth/account/IAssistantAccountService";
+import type { IStudentAccountService } from "@Domain/services/auth/account/IStudentAccountService";
+import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "@Domain/services/auth/twofa/ITwoFactorService";
+import type { IAdminAuthService } from "@Application/services/auth/AdminAuthService";
 
 export class AuthService implements IAuthService {
   constructor(

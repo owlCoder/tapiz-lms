@@ -1,9 +1,9 @@
 ﻿import { sql } from "drizzle-orm";
-import type { Db } from "../../../db/index";
-import { Result, Ok, Err } from "../../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
-import { SubjectWithSheets } from "../../../../Domain/dto/scoresheet/SubjectWithSheets";
-import { IStudentSheetQueryRepository } from "../../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
+import type { Db } from "@Infrastructure/db/index";
+import { Result, Ok, Err } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { SubjectWithSheets } from "@Domain/dto/scoresheet/SubjectWithSheets";
+import { IStudentSheetQueryRepository } from "@Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
 
 function toNumber(value: unknown): number {
   if (typeof value === "number") return value;

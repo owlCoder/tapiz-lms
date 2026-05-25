@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
+﻿import { Result } from "@shared/result";
+import { ScoreColumn } from "@Domain/models/ScoreColumn";
 
 export interface IColumnService {
   addColumn(

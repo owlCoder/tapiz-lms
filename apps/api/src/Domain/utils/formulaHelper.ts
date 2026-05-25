@@ -1,5 +1,5 @@
-import { evalFormula } from "./evalFormula";
-import type { ColumnType } from "../models/ScoreColumn";
+import { evalFormula } from "@Domain/utils/evalFormula";
+import type { ColumnType } from "@Domain/models/ScoreColumn";
 
 export class FormulaHelper {
   static buildComputedCells(

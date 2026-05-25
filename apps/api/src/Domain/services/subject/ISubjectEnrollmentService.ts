@@ -1,8 +1,8 @@
-﻿import { Result } from "../../../shared/result";
-import { Subject } from "../../models/Subject";
-import { StudentSubject } from "../../models/StudentSubject";
-import { PageQuery, PageResult } from "../../../shared/pagination";
-import { Student } from "../../models/Student";
+﻿import { Result } from "@shared/result";
+import { Subject } from "@Domain/models/Subject";
+import { StudentSubject } from "@Domain/models/StudentSubject";
+import { PageQuery, PageResult } from "@shared/pagination";
+import { Student } from "@Domain/models/Student";
 
 export interface ISubjectEnrollmentService {
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>>;

@@ -1,9 +1,9 @@
-import type { Result } from "../../../shared/result";
-import type { QuestionBank } from "../../models/QuestionBank";
+import type { Result } from "@shared/result";
+import type { QuestionBank } from "@Domain/models/QuestionBank";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
-} from "../../dto/knowledge/QuestionBankDto";
+} from "@Domain/dto/knowledge/QuestionBankDto";
 
 export interface IQuestionBankService {
   getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>>;

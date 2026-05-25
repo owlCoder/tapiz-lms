@@ -1,7 +1,7 @@
-﻿import { Result } from "../../../shared/result";
-import { Attendance } from "../../models/Attendance";
-import { Session } from "../../models/Session";
-import { Student } from "../../models/Student";
+﻿import { Result } from "@shared/result";
+import { Attendance } from "@Domain/models/Attendance";
+import { Session } from "@Domain/models/Session";
+import { Student } from "@Domain/models/Student";
 
 export interface IAttendanceBaseRepository {
   findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>>;

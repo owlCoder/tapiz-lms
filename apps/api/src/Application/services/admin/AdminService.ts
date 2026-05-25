@@ -1,14 +1,14 @@
 import bcrypt from "bcryptjs";
-import { SALT_ROUNDS } from "../../../shared/config";
-import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
-import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
-import type { FacultyManager } from "../../../Domain/models/FacultyManager";
-import type { IAdminService } from "../../../Domain/services/admin/IAdminService";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
-import { PageQuery } from "../../../shared/pagination";
+import { SALT_ROUNDS } from "@shared/config";
+import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
+import type { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import type { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
+import type { IFacultyRepository } from "@Domain/repositories/institution/IFacultyRepository";
+import type { FacultyManager } from "@Domain/models/FacultyManager";
+import type { IAdminService } from "@Domain/services/admin/IAdminService";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
+import { PageQuery } from "@shared/pagination";
 
 export class AdminService implements IAdminService {
   constructor(

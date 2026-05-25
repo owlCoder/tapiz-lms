@@ -1,10 +1,10 @@
 // src/Presentation/routes/assistantRoutes.ts
 import { Hono } from "hono";
-import type { IAssistantService } from "../../Domain/services/assistant/IAssistantService";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { updateInstitutionSchema } from "../schemas/adminSchemas";
+import type { IAssistantService } from "@Domain/services/assistant/IAssistantService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { parseBody } from "@Presentation/middleware/validate";
+import { updateInstitutionSchema } from "@Presentation/schemas/adminSchemas";
 
 export function createAssistantRouter(assistantService: IAssistantService): Hono {
   const r = new Hono();

@@ -1,15 +1,15 @@
-﻿import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
-import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
-import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
-import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
-import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
-import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
-import { Attendance } from "../../../Domain/models/Attendance";
-import { Result, Err, Ok } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { atomicScan, hasPendingOrCommitted, flushForSession, pendingCountForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
-import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
+﻿import { IAttendanceBaseService } from "@Domain/services/attendance/IAttendanceCoreService";
+import { IAttendanceBaseRepository } from "@Domain/repositories/attendance/IAttendanceBaseRepository";
+import { IEnrollmentChecker } from "@Domain/repositories/student_subject/IEnrollmentChecker";
+import { ISessionBaseRepository } from "@Domain/repositories/session/ISessionBaseRepository";
+import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
+import { ScanQRDto } from "@Domain/dto/attendance/ScanQRDto";
+import { ScanResult } from "@Domain/dto/attendance/ScanResult";
+import { Attendance } from "@Domain/models/Attendance";
+import { Result, Err, Ok } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { atomicScan, hasPendingOrCommitted, flushForSession, pendingCountForSession, FLUSH_THRESHOLD } from "@Infrastructure/cache/attendanceBuffer";
+import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "@Infrastructure/cache/scanCache";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
   constructor(

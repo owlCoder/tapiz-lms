@@ -1,4 +1,4 @@
-import type { ILogger } from "../../Domain/ports/ILogger";
+import type { ILogger } from "@Domain/ports/ILogger";
 
 function formatMeta(meta?: unknown): unknown {
   if (meta instanceof Error) {

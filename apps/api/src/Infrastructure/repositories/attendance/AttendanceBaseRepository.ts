@@ -1,13 +1,13 @@
 ﻿import { eq, and, desc, sql, inArray } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { attendances, sessions, subjects, students } from "../../db/schema";
-import { Attendance } from "../../../Domain/models/Attendance";
-import { Student } from "../../../Domain/models/Student";
-import { Session } from "../../../Domain/models/Session";
-import { Subject } from "../../../Domain/models/Subject";
-import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { attendances, sessions, subjects, students } from "@Infrastructure/db/schema";
+import { Attendance } from "@Domain/models/Attendance";
+import { Student } from "@Domain/models/Student";
+import { Session } from "@Domain/models/Session";
+import { Subject } from "@Domain/models/Subject";
+import { IAttendanceBaseRepository } from "@Domain/repositories/attendance/IAttendanceBaseRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 // Safe columns — never read passwordHash / sensitive auth fields for attendance display
 const STUDENT_SAFE_COLS = {

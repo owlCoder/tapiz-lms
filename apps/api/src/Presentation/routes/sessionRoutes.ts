@@ -1,11 +1,11 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intQuery } from "../middleware/params";
-import { ISessionBaseService } from "../../Domain/services/session/ISessionBaseService";
-import { SessionType } from "../../Domain/types";
-import { generateSessionSchema, invalidateSessionSchema } from "../schemas/sessionSchemas";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { parseBody } from "@Presentation/middleware/validate";
+import { intQuery } from "@Presentation/middleware/params";
+import { ISessionBaseService } from "@Domain/services/session/ISessionBaseService";
+import { SessionType } from "@Domain/types";
+import { generateSessionSchema, invalidateSessionSchema } from "@Presentation/schemas/sessionSchemas";
 
 export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   const r = new Hono();

@@ -1,7 +1,7 @@
-import { Assistant } from "./Assistant";
-import { Subject } from "./Subject";
-import { ScoreColumn } from "./ScoreColumn";
-import { ScoreRow } from "./ScoreRow";
+import { Assistant } from "@Domain/models/Assistant";
+import { Subject } from "@Domain/models/Subject";
+import { ScoreColumn } from "@Domain/models/ScoreColumn";
+import { ScoreRow } from "@Domain/models/ScoreRow";
 
 export class ScoreSheet {
   id!: number;

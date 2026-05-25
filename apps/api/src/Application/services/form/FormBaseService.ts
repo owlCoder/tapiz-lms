@@ -1,10 +1,10 @@
-﻿import { Result } from "../../../shared/result";
-import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
-import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
-import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
-import { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
-import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
-import { IFormBaseService } from "../../../Domain/services/form/IFormBaseService";
+﻿import { Result } from "@shared/result";
+import { FormSummaryDto } from "@Domain/dto/forms/FormSummaryDto";
+import { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
+import { CreateFormDto } from "@Domain/dto/forms/CreateFormDto";
+import { UpdateFormDto } from "@Domain/dto/forms/UpdateFormDto";
+import { IFormBaseRepository } from "@Domain/repositories/form/IFormBaseRepository";
+import { IFormBaseService } from "@Domain/services/form/IFormBaseService";
 
 export class FormBaseService implements IFormBaseService {
   constructor(private formBaseRepo: IFormBaseRepository) {}

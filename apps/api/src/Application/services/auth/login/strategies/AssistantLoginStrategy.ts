@@ -1,11 +1,11 @@
-﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
-import type { IAssistantRepository } from "../../../../../Domain/repositories/assistant/IAssistantRepository";
-import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
-import type { Assistant } from "../../../../../Domain/models/Assistant";
-import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
-import type { TwoFaIdentity } from "../../../../../Domain/types";
+﻿import type { LoginResult } from "@Domain/dto/auth/LoginResult";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Err, Ok, type Result } from "@shared/result";
+import type { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import type { ITwoFactorService } from "@Domain/services/auth/twofa/ITwoFactorService";
+import type { Assistant } from "@Domain/models/Assistant";
+import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "@Application/services/auth/login/strategies/types";
+import type { TwoFaIdentity } from "@Domain/types";
 
 export class AssistantLoginStrategy implements LoginRoleStrategy {
   readonly role = "assistant" as const;

@@ -1,5 +1,5 @@
 import { pgTable, serial, integer, text, boolean, timestamp, index } from "drizzle-orm/pg-core";
-import { assistants } from "./auth.schema";
+import { assistants } from "@Infrastructure/db/schema/auth.schema";
 
 export const assistantTodos = pgTable("assistant_todos", {
   id:           serial("id").primaryKey(),

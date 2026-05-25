@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
+﻿import { Result } from "@shared/result";
+import { LoginResult } from "@Domain/dto/auth/LoginResult";
 
 export interface ILoginService {
   login(email: string, password: string): Promise<Result<LoginResult>>;

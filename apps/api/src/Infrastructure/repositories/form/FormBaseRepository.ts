@@ -1,14 +1,14 @@
 ﻿import { eq, and, asc, desc, sql, inArray } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { forms, formQuestions, formResponses } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
-import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
-import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
-import { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
-import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
-import { token } from "../../utils/tokenGen";
+import type { Db } from "@Infrastructure/db/index";
+import { forms, formQuestions, formResponses } from "@Infrastructure/db/schema";
+import { Result, Ok, Err } from "@shared/result";
+import { StatusByCode, ErrorCode } from "@shared/errorCode";
+import { CreateFormDto } from "@Domain/dto/forms/CreateFormDto";
+import { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
+import { FormSummaryDto } from "@Domain/dto/forms/FormSummaryDto";
+import { UpdateFormDto } from "@Domain/dto/forms/UpdateFormDto";
+import { IFormBaseRepository } from "@Domain/repositories/form/IFormBaseRepository";
+import { token } from "@Infrastructure/utils/tokenGen";
 
 export class FormBaseRepository implements IFormBaseRepository {
   constructor(private readonly db: Db) {}

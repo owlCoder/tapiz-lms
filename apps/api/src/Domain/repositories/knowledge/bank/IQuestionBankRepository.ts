@@ -1,10 +1,10 @@
-import type { IQuestionBankReadRepository } from "./IQuestionBankReadRepository";
-import type { IQuestionBankWriteRepository } from "./IQuestionBankWriteRepository";
-import type { IQuestionRepository } from "./IQuestionRepository";
+import type { IQuestionBankReadRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
+import type { IQuestionBankWriteRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
+import type { IQuestionRepository } from "@Domain/repositories/knowledge/bank/IQuestionRepository";
 
-export type { IQuestionBankReadRepository } from "./IQuestionBankReadRepository";
-export type { IQuestionBankWriteRepository } from "./IQuestionBankWriteRepository";
-export type { IQuestionRepository } from "./IQuestionRepository";
+export type { IQuestionBankReadRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
+export type { IQuestionBankWriteRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
+export type { IQuestionRepository } from "@Domain/repositories/knowledge/bank/IQuestionRepository";
 
 export interface IQuestionBankRepository
   extends IQuestionBankReadRepository,

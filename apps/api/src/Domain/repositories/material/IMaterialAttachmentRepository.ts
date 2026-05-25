@@ -1,6 +1,6 @@
-﻿import type { Result } from "../../../shared/result";
-import type { MaterialAttachment } from "../../models/MaterialAttachment";
-import type { MaterialAttachmentDto } from "../../dto/materials/MaterialAttachmentDto";
+﻿import type { Result } from "@shared/result";
+import type { MaterialAttachment } from "@Domain/models/MaterialAttachment";
+import type { MaterialAttachmentDto } from "@Domain/dto/materials/MaterialAttachmentDto";
 
 export interface IMaterialAttachmentRepository {
   findByMaterial(materialId: number): Promise<Result<MaterialAttachmentDto[]>>;

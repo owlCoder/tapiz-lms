@@ -1,14 +1,14 @@
-import type { IMaterialService } from "../../../Domain/services/material/IMaterialService";
-import type { Result } from "../../../shared/result";
-import type { Material } from "../../../Domain/models/Material";
-import type { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
-import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
-import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialSummaryDto";
-import type { MaterialPage } from "../../../Domain/repositories/material/IMaterialRepository";
-import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
-import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
-import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+import type { IMaterialService } from "@Domain/services/material/IMaterialService";
+import type { Result } from "@shared/result";
+import type { Material } from "@Domain/models/Material";
+import type { MaterialAttachment } from "@Domain/models/MaterialAttachment";
+import type { MaterialDetailDto } from "@Domain/dto/materials/MaterialDetailDto";
+import type { MaterialSummaryDto } from "@Domain/dto/materials/MaterialSummaryDto";
+import type { MaterialPage } from "@Domain/repositories/material/IMaterialRepository";
+import type { CreateMaterialDto } from "@Domain/dto/materials/CreateMaterialDto";
+import type { UpdateMaterialDto } from "@Domain/dto/materials/UpdateMaterialDto";
+import type { IMaterialBaseService } from "@Domain/services/material/IMaterialBaseService";
+import type { IMaterialAttachmentService } from "@Domain/services/material/IMaterialAttachmentService";
 
 export class MaterialService implements IMaterialService {
   constructor(

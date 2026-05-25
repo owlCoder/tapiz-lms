@@ -1,10 +1,10 @@
 ﻿import { eq, and, asc } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { forms, formQuestions } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
-import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
+import type { Db } from "@Infrastructure/db/index";
+import { forms, formQuestions } from "@Infrastructure/db/schema";
+import { Result, Ok, Err } from "@shared/result";
+import { StatusByCode, ErrorCode } from "@shared/errorCode";
+import { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
+import { IFormPublicRepository } from "@Domain/repositories/form/IFormPublicRepository";
 
 export class FormPublicRepository implements IFormPublicRepository {
   constructor(private readonly db: Db) {}

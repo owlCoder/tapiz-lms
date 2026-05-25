@@ -1,12 +1,12 @@
-﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
-import type { ISuperAdminRepository } from "../../../../../Domain/repositories/admin/ISuperAdminRepository";
-import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
-import type { ITokenService } from "../../../../../Domain/services/auth/token/ITokenService";
-import type { SuperAdmin } from "../../../../../Domain/models/SuperAdmin";
-import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
-import type { TwoFaIdentity } from "../../../../../Domain/types";
+﻿import type { LoginResult } from "@Domain/dto/auth/LoginResult";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Err, Ok, type Result } from "@shared/result";
+import type { ISuperAdminRepository } from "@Domain/repositories/admin/ISuperAdminRepository";
+import type { ITwoFactorService } from "@Domain/services/auth/twofa/ITwoFactorService";
+import type { ITokenService } from "@Domain/services/auth/token/ITokenService";
+import type { SuperAdmin } from "@Domain/models/SuperAdmin";
+import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "@Application/services/auth/login/strategies/types";
+import type { TwoFaIdentity } from "@Domain/types";
 
 export class SuperAdminLoginStrategy implements LoginRoleStrategy {
   readonly role = "super_admin" as const;

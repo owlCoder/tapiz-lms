@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { universities } from "../../db/schema";
-import type { University } from "../../../Domain/models/University";
-import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { universities } from "@Infrastructure/db/schema";
+import type { University } from "@Domain/models/University";
+import type { IUniversityRepository } from "@Domain/repositories/institution/IUniversityRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 function rowToUniversity(row: typeof universities.$inferSelect): University {
   return {

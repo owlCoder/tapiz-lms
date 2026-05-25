@@ -1,4 +1,4 @@
-import type { PostAttachmentDto } from "./PostAttachmentDto";
+import type { PostAttachmentDto } from "@Domain/dto/posts/PostAttachmentDto";
 
 export interface PostDetailDto {
   id: number;

@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
-import { ITokenService } from "../../../../Domain/services/auth/token/ITokenService";
-import { JWT_SECRET, JWT_EXPIRY } from "../../../../shared/config";
+import { ITokenService } from "@Domain/services/auth/token/ITokenService";
+import { JWT_SECRET, JWT_EXPIRY } from "@shared/config";
 
 export class TokenService implements ITokenService {
   generateToken(
@@ -9,8 +9,8 @@ export class TokenService implements ITokenService {
     role: "assistant" | "student" | "super_admin" | "faculty_manager",
     firstName: string,
     lastName: string,
-    plan: import("../../../../Domain/types").PlanType = "pro",
-    institutionalContext?: import("../../../../Domain/services/auth/token/ITokenService").InstitutionalContext,
+    plan: import("@Domain/types").PlanType = "pro",
+    institutionalContext?: import("@Domain/services/auth/token/ITokenService").InstitutionalContext,
   ): string {
     const payload = {
       sub: userId,

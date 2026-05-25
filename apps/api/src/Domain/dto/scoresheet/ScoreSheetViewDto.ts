@@ -1,4 +1,4 @@
-import type { ColumnType } from "../../../Domain/models/ScoreColumn";
+import type { ColumnType } from "@Domain/models/ScoreColumn";
 
 export interface SheetColumnView {
   id: number;

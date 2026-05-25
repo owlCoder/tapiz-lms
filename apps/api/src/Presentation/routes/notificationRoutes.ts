@@ -1,9 +1,9 @@
 import { Hono } from "hono";
-import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
-import { authenticate, authorize } from "../middleware/auth";
-import { requireFeature } from "../middleware/planGuard";
-import { sendError } from "../middleware/errorHandler";
-import { intParam, parsePageQuery } from "../middleware/params";
+import type { INotificationBaseService } from "@Domain/services/notification/INotificationBaseService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { requireFeature } from "@Presentation/middleware/planGuard";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { intParam, parsePageQuery } from "@Presentation/middleware/params";
 
 export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();

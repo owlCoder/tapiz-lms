@@ -1,9 +1,9 @@
 import { Hono } from "hono";
 import os from "os";
-import { db, pool } from "../../Infrastructure/db/index";
+import { db, pool } from "@Infrastructure/db/index";
 import { sql } from "drizzle-orm";
-import type { ILogger } from "../../Domain/ports/ILogger";
-import { getAppLogger } from "../../Infrastructure/logging/appLogger";
+import type { ILogger } from "@Domain/ports/ILogger";
+import { getAppLogger } from "@Infrastructure/logging/appLogger";
 
 export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();

@@ -1,6 +1,6 @@
-import type { Result } from "../../../shared/result";
-import type { QuestionTag } from "../../models/QuestionTag";
-import type { QuestionDrawDto } from "../../dto/knowledge/QuestionBankDto";
+import type { Result } from "@shared/result";
+import type { QuestionTag } from "@Domain/models/QuestionTag";
+import type { QuestionDrawDto } from "@Domain/dto/knowledge/QuestionBankDto";
 
 export interface IQuestionTagService {
   listTags(bankId: number, assistantId: number): Promise<Result<QuestionTag[]>>;

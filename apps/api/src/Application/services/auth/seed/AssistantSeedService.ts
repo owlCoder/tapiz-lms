@@ -1,9 +1,9 @@
 ﻿import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
-import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
-import { IAssistantSeedService } from "../../../../Domain/services/auth/seed/IAssistantSeedService";
-import { SALT_ROUNDS } from "../../../../shared/config";
+import { Result, Err, Ok } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
+import { IAssistantSeedService } from "@Domain/services/auth/seed/IAssistantSeedService";
+import { SALT_ROUNDS } from "@shared/config";
 
 export class AssistantSeedService implements IAssistantSeedService {
   constructor(private readonly assistantRepo: IAssistantRepository) {}

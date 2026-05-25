@@ -1,6 +1,6 @@
-﻿import { Result } from "../../../shared/result";
-import { Subject } from "../../models/Subject";
-import { CreateSubjectDto } from "../../dto/subject/CreateSubjectDto";
+﻿import { Result } from "@shared/result";
+import { Subject } from "@Domain/models/Subject";
+import { CreateSubjectDto } from "@Domain/dto/subject/CreateSubjectDto";
 
 export interface ISubjectBaseService {
   getAll(): Promise<Result<Subject[]>>;

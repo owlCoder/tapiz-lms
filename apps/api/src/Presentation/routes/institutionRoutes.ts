@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
-import type { IInstitutionService } from "../../Domain/services/institution/IInstitutionService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { intParam } from "@Presentation/middleware/params";
+import type { IInstitutionService } from "@Domain/services/institution/IInstitutionService";
 
 export function createInstitutionRouter(institutionService: IInstitutionService): Hono {
   const r = new Hono();

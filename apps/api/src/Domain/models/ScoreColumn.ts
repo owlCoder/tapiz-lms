@@ -1,4 +1,4 @@
-import { ScoreSheet } from "./ScoreSheet";
+import { ScoreSheet } from "@Domain/models/ScoreSheet";
 
 export type ColumnType = "text" | "number" | "formula";
 

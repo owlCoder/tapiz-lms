@@ -1,5 +1,5 @@
-import type { Result } from "../../../shared/result";
-import type { Chair } from "../../models/Chair";
+import type { Result } from "@shared/result";
+import type { Chair } from "@Domain/models/Chair";
 
 export interface IChairRepository {
   findByDepartment(departmentId: number): Promise<Result<Chair[]>>;

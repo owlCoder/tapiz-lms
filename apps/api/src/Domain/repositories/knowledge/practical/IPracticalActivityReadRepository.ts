@@ -1,8 +1,8 @@
-import type { Result } from "../../../../shared/result";
+import type { Result } from "@shared/result";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,
-} from "../../../dto/knowledge/PracticalActivityDto";
+} from "@Domain/dto/knowledge/PracticalActivityDto";
 
 export interface IPracticalActivityReadRepository {
   findBySubject(subjectId: number, visibleOnly: boolean): Promise<Result<PracticalActivitySummaryDto[]>>;

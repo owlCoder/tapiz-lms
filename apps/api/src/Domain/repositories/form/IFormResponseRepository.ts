@@ -1,6 +1,6 @@
-﻿import { Result } from "../../../shared/result";
-import { FormQuestionDto } from "../../dto/forms/FormQuestionDto";
-import { FormResponseDto } from "../../dto/forms/FormResponseDto";
+﻿import { Result } from "@shared/result";
+import { FormQuestionDto } from "@Domain/dto/forms/FormQuestionDto";
+import { FormResponseDto } from "@Domain/dto/forms/FormResponseDto";
 
 export interface IFormResponseRepository {
   getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;

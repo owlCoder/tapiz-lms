@@ -1,11 +1,11 @@
 ﻿import { eq, and } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { postAttachments } from "../../db/schema";
-import { PostAttachment } from "../../../Domain/models/PostAttachment";
-import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
-import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachmentDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { postAttachments } from "@Infrastructure/db/schema";
+import { PostAttachment } from "@Domain/models/PostAttachment";
+import type { IPostAttachmentRepository } from "@Domain/repositories/post/IPostAttachmentRepository";
+import type { PostAttachmentDto } from "@Domain/dto/posts/PostAttachmentDto";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 function rowToModel(row: typeof postAttachments.$inferSelect): PostAttachment {
   return Object.assign(new PostAttachment(), row);

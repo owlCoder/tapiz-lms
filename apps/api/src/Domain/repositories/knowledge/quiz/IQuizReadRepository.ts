@@ -1,8 +1,8 @@
-import type { Result } from "../../../../shared/result";
+import type { Result } from "@shared/result";
 import type {
   QuizSummaryDto,
   QuizDetailDto,
-} from "../../../dto/knowledge/QuizDto";
+} from "@Domain/dto/knowledge/QuizDto";
 
 export interface IQuizReadRepository {
   findBySubject(subjectId: number): Promise<Result<QuizSummaryDto[]>>;

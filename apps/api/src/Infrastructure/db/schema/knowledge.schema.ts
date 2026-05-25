@@ -2,8 +2,8 @@ import {
   pgTable, serial, varchar, integer, boolean, text, doublePrecision,
   smallint, jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
-import { assistants, students } from "./auth.schema";
-import { subjects } from "./subject.schema";
+import { assistants, students } from "@Infrastructure/db/schema/auth.schema";
+import { subjects } from "@Infrastructure/db/schema/subject.schema";
 
 export const questionBanks = pgTable("question_banks", {
   id:           serial("id").primaryKey(),

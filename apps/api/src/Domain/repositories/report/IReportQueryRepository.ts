@@ -1,4 +1,4 @@
-import type { SessionRow, EnrolledRow } from "../../dto/reports/ReportInternalDto";
+import type { SessionRow, EnrolledRow } from "@Domain/dto/reports/ReportInternalDto";
 
 export interface IReportQueryRepository {
   getSessionRows(subjectId: number): Promise<SessionRow[]>;

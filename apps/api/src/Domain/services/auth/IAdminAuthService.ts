@@ -1,6 +1,6 @@
-import type { Result } from "../../../shared/result";
-import type { TotpSetupResult } from "./twofa/ITwoFactorService";
-import type { AdminProfileDto, AdminTotpConfirmResult } from "./IAuthService";
+import type { Result } from "@shared/result";
+import type { TotpSetupResult } from "@Domain/services/auth/twofa/ITwoFactorService";
+import type { AdminProfileDto, AdminTotpConfirmResult } from "@Domain/services/auth/IAuthService";
 
 export interface IAdminAuthService {
   getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>>;

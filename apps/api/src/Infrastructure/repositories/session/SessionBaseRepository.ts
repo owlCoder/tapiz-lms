@@ -1,12 +1,12 @@
 ﻿import { eq, and, asc, gt, sql } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { sessions, subjects } from "../../db/schema";
-import { Session } from "../../../Domain/models/Session";
-import { Subject } from "../../../Domain/models/Subject";
-import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
-import { SessionType } from "../../../Domain/types";
+import type { Db } from "@Infrastructure/db/index";
+import { sessions, subjects } from "@Infrastructure/db/schema";
+import { Session } from "@Domain/models/Session";
+import { Subject } from "@Domain/models/Subject";
+import { ISessionBaseRepository } from "@Domain/repositories/session/ISessionBaseRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
+import { SessionType } from "@Domain/types";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject): Session {
   const s = Object.assign(new Session(), row);

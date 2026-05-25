@@ -1,15 +1,15 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam, parsePageQuery } from "../middleware/params";
-import type { IAdminService } from "../../Domain/services/admin/IAdminService";
-import type { IInstitutionService } from "../../Domain/services/institution/IInstitutionService";
+import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { sendError } from "@Presentation/middleware/errorHandler";
+import { parseBody } from "@Presentation/middleware/validate";
+import { intParam, parsePageQuery } from "@Presentation/middleware/params";
+import type { IAdminService } from "@Domain/services/admin/IAdminService";
+import type { IInstitutionService } from "@Domain/services/institution/IInstitutionService";
 import {
   createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
   updateInstitutionSchema, updateStudentFacultySchema,
   createUniversitySchema, updateUniversitySchema,
-} from "../schemas/adminSchemas";
+} from "@Presentation/schemas/adminSchemas";
 
 export function createAdminRouter(adminService: IAdminService, institutionService: IInstitutionService): Hono {
   const r = new Hono();

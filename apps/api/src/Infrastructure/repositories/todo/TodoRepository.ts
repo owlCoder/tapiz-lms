@@ -1,11 +1,11 @@
 import { eq, and, asc, sql } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { assistantTodos } from "../../db/schema";
-import { AssistantTodo } from "../../../Domain/models/AssistantTodo";
-import type { ITodoRepository } from "../../../Domain/repositories/todo/ITodoRepository";
-import type { CreateTodoDto, UpdateTodoDto } from "../../../Domain/dto/todos/TodoDto";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { Db } from "@Infrastructure/db/index";
+import { assistantTodos } from "@Infrastructure/db/schema";
+import { AssistantTodo } from "@Domain/models/AssistantTodo";
+import type { ITodoRepository } from "@Domain/repositories/todo/ITodoRepository";
+import type { CreateTodoDto, UpdateTodoDto } from "@Domain/dto/todos/TodoDto";
+import { Ok, Err, type Result } from "@shared/result";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
 
 export class TodoRepository implements ITodoRepository {
   constructor(private readonly db: Db) {}

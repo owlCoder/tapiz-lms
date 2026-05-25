@@ -1,8 +1,8 @@
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
-import type { JwtPayload, UserRole } from "../../Domain/types";
-import { JWT_SECRET } from "../../shared/config";
+import type { JwtPayload, UserRole } from "@Domain/types";
+import { JWT_SECRET } from "@shared/config";
 
 // Extend Hono's context variable map so user is typed throughout the app
 declare module "hono" {

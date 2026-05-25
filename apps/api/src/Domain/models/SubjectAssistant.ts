@@ -1,5 +1,5 @@
-import { Subject } from "./Subject";
-import { Assistant } from "./Assistant";
+import { Subject } from "@Domain/models/Subject";
+import { Assistant } from "@Domain/models/Assistant";
 
 export class SubjectAssistant {
   id!: number;

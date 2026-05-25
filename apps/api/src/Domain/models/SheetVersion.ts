@@ -1,5 +1,5 @@
-import { ScoreSheet } from "./ScoreSheet";
-import { Assistant } from "./Assistant";
+import { ScoreSheet } from "@Domain/models/ScoreSheet";
+import { Assistant } from "@Domain/models/Assistant";
 
 export class SheetVersion {
   id!: number;

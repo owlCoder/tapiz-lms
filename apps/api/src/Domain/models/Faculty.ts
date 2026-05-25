@@ -1,4 +1,4 @@
-import type { PlanType } from "../types";
+import type { PlanType } from "@Domain/types";
 
 export interface Faculty {
   id: number;

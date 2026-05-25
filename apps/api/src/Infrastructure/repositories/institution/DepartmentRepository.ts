@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "../../db/index";
-import { departments } from "../../db/schema";
-import type { Department } from "../../../Domain/models/Department";
-import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { departments } from "@Infrastructure/db/schema";
+import type { Department } from "@Domain/models/Department";
+import type { IDepartmentRepository } from "@Domain/repositories/institution/IDepartmentRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 function rowToDepartment(row: typeof departments.$inferSelect): Department {
   return {

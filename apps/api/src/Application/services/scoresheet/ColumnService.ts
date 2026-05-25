@@ -1,10 +1,10 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { Err, Result } from "../../../shared/result";
-import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
-import { ColumnType, ScoreColumn } from "../../../Domain/models/ScoreColumn";
-import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
-import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
+﻿import { StatusByCode, ErrorCode } from "@shared/errorCode";
+import { Err, Result } from "@shared/result";
+import { IAccessHelper } from "@Domain/services/scoresheet/access_helper/IAccessHelper";
+import { ColumnType, ScoreColumn } from "@Domain/models/ScoreColumn";
+import { IScoreColumnRepository } from "@Domain/repositories/scoresheet/IScoreColumnRepository";
+import { IScoreSheetBaseRepository } from "@Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+import { IColumnService } from "@Domain/services/scoresheet/IColumnService";
 
 export class ColumnService implements IColumnService {
   constructor(

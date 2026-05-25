@@ -1,7 +1,7 @@
-﻿import type { Result } from "../../../shared/result";
-import type { PracticalActivity } from "../../models/PracticalActivity";
-import type { ActivityAttachment } from "../../models/ActivityAttachment";
-import type { SubmissionFile } from "../../models/SubmissionFile";
+﻿import type { Result } from "@shared/result";
+import type { PracticalActivity } from "@Domain/models/PracticalActivity";
+import type { ActivityAttachment } from "@Domain/models/ActivityAttachment";
+import type { SubmissionFile } from "@Domain/models/SubmissionFile";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,
@@ -10,7 +10,7 @@ import type {
   CreatePracticalActivityDto,
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
-} from "../../dto/knowledge/PracticalActivityDto";
+} from "@Domain/dto/knowledge/PracticalActivityDto";
 
 export interface IPracticalActivityService {
   getActivities(subjectId: number, visibleOnly: boolean): Promise<Result<PracticalActivitySummaryDto[]>>;

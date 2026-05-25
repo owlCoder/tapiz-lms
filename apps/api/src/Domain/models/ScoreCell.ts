@@ -1,5 +1,5 @@
-import { ScoreRow } from "./ScoreRow";
-import { ScoreColumn } from "./ScoreColumn";
+import { ScoreRow } from "@Domain/models/ScoreRow";
+import { ScoreColumn } from "@Domain/models/ScoreColumn";
 
 export class ScoreCell {
   id!: number;

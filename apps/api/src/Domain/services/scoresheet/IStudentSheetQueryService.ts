@@ -1,6 +1,6 @@
-﻿import { Result } from "../../../shared/result";
-import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
-import { StudentSheetView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+﻿import { Result } from "@shared/result";
+import { SubjectWithSheets } from "@Domain/dto/scoresheet/SubjectWithSheets";
+import { StudentSheetView } from "@Domain/dto/scoresheet/ScoreSheetViewDto";
 
 export interface IStudentSheetQueryService {
   listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>>;

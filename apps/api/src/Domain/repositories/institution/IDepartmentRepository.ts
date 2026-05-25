@@ -1,5 +1,5 @@
-import type { Result } from "../../../shared/result";
-import type { Department } from "../../models/Department";
+import type { Result } from "@shared/result";
+import type { Department } from "@Domain/models/Department";
 
 export interface IDepartmentRepository {
   findByFaculty(facultyId: number): Promise<Result<Department[]>>;

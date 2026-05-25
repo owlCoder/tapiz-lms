@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "../db/index";
-import { superAdmins } from "../db/schema";
-import type { SuperAdmin } from "../../Domain/models/SuperAdmin";
-import type { ISuperAdminRepository } from "../../Domain/repositories/admin/ISuperAdminRepository";
-import { ErrorCode, StatusByCode } from "../../shared/errorCode";
-import { Result, Ok, Err } from "../../shared/result";
+import type { Db } from "@Infrastructure/db/index";
+import { superAdmins } from "@Infrastructure/db/schema";
+import type { SuperAdmin } from "@Domain/models/SuperAdmin";
+import type { ISuperAdminRepository } from "@Domain/repositories/admin/ISuperAdminRepository";
+import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import { Result, Ok, Err } from "@shared/result";
 
 function rowToSuperAdmin(row: typeof superAdmins.$inferSelect): SuperAdmin {
   return {

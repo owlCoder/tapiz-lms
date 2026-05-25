@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../../shared/result";
-import { SheetVersion } from "../../../models/SheetVersion";
+﻿import { Result } from "@shared/result";
+import { SheetVersion } from "@Domain/models/SheetVersion";
 
 export interface ISheetVersionBaseRepository {
   save(data: {sheetId: number; assistantId: number; label: string; snapshot: object; }): Promise<Result<SheetVersion>>;
