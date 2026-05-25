@@ -85,7 +85,7 @@ export interface AppServices {
 }
 
 export function buildServices(r: AppRepositories): AppServices {
-  const logger = new ConsoleLoggerService("Evident");
+  const logger = new ConsoleLoggerService();
   setAppLogger(logger);
   setValkeyLogger(logger);
 

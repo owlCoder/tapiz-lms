@@ -1,59 +1,55 @@
-# Evident REST API
+# Tapiz (REST API)
 
-Backend API for attendance, score sheets, forms, materials, notifications and institution management.
+Backend servis za Tapiz platformu. Pokriva autentikaciju, prisustva, predmete, sesije, score sheets, forme, materijale, notifikacije i administraciju.
 
-## Stack
-- Node.js + TypeScript
-- Hono
-- Drizzle ORM + PostgreSQL
-- Valkey/Redis (cache + rate limit)
+## Prerequisites
+- Node.js 20+
+- PostgreSQL
+- Valkey/Redis
 
-## Run
+## Quick start
 ```bash
 npm install
 cp .env.example .env
 npm run dev
 ```
 
-## Quality checks
+API je podrazumevano dostupan na `http://localhost:3001`.
+
+## Scripts
 ```bash
-npm run typecheck
-npm run build
+npm run dev        # local development
+npm run typecheck  # TypeScript check (no emit)
+npm run build      # compile + alias rewrite
+npm start          # run compiled app
 ```
 
-## Architecture
-- `src/Presentation`: HTTP routes, middleware, request validation.
-- `src/Application`: use-case services (business logic orchestration).
-- `src/Domain`: entities, DTOs, ports, repository/service interfaces.
-- `src/Infrastructure`: DB repos, DI, cache, logging, external integrations.
-- `src/shared`: cross-cutting utilities (result, error codes, config).
+## Environment
+Popuni `.env` na osnovu `.env.example`.
+Minimalno obavezno:
+- `JWT_SECRET`
+- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+- `VALKEY_URL`
 
-Dependency direction: `Presentation -> Application -> Domain <- Infrastructure`.
-
-## Import aliases
-Configured in `tsconfig.json`:
-- `@Domain/* -> src/Domain/*`
-- `@Application/* -> src/Application/*`
-- `@Infrastructure/* -> src/Infrastructure/*`
-- `@Presentation/* -> src/Presentation/*`
-- `@shared/* -> src/shared/*`
-
-Build uses `tsc-alias` to rewrite aliases in `dist`.
+Opcionalno:
+- `API_VERSION` (ako nije setovan, koristi se package version)
+- `CACHE_PREFIX` (default je `tapiz:<NODE_ENV>`)
 
 ## API docs
-- `GET /api/docs`
-- `GET /`
-- `GET /api/swagger` (interactive Swagger UI)
-- `GET /api/openapi.json` (OpenAPI spec)
+- `GET /api/docs` (pregled ruta + status + verzija)
+- `GET /api/swagger` (Swagger UI)
+- `GET /api/openapi.json` (OpenAPI dokument)
 
-Docs are now auto-generated from registered Hono routes (`app.routes`).
-Route index is automatic, and OpenAPI request schemas are inferred from route handlers that use `parseBody(..., zodSchema)`.
+OpenAPI se generiše automatski iz registrovanih ruta, a request body šeme se izvlace iz `parseBody(..., zodSchema)` gde je dostupno.
 
-## Logging
-- Do not use `console.log` in app code.
-- Repository DB errors are logged centrally via DB proxy wrapper in DI (`withRepositoryDbLogger`).
+## Arhitektura
+- `src/Presentation`: route handlers, middleware, input validacija
+- `src/Application`: use-case logika
+- `src/Domain`: modeli, interfejsi, DTO
+- `src/Infrastructure`: repo implementacije, DI, cache, logging, integracije
+- `src/shared`: zajednicke pomocne komponente
 
-## Notes
-- Keep repository logic focused on persistence + mapping.
-- Keep services focused on use-case orchestration.
-- Keep route handlers thin (validation + service call + response mapping).
+## Konvencije
+- Interni importi idu preko aliasa (`@Domain`, `@Application`, `@Infrastructure`, `@Presentation`, `@shared`, `@/*`).
+- `console.*` se ne koristi direktno u kodu.
+- Repo sloj centralno loguje DB greške.

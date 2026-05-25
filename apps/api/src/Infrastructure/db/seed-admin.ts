@@ -7,7 +7,7 @@ import { ConsoleLoggerService } from "@Infrastructure/logging/ConsoleLoggerServi
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle(pool);
-const logger = new ConsoleLoggerService("SeedAdmin");
+const logger = new ConsoleLoggerService();
 
 async function main() {
   const email = process.env.SUPER_ADMIN_EMAIL;

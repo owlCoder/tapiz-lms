@@ -15,7 +15,7 @@ export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 12, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
-export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `evident:${process.env.NODE_ENV ?? "dev"}`;
+export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
 export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
 

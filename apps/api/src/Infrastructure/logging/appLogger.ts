@@ -1,7 +1,7 @@
 import type { ILogger } from "@Domain/ports/ILogger";
 import { ConsoleLoggerService } from "@Infrastructure/logging/ConsoleLoggerService";
 
-let appLogger: ILogger = new ConsoleLoggerService("App");
+let appLogger: ILogger = new ConsoleLoggerService();
 
 export function setAppLogger(logger: ILogger): void {
   appLogger = logger;

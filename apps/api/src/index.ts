@@ -12,8 +12,8 @@ const logger = getAppLogger();
 
 // pg Pool establishes connections lazily — just start the server directly
 serve({ fetch: app.fetch, port: PORT }, () => {
-  logger.info(`[Server] Running at http://localhost:${PORT}/api`);
-  logger.info(`[APIDOC] Running at http://localhost:${PORT}/api/docs`);
+  logger.info(`Running at http://localhost:${PORT}/api`);
+  logger.info(`Running at http://localhost:${PORT}/api/docs`);
 });
 
 async function shutdown() {

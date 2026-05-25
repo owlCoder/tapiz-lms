@@ -230,7 +230,7 @@ export async function flushAll(): Promise<void> {
     else errors++;
   }
   if (totalFlushed > 0 || errors > 0) {
-    logger().info(`[AttendanceBuffer] flush: flushed=${totalFlushed} errors=${errors}`);
+    logger().info(`AttendanceBuffer flush: flushed=${totalFlushed} errors=${errors}`);
   }
 }
 
@@ -242,15 +242,15 @@ export function startAttendanceFlushWorker(): void {
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushAll(); } catch (err) { logger().error("[AttendanceBuffer] error", err); }
+    try { await flushAll(); } catch (err) { logger().error("AttendanceBuffer error", err); }
     finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
-  logger().info(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
+  logger().info(`AttendanceBuffer worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
 }
 
 export async function stopAttendanceFlushWorker(): Promise<void> {
   if (flushTimer) { clearInterval(flushTimer); flushTimer = null; }
-  try { await flushAll(); logger().info("[AttendanceBuffer] final flush done"); }
-  catch (err) { logger().error("[AttendanceBuffer] final flush error", err); }
+  try { await flushAll(); logger().info("AttendanceBuffer final flush done"); }
+  catch (err) { logger().error("AttendanceBuffer final flush error", err); }
 }
