@@ -1,6 +1,6 @@
 import { useAtom } from "jotai";
 import { useEffect } from "react";
-import { commandPaletteOpenAtom } from "../../../store/commandPaletteAtom";
+import { commandPaletteOpenAtom } from "../../../store/command-palette";
 
 export function useCommandPalette() {
   const [open, setOpen] = useAtom(commandPaletteOpenAtom);

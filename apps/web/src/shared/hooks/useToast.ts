@@ -1,6 +1,6 @@
 import { useSetAtom } from "jotai";
 import { useCallback } from "react";
-import { toastAtom } from "../../store/toastAtom";
+import { toastAtom } from "../../store/toast";
 
 export function useToast(durationMs = 5000) {
   const setToast = useSetAtom(toastAtom);

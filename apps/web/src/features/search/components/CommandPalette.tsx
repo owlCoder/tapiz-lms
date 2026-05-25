@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAtom, useSetAtom } from "jotai";
-import { commandPaletteOpenAtom, recentSearchesAtom, addRecentSearchAtom, clearRecentSearchesAtom } from "../../../store/commandPaletteAtom";
+import {
+  commandPaletteOpenAtom,
+  recentSearchesAtom,
+  addRecentSearchAtom,
+  clearRecentSearchesAtom,
+} from "../../../store/command-palette";
 import { useSearch, type SearchResult } from "../hooks/useSearch";
 import { useSearchExtras } from "../hooks/useSearchExtras";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -55,7 +60,7 @@ export function CommandPalette({ navItems }: Props) {
 
   const showRecent = !query && recentSearches.length > 0;
 
-const displayItems: SearchResult[] = useMemo(() => {
+  const displayItems: SearchResult[] = useMemo(() => {
     if (query) return results;
     if (showRecent) return recentSearches.map((label) => allFlat.find((r) => r.label === label) ?? { label, to: "" });
     return allFlat.slice(0, 5);
@@ -171,7 +176,7 @@ const displayItems: SearchResult[] = useMemo(() => {
 
         {/* Footer */}
         <div className="flex items-center gap-4 px-4 py-2 border-t border-border bg-ink-300">
-          {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
+          {[["UP/DN", t("commandPalette.navigate")], ["ENTER", t("commandPalette.select")]].map(([key, label]) => (
             <span key={key} className="flex items-center gap-1.5">
               <kbd className="font-mono text-[9px] text-txt-4 bg-ink-400 border border-border-hi px-1.5 py-0.5 tracking-wide">
                 {key}

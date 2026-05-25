@@ -1,5 +1,5 @@
 import { useAtom } from "jotai";
-import { toastAtom } from "../../../../store/toastAtom";
+import { toastAtom } from "../../../../store/toast";
 import { Toast } from "./Toast";
 
 export function ToastProvider() {
