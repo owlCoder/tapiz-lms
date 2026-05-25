@@ -7,66 +7,7 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
 import { UptimeGraph } from "../../features/dashboard/components/uptime/UptimeGraph";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-
-/* ─── Types ──────────────────────────────────────────────── */
-type ServiceStatus    = "operational" | "degraded" | "outage";
-type IncidentStatus   = "investigating" | "identified" | "monitoring" | "resolved";
-type IncidentSeverity = "minor" | "major" | "critical";
-
-interface Service { name: string; status: ServiceStatus; latency: number | null; }
-interface IncidentUpdate { time: string; message: string; }
-interface Incident {
-  id: string; date: string; resolvedAt: string | null;
-  title: string; severity: IncidentSeverity; status: IncidentStatus;
-  updates: IncidentUpdate[];
-}
-interface StatusData {
-  updated_at: string; has_active_incident: boolean;
-  services: Service[]; incidents: Incident[];
-}
-
-/* ─── Config maps ────────────────────────────────────────── */
-const SVC_COLOR: Record<ServiceStatus, { color: string; bg: string; dot: string }> = {
-  operational: { color: "#1D9E75", bg: "rgba(29,158,117,0.12)",  dot: "#1D9E75" },
-  degraded:    { color: "#BA7517", bg: "rgba(186,117,23,0.12)",  dot: "#BA7517" },
-  outage:      { color: "#D4537E", bg: "rgba(212,83,126,0.12)",  dot: "#D4537E" },
-};
-const INC_COLOR: Record<IncidentStatus, { color: string; bg: string }> = {
-  investigating: { color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
-  identified:    { color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
-  monitoring:    { color: "#378ADD", bg: "rgba(55,138,221,0.12)" },
-  resolved:      { color: "#1D9E75", bg: "rgba(29,158,117,0.10)" },
-};
-const SEV_COLOR: Record<IncidentSeverity, string> = { minor: "#BA7517", major: "#D4537E", critical: "#D4537E" };
-
-/* ─── Components ─────────────────────────────────────────── */
-function StatusBadge({ status, label }: { status: ServiceStatus | IncidentStatus; label: string }) {
-  const cfg = SVC_COLOR[status as ServiceStatus] ?? INC_COLOR[status as IncidentStatus];
-  return (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold font-mono whitespace-nowrap shrink-0"
-      style={{ color: cfg.color, background: cfg.bg, border: `1px solid ${cfg.color}30` }}>
-      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: cfg.color }} />
-      {label}
-    </span>
-  );
-}
-
-function SeverityDot({ severity }: { severity: IncidentSeverity }) {
-  return <span className="w-2 h-2 rounded-full shrink-0 mt-0.75" style={{ background: SEV_COLOR[severity] }} />;
-}
-
-function SkeletonRow({ last }: { last?: boolean }) {
-  return (
-    <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 animate-pulse"
-      style={{ background: "var(--color-ink-200)", borderBottom: last ? "none" : "1px solid var(--color-border)" }}>
-      <div className="h-3 w-32 sm:w-48 rounded" style={{ background: "var(--color-ink-400)" }} />
-      <div className="flex items-center gap-3">
-        <div className="h-3 w-10 rounded hidden sm:block" style={{ background: "var(--color-ink-400)" }} />
-        <div className="h-5 w-24 rounded" style={{ background: "var(--color-ink-400)" }} />
-      </div>
-    </div>
-  );
-}
+import { SVC_COLOR, SeverityDot, SkeletonRow, StatusBadge, type StatusData } from "../../features/status";
 
 /* ─── Page ───────────────────────────────────────────────── */
 export default function StatusPage() {
@@ -106,7 +47,7 @@ export default function StatusPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--color-ink-100)" }}>
+    <div className="min-h-screen bg-ink-100">
 
       {/* Nav */}
       <header className="border-b sticky top-0 z-10"
@@ -114,8 +55,8 @@ export default function StatusPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
             <LogoMark size={24} className="bg-primary-900 text-white light-logo shrink-0" />
-            <span className="font-display font-bold text-sm truncate" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
-            <span className="text-[10px] font-mono shrink-0 ml-0.5" style={{ color: "var(--color-txt-4)" }}>{t("status.path")}</span>
+            <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
+            <span className="text-[10px] font-mono shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
           </Link>
           <Link to="/" className="text-sm transition-colors hover:text-primary-300 shrink-0 ml-4" style={{ color: "var(--color-txt-3)" }}>← {t("changelog.back")}</Link>
         </div>
@@ -141,7 +82,7 @@ export default function StatusPage() {
               </div>
             ) : undefined}
           />
-          <p className="font-mono text-[11px] mt-1.5" style={{ color: "var(--color-txt-4)" }}>
+          <p className="font-mono text-[11px] mt-1.5 text-txt-4">
             {new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
           </p>
         </div>
@@ -157,8 +98,8 @@ export default function StatusPage() {
               <span className="font-mono text-[11px] font-bold tracking-widest" style={{ color: overallColor }}>
                 {allOk ? "OPERATIONAL" : anyOutage ? "OUTAGE" : "DEGRADED"}
               </span>
-              <span className="font-mono text-[11px]" style={{ color: "var(--color-txt-4)" }}>·</span>
-              <span className="font-mono text-[11px]" style={{ color: "var(--color-txt-4)" }}>
+              <span className="font-mono text-[11px] text-txt-4">·</span>
+              <span className="font-mono text-[11px] text-txt-4">
                 {data ? t("status.updated", { time: formatUpdatedAt(data.updated_at) }) : "—"}
               </span>
             </div>
@@ -171,13 +112,13 @@ export default function StatusPage() {
 
         {/* ── Services ── */}
         <div className="mb-10 sm:mb-12">
-          <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>{t("status.sections.services")}</h2>
-          <div className="flex flex-col overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3 text-txt-1">{t("status.sections.services")}</h2>
+            <div className="flex flex-col overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
             {loading
               ? Array.from({ length: 6 }).map((_, i, a) => <SkeletonRow key={i} last={i === a.length - 1} />)
               : error
               ? (
-                <div className="px-5 py-10 text-center font-mono text-sm" style={{ color: "var(--color-txt-4)", background: "var(--color-ink-200)" }}>
+                <div className="px-5 py-10 text-center font-mono text-sm text-txt-4 bg-ink-200">
                   {t("status.empty.noServices")}
                 </div>
               )
@@ -188,10 +129,10 @@ export default function StatusPage() {
                       style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--color-border)" : "none", background: "var(--color-ink-200)" }}>
                       <div className="flex items-center gap-2.5 flex-1 min-w-0">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: cfg.dot }} />
-                        <span className="font-mono text-xs sm:text-sm truncate" style={{ color: "var(--color-txt-2)" }}>{svc.name}</span>
+                        <span className="font-mono text-xs sm:text-sm truncate text-txt-2">{svc.name}</span>
                       </div>
                       <div className="flex items-center gap-3 sm:gap-4 shrink-0 ml-3">
-                        <span className="font-mono text-[10px] sm:text-[11px] tabular-nums w-14 text-right" style={{ color: "var(--color-txt-4)" }}>
+                        <span className="font-mono text-[10px] sm:text-[11px] tabular-nums w-14 text-right text-txt-4">
                           {svc.latency !== null ? `${svc.latency}ms` : "—"}
                         </span>
                         <StatusBadge status={svc.status} label={t(`status.serviceStatus.${svc.status === "outage" ? "down" : svc.status}`)} />
@@ -206,7 +147,7 @@ export default function StatusPage() {
         {/* ── Uptime graph ── */}
         {!loading && !error && (
           <div className="mb-10 sm:mb-12">
-            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>{t("status.uptimeTitle")}</h2>
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3 text-txt-1">{t("status.uptimeTitle")}</h2>
             <UptimeGraph />
           </div>
         )}
@@ -214,21 +155,21 @@ export default function StatusPage() {
         {/* ── Active incidents ── */}
         {!loading && !error && activeIncidents.length > 0 && (
           <div className="mb-10 sm:mb-12">
-            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>{t("status.sections.activeIncidents")}</h2>
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3 text-txt-1">{t("status.sections.activeIncidents")}</h2>
             <div className="flex flex-col gap-3">
               {activeIncidents.map(inc => (
                 <div key={inc.id} className="p-4 sm:p-5"
                   style={{ background: "rgba(186,117,23,0.06)", border: "1px solid rgba(186,117,23,0.25)" }}>
                   <div className="flex items-start gap-2 mb-3 flex-wrap">
                     <SeverityDot severity={inc.severity} />
-                    <span className="font-bold text-sm flex-1 min-w-0" style={{ color: "var(--color-txt-1)" }}>{inc.title}</span>
+                    <span className="font-bold text-sm flex-1 min-w-0 text-txt-1">{inc.title}</span>
                     <StatusBadge status={inc.status} label={t(`status.incidentStatus.${inc.status}`)} />
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {inc.updates.map((u, i) => (
                       <div key={i} className="grid gap-x-3 text-[11px] font-mono" style={{ gridTemplateColumns: "5rem 1fr" }}>
-                        <span className="tabular-nums" style={{ color: "var(--color-txt-4)" }}>{u.time}</span>
-                        <span style={{ color: "var(--color-txt-3)" }}>{u.message}</span>
+                        <span className="tabular-nums text-txt-4">{u.time}</span>
+                        <span className="text-txt-3">{u.message}</span>
                       </div>
                     ))}
                   </div>
@@ -241,7 +182,7 @@ export default function StatusPage() {
         {/* ── Past incidents ── */}
         {!loading && !error && (
           <div>
-            <h2 className="font-display font-bold text-base sm:text-lg mb-3" style={{ color: "var(--color-txt-1)" }}>{t("status.sections.history")}</h2>
+            <h2 className="font-display font-bold text-base sm:text-lg mb-3 text-txt-1">{t("status.sections.history")}</h2>
             {pastIncidents.length === 0 ? (
               <div className="px-5 py-10 text-center font-mono text-sm"
                 style={{ color: "var(--color-txt-4)", background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
