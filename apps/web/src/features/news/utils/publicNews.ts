@@ -1,4 +1,4 @@
-import type { NewsPostType } from "../models/NewsPost";
+import type { NewsPostType } from "../models";
 
 const FIRST_IMAGE_REGEX = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/i;
 

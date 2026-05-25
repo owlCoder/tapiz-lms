@@ -1,6 +1,5 @@
-import type { NewsPost } from "../../models/NewsPost";
-import { renderMarkdownToHtml } from "../../utils/markdown";
-import { NEWS_TAG_CLASS } from "../../utils/publicNews";
+import type { NewsPost } from "../../models";
+import { NEWS_TAG_CLASS, renderMarkdownToHtml } from "../../utils";
 
 interface NewsDetailProps {
   post: NewsPost;

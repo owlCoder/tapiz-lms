@@ -1,5 +1,5 @@
 import apiClient from "../../../services/apiClient";
-import type { NewsPost, NewsPostType } from "../models/NewsPost";
+import type { NewsPost, NewsPostType } from "../models";
 
 type NewsPayload = {
   title: string;
@@ -54,4 +54,3 @@ export const newsService = {
     await apiClient.delete(`/news/${id}`);
   },
 };
-

@@ -1,5 +1,6 @@
 export { Navbar } from "./navbar/Navbar";
 export { Hero } from "./hero/Hero";
+export { LandingSectionsStack } from "./LandingSectionsStack";
 export { Features } from "./sections/Features";
 export { FAQ } from "./sections/FAQ";
 export { PricingSection } from "./sections/PricingSection";

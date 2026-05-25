@@ -1,6 +1,6 @@
 ﻿import { Button } from "../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../shared/components/icons";
-import type { NewsPost } from "../../models/NewsPost";
+import type { NewsPost } from "../../models";
 
 interface NewsPostCardProps {
   post: NewsPost;

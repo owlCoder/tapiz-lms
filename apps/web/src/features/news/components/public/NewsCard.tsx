@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
-import type { NewsPost } from "../../models/NewsPost";
-import { NEWS_TAG_CLASS, getFallbackImageClass, previewSummary } from "../../utils/publicNews";
+import type { NewsPost } from "../../models";
+import { NEWS_TAG_CLASS, getFallbackImageClass, previewSummary } from "../../utils";
 
 interface NewsCardProps {
   post: NewsPost & { previewImage: string };
