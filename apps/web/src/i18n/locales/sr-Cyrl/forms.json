@@ -28,8 +28,8 @@
     "openAtHint": "Форма неће бити доступна пре овог тренутка.",
     "closeAtLabel": "Датум затварања",
     "closeAtHint": "Форма неће прихватати одговоре после овог тренутка.",
-    "addQuestion": "Додавање питања",
-    "save": "Чување форме",
+    "addQuestion": "Додај питање",
+    "save": "Сачувај форму",
     "saving": "Чување...",
     "cancel": "Одустани",
     "errorTitle": "Наслов је обавезан",
@@ -53,16 +53,16 @@
     "tooltipDelete": "Трајно обриши форму и све њене одговоре",
     "btnLink": "Линк",
     "btnResponses": "Одговори",
-    "btnEdit": "Измена",
-    "btnActivate": "Активација",
-    "btnDeactivate": "Деактивација",
-    "btnDelete": "Брисање"
+    "btnEdit": "Измени",
+    "btnActivate": "Активирај",
+    "btnDeactivate": "Деактивирај",
+    "btnDelete": "Обриши"
   },
   "deleteDialog": {
     "title": "Брисање форме",
     "description": "Да ли сте сигурни да желите да обришете форму?",
     "irreversible": "Ова акција је неповратна.",
-    "confirm": "Брисање",
+    "confirm": "Обриши",
     "cancel": "Одустани"
   },
   "stats": {
@@ -81,7 +81,7 @@
     "date": "Датум",
     "moreFields": "поља",
     "details": "Детаљи",
-    "empty": "Нема пријављених одговора"
+    "empty": "Нема пристиглих одговора"
   },
   "modal": {
     "responseTitle": "Одговор #{{index}}",
@@ -96,10 +96,10 @@
     "toastDeleted": "Одговор обрисан",
     "toastDeleteError": "Грешка при брисању одговора",
     "toastLinkCopied": "Линк копиран у привремену меморију",
-    "toastExcelOk": "Excel фајл са одговорима креиран",
-    "toastExcelError": "Грешка при извозу у Excel",
-    "toastPdfOk": "PDF са подацима креиран",
-    "toastPdfError": "Грешка при извозу у PDF"
+    "toastExcelOk": "Ексел фајл са одговорима креиран",
+    "toastExcelError": "Грешка при извозу у Ексел",
+    "toastPdfOk": "ПДФ са подацима креиран",
+    "toastPdfError": "Грешка при извозу у ПДФ"
   },
   "public": {
     "requiredField": "Ово поље је обавезно",
@@ -111,13 +111,13 @@
   },
   "empty": "Нема форми",
   "emptyHint": "Креирајте прву форму да бисте почели да прикупљате одговоре.",
-  "createForm": "Креирање форме",
+  "createForm": "Креирај форму",
   "noResponses": "Нема одговора",
   "noResponsesHint": "Поделите јавни линк да бисте прикупили одговоре.",
-  "copyPublicLink": "Копирање јавног линка",
-  "copyLink": "Копирање линка",
-  "exportExcel": "Извоз у Excel",
-  "exportPdf": "Извоз у PDF",
+  "copyPublicLink": "Копирај јавни линк",
+  "copyLink": "Копирај линк",
+  "exportExcel": "Извоз у Ексел",
+  "exportPdf": "Извоз у ПДФ",
   "back": "Назад",
   "questionTypes": {
     "short": "Кратак текст",

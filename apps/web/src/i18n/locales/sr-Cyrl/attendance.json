@@ -45,7 +45,7 @@
     "allSessions": "Сви термини",
     "sessionNumber": "Термин #{{number}}",
     "searchPlaceholder": "Претражите студенте...",
-    "clearFilters": "Поништавање филтера"
+    "clearFilters": "Поништи филтере"
   },
   "attendanceTable": {
     "colStudent": "Студент",
@@ -100,15 +100,15 @@
   },
   "qrCard": {
     "title": "Ротирајући QR",
-    "revokeBtn": "Поништавање QR кода",
-    "rotateBtn": "Ротирање QR кода",
+    "revokeBtn": "Поништи QR код",
+    "rotateBtn": "Освежи QR код",
     "rotateTitle": "Ручно освежи QR код",
-    "sessionExpired": "СЕСИЈА ЈЕ ИСТЕКЛА",
+    "sessionExpired": "ТЕРМИН ЈЕ ИСТЕКАО",
     "sessionNumber": "Термин #{{number}}",
-    "sessionFallback": "Сесија",
+    "sessionFallback": "Термин",
     "refreshesIn": "освежава се за",
     "tokenTagline": "Јединствен · Временски ограничен · Везан за термин и студента",
-    "rotateError": "Грешка при ротацији QR кода – покушајте ручно.",
+    "rotateError": "Грешка при освежавању QR кода – покушајте ручно.",
     "revokeError": "Грешка при поништавању QR кода."
   },
   "shared": {
@@ -126,13 +126,13 @@
       "subtitle": "{{filtered}} / {{total}} термина",
       "subtitleAll": "{{total}} термина",
       "info": "Списак свих термина за изабрани предмет са прегледом присутних студената, ручним уносом, брисањем и PDF извозом.",
-      "searchPlaceholder": "Претражите термин...",
+      "searchPlaceholder": "Претражите термине...",
       "emptySearch": "Нема термина за \"{{search}}\".",
       "emptyType": "Нема термина типа \"{{type}}\".",
       "empty": "Нема креираних термина за овај предмет.",
       "selectSubject": "Одаберите предмет",
       "exportPdf": "Извоз у PDF",
-      "refresh": "Освежавање листе",
+      "refresh": "Освежи листу",
       "deleteConfirmLabel": "Брисање"
     },
     "toasts": {
@@ -142,7 +142,7 @@
     },
     "confirm": {
       "deleteTitle": "Брисање термина",
-      "deleteDesc": "Ова акција ће трајно обрисати термин и сва евидентирана присустава за њега. Радња се не може поништити."
+      "deleteDesc": "Ова акција ће трајно обрисати термин и сва евидентирана присуства за њега. Радња се не може поништити."
     }
   },
   "qr": {
@@ -155,12 +155,12 @@
       "numberLabel": "Број термина",
       "numberPlaceholder": "нпр. 1, 2, 3...",
       "creating": "Креирање...",
-      "createBtn": "Креирање QR кода",
+      "createBtn": "Креирај QR код",
       "errInvalidNumber": "Унесите валидан број термина",
       "errGenerate": "Грешка при креирању QR кода",
       "activeQRs": "Активни QR кодови ({{count}})",
       "noActiveQRs": "Нема активних QR кодова",
-      "noActiveQRsHint": "Потребно је креирати нови код"
+      "noActiveQRsHint": "Креирајте нови код"
     }
   }
 }
