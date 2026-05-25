@@ -41,11 +41,26 @@
     "errorDefault": "Erreur lors de la création de la matière."
   },
   "steps": {
-    "welcome": { "title": "Introduction à Tapiz", "subtitle": "Un aperçu rapide de la plateforme et des étapes de base pour démarrer." },
-    "subject": { "title": "Matière", "subtitle": "La matière est la base de tout. Les étudiants s'inscrivent à une matière et les séances sont créées dans ce cadre." },
-    "students": { "title": "Étudiants", "subtitle": "Gestion des étudiants et des inscriptions aux matières." },
-    "session": { "title": "Séances", "subtitle": "Créez une séance pour que les étudiants puissent enregistrer leur présence." },
-    "qr": { "title": "Code QR", "subtitle": "Un code QR est automatiquement généré pour chaque séance, permettant un scan rapide des présences." }
+    "welcome": {
+      "title": "Introduction à Tapiz",
+      "subtitle": "Un aperçu rapide de la plateforme et des étapes de base pour démarrer."
+    },
+    "subject": {
+      "title": "Matière",
+      "subtitle": "La matière est la base de tout. Les étudiants s'inscrivent à une matière et les séances sont créées dans ce cadre."
+    },
+    "students": {
+      "title": "Étudiants",
+      "subtitle": "Gestion des étudiants et des inscriptions aux matières."
+    },
+    "session": {
+      "title": "Séances",
+      "subtitle": "Créez une séance pour que les étudiants puissent enregistrer leur présence."
+    },
+    "qr": {
+      "title": "Code QR",
+      "subtitle": "Un code QR est automatiquement généré pour chaque séance, permettant un scan rapide des présences."
+    }
   },
   "students": {
     "step1": "L'étudiant s'inscrit sur la page <1>/register</1> en utilisant son numéro d'étudiant, sa filière et son année d'inscription.",
@@ -75,11 +90,26 @@
     "noteText": "La suppression d'une université ou d'une faculté peut affecter les données des enseignants et des étudiants liés à ces institutions. Vérifiez toujours avant de supprimer.",
     "close": "Fermer",
     "sections": {
-      "universities": { "title": "Universités", "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Institution) et gérez les licences." },
-      "faculties": { "title": "Facultés", "desc": "Pour chaque université, vous pouvez créer des facultés et leur attribuer un plan et une licence." },
-      "assistants": { "title": "Enseignants", "desc": "Consultez tous les enseignants inscrits, modifiez leur plan et leur affiliation institutionnelle." },
-      "students": { "title": "Étudiants", "desc": "Activez ou désactivez les étudiants et modifiez leur faculté." },
-      "managers": { "title": "Responsables", "desc": "Créez des comptes de responsables de faculté et affectez-les aux facultés." }
+      "universities": {
+        "title": "Universités",
+        "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Institution) et gérez les licences."
+      },
+      "faculties": {
+        "title": "Facultés",
+        "desc": "Pour chaque université, vous pouvez créer des facultés et leur attribuer un plan et une licence."
+      },
+      "assistants": {
+        "title": "Enseignants",
+        "desc": "Consultez tous les enseignants inscrits, modifiez leur plan et leur affiliation institutionnelle."
+      },
+      "students": {
+        "title": "Étudiants",
+        "desc": "Activez ou désactivez les étudiants et modifiez leur faculté."
+      },
+      "managers": {
+        "title": "Responsables",
+        "desc": "Créez des comptes de responsables de faculté et affectez-les aux facultés."
+      }
     }
   },
   "fmGuide": {
@@ -90,11 +120,26 @@
     "noteText": "Les actions que vous effectuez s'appliquent exclusivement aux enseignants et aux étudiants de votre faculté. Pour les modifications au niveau institutionnel, contactez le super administrateur.",
     "close": "Fermer",
     "sections": {
-      "assistants": { "title": "Enseignants", "desc": "Gérez le personnel enseignant : ajoutez de nouveaux enseignants, modifiez les données et activez/désactivez les comptes." },
-      "students": { "title": "Étudiants", "desc": "Consultez les étudiants de votre faculté, activez-les et désactivez-les selon les besoins." },
-      "departments": { "title": "Départements et chaires", "desc": "Organisez la structure de la faculté — créez des départements et des chaires auxquels les enseignants sont affectés." },
-      "security": { "title": "Sécurité du compte", "desc": "Votre compte requiert une authentification à deux facteurs (TOTP). Conservez vos codes de récupération en lieu sûr." },
-      "settings": { "title": "Paramètres", "desc": "Modifiez vos données personnelles, votre mot de passe ou consultez les sessions actives dans la section Paramètres." }
+      "assistants": {
+        "title": "Enseignants",
+        "desc": "Gérez le personnel enseignant : ajoutez de nouveaux enseignants, modifiez les données et activez/désactivez les comptes."
+      },
+      "students": {
+        "title": "Étudiants",
+        "desc": "Consultez les étudiants de votre faculté, activez-les et désactivez-les selon les besoins."
+      },
+      "departments": {
+        "title": "Départements et chaires",
+        "desc": "Organisez la structure de la faculté — créez des départements et des chaires auxquels les enseignants sont affectés."
+      },
+      "security": {
+        "title": "Sécurité du compte",
+        "desc": "Votre compte requiert une authentification à deux facteurs (TOTP). Conservez vos codes de récupération en lieu sûr."
+      },
+      "settings": {
+        "title": "Paramètres",
+        "desc": "Modifiez vos données personnelles, votre mot de passe ou consultez les sessions actives dans la section Paramètres."
+      }
     }
   }
 }

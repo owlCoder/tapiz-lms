@@ -41,11 +41,26 @@
     "errorDefault": "Greška pri kreiranju predmeta."
   },
   "steps": {
-    "welcome": { "title": "Uvod u Tapiz", "subtitle": "Kratki pregled platforme i osnovnih koraka za početak rada." },
-    "subject": { "title": "Predmet", "subtitle": "Predmet je osnova svega. Studenti se upisuju na predmet, a termini se kreiraju u okviru predmeta." },
-    "students": { "title": "Studenti", "subtitle": "Upravljanje studentima i upisom na predmete." },
-    "session": { "title": "Termini", "subtitle": "Kreirajte termin kako bi studenti mogli evidentirati prisustvo." },
-    "qr": { "title": "QR Kod", "subtitle": "QR kod se automatski generiše za svaki termin i omogućava brzo skeniranje prisustva." }
+    "welcome": {
+      "title": "Uvod u Tapiz",
+      "subtitle": "Kratki pregled platforme i osnovnih koraka za početak rada."
+    },
+    "subject": {
+      "title": "Predmet",
+      "subtitle": "Predmet je osnova svega. Studenti se upisuju na predmet, a termini se kreiraju u okviru predmeta."
+    },
+    "students": {
+      "title": "Studenti",
+      "subtitle": "Upravljanje studentima i upisom na predmete."
+    },
+    "session": {
+      "title": "Termini",
+      "subtitle": "Kreirajte termin kako bi studenti mogli evidentirati prisustvo."
+    },
+    "qr": {
+      "title": "QR Kod",
+      "subtitle": "QR kod se automatski generiše za svaki termin i omogućava brzo skeniranje prisustva."
+    }
   },
   "students": {
     "step1": "Student se registruje na <1>/register</1> stranici koristeći broj indeksa, smer i godinu upisa.",
@@ -75,11 +90,26 @@
     "noteText": "Brisanje univerziteta ili fakulteta može uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.",
     "close": "Zatvori",
     "sections": {
-      "universities": { "title": "Univerziteti", "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Institucija) i upravljajte licencama." },
-      "faculties": { "title": "Fakulteti", "desc": "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu." },
-      "assistants": { "title": "Asistenti", "desc": "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu." },
-      "students": { "title": "Studenti", "desc": "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet." },
-      "managers": { "title": "Menadžeri", "desc": "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima." }
+      "universities": {
+        "title": "Univerziteti",
+        "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Institucija) i upravljajte licencama."
+      },
+      "faculties": {
+        "title": "Fakulteti",
+        "desc": "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu."
+      },
+      "assistants": {
+        "title": "Asistenti",
+        "desc": "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu."
+      },
+      "students": {
+        "title": "Studenti",
+        "desc": "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet."
+      },
+      "managers": {
+        "title": "Menadžeri",
+        "desc": "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima."
+      }
     }
   },
   "fmGuide": {
@@ -90,11 +120,26 @@
     "noteText": "Akcije koje vršite primenjuju se isključivo na asistente i studente vašeg fakulteta. Za promene na nivou institucije obratite se super administratoru.",
     "close": "Zatvori",
     "sections": {
-      "assistants": { "title": "Asistenti", "desc": "Upravljajte nastavnim osobljem: dodajte nove asistente, uređujte podatke i aktivirajte/deaktivirajte naloge." },
-      "students": { "title": "Studenti", "desc": "Pregledajte studente na vašem fakultetu, aktivirajte ih i deaktivirajte po potrebi." },
-      "departments": { "title": "Departmani i katedre", "desc": "Organizujte strukturu fakulteta — kreirajte departmane i katedre kojima se dodeljuju asistenti." },
-      "security": { "title": "Bezbednost naloga", "desc": "Vaš nalog zahteva dvofaktorsku autentifikaciju (TOTP). Čuvajte kôdove za oporavak na sigurnom mestu." },
-      "settings": { "title": "Podešavanja", "desc": "Promenite lične podatke, lozinku ili pregledajte aktivne sesije u sekciji Podešavanja." }
+      "assistants": {
+        "title": "Asistenti",
+        "desc": "Upravljajte nastavnim osobljem: dodajte nove asistente, uređujte podatke i aktivirajte/deaktivirajte naloge."
+      },
+      "students": {
+        "title": "Studenti",
+        "desc": "Pregledajte studente na vašem fakultetu, aktivirajte ih i deaktivirajte po potrebi."
+      },
+      "departments": {
+        "title": "Departmani i katedre",
+        "desc": "Organizujte strukturu fakulteta — kreirajte departmane i katedre kojima se dodeljuju asistenti."
+      },
+      "security": {
+        "title": "Bezbednost naloga",
+        "desc": "Vaš nalog zahteva dvofaktorsku autentifikaciju (TOTP). Čuvajte kôdove za oporavak na sigurnom mestu."
+      },
+      "settings": {
+        "title": "Podešavanja",
+        "desc": "Promenite lične podatke, lozinku ili pregledajte aktivne sesije u sekciji Podešavanja."
+      }
     }
   }
 }

@@ -50,10 +50,26 @@
     "assistants": {
       "headline": "Gérez les cours sans tracas.",
       "description": "Présence QR, feuilles de notes et analytique — tout en un seul endroit. L'installation prend moins d'une minute.",
-      "qr": { "label": "QR PRÉSENCE", "title": "Scan en 2 secondes", "body": "QR dynamique rafraîchi toutes les 30s." },
-      "scores": { "label": "FEUILLES DE NOTES", "title": "Saisie directe, calcul auto", "body": "Somme automatique, seuil et export CSV/PDF." },
-      "analytics": { "label": "ANALYTIQUE", "title": "Tendances en temps réel", "body": "Tableau de bord par matière, groupe et étudiant." },
-      "calendar": { "label": "CALENDRIER", "title": "Vue des séances", "body": "Planifiez les séances — les étudiants savent toujours la prochaine." },
+      "qr": {
+        "label": "QR PRÉSENCE",
+        "title": "Scan en 2 secondes",
+        "body": "QR dynamique rafraîchi toutes les 30s."
+      },
+      "scores": {
+        "label": "FEUILLES DE NOTES",
+        "title": "Saisie directe, calcul auto",
+        "body": "Somme automatique, seuil et export CSV/PDF."
+      },
+      "analytics": {
+        "label": "ANALYTIQUE",
+        "title": "Tendances en temps réel",
+        "body": "Tableau de bord par matière, groupe et étudiant."
+      },
+      "calendar": {
+        "label": "CALENDRIER",
+        "title": "Vue des séances",
+        "body": "Planifiez les séances — les étudiants savent toujours la prochaine."
+      },
       "status": {
         "active": "ACTIF",
         "attendance": "PRÉSENCE · TEMPS RÉEL",
@@ -66,18 +82,50 @@
       "headline": "Suivez votre propre progression.",
       "description": "Tous les relevés et résultats toujours disponibles, toujours précis — depuis n'importe quel appareil sans installation.",
       "progress": "Votre progression · Semestre 2",
-      "qr": { "label": "QR PRÉSENCE", "title": "Présence en 2 secondes", "body": "Ouvrez Tapiz, pointez la caméra — confirmé instantanément." },
-      "results": { "label": "FEUILLES DE NOTES", "title": "Notes et présence en direct", "body": "Voir les résultats dès leur saisie." },
-      "calendar": { "label": "CALENDRIER", "title": "Calendrier des séances", "body": "Toutes les prochaines séances en un seul endroit." },
-      "notif": { "label": "NOTIFICATIONS", "title": "Notifications de séance", "body": "Alertes sur les nouvelles séances et notes." }
+      "qr": {
+        "label": "QR PRÉSENCE",
+        "title": "Présence en 2 secondes",
+        "body": "Ouvrez Tapiz, pointez la caméra — confirmé instantanément."
+      },
+      "results": {
+        "label": "FEUILLES DE NOTES",
+        "title": "Notes et présence en direct",
+        "body": "Voir les résultats dès leur saisie."
+      },
+      "calendar": {
+        "label": "CALENDRIER",
+        "title": "Calendrier des séances",
+        "body": "Toutes les prochaines séances en un seul endroit."
+      },
+      "notif": {
+        "label": "NOTIFICATIONS",
+        "title": "Notifications de séance",
+        "body": "Alertes sur les nouvelles séances et notes."
+      }
     },
     "security": {
       "headline": "La sécurité d'abord.",
       "description": "Tapiz est conçu avec la sécurité au cœur — de l'authentification à la protection des données des étudiants.",
-      "twofa": { "label": "2FA", "title": "Authentification à deux facteurs", "body": "TOTP via Google Authenticator." },
-      "qr": { "label": "ROLLING QR", "title": "QR non falsifiable", "body": "Rafraîchissement 30s, lié à l'étudiant et à la séance." },
-      "audit": { "label": "AUDIT LOG", "title": "Transparence des actions", "body": "Qui, quand et quoi a changé — toujours visible." },
-      "privacy": { "label": "CONFIDENTIALITÉ", "title": "Rôles et permissions", "body": "Séparation stricte — les assistants ne voient que leurs étudiants." },
+      "twofa": {
+        "label": "2FA",
+        "title": "Authentification à deux facteurs",
+        "body": "TOTP via Google Authenticator."
+      },
+      "qr": {
+        "label": "ROLLING QR",
+        "title": "QR non falsifiable",
+        "body": "Rafraîchissement 30s, lié à l'étudiant et à la séance."
+      },
+      "audit": {
+        "label": "AUDIT LOG",
+        "title": "Transparence des actions",
+        "body": "Qui, quand et quoi a changé — toujours visible."
+      },
+      "privacy": {
+        "label": "CONFIDENTIALITÉ",
+        "title": "Rôles et permissions",
+        "body": "Séparation stricte — les assistants ne voient que leurs étudiants."
+      },
       "twoFactor": "Protection à deux facteurs",
       "active": "ACTIF",
       "activeSessions": "SESSIONS ACTIVES",
@@ -135,7 +183,13 @@
       "label": "PRÉSENCE · 30 JOURS",
       "title": "Analytique de présence",
       "description": "Plus visible. Tendances de présence, distributions de notes et progrès de chaque étudiant — instantanément.",
-      "weeks": ["S1", "S2", "S3", "S4", "S5"]
+      "weeks": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
     }
   },
   "pricing": {
@@ -149,7 +203,13 @@
         "price": "Gratuit",
         "badge": "TOUJOURS GRATUIT",
         "description": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
-        "features": ["Jusqu'à 2 matières", "Suivi des présences par QR", "Feuilles de notes", "Export PDF", "Protection 2FA"],
+        "features": [
+          "Jusqu'à 2 matières",
+          "Suivi des présences par QR",
+          "Feuilles de notes",
+          "Export PDF",
+          "Protection 2FA"
+        ],
         "cta": "Commencer"
       },
       "pro": {
@@ -158,14 +218,29 @@
         "period": "pendant la bêta",
         "badge": "LE PLUS POPULAIRE",
         "description": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
-        "features": ["Matières illimitées", "Analyses avancées et tendances", "Gestion des étudiants et des groupes", "Export CSV + PDF", "Quiz et évaluations des connaissances", "Rapports d'absence", "Support prioritaire"],
+        "features": [
+          "Matières illimitées",
+          "Analyses avancées et tendances",
+          "Gestion des étudiants et des groupes",
+          "Export CSV + PDF",
+          "Quiz et évaluations des connaissances",
+          "Rapports d'absence",
+          "Support prioritaire"
+        ],
         "cta": "Créer un compte Pro"
       },
       "institution": {
         "name": "Institution",
         "price": "Tarif personnalisé",
         "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
-        "features": ["Tout du forfait Pro", "Panel admin multi-utilisateurs", "Intégration SSO", "Onboarding personnalisé", "Garantie de disponibilité SLA", "Gestionnaire de compte dédié"],
+        "features": [
+          "Tout du forfait Pro",
+          "Panel admin multi-utilisateurs",
+          "Intégration SSO",
+          "Onboarding personnalisé",
+          "Garantie de disponibilité SLA",
+          "Gestionnaire de compte dédié"
+        ],
         "cta": "Nous contacter"
       }
     }
@@ -190,12 +265,30 @@
       "no": "Non"
     },
     "rows": [
-      {"label": "Présence QR en temps réel", "note": "Personne dans la région n'a de QR évolutif lié à l'étudiant"},
-      {"label": "Feuilles de notes avec formules automatiques", "note": "Somme automatique, seuil, export CSV/PDF en un clic"},
-      {"label": "Analytique avancée et tendances", "note": "Tableau de bord par matière, groupe et étudiant"},
-      {"label": "Authentification à deux facteurs", "note": "TOTP + codes de récupération, sans services externes"},
-      {"label": "Versionnage des notes", "note": "Qui, quand et quoi a été modifié — toujours visible"},
-      {"label": "Application mobile", "note": "Scan QR directement depuis le navigateur, sans installation"}
+      {
+        "label": "Présence QR en temps réel",
+        "note": "Personne dans la région n'a de QR évolutif lié à l'étudiant"
+      },
+      {
+        "label": "Feuilles de notes avec formules automatiques",
+        "note": "Somme automatique, seuil, export CSV/PDF en un clic"
+      },
+      {
+        "label": "Analytique avancée et tendances",
+        "note": "Tableau de bord par matière, groupe et étudiant"
+      },
+      {
+        "label": "Authentification à deux facteurs",
+        "note": "TOTP + codes de récupération, sans services externes"
+      },
+      {
+        "label": "Versionnage des notes",
+        "note": "Qui, quand et quoi a été modifié — toujours visible"
+      },
+      {
+        "label": "Application mobile",
+        "note": "Scan QR directement depuis le navigateur, sans installation"
+      }
     ]
   },
   "faq": {
@@ -258,22 +351,64 @@
     "legalPrefix": "TAPIZ LMS · MENTIONS LÉGALES",
     "lastUpdated": "Dernière mise à jour : 1er janvier 2026.",
     "privacySections": [
-      {"title": "1. Quelles données nous collectons", "text": "Nous collectons uniquement les données nécessaires au fonctionnement du système : nom, prénom, adresse e-mail académique, numéro d'étudiant et données de présence et de notes."},
-      {"title": "2. Comment nous utilisons les données", "text": "Les données sont utilisées pour le suivi des présences, la notation et l'analyse au sein de votre institution. Nous ne vendons, ne partageons ni n'utilisons les données à des fins marketing."},
-      {"title": "3. Sécurité des données", "text": "Toutes les données sont chiffrées (TLS 1.3) en transit et AES-256 au repos. L'accès est limité aux utilisateurs autorisés de l'institution."},
-      {"title": "4. Conservation et suppression des données", "text": "Les données sont conservées tant que le compte est actif. Sur demande, les données peuvent être supprimées dans les 30 jours."},
-      {"title": "5. Cookies", "text": "Nous utilisons uniquement les cookies techniques nécessaires au fonctionnement de l'application. Nous n'utilisons pas de cookies de suivi tiers."},
-      {"title": "6. Vos droits", "text": "Vous avez le droit d'accéder, de rectifier et de supprimer vos données. Pour toute demande, contactez l'administrateur de votre institution."},
-      {"title": "7. Modifications de la politique", "text": "Vous serez informé de toute modification de la politique de confidentialité via le système de notification intégré à l'application."}
+      {
+        "title": "1. Quelles données nous collectons",
+        "text": "Nous collectons uniquement les données nécessaires au fonctionnement du système : nom, prénom, adresse e-mail académique, numéro d'étudiant et données de présence et de notes."
+      },
+      {
+        "title": "2. Comment nous utilisons les données",
+        "text": "Les données sont utilisées pour le suivi des présences, la notation et l'analyse au sein de votre institution. Nous ne vendons, ne partageons ni n'utilisons les données à des fins marketing."
+      },
+      {
+        "title": "3. Sécurité des données",
+        "text": "Toutes les données sont chiffrées (TLS 1.3) en transit et AES-256 au repos. L'accès est limité aux utilisateurs autorisés de l'institution."
+      },
+      {
+        "title": "4. Conservation et suppression des données",
+        "text": "Les données sont conservées tant que le compte est actif. Sur demande, les données peuvent être supprimées dans les 30 jours."
+      },
+      {
+        "title": "5. Cookies",
+        "text": "Nous utilisons uniquement les cookies techniques nécessaires au fonctionnement de l'application. Nous n'utilisons pas de cookies de suivi tiers."
+      },
+      {
+        "title": "6. Vos droits",
+        "text": "Vous avez le droit d'accéder, de rectifier et de supprimer vos données. Pour toute demande, contactez l'administrateur de votre institution."
+      },
+      {
+        "title": "7. Modifications de la politique",
+        "text": "Vous serez informé de toute modification de la politique de confidentialité via le système de notification intégré à l'application."
+      }
     ],
     "termsSections": [
-      {"title": "1. Acceptation des conditions", "text": "En utilisant la plateforme Tapiz, vous acceptez ces conditions d'utilisation. Si vous n'êtes pas d'accord, veuillez ne pas utiliser la plateforme."},
-      {"title": "2. Utilisation du compte", "text": "Chaque utilisateur est responsable de la sécurité de son compte. Le partage d'identifiants ou la création de comptes multiples est interdit."},
-      {"title": "3. Intégrité académique", "text": "Le système est conçu pour un enregistrement précis. Toute tentative de manipulation des relevés de présence ou de notes est interdite et peut avoir des conséquences académiques."},
-      {"title": "4. Disponibilité du service", "text": "Tapiz Labs s'efforce d'assurer une disponibilité 24/7 du système, mais ne garantit pas une disponibilité ininterrompue pendant la phase bêta."},
-      {"title": "5. Propriété intellectuelle", "text": "Tous les logiciels, le design et le contenu de la plateforme sont la propriété de Tapiz Labs. La copie, la distribution ou la modification sans consentement est interdite."},
-      {"title": "6. Limitation de responsabilité", "text": "Tapiz Labs n'est pas responsable des dommages directs ou indirects découlant de l'utilisation ou de l'incapacité à utiliser la plateforme."},
-      {"title": "7. Modifications des conditions", "text": "Nous nous réservons le droit de modifier ces conditions. Les utilisateurs seront informés des changements importants via l'application."}
+      {
+        "title": "1. Acceptation des conditions",
+        "text": "En utilisant la plateforme Tapiz, vous acceptez ces conditions d'utilisation. Si vous n'êtes pas d'accord, veuillez ne pas utiliser la plateforme."
+      },
+      {
+        "title": "2. Utilisation du compte",
+        "text": "Chaque utilisateur est responsable de la sécurité de son compte. Le partage d'identifiants ou la création de comptes multiples est interdit."
+      },
+      {
+        "title": "3. Intégrité académique",
+        "text": "Le système est conçu pour un enregistrement précis. Toute tentative de manipulation des relevés de présence ou de notes est interdite et peut avoir des conséquences académiques."
+      },
+      {
+        "title": "4. Disponibilité du service",
+        "text": "Tapiz Labs s'efforce d'assurer une disponibilité 24/7 du système, mais ne garantit pas une disponibilité ininterrompue pendant la phase bêta."
+      },
+      {
+        "title": "5. Propriété intellectuelle",
+        "text": "Tous les logiciels, le design et le contenu de la plateforme sont la propriété de Tapiz Labs. La copie, la distribution ou la modification sans consentement est interdite."
+      },
+      {
+        "title": "6. Limitation de responsabilité",
+        "text": "Tapiz Labs n'est pas responsable des dommages directs ou indirects découlant de l'utilisation ou de l'incapacité à utiliser la plateforme."
+      },
+      {
+        "title": "7. Modifications des conditions",
+        "text": "Nous nous réservons le droit de modifier ces conditions. Les utilisateurs seront informés des changements importants via l'application."
+      }
     ]
   }
 }

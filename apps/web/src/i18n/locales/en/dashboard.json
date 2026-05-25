@@ -269,21 +269,42 @@
       "period": "",
       "badge": "ALWAYS FREE",
       "desc": "Everything needed for one subject or piloting the system.",
-      "features": ["Up to 2 subjects", "QR attendance tracking", "Score sheets", "PDF export", "2FA protection"]
+      "features": [
+        "Up to 2 subjects",
+        "QR attendance tracking",
+        "Score sheets",
+        "PDF export",
+        "2FA protection"
+      ]
     },
     "pro": {
       "price": "Free",
       "period": "during beta phase",
       "badge": "MOST POPULAR",
       "desc": "Full access to all features for active assistants and teachers.",
-      "features": ["Unlimited subjects", "Advanced analytics and trends", "Student and group management", "CSV + PDF export", "Quizzes and knowledge assessment", "Absence reports", "Priority support"]
+      "features": [
+        "Unlimited subjects",
+        "Advanced analytics and trends",
+        "Student and group management",
+        "CSV + PDF export",
+        "Quizzes and knowledge assessment",
+        "Absence reports",
+        "Priority support"
+      ]
     },
     "institution": {
       "price": "By arrangement",
       "period": "",
       "badge": "",
       "desc": "For faculties and universities that want centralized management.",
-      "features": ["Everything in Pro plan", "Multi-user admin panel", "SSO integration", "Custom onboarding", "SLA availability guarantee", "Dedicated account manager"]
+      "features": [
+        "Everything in Pro plan",
+        "Multi-user admin panel",
+        "SSO integration",
+        "Custom onboarding",
+        "SLA availability guarantee",
+        "Dedicated account manager"
+      ]
     }
   },
   "fm": {
@@ -312,4 +333,3 @@
     }
   }
 }
-

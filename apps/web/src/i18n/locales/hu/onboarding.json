@@ -41,11 +41,26 @@
     "errorDefault": "Hiba a tárgy létrehozásakor."
   },
   "steps": {
-    "welcome": { "title": "Bevezetés a Tapizba", "subtitle": "Rövid áttekintés a platformról és az alapvető lépésekről." },
-    "subject": { "title": "Tárgy", "subtitle": "A tárgy mindennek az alapja. A hallgatók tárgyakra iratkoznak fel, a foglalkozások tárgyakon belül jönnek létre." },
-    "students": { "title": "Hallgatók", "subtitle": "Hallgatók és tárgyra való beiratkozásuk kezelése." },
-    "session": { "title": "Foglalkozások", "subtitle": "Hozzon létre foglalkozást, hogy a hallgatók rögzíthessék jelenlétüket." },
-    "qr": { "title": "QR-kód", "subtitle": "Minden foglalkozáshoz automatikusan generálódik QR-kód, amely lehetővé teszi a gyors jelenlétbeolvasást." }
+    "welcome": {
+      "title": "Bevezetés a Tapizba",
+      "subtitle": "Rövid áttekintés a platformról és az alapvető lépésekről."
+    },
+    "subject": {
+      "title": "Tárgy",
+      "subtitle": "A tárgy mindennek az alapja. A hallgatók tárgyakra iratkoznak fel, a foglalkozások tárgyakon belül jönnek létre."
+    },
+    "students": {
+      "title": "Hallgatók",
+      "subtitle": "Hallgatók és tárgyra való beiratkozásuk kezelése."
+    },
+    "session": {
+      "title": "Foglalkozások",
+      "subtitle": "Hozzon létre foglalkozást, hogy a hallgatók rögzíthessék jelenlétüket."
+    },
+    "qr": {
+      "title": "QR-kód",
+      "subtitle": "Minden foglalkozáshoz automatikusan generálódik QR-kód, amely lehetővé teszi a gyors jelenlétbeolvasást."
+    }
   },
   "students": {
     "step1": "A hallgató a <1>/register</1> oldalon regisztrál hallgatói azonosítójával, szakával és beiratkozási évével.",
@@ -75,11 +90,26 @@
     "noteText": "Egy egyetem vagy kar törlése hatással lehet az ott intézményhez kapcsolt oktatók és hallgatók adataira. Törlés előtt mindig ellenőrizze.",
     "close": "Bezárás",
     "sections": {
-      "universities": { "title": "Egyetemek", "desc": "Adjon hozzá egyetemeket, konfigurálja a tervet (Starter/Pro/Intézmény) és kezelje a licenceket." },
-      "faculties": { "title": "Karok", "desc": "Minden egyetemhez létrehozhat karokat és hozzárendelhet tervet és licencet." },
-      "assistants": { "title": "Oktatók", "desc": "Tekintse meg az összes regisztrált oktatót, módosítsa tervüket és intézményi hovatartozásukat." },
-      "students": { "title": "Hallgatók", "desc": "Hallgatók aktiválása vagy deaktiválása és karuk módosítása." },
-      "managers": { "title": "Menedzserek", "desc": "Kari menedzseri fiókok létrehozása és karokhoz rendelése." }
+      "universities": {
+        "title": "Egyetemek",
+        "desc": "Adjon hozzá egyetemeket, konfigurálja a tervet (Starter/Pro/Intézmény) és kezelje a licenceket."
+      },
+      "faculties": {
+        "title": "Karok",
+        "desc": "Minden egyetemhez létrehozhat karokat és hozzárendelhet tervet és licencet."
+      },
+      "assistants": {
+        "title": "Oktatók",
+        "desc": "Tekintse meg az összes regisztrált oktatót, módosítsa tervüket és intézményi hovatartozásukat."
+      },
+      "students": {
+        "title": "Hallgatók",
+        "desc": "Hallgatók aktiválása vagy deaktiválása és karuk módosítása."
+      },
+      "managers": {
+        "title": "Menedzserek",
+        "desc": "Kari menedzseri fiókok létrehozása és karokhoz rendelése."
+      }
     }
   },
   "fmGuide": {
@@ -90,11 +120,26 @@
     "noteText": "Az Ön által végrehajtott műveletek kizárólag a kar oktatóira és hallgatóira vonatkoznak. Intézményszintű változtatásokhoz forduljon a szuper adminisztrátorhoz.",
     "close": "Bezárás",
     "sections": {
-      "assistants": { "title": "Oktatók", "desc": "Oktatók kezelése: új oktatók hozzáadása, adatok szerkesztése és fiókok aktiválása/deaktiválása." },
-      "students": { "title": "Hallgatók", "desc": "Kari hallgatók megtekintése, szükség szerinti aktiválásuk és deaktiválásuk." },
-      "departments": { "title": "Tanszékek és széküregek", "desc": "Kari struktúra szervezése — tanszékek és széküregek létrehozása, amelyekhez oktatók rendelhetők." },
-      "security": { "title": "Fiókbiztonság", "desc": "Fiókjához kétfaktoros hitelesítés (TOTP) szükséges. Tárolja biztonságos helyen a helyreállítási kódokat." },
-      "settings": { "title": "Beállítások", "desc": "Személyes adatok, jelszó módosítása vagy aktív munkamenetek megtekintése a Beállítások szakaszban." }
+      "assistants": {
+        "title": "Oktatók",
+        "desc": "Oktatók kezelése: új oktatók hozzáadása, adatok szerkesztése és fiókok aktiválása/deaktiválása."
+      },
+      "students": {
+        "title": "Hallgatók",
+        "desc": "Kari hallgatók megtekintése, szükség szerinti aktiválásuk és deaktiválásuk."
+      },
+      "departments": {
+        "title": "Tanszékek és széküregek",
+        "desc": "Kari struktúra szervezése — tanszékek és széküregek létrehozása, amelyekhez oktatók rendelhetők."
+      },
+      "security": {
+        "title": "Fiókbiztonság",
+        "desc": "Fiókjához kétfaktoros hitelesítés (TOTP) szükséges. Tárolja biztonságos helyen a helyreállítási kódokat."
+      },
+      "settings": {
+        "title": "Beállítások",
+        "desc": "Személyes adatok, jelszó módosítása vagy aktív munkamenetek megtekintése a Beállítások szakaszban."
+      }
     }
   }
 }

@@ -55,7 +55,7 @@
   },
   "lock": "Lock",
   "unlock": "Unlock",
-  "lockedBanner": "Sheet is locked � edits are not allowed.",
+  "lockedBanner": "Sheet is locked. Edits are not allowed.",
   "toasts": {
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",

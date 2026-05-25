@@ -50,10 +50,26 @@
     "assistants": {
       "headline": "Upravljajte predmetima bez frke.",
       "description": "QR evidencija, bodovne tabele i analitika — sve na jednom mestu. Setup traje manje od minute.",
-      "qr": { "label": "QR PRISUSTVO", "title": "Skeniranje za 2 sekunde", "body": "Rolling QR kod koji se osvežava svakih 30s." },
-      "scores": { "label": "BODOVNE TABELE", "title": "Direktan unos, auto-sabiranje", "body": "Automatski zbir, prag prolaznosti i CSV/PDF export." },
-      "analytics": { "label": "ANALITIKA", "title": "Trendovi u realnom vremenu", "body": "Pregled po predmetu, grupi i studentu." },
-      "calendar": { "label": "KALENDAR", "title": "Pregled termina", "body": "Planirajte termine — studenti uvek znaju sledeći." },
+      "qr": {
+        "label": "QR PRISUSTVO",
+        "title": "Skeniranje za 2 sekunde",
+        "body": "Rolling QR kod koji se osvežava svakih 30s."
+      },
+      "scores": {
+        "label": "BODOVNE TABELE",
+        "title": "Direktan unos, auto-sabiranje",
+        "body": "Automatski zbir, prag prolaznosti i CSV/PDF export."
+      },
+      "analytics": {
+        "label": "ANALITIKA",
+        "title": "Trendovi u realnom vremenu",
+        "body": "Pregled po predmetu, grupi i studentu."
+      },
+      "calendar": {
+        "label": "KALENDAR",
+        "title": "Pregled termina",
+        "body": "Planirajte termine — studenti uvek znaju sledeći."
+      },
       "status": {
         "active": "AKTIVAN",
         "attendance": "PRISUSTVO · REALNO VREME",
@@ -66,18 +82,50 @@
       "headline": "Pratite sopstveni napredak.",
       "description": "Sve evidencije i rezultati uvek dostupni, uvek tačni — s bilo kog uređaja bez instalacije.",
       "progress": "Tvoj napredak · Semestar 2",
-      "qr": { "label": "QR PRISUSTVO", "title": "Prisustvo za 2 sekunde", "body": "Otvorite Tapiz, usmerite kameru — potvrđeno odmah." },
-      "results": { "label": "BODOVNE TABELE", "title": "Bodovi i prisustvo uživo", "body": "Vidite rezultate čim se unesu." },
-      "calendar": { "label": "KALENDAR", "title": "Raspored termina", "body": "Svi nadolazeći termini na jednom mestu." },
-      "notif": { "label": "OBAVEŠTENJA", "title": "Obaveštenja o terminima", "body": "Upozorenja o novim terminima i bodovima." }
+      "qr": {
+        "label": "QR PRISUSTVO",
+        "title": "Prisustvo za 2 sekunde",
+        "body": "Otvorite Tapiz, usmerite kameru — potvrđeno odmah."
+      },
+      "results": {
+        "label": "BODOVNE TABELE",
+        "title": "Bodovi i prisustvo uživo",
+        "body": "Vidite rezultate čim se unesu."
+      },
+      "calendar": {
+        "label": "KALENDAR",
+        "title": "Raspored termina",
+        "body": "Svi nadolazeći termini na jednom mestu."
+      },
+      "notif": {
+        "label": "OBAVEŠTENJA",
+        "title": "Obaveštenja o terminima",
+        "body": "Upozorenja o novim terminima i bodovima."
+      }
     },
     "security": {
       "headline": "Sigurnost na prvom mestu.",
       "description": "Tapiz je dizajniran sa bezbednošću u osnovi — od autentikacije do zaštite podataka studenata.",
-      "twofa": { "label": "2FA", "title": "Dvofaktorska autentikacija", "body": "TOTP putem Google Authenticator-a." },
-      "qr": { "label": "ROLLING QR", "title": "QR koji se ne može zloupotrebiti", "body": "Osvežava se svakih 30s, vezan za studenta i termin." },
-      "audit": { "label": "AUDIT LOG", "title": "Transparentnost akcija", "body": "Ko, kada i šta je promenio — uvek vidljivo." },
-      "privacy": { "label": "PRIVATNOST", "title": "Uloge i dozvole", "body": "Stroga separacija — asistenti vide samo svoje studente." },
+      "twofa": {
+        "label": "2FA",
+        "title": "Dvofaktorska autentikacija",
+        "body": "TOTP putem Google Authenticator-a."
+      },
+      "qr": {
+        "label": "ROLLING QR",
+        "title": "QR koji se ne može zloupotrebiti",
+        "body": "Osvežava se svakih 30s, vezan za studenta i termin."
+      },
+      "audit": {
+        "label": "AUDIT LOG",
+        "title": "Transparentnost akcija",
+        "body": "Ko, kada i šta je promenio — uvek vidljivo."
+      },
+      "privacy": {
+        "label": "PRIVATNOST",
+        "title": "Uloge i dozvole",
+        "body": "Stroga separacija — asistenti vide samo svoje studente."
+      },
       "twoFactor": "Dvofaktorska zaštita",
       "active": "AKTIVNA",
       "activeSessions": "AKTIVNE SESIJE",
@@ -135,7 +183,13 @@
       "label": "PRISUSTVO · 30 DANA",
       "title": "Analitika prisustva",
       "description": "Vidljivije. Trendovi prisustva, bodovne distribucije i napredak svakog studenta — odmah.",
-      "weeks": ["1n", "2n", "3n", "4n", "5n"]
+      "weeks": [
+        "1n",
+        "2n",
+        "3n",
+        "4n",
+        "5n"
+      ]
     }
   },
   "pricing": {
@@ -149,7 +203,13 @@
         "price": "Besplatno",
         "badge": "UVEK BESPLATNO",
         "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-        "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"],
+        "features": [
+          "Do 2 predmeta",
+          "QR evidencija prisustva",
+          "Bodovne tabele",
+          "PDF izvoz",
+          "2FA zaštita"
+        ],
         "cta": "Počni odmah"
       },
       "pro": {
@@ -158,14 +218,29 @@
         "period": "tokom beta faze",
         "badge": "NAJPOPULARNIJI",
         "description": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
-        "features": ["Neograničen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "Izveštaji o izostancima", "Prioritetna podrška"],
+        "features": [
+          "Neograničen broj predmeta",
+          "Napredna analitika i trendovi",
+          "Upravljanje studentima i grupama",
+          "CSV + PDF izvoz",
+          "Kvizovi i provera znanja",
+          "Izveštaji o izostancima",
+          "Prioritetna podrška"
+        ],
         "cta": "Kreirajte Pro nalog"
       },
       "institution": {
         "name": "Institucija",
         "price": "Po dogovoru",
         "description": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
-        "features": ["Sve iz Pro plana", "Višekorisnički admin panel", "SSO integracija", "Prilagođen onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"],
+        "features": [
+          "Sve iz Pro plana",
+          "Višekorisnički admin panel",
+          "SSO integracija",
+          "Prilagođen onboarding",
+          "SLA garancija dostupnosti",
+          "Dedicirani account manager"
+        ],
         "cta": "Kontaktirajte nas"
       }
     }
@@ -190,12 +265,30 @@
       "no": "Ne"
     },
     "rows": [
-      {"label": "QR prisustvo u realnom vremenu", "note": "Niko u regionu nema rolling QR vezan za studenta"},
-      {"label": "Bodovne tabele sa auto-formulama", "note": "Automatski zbir, prag, CSV/PDF export jednim klikom"},
-      {"label": "Napredna analitika i trendovi", "note": "Dashboard po predmetu, grupi i studentu"},
-      {"label": "Dvofaktorska autentikacija", "note": "TOTP + recovery kodovi, bez eksternih servisa"},
-      {"label": "Verzionisanje bodova", "note": "Ko je, kada i šta promenio — uvek vidljivo"},
-      {"label": "Mobilna aplikacija", "note": "QR skeniranje direktno iz pretraživača, bez instalacije"}
+      {
+        "label": "QR prisustvo u realnom vremenu",
+        "note": "Niko u regionu nema rolling QR vezan za studenta"
+      },
+      {
+        "label": "Bodovne tabele sa auto-formulama",
+        "note": "Automatski zbir, prag, CSV/PDF export jednim klikom"
+      },
+      {
+        "label": "Napredna analitika i trendovi",
+        "note": "Dashboard po predmetu, grupi i studentu"
+      },
+      {
+        "label": "Dvofaktorska autentikacija",
+        "note": "TOTP + recovery kodovi, bez eksternih servisa"
+      },
+      {
+        "label": "Verzionisanje bodova",
+        "note": "Ko je, kada i šta promenio — uvek vidljivo"
+      },
+      {
+        "label": "Mobilna aplikacija",
+        "note": "QR skeniranje direktno iz pretraživača, bez instalacije"
+      }
     ]
   },
   "faq": {
@@ -258,22 +351,64 @@
     "legalPrefix": "TAPIZ LMS · LEGAL",
     "lastUpdated": "Poslednja izmena: 1. januara 2026.",
     "privacySections": [
-      {"title": "1. Koje podatke prikupljamo", "text": "Prikupljamo isključivo podatke neophodne za funkcionisanje sistema: ime, prezime, akademski email, broj indeksa i podatke o prisustvu i bodovima."},
-      {"title": "2. Kako koristimo podatke", "text": "Podaci se koriste za evidenciju prisustva, bodovanje i analitiku u okviru vaše institucije. Ne prodajemo, ne delimo niti koristimo podatke u marketinške svrhe."},
-      {"title": "3. Bezbednost podataka", "text": "Svi podaci su šifrovani (TLS 1.3) u prenosu i AES-256 u mirovanju. Pristup je ograničen na ovlašćene korisnike institucije."},
-      {"title": "4. Čuvanje i brisanje podataka", "text": "Podaci se čuvaju dok je nalog aktivan. Na zahtev, podaci se mogu obrisati u roku od 30 dana."},
-      {"title": "5. Kolačići", "text": "Koristimo isključivo tehničke kolačiće neophodne za funkcionisanje aplikacije. Ne koristimo kolačiće trećih strana za praćenje."},
-      {"title": "6. Vaša prava", "text": "Imate pravo na uvid, ispravku i brisanje vaših podataka. Za zahteve kontaktirajte administratora vaše institucije."},
-      {"title": "7. Izmene politike", "text": "O svim promenama politike privatnosti bićete obavešteni putem sistema obaveštenja unutar aplikacije."}
+      {
+        "title": "1. Koje podatke prikupljamo",
+        "text": "Prikupljamo isključivo podatke neophodne za funkcionisanje sistema: ime, prezime, akademski email, broj indeksa i podatke o prisustvu i bodovima."
+      },
+      {
+        "title": "2. Kako koristimo podatke",
+        "text": "Podaci se koriste za evidenciju prisustva, bodovanje i analitiku u okviru vaše institucije. Ne prodajemo, ne delimo niti koristimo podatke u marketinške svrhe."
+      },
+      {
+        "title": "3. Bezbednost podataka",
+        "text": "Svi podaci su šifrovani (TLS 1.3) u prenosu i AES-256 u mirovanju. Pristup je ograničen na ovlašćene korisnike institucije."
+      },
+      {
+        "title": "4. Čuvanje i brisanje podataka",
+        "text": "Podaci se čuvaju dok je nalog aktivan. Na zahtev, podaci se mogu obrisati u roku od 30 dana."
+      },
+      {
+        "title": "5. Kolačići",
+        "text": "Koristimo isključivo tehničke kolačiće neophodne za funkcionisanje aplikacije. Ne koristimo kolačiće trećih strana za praćenje."
+      },
+      {
+        "title": "6. Vaša prava",
+        "text": "Imate pravo na uvid, ispravku i brisanje vaših podataka. Za zahteve kontaktirajte administratora vaše institucije."
+      },
+      {
+        "title": "7. Izmene politike",
+        "text": "O svim promenama politike privatnosti bićete obavešteni putem sistema obaveštenja unutar aplikacije."
+      }
     ],
     "termsSections": [
-      {"title": "1. Prihvatanje uslova", "text": "Korišćenjem Tapiz platforme prihvatate ove uslove korišćenja. Ukoliko se ne slažete, molimo vas da ne koristite platformu."},
-      {"title": "2. Upotreba naloga", "text": "Svaki korisnik odgovoran je za sigurnost svog naloga. Zabranjeno je deljenje pristupnih podataka ili kreiranje više naloga."},
-      {"title": "3. Akademski integritet", "text": "Sistem je dizajniran za tačnu evidenciju. Svaki pokušaj manipulacije evidencijom prisustva ili bodova je zabranjen i može imati akademske posledice."},
-      {"title": "4. Dostupnost usluge", "text": "Tapiz Labs nastoji da obezbedi dostupnost sistema 24/7, ali ne garantuje neprekidnu dostupnost tokom beta faze."},
-      {"title": "5. Intelektualna svojina", "text": "Sav softver, dizajn i sadržaj platforme je vlasništvo Tapiz Labs. Zabranjeno je kopiranje, distribucija ili modifikacija bez saglasnosti."},
-      {"title": "6. Ograničenje odgovornosti", "text": "Tapiz Labs nije odgovoran za direktne ili indirektne štete nastale usled korišćenja ili nemogućnosti korišćenja platforme."},
-      {"title": "7. Izmene uslova", "text": "Zadržavamo pravo izmene ovih uslova. Korisnici će biti obavešteni o značajnim izmenama putem aplikacije."}
+      {
+        "title": "1. Prihvatanje uslova",
+        "text": "Korišćenjem Tapiz platforme prihvatate ove uslove korišćenja. Ukoliko se ne slažete, molimo vas da ne koristite platformu."
+      },
+      {
+        "title": "2. Upotreba naloga",
+        "text": "Svaki korisnik odgovoran je za sigurnost svog naloga. Zabranjeno je deljenje pristupnih podataka ili kreiranje više naloga."
+      },
+      {
+        "title": "3. Akademski integritet",
+        "text": "Sistem je dizajniran za tačnu evidenciju. Svaki pokušaj manipulacije evidencijom prisustva ili bodova je zabranjen i može imati akademske posledice."
+      },
+      {
+        "title": "4. Dostupnost usluge",
+        "text": "Tapiz Labs nastoji da obezbedi dostupnost sistema 24/7, ali ne garantuje neprekidnu dostupnost tokom beta faze."
+      },
+      {
+        "title": "5. Intelektualna svojina",
+        "text": "Sav softver, dizajn i sadržaj platforme je vlasništvo Tapiz Labs. Zabranjeno je kopiranje, distribucija ili modifikacija bez saglasnosti."
+      },
+      {
+        "title": "6. Ograničenje odgovornosti",
+        "text": "Tapiz Labs nije odgovoran za direktne ili indirektne štete nastale usled korišćenja ili nemogućnosti korišćenja platforme."
+      },
+      {
+        "title": "7. Izmene uslova",
+        "text": "Zadržavamo pravo izmene ovih uslova. Korisnici će biti obavešteni o značajnim izmenama putem aplikacije."
+      }
     ]
   }
 }
