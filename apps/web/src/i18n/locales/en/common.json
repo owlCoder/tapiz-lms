@@ -1,4 +1,4 @@
-﻿{
+{
   "nav": {
     "overview": "Overview",
     "teaching": "Teaching",
@@ -89,16 +89,16 @@
     "generating": "Generating...",
     "preparing": "Preparing...",
     "print": "Print",
-    "encrypted": "ENCRYPTED Â· TLS 1.3",
+    "encrypted": "ENCRYPTED · TLS 1.3",
     "backToLogin": "Back to login",
-    "backTo": "â† Back",
+    "backTo": "← Back",
     "understand": "Got it",
     "new": "NEW",
     "beta": "BETA",
     "operational": "OPERATIONAL",
-    "version": "v{{version}} Â· public",
-    "build": "TAPIZ LMS Â· BUILD {{version}}",
-    "copyright": "Â© {{year}} TAPIZ LABS Â· ALL RIGHTS RESERVED",
+    "version": "v{{version}} · public",
+    "build": "TAPIZ LMS · BUILD {{version}}",
+    "copyright": "© {{year}} TAPIZ LABS · ALL RIGHTS RESERVED",
     "clearSearch": "Clear search",
     "backToTop": "Back to top",
     "active": "Active",
@@ -130,7 +130,7 @@
     "hu": "Hungarian",
     "fr": "French",
     "srShort": "SR",
-    "srCyrlShort": "Ð¡Ð ",
+    "srCyrlShort": "СР",
     "enShort": "EN",
     "huShort": "HU",
     "frShort": "FR"

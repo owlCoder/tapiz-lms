@@ -55,7 +55,7 @@
   },
   "lock": "Lock",
   "unlock": "Unlock",
-  "lockedBanner": "Sheet is locked — edits are not allowed.",
+  "lockedBanner": "Sheet is locked � edits are not allowed.",
   "toasts": {
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",
@@ -82,10 +82,10 @@
     "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
     "doneBtn": "Done",
     "sourceLabel": "Source sheet",
-    "selectSource": "â€” Select â€”",
+    "selectSource": "— Select —",
     "mappingLabel": "Column mapping",
     "noNumericCols": "No numeric columns.",
-    "skipCol": "â€” Skip â€”",
+    "skipCol": "— Skip —",
     "btnLoading": "Transferring...",
     "btnLabel": "Transfer points",
     "cancelBtn": "Cancel"

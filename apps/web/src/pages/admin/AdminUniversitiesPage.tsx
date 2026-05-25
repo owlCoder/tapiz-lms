@@ -89,7 +89,7 @@ export default function AdminUniversitiesPage() {
         <section>
           <SectionHeader num="01" title={t("universities.section")} />
           <div className="border border-border">
-            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+            <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {[t("universities.columns.name"), t("universities.columns.short"), t("universities.columns.city"), t("universities.columns.plan"), t("universities.columns.license"), t("universities.columns.actions")].map((h) => (
@@ -133,3 +133,4 @@ export default function AdminUniversitiesPage() {
     </Layout>
   );
 }
+

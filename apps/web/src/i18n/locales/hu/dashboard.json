@@ -203,7 +203,7 @@
     "stop": "Karbantartás leállítása",
     "start": "Karbantartás indítása",
     "confirm": "Karbantartás megerősítése",
-    "confirmQuestion": "Elindítsa a karbantartást {{duration}} percre? Minden hallgató ki lesz jelentkeztetve.",
+    "confirmQuestion": "Elindítsa a karbantartást {{duration}} percre Minden hallgató ki lesz jelentkeztetve.",
     "confirmBtn": "Megerősítés",
     "cancelBtn": "Mégse"
   },

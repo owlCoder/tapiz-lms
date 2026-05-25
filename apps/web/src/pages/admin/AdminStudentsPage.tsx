@@ -108,7 +108,7 @@ export default function AdminStudentsPage() {
         <section>
           <SectionHeader num="01" title={t("students.section")} />
           <div className="border border-border">
-            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+            <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {[t("students.columns.name"), t("students.columns.email"), t("students.columns.index"), t("students.columns.status"), t("students.columns.institution"), t("students.columns.actions")].map((h) => (
@@ -156,3 +156,4 @@ export default function AdminStudentsPage() {
     </Layout>
   );
 }
+

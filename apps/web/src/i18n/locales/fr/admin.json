@@ -278,7 +278,7 @@
     "deleteIncident": "Supprimer l'incident",
     "delete": "Supprimer",
     "deleteIncidentTitle": "Supprimer l'incident",
-    "deleteIncidentDesc": "Êtes-vous sûr de vouloir supprimer {{title}} ? Toutes les mises à jour seront supprimées.",
+    "deleteIncidentDesc": "Êtes-vous sûr de vouloir supprimer {{title}}  Toutes les mises à jour seront supprimées.",
     "deleteUpdateTitle": "Supprimer la mise à jour",
     "deleteUpdateDesc": "Êtes-vous sûr de vouloir supprimer cette mise à jour ?"
   }

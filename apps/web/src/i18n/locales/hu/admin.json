@@ -278,7 +278,7 @@
     "deleteIncident": "Incidens törlése",
     "delete": "Törlés",
     "deleteIncidentTitle": "Incidens törlése",
-    "deleteIncidentDesc": "Biztosan törölni szeretnéd a {{title}} incidenst? Az összes frissítés törlésre kerül.",
+    "deleteIncidentDesc": "Biztosan törölni szeretnéd a {{title}} incidenst Az összes frissítés törlésre kerül.",
     "deleteUpdateTitle": "Frissítés törlése",
     "deleteUpdateDesc": "Biztosan törölni szeretnéd ezt a frissítést?"
   }

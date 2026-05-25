@@ -110,7 +110,7 @@ export default function FMDepartmentsPage() {
           <section>
             <SectionHeader num="01" title={t("departments.sectionDepts")} />
             <div className="border border-border">
-              <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+              <table className="w-full text-sm table-collapse">
                 <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
                     {[t("fm.departments.columns.name"), t("fm.departments.columns.short"), t("fm.departments.columns.actions")].map((h) => (
@@ -203,7 +203,7 @@ export default function FMDepartmentsPage() {
             )}
 
             <div className="border border-border">
-              <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+              <table className="w-full text-sm table-collapse">
                 <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
                     {[t("fm.departments.columns.name"), t("fm.departments.columns.short"), t("fm.departments.columns.actions")].map((h) => (
@@ -269,3 +269,4 @@ export default function FMDepartmentsPage() {
     </Layout>
   );
 }
+

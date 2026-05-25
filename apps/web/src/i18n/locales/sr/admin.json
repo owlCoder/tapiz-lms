@@ -278,7 +278,7 @@
     "deleteIncident": "Obriši incident",
     "delete": "Obriši",
     "deleteIncidentTitle": "Obriši incident",
-    "deleteIncidentDesc": "Da li si siguran da želiš da obrišeš {{title}}? Sva ažuriranja će biti obrisana.",
+    "deleteIncidentDesc": "Da li si siguran da želiš da obrišeš {{title}} Sva ažuriranja će biti obrisana.",
     "deleteUpdateTitle": "Obriši ažuriranje",
     "deleteUpdateDesc": "Da li si siguran da želiš da obrišeš ovo ažuriranje?"
   }

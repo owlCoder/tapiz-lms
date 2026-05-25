@@ -2,72 +2,72 @@
   "scan": {
     "page": {
       "title": "Scanner le code QR",
-      "subtitle": "Pointez votre caméra vers le code QR sur l'écran de l'enseignant",
-      "info": "Scannez le code QR que l'enseignant affiche sur le projecteur ou l'écran pour enregistrer votre présence. Pointez votre caméra vers le code et attendez la confirmation."
+      "subtitle": "Pointez votre cam�ra vers le code QR sur l'�cran de l'enseignant",
+      "info": "Scannez le code QR que l'enseignant affiche sur le projecteur ou l'�cran pour enregistrer votre pr�sence. Pointez votre cam�ra vers le code et attendez la confirmation."
     },
     "camera": {
-      "inactive": "Caméra inactive",
-      "noAccess": "Impossible d'accéder à la caméra",
-      "starting": "Démarrage de la caméra",
-      "retry": "Réessayer",
-      "stopping": "Arrêt"
+      "inactive": "Cam�ra inactive",
+      "noAccess": "Impossible d'acc�der � la cam�ra",
+      "starting": "D�marrage de la cam�ra",
+      "retry": "R�essayer",
+      "stopping": "Arr�t"
     }
   },
   "status": {
-    "label": "// statut du système",
-    "loading": "Chargement…",
+    "label": "// statut du syst�me",
+    "loading": "Chargement�",
     "unavailable": "Statut indisponible",
     "someDown": "Un ou plusieurs services indisponibles.",
-    "allOk": "Tous les systèmes opérationnels.",
-    "degraded": "Certains systèmes sont dégradés.",
+    "allOk": "Tous les syst�mes op�rationnels.",
+    "degraded": "Certains syst�mes sont d�grad�s.",
     "path": "/status",
     "noIncidents": "AUCUN INCIDENT",
     "activeIncident": "INCIDENT ACTIF",
-    "updated": "Mis à jour : {{time}}",
+    "updated": "Mis � jour : {{time}}",
     "sections": {
       "services": "Services",
       "activeIncidents": "Incidents actifs",
       "history": "Historique des incidents"
     },
     "empty": {
-      "noIncidents": "Aucun incident enregistré.",
-      "noServices": "Données des services indisponibles."
+      "noIncidents": "Aucun incident enregistr�.",
+      "noServices": "Donn�es des services indisponibles."
     },
     "serviceStatus": {
-      "operational": "Opérationnel",
-      "degraded": "Dégradé",
+      "operational": "Op�rationnel",
+      "degraded": "D�grad�",
       "down": "Indisponible"
     },
     "incidentStatus": {
       "investigating": "En cours d'investigation",
-      "identified": "Identifié",
+      "identified": "Identifi�",
       "monitoring": "Surveillance en cours",
-      "resolved": "Résolu"
+      "resolved": "R�solu"
     },
-    "uptimeTitle": "Uptime — 30 derniers jours",
-    "uptimeNoData": "Aucune donnée",
+    "uptimeTitle": "Uptime � 30 derniers jours",
+    "uptimeNoData": "Aucune donn�e",
     "uptimeToday": "Aujourd'hui",
     "uptimeDaysAgo": "Il y a {{count}} jours"
   },
   "attendance": {
     "status": {
       "Ispunio": "Satisfait",
-      "Rizik": "À risque",
+      "Rizik": "� risque",
       "Nedovoljno": "Insuffisant"
     }
   },
   "notFound": {
     "code": "404",
     "title": "Page introuvable",
-    "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a été supprimé.",
+    "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a �t� supprim�.",
     "tag": "ERR_ROUTE_NOT_FOUND",
     "back": "Retour",
     "home": "Accueil"
   },
   "forbidden": {
     "code": "403",
-    "title": "Accès refusé",
-    "subtitle": "Vous n'avez pas la permission d'accéder à cette page.",
+    "title": "Acc�s refus�",
+    "subtitle": "Vous n'avez pas la permission d'acc�der � cette page.",
     "tag": "ERR_ACCESS_DENIED",
     "back": "Retour",
     "home": "Accueil"
@@ -76,10 +76,10 @@
     "path": "/changelog",
     "label": "// journal des modifications",
     "title": "Journal des modifications",
-    "subtitle": "Toutes les modifications, améliorations et corrections — par ordre chronologique.",
+    "subtitle": "Toutes les modifications, am�liorations et corrections � par ordre chronologique.",
     "badges": {
       "new": "NOUVEAU",
-      "improved": "AMÉLIORÉ",
+      "improved": "AM�LIOR�",
       "fix": "CORRECTION"
     },
     "tags": {
@@ -91,10 +91,10 @@
     "back": "Retour"
   },
   "maintenance": {
-    "title": "Mise à jour du système Tapiz",
-    "description": "Tapiz reçoit régulièrement des mises à jour de sécurité et fonctionnelles. Parfois la portée est importante et les microservices doivent redémarrer.",
-    "redirect": "Ne vous inquiétez pas, vous serez automatiquement redirigé une fois la mise à jour terminée.",
-    "estimatedTime": "Temps restant estimé",
+    "title": "Mise � jour du syst�me Tapiz",
+    "description": "Tapiz re�oit r�guli�rement des mises � jour de s�curit� et fonctionnelles. Parfois la port�e est importante et les microservices doivent red�marrer.",
+    "redirect": "Ne vous inqui�tez pas, vous serez automatiquement redirig� une fois la mise � jour termin�e.",
+    "estimatedTime": "Temps restant estim�",
     "min": "min",
     "sec": "sec"
   },
@@ -105,58 +105,58 @@
     "deviceTablet": "Tablette",
     "deviceMobile": "Appareil mobile",
     "roleAssistant": "Personnel enseignant",
-    "roleStudent": "Étudiant",
-    "maintenanceActive": "Le système est en mode maintenance",
-    "maintenanceInactive": "Mode maintenance du système",
-    "sessionUnavailable": "Les données de session ne sont pas disponibles.",
+    "roleStudent": "�tudiant",
+    "maintenanceActive": "Le syst�me est en mode maintenance",
+    "maintenanceInactive": "Mode maintenance du syst�me",
+    "sessionUnavailable": "Les donn�es de session ne sont pas disponibles.",
     "sessionActive": "ACTIF",
     "loginLabel": "Connexion",
     "tokenExpiry": "Expiration du token",
-    "roleLabel": "Rôle",
-    "loginAs": "Connecté en tant que",
-    "logoutTitle": "Se déconnecter de cet appareil",
-    "logoutDesc": "Le token local sera supprimé et vous serez redirigé vers la page de connexion.",
-    "logoutInProgress": "Déconnexion en cours...",
+    "roleLabel": "R�le",
+    "loginAs": "Connect� en tant que",
+    "logoutTitle": "Se d�connecter de cet appareil",
+    "logoutDesc": "Le token local sera supprim� et vous serez redirig� vers la page de connexion.",
+    "logoutInProgress": "D�connexion en cours...",
     "logoutCancel": "Annuler",
-    "logoutConfirm": "Confirmer la déconnexion",
-    "logout": "Se déconnecter",
-    "securityHeader": "// SÉCURITÉ · SESSION ACTIVE",
-    "jwtDesc": "Tapiz utilise JSON Web Token pour l'authentification. Le token est stocké localement et valide jusqu'à l'expiration affichée ci-dessous.",
-    "timeJustNow": "À l'instant",
+    "logoutConfirm": "Confirmer la d�connexion",
+    "logout": "Se d�connecter",
+    "securityHeader": "// S�CURIT� � SESSION ACTIVE",
+    "jwtDesc": "Tapiz utilise JSON Web Token pour l'authentification. Le token est stock� localement et valide jusqu'� l'expiration affich�e ci-dessous.",
+    "timeJustNow": "� l'instant",
     "timeMinAgo": "Il y a {{count}} min",
     "timeHoursAgo": "Il y a {{count}}h",
     "timeDaysAgo": "Il y a {{count}} jours",
-    "timeExpired": "Expiré",
-    "timeExpiringSoon": "Expire bientôt",
+    "timeExpired": "Expir�",
+    "timeExpiringSoon": "Expire bient�t",
     "timeExpiresInHours": "Expire dans {{count}}h",
     "timeExpiresInDays": "Expire dans {{count}} jours"
   },
   "session": {
     "comparisonPage": {
-      "title": "Comparaison de séances",
-      "subtitle": "Comparez la présence des étudiants entre deux séances"
+      "title": "Comparaison de s�ances",
+      "subtitle": "Comparez la pr�sence des �tudiants entre deux s�ances"
     }
   },
   "todos": {
-    "title": "Mes tâches",
-    "subtitle": "Liste de tâches personnelles",
-    "subtitleProgress": "{{done}} / {{total}} terminées",
-    "placeholder": "Nouvelle tâche... (Entrée pour ajouter)",
+    "title": "Mes t�ches",
+    "subtitle": "Liste de t�ches personnelles",
+    "subtitleProgress": "{{done}} / {{total}} termin�es",
+    "placeholder": "Nouvelle t�che... (Entr�e pour ajouter)",
     "add": "Ajouter",
-    "empty": "Aucune tâche. Ajoutez la première !",
+    "empty": "Aucune t�che. Ajoutez la premi�re !",
     "pending": "En attente ({{count}})",
-    "done": "Terminées ({{count}})",
-    "ariaToggleOn": "Marquer comme non terminée",
-    "ariaToggleOff": "Marquer comme terminée",
+    "done": "Termin�es ({{count}})",
+    "ariaToggleOn": "Marquer comme non termin�e",
+    "ariaToggleOff": "Marquer comme termin�e",
     "ariaEdit": "Modifier",
     "ariaDelete": "Supprimer",
-    "successCreate": "Tâche ajoutée.",
-    "successEdit": "Tâche mise à jour.",
-    "successDelete": "Tâche supprimée.",
-    "errorCreate": "Échec de l'ajout de la tâche.",
-    "errorUpdate": "Échec de la mise à jour de la tâche.",
-    "errorEdit": "Échec de la modification de la tâche.",
-    "errorDelete": "Échec de la suppression de la tâche.",
+    "successCreate": "T�che ajout�e.",
+    "successEdit": "T�che mise � jour.",
+    "successDelete": "T�che supprim�e.",
+    "errorCreate": "�chec de l'ajout de la t�che.",
+    "errorUpdate": "�chec de la mise � jour de la t�che.",
+    "errorEdit": "�chec de la modification de la t�che.",
+    "errorDelete": "�chec de la suppression de la t�che.",
     "save": "Enregistrer",
     "cancel": "Annuler"
   }

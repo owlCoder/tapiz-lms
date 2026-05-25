@@ -1,56 +1,57 @@
+import apiClient from "../../../services/apiClient";
 import type { NewsPost, NewsPostType } from "../models/NewsPost";
 
-const LS_KEY = "tapiz_news_posts";
+type NewsPayload = {
+  title: string;
+  summary: string;
+  contentMarkdown: string;
+  type: NewsPostType;
+  published?: boolean;
+};
 
-function read(): NewsPost[] {
-  try {
-    return JSON.parse(localStorage.getItem(LS_KEY) ?? "[]") as NewsPost[];
-  } catch {
-    return [];
-  }
-}
-
-function write(posts: NewsPost[]): void {
-  localStorage.setItem(LS_KEY, JSON.stringify(posts));
+function mapPost(row: {
+  id: number;
+  title: string;
+  summary: string;
+  contentMarkdown: string;
+  type: NewsPostType;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+  authorId: number | null;
+  authorRole: string;
+}): NewsPost {
+  return row;
 }
 
 export const newsService = {
-  listAll(): NewsPost[] {
-    return read().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  async listAll(): Promise<NewsPost[]> {
+    const res = await apiClient.get<NewsPost[]>("/news");
+    return res.data.map(mapPost);
   },
 
-  listPublic(): NewsPost[] {
-    return read()
-      .filter((post) => post.published)
-      .sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt));
+  async listPublic(): Promise<NewsPost[]> {
+    const res = await apiClient.get<NewsPost[]>("/news/public");
+    return res.data.map(mapPost);
   },
 
-  create(input: { title: string; summary: string; content: string; type: NewsPostType; author: string }): NewsPost {
-    const post: NewsPost = {
-      id: crypto.randomUUID(),
-      title: input.title.trim(),
-      summary: input.summary.trim(),
-      content: input.content.trim(),
-      type: input.type,
-      published: false,
-      createdAt: new Date().toISOString(),
-      publishedAt: null,
-      author: input.author,
-    };
-    write([post, ...read()]);
-    return post;
+  async create(input: NewsPayload): Promise<NewsPost> {
+    const res = await apiClient.post<NewsPost>("/news", input);
+    return mapPost(res.data);
   },
 
-  setPublished(id: string, published: boolean): void {
-    const posts = read().map((post) =>
-      post.id === id
-        ? { ...post, published, publishedAt: published ? new Date().toISOString() : null }
-        : post,
-    );
-    write(posts);
+  async update(id: number, input: Partial<NewsPayload>): Promise<NewsPost> {
+    const res = await apiClient.patch<NewsPost>(`/news/${id}`, input);
+    return mapPost(res.data);
   },
 
-  remove(id: string): void {
-    write(read().filter((post) => post.id !== id));
+  async setPublished(id: number, published: boolean): Promise<NewsPost> {
+    return this.update(id, { published });
+  },
+
+  async remove(id: number): Promise<void> {
+    await apiClient.delete(`/news/${id}`);
   },
 };
+

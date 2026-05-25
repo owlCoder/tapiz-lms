@@ -140,7 +140,7 @@ export default function FMAssistantsPage() {
         <section>
           <SectionHeader num="01" title={t("fm.assistants.section")} />
           <div className="border border-border">
-            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+            <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {[t("fm.assistants.columns.name"), t("fm.assistants.columns.email"), t("fm.assistants.columns.status"), t("fm.assistants.columns.actions")].map((h) => (
@@ -187,3 +187,4 @@ export default function FMAssistantsPage() {
     </Layout>
   );
 }
+

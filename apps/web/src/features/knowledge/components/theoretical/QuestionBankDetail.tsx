@@ -58,7 +58,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.addQuestion(bankId, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "TaÄno", is_correct: form.trueFalseCorrect === "true" }, { text: "NetaÄno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Ta\u010dno", is_correct: form.trueFalseCorrect === "true" }, { text: "Neta\u010dno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: async (res) => {
@@ -77,7 +77,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "TaÄno", is_correct: form.trueFalseCorrect === "true" }, { text: "NetaÄno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "Ta\u010dno", is_correct: form.trueFalseCorrect === "true" }, { text: "Neta\u010dno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
     onSuccess: async () => {
@@ -102,7 +102,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     setEditingQuestion(q);
     setShowForm(false);
     const tfCorrect = q.type === "truefalse"
-      ? (q.options.find(o => o.is_correct)?.text === "TaÄno" ? "true" : "false")
+      ? (q.options.find(o => o.is_correct)?.text === "Ta\u010dno" ? "true" : "false")
       : "true";
     setForm({
       text: q.text,
@@ -197,7 +197,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-mono mb-1 text-txt-4">
-                    #{i + 1} Â· {t(`banks.typeLabels.${q.type}`)} Â· {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
+                    #{i + 1} {"\u00b7"} {t(`banks.typeLabels.${q.type}`)} {"\u00b7"} {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
                   </p>
                   <p className="text-sm text-txt-1">{q.text}</p>
                 </div>

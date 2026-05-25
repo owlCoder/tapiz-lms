@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { newsService } from "../../features/news/services/newsService";
-import type { NewsPostType } from "../../features/news/models/NewsPost";
+import type { NewsPost, NewsPostType } from "../../features/news/models/NewsPost";
+import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 
 const TYPE_LABEL: Record<NewsPostType, string> = {
   maintenance: "Održavanje",
@@ -10,7 +12,19 @@ const TYPE_LABEL: Record<NewsPostType, string> = {
 };
 
 export default function NewsPage() {
-  const posts = newsService.listPublic();
+  const [posts, setPosts] = useState<NewsPost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const run = async () => {
+      try {
+        setPosts(await newsService.listPublic());
+      } finally {
+        setLoading(false);
+      }
+    };
+    void run();
+  }, []);
 
   return (
     <>
@@ -25,7 +39,8 @@ export default function NewsPage() {
             <Link to="/" className="text-sm text-txt-3 hover:text-primary-300 transition-colors">Nazad</Link>
           </div>
 
-          {posts.length === 0 && (
+          {loading && <div className="text-sm text-txt-3">Učitavanje...</div>}
+          {!loading && posts.length === 0 && (
             <div className="border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
               Trenutno nema objavljenih vesti.
             </div>
@@ -42,7 +57,10 @@ export default function NewsPage() {
                 </div>
                 <h2 className="text-xl font-display font-semibold text-txt-1 mt-3">{post.title}</h2>
                 <p className="text-sm text-txt-3 mt-2">{post.summary}</p>
-                <div className="text-sm text-txt-2 mt-4 whitespace-pre-wrap">{post.content}</div>
+                <div
+                  className="news-markdown-preview mt-4"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(post.contentMarkdown) }}
+                />
               </article>
             ))}
           </div>
@@ -51,3 +69,4 @@ export default function NewsPage() {
     </>
   );
 }
+

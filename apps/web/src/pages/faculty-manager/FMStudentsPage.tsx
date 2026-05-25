@@ -52,7 +52,7 @@ export default function FMStudentsPage() {
         <section>
           <SectionHeader num="01" title={t("students.section")} />
           <div className="border border-border">
-            <table className="w-full text-sm" style={{ borderCollapse: "collapse" }}>
+            <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {[t("fm.students.columns.name"), t("fm.students.columns.email"), t("fm.students.columns.major"), t("fm.students.columns.status"), t("fm.students.columns.actions")].map((h) => (
@@ -87,3 +87,4 @@ export default function FMStudentsPage() {
     </Layout>
   );
 }
+

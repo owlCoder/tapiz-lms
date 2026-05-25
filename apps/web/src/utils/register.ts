@@ -5,42 +5,36 @@ const ACADEMIC_EMAIL_REGEX = /@(.*\.)?(ac\.rs|edu\.rs)$/i;
 /** Transliterates Serbian Cyrillic/Latin special chars to ASCII. */
 function transliterateSrb(str: string): string {
   return str
-    // ÐŸÑ€Ð²Ð¾: Ð‹Ð¸Ñ€Ð¸Ð»Ð¸Ñ†Ð° â†’ Ð›Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð° (ÑÐ° Ð´Ð¸Ñ˜Ð°ÐºÑ€Ð¸Ñ‚Ð¸Ñ†Ð¸Ð¼Ð°)
-    .replace(/[Ð°Ð]/g, "a").replace(/[Ð±Ð‘]/g, "b").replace(/[Ð²Ð’]/g, "v")
-    .replace(/[Ð³Ð“]/g, "g").replace(/[Ð´Ð”]/g, "d").replace(/[ÐµÐ•]/g, "e")
-    .replace(/[Ð¶Ð–]/g, "Å¾").replace(/[Ð·Ð—]/g, "z").replace(/[Ð¸Ð˜]/g, "i")
-    .replace(/[Ñ˜Ðˆ]/g, "j").replace(/[ÐºÐš]/g, "k").replace(/[Ð»Ð›]/g, "l")
-    .replace(/[Ñ™Ð‰]/g, "lj")  // â† Ð‰ â†’ lj
-    .replace(/[Ð¼Ðœ]/g, "m").replace(/[Ð½Ð]/g, "n")
-    .replace(/[ÑšÐŠ]/g, "nj")  // â† ÐŠ â†’ nj
-    .replace(/[Ð¾Ðž]/g, "o").replace(/[Ð¿ÐŸ]/g, "p").replace(/[Ñ€Ð ]/g, "r")
-    .replace(/[ÑÐ¡]/g, "s").replace(/[Ñ‚Ð¢]/g, "t").replace(/[ÑƒÐ£]/g, "u")
-    .replace(/[Ñ„Ð¤]/g, "f").replace(/[Ñ…Ð¥]/g, "h").replace(/[Ñ†Ð¦]/g, "c")
-    .replace(/[Ñ‡Ð§]/g, "Ä").replace(/[Ñ›Ð‹]/g, "Ä‡")  // â† Ð‹ â†’ Ä‡
-    .replace(/[ÑˆÐ¨]/g, "Å¡")
-    .replace(/[ÑŸÐ]/g, "dÅ¾")  // â† Ð â†’ dÅ¾
-    .replace(/[Ñ’Ð‚]/g, "Ä‘")   // â† Ð‚ â†’ Ä‘
-    
-    // Ð—Ð°Ñ‚Ð¸Ð¼: Ð›Ð°Ñ‚Ð¸Ð½Ð¸Ñ‡Ð½Ð¸ Ð´Ð¸Ñ˜Ð°ÐºÑ€Ð¸Ñ‚Ð¸Ñ†Ð¸ â†’ ASCII
-    .replace(/Ä‘/g, "dj")
-    .replace(/Ä/g, "dj")
-    .replace(/dÅ¾/g, "dz")
-    .replace(/DÅ¾/g, "dz")
-    .replace(/DÅ½/g, "dz")
-    .replace(/lj/g, "lj")     // Ð‰ Ð¾ÑÑ‚Ð°Ñ˜Ðµ lj (Ð½ÐµÐ¼Ð° ASCII Ð·Ð°Ð¼ÐµÐ½Ñƒ)
-    .replace(/nj/g, "nj")     // ÐŠ Ð¾ÑÑ‚Ð°Ñ˜Ðµ nj (Ð½ÐµÐ¼Ð° ASCII Ð·Ð°Ð¼ÐµÐ½Ñƒ)
-    .replace(/[ÄÄ‡Ä†ÄŒ]/g, "c")
-    .replace(/[Å¡Å ]/g, "s")
-    .replace(/[Å¾Å½]/g, "z")
-    
-    // ÐÐ° ÐºÑ€Ð°Ñ˜Ñƒ: ÑƒÐºÐ»Ð¾Ð½Ð¸ ÑÐ²Ðµ ÑˆÑ‚Ð¾ Ð½Ð¸Ñ˜Ðµ a-z Ð¸Ð»Ð¸ 0-9
+    // First: Cyrillic -> Latin.
+    .replace(/[\u0430\u0410]/g, "a").replace(/[\u0431\u0411]/g, "b").replace(/[\u0432\u0412]/g, "v")
+    .replace(/[\u0433\u0413]/g, "g").replace(/[\u0434\u0414]/g, "d").replace(/[\u0435\u0415]/g, "e")
+    .replace(/[\u0436\u0416]/g, "z").replace(/[\u0437\u0417]/g, "z").replace(/[\u0438\u0418]/g, "i")
+    .replace(/[\u0458\u0408]/g, "j").replace(/[\u043a\u041a]/g, "k").replace(/[\u043b\u041b]/g, "l")
+    .replace(/[\u0459\u0409]/g, "lj")
+    .replace(/[\u043c\u041c]/g, "m").replace(/[\u043d\u041d]/g, "n")
+    .replace(/[\u045a\u040a]/g, "nj")
+    .replace(/[\u043e\u041e]/g, "o").replace(/[\u043f\u041f]/g, "p").replace(/[\u0440\u0420]/g, "r")
+    .replace(/[\u0441\u0421]/g, "s").replace(/[\u0442\u0422]/g, "t").replace(/[\u0443\u0423]/g, "u")
+    .replace(/[\u0444\u0424]/g, "f").replace(/[\u0445\u0425]/g, "h").replace(/[\u0446\u0426]/g, "c")
+    .replace(/[\u0447\u0427]/g, "c").replace(/[\u045b\u040b]/g, "c")
+    .replace(/[\u0448\u0428]/g, "s")
+    .replace(/[\u045f\u040f]/g, "dz")
+    .replace(/[\u0452\u0402]/g, "dj")
+    // Then: Latin diacritics -> ASCII.
+    .replace(/[\u010d\u0107\u0106\u010c]/g, "c")
+    .replace(/[\u0161\u0160]/g, "s")
+    .replace(/[\u017e\u017d]/g, "z")
+    .replace(/[\u0111\u0110]/g, "dj")
+    .replace(/d[\u017e\u017d]/g, "dz")
+    .replace(/D[\u017e\u017d]/g, "dz")
+    // Finally: keep only a-z and digits.
     .replace(/[^a-z0-9]/gi, "");
 }
 
 /**
  * Generates institutional email using a generic academic domain.
  * Format: prezime.smerBrojUpisa.godinaUpisa@ftn.ac.rs
- * Example: PR 55/2020, Danijel Jovanovic â†’ jovanovic.pr55.2020@ftn.ac.rs
+ * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@ftn.ac.rs
  * The suffix is only a default; user can override with any valid academic email.
  */
 export function generateEmail(
@@ -62,7 +56,7 @@ export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => C
 export const STEPS = [
   { label: "Studije",      desc: "Smer i indeks"        },
   { label: "Institucija",  desc: "Univerzitet i fakultet" },
-  { label: "LiÄni podaci", desc: "Ime i kontakt"          },
+  { label: "Li\u010dni podaci", desc: "Ime i kontakt"          },
   { label: "Lozinka",      desc: "Pristup nalogu"         },
 ];
 
@@ -97,13 +91,13 @@ export const defaultForm: RegisterForm = {
 export function validateStep(step: number, form: RegisterForm): string | null {
   if (step === 0) {
     const idx = parseInt(form.indexNumber);
-    if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti izmeÄ‘u 1 i 300";
+    if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti izmedju 1 i 300";
   }
-  // step 1 (institution) is optional â€” no validation required
+  // step 1 (institution) is optional - no validation required
   if (step === 2) {
     if (!form.lastName.trim() || !form.firstName.trim()) return "Ime i prezime su obavezni";
     if (!form.email.includes("@") || !form.email.includes(".")) return "Email adresa nije ispravna";
-    if (!ACADEMIC_EMAIL_REGEX.test(form.email.trim())) return "Email mora zavrÅ¡avati na ac.rs ili edu.rs";
+    if (!ACADEMIC_EMAIL_REGEX.test(form.email.trim())) return "Email mora zavrsavati na ac.rs ili edu.rs";
   }
   if (step === 3) {
     if (form.password.length < 8) return "Lozinka mora imati najmanje 8 karaktera";
@@ -114,9 +108,9 @@ export function validateStep(step: number, form: RegisterForm): string | null {
 
 export function passwordStrength(pw: string): { level: number; label: string; color: string } {
   const len = pw.length;
-  if (len >= 12) return { level: 4, label: "OdliÄna",    color: "bg-emerald-500" };
+  if (len >= 12) return { level: 4, label: "Odlicna",    color: "bg-emerald-500" };
   if (len >= 10) return { level: 3, label: "Dobra",      color: "bg-primary-500" };
   if (len >= 8)  return { level: 2, label: "Prihvatljiva", color: "bg-amber-400" };
-  return          { level: 1, label: "SuviÅ¡e kratka", color: "bg-red-400" };
+  return          { level: 1, label: "Suvise kratka", color: "bg-red-400" };
 }
 

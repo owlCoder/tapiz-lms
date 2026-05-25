@@ -2,7 +2,7 @@
   "page": {
     "title": "Subjects",
     "subtitle": "{{count}} active subjects",
-    "info": "Manage subjects â€” add new, archive or reactivate existing ones.",
+    "info": "Manage subjects — add new, archive or reactivate existing ones.",
     "newSubject": "New subject"
   },
   "toasts": {
@@ -92,7 +92,7 @@
       "majorPlaceholder": "CS",
       "indexPlaceholder": "123",
       "yearPlaceholder": "2023",
-      "groupPlaceholder": "â€”"
+      "groupPlaceholder": "—"
     },
     "add": {
       "title": "Add student",
@@ -109,7 +109,7 @@
       "passwordPlaceholder": "Minimum 8 characters",
       "revertEmail": "Revert to auto",
       "emailManual": "Email was manually edited",
-      "emailAuto": "Email is auto-generated â€” you can edit it",
+      "emailAuto": "Email is auto-generated — you can edit it",
       "emailHint": "Fill in last name, major and student ID for auto email",
       "confirm": "Confirm",
       "creating": "Creating...",
@@ -123,7 +123,7 @@
       "errEmail": "Email address is not valid.",
       "errPassword": "Password must have at least 8 characters.",
       "indexPlaceholder": "e.g. 55",
-      "groupPlaceholder": "1â€“100",
+      "groupPlaceholder": "1–100",
       "lastNamePlaceholder": "Smith",
       "firstNamePlaceholder": "John",
       "emailPlaceholder": "lastname.cs55.2020@example.com"
@@ -132,7 +132,7 @@
   "grades": {
     "page": {
       "title": "My Points",
-      "subtitle": "{{count}} subjects Â· {{sheets}} sheets",
+      "subtitle": "{{count}} subjects · {{sheets}} sheets",
       "noSheets": "No score sheets",
       "info": "Overview of your points across all subjects you're enrolled in. Each subject shows score sheets with columns created by the assistant.",
       "empty": "Assistants haven't created score sheets for your subjects yet."
@@ -155,7 +155,7 @@
     "edit": "Edit",
     "delete": "Delete",
     "deleteTitle": "Delete material",
-    "deleteDesc": "Are you sure? This action is irreversible and deletes all attached files.",
+    "deleteDesc": "Are you sure This action is irreversible and deletes all attached files.",
     "emptyState": "No materials. Create the first material.",
     "item_one": "{{count}} item",
     "item_other": "{{count}} items",
@@ -214,7 +214,7 @@
     "emptyStudent": "No posts for this subject.",
     "attachments": "Attachments ({{count}})",
     "deleteTitle": "Delete post",
-    "deleteDesc": "Are you sure? This action is irreversible and deletes all attached files.",
+    "deleteDesc": "Are you sure This action is irreversible and deletes all attached files.",
     "delete": "Delete",
     "titleLabel": "Title",
     "contentLabel": "Content",
@@ -279,7 +279,7 @@
   "card": {
     "inactive": "inactive",
     "absenceTooltip": "Maximum allowed absences",
-    "selfEnrollOn": "Self-enrollment is enabled â€” click to disable",
+    "selfEnrollOn": "Self-enrollment is enabled — click to disable",
     "selfEnrollOff": "Click to allow students to self-enroll",
     "enroll": "Enroll",
     "editTooltip": "Edit subject data",
@@ -334,7 +334,7 @@
   "trendPage": {
     "title": "Student detail view",
     "subtitle": "Attendance by sessions, weeks and subject progress",
-    "info": "Detailed attendance and progress view per student â€” weekly activity, scores by subject and attendance history. Select a student on the left.",
+    "info": "Detailed attendance and progress view per student — weekly activity, scores by subject and attendance history. Select a student on the left.",
     "panelTitle": "Students",
     "panelSubtitle": "Select a student to view activity",
     "filterHint": "Filter by major, enrollment year, subject or search",

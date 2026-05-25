@@ -203,7 +203,7 @@
     "stop": "Arrêter la maintenance",
     "start": "Démarrer la maintenance",
     "confirm": "Confirmer la maintenance",
-    "confirmQuestion": "Démarrer la maintenance pour {{duration}} min ? Tous les étudiants seront déconnectés.",
+    "confirmQuestion": "Démarrer la maintenance pour {{duration}} min  Tous les étudiants seront déconnectés.",
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler"
   },

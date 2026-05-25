@@ -278,7 +278,7 @@
     "deleteIncident": "Delete incident",
     "delete": "Delete",
     "deleteIncidentTitle": "Delete incident",
-    "deleteIncidentDesc": "Are you sure you want to delete {{title}}? All updates will be deleted.",
+    "deleteIncidentDesc": "Are you sure you want to delete {{title}} All updates will be deleted.",
     "deleteUpdateTitle": "Delete update",
     "deleteUpdateDesc": "Are you sure you want to delete this update?"
   }
