@@ -94,8 +94,6 @@
   "assistants": {
     "title": "Assistants",
     "subtitle": "Lien institutionnel et activation · {{count}} membre(s) du personnel enseignant",
-    "info": "Vue d'ensemble de tous les assistants avec recherche, changement d'institution et activation de compte. Le plan est hérité de la faculté.",
-    "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "section": "LISTE DES ASSISTANTS",
     "columns": {
       "name": "NOM ET PRÉNOM",
@@ -105,6 +103,8 @@
       "actions": "ACTIONS"
     },
     "empty": "Aucun assistant",
+    "info": "Vue d'ensemble de tous les assistants avec recherche, changement d'institution et activation de compte. Le plan est hérité de la faculté.",
+    "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
       "deactivateDesc": "L'assistant ne pourra plus se connecter au système.",
@@ -118,9 +118,6 @@
     "title": "Facultés",
     "subtitleSelected": "{{count}} facultés · {{name}}",
     "subtitleEmpty": "Sélectionnez une université pour voir les facultés",
-    "toggleOpen": "Nouvelle faculté",
-    "toggleClose": "Fermer",
-    "info": "Gestion des facultés par université — modification des données, des plans et des licences.",
     "sectionUniversity": "SÉLECTION DE L'UNIVERSITÉ",
     "section": "LISTE DES FACULTÉS",
     "columns": {
@@ -131,6 +128,9 @@
       "actions": "ACTIONS"
     },
     "universityLabel": "Université",
+    "toggleOpen": "Nouvelle faculté",
+    "toggleClose": "Fermer",
+    "info": "Gestion des facultés par université — modification des données, des plans et des licences.",
     "empty": "Aucune faculté",
     "confirm": {
       "deleteTitle": "Supprimer \"{{name}}\" ?",
@@ -169,8 +169,6 @@
   "students": {
     "title": "Étudiants",
     "subtitle": "Activation et faculté · {{count}} étudiants",
-    "info": "Vue d'ensemble de tous les étudiants enregistrés avec recherche, modification des données et changement de statut de compte.",
-    "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "section": "LISTE DES ÉTUDIANTS",
     "columns": {
       "name": "NOM ET PRÉNOM",
@@ -181,6 +179,8 @@
       "actions": "ACTIONS"
     },
     "empty": "Aucun étudiant",
+    "info": "Vue d'ensemble de tous les étudiants enregistrés avec recherche, modification des données et changement de statut de compte.",
+    "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
       "deactivateDesc": "L'étudiant ne pourra plus se connecter au système.",
@@ -193,10 +193,7 @@
   "facultyManagers": {
     "title": "Responsables de faculté",
     "subtitle": "Gestion des accès par faculté · {{count}} responsables",
-    "toggleOpen": "Nouveau responsable",
-    "toggleClose": "Fermer",
-    "info": "Vue d'ensemble et gestion des responsables de faculté — création de compte, modification des données et contrôle d'accès.",
-    "section": "LISTE DES MANAGERS",
+    "section": "LISTE DES RESPONSABLES",
     "columns": {
       "name": "NOM",
       "email": "E-MAIL",
@@ -204,7 +201,10 @@
       "status": "STATUT",
       "actions": "ACTIONS"
     },
-    "empty": "Aucun manager",
+    "empty": "Aucun responsable",
+    "toggleOpen": "Nouveau responsable",
+    "toggleClose": "Fermer",
+    "info": "Vue d'ensemble et gestion des responsables de faculté — création de compte, modification des données et contrôle d'accès.",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
       "deactivateDesc": "Le responsable ne pourra plus se connecter au système.",
@@ -318,21 +318,21 @@
     "deleteIncident": "Supprimer l'incident",
     "delete": "Supprimer",
     "deleteIncidentTitle": "Supprimer l'incident",
-    "deleteIncidentDesc": "Êtes-vous sûr de vouloir supprimer {{title}}  Toutes les mises à jour seront supprimées.",
+    "deleteIncidentDesc": "Êtes-vous sûr de vouloir supprimer {{title}} ? Toutes les mises à jour seront supprimées.",
     "deleteUpdateTitle": "Supprimer la mise à jour",
     "deleteUpdateDesc": "Êtes-vous sûr de vouloir supprimer cette mise à jour ?"
   },
   "news": {
-    "pageTitle": "Gestion des actualites",
-    "subtitle": "Creez et publiez des actualites pour la page publique /news.",
-    "sectionKicker": "Controle de la newsroom publique",
-    "banner": "Vue d'ensemble des publications publiques, maintenances planifiees et annonces de service.",
+    "pageTitle": "Gestion des actualités",
+    "subtitle": "Créez et publiez des actualités pour la page publique /news.",
+    "sectionKicker": "Contrôle de la newsroom publique",
+    "banner": "Vue d'ensemble des publications publiques, maintenances planifiées et annonces de service.",
     "openComposer": "Nouvelle publication",
-    "closeComposer": "Fermer l'editeur",
+    "closeComposer": "Fermer l'éditeur",
     "newPost": "Nouvelle publication",
     "titlePlaceholder": "Titre",
-    "summaryPlaceholder": "Resume court",
-    "contentPlaceholder": "Contenu markdown...",
+    "summaryPlaceholder": "Résumé court",
+    "contentPlaceholder": "Contenu Markdown...",
     "compressing": "Compression...",
     "addImage": "Ajouter une image",
     "saving": "Enregistrement...",
@@ -341,30 +341,30 @@
     "loading": "Chargement...",
     "empty": "Aucune publication.",
     "publish": "Publier",
-    "unpublish": "Retirer de news",
+    "unpublish": "Retirer des actualités",
     "delete": "Supprimer",
     "types": {
       "maintenance": "Maintenance",
-      "news": "Actualite",
+      "news": "Actualité",
       "info": "Information"
     },
     "editPost": "Modifier la publication",
-    "updatePost": "Enregistrer les modifications",
+    "updatePost": "Mettre à jour la publication",
     "edit": "Modifier",
     "cancel": "Annuler",
-    "requiredError": "Le titre, le resume et le contenu sont obligatoires.",
-    "toastCreated": "Publication enregistree.",
-    "toastUpdated": "Publication mise a jour.",
-    "toastDeleted": "Publication supprimee.",
-    "toastDeleteError": "Echec de la suppression de la publication.",
-    "toastPublished": "Publication publiee.",
-    "toastUnpublished": "Publication retiree de la page publique.",
-    "toastPublishError": "Echec de la mise a jour du statut de publication.",
-    "toastCreateError": "Echec de l'enregistrement de la publication.",
-    "toastUpdateError": "Echec de la mise a jour de la publication.",
-    "toastLoadError": "Echec du chargement des publications.",
-    "create": "Creer",
+    "requiredError": "Le titre, le résumé et le contenu sont obligatoires.",
+    "toastCreated": "Publication enregistrée.",
+    "toastUpdated": "Publication mise à jour.",
+    "toastDeleted": "Publication supprimée.",
+    "toastDeleteError": "Échec de la suppression de la publication.",
+    "toastPublished": "Publication publiée.",
+    "toastUnpublished": "Publication retirée de la page publique.",
+    "toastPublishError": "Échec de la mise à jour du statut de publication.",
+    "toastCreateError": "Échec de l'enregistrement de la publication.",
+    "toastUpdateError": "Échec de la mise à jour de la publication.",
+    "toastLoadError": "Échec du chargement des publications.",
+    "create": "Créer",
     "searchPlaceholder": "Rechercher des publications...",
-    "noResults": "Aucune publication ne correspond a la recherche."
+    "noResults": "Aucune publication ne correspond à la recherche."
   }
 }

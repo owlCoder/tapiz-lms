@@ -5,7 +5,7 @@
   "nav": {
     "account": "Compte",
     "update": "Mises à jour",
-    "about": "Infos"
+    "about": "À propos"
   },
   "sections": {
     "account": "Compte",
@@ -13,8 +13,8 @@
     "appInfo": "Informations sur l'application"
   },
   "roles": {
-    "superAdmin": "Super Admin",
-    "facultyManager": "Responsable de faculté",
+    "superAdmin": "Super administrateur",
+    "facultyManager": "Gestionnaire de faculté",
     "assistant": "Personnel enseignant",
     "student": "Étudiant"
   },
@@ -75,10 +75,10 @@
     "description": "Saisissez votre mot de passe actuel et choisissez-en un nouveau.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",
-    "minChars": "Minimum 8 caract?res",
+    "minChars": "Minimum 8 caractères",
     "confirmPassword": "Confirmer le nouveau mot de passe",
     "errors": {
-      "minLength": "Le nouveau mot de passe doit contenir au moins 8 caract?res",
+      "minLength": "Le nouveau mot de passe doit contenir au moins 8 caractères",
       "noMatch": "Les mots de passe ne correspondent pas",
       "changeError": "Erreur lors du changement de mot de passe"
     }
@@ -87,9 +87,9 @@
     "checking": "Vérification...",
     "checkUpdates": "Vérifier les mises à jour",
     "upToDate": "L'application est à jour",
-    "tagChecking": "// SYSTÈME · MISE À JOUR",
+    "tagChecking": "// SYSTÈME · VÉRIFICATION",
     "tagUpToDate": "// SYSTÈME · À JOUR",
-    "descIdle": "Les mises à jour régulières garantissent les derniers correctifs de sécurité, les optimisations de performances et les améliorations. Cliquez pour vérifier si une nouvelle version est disponible.",
+    "descIdle": "Les mises à jour régulières garantissent les derniers correctifs de sécurité, les optimisations de performances et les améliorations. Cliquez sur le bouton pour vérifier si une nouvelle version est disponible.",
     "descChecking": "Vérification du serveur pour la dernière version en cours...",
     "descUpToDate": "Vous utilisez déjà la dernière version disponible de Tapiz."
   }

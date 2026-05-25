@@ -14,6 +14,7 @@
     "morning": "Bonjour",
     "afternoon": "Bon après-midi",
     "evening": "Bonsoir",
+    "managerFallback": "Responsable",
     "days": {
       "0": "DIM",
       "1": "LUN",
@@ -22,8 +23,7 @@
       "4": "JEU",
       "5": "VEN",
       "6": "SAM"
-    },
-    "managerFallback": "Responsable"
+    }
   },
   "student": {
     "kpi": {
@@ -181,7 +181,7 @@
     "servicesLabel": "Services",
     "updated": "Mis à jour :",
     "appName": "Tapiz LMS",
-    "appDesc": "Suivi des présences et des notes\npour les établissements d'enseignement.",
+    "appDesc": "Suivi des présences et des notes pour les établissements d'enseignement.",
     "version": "Version",
     "environment": "Environnement",
     "author": "Auteur",
@@ -203,7 +203,7 @@
     "stop": "Arrêter la maintenance",
     "start": "Démarrer la maintenance",
     "confirm": "Confirmer la maintenance",
-    "confirmQuestion": "Démarrer la maintenance pour {{duration}} min  Tous les étudiants seront déconnectés.",
+    "confirmQuestion": "Démarrer la maintenance pour {{duration}} min ? Tous les étudiants seront déconnectés.",
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler"
   },
@@ -263,6 +263,7 @@
     "featuresLabel": "Fonctionnalités incluses",
     "upgradeBtn": "Améliorer le forfait",
     "expiry": "Expiration : après la phase bêta",
+    "expiryDate": "Expire le",
     "starter": {
       "price": "Gratuit",
       "period": "",
@@ -304,8 +305,7 @@
         "Garantie de disponibilité SLA",
         "Gestionnaire de compte dédié"
       ]
-    },
-    "expiryDate": "Expire le"
+    }
   },
   "fm": {
     "label": "GESTIONNAIRE DE FACULTÉ · TAPIZ LMS",

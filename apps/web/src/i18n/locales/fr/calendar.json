@@ -15,7 +15,7 @@
     "title": "Absences",
     "subtitle": "Étudiants ayant manqué la présence via scan QR ou séance tenue",
     "selectSubject": "Sélectionnez une matière pour voir les absences QR.",
-    "info": "Ce rapport affiche les etudiants inscrits qui n'ont enregistre aucune presence (ou sont sous le seuil defini), que la presence soit saisie par QR ou manuellement. Utilisez les filtres pour affiner la recherche."
+    "info": "Ce rapport affiche les étudiants inscrits qui n'ont enregistré aucune présence (ou sont sous le seuil défini), que la présence soit saisie par QR ou manuellement. Utilisez les filtres pour affiner la recherche."
   },
   "shared": {
     "today": "Aujourd'hui",

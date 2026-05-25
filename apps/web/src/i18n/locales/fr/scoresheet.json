@@ -38,7 +38,7 @@
   },
   "toolbar": {
     "searchPlaceholder": "Rechercher dans le tableau...",
-    "shiftEnterHint": "Shift+Enter pour insérer une nouvelle ligne dans les colonnes texte",
+    "shiftEnterHint": "Shift+Entrée pour insérer une nouvelle ligne dans les colonnes texte",
     "doubleClickHint": "Double-cliquez sur une cellule pour la modifier",
     "transferredPoints": "Points transférés",
     "saving": "Enregistrement...",
@@ -72,8 +72,8 @@
     "deleteColDesc": "Cette action est permanente.",
     "deleteRowTitle": "Supprimer la ligne",
     "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
-    "deleteSheetTitle": "Supprimer le tableau",
-    "deleteSheetDesc": "Tout le tableau sera supprimé. Cette action est permanente."
+    "deleteSheetTitle": "Supprimer la feuille",
+    "deleteSheetDesc": "Toute la feuille sera supprimée. Cette action est permanente."
   },
   "transfer": {
     "title": "Transfert de points",
@@ -81,7 +81,7 @@
     "done": "Transfert terminé",
     "transferredCount": "<bold>{{count}}</bold> valeurs de cellules transférées",
     "doneBtn": "Terminé",
-    "sourceLabel": "Tableau source",
+    "sourceLabel": "Feuille source",
     "selectSource": "— Sélectionner —",
     "mappingLabel": "Correspondance des colonnes",
     "noNumericCols": "Aucune colonne numérique.",
@@ -101,7 +101,7 @@
   },
   "diff": {
     "title": "Vue comparative des modifications",
-    "subtitle": "Modifications entre les versions du tableau",
+    "subtitle": "Modifications entre les versions de la feuille",
     "noChanges": "Aucune différence",
     "identicalContent": "Les deux versions ont un contenu identique",
     "badgeCells": "modifications de points",
@@ -129,12 +129,9 @@
     "restoreTitle": "Restaurer",
     "deleteTitle": "Supprimer"
   },
-  "quiz": {
-    "attemptNumber": "#{{number}}"
-  },
   "autoVersion": {
     "title": "Sauvegarde automatique des versions",
-    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement: 5 minutes). Les 30 dernières versions sont conservées."
+    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement : 5 minutes). Les 30 dernières versions sont conservées."
   },
   "colModal": {
     "addTitle": "Ajouter une colonne",

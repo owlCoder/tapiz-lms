@@ -113,9 +113,9 @@
     }
   },
   "fmGuide": {
-    "badge": "TAPIZ LMS · FACULTY MANAGER",
-    "title": "Guide — Panneau du responsable de faculté",
-    "intro": "En tant que responsable de faculté, vous gérez le personnel et les étudiants de votre faculté. Voici un aperçu des fonctions principales.",
+    "badge": "TAPIZ LMS · GESTIONNAIRE DE FACULTÉ",
+    "title": "Guide — Panneau du gestionnaire de faculté",
+    "intro": "En tant que gestionnaire de faculté, vous gérez le personnel et les étudiants de votre faculté. Voici un aperçu des fonctions principales.",
     "note": "Remarque",
     "noteText": "Les actions que vous effectuez s'appliquent exclusivement aux enseignants et aux étudiants de votre faculté. Pour les modifications au niveau institutionnel, contactez le super administrateur.",
     "close": "Fermer",

@@ -43,9 +43,19 @@
   },
   "filters": {
     "allSessions": "Toutes les séances",
-    "sessionNumber": "Séance #{{number}}",
+    "sessionNumber": "Séance n°{{number}}",
     "searchPlaceholder": "Rechercher des étudiants...",
     "clearFilters": "Effacer les filtres"
+  },
+  "attendanceTable": {
+    "colStudent": "Étudiant",
+    "colSession": "Séance",
+    "colType": "Type de séance",
+    "colRecorded": "Enregistré",
+    "colActions": "Actions",
+    "markAbsent": "Absence",
+    "deleting": "Suppression...",
+    "empty": "Aucune présence enregistrée."
   },
   "sessionTable": {
     "student": "Étudiant",
@@ -65,10 +75,10 @@
     "noSessions": "Cette matière n'a aucune séance enregistrée.",
     "noResults": "Aucun étudiant ne correspond à ce filtre.",
     "filterZero": "Zéro présence",
-    "filterLow": "Moins de 25%",
+    "filterLow": "Moins de 25 %",
     "filterAll": "Tous les étudiants",
     "filterZeroTooltip": "Étudiants sans séances enregistrées",
-    "filterLowTooltip": "Étudiants avec un taux de présence inférieur à 25% du total",
+    "filterLowTooltip": "Étudiants avec un taux de présence inférieur à 25 % du total des séances",
     "searchPlaceholder": "Rechercher par nom, identifiant...",
     "colStudent": "Étudiant",
     "colIndex": "Identifiant",
@@ -87,6 +97,19 @@
   "donut": {
     "present": "Présents",
     "absent": "Absents"
+  },
+  "qrCard": {
+    "title": "QR dynamique",
+    "revokeBtn": "Révoquer le code QR",
+    "rotateBtn": "Actualiser le code QR",
+    "rotateTitle": "Actualiser manuellement le code QR",
+    "sessionExpired": "SESSION EXPIRÉE",
+    "sessionNumber": "Séance n°{{number}}",
+    "sessionFallback": "Séance",
+    "refreshesIn": "se rafraîchit dans",
+    "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
+    "rotateError": "Erreur lors de l'actualisation du code QR – veuillez réessayer manuellement.",
+    "revokeError": "Erreur lors de la révocation du code QR."
   },
   "shared": {
     "present": "Présent",
@@ -122,19 +145,6 @@
       "deleteDesc": "Cette action supprimera définitivement la séance et toutes les présences enregistrées. Cette action est irréversible."
     }
   },
-  "qrCard": {
-    "title": "QR rotatif",
-    "revokeBtn": "Révoquer le code QR",
-    "rotateBtn": "Faire pivoter le code QR",
-    "rotateTitle": "Actualiser manuellement le code QR",
-    "sessionExpired": "SESSION EXPIRÉE",
-    "sessionNumber": "Séance #{{number}}",
-    "sessionFallback": "Séance",
-    "refreshesIn": "se renouvelle dans",
-    "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
-    "rotateError": "Erreur lors de la rotation du code QR – veuillez réessayer manuellement.",
-    "revokeError": "Erreur lors de la révocation du code QR."
-  },
   "qr": {
     "page": {
       "title": "Créer un code QR",
@@ -152,15 +162,5 @@
       "noActiveQRs": "Aucun code QR actif",
       "noActiveQRsHint": "Créez un nouveau code"
     }
-  },
-  "attendanceTable": {
-    "colStudent": "Etudiant",
-    "colSession": "Seance",
-    "colType": "Type de seance",
-    "colRecorded": "Enregistre",
-    "colActions": "Actions",
-    "markAbsent": "Absence",
-    "deleting": "Suppression...",
-    "empty": "Aucune presence enregistree."
   }
 }

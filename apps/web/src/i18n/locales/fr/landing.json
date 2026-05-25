@@ -51,9 +51,9 @@
       "headline": "Gérez les cours sans tracas.",
       "description": "Présence QR, feuilles de notes et analytique — tout en un seul endroit. L'installation prend moins d'une minute.",
       "qr": {
-        "label": "QR PRÉSENCE",
+        "label": "PRÉSENCE PAR QR",
         "title": "Scan en 2 secondes",
-        "body": "QR dynamique rafraîchi toutes les 30s."
+        "body": "QR dynamique rafraîchi toutes les 30 secondes."
       },
       "scores": {
         "label": "FEUILLES DE NOTES",
@@ -83,7 +83,7 @@
       "description": "Tous les relevés et résultats toujours disponibles, toujours précis — depuis n'importe quel appareil sans installation.",
       "progress": "Votre progression · Semestre 2",
       "qr": {
-        "label": "QR PRÉSENCE",
+        "label": "PRÉSENCE PAR QR",
         "title": "Présence en 2 secondes",
         "body": "Ouvrez Tapiz, pointez la caméra — confirmé instantanément."
       },
@@ -112,12 +112,12 @@
         "body": "TOTP via Google Authenticator."
       },
       "qr": {
-        "label": "ROLLING QR",
+        "label": "QR DYNAMIQUE",
         "title": "QR non falsifiable",
-        "body": "Rafraîchissement 30s, lié à l'étudiant et à la séance."
+        "body": "Rafraîchissement 30 secondes, lié à l'étudiant et à la séance."
       },
       "audit": {
-        "label": "AUDIT LOG",
+        "label": "JOURNAL D'AUDIT",
         "title": "Transparence des actions",
         "body": "Qui, quand et quoi a changé — toujours visible."
       },
@@ -177,19 +177,13 @@
       "title": "Protection QR évolutive",
       "description": "Plus sécurisé. Un QR qui ne peut pas être copié ou détourné — se rafraîchit toutes les 30 secondes.",
       "refreshLabel": "se rafraîchit dans",
-      "hint": "Unique · Limité dans le temps. Lié à la session et à l'étudiant"
+      "hint": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant"
     },
     "analytics": {
       "label": "PRÉSENCE · 30 JOURS",
       "title": "Analytique de présence",
       "description": "Plus visible. Tendances de présence, distributions de notes et progrès de chaque étudiant — instantanément.",
-      "weeks": [
-        "S1",
-        "S2",
-        "S3",
-        "S4",
-        "S5"
-      ]
+      "weeks": ["S1", "S2", "S3", "S4", "S5"]
     }
   },
   "pricing": {
@@ -231,7 +225,7 @@
       },
       "institution": {
         "name": "Institution",
-        "price": "Tarif personnalisé",
+        "price": "Sur devis",
         "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
         "features": [
           "Tout du forfait Pro",
@@ -395,7 +389,7 @@
       },
       {
         "title": "4. Disponibilité du service",
-        "text": "Tapiz Labs s'efforce d'assurer une disponibilité 24/7 du système, mais ne garantit pas une disponibilité ininterrompue pendant la phase bêta."
+        "text": "Tapiz Labs s'efforce d'assurer une disponibilité 24h/24 et 7j/7 du système, mais ne garantit pas une disponibilité ininterrompue pendant la phase bêta."
       },
       {
         "title": "5. Propriété intellectuelle",
