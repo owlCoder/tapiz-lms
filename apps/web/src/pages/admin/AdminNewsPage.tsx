@@ -14,7 +14,7 @@ import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 import { compressImageToDataUrl } from "../../features/news/utils/imageCompression";
 import { useToast } from "../../shared/hooks/useToast";
 import { matchesQuery } from "../../utils/search";
-import { NewsComposer, NewsPostCard } from "../../features/news/components/admin";
+import { NewsComposer, NewsPostCard } from "../../features/news/components";
 
 const DATA_IMAGE_REGEX = /(data:image\/[a-z0-9.+-]+;base64,[^)\s]+)/gi;
 
