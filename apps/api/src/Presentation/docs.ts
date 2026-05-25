@@ -3,6 +3,10 @@ export type RouteDescriptor = {
   path?: string;
 };
 
+type DocsOptions = {
+  apiVersion: string;
+};
+
 function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -30,7 +34,14 @@ function dedupeAndSort(routes: ReadonlyArray<RouteDescriptor>): Array<{ method: 
     const method = cleanMethod(route.method);
     const path = cleanPath(route.path);
 
-    if (path === "/" || path === "/api/docs" || path === "*" || path === "/*") continue;
+    if (
+      path === "/" ||
+      path === "/api/docs" ||
+      path === "/api/openapi.json" ||
+      path === "/api/swagger" ||
+      path === "*" ||
+      path === "/*"
+    ) continue;
 
     const key = `${method} ${path}`;
     if (!unique.has(key)) unique.set(key, { method, path });
@@ -78,7 +89,7 @@ function renderRouteRows(routes: Array<{ method: string; path: string }>): strin
     .join("\n");
 }
 
-export function buildDocsHtml(routes: ReadonlyArray<RouteDescriptor>): string {
+export function buildDocsHtml(routes: ReadonlyArray<RouteDescriptor>, options: DocsOptions): string {
   const normalized = dedupeAndSort(routes);
 
   return `<!DOCTYPE html>
@@ -94,7 +105,6 @@ export function buildDocsHtml(routes: ReadonlyArray<RouteDescriptor>): string {
   --border: #1f2c44;
   --text: #dbeafe;
   --muted: #93a4c3;
-  --accent: #38bdf8;
 }
 * { box-sizing: border-box; }
 body {
@@ -110,6 +120,25 @@ body {
 }
 h1 { margin: 0 0 8px; }
 .subtitle { margin: 0 0 20px; color: var(--muted); }
+.meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.chip {
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #0e1728;
+}
+.chip a {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+.ok { color: #6ee7b7; }
+.fail { color: #fda4af; }
 .panel {
   background: color-mix(in srgb, var(--panel) 92%, black);
   border: 1px solid var(--border);
@@ -157,6 +186,12 @@ footer {
   <div class="container">
     <h1>Tapiz REST API</h1>
     <p class="subtitle">Auto-generated route index from registered Hono routes.</p>
+    <div class="meta">
+      <span class="chip">API version: <strong>${escapeHtml(options.apiVersion)}</strong></span>
+      <span class="chip">Status: <strong id="api-status">Checking...</strong></span>
+      <span class="chip"><a href="/api/swagger">Swagger UI</a></span>
+      <span class="chip"><a href="/api/openapi.json">OpenAPI JSON</a></span>
+    </div>
     <div class="panel">
       <table>
         <thead>
@@ -173,6 +208,20 @@ footer {
     </div>
     <footer>Total routes: ${normalized.length}</footer>
   </div>
+  <script>
+    (async function () {
+      const statusEl = document.getElementById("api-status");
+      if (!statusEl) return;
+      try {
+        const res = await fetch("/api/health");
+        statusEl.textContent = res.ok ? "UP" : "DEGRADED";
+        statusEl.className = res.ok ? "ok" : "fail";
+      } catch {
+        statusEl.textContent = "DOWN";
+        statusEl.className = "fail";
+      }
+    })();
+  </script>
 </body>
 </html>`;
 }

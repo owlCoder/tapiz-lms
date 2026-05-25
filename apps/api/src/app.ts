@@ -2,10 +2,14 @@ import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
+import { swaggerUI } from "@hono/swagger-ui";
 import { db } from "@Infrastructure/db/index";
 import { errorHandler } from "@Presentation/middleware/errorHandler";
 import { buildContainer } from "@Infrastructure/di/container";
 import { buildDocsHtml, type RouteDescriptor } from "@Presentation/docs";
+import { buildOpenApiDocument } from "@Presentation/openapi/buildOpenApiDocument";
+
+const API_VERSION = process.env.API_VERSION ?? process.env.npm_package_version ?? "1.0.0";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
@@ -33,7 +37,14 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/api/status",        routers.status);
   app.route("/api/todos",         routers.todos);
 
-  const renderDocs = (): string => buildDocsHtml(app.routes as RouteDescriptor[]);
+  const renderDocs = (): string => buildDocsHtml(app.routes as RouteDescriptor[], { apiVersion: API_VERSION });
+  app.get("/api/openapi.json", (c) => {
+    const reqUrl = new URL(c.req.url);
+    const serverUrl = `${reqUrl.protocol}//${reqUrl.host}`;
+    const doc = buildOpenApiDocument(app.routes as RouteDescriptor[], API_VERSION, serverUrl);
+    return c.json(doc);
+  });
+  app.get("/api/swagger", swaggerUI({ url: "/api/openapi.json" }));
   app.get("/",          (c) => c.html(renderDocs()));
   app.get("/api/docs",  (c) => c.html(renderDocs()));
 

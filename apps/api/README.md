@@ -43,9 +43,11 @@ Build uses `tsc-alias` to rewrite aliases in `dist`.
 ## API docs
 - `GET /api/docs`
 - `GET /`
+- `GET /api/swagger` (interactive Swagger UI)
+- `GET /api/openapi.json` (OpenAPI spec)
 
 Docs are now auto-generated from registered Hono routes (`app.routes`).
-No manual route list maintenance is needed for endpoint index.
+Route index is automatic, and OpenAPI request schemas are inferred from route handlers that use `parseBody(..., zodSchema)`.
 
 ## Logging
 - Do not use `console.log` in app code.
