@@ -4,22 +4,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { RadialProgress } from "../../../features/attendance/components/attendance/RadialProgress";
 import { getCssVar } from "../../../utils/theme";
 import { ThresholdBadge } from "./ThresholdBadge";
-import type { MyAttendance } from "../../../shared/models/Attendance";
-import type { SessionType } from "../../../constants/SessionTypes";
-import type { buildChartData } from "../../../utils/attendance";
-
-export interface PerTypeData {
-  type: SessionType;
-  attendances: MyAttendance[];
-  totalSessions: number;
-  attended: number;
-  pct: number;
-  missing: number;
-  remainingAbsences: number;
-  meetsRequirement: boolean;
-  streak: number;
-  doughnutData: ReturnType<typeof buildChartData>["doughnut"];
-}
+import type { PerTypeData } from "./types";
 
 interface Props {
   data: PerTypeData;
@@ -53,8 +38,8 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
         {statCards.map((k, i) => (
           <div
             key={k.label}
-            className="border border-border bg-ink-200 text-center py-5 hover:border-border-hi hover:bg-ink-300 transition-colors"
-            style={{ animation: "var(--animate-count-up)", animationDelay: `${i * 60}ms` }}
+            className="border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-[var(--animate-count-up)]"
+            style={{ animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
             <p className="font-mono text-[10px] mt-1.5 tracking-widest text-txt-3">{k.label}</p>
@@ -64,10 +49,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div
-          className="border border-border bg-ink-200"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
-        >
+        <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:60ms]">
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.attendanceCard")}</span>
             <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
@@ -102,10 +84,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
           </div>
         </div>
 
-        <div
-          className="border border-border bg-ink-200 flex flex-col"
-          style={{ animation: "var(--animate-fade-in)", animationDelay: "100ms" }}
-        >
+        <div className="flex flex-col border border-border bg-ink-200 animate-fade-in-up [animation-delay:100ms]">
           <div className="border-b border-border px-4 py-2.5">
             <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.presentAbsent")}</span>
           </div>
@@ -130,10 +109,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
         </div>
       </div>
 
-      <div
-        className="border border-border bg-ink-200"
-        style={{ animation: "var(--animate-fade-in-up)", animationDelay: "140ms" }}
-      >
+      <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:140ms]">
         <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
           <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.recordedSessions")}</span>
           {attended > 0 && (
