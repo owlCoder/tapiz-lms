@@ -40,7 +40,7 @@ Opcionalno:
 - `GET /api/swagger` (Swagger UI)
 - `GET /api/openapi.json` (OpenAPI dokument)
 
-OpenAPI se generiöe automatski iz registrovanih ruta, a request body öeme se izvlace iz `parseBody(..., zodSchema)` gde je dostupno.
+OpenAPI se generi≈°e automatski iz registrovanih ruta, a request body generi≈°e se izvlaƒçe iz `parseBody(..., zodSchema)` gde je dostupno.
 
 ## Arhitektura
 - `src/Presentation`: route handlers, middleware, input validacija
@@ -52,4 +52,4 @@ OpenAPI se generiöe automatski iz registrovanih ruta, a request body öeme se izv
 ## Konvencije
 - Interni importi idu preko aliasa (`@Domain`, `@Application`, `@Infrastructure`, `@Presentation`, `@shared`, `@/*`).
 - `console.*` se ne koristi direktno u kodu.
-- Repo sloj centralno loguje DB greöke.
+- Repo sloj centralno loguje DB gre≈°ke.
