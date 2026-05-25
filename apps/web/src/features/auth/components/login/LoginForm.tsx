@@ -156,9 +156,9 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
       )}
 
       <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-gray-400">
-        {t("register.alreadyHaveAccount", "Don't have an account?")} {" "}
+        {t("login.noAccount", "Don't have an account?")}{" "}
         <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
-          {t("register.signInLink", "Sign up")}
+          {t("login.registerLink", "Sign up")}
         </Link>
       </p>
 
