@@ -1,16 +1,14 @@
 import 'module-alias/register';
 import "dotenv/config";
 import type { IncomingMessage, ServerResponse } from "http";
-import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { db, pool } from "../src/Infrastructure/db/index";
-import { registerRoutes } from "../src/app";
+import { registerRoutes, app } from "../src/app";
 import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
 import { getAppLogger } from "../src/Infrastructure/logging/appLogger";
 
 export const config = { runtime: "nodejs" };
 
-const app = new Hono();
 const allowedOrigins = process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? [];
 app.use("*", cors({
   origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
