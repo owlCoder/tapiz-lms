@@ -1,14 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth/hooks/useAuth";
-
-function roleHome(role: string | undefined): string {
-  if (role === "assistant") return "/assistant";
-  if (role === "super_admin") return "/super-admin";
-  if (role === "faculty_manager") return "/faculty-manager";
-  if (role === "student") return "/dashboard";
-  return "/";
-}
+import { roleHome } from "../../utils/roleHome";
 
 export default function ForbiddenPage() {
   const navigate = useNavigate();

@@ -85,10 +85,10 @@
     "description": "Enter your current password and choose a new one.",
     "currentPassword": "Current password",
     "newPassword": "New password",
-    "minChars": "Minimum 6 characters",
+    "minChars": "Minimum 8 characters",
     "confirmPassword": "Confirm new password",
     "errors": {
-      "minLength": "New password must be at least 6 characters",
+      "minLength": "New password must be at least 8 characters",
       "noMatch": "Passwords don't match",
       "changeError": "Error changing password"
     }

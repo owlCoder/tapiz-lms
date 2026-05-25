@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { usePlan } from "./usePlan";
 import { PLAN_ACCENTS } from "./planConfig";
+import { useAuth } from "../auth/hooks/useAuth";
 
 function CheckIcon({ color }: { color: string }) {
   return (
@@ -13,7 +14,10 @@ function CheckIcon({ color }: { color: string }) {
 export function PlanStatusCard() {
   const { t } = useTranslation("dashboard");
   const { plan, isPro, isStarter } = usePlan();
+  const { user } = useAuth();
   const accent = PLAN_ACCENTS[plan] ?? "var(--color-primary-300)";
+  const planExpiresAt = user?.planExpiresAt ? new Date(user.planExpiresAt) : null;
+  const hasPlanExpiry = !!(planExpiresAt && !Number.isNaN(planExpiresAt.getTime()));
 
   const price    = t(`plan.${plan}.price`);
   const period   = t(`plan.${plan}.period`);
@@ -74,7 +78,7 @@ export function PlanStatusCard() {
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-signal-400">
                 <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
               </svg>
-              {t("plan.expiry")}
+              {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
             </div>
           )}
         </div>

@@ -1,13 +1,21 @@
+import { useNamespace } from "../i18n/useNamespace";
+
 export function PasswordStrength({ password }: { password: string }) {
+  const { t } = useNamespace("auth");
   const checks = [
-    password.length >= 6,
+    password.length >= 8,
     /[A-Z]/.test(password),
     /[0-9]/.test(password),
     /[^A-Za-z0-9]/.test(password),
   ];
   const score = checks.filter(Boolean).length;
   const colors = ["bg-red-400", "bg-orange-400", "bg-yellow-400", "bg-green-400"];
-  const labels = ["Slaba", "Osrednja", "Dobra", "Jaka"];
+  const labels = [
+    t("resetPassword.strength.weak", "Weak"),
+    t("resetPassword.strength.fair", "Fair"),
+    t("resetPassword.strength.good", "Good"),
+    t("resetPassword.strength.strong", "Strong"),
+  ];
 
   if (!password) return null;
 
@@ -21,7 +29,7 @@ export function PasswordStrength({ password }: { password: string }) {
           />
         ))}
       </div>
-      <p className="text-xs text-gray-400 mt-1">{score > 0 ? labels[score - 1] : ""} lozinka</p>
+      <p className="text-xs text-gray-400 mt-1">{score > 0 ? labels[score - 1] : ""}</p>
     </div>
   );
 }

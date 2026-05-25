@@ -8,6 +8,7 @@ export interface AuthUser {
   lastName: string;
   sub?: number;
   plan?: PlanType;
+  planExpiresAt?: string | null;
   universityId?: number | null;
   universityShortName?: string | null;
   universityName?: string | null;

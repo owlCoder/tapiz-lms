@@ -6,6 +6,7 @@ import { Student } from "../../../shared/models/Student";
 import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
 import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
+import { SearchInput } from "../../../shared/components/shared/SearchInput";
 
 interface AvailableProps {
   pageStudents: Student[];
@@ -21,12 +22,14 @@ interface AvailableProps {
   onPageChange: (p: number) => void;
   onClearFilter: () => void;
   filterBar: React.ReactNode;
+  searchValue: string;
+  onSearchChange: (value: string) => void;
 }
 
 export function AvailableStudentList({
   pageStudents, filteredCount, page, totalPages, enrollLoading,
   batchLoading, loadingEnrolled, hasActiveFilter,
-  onEnroll, onBatchEnroll, onPageChange, onClearFilter, filterBar,
+  onEnroll, onBatchEnroll, onPageChange, onClearFilter, filterBar, searchValue, onSearchChange,
 }: AvailableProps) {
   const { t } = useTranslation("subjects");
   return (
@@ -60,6 +63,11 @@ export function AvailableStudentList({
       )}
 
       {!loadingEnrolled && filterBar}
+      {!loadingEnrolled && (
+        <div className="mt-2">
+          <SearchInput value={searchValue} onChange={onSearchChange} placeholder={t("enrollment.searchPlaceholder", "Pretraga")} />
+        </div>
+      )}
 
       {loadingEnrolled ? (
         <SkeletonRows />

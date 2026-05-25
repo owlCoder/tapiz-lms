@@ -4,7 +4,7 @@ const envSchema = z.object({
   VITE_API_URL: z.string().url(),
   VITE_EXCEL_API_URL: z.string().url(),
   VITE_PDF_API_URL: z.string().url(),
-  VITE_DEFAULT_STUDENT_PASSWORD: z.string().min(1),
+  VITE_PROD_URL: z.string().url().optional(),
   VITE_DEV_ENV: z.string().optional(),
   VITE_QR_EXPIRY: z.string().optional(),
 });

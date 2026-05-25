@@ -99,9 +99,9 @@ export function SubjectDetailPanel({
       <div>
         <GhostTabs />
         <div className="card flex flex-col items-center justify-center py-8 sm:py-12 text-center gap-3 p-4 sm:p-6">
-          <span className="text-gray-400 text-xs sm:text-sm wrap-break-word"
-            dangerouslySetInnerHTML={{ __html: tr("detailPanel.inactiveMsg", { name: selectedSubject.name }) }}
-          />
+          <span className="text-gray-400 text-xs sm:text-sm wrap-break-word">
+            {tr("detailPanel.inactiveMsgBefore")} <strong>{selectedSubject.name}</strong> {tr("detailPanel.inactiveMsgAfter")}
+          </span>
           <Button variant="primary" onClick={() => onActivate(selectedSubject)} className="w-full sm:w-auto">
             <CheckCircle /> {tr("detailPanel.activateBtn")}
           </Button>

@@ -11,12 +11,6 @@ interface Props {
   onClose: () => void;
 }
 
-const INPUT_STYLE = {
-  background: "var(--color-ink-400)",
-  border: "1px solid var(--color-border-hi)",
-  color: "var(--color-txt-1)",
-};
-
 export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
   const { t } = useTranslation("subjects");
   const [token, setToken] = useState<string | null>(null);
@@ -70,10 +64,23 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
     }
   };
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!publicUrl) return;
-    navigator.clipboard.writeText(publicUrl);
-    showToast(t("materials.publicLink.toastCopied"), true);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(publicUrl);
+      } else {
+        const input = document.createElement("input");
+        input.value = publicUrl;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+      showToast(t("materials.publicLink.toastCopied"), true);
+    } catch {
+      showToast(t("materials.publicLink.toastCreateError"), false);
+    }
   };
 
   return (
@@ -86,7 +93,7 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
       size="md"
     >
       {loading ? (
-        <p className="text-sm py-4 text-center" style={{ color: "var(--color-txt-4)" }}>
+        <p className="text-sm py-4 text-center text-txt-4">
           {t("materials.publicLink.loading")}
         </p>
       ) : (
@@ -94,8 +101,7 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
           {token && (
             <div className="flex gap-2">
               <input
-                className="flex-1 min-w-0 px-3 py-2 text-xs outline-none"
-                style={{ ...INPUT_STYLE, fontFamily: "var(--font-mono, monospace)", color: "var(--color-txt-2)" }}
+                className="flex-1 min-w-0 px-3 py-2 text-xs outline-none bg-ink-400 border border-border-hi text-txt-2 font-mono"
                 value={publicUrl ?? ""}
                 readOnly
                 onClick={e => (e.target as HTMLInputElement).select()}
@@ -109,29 +115,28 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
           {token && (
             <p className="text-sm">
               {isExpired
-                ? <span style={{ color: "var(--color-danger)", fontWeight: 600 }}>{t("materials.publicLink.statusExpired")}</span>
+                ? <span className="font-semibold text-warn">{t("materials.publicLink.statusExpired")}</span>
                 : expiresAt
-                ? <span style={{ color: "var(--color-good)", fontWeight: 600 }}>{t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString() })}</span>
-                : <span style={{ color: "var(--color-good)", fontWeight: 600 }}>{t("materials.publicLink.statusUnlimited")}</span>
+                ? <span className="font-semibold text-good">{t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString() })}</span>
+                : <span className="font-semibold text-good">{t("materials.publicLink.statusUnlimited")}</span>
               }
             </p>
           )}
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">
               {t("materials.publicLink.expiryLabel")}
             </label>
             <input
               type="date"
-              className="px-3 py-2 text-sm outline-none"
-              style={INPUT_STYLE}
+              className="px-3 py-2 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
               value={expiresInput}
               onChange={e => setExpiresInput(e.target.value)}
               min={new Date().toISOString().slice(0, 10)}
             />
           </div>
 
-          <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+          <div className="flex items-center gap-2 pt-1 border-t border-border">
             <Button
               icon={<Icon.ExternalLink size={13} />}
               size="sm"

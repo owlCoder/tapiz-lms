@@ -1,4 +1,4 @@
-{
+﻿{
   "statusBar": {
     "uptime": "UPTIME",
     "api": "API",
@@ -13,14 +13,14 @@
   "greetings": {
     "morning": "Dobro jutro",
     "afternoon": "Dobar dan",
-    "evening": "Dobro veče",
-    "managerFallback": "Menadžer",
+    "evening": "Dobro veÄe",
+    "managerFallback": "MenadÅ¾er",
     "days": {
       "0": "NED",
       "1": "PON",
       "2": "UTO",
       "3": "SRE",
-      "4": "ČET",
+      "4": "ÄŒET",
       "5": "PET",
       "6": "SUB"
     }
@@ -34,18 +34,18 @@
       "sessions": "termina",
       "consecutive": "uzastopnih",
       "requirementMet": "Uslov ispunjen",
-      "remainingAbsences": "Još {{count}} dozvoljenih",
+      "remainingAbsences": "JoÅ¡ {{count}} dozvoljenih",
       "thresholdExceeded": "Prekoracen prag!"
     },
     "sections": {
-      "enrollment": "00 · UPIS NA PREDMETE",
-      "subject": "01 · PREDMET",
-      "announcements": "02 · OBJAVE",
-      "materials": "03 · MATERIJALI",
-      "quizzes": "04 · KVIZOVI",
-      "practical": "05 · PRAKTIČNE AKTIVNOSTI",
-      "attendanceByType": "06 · PRISUSTVO PO TIPU NASTAVE",
-      "about": "07 · O APLIKACIJI"
+      "enrollment": "00 Â· UPIS NA PREDMETE",
+      "subject": "01 Â· PREDMET",
+      "announcements": "02 Â· OBJAVE",
+      "materials": "03 Â· MATERIJALI",
+      "quizzes": "04 Â· KVIZOVI",
+      "practical": "05 Â· PRAKTIÄŒNE AKTIVNOSTI",
+      "attendanceByType": "06 Â· PRISUSTVO PO TIPU NASTAVE",
+      "about": "07 Â· O APLIKACIJI"
     },
     "blocks": {
       "enrollment": "UPIS NA PREDMETE",
@@ -54,7 +54,7 @@
       "announcements": "OBJAVE",
       "materials": "MATERIJALI",
       "quizzes": "KVIZOVI",
-      "practical": "PRAKTIČNE AKTIVNOSTI",
+      "practical": "PRAKTIÄŒNE AKTIVNOSTI",
       "subjectSelection": "IZBOR PREDMETA"
     },
     "attendance": {
@@ -70,13 +70,13 @@
   "atRiskCard": {
     "title": "Studenti u riziku",
     "avgAttendance": "Prosek prisustva: {{pct}}%",
-    "monthlyData": "Mesečni podaci",
+    "monthlyData": "MeseÄni podaci",
     "students": "studenata",
     "allSubjects": "Svi predmeti",
     "emptyForSubject": "Nema studenata u riziku za ovaj predmet",
     "empty": "Nema studenata u riziku",
     "allInNorm": "Svi studenti su u okviru praga prisustva",
-    "remaining": "još {{count}} dozvoljeno"
+    "remaining": "joÅ¡ {{count}} dozvoljeno"
   },
   "assistant": {
     "kpi": {
@@ -85,17 +85,17 @@
       "activeSubjects": "AKTIVNIH PREDMETA",
       "inactive": "{{count}} neaktivnih",
       "allActive": "svi aktivni",
-      "avgAttendance": "PROSEČNO PRISUSTVO",
-      "weeklyAvg": "sedmični prosek",
+      "avgAttendance": "PROSEÄŒNO PRISUSTVO",
+      "weeklyAvg": "sedmiÄni prosek",
       "riskStudents": "STUDENTI U RIZIKU",
-      "monthlyAvg": "{{pct}}% mesečni prosek"
+      "monthlyAvg": "{{pct}}% meseÄni prosek"
     },
     "sections": {
       "licenseStatus": "STATUS LICENCE",
-      "shortcuts": "BRZE PREČICE",
-      "kpi": "KLJUČNI POKAZATELJI",
+      "shortcuts": "BRZE PREÄŒICE",
+      "kpi": "KLJUÄŒNI POKAZATELJI",
       "attendanceSubjects": "PRISUSTVO I PREDMETI",
-      "monthly": "MESEČNI PREGLED I STUDENTI U RIZIKU",
+      "monthly": "MESEÄŒNI PREGLED I STUDENTI U RIZIKU",
       "about": "O APLIKACIJI"
     },
     "shortcuts": {
@@ -109,24 +109,24 @@
       "attendance": "Prisustvo",
       "atRisk": "U riziku",
       "time": "Vreme",
-      "notifications": "Obaveštenja",
+      "notifications": "ObaveÅ¡tenja",
       "notificationsMeta": "Slanje studentima"
     },
     "charts": {
       "subjectsByAttendance": "Predmeti po prisustvu",
-      "weeklyReport": "Sedmični izveštaj",
+      "weeklyReport": "SedmiÄni izveÅ¡taj",
       "noSubjectData": "Nema podataka o predmetima za ovaj period",
       "subjectCol": "PREDMET",
       "sessionsCol": "TERMINI",
       "avgCol": "PROSEK",
-      "monthlyHeadline": "Mesečni pregled predmeta",
+      "monthlyHeadline": "MeseÄni pregled predmeta",
       "monthlyKicker": "Prisustvo po predmetima",
-      "noMonthly": "Nema mesečnih podataka."
+      "noMonthly": "Nema meseÄnih podataka."
     }
   },
   "admin": {
-    "label": "SUPER ADMIN · TAPIZ LMS",
-    "description": "Upravljate informacionim sistemom · Korekcija i pregled podataka",
+    "label": "SUPER ADMIN Â· TAPIZ LMS",
+    "description": "Upravljate informacionim sistemom Â· Korekcija i pregled podataka",
     "sections": {
       "system": "STATUS SISTEMA",
       "stats": "SISTEM U BROJEVIMA",
@@ -137,7 +137,7 @@
       "universities": "Univerziteta",
       "assistants": "Asistenata",
       "students": "Studenata",
-      "managers": "Menadžera",
+      "managers": "MenadÅ¾era",
       "registered": "registrovanih",
       "facultyManagers": "faculty manageri",
       "active": "aktivnih"
@@ -153,16 +153,16 @@
       "assistantsDesc": "Upravljanje nastavnim osobljem",
       "students": "Studenti",
       "studentsDesc": "Upravljanje studentima",
-      "managers": "Menadžeri",
+      "managers": "MenadÅ¾eri",
       "managersDesc": "Odgovorna lica za fakultet"
     }
   },
   "systemStatus": {
     "title": "Status sistema",
-    "subtitle": "Tapiz mikroservisi · infrastruktura",
+    "subtitle": "Tapiz mikroservisi Â· infrastruktura",
     "unavailable": "Server nije dostupan",
     "checkConnection": "Proverite internet konekciju",
-    "retry": "POKUŠAJ PONOVO",
+    "retry": "POKUÅ AJ PONOVO",
     "allOk": "Svi sistemi rade ispravno",
     "issues": "Prisutni problemi",
     "db": "Baza podataka",
@@ -179,11 +179,11 @@
   },
   "appInfo": {
     "servicesLabel": "Servisi",
-    "updated": "Ažurirano:",
+    "updated": "AÅ¾urirano:",
     "appName": "Tapiz LMS",
     "appDesc": "Evidencija prisustva i bodova\nza obrazovne institucije.",
     "version": "Verzija",
-    "environment": "Okruženje",
+    "environment": "OkruÅ¾enje",
     "author": "Autor",
     "changelog": "Istorija izmena",
     "statusSystem": "Status sistema",
@@ -196,14 +196,14 @@
     "svcOutage": "Nedostupno"
   },
   "maintenance": {
-    "active": "Režim održavanja aktivan",
-    "inactive": "Režim održavanja sistema",
+    "active": "ReÅ¾im odrÅ¾avanja aktivan",
+    "inactive": "ReÅ¾im odrÅ¾avanja sistema",
     "remaining": "Preostalo",
     "duration": "Trajanje",
-    "stop": "Zaustavi održavanje",
-    "start": "Pokrenite održavanje",
-    "confirm": "Potvrdi održavanje",
-    "confirmQuestion": "Pokrenuti održavanje u trajanju od {{duration}} min? Svi studenti biće odjavljeni.",
+    "stop": "Zaustavi odrÅ¾avanje",
+    "start": "Pokrenite odrÅ¾avanje",
+    "confirm": "Potvrdi odrÅ¾avanje",
+    "confirmQuestion": "Pokrenuti odrÅ¾avanje u trajanju od {{duration}} min? Svi studenti biÄ‡e odjavljeni.",
     "confirmBtn": "Potvrdi",
     "cancelBtn": "Odustani"
   },
@@ -218,12 +218,12 @@
     "maximum": "MAKSIMUM"
   },
   "pagination": {
-    "showing": "Prikazano {{from}}–{{to}} od {{total}}",
+    "showing": "Prikazano {{from}}â€“{{to}} od {{total}}",
     "page": "Strana {{page}} od {{totalPages}}",
     "prev": "Prethodna",
-    "next": "Sledeća",
+    "next": "SledeÄ‡a",
     "prevTitle": "Prethodna strana",
-    "nextTitle": "Sledeća strana"
+    "nextTitle": "SledeÄ‡a strana"
   },
   "profileCard": {
     "account": "Korisnicki nalog",
@@ -235,58 +235,58 @@
   "aboutSection": {
     "appDesc": "Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.",
     "version": "Verzija",
-    "environment": "Okruženje",
+    "environment": "OkruÅ¾enje",
     "platform": "Platforma",
     "author": "Autor",
-    "lastUpdate": "Poslednje ažuriranje",
+    "lastUpdate": "Poslednje aÅ¾uriranje",
     "changelog": "Istorija izmena",
     "statusSystem": "Status sistema",
-    "copyright": "© {{year}} Tapiz Labs · Sva prava zadržana",
-    "terms": "uslovima korišćenja"
+    "copyright": "Â© {{year}} Tapiz Labs Â· Sva prava zadrÅ¾ana",
+    "terms": "uslovima koriÅ¡Ä‡enja"
   },
   "twoFactor": {
     "label": "Dvofaktorska autentifikacija",
     "totpActive": "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje.",
-    "emailActive": "Kodovi se šalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju.",
-    "disabled": "Ukljucite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija.",
+    "emailActive": "Kodovi se Å¡alju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju.",
+    "disabled": "Ukljucite 2FA za dodatnu zaÅ¡titu naloga. Dostupne opcije su email ili autentifikator aplikacija.",
     "setupAuthenticator": "Podesite autentifikator",
-    "settings": "Podešavanje",
-    "errToggle": "Greška pri promeni podešavanja",
-    "errSetup": "Greška pri pokretanju podešavanja autentifikatora",
-    "errCode": "Pogrešan kod! Proverite da li je vreme na uredaju ispravno",
-    "errDisable": "Greška pri iskljucivanju 2FA"
+    "settings": "PodeÅ¡avanje",
+    "errToggle": "GreÅ¡ka pri promeni podeÅ¡avanja",
+    "errSetup": "GreÅ¡ka pri pokretanju podeÅ¡avanja autentifikatora",
+    "errCode": "PogreÅ¡an kod! Proverite da li je vreme na uredaju ispravno",
+    "errDisable": "GreÅ¡ka pri iskljucivanju 2FA"
   },
   "plan": {
     "statusTitle": "Status licence",
     "active": "AKTIVNA",
     "planLabel": "Plan",
-    "featuresLabel": "Uključene funkcije",
+    "featuresLabel": "UkljuÄene funkcije",
     "upgradeBtn": "Nadogradite plan",
-    "expiry": "Istek: po završetku beta faze",
+    "expiry": "Istek: po zavrÅ¡etku beta faze",
     "starter": {
       "price": "Besplatno",
       "period": "",
       "badge": "UVEK BESPLATNO",
-      "desc": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-      "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"]
+      "desc": "Sve Å¡to je potrebno za jedan predmet ili pilotiranje sistema.",
+      "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaÅ¡tita"]
     },
     "pro": {
       "price": "Besplatno",
       "period": "tokom beta faze",
       "badge": "NAJPOPULARNIJI",
       "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
-      "features": ["Neograničen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "Izveštaji o izostancima", "Prioritetna podrška"]
+      "features": ["NeograniÄen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "IzveÅ¡taji o izostancima", "Prioritetna podrÅ¡ka"]
     },
     "institution": {
       "price": "Po dogovoru",
       "period": "",
       "badge": "",
-      "desc": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
-      "features": ["Sve iz Pro plana", "Višekorisnički admin panel", "SSO integracija", "Prilagođen onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"]
+      "desc": "Za fakultete i univerzitete koji Å¾ele centralizovano upravljanje.",
+      "features": ["Sve iz Pro plana", "ViÅ¡ekorisniÄki admin panel", "SSO integracija", "PrilagoÄ‘en onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"]
     }
   },
   "fm": {
-    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "label": "FACULTY MANAGER Â· TAPIZ LMS",
     "sections": {
       "licenseStatus": "STATUS LICENCE",
       "facultyOverview": "PREGLED FAKULTETA",
@@ -311,3 +311,4 @@
     }
   }
 }
+

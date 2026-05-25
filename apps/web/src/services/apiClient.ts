@@ -43,13 +43,20 @@ async function tryRefreshToken(): Promise<string | null> {
         localStorage.setItem("token", newToken);
         const stored = localStorage.getItem("user");
         if (stored) {
-          const user = JSON.parse(stored);
+          const user = JSON.parse(stored) as Record<string, unknown>;
           user.token = newToken;
           localStorage.setItem("user", JSON.stringify(user));
         }
+        window.dispatchEvent(new Event("auth-updated"));
         return newToken;
       })
-      .catch(() => localStorage.getItem("token"))
+      .catch(() => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        localStorage.removeItem("facultyLogoUrl");
+        window.dispatchEvent(new Event("auth-updated"));
+        return null;
+      })
       .finally(() => {
         refreshInFlight = null;
       });

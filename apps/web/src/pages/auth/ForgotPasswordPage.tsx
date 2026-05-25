@@ -36,13 +36,10 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex">
       <LoginLeftPanel />
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12" style={{ background: "var(--color-ink-100)" }}>
-        <div
-          className="w-full max-w-90"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}
-        >
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-ink-100">
+        <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
           {success ? (
-            <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
+            <div className="text-center animate-scale-in">
               <div className="inline-flex items-center justify-center rounded-full mb-4">
                 <CheckCircle size={48} className="text-green-700" />
               </div>
@@ -77,7 +74,7 @@ export default function ForgotPasswordPage() {
               <div className="space-y-4">
                 <FormError message={error} />
 
-                <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
+                <div className="animate-fade-in-up [animation-delay:150ms]">
                   <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
@@ -86,7 +83,7 @@ export default function ForgotPasswordPage() {
                     <input
                       type="email"
                       className="input-field pl-10"
-                      placeholder="prezime.pr1.2026@uns.ac.rs"
+                      placeholder={t("forgotPassword.emailPlaceholder")}
                       autoComplete="email"
                       {...register("email")}
                     />
@@ -95,7 +92,7 @@ export default function ForgotPasswordPage() {
 
                 <TapizCaptcha onVerified={() => setCaptchaPassed(true)} />
 
-                <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "320ms" }}>
+                <div className="animate-fade-in-up [animation-delay:320ms]">
                   <Button
                     variant="primary"
                     fullWidth

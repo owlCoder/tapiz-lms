@@ -85,10 +85,10 @@
     "description": "Unesite trenutnu lozinku i izaberite novu.",
     "currentPassword": "Trenutna lozinka",
     "newPassword": "Nova lozinka",
-    "minChars": "Minimum 6 karaktera",
+    "minChars": "Minimum 8 karaktera",
     "confirmPassword": "Potvrdi novu lozinku",
     "errors": {
-      "minLength": "Nova lozinka mora imati najmanje 6 karaktera",
+      "minLength": "Nova lozinka mora imati najmanje 8 karaktera",
       "noMatch": "Lozinke se ne poklapaju",
       "changeError": "Greška pri promeni lozinke"
     }

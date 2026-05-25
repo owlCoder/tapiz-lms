@@ -10,6 +10,7 @@ import { ErrorBoundary } from "./shared/components/ui/feedback/ErrorBoundary";
 import { SkeletonBanner } from "./shared/components/ui/skeleton/CardSkeletons";
 import { ensureNamespace, type Namespace } from "./i18n/config";
 import { env } from "./lib/env";
+import { roleHome } from "./utils/roleHome";
 
 // Preloads i18n namespace(s) alongside the JS chunk so the page renders with translations immediately
 function lazyWithNs<T extends React.ComponentType<unknown>>(
@@ -58,6 +59,7 @@ const PublicMaterialPage  = lazyWithNs(() => import("./pages/public/PublicMateri
 const LandingPage      = lazyWithNs(() => import("./pages/public/LandingPage"), ['landing']);
 const StatusPage       = lazyWithNs(() => import("./pages/public/StatusPage"), ['misc']);
 const ChangelogPage    = lazyWithNs(() => import("./pages/public/ChangelogPage"), ['misc']);
+const NewsPage         = lazyWithNs(() => import("./pages/public/NewsPage"), ['misc']);
 const NotFoundPage     = lazyWithNs(() => import("./pages/public/NotFoundPage"), ['misc']);
 const ForbiddenPage    = lazyWithNs(() => import("./pages/public/ForbiddenPage"), ['misc']);
 
@@ -70,6 +72,7 @@ const AdminAssistantsPage      = lazyWithNs(() => import("./pages/admin/AdminAss
 const AdminStudentsPage        = lazyWithNs(() => import("./pages/admin/AdminStudentsPage"), ['admin']);
 const AdminFacultyManagersPage = lazyWithNs(() => import("./pages/admin/AdminFacultyManagersPage"), ['admin']);
 const AdminStatusPage          = lazyWithNs(() => import("./pages/admin/AdminStatusPage"), ['admin']);
+const AdminNewsPage            = lazyWithNs(() => import("./pages/admin/AdminNewsPage"), ['admin']);
 
 // Faculty Manager pages
 const FMDashboardPage    = lazyWithNs(() => import("./pages/faculty-manager/FMDashboardPage"), ['dashboard']);
@@ -83,13 +86,6 @@ function PageSkeleton() {
       <SkeletonBanner />
     </div>
   );
-}
-
-function roleHome(role: string | undefined): string {
-  if (role === "assistant") return "/assistant";
-  if (role === "super_admin") return "/super-admin";
-  if (role === "faculty_manager") return "/faculty-manager";
-  return "/dashboard";
 }
 
 function HomeRedirect() {
@@ -140,6 +136,7 @@ export default function App() {
           <Route path="/public/materials/:token" element={<PublicMaterialPage />} />
           <Route path="/status"    element={<StatusPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
+          <Route path="/news"      element={<NewsPage />} />
 
           <Route path="/dashboard" element={<ErrorBoundary><ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/dashboard/scan"     element={<ErrorBoundary><ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute></ErrorBoundary>} />
@@ -176,6 +173,7 @@ export default function App() {
           <Route path="/super-admin/students"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminStudentsPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/super-admin/managers"     element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminFacultyManagersPage /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/super-admin/status"      element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminStatusPage /></ProtectedRoute></ErrorBoundary>} />
+          <Route path="/super-admin/news"        element={<ErrorBoundary><ProtectedRoute requiredRole="super_admin"><AdminNewsPage /></ProtectedRoute></ErrorBoundary>} />
 
           {/* Faculty Manager */}
           <Route path="/faculty-manager"              element={<ErrorBoundary><ProtectedRoute requiredRole="faculty_manager"><FMDashboardPage /></ProtectedRoute></ErrorBoundary>} />

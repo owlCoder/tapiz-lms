@@ -1,4 +1,4 @@
-import { useNamespace } from '../../../../i18n/useNamespace';
+﻿import { useNamespace } from '../../../../i18n/useNamespace';
 
 import { Info, Mail, User } from "../../../../shared/components/icons";
 import { type RegisterForm } from "../../../../utils/register";
@@ -7,7 +7,7 @@ import { FieldWrapper } from "./FieldWrapper";
 export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: string, v: string) => void; setEmail?: (v: string) => void }) {
   const { t } = useNamespace('auth');
   return (
-    <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
+    <div className="space-y-4 animate-fade-in-up">
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.lastName", "Last name")}</label>
@@ -28,7 +28,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
           <input
             type="email"
             className="input-field pl-10"
-            placeholder="prezime.pr1.2026@uns.ac.rs"
+            placeholder="prezime.pr1.2026@ftn.ac.rs"
             value={form.email}
             onChange={e => setEmail ? setEmail(e.target.value) : set("email", e.target.value)}
             autoComplete="email"
@@ -36,7 +36,9 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         </FieldWrapper>
         <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
           <Info size={11} />
-          {form.email ? t("register.fields.emailAuto", "Email is auto-generated — you can edit it") : t("register.fields.emailHint", "Use UNS institutional address (@uns.ac.rs)")}
+          {form.email
+            ? t("register.fields.emailAuto", "Email is auto-generated — you can edit it")
+            : t("register.fields.emailHint", "Use your institutional address (@ac.rs or @edu.rs)")}
         </p>
       </div>
     </div>

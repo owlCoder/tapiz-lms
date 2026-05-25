@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -9,7 +9,7 @@ import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDi
 import { BankTagsPanel } from "./BankTagsPanel";
 import { QuestionTagSelector } from "./QuestionTagSelector";
 import * as Icon from "../../../../shared/components/icons";
-import type { QuestionDetailDto } from "../../models/QuestionBank";
+import type { QuestionDetailDto, QuestionTagDto } from "../../models/QuestionBank";
 
 interface Props {
   bankId: number;
@@ -19,6 +19,7 @@ interface Props {
 }
 
 type QuestionType = "single" | "multiple" | "truefalse";
+type QuestionWithTags = QuestionDetailDto & { tags?: QuestionTagDto[] };
 
 function emptyForm() {
   return {
@@ -38,8 +39,9 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
   const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(autoOpenForm);
-  const [editingQuestion, setEditingQuestion] = useState<QuestionDetailDto | null>(null);
+  const [editingQuestion, setEditingQuestion] = useState<QuestionWithTags | null>(null);
   const [form, setForm] = useState(emptyForm());
+  const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
   const [confirmDeleteQ, setConfirmDeleteQ] = useState<QuestionDetailDto | null>(null);
 
   const { data: bank, isLoading } = useQuery({
@@ -56,14 +58,18 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.addQuestion(bankId, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "TaÄno", is_correct: form.trueFalseCorrect === "true" }, { text: "NetaÄno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
-    onSuccess: () => {
+    onSuccess: async (res) => {
+      if (selectedTagIds.length > 0) {
+        await bankService.setQuestionTags(res.data.id, selectedTagIds);
+      }
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       setShowForm(false);
       setForm(emptyForm());
+      setSelectedTagIds([]);
     },
   });
 
@@ -71,10 +77,13 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     mutationFn: () => bankService.updateQuestion(bankId, editingQuestion!.id, {
       ...form,
       options: form.type === "truefalse"
-        ? [{ text: "Tačno", is_correct: form.trueFalseCorrect === "true" }, { text: "Netačno", is_correct: form.trueFalseCorrect === "false" }]
+        ? [{ text: "TaÄno", is_correct: form.trueFalseCorrect === "true" }, { text: "NetaÄno", is_correct: form.trueFalseCorrect === "false" }]
         : form.options,
     }),
-    onSuccess: () => {
+    onSuccess: async () => {
+      if (editingQuestion) {
+        await bankService.setQuestionTags(editingQuestion.id, selectedTagIds);
+      }
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       setEditingQuestion(null);
     },
@@ -89,11 +98,11 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     },
   });
 
-  const openEdit = (q: QuestionDetailDto) => {
+  const openEdit = (q: QuestionWithTags) => {
     setEditingQuestion(q);
     setShowForm(false);
     const tfCorrect = q.type === "truefalse"
-      ? (q.options.find(o => o.is_correct)?.text === "Tačno" ? "true" : "false")
+      ? (q.options.find(o => o.is_correct)?.text === "TaÄno" ? "true" : "false")
       : "true";
     setForm({
       text: q.text,
@@ -103,12 +112,14 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       options: q.options.map(o => ({ text: o.text, is_correct: o.is_correct })),
       trueFalseCorrect: tfCorrect as "true" | "false",
     });
+    setSelectedTagIds((q.tags ?? []).map((tag) => tag.id));
   };
 
   const openNew = () => {
     setForm(emptyForm());
     setEditingQuestion(null);
     setShowForm(true);
+    setSelectedTagIds([]);
   };
 
   const cancelForm = () => {
@@ -123,7 +134,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         <Skeleton className="h-9 w-32" />
       </div>
       {[0, 1, 2].map(i => (
-        <div key={i} className="px-4 py-3 space-y-2" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+        <div key={i} className="px-4 py-3 space-y-2 bg-ink-300 border border-border-hi">
           <div className="flex justify-between gap-3">
             <div className="flex-1 space-y-2"><Skeleton className="h-3 w-32" /><Skeleton className="h-4 w-full" /></div>
             <div className="flex gap-1.5 shrink-0"><Skeleton className="h-6 w-6" /><Skeleton className="h-6 w-6" /></div>
@@ -135,15 +146,15 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
   );
   if (!bank) return null;
 
-  const questions = bank.questions ?? [];
+  const questions = (bank.questions ?? []) as QuestionWithTags[];
   const isFormOpen = showForm || editingQuestion !== null;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{bankName}</h3>
-          <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+          <h3 className="text-sm font-semibold text-txt-1">{bankName}</h3>
+          <p className="text-xs mt-0.5 text-txt-4">
             {t("banks.questions_other", { count: questions.length })}
           </p>
         </div>
@@ -164,30 +175,31 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
           onSubmit={() => editingQuestion ? updateMutation.mutate() : addMutation.mutate()}
           onCancel={cancelForm}
           isPending={addMutation.isPending || updateMutation.isPending}
-          bankId={bankId}
           bankTags={bankTags}
-          editingQuestionId={editingQuestion?.id ?? null}
+          selectedTagIds={selectedTagIds}
+          onToggleTag={(tagId) =>
+            setSelectedTagIds((ids) => ids.includes(tagId) ? ids.filter((id) => id !== tagId) : [...ids, tagId])
+          }
         />
       )}
 
       {questions.length === 0 && !isFormOpen ? (
-        <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("banks.noQuestionsEmpty")}</p>
+        <div className="py-10 text-center border border-dashed border-border-hi">
+          <p className="text-sm text-txt-3">{t("banks.noQuestionsEmpty")}</p>
         </div>
       ) : (
         <div className="space-y-2">
           {questions.map((q, i) => (
             <div
               key={q.id}
-              className="px-4 py-3 space-y-2"
-              style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+              className="px-4 py-3 space-y-2 bg-ink-300 border border-border-hi"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-mono mb-1" style={{ color: "var(--color-txt-4)" }}>
-                    #{i + 1} · {t(`banks.typeLabels.${q.type}`)} · {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
+                  <p className="text-xs font-mono mb-1 text-txt-4">
+                    #{i + 1} Â· {t(`banks.typeLabels.${q.type}`)} Â· {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
                   </p>
-                  <p className="text-sm" style={{ color: "var(--color-txt-1)" }}>{q.text}</p>
+                  <p className="text-sm text-txt-1">{q.text}</p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <Button size="xs" variant="ghost" icon={<Icon.Edit size={12} />} onClick={() => openEdit(q)} title={t("banks.editQuestion")} />
@@ -204,21 +216,16 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                 {q.options.map(o => (
                   <div key={o.id} className="flex items-center gap-2">
                     <span
-                      className="w-3 h-3 shrink-0"
-                      style={{
-                        background: o.is_correct ? "var(--color-good)" : "transparent",
-                        border: `1px solid ${o.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
-                        borderRadius: q.type === "multiple" ? 2 : "50%",
-                      }}
+                      className={`w-3 h-3 shrink-0 border ${o.is_correct ? "bg-good border-good" : "border-border-hi"} ${q.type === "multiple" ? "rounded-sm" : "rounded-full"}`}
                     />
-                    <span className="text-xs" style={{ color: o.is_correct ? "var(--color-good)" : "var(--color-txt-3)" }}>
+                    <span className={`text-xs ${o.is_correct ? "text-good" : "text-txt-3"}`}>
                       {o.text}
                     </span>
                   </div>
                 ))}
               </div>
               {q.explanation && (
-                <p className="text-xs italic pl-2" style={{ color: "var(--color-txt-4)" }}>
+                <p className="text-xs italic pl-2 text-txt-4">
                   {t("banks.explanationPrefix")}{q.explanation}
                 </p>
               )}
@@ -226,7 +233,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
                 questionId={q.id}
                 bankId={bankId}
                 bankTags={bankTags}
-                questionTags={[]}
+                questionTags={q.tags ?? []}
               />
             </div>
           ))}
@@ -236,7 +243,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       {confirmDeleteQ && (
         <ConfirmDialog
           title={t("banks.deleteQuestionTitle")}
-          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" će biti trajno obrisano.`}
+          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "â€¦" : ""}" Ä‡e biti trajno obrisano.`}
           confirmLabel={t("banks.deleteQuestionConfirm")}
           danger
           icon={<Icon.Trash size={16} />}
@@ -259,7 +266,7 @@ interface FormState {
 }
 
 function QuestionInlineForm({
-  title, form, setForm, onSubmit, onCancel, isPending, bankId, bankTags, editingQuestionId,
+  title, form, setForm, onSubmit, onCancel, isPending, bankTags, selectedTagIds, onToggleTag,
 }: {
   title: string;
   form: FormState;
@@ -267,9 +274,9 @@ function QuestionInlineForm({
   onSubmit: () => void;
   onCancel: () => void;
   isPending: boolean;
-  bankId: number;
   bankTags: import("../../models/QuestionBank").QuestionTagDto[];
-  editingQuestionId: number | null;
+  selectedTagIds: number[];
+  onToggleTag: (tagId: number) => void;
 }) {
   const { t } = useTranslation("knowledge");
   const canSubmit =
@@ -288,34 +295,25 @@ function QuestionInlineForm({
   };
 
   return (
-    <div
-      className="p-4 space-y-4 animate-fade-in-up"
-      style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
-    >
+    <div className="p-4 space-y-4 animate-fade-in-up bg-ink-200 border border-border-hi border-t-2 border-t-primary-300">
       <div className="flex items-center gap-3">
         <div
-          className="flex items-center justify-center w-8 h-8 shrink-0"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+          className="flex items-center justify-center w-8 h-8 shrink-0 bg-primary-300/10 border border-primary-300/20"
         >
-          <Icon.CheckSquare size={14} style={{ color: "var(--color-primary-300)" }} />
+          <Icon.CheckSquare size={14} className="text-primary-300" />
         </div>
-        <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{title}</p>
+        <p className="text-sm font-semibold text-txt-1">{title}</p>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTypePitanja")}</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5 text-txt-3">{t("banks.formTypePitanja")}</label>
         <div className="flex gap-2 flex-wrap">
           {(["single", "multiple", "truefalse"] as QuestionType[]).map(qtype => (
             <button
               key={qtype}
               type="button"
               onClick={() => setForm(f => ({ ...f, type: qtype }))}
-              className="px-3 py-1.5 text-xs"
-              style={{
-                background: form.type === qtype ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                border: `1px solid ${form.type === qtype ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                color: form.type === qtype ? "var(--color-primary-300)" : "var(--color-txt-3)",
-              }}
+              className={`px-3 py-1.5 text-xs border ${form.type === qtype ? "bg-primary-300/10 border-primary-300 text-primary-300" : "bg-ink-400 border-border-hi text-txt-3"}`}
             >
               {t(`banks.typeLabels.${qtype}`)}
             </button>
@@ -324,47 +322,40 @@ function QuestionInlineForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTextPitanja")}</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5 text-txt-3">{t("banks.formTextPitanja")}</label>
         <textarea
           rows={3}
           value={form.text}
           onChange={e => setForm(f => ({ ...f, text: e.target.value }))}
-          className="w-full px-3 py-2 text-sm outline-none resize-none"
-          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+          className="w-full px-3 py-2 text-sm outline-none resize-none bg-ink-400 border border-border-hi text-txt-1"
           placeholder={t("banks.questionPlaceholder")}
         />
       </div>
 
       <div className="flex gap-4 items-center">
         <div className="w-32">
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>{t("banks.formBodovi")}</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5 text-txt-3">{t("banks.formBodovi")}</label>
           <input
             type="number"
             min={0.5}
             step={0.5}
             value={form.points}
             onChange={e => setForm(f => ({ ...f, points: parseFloat(e.target.value) || 1 }))}
-            className="w-full px-3 py-2 text-sm outline-none"
-            style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+            className="w-full px-3 py-2 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
           />
         </div>
       </div>
 
       {form.type === "truefalse" && (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--color-txt-3)" }}>{t("banks.formTacanOdgovor")}</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide mb-2 text-txt-3">{t("banks.formTacanOdgovor")}</label>
           <div className="flex gap-2">
             {(["true", "false"] as const).map(v => (
               <button
                 key={v}
                 type="button"
                 onClick={() => setForm(f => ({ ...f, trueFalseCorrect: v }))}
-                className="px-4 py-1.5 text-sm transition-all duration-150"
-                style={{
-                  background: form.trueFalseCorrect === v ? "rgba(77,214,163,0.12)" : "var(--color-ink-400)",
-                  border: `1px solid ${form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-border-hi)"}`,
-                  color: form.trueFalseCorrect === v ? "var(--color-good)" : "var(--color-txt-3)",
-                }}
+                className={`px-4 py-1.5 text-sm transition-all duration-150 border ${form.trueFalseCorrect === v ? "bg-good/10 border-good text-good" : "bg-ink-400 border-border-hi text-txt-3"}`}
               >
                 {v === "true" ? t("banks.tfTrue") : t("banks.tfFalse")}
               </button>
@@ -376,7 +367,7 @@ function QuestionInlineForm({
       {form.type !== "truefalse" && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-3)" }}>{t("banks.formOpcijeOdgovora")}</label>
+            <label className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("banks.formOpcijeOdgovora")}</label>
             <Button
               size="xs"
               variant="ghost"
@@ -391,27 +382,21 @@ function QuestionInlineForm({
               <button
                 type="button"
                 onClick={() => setOption(i, "is_correct", !opt.is_correct)}
-                className="w-4 h-4 shrink-0 flex items-center justify-center"
-                style={{
-                  background: opt.is_correct ? "var(--color-good)" : "transparent",
-                  border: `1px solid ${opt.is_correct ? "var(--color-good)" : "var(--color-border-hi)"}`,
-                  borderRadius: form.type === "multiple" ? 2 : "50%",
-                }}
+                className={`w-4 h-4 shrink-0 flex items-center justify-center border ${opt.is_correct ? "bg-good border-good" : "border-border-hi"} ${form.type === "multiple" ? "rounded-sm" : "rounded-full"}`}
               >
-                {opt.is_correct && <Icon.Check size={10} style={{ color: "black" }} />}
+                {opt.is_correct && <Icon.Check size={10} className="text-black" />}
               </button>
               <input
                 value={opt.text}
                 onChange={e => setOption(i, "text", e.target.value)}
-                className="flex-1 px-2 py-1.5 text-sm outline-none"
-                style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+                className="flex-1 px-2 py-1.5 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
                 placeholder={`Opcija ${i + 1}`}
               />
               {form.options.length > 2 && (
                 <button
                   type="button"
                   onClick={() => setForm(f => ({ ...f, options: f.options.filter((_, j) => j !== i) }))}
-                  style={{ color: "var(--color-warn)" }}
+                  className="text-warn"
                 >
                   <Icon.X size={13} />
                 </button>
@@ -422,29 +407,41 @@ function QuestionInlineForm({
       )}
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "var(--color-txt-3)" }}>
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5 text-txt-3">
           {t("banks.formObjasnjenje")}
         </label>
         <textarea
           rows={2}
           value={form.explanation}
           onChange={e => setForm(f => ({ ...f, explanation: e.target.value }))}
-          className="w-full px-3 py-2 text-sm outline-none resize-none"
-          style={{ background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" }}
+          className="w-full px-3 py-2 text-sm outline-none resize-none bg-ink-400 border border-border-hi text-txt-1"
           placeholder={t("banks.explanationPlaceholder")}
         />
       </div>
 
-      {editingQuestionId !== null && (
-        <QuestionTagSelector
-          questionId={editingQuestionId}
-          bankId={bankId}
-          bankTags={bankTags}
-          questionTags={[]}
-        />
-      )}
+      <div className="space-y-2">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">{t("banks.tags.panelTitle")}</label>
+        <div className="flex flex-wrap gap-2">
+          {bankTags.map((tag) => {
+            const active = selectedTagIds.includes(tag.id);
+            return (
+              <button
+                key={tag.id}
+                type="button"
+                onClick={() => onToggleTag(tag.id)}
+                className={`px-2 py-1 text-xs border transition-colors ${active ? "border-primary-300 text-primary-300 bg-primary-300/10" : "border-border-hi text-txt-3 bg-ink-400"}`}
+              >
+                {tag.name}
+              </button>
+            );
+          })}
+          {bankTags.length === 0 && (
+            <span className="text-xs text-txt-4">{t("banks.tags.empty")}</span>
+          )}
+        </div>
+      </div>
 
-      <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+      <div className="flex items-center gap-2 pt-1 border-t border-border">
         <Button
           size="sm"
           icon={<Icon.Check size={13} />}
@@ -461,3 +458,4 @@ function QuestionInlineForm({
     </div>
   );
 }
+

@@ -1,0 +1,49 @@
+.login-tablist {
+  background: var(--color-ink-300);
+}
+
+.login-tab-btn {
+  background: transparent;
+  color: var(--color-txt-3);
+}
+
+.login-tab-btn.is-active {
+  background: var(--color-primary-700);
+  color: #fff;
+}
+
+.login-dev-banner {
+  animation: var(--animate-scale-in);
+}
+
+.login-shake {
+  animation: var(--animate-shake);
+}
+
+.login-fade-step {
+  animation: var(--animate-fade-in-up);
+}
+
+.login-fade-step.step-1 {
+  animation-delay: 150ms;
+}
+
+.login-fade-step.step-2 {
+  animation-delay: 220ms;
+}
+
+.login-fade-step.step-3 {
+  animation-delay: 290ms;
+}
+
+.login-fade-link {
+  animation: var(--animate-fade-in);
+}
+
+.login-fade-link.login-fade-link-1 {
+  animation-delay: 400ms;
+}
+
+.login-fade-link.login-fade-link-2 {
+  animation-delay: 460ms;
+}

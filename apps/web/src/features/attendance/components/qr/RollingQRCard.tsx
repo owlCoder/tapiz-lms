@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { sessionService } from "../../services/sessionService";
 import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
 import type { SessionType } from "../../../../shared/models/Session";
-import { Ban, Shield, ArrowRight } from "../../../../shared/components/icons";
+import { Ban, ArrowRight } from "../../../../shared/components/icons";
 import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";

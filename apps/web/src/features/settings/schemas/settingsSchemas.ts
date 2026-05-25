@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const passwordChangeSchema = z.object({
   pwCurrent: z.string().min(1),
-  pwNew: z.string().min(6),
+  pwNew: z.string().min(8),
   pwConfirm: z.string().min(1),
 }).refine(d => d.pwNew === d.pwConfirm, {
   message: "Lozinke se ne poklapaju",

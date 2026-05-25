@@ -1,4 +1,4 @@
-{
+﻿{
   "statusBar": {
     "uptime": "UPTIME",
     "api": "API",
@@ -38,14 +38,14 @@
       "thresholdExceeded": "Threshold exceeded!"
     },
     "sections": {
-      "enrollment": "00 · COURSE ENROLLMENT",
-      "subject": "01 · SUBJECT",
-      "announcements": "02 · ANNOUNCEMENTS",
-      "materials": "03 · MATERIALS",
-      "quizzes": "04 · QUIZZES",
-      "practical": "05 · PRACTICAL ACTIVITIES",
-      "attendanceByType": "06 · ATTENDANCE BY SESSION TYPE",
-      "about": "07 · ABOUT APP"
+      "enrollment": "00 Â· COURSE ENROLLMENT",
+      "subject": "01 Â· SUBJECT",
+      "announcements": "02 Â· ANNOUNCEMENTS",
+      "materials": "03 Â· MATERIALS",
+      "quizzes": "04 Â· QUIZZES",
+      "practical": "05 Â· PRACTICAL ACTIVITIES",
+      "attendanceByType": "06 Â· ATTENDANCE BY SESSION TYPE",
+      "about": "07 Â· ABOUT APP"
     },
     "blocks": {
       "enrollment": "COURSE ENROLLMENT",
@@ -125,8 +125,8 @@
     }
   },
   "admin": {
-    "label": "SUPER ADMIN · TAPIZ LMS",
-    "description": "You manage the information system · Data correction and review",
+    "label": "SUPER ADMIN Â· TAPIZ LMS",
+    "description": "You manage the information system Â· Data correction and review",
     "sections": {
       "system": "SYSTEM STATUS",
       "stats": "SYSTEM IN NUMBERS",
@@ -159,7 +159,7 @@
   },
   "systemStatus": {
     "title": "System status",
-    "subtitle": "Tapiz microservices · infrastructure",
+    "subtitle": "Tapiz microservices Â· infrastructure",
     "unavailable": "Server unavailable",
     "checkConnection": "Check your internet connection",
     "retry": "RETRY",
@@ -218,7 +218,7 @@
     "maximum": "MAXIMUM"
   },
   "pagination": {
-    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "showing": "Showing {{from}}â€“{{to}} of {{total}}",
     "page": "Page {{page}} of {{totalPages}}",
     "prev": "Previous",
     "next": "Next",
@@ -241,7 +241,7 @@
     "lastUpdate": "Last update",
     "changelog": "Changelog",
     "statusSystem": "System status",
-    "copyright": "© {{year}} Tapiz Labs · All rights reserved",
+    "copyright": "Â© {{year}} Tapiz Labs Â· All rights reserved",
     "terms": "terms of use"
   },
   "twoFactor": {
@@ -263,6 +263,7 @@
     "featuresLabel": "Included features",
     "upgradeBtn": "Upgrade plan",
     "expiry": "Expires: after beta phase",
+    "expiryDate": "Expires",
     "starter": {
       "price": "Free",
       "period": "",
@@ -286,7 +287,7 @@
     }
   },
   "fm": {
-    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "label": "FACULTY MANAGER Â· TAPIZ LMS",
     "sections": {
       "licenseStatus": "LICENSE STATUS",
       "facultyOverview": "FACULTY OVERVIEW",
@@ -311,3 +312,4 @@
     }
   }
 }
+

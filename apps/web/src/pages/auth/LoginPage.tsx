@@ -10,6 +10,8 @@ import LoginForm from "../../features/auth/components/login/LoginForm";
 import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
 import TwoFactorForm from "../../features/auth/components/login/TwoFactorForm";
 import TotpSetupWizard from "../../features/auth/components/TotpSetupWizard";
+import { roleHome } from "../../utils/roleHome";
+import type { UserRole } from "../../types/UserRole";
 
 type View = "login" | "2fa" | "totp-setup";
 
@@ -37,11 +39,18 @@ export default function LoginPage() {
     setTimeout(() => setShake(false), 450);
   };
 
-  const roleHome = (role: string) => {
-    if (role === "assistant") return "/assistant";
-    if (role === "super_admin") return "/super-admin";
-    if (role === "faculty_manager") return "/faculty-manager";
-    return "/dashboard";
+  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string }) => {
+    if (!payload.token || !payload.role || !payload.firstName || !payload.lastName) {
+      triggerShake(t("login.errors.loginError"));
+      return false;
+    }
+    if (!["student", "assistant", "faculty_manager", "super_admin"].includes(payload.role)) {
+      triggerShake(t("login.errors.loginError"));
+      return false;
+    }
+    login(payload.token, payload.role as UserRole, payload.firstName, payload.lastName);
+    navigate(roleHome(payload.role), { replace: true });
+    return true;
   };
 
   const handleLogin = async (email: string, password: string) => {
@@ -68,17 +77,15 @@ export default function LoginPage() {
         return;
       }
 
-      login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
-      navigate(roleHome(res.data.role!), { replace: true });
+      if (!applyLogin(res.data)) setLoading(false);
     } catch (err) {
-      const axiosErr = err as AxiosError;
-      if (axiosErr.response) {
-        const status = axiosErr.response.status;
+      if (err instanceof AxiosError && err.response) {
+        const status = err.response.status;
         if (status === 401) triggerShake(t("login.errors.wrongCredentials"));
         else if (status === 403) triggerShake(t("login.errors.accountDeactivated"));
         else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
         else triggerShake(t("login.errors.loginError"));
-      } else if (axiosErr.request) {
+      } else if (err instanceof AxiosError && err.request) {
         triggerShake(t("login.errors.serverError"));
       } else {
         triggerShake(t("login.errors.genericError"));
@@ -93,8 +100,7 @@ export default function LoginPage() {
     setError("");
     try {
       const res = await authService.verify2FA(twoFactorEmail, code);
-      login(res.data.token!, res.data.role!, res.data.firstName!, res.data.lastName!);
-      navigate(roleHome(res.data.role!), { replace: true });
+      if (!applyLogin(res.data)) setLoading(false);
     } catch {
       triggerShake(t("login.errors.wrongCode"));
       setLoading(false);
@@ -117,8 +123,7 @@ export default function LoginPage() {
 
   const handleAdminTotpDone = () => {
     if (totpFinalAuth) {
-      login(totpFinalAuth.token, totpFinalAuth.role, totpFinalAuth.firstName, totpFinalAuth.lastName);
-      navigate(roleHome(totpFinalAuth.role), { replace: true });
+      applyLogin(totpFinalAuth);
     } else {
       setView("login");
       setError(t("login.errors.totpSetupSuccess"));
@@ -128,18 +133,18 @@ export default function LoginPage() {
   return (
     <>
     <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
-    <div className="min-h-screen flex" style={{background:"var(--color-ink-100)"}}>
+    <div className="min-h-screen flex bg-ink-100">
       <LoginLeftPanel />
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border" style={{background:"var(--color-ink-100)"}}>
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border bg-ink-100">
         {view === "login" && (
-          <div className="lg:hidden mb-8 text-center" style={{ animation: "var(--animate-fade-in-down)" }}>
+          <div className="lg:hidden mb-8 text-center animate-fade-in-down">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
               <LogoMark bgClassName="fill-primary-700/80" size={50} />
             </div>
             <p className="text-sm font-semibold text-gray-900">Tapiz LMS</p>
           </div>
         )}
-        <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
+        <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
           {view === "2fa" && (
             <TwoFactorForm
               email={twoFactorEmail}

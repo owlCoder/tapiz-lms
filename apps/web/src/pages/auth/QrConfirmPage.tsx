@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { useSearchParams, useNavigate, Navigate } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { useAuth } from "../../features/auth/hooks/useAuth";
 import { useNamespace } from "../../i18n/useNamespace";
 
 export default function QrConfirmPage() {
-  const { isAuthenticated } = useAuth();
   const { t } = useNamespace("auth");
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -24,10 +22,7 @@ export default function QrConfirmPage() {
         else if (msg === "QR kod je istekao ili ne postoji") setMessage(t("login.qr.confirmExpired"));
         else setMessage(t("login.qr.confirmError"));
       });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
-
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  }, [token, t]);
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-ink-100)" }}>

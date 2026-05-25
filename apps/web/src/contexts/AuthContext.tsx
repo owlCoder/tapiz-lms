@@ -20,15 +20,22 @@ interface JwtClaims {
   facultyName?: string | null;
   departmentId?: number | null;
   chairId?: number | null;
-  facultyLogoUrl?: string | null;
+  planExpiresAt?: string | null;
 }
 
 export interface AuthContextType {
   user: AuthUser | null;
-  login: (token: string, role: string, firstName: string, lastName: string) => void;
+  login: (token: string, role: UserRole, firstName: string, lastName: string, facultyLogoUrl?: string | null) => void;
   logout: () => void;
   isAuthenticated: boolean;
   isLoading: boolean;
+}
+
+const FACULTY_LOGO_STORAGE_KEY = "facultyLogoUrl";
+
+function toStoredUser(user: AuthUser): Omit<AuthUser, "facultyLogoUrl"> {
+  const { facultyLogoUrl: _facultyLogoUrl, ...rest } = user;
+  return rest;
 }
 
 function initAuthState(): AuthUser | null {
@@ -38,12 +45,30 @@ function initAuthState(): AuthUser | null {
     if (token && stored) {
       const decoded = jwtDecode<JwtClaims>(token);
       if (decoded.exp * 1000 > Date.now()) {
-        return JSON.parse(stored) as AuthUser;
+        const parsed = JSON.parse(stored) as AuthUser;
+        return {
+          ...parsed,
+          token,
+          role: decoded.role,
+          sub: decoded.sub,
+          plan: (decoded.plan as AuthUser["plan"]) ?? parsed.plan ?? "pro",
+          planExpiresAt: decoded.planExpiresAt ?? null,
+          universityId: decoded.universityId ?? parsed.universityId ?? null,
+          universityShortName: decoded.universityShortName ?? parsed.universityShortName ?? null,
+          universityName: decoded.universityName ?? parsed.universityName ?? null,
+          facultyId: decoded.facultyId ?? parsed.facultyId ?? null,
+          facultyShortName: decoded.facultyShortName ?? parsed.facultyShortName ?? null,
+          facultyName: decoded.facultyName ?? parsed.facultyName ?? null,
+          departmentId: decoded.departmentId ?? parsed.departmentId ?? null,
+          chairId: decoded.chairId ?? parsed.chairId ?? null,
+          facultyLogoUrl: localStorage.getItem(FACULTY_LOGO_STORAGE_KEY),
+        };
       }
     }
   } catch { void 0; }
   localStorage.removeItem("token");
   localStorage.removeItem("user");
+  localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
   return null;
 }
 
@@ -54,15 +79,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // against future async init without further changes.
   const isLoading = false;
 
-  const login = (token: string, role: string, firstName: string, lastName: string) => {
+  const login = (token: string, role: UserRole, firstName: string, lastName: string, facultyLogoUrl?: string | null) => {
     const decoded = jwtDecode<JwtClaims>(token);
+    const resolvedLogo = facultyLogoUrl ?? localStorage.getItem(FACULTY_LOGO_STORAGE_KEY);
     const authUser: AuthUser = {
       token,
-      role: role as UserRole,
+      role,
       firstName,
       lastName,
       sub: decoded.sub,
       plan: (decoded.plan as AuthUser["plan"]) ?? "pro",
+      planExpiresAt: decoded.planExpiresAt ?? null,
       universityId: decoded.universityId ?? null,
       universityShortName: decoded.universityShortName ?? null,
       universityName: decoded.universityName ?? null,
@@ -71,16 +98,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       facultyName: decoded.facultyName ?? null,
       departmentId: decoded.departmentId ?? null,
       chairId: decoded.chairId ?? null,
-      facultyLogoUrl: decoded.facultyLogoUrl ?? null,
+      facultyLogoUrl: resolvedLogo,
     };
     localStorage.setItem("token", token);
-    localStorage.setItem("user", JSON.stringify(authUser));
+    localStorage.setItem("user", JSON.stringify(toStoredUser(authUser)));
+    if (resolvedLogo) localStorage.setItem(FACULTY_LOGO_STORAGE_KEY, resolvedLogo);
+    else localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
     setUser(authUser);
   };
 
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
     setUser(null);
   };
 
@@ -97,10 +127,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     const id = setInterval(checkExpiry, 60_000);
+    const syncAuth = () => setUser(initAuthState());
+    window.addEventListener("storage", syncAuth);
+    window.addEventListener("auth-updated", syncAuth as EventListener);
     const onVisible = () => { if (document.visibilityState === "visible") checkExpiry(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       clearInterval(id);
+      window.removeEventListener("storage", syncAuth);
+      window.removeEventListener("auth-updated", syncAuth as EventListener);
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);

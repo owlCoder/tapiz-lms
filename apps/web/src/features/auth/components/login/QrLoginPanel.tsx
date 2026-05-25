@@ -4,6 +4,8 @@ import { authService } from "../../../../services/authService";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { roleHome } from "../../../../utils/roleHome";
+import type { UserRole } from "../../../../types/UserRole";
 
 const POLL_INTERVAL = 2000;
 
@@ -16,7 +18,10 @@ function buildQrDataUrl(text: string): string {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("Canvas context is not available");
+  }
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, size, size);
   ctx.fillStyle = "#000000";
@@ -25,13 +30,6 @@ function buildQrDataUrl(text: string): string {
       if (qr.isDark(row, col))
         ctx.fillRect(margin + col * cellSize, margin + row * cellSize, cellSize, cellSize);
   return canvas.toDataURL();
-}
-
-function roleHome(role: string) {
-  if (role === "assistant") return "/assistant";
-  if (role === "super_admin") return "/super-admin";
-  if (role === "faculty_manager") return "/faculty-manager";
-  return "/dashboard";
 }
 
 export default function QrLoginPanel() {
@@ -64,9 +62,14 @@ export default function QrLoginPanel() {
         const res = await authService.qrPoll(token);
         const { status: s, token: jwt, role, firstName, lastName } = res.data;
         if (s === "confirmed" && jwt && role && firstName && lastName) {
+          if (!["student", "assistant", "faculty_manager", "super_admin"].includes(role)) {
+            stopPolling();
+            setStatus("expired");
+            return;
+          }
           stopPolling();
           setStatus("scanned");
-          login(jwt, role, firstName, lastName);
+          login(jwt, role as UserRole, firstName, lastName);
           navigate(roleHome(role), { replace: true });
         } else if (s === "expired") {
           stopPolling();
@@ -99,7 +102,14 @@ export default function QrLoginPanel() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
-    return stopPolling;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") stopPolling();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      stopPolling();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

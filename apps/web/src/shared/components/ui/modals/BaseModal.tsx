@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useId } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { createPortal } from "react-dom";
 import { X } from "../../icons";
@@ -23,10 +23,14 @@ const sizeClass: Record<NonNullable<BaseModalProps["size"]>, string> = {
 
 export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xShown = false, size = "md" }: BaseModalProps) {
   const { t } = useNamespace("misc");
+  const titleId = useId();
   if (!isOpen) return null;
 
   return createPortal(
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(5,6,8,0.75)", backdropFilter: "blur(2px)" }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
@@ -51,7 +55,7 @@ export function BaseModal({ isOpen, onClose, title, subtitle, children, icon, xS
               </div>
             )}
             <div>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, color: "var(--color-txt-1)" }}>{title}</h3>
+              <h3 id={titleId} style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600, color: "var(--color-txt-1)" }}>{title}</h3>
               {subtitle && (
                 <p style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", marginTop: 2, letterSpacing: "0.1em" }}>
                   {subtitle}

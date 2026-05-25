@@ -59,6 +59,7 @@ export function EnrollmentPanel({
   // Enrolled side local state (only filters, no batch loading)
   const [enrolledFilterSmers, setEnrolledFilterSmers] = useState<Set<string>>(new Set());
   const [enrolledYearFilter, setEnrolledYearFilter] = useState<Set<number>>(new Set());
+  const [enrolledSearch, setEnrolledSearch] = useState("");
 
   const sortedEnrolled = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.student.indexNumber - b.student.indexNumber),
@@ -78,8 +79,16 @@ export function EnrollmentPanel({
     let f = sortedEnrolled;
     if (enrolledFilterSmers.size > 0) f = f.filter((ss) => enrolledFilterSmers.has(ss.student.smer));
     if (enrolledYearFilter.size > 0) f = f.filter((ss) => enrolledYearFilter.has(ss.student.enrollmentYear));
+    if (enrolledSearch.trim()) {
+      const q = enrolledSearch.trim().toLowerCase();
+      f = f.filter((ss) =>
+        `${ss.student.lastName} ${ss.student.firstName}`.toLowerCase().includes(q) ||
+        `${ss.student.firstName} ${ss.student.lastName}`.toLowerCase().includes(q) ||
+        `${ss.student.smer}${ss.student.indexNumber}/${ss.student.enrollmentYear}`.toLowerCase().includes(q),
+      );
+    }
     return f;
-  }, [sortedEnrolled, enrolledFilterSmers, enrolledYearFilter]);
+  }, [sortedEnrolled, enrolledFilterSmers, enrolledYearFilter, enrolledSearch]);
 
   const enrolledTotalPages = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
   const enrolledPageStudents = filteredEnrolled.slice(
@@ -141,6 +150,11 @@ export function EnrollmentPanel({
           onAvailableFilterChange("search", "");
           onAvailablePageChange(1);
         }}
+        searchValue={availableFilters.search}
+        onSearchChange={(value) => {
+          onAvailableFilterChange("search", value);
+          onAvailablePageChange(1);
+        }}
         filterBar={
           <>
             <YearFilterBar
@@ -174,7 +188,7 @@ export function EnrollmentPanel({
         enrollLoading={enrollLoading}
         batchUnenrollLoading={batchUnenrollLoading}
         loadingEnrolled={loadingEnrolled}
-        hasActiveFilter={enrolledFilterSmers.size > 0 || enrolledYearFilter.size > 0}
+        hasActiveFilter={enrolledFilterSmers.size > 0 || enrolledYearFilter.size > 0 || enrolledSearch.trim().length > 0}
         onUnenroll={onUnenroll}
         onBatchUnenroll={() => {
           if (onBatchUnenroll) {
@@ -185,6 +199,12 @@ export function EnrollmentPanel({
         onClearFilter={() => {
           setEnrolledFilterSmers(new Set());
           setEnrolledYearFilter(new Set());
+          setEnrolledSearch("");
+          onEnrolledPageChange(1);
+        }}
+        searchValue={enrolledSearch}
+        onSearchChange={(value) => {
+          setEnrolledSearch(value);
           onEnrolledPageChange(1);
         }}
         filterBar={

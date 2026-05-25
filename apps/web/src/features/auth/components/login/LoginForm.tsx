@@ -1,4 +1,4 @@
-import { useNamespace } from '../../../../i18n/useNamespace';
+﻿import { useNamespace } from '../../../../i18n/useNamespace';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
@@ -38,21 +38,27 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         <p className="text-gray-400 mt-1 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 
-      <div className="flex border border-border overflow-hidden mb-6 text-sm font-medium" style={{ background: "var(--color-ink-300)" }}>
+      <div className="login-tablist flex border border-border overflow-hidden mb-6 text-sm font-medium" role="tablist" aria-label={t("login.tabAria", "Login method") }>
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === "password"}
+          aria-controls="login-password-panel"
+          id="login-password-tab"
           onClick={() => setTab("password")}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors"
-          style={tab === "password" ? { background: "var(--color-primary-700)", color: "#fff" } : { background: "transparent", color: "var(--color-txt-3)" }}
+          className={`login-tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "password" ? "is-active" : ""}`}
         >
           <LockIcon size={14} />
           {t("login.tabPassword", "Lozinka")}
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === "qr"}
+          aria-controls="login-qr-panel"
+          id="login-qr-tab"
           onClick={() => setTab("qr")}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors"
-          style={tab === "qr" ? { background: "var(--color-primary-700)", color: "#fff" } : { background: "transparent", color: "var(--color-txt-3)" }}
+          className={`login-tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "qr" ? "is-active" : ""}`}
         >
           <QrCode size={14} />
           {t("login.tabQr", "QR kod")}
@@ -61,17 +67,16 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
 
       {tab === "qr" && (
         <Suspense fallback={<div className="w-full h-64 bg-gray-100 rounded-2xl animate-pulse" />}>
-          <QrLoginPanel />
+          <div role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
+            <QrLoginPanel />
+          </div>
         </Suspense>
       )}
 
       {tab === "password" && (
-        <>
+        <div role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {env.VITE_DEV_ENV === "true" && (
-            <div
-              className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800"
-              style={{ animation: "var(--animate-scale-in)" }}
-            >
+            <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800">
               <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
               <div>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
@@ -79,24 +84,21 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                   {t("login.devEnvDesc", "This is a development version. Data is not real.")}
                 </p>
                 <p className="text-primary-700 text-xs mt-2">
-                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href="https://tapiz-prod.vercel.app">Tapiz LMS</a>.
+                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href={env.VITE_PROD_URL ?? "https://tapiz.rs"}>Tapiz LMS</a>.
                 </p>
                 <br />
                 <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
-                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span></p>
+                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">superadmin@example.com</span> · <span className="font-mono">123456</span></p>
               </div>
             </div>
           )}
 
-          <div
-            className="space-y-4"
-            style={shake ? { animation: "var(--animate-shake)" } : undefined}
-          >
+          <div className={`space-y-4 ${shake ? "login-shake" : ""}`}>
             <FormError message={error} className="mb-5" />
 
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
+            <div className="login-fade-step step-1">
               <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
@@ -105,15 +107,15 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <input
                   type="email"
                   className="input-field pl-10"
-                  placeholder="prezime.pr1.2026@uns.ac.rs"
+                  placeholder="prezime.pr1.2026@ftn.ac.rs"
                   autoComplete="email"
                   {...register("email", { onChange: () => onErrorClear() })}
                 />
               </div>
             </div>
 
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
-              <p className="pb-1">{t("resetPassword.newPassword", "Password")}</p>
+            <div className="login-fade-step step-2">
+              <p className="pb-1">{t("login.passwordLabel", "Lozinka")}</p>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
                   <LockIcon />
@@ -136,7 +138,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
               </div>
             </div>
 
-            <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "290ms" }}>
+            <div className="login-fade-step step-3">
               <Button
                 variant="primary"
                 fullWidth
@@ -150,23 +152,17 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
               </Button>
             </div>
           </div>
-        </>
+        </div>
       )}
 
-      <p
-        className="mt-6 text-center text-sm text-gray-400"
-        style={{ animation: "var(--animate-fade-in)", animationDelay: "400ms" }}
-      >
-        {t("register.alreadyHaveAccount", "Don't have an account?")}{" "}
+      <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-gray-400">
+        {t("register.alreadyHaveAccount", "Don't have an account?")} {" "}
         <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
           {t("register.signInLink", "Sign up")}
         </Link>
       </p>
 
-      <p
-        className="mt-3 text-center text-sm text-gray-400"
-        style={{ animation: "var(--animate-fade-in)", animationDelay: "460ms" }}
-      >
+      <p className="login-fade-link login-fade-link-2 mt-3 text-center text-sm text-gray-400">
         <Link to="/forgot-password" className="font-medium text-gray-500 hover:text-primary-700 transition-colors">
           {t("forgotPassword.headline")}
         </Link>

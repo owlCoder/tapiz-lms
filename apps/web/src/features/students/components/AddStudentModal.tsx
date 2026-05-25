@@ -41,7 +41,7 @@ const defaultForm: AddStudentForm = {
   lastName: "",
   firstName: "",
   email: "",
-  password: "123456",
+  password: "",
 };
 
 export function AddStudentModal({ saving, onSave, onCancel }: Props) {
@@ -103,7 +103,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: Props) {
     }
     if (!form.email.includes("@") || !form.email.includes("."))
       return t("students.add.errEmail");
-    if (form.password.length < 6)
+    if (form.password.length < 8)
       return t("students.add.errPassword");
     return null;
   };
