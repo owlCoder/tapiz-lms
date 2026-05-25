@@ -331,6 +331,16 @@ html, body {
   stroke: #ffffff !important;
 }
 
+.swagger-ui .opblock-control-arrow,
+.swagger-ui .opblock-control-arrow svg,
+.swagger-ui .opblock-control-arrow svg path,
+.swagger-ui .opblock-control-arrow svg polyline,
+.swagger-ui .opblock-control-arrow svg polygon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
 .swagger-ui .tab li {
   color: var(--tapiz-txt-2) !important;
 }
