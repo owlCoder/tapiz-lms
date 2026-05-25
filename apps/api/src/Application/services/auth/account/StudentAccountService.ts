@@ -8,7 +8,7 @@ import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBas
 import { IStudentAccountService } from "@Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "@Domain/ports/IEmailService";
 import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_DOMAIN, DEFAULT_STUDENT_PASSWORD } from "@shared/config";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES, DEFAULT_STUDENT_PASSWORD } from "@shared/config";
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(
@@ -18,8 +18,11 @@ export class StudentAccountService implements IStudentAccountService {
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
     const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
-    if (!email.endsWith(ALLOWED_STUDENT_EMAIL_DOMAIN))
-      return Err(`Email mora završavati sa ${ALLOWED_STUDENT_EMAIL_DOMAIN}`, StatusByCode[ErrorCode.VALIDATION]);
+    const emailLower = email.trim().toLowerCase();
+    const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
+    if (!isAcademicEmail) {
+      return Err(`Email mora završavati na: ${ALLOWED_STUDENT_EMAIL_SUFFIXES.join(", ")}`, StatusByCode[ErrorCode.VALIDATION]);
+    }
     if (indexNumber < 1 || indexNumber > 300)
       return Err("Broj indeksa mora biti između 1 i 300", StatusByCode[ErrorCode.VALIDATION]);
     const currentYear = new Date().getFullYear();
@@ -125,8 +128,8 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);

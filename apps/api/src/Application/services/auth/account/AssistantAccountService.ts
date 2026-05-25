@@ -16,8 +16,8 @@ export class AssistantAccountService implements IAssistantAccountService {
   ) {}
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (dto.newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const assistant = assistantResult.value;
@@ -77,8 +77,8 @@ export class AssistantAccountService implements IAssistantAccountService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);

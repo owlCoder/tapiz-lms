@@ -16,14 +16,16 @@ export const registerStudentSchema = z.object({
   enrollmentYear: z.union([z.string().regex(/^\d{4}$/), z.number().int().min(2000).max(2100)]),
   lastName: z.string().min(1).max(50),
   firstName: z.string().min(1).max(50),
-  email: z.string().email(),
-  password: z.string().min(6),
+  email: z.string().email().refine((email) => /@(.*\.)?(ac\.rs|edu\.rs)$/i.test(email), {
+    message: "Email mora završavati na ac.rs ili edu.rs",
+  }),
+  password: z.string().min(8),
   grupa: z.number().int().nullable().optional(),
 });
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1),
-  newPassword: z.string().min(6),
+  newPassword: z.string().min(8),
 });
 
 export const requestPasswordResetSchema = z.object({
@@ -32,7 +34,7 @@ export const requestPasswordResetSchema = z.object({
 
 export const confirmPasswordResetSchema = z.object({
   token: z.string().min(1),
-  newPassword: z.string().min(6),
+  newPassword: z.string().min(8),
 });
 
 export const updateAssistantProfileSchema = z.object({

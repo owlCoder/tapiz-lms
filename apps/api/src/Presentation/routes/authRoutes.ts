@@ -278,6 +278,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
       facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
       departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
+      planExpiresAt: user.planExpiresAt ?? null,
     };
     const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
     // Čuvamo ga u Valkey; desktop polling ga preuzima (TTL 60s dovoljno)

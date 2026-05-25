@@ -9,7 +9,7 @@ export interface InstitutionalContext {
   facultyName: string | null;
   departmentId: number | null;
   chairId: number | null;
-  facultyLogoUrl: string | null;
+  planExpiresAt?: string | null;
 }
 
 export interface ITokenService {

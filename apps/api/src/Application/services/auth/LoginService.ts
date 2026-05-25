@@ -17,6 +17,8 @@ import type { Student } from "@Domain/models/Student";
 import type { FacultyManager } from "@Domain/models/FacultyManager";
 import type { SuperAdmin } from "@Domain/models/SuperAdmin";
 import type { PlanType } from "@Domain/types";
+import type { Faculty } from "@Domain/models/Faculty";
+import type { University } from "@Domain/models/University";
 import { AssistantLoginStrategy } from "@Application/services/auth/login/strategies/AssistantLoginStrategy";
 import { FacultyManagerLoginStrategy } from "@Application/services/auth/login/strategies/FacultyManagerLoginStrategy";
 import { StudentLoginStrategy } from "@Application/services/auth/login/strategies/StudentLoginStrategy";
@@ -88,12 +90,26 @@ export class LoginService implements ILoginService {
     return bcrypt.compare(password, hash);
   }
 
+  private resolvePlanExpiry(faculty: Faculty | null, university: University | null): string | null {
+    const now = new Date();
+    if (faculty?.licenseActive && (!faculty.licenseExpiresAt || faculty.licenseExpiresAt > now)) {
+      return faculty.licenseExpiresAt ? faculty.licenseExpiresAt.toISOString() : null;
+    }
+    if (university?.licenseActive && (!university.licenseExpiresAt || university.licenseExpiresAt > now)) {
+      return university.licenseExpiresAt ? university.licenseExpiresAt.toISOString() : null;
+    }
+    return null;
+  }
+
   private async buildAssistantToken(assistant: Assistant): Promise<string> {
     const [effectivePlan, univRes, facRes] = await Promise.all([
       this.planService.resolveEffectivePlan(assistant),
       assistant.universityId ? this.universityRepo.findById(assistant.universityId) : Promise.resolve(null),
       assistant.facultyId ? this.facultyRepo.findById(assistant.facultyId) : Promise.resolve(null),
     ]);
+    const university = univRes?.ok ? (univRes.value ?? null) : null;
+    const faculty = facRes?.ok ? (facRes.value ?? null) : null;
+    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     return this.tokenService.generateToken(
       assistant.id,
@@ -104,14 +120,14 @@ export class LoginService implements ILoginService {
       effectivePlan,
       {
         universityId: assistant.universityId,
-        universityShortName: univRes?.ok ? (univRes.value?.shortName ?? null) : null,
-        universityName: univRes?.ok ? (univRes.value?.name ?? null) : null,
+        universityShortName: university?.shortName ?? null,
+        universityName: university?.name ?? null,
         facultyId: assistant.facultyId,
-        facultyShortName: facRes?.ok ? (facRes.value?.shortName ?? null) : null,
-        facultyName: facRes?.ok ? (facRes.value?.name ?? null) : null,
+        facultyShortName: faculty?.shortName ?? null,
+        facultyName: faculty?.name ?? null,
         departmentId: assistant.departmentId,
         chairId: assistant.chairId,
-        facultyLogoUrl: facRes?.ok ? (facRes.value?.logoUrl ?? null) : null,
+        planExpiresAt,
       },
     );
   }
@@ -121,17 +137,20 @@ export class LoginService implements ILoginService {
       student.universityId ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
       student.facultyId ? this.facultyRepo.findById(student.facultyId) : Promise.resolve(null),
     ]);
+    const university = univRes?.ok ? (univRes.value ?? null) : null;
+    const faculty = facRes?.ok ? (facRes.value ?? null) : null;
+    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     return this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
       universityId: student.universityId ?? null,
-      universityShortName: univRes?.ok ? (univRes.value?.shortName ?? null) : null,
-      universityName: univRes?.ok ? (univRes.value?.name ?? null) : null,
+      universityShortName: university?.shortName ?? null,
+      universityName: university?.name ?? null,
       facultyId: student.facultyId ?? null,
-      facultyShortName: facRes?.ok ? (facRes.value?.shortName ?? null) : null,
-      facultyName: facRes?.ok ? (facRes.value?.name ?? null) : null,
-      facultyLogoUrl: null,
+      facultyShortName: faculty?.shortName ?? null,
+      facultyName: faculty?.name ?? null,
       departmentId: null,
       chairId: null,
+      planExpiresAt,
     });
   }
 
@@ -152,7 +171,7 @@ export class LoginService implements ILoginService {
         facultyName: null,
         departmentId: null,
         chairId: null,
-        facultyLogoUrl: null,
+        planExpiresAt: null,
       },
     );
   }
@@ -168,6 +187,7 @@ export class LoginService implements ILoginService {
       facultyId: manager.facultyId,
       universityId: univId,
     });
+    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     return this.tokenService.generateToken(
       manager.id,
@@ -185,7 +205,7 @@ export class LoginService implements ILoginService {
         facultyName: faculty?.name ?? null,
         departmentId: null,
         chairId: null,
-        facultyLogoUrl: faculty?.logoUrl ?? null,
+        planExpiresAt,
       },
     );
   }

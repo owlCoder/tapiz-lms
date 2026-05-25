@@ -66,15 +66,15 @@ export class AdminAuthService implements IAdminAuthService {
       let fmPlan: "starter" | "pro" | "institution" = "starter";
       let facShortName: string | null = null, facName: string | null = null;
       let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
-      let facLogoUrl: string | null = null;
+      let planExpiresAt: string | null = null;
       const fac = await this.facultyRepo.findById(fm.facultyId);
       if (fac.ok && fac.value) {
         facShortName = fac.value.shortName ?? null;
         facName = fac.value.name ?? null;
-        facLogoUrl = fac.value.logoUrl ?? null;
         univId = fac.value.universityId ?? null;
         if (fac.value.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
           fmPlan = fac.value.plan ?? "starter";
+          planExpiresAt = fac.value.licenseExpiresAt ? fac.value.licenseExpiresAt.toISOString() : null;
         }
       }
       if (univId) {
@@ -82,6 +82,9 @@ export class AdminAuthService implements IAdminAuthService {
         if (univ.ok && univ.value) {
           univShortName = univ.value.shortName ?? null;
           univName = univ.value.name ?? null;
+          if (!planExpiresAt && univ.value.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
+            planExpiresAt = univ.value.licenseExpiresAt ? univ.value.licenseExpiresAt.toISOString() : null;
+          }
         }
       }
 
@@ -103,7 +106,7 @@ export class AdminAuthService implements IAdminAuthService {
           facultyName: facName,
           departmentId: null,
           chairId: null,
-          facultyLogoUrl: facLogoUrl,
+          planExpiresAt,
         },
       );
       return Ok({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
@@ -129,7 +132,7 @@ export class AdminAuthService implements IAdminAuthService {
         facultyName: null,
         departmentId: null,
         chairId: null,
-        facultyLogoUrl: null,
+        planExpiresAt: null,
       },
     );
     return Ok({ token, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, recoveryCodes: plainCodes });

@@ -19,5 +19,8 @@ export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NOD
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
 export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
 
-export const ALLOWED_STUDENT_EMAIL_DOMAIN = process.env.ALLOWED_STUDENT_EMAIL_DOMAIN ?? "@uns.ac.rs";
+export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL_SUFFIXES ?? "ac.rs,edu.rs")
+  .split(",")
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
 export const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD ?? "";

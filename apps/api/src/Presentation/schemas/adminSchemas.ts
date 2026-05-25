@@ -5,7 +5,7 @@ export const createFacultyManagerSchema = z.object({
   email: z.string().email(),
   firstName: z.string().min(1).max(50),
   lastName: z.string().min(1).max(50),
-  password: z.string().min(6),
+  password: z.string().min(8),
 });
 
 export const updateFacultyManagerSchema = z.object({
