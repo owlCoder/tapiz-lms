@@ -7,10 +7,8 @@ import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/compo
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
-import { QuestionBankList } from "../../../features/knowledge/components/theoretical/QuestionBankList";
-import { QuizList } from "../../../features/knowledge/components/theoretical/QuizList";
+import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge/components/theoretical";
 import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
-import { ExamDrawView } from "../../../features/knowledge/components/theoretical/ExamDrawView";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";

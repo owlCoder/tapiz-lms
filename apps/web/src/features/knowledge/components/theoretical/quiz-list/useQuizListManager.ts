@@ -1,0 +1,146 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../../../shared/queryKeys";
+import { bankService, quizService } from "../../../services/knowledgeService";
+import type { QuizDetailDto, QuizSummaryDto } from "../../../models/Quiz";
+import type { FormMode, QuizFormState } from "../QuizInlineForm";
+
+function isoLocal(value: string | null) {
+  if (!value) return "";
+  const date = new Date(value);
+  const pad = (num: number) => String(num).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
+    date.getHours()
+  )}:${pad(date.getMinutes())}`;
+}
+
+function createEmptyForm(): QuizFormState {
+  return {
+    title: "",
+    opensAt: "",
+    closesAt: "",
+    durationMinutes: "",
+    maxAttempts: "1",
+    shuffleQuestions: false,
+    shuffleOptions: false,
+    showResultsAfter: "submission",
+    selectedQuestionIds: [],
+    randomCount: "",
+    scoreColumnId: null,
+    penaltyPercent: "",
+  };
+}
+
+function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState {
+  return {
+    title: titlePrefix + detail.title,
+    opensAt: isoLocal(detail.opensAt),
+    closesAt: isoLocal(detail.closesAt),
+    durationMinutes: detail.durationMinutes ? String(detail.durationMinutes) : "",
+    maxAttempts: String(detail.maxAttempts),
+    shuffleQuestions: detail.shuffleQuestions,
+    shuffleOptions: detail.shuffleOptions,
+    showResultsAfter: detail.showResultsAfter,
+    selectedQuestionIds: detail.questionIds ?? [],
+    randomCount: "",
+    scoreColumnId: detail.scoreColumnId ?? null,
+    penaltyPercent: detail.penaltyPercent != null ? String(detail.penaltyPercent) : "",
+  };
+}
+
+interface Params {
+  subjectId: number;
+  duplicatePrefix: string;
+}
+
+export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
+  const qc = useQueryClient();
+  const [formMode, setFormMode] = useState<FormMode | null>(null);
+  const [editingQuiz, setEditingQuiz] = useState<QuizDetailDto | null>(null);
+  const [form, setForm] = useState<QuizFormState>(createEmptyForm());
+  const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
+  const [loadingDupId, setLoadingDupId] = useState<number | null>(null);
+  const [viewResultsId, setViewResultsId] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<QuizSummaryDto | null>(null);
+
+  const { data: quizzes = [], isLoading } = useQuery({
+    queryKey: qk.quizzes(subjectId),
+    queryFn: () => quizService.list(subjectId).then((response) => response.data),
+  });
+
+  const { data: banks = [] } = useQuery({
+    queryKey: qk.questionBanks(subjectId),
+    queryFn: () => bankService.list(subjectId).then((response) => response.data),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => quizService.delete(id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.quizzes(subjectId) });
+      setConfirmDelete(null);
+    },
+  });
+
+  const openCreate = () => {
+    setForm(createEmptyForm());
+    setEditingQuiz(null);
+    setFormMode("create");
+  };
+
+  const openEdit = async (quiz: QuizSummaryDto) => {
+    setLoadingEditId(quiz.id);
+    try {
+      const detail = await quizService.get(quiz.id).then((response) => response.data);
+      setEditingQuiz(detail);
+      setForm(formFromDetail(detail));
+      setFormMode("edit");
+    } finally {
+      setLoadingEditId(null);
+    }
+  };
+
+  const openDuplicate = async (quiz: QuizSummaryDto) => {
+    setLoadingDupId(quiz.id);
+    try {
+      const detail = await quizService.get(quiz.id).then((response) => response.data);
+      setEditingQuiz(null);
+      setForm(formFromDetail(detail, duplicatePrefix));
+      setFormMode("duplicate");
+    } finally {
+      setLoadingDupId(null);
+    }
+  };
+
+  const cancelForm = () => {
+    setFormMode(null);
+    setEditingQuiz(null);
+  };
+
+  const handleCreated = () => {
+    qc.invalidateQueries({ queryKey: qk.quizzes(subjectId) });
+    cancelForm();
+  };
+
+  return {
+    quizzes,
+    banks,
+    isLoading,
+    formMode,
+    editingQuiz,
+    form,
+    loadingEditId,
+    loadingDupId,
+    viewResultsId,
+    confirmDelete,
+    deletePending: deleteMutation.isPending,
+    setForm,
+    setViewResultsId,
+    setConfirmDelete,
+    openCreate,
+    openEdit,
+    openDuplicate,
+    cancelForm,
+    handleCreated,
+    confirmDeleteQuiz: (id: number) => deleteMutation.mutate(id),
+  };
+}

@@ -19,7 +19,7 @@ import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
 import { PostList } from "../../features/posts/components/PostList";
 import { StudentMaterialView } from "../../features/materials/components/StudentMaterialView";
-import { StudentQuizView } from "../../features/knowledge/components/theoretical/StudentQuizView";
+import { StudentQuizView } from "../../features/knowledge/components/theoretical";
 import { StudentPracticalView } from "../../features/knowledge/components/practical/StudentPracticalView";
 import { SectionHeader } from "./dashboard/SectionHeader";
 import { SectionBlock } from "./dashboard/SectionBlock";
