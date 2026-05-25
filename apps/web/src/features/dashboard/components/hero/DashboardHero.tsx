@@ -1,10 +1,13 @@
 import { useTranslation } from "react-i18next";
+import type { ReactNode } from "react";
 
-function pad(n: number) { return String(n).padStart(2, "0"); }
+function pad(n: number) {
+  return String(n).padStart(2, "0");
+}
 
 interface PillItem {
   label: string;
-  value: React.ReactNode;
+  value: ReactNode;
   cls: string;
 }
 
@@ -37,39 +40,49 @@ export function DashboardHero({
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
-    <section className="grid gap-7 pb-7 pt-2 grid-cols-1 lg:grid-cols-2">
+    <section className="grid grid-cols-1 gap-7 pb-7 pt-2 lg:grid-cols-2">
       <div>
-        <div className="font-mono text-[10.5px] tracking-[.18em] uppercase text-txt-3 flex items-center gap-3 mb-3.5">
-          <span className="w-2 h-2 bg-signal-400 tz-pulse shrink-0" />
-          <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
+        <div className="mb-3.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[.18em] text-txt-3 uppercase">
+          <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
+          <span>{dayName} - {dateStr} - {pad(now.getHours())}:{pad(now.getMinutes())}</span>
         </div>
-        <h1 className="font-display font-semibold leading-[1.02] tracking-tight"
-          style={{ fontSize: "clamp(32px, 5vw, 56px)" }}>
+        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight">
           {greeting(now.getHours())},{" "}
-          <span className="text-primary-300 relative inline-block px-0.5 isolate">
+          <span className="relative isolate inline-block px-0.5 text-primary-300">
             {firstName}
-            <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
+            <span className="absolute -bottom-1 left-0 right-0 -z-10 h-1.5 bg-signal-400" />
           </span>
           <span className="text-signal-400">.</span>
         </h1>
-        <div className="flex gap-5 flex-wrap font-mono text-sm text-txt-2 tracking-[.02em] mt-3.5">
-          <span><b className="text-txt-1 font-semibold">{activeSubjCount ?? "—"}</b> {t("assistant.kpi.activeSubjects").toLowerCase()}</span>
-          <span className="text-txt-4">·</span>
-          <span><b className="text-txt-1 font-semibold">{weeklyTotalSessions}</b> {t("assistant.kpi.weeklyAvg")}</span>
+        <div className="mt-3.5 flex flex-wrap gap-5 font-mono text-sm tracking-[.02em] text-txt-2">
+          <span>
+            <b className="font-semibold text-txt-1">{activeSubjCount ?? "-"}</b>{" "}
+            {t("assistant.kpi.activeSubjects").toLowerCase()}
+          </span>
+          <span className="text-txt-4">-</span>
+          <span>
+            <b className="font-semibold text-txt-1">{weeklyTotalSessions}</b> {t("assistant.kpi.weeklyAvg")}
+          </span>
           {uniqueAtRiskCount > 0 && (
             <>
-              <span className="text-txt-4">·</span>
-              <span><b className="text-warn font-semibold">{uniqueAtRiskCount}</b> {t("assistant.shortcuts.atRisk").toLowerCase()}</span>
+              <span className="text-txt-4">-</span>
+              <span>
+                <b className="font-semibold text-warn">{uniqueAtRiskCount}</b>{" "}
+                {t("assistant.shortcuts.atRisk").toLowerCase()}
+              </span>
             </>
           )}
         </div>
       </div>
 
-      <div className="border border-border bg-ink-200 self-end flex">
-        {pillData.map(({ label, value, cls }, i) => (
-          <div key={i} className={`p-3.5 px-4 border-r border-border last:border-r-0 flex-1 flex flex-col ${cls}`}>
-            <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
-            <div className="font-display font-semibold text-[22px] mt-1.5 leading-none">{value}</div>
+      <div className="flex self-end border border-border bg-ink-200">
+        {pillData.map(({ label, value, cls }, index) => (
+          <div
+            key={index}
+            className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 last:border-r-0 ${cls}`}
+          >
+            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{label}</div>
+            <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
           </div>
         ))}
       </div>
