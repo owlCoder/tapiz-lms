@@ -103,10 +103,7 @@ export default function Layout({
       <Analytics />
 
       {/* Mobile header */}
-      <header
-        className="bg-white border-b border-gray-200 sticky top-0 z-30 sm:hidden"
-        style={{ animation: "var(--animate-fade-in-down)" }}
-      >
+      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white animate-fade-in-down sm:hidden">
         <div className="mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <LogoSection />
@@ -159,8 +156,7 @@ export default function Layout({
             <PageSearchBar />
             <div
               key={location.pathname}
-              className="pb-6"
-              style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}
+              className="pb-6 animate-fade-in-up [animation-delay:60ms]"
             >
               {children}
             </div>
@@ -171,7 +167,7 @@ export default function Layout({
       {/* Mobile main content */}
       <main className="sm:hidden flex-1 pb-24 overflow-x-hidden">
         <PageSearchBar />
-        <div key={location.pathname} className="px-4 pt-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+        <div key={location.pathname} className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}
         </div>
       </main>
