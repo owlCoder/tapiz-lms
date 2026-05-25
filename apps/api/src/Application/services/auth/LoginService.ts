@@ -235,7 +235,7 @@ export class LoginService implements ILoginService {
       if (result) return result;
     }
 
-    return Err("PogreÅ¡an email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return Err("Pogresan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
@@ -243,23 +243,22 @@ export class LoginService implements ILoginService {
     if (!verifyResult.ok) return verifyResult;
 
     const identity = verifyResult.value;
-    if (!identity) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!identity) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const strategy = this.strategyByRole[identity.role as LoginRole];
-    if (!strategy) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!strategy) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const result = await strategy.verifyIdentity(identity);
     if (result) return result;
 
-    return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
   }
 
   async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
     const strategy = this.strategyByRole[role];
     if (!strategy.refreshToken) {
-      return Err("NepodrÅ¾ano osveÅ¾avanje tokena", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return Err("Nepodrzano osvezavanje tokena", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
     return strategy.refreshToken(userId);
   }
 }
-

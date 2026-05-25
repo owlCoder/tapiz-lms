@@ -24,6 +24,7 @@ import { createAdminRouter }          from "../../Presentation/routes/adminRoute
 import { createFacultyManagerRouter } from "../../Presentation/routes/facultyManagerRoutes";
 import { createStatusRouter }         from "../../Presentation/routes/statusRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todoRoutes";
+import { createNewsRouter }           from "../../Presentation/routes/newsRoutes";
 
 export interface AppRouters {
   auth:           Hono;
@@ -48,6 +49,7 @@ export interface AppRouters {
   facultyManager: Hono;
   status:         Hono;
   todos:          Hono;
+  news:           Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -78,6 +80,7 @@ export function buildContainer(db: Db): AppRouters {
     facultyManager: createFacultyManagerRouter(services.fmService),
     status:         createStatusRouter(),
     todos:          createTodoRouter(services.todoService),
+    news:           createNewsRouter(services.newsService),
   };
 }
 

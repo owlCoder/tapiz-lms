@@ -51,10 +51,9 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
     const result = await this.superAdminRepo.findById(identity.id);
     if (!result.ok) return result;
     const admin = result.value;
-    if (!admin || !admin.isActive) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!admin || !admin.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const token = this.buildSuperAdminToken(admin);
     return Ok({ token, role: this.role, firstName: admin.firstName, lastName: admin.lastName });
   }
 }
-

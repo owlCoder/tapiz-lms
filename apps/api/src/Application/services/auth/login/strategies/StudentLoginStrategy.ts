@@ -46,7 +46,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     const result = await this.studentRepo.findByIdFull(identity.id);
     if (!result.ok) return result;
     const student = result.value;
-    if (!student || !student.isActive) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!student || !student.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const token = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
@@ -62,4 +62,3 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
   }
 }
-

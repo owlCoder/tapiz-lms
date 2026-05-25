@@ -36,6 +36,7 @@ import { FacultyRepository }              from "../repositories/institution/Facu
 import { DepartmentRepository }           from "../repositories/institution/DepartmentRepository";
 import { ChairRepository }                from "../repositories/institution/ChairRepository";
 import { TodoRepository }                from "../repositories/todo/TodoRepository";
+import { NewsRepository }                from "../repositories/news/NewsRepository";
 import { withRepositoryDbLogger } from "../db/loggedDb";
 
 export interface AppRepositories {
@@ -76,6 +77,7 @@ export interface AppRepositories {
   departmentRepo:         DepartmentRepository;
   chairRepo:              ChairRepository;
   todoRepo:               TodoRepository;
+  newsRepo:               NewsRepository;
 }
 
 export function buildRepositories(db: Db): AppRepositories {
@@ -119,5 +121,6 @@ export function buildRepositories(db: Db): AppRepositories {
     departmentRepo:         new DepartmentRepository(repoDb("DepartmentRepository")),
     chairRepo:              new ChairRepository(repoDb("ChairRepository")),
     todoRepo:               new TodoRepository(repoDb("TodoRepository")),
+    newsRepo:               new NewsRepository(repoDb("NewsRepository")),
   };
 }

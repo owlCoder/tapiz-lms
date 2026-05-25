@@ -244,3 +244,5 @@ CREATE INDEX idx_question_tag_assignments_tag         ON question_tag_assignment
 -- ── material_public_tokens ────────────────────────────────────
 CREATE INDEX idx_material_public_tokens_material ON material_public_tokens (material_id);
 CREATE INDEX idx_material_public_tokens_token    ON material_public_tokens (token);
+CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
+CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);

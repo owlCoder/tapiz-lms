@@ -10,3 +10,4 @@ export * from "./material.schema";
 export * from "./knowledge.schema";
 export * from "./status.schema";
 export * from "./todo.schema";
+export * from "./news.schema";

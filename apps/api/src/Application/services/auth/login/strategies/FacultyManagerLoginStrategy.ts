@@ -51,10 +51,9 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     const result = await this.facultyManagerRepo.findById(identity.id);
     if (!result.ok) return result;
     const manager = result.value;
-    if (!manager || !manager.isActive) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!manager || !manager.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const token = await this.buildFacultyManagerToken(manager);
     return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName });
   }
 }
-

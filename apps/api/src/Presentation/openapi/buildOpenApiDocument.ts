@@ -8,6 +8,7 @@ import * as formSchemas from "../schemas/formSchemas";
 import * as todoSchemas from "../schemas/todoSchemas";
 import * as adminSchemas from "../schemas/adminSchemas";
 import * as facultyManagerSchemas from "../schemas/facultyManagerSchemas";
+import * as newsSchemas from "../schemas/newsSchemas";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { RouteDescriptor } from "../docs";
@@ -21,6 +22,7 @@ const SCHEMA_MODULES: Record<string, Record<string, unknown>> = {
   "../schemas/todoSchemas": todoSchemas,
   "../schemas/adminSchemas": adminSchemas,
   "../schemas/facultyManagerSchemas": facultyManagerSchemas,
+  "../schemas/newsSchemas": newsSchemas,
 };
 
 type SchemaRef = {
@@ -37,6 +39,7 @@ const ROUTE_FILE_BASES: Record<string, string> = {
   "todoRoutes.ts": "/api/todos",
   "adminRoutes.ts": "/api/admin",
   "facultyManagerRoutes.ts": "/api/faculty-manager",
+  "newsRoutes.ts": "/api/news",
 };
 
 let cachedBodySchemaMap: Map<string, SchemaRef> | null = null;

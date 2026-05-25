@@ -372,3 +372,30 @@ INSERT INTO incident_updates (incident_id, message, translations, created_at) VA
       '2026-02-18 16:05:00+02');
 
 SELECT setval('incident_updates_id_seq', (SELECT MAX(id) FROM incident_updates));
+
+-- ============================================================
+-- Feature: Central news (public + admin)
+-- ============================================================
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'news_post_type') THEN
+    CREATE TYPE news_post_type AS ENUM ('maintenance', 'news', 'info');
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS news_posts (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(220) NOT NULL,
+  summary TEXT NOT NULL,
+  content_markdown TEXT NOT NULL,
+  type news_post_type NOT NULL DEFAULT 'news',
+  is_published BOOLEAN NOT NULL DEFAULT FALSE,
+  author_id INTEGER REFERENCES super_admins(id) ON DELETE SET NULL,
+  author_role VARCHAR(30) NOT NULL DEFAULT 'super_admin',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  published_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts(is_published, published_at);
+CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts(created_at);

@@ -47,7 +47,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const result = await this.assistantRepo.findById(identity.id);
     if (!result.ok) return result;
     const assistant = result.value;
-    if (!assistant || !assistant.isActive) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!assistant || !assistant.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     await this.assistantRepo.updateLastLogin(assistant.id, new Date());
     const token = await this.buildAssistantToken(assistant);
@@ -64,4 +64,3 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
   }
 }
-

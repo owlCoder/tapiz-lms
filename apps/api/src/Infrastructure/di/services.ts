@@ -51,6 +51,7 @@ import { InstitutionService }            from "../../Application/services/instit
 import { AdminService }                  from "../../Application/services/admin/AdminService";
 import { FacultyManagerService }         from "../../Application/services/facultyManager/FacultyManagerService";
 import { TodoService }                   from "../../Application/services/todo/TodoService";
+import { NewsService }                   from "../../Application/services/news/NewsService";
 import { ConsoleLoggerService }          from "../logging/ConsoleLoggerService";
 import { setAppLogger }                  from "../logging/appLogger";
 import { setValkeyLogger }               from "../cache/valkeyClient";
@@ -82,6 +83,7 @@ export interface AppServices {
   institutionService:      InstitutionService;
   adminService:            AdminService;
   fmService:               FacultyManagerService;
+  newsService:             NewsService;
 }
 
 export function buildServices(r: AppRepositories): AppServices {
@@ -175,6 +177,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo);
 
   const todoService = new TodoService(r.todoRepo);
+  const newsService = new NewsService(r.newsRepo);
 
   return {
     logger,
@@ -183,5 +186,6 @@ export function buildServices(r: AppRepositories): AppServices {
     postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, questionTagService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
     todoService,
+    newsService,
   };
 }
