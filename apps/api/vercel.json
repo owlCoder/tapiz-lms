@@ -1,13 +1,21 @@
 {
   "version": 2,
   "builds": [
-    { 
-      "src": "dist/api/index.js", 
+    {
+      "src": "dist/api/index.js",
       "use": "@vercel/node"
     }
   ],
-  "routes": [{ "src": "/(.*)", "dest": "dist/api/index.js" }],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "dist/api/index.js"
+    }
+  ],
   "crons": [
-    { "path": "/api/status/run-uptime-check", "schedule": "0 0 * * *" }
+    {
+      "path": "/api/status/run-uptime-check",
+      "schedule": "0 0 * * *"
+    }
   ]
 }
