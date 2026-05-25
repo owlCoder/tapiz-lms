@@ -1,21 +1,9 @@
 import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
-import { Hono } from "hono";
-import { cors } from "hono/cors";
-import { db } from "../src/Infrastructure/db/index";
-import { registerRoutes } from "../src/app";
+import { app } from "../src/app";
 
 export const config = { runtime: "nodejs" };
-
-const app = new Hono().basePath("/api");
-const allowedOrigins = process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? [];
-app.use("*", cors({
-  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
-  credentials: true,
-}));
-
-registerRoutes(app, db);
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return bridge(req, res);
