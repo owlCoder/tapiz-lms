@@ -1,4 +1,4 @@
-﻿export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
+export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
 
 const ACADEMIC_EMAIL_REGEX = /@(.*\.)?(ac\.rs|edu\.rs)$/i;
 

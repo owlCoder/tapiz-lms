@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { MyAttendance } from "../../../shared/models/Attendance";
 import { SessionType } from "../../../constants/SessionTypes";
 import {

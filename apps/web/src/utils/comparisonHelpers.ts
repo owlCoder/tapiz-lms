@@ -1,4 +1,4 @@
-﻿// Utility helpers shared across SubjectComparisonPage components.
+// Utility helpers shared across SubjectComparisonPage components.
 import type { AttendanceStats } from "../shared/models/AttendanceStats";
 import { pct } from "./math";
 import { getPrimary } from "./theme";

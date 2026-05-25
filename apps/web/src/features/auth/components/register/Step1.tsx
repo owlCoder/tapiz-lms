@@ -1,4 +1,4 @@
-﻿import { useNamespace } from '../../../../i18n/useNamespace';
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 import { Info, Mail, User } from "../../../../shared/components/icons";
 import { type RegisterForm } from "../../../../utils/register";

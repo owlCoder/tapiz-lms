@@ -1,4 +1,4 @@
-﻿// Two-column panel for enrolling and unenrolling students on a subject.
+// Two-column panel for enrolling and unenrolling students on a subject.
 import { useState, useMemo } from "react";
 import { Student } from "../../../shared/models/Student";
 import { StudentSubject } from "../../../shared/models/StudentSubject";

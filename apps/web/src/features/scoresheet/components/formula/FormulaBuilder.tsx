@@ -1,4 +1,4 @@
-﻿// Interactive formula input with column-reference buttons and operator palette.
+// Interactive formula input with column-reference buttons and operator palette.
 import { Column } from "../../../../shared/models/Column";
 import { FORMULA_OPERATORS } from "../../../../config/formulaOperators";
 

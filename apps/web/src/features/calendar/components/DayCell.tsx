@@ -1,4 +1,4 @@
-﻿// components/ui/calendar/DayCell.tsx
+// components/ui/calendar/DayCell.tsx
 import { toDateKey } from "../../../utils/date";
 import { TYPE_DOT_LEGEND, SessionType } from "../../../constants/SessionTypes";
 

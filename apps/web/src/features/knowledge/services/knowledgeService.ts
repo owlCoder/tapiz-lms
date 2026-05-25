@@ -1,4 +1,4 @@
-﻿import apiClient from "../../../services/apiClient";
+import apiClient from "../../../services/apiClient";
 import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,

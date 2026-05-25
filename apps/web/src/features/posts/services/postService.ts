@@ -1,4 +1,4 @@
-﻿import apiClient from "../../../services/apiClient";
+import apiClient from "../../../services/apiClient";
 import type { PostSummaryDto } from "../models/PostSummaryDto";
 
 export interface PostPage {

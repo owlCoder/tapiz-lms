@@ -1,4 +1,4 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { computeTableDiff } from "../../../../helpers/computeTableDiff";
 

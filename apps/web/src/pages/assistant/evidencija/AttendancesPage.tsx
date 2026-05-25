@@ -1,4 +1,4 @@
-﻿// Assistant page showing all attendance records for a subject with export.
+// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";

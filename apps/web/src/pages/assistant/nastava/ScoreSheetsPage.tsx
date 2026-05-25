@@ -1,4 +1,4 @@
-﻿// Assistant page for building and editing score sheets with columns, formulas, and versioning.
+// Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Table, Plus, History } from "../../../shared/components/icons";

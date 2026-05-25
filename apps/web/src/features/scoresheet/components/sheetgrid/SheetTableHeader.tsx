@@ -1,4 +1,4 @@
-﻿// Sticky header row of the score sheet grid with sort and drag handles.
+// Sticky header row of the score sheet grid with sort and drag handles.
 import { Column } from "../../../../shared/models/Column";
 import { ColHeader } from "../sheet/SheetColumnHeader";
 import { SortIcon } from "./SortIcon";

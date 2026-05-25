@@ -1,4 +1,4 @@
-﻿// Hook encapsulating all data-mutation actions for the score-sheets page.
+// Hook encapsulating all data-mutation actions for the score-sheets page.
 import { useCallback, useState, ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";

@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { numVal } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 

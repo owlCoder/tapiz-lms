@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";

@@ -1,4 +1,4 @@
-﻿import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { PostEditor } from "./PostEditor";

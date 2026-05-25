@@ -1,4 +1,4 @@
-﻿import { SheetFull } from "../shared/models/SheetFull";
+import { SheetFull } from "../shared/models/SheetFull";
 import { UnifiedChange } from "../types/DiffChangeTypes";
 import { TableDiffRow } from "../shared/types/tableDiffRole";
 

@@ -134,7 +134,7 @@
   },
   "autoVersion": {
     "title": "Sauvegarde automatique des versions",
-    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement : 5 minutes). Les 30 dernières versions sont conservées."
+    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement: 5 minutes). Les 30 dernières versions sont conservées."
   },
   "colModal": {
     "addTitle": "Ajouter une colonne",

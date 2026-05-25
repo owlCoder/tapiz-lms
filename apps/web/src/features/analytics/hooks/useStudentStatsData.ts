@@ -1,4 +1,4 @@
-﻿// Hook that derives per-student analytics rows from raw attendance stats.
+// Hook that derives per-student analytics rows from raw attendance stats.
 import { useMemo } from "react";
 import { pct } from "../../../utils/math";
 import { AttendanceStats } from "../../../shared/models/AttendanceStats";

@@ -1,4 +1,4 @@
-﻿// Dropdowns to select a session: first by type, then by session number.
+// Dropdowns to select a session: first by type, then by session number.
 import { useState, useMemo, useEffect } from "react";
 import { Session } from "../../../../../shared/models/Session";
 

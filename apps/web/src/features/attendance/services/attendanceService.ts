@@ -1,4 +1,4 @@
-﻿// API calls for attendance records, stats, and matrix data.
+// API calls for attendance records, stats, and matrix data.
 import apiClient from "../../../services/apiClient";
 import type { Attendance, MyAttendance } from "../../../shared/models/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";

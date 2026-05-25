@@ -1,4 +1,4 @@
-﻿import { useNamespace } from '../../../../i18n/useNamespace';
+import { useNamespace } from '../../../../i18n/useNamespace';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";

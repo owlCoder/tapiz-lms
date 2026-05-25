@@ -1,4 +1,4 @@
-﻿// API calls for score sheet CRUD, cell editing, and column reordering.
+// API calls for score sheet CRUD, cell editing, and column reordering.
 import { Column } from "../../../shared/models/Column";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetRow } from "../../../shared/models/SheetRow";

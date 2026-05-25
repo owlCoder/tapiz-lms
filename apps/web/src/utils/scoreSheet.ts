@@ -1,4 +1,4 @@
-﻿// Sort and formula evaluation helpers for score sheet row processing.
+// Sort and formula evaluation helpers for score sheet row processing.
 import { Column } from "../shared/models/Column";
 import { SheetFull } from "../shared/models/SheetFull";
 

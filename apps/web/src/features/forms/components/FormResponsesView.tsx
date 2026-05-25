@@ -1,4 +1,4 @@
-﻿// Full responses panel with stats, table, and export actions.
+// Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";

@@ -1,4 +1,4 @@
-﻿// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
+// Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";

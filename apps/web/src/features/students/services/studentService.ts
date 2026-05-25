@@ -1,4 +1,4 @@
-﻿// API calls for student CRUD operations.
+// API calls for student CRUD operations.
 import { Student } from "../../../shared/models/Student";
 import apiClient from "../../../services/apiClient";
 import type { PageResult } from "../../../types/pagination";

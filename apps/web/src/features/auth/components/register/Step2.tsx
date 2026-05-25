@@ -1,4 +1,4 @@
-﻿import { useNamespace } from '../../../../i18n/useNamespace';
+import { useNamespace } from '../../../../i18n/useNamespace';
 
 import { Eye, EyeOff, LockIcon } from "../../../../shared/components/icons";
 import { type RegisterForm, passwordStrength } from "../../../../utils/register";

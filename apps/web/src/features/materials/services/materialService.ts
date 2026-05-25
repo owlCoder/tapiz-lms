@@ -1,4 +1,4 @@
-﻿import apiClient from "../../../services/apiClient";
+import apiClient from "../../../services/apiClient";
 import type { MaterialSummaryDto } from "../models/MaterialSummaryDto";
 import type { MaterialDetailDto } from "../models/MaterialDetailDto";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";

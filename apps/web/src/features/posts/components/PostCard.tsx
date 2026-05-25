@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import * as Icon from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { PostAttachmentList } from "./PostAttachmentList";

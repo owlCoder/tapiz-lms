@@ -1,4 +1,4 @@
-﻿// Helpers for student trend page.
+// Helpers for student trend page.
 import type { AttendanceMatrix } from "../shared/models/AttendanceStats";
 import type { Session } from "../shared/models/Session";
 

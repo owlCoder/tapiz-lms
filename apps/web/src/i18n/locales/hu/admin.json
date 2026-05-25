@@ -1,37 +1,37 @@
 {
   "universities": {
     "title": "Egyetemek",
-    "subtitle": "{{count}} {{label}} Â· Licenc- Ã©s tervkezelÃ©s",
+    "subtitle": "{{count}} {{label}} · Licenc- és tervkezelés",
     "toggleOpen": "Ãšj egyetem",
-    "toggleClose": "BezÃ¡rÃ¡s",
-    "info": "Az Ã¶sszes egyetem Ã¡ttekintÃ©se adatokkal, tervvel Ã©s licenckezelÃ©ssel.",
+    "toggleClose": "Bezárás",
+    "info": "Az összes egyetem áttekintése adatokkal, tervvel és licenckezeléssel.",
     "section": "EGYETEMI LISTA",
     "columns": {
       "name": "NÃ‰V",
-      "short": "RÃ–VIDÃTÃ‰S",
-      "city": "VÃROS",
+      "short": "RÃ–VIDÃTÃ‰S",
+      "city": "VÃROS",
       "plan": "TERV",
       "license": "LICENC",
       "actions": "MÅ°VELETEK"
     },
     "empty": "Nincs egyetem",
     "confirm": {
-      "deleteTitle": "\"{{name}}\" tÃ¶rlÃ©se?",
-      "deleteDesc": "Ez a mÅ±velet visszafordÃ­thatatlan. Az egyetemhez kapcsolÃ³dÃ³ Ã¶sszes adat elvÃ©sz.",
-      "delete": "TÃ¶rlÃ©s"
+      "deleteTitle": "\"{{name}}\" törlése?",
+      "deleteDesc": "Ez a mÅ±velet visszafordÃthatatlan. Az egyetemhez kapcsolÃ³dÃ³ összes adat elvész.",
+      "delete": "Törlés"
     }
   },
   "shared": {
     "status": {
-      "active": "AktÃ­v",
-      "inactive": "InaktÃ­v",
-      "licenseActive": "AktÃ­v",
-      "archived": "ArchivÃ¡lt"
+      "active": "AktÃv",
+      "inactive": "InaktÃv",
+      "licenseActive": "AktÃv",
+      "archived": "Archivált"
     },
     "plans": {
       "starter": "Starter",
       "pro": "Pro",
-      "institution": "IntÃ©zmÃ©ny"
+      "institution": "Intézmény"
     },
     "filters": {
       "label": "SzÅ±rÅ‘k:",
@@ -39,51 +39,51 @@
       "allFaculties": "Ã–sszes kar",
       "majorPlaceholder": "Szak (pl. CS)"
     },
-    "searchPlaceholder": "KeresÃ©s...",
+    "searchPlaceholder": "Keresés...",
     "fields": {
-      "name": "NÃ©v",
-      "shortName": "RÃ¶vid nÃ©v",
-      "city": "VÃ¡ros (opcionÃ¡lis)",
+      "name": "Név",
+      "shortName": "Rövid név",
+      "city": "Város (opcionális)",
       "university": "Egyetem",
       "faculty": "Kar",
       "plan": "Terv",
-      "planExpires": "LejÃ¡rat (opcionÃ¡lis)",
-      "licenseExpires": "Licenc lejÃ¡rta (opcionÃ¡lis)",
-      "licenseActive": "Licenc aktÃ­v",
+      "planExpires": "Lejárat (opcionális)",
+      "licenseExpires": "Licenc lejárta (opcionális)",
+      "licenseActive": "Licenc aktÃv",
       "email": "E-mail",
-      "firstName": "KeresztnÃ©v",
-      "lastName": "VezetÃ©knÃ©v",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
       "password": "JelszÃ³"
     },
     "placeholders": {
-      "university": "Pl. ÃšjvidÃ©ki Egyetem",
+      "university": "Pl. Ãšjvidéki Egyetem",
       "universityShort": "Pl. UNS",
-      "city": "Pl. ÃšjvidÃ©k",
-      "faculty": "Pl. MÅ±szaki TudomÃ¡nyok Kara",
+      "city": "Pl. Ãšjvidék",
+      "faculty": "Pl. MÅ±szaki Tudományok Kara",
       "facultyShort": "Pl. FTN"
     },
     "options": {
-      "noLink": "â€” Nincs link â€”",
-      "noFaculty": "â€” Nincs kar â€”",
-      "selectUniversity": "â€” VÃ¡lasszon egyetemet â€”",
-      "selectFaculty": "â€” VÃ¡lasszon kart â€”"
+      "noLink": "— Nincs link —",
+      "noFaculty": "— Nincs kar —",
+      "selectUniversity": "— Válasszon egyetemet —",
+      "selectFaculty": "— Válasszon kart —"
     },
     "actions": {
-      "edit": "SzerkesztÃ©s",
+      "edit": "Szerkesztés",
       "license": "Licenc",
-      "delete": "TÃ¶rlÃ©s",
-      "institution": "IntÃ©zmÃ©ny",
+      "delete": "Törlés",
+      "institution": "Intézmény",
       "faculty": "Kar",
-      "deactivate": "DeaktivÃ¡lÃ¡s",
-      "activate": "AktivÃ¡lÃ¡s",
-      "create": "LÃ©trehozÃ¡s",
-      "change": "MÃ³dosÃ­tÃ¡s"
+      "deactivate": "Deaktiválás",
+      "activate": "Aktiválás",
+      "create": "Létrehozás",
+      "change": "MÃ³dosÃtás"
     },
     "errors": {
-      "createError": "Hiba a rekord lÃ©trehozÃ¡sakor.",
-      "createErrorCheck": "Hiba a rekord lÃ©trehozÃ¡sakor. EllenÅ‘rizze az adatokat.",
-      "deleteDataLost": "Ez a mÅ±velet visszafordÃ­thatatlan. A rekordhoz kapcsolÃ³dÃ³ Ã¶sszes adat elvÃ©sz.",
-      "enrollmentWarn": "Ez a mÅ±velet tÃ¶rli a hallgatÃ³ korÃ¡bbi beiratkozÃ¡si adatait."
+      "createError": "Hiba a rekord létrehozásakor.",
+      "createErrorCheck": "Hiba a rekord létrehozásakor. EllenÅ‘rizze az adatokat.",
+      "deleteDataLost": "Ez a mÅ±velet visszafordÃthatatlan. A rekordhoz kapcsolÃ³dÃ³ összes adat elvész.",
+      "enrollmentWarn": "Ez a mÅ±velet törli a hallgatÃ³ korábbi beiratkozási adatait."
     },
     "forms": {
       "newUniversity": "ÃšJ EGYETEM",
@@ -93,36 +93,36 @@
   },
   "assistants": {
     "title": "OktatÃ³k",
-    "subtitle": "IntÃ©zmÃ©nyi kapcsolat Ã©s aktivÃ¡lÃ¡s Â· {{count}} oktatÃ³i szemÃ©lyzet",
-    "info": "Az Ã¶sszes oktatÃ³ Ã¡ttekintÃ©se keresÃ©ssel, intÃ©zmÃ©nyvÃ¡ltÃ¡ssal Ã©s fiÃ³kaktivÃ¡lÃ¡ssal. A terv a kartÃ³l Ã¶rÃ¶klÅ‘dik.",
-    "searchPlaceholder": "KeresÃ©s nÃ©vvel vagy e-maillel...",
-    "section": "OKTATÃ“K LISTÃJA",
+    "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatÃ³i személyzet",
+    "info": "Az összes oktatÃ³ áttekintése kereséssel, intézményváltással és fiÃ³kaktiválással. A terv a kartÃ³l öröklÅ‘dik.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
+    "section": "OKTATÃ“K LISTÃJA",
     "columns": {
       "name": "NÃ‰V",
       "email": "E-MAIL",
       "institution": "INTÃ‰ZMÃ‰NY",
-      "status": "STÃTUSZ",
+      "status": "STÃTUSZ",
       "actions": "MÅ°VELETEK"
     },
     "empty": "Nincs oktatÃ³",
     "confirm": {
-      "deactivateTitle": "DeaktivÃ¡lja {{firstName}} {{lastName}}?",
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
       "deactivateDesc": "Az oktatÃ³ nem tud majd bejelentkezni a rendszerbe.",
-      "activateTitle": "AktivÃ¡lja {{firstName}} {{lastName}}?",
-      "activateDesc": "Az oktatÃ³ ismÃ©t be tud majd jelentkezni.",
-      "deactivateLabel": "DeaktivÃ¡lÃ¡s",
-      "activateLabel": "AktivÃ¡lÃ¡s"
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "Az oktatÃ³ ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
     }
   },
   "faculties": {
     "title": "Karok",
-    "subtitleSelected": "{{count}} kar Â· {{name}}",
-    "subtitleEmpty": "VÃ¡lasszon egyetemet a karok megtekintÃ©sÃ©hez",
+    "subtitleSelected": "{{count}} kar · {{name}}",
+    "subtitleEmpty": "Válasszon egyetemet a karok megtekintéséhez",
     "toggleOpen": "Ãšj kar",
-    "toggleClose": "BezÃ¡rÃ¡s",
-    "info": "Karok kezelÃ©se egyetemenkÃ©nt â€” adatok, tervek Ã©s licencek szerkesztÃ©se.",
-    "sectionUniversity": "EGYETEM KIVÃLASZTÃSA",
-    "section": "KAROK LISTÃJA",
+    "toggleClose": "Bezárás",
+    "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
+    "sectionUniversity": "EGYETEM KIVÃLASZTÃSA",
+    "section": "KAROK LISTÃJA",
     "columns": {
       "name": "NÃ‰V",
       "short": "RÃ–VID",
@@ -133,194 +133,194 @@
     "universityLabel": "Egyetem",
     "empty": "Nincs kar",
     "confirm": {
-      "deleteTitle": "TÃ¶rli a \"{{name}}\"?",
-      "deleteDesc": "Ez a mÅ±velet visszafordÃ­thatatlan. A karhoz tartozÃ³ Ã¶sszes adat elvÃ©sz.",
-      "deleteLabel": "TÃ¶rlÃ©s"
+      "deleteTitle": "Törli a \"{{name}}\"?",
+      "deleteDesc": "Ez a mÅ±velet visszafordÃthatatlan. A karhoz tartozÃ³ összes adat elvész.",
+      "deleteLabel": "Törlés"
     }
   },
   "departments": {
-    "title": "TanszÃ©kek Ã©s szÃ©kek",
-    "subtitle": "Szervezeti egysÃ©gek hierarchiÃ¡ja",
-    "sectionContext": "KONTEXTUS KIVÃLASZTÃSA",
+    "title": "Tanszékek és székek",
+    "subtitle": "Szervezeti egységek hierarchiája",
+    "sectionContext": "KONTEXTUS KIVÃLASZTÃSA",
     "sectionDepts": "TANSZÃ‰KEK",
     "sectionChairs": "SZÃ‰KEK",
-    "sectionSelectDept": "VÃLASSZON TANSZÃ‰KET",
+    "sectionSelectDept": "VÃLASSZON TANSZÃ‰KET",
     "universityLabel": "Egyetem",
     "facultyLabel": "Kar",
-    "newDept": "Ãšj tanszÃ©k",
-    "newChair": "Ãšj szÃ©k",
+    "newDept": "Ãšj tanszék",
+    "newChair": "Ãšj szék",
     "formNewDept": "ÃšJ TANSZÃ‰K",
     "formNewChair": "ÃšJ SZÃ‰K",
-    "formEditDept": "SZERKESZTÃ‰S â€” {{name}}",
-    "formEditChair": "SZERKESZTÃ‰S â€” {{name}}",
-    "emptyDepts": "Nincs tanszÃ©k",
-    "emptyChairs": "Kattintson egy tanszÃ©kre a szÃ©kek megtekintÃ©sÃ©hez",
-    "emptyChairsNone": "Nincs szÃ©k",
-    "info": "TanszÃ©kek Ã©s szÃ©kek kezelÃ©se. TÃ¶rlÃ©s nem engedÃ©lyezett â€” az adatkohÃ©ziÃ³ megÅ‘rzÃ©sÃ©hez hasznÃ¡lja az archivÃ¡lÃ¡st.",
-    "nameLabel": "NÃ©v",
-    "shortNameLabel": "RÃ¶vid nÃ©v (opcionÃ¡lis)",
-    "cancelLabel": "MÃ©gse",
-    "saveLabel": "MentÃ©s",
+    "formEditDept": "SZERKESZTÃ‰S — {{name}}",
+    "formEditChair": "SZERKESZTÃ‰S — {{name}}",
+    "emptyDepts": "Nincs tanszék",
+    "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
+    "emptyChairsNone": "Nincs szék",
+    "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett — az adatkohéziÃ³ megÅ‘rzéséhez használja az archiválást.",
+    "nameLabel": "Név",
+    "shortNameLabel": "Rövid név (opcionális)",
+    "cancelLabel": "Mégse",
+    "saveLabel": "Mentés",
     "confirm": {
-      "archiveTitle": "ArchivÃ¡lja a \"{{name}}\"?",
-      "restoreTitle": "VisszaÃ¡llÃ­tja a \"{{name}}\"?"
+      "archiveTitle": "Archiválja a \"{{name}}\"?",
+      "restoreTitle": "VisszaállÃtja a \"{{name}}\"?"
     }
   },
   "students": {
     "title": "HallgatÃ³k",
-    "subtitle": "AktivÃ¡lÃ¡s Ã©s kar Â· {{count}} hallgatÃ³",
-    "info": "Az Ã¶sszes regisztrÃ¡lt hallgatÃ³ Ã¡ttekintÃ©se keresÃ©ssel, adatszerkesztÃ©ssel Ã©s fiÃ³kstÃ¡tusz-vÃ¡ltoztatÃ¡ssal.",
-    "searchPlaceholder": "KeresÃ©s nÃ©vvel vagy e-maillel...",
-    "section": "HALLGATÃ“K LISTÃJA",
+    "subtitle": "Aktiválás és kar · {{count}} hallgatÃ³",
+    "info": "Az összes regisztrált hallgatÃ³ áttekintése kereséssel, adatszerkesztéssel és fiÃ³kstátusz-változtatással.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
+    "section": "HALLGATÃ“K LISTÃJA",
     "columns": {
       "name": "NÃ‰V",
       "email": "E-MAIL",
-      "index": "AZONOSÃTÃ“",
-      "status": "STÃTUSZ",
+      "index": "AZONOSÃTÃ“",
+      "status": "STÃTUSZ",
       "institution": "INTÃ‰ZMÃ‰NY",
       "actions": "MÅ°VELETEK"
     },
     "empty": "Nincs hallgatÃ³",
     "confirm": {
-      "deactivateTitle": "DeaktivÃ¡lja {{firstName}} {{lastName}}?",
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
       "deactivateDesc": "A hallgatÃ³ nem tud majd bejelentkezni a rendszerbe.",
-      "activateTitle": "AktivÃ¡lja {{firstName}} {{lastName}}?",
-      "activateDesc": "A hallgatÃ³ ismÃ©t be tud majd jelentkezni.",
-      "deactivateLabel": "DeaktivÃ¡lÃ¡s",
-      "activateLabel": "AktivÃ¡lÃ¡s"
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "A hallgatÃ³ ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
     }
   },
   "facultyManagers": {
-    "title": "Kari felelÅ‘s szemÃ©lyek",
-    "subtitle": "HozzÃ¡fÃ©rÃ©s-kezelÃ©s karonkÃ©nt Â· {{count}} felelÅ‘s szemÃ©ly",
+    "title": "Kari felelÅ‘s személyek",
+    "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelÅ‘s személy",
     "toggleOpen": "Ãšj menedzser",
-    "toggleClose": "BezÃ¡rÃ¡s",
-    "info": "Kari menedzserek Ã¡ttekintÃ©se Ã©s kezelÃ©se â€” fiÃ³k lÃ©trehozÃ¡s, adatszerkesztÃ©s Ã©s hozzÃ¡fÃ©rÃ©s-vezÃ©rlÃ©s.",
-    "section": "MENEDZSEREK LISTÃJA",
+    "toggleClose": "Bezárás",
+    "info": "Kari menedzserek áttekintése és kezelése — fiÃ³k létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+    "section": "MENEDZSEREK LISTÃJA",
     "columns": {
       "name": "NÃ‰V",
       "email": "E-MAIL",
       "institution": "INTÃ‰ZMÃ‰NY",
-      "status": "STÃTUSZ",
+      "status": "STÃTUSZ",
       "actions": "MÅ°VELETEK"
     },
     "empty": "Nincs menedzser",
     "confirm": {
-      "deactivateTitle": "DeaktivÃ¡lja {{firstName}} {{lastName}}?",
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
       "deactivateDesc": "A menedzser nem tud majd bejelentkezni a rendszerbe.",
-      "activateTitle": "AktivÃ¡lja {{firstName}} {{lastName}}?",
-      "activateDesc": "A menedzser ismÃ©t be tud majd jelentkezni.",
-      "deactivateLabel": "DeaktivÃ¡lÃ¡s",
-      "activateLabel": "AktivÃ¡lÃ¡s",
-      "deleteTitle": "TÃ¶rli a \"{{firstName}} {{lastName}}\"?",
-      "deleteDesc": "A menedzser fiÃ³kja vÃ©glegesen tÃ¶rlÃ©sre kerÃ¼l. Ez a mÅ±velet visszafordÃ­thatatlan.",
-      "deleteLabel": "TÃ¶rlÃ©s"
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "A menedzser ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás",
+      "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "A menedzser fiÃ³kja véglegesen törlésre kerül. Ez a mÅ±velet visszafordÃthatatlan.",
+      "deleteLabel": "Törlés"
     }
   },
   "fm": {
     "assistantForm": {
       "sectionTitle": "ÃšJ ASSZISZTENS",
-      "firstName": "KeresztnÃ©v",
-      "lastName": "VezetÃ©knÃ©v",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
       "email": "E-mail",
       "password": "JelszÃ³",
-      "department": "TanszÃ©k (opcionÃ¡lis)",
-      "chair": "SzÃ©k (opcionÃ¡lis)",
-      "noAssigned": "â€” nincs hozzÃ¡rendelve â€”",
-      "createError": "Hiba a rekord lÃ©trehozÃ¡sakor. EllenÅ‘rizze az adatokat.",
-      "cancel": "MÃ©gse",
-      "create": "LÃ©trehozÃ¡s"
+      "department": "Tanszék (opcionális)",
+      "chair": "Szék (opcionális)",
+      "noAssigned": "— nincs hozzárendelve —",
+      "createError": "Hiba a rekord létrehozásakor. EllenÅ‘rizze az adatokat.",
+      "cancel": "Mégse",
+      "create": "Létrehozás"
     },
     "assistants": {
       "title": "Kari asszisztensek",
-      "section": "OKTATÃ“K LISTÃJA",
+      "section": "OKTATÃ“K LISTÃJA",
       "columns": {
         "name": "NÃ‰V",
         "email": "E-MAIL",
-        "status": "STÃTUSZ",
+        "status": "STÃTUSZ",
         "actions": "MÅ°VELETEK"
       },
-      "subtitle": "OktatÃ³i szemÃ©lyzet Â· {{count}} asszisztens",
-      "info": "Asszisztensek Ã¡ttekintÃ©se Ã©s kezelÃ©se â€” fiÃ³k lÃ©trehozÃ¡s, adatszerkesztÃ©s Ã©s hozzÃ¡fÃ©rÃ©s-vezÃ©rlÃ©s.",
+      "subtitle": "OktatÃ³i személyzet · {{count}} asszisztens",
+      "info": "Asszisztensek áttekintése és kezelése — fiÃ³k létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
       "toggleOpen": "Ãšj asszisztens",
-      "toggleClose": "BezÃ¡rÃ¡s",
+      "toggleClose": "Bezárás",
       "confirm": {
-        "deactivateTitle": "DeaktivÃ¡lja {{firstName}} {{lastName}}?",
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "Az asszisztens nem tud majd bejelentkezni a rendszerbe.",
-        "activateTitle": "AktivÃ¡lja {{firstName}} {{lastName}}?",
-        "activateDesc": "Az asszisztens ismÃ©t be tud majd jelentkezni.",
-        "deactivateLabel": "DeaktivÃ¡lÃ¡s",
-        "activateLabel": "AktivÃ¡lÃ¡s"
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "Az asszisztens ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás"
       }
     },
     "students": {
       "title": "Kari hallgatÃ³k",
-      "subtitle": "ÃttekintÃ©s Ã©s aktivÃ¡lÃ¡s Â· {{count}} hallgatÃ³",
-      "info": "Az Ã¶sszes kari hallgatÃ³ Ã¡ttekintÃ©se keresÃ©ssel Ã©s fiÃ³kstÃ¡tusz-vÃ¡ltoztatÃ¡ssal.",
+      "subtitle": "Ãttekintés és aktiválás · {{count}} hallgatÃ³",
+      "info": "Az összes kari hallgatÃ³ áttekintése kereséssel és fiÃ³kstátusz-változtatással.",
       "columns": {
         "name": "NÃ‰V",
         "email": "E-MAIL",
-        "major": "SZAK / AZONOSÃTÃ“",
-        "status": "STÃTUSZ",
+        "major": "SZAK / AZONOSÃTÃ“",
+        "status": "STÃTUSZ",
         "actions": "MÅ°VELETEK"
       },
       "confirm": {
-        "deactivateTitle": "DeaktivÃ¡lja {{firstName}} {{lastName}}?",
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "A hallgatÃ³ nem tud majd bejelentkezni a rendszerbe.",
-        "activateTitle": "AktivÃ¡lja {{firstName}} {{lastName}}?",
-        "activateDesc": "A hallgatÃ³ ismÃ©t be tud majd jelentkezni.",
-        "deactivateLabel": "DeaktivÃ¡lÃ¡s",
-        "activateLabel": "AktivÃ¡lÃ¡s"
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "A hallgatÃ³ ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás"
       }
     },
     "departments": {
-      "info": "Kezelje a tanszÃ©keket Ã©s szÃ©keket â€” hozzon lÃ©tre, tekintsen meg Ã©s tÃ¶rÃ¶ljÃ¶n szervezeti egysÃ©geket.",
+      "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
       "columns": {
         "name": "NÃ‰V",
         "short": "RÃ–VID NÃ‰V",
         "actions": "MÅ°VELETEK"
       },
-      "toggleOpenDept": "Ãšj tanszÃ©k",
-      "toggleCloseDept": "BezÃ¡rÃ¡s",
-      "toggleOpenChair": "Ãšj szÃ©k",
-      "toggleCloseChair": "BezÃ¡rÃ¡s",
+      "toggleOpenDept": "Ãšj tanszék",
+      "toggleCloseDept": "Bezárás",
+      "toggleOpenChair": "Ãšj szék",
+      "toggleCloseChair": "Bezárás",
       "confirm": {
-        "deleteDesc_dept": "Ez a mÅ±velet visszafordÃ­thatatlan. Az ehhez a tanszÃ©khez tartozÃ³ Ã¶sszes adat elvÃ©sz.",
-        "deleteDesc_chair": "Ez a mÅ±velet visszafordÃ­thatatlan. Az ehhez a szÃ©khez tartozÃ³ Ã¶sszes adat elvÃ©sz.",
-        "deleteLabel": "TÃ¶rlÃ©s"
+        "deleteDesc_dept": "Ez a mÅ±velet visszafordÃthatatlan. Az ehhez a tanszékhez tartozÃ³ összes adat elvész.",
+        "deleteDesc_chair": "Ez a mÅ±velet visszafordÃthatatlan. Az ehhez a székhez tartozÃ³ összes adat elvész.",
+        "deleteLabel": "Törlés"
       }
     }
   },
   "status": {
-    "pageTitle": "StÃ¡tusz â€” Incidensek",
-    "subtitle": "Incidensek Ã©s a platform nyilvÃ¡nos stÃ¡tuszÃ¡nak kezelÃ©se",
-    "info": "Az incidensek a nyilvÃ¡nos stÃ¡tuszoldalon minden felhasznÃ¡lÃ³ szÃ¡mÃ¡ra lÃ¡thatÃ³k. A cÃ­mek Ã©s Ã¼zenetek szerbÃ¼l kerÃ¼lnek bevitelre; a fordÃ­tÃ¡sokat nyelvenkÃ©nti manuÃ¡lisan kell hozzÃ¡adni.",
+    "pageTitle": "Státusz — Incidensek",
+    "subtitle": "Incidensek és a platform nyilvános státuszának kezelése",
+    "info": "Az incidensek a nyilvános státuszoldalon minden felhasználÃ³ számára láthatÃ³k. A cÃmek és üzenetek szerbül kerülnek bevitelre; a fordÃtásokat nyelvenkénti manuálisan kell hozzáadni.",
     "sectionList": "Incidenslista",
     "newIncident": "Ãšj incidens",
     "noIncidents": "Nincsenek incidensek.",
-    "titleField": "CÃ­m (sr)",
-    "titlePlaceholder": "Pl. MegnÃ¶vekedett tÃ¡rolÃ¡si szolgÃ¡ltatÃ¡s kÃ©sleltetÃ©se",
-    "severity": "SÃºlyossÃ¡g",
-    "statusLabel": "StÃ¡tusz",
-    "firstMessage": "ElsÅ‘ frissÃ­tÃ©si Ã¼zenet (opcionÃ¡lis)",
-    "firstMessagePlaceholder": "VizsgÃ¡lat folyamatbanâ€¦",
-    "cancel": "MÃ©gse",
-    "create": "LÃ©trehozÃ¡s",
-    "titleTranslations": "CÃ­m fordÃ­tÃ¡sok",
-    "save": "MentÃ©s",
-    "saveTitleTranslations": "CÃ­m fordÃ­tÃ¡sok mentÃ©se",
-    "updates": "FrissÃ­tÃ©sek",
-    "noUpdates": "Nincsenek frissÃ­tÃ©sek.",
-    "saveMessageTranslation": "Ãœzenet fordÃ­tÃ¡s mentÃ©se",
-    "newUpdatePlaceholder": "Ãšj frissÃ­tÃ©si Ã¼zenet (sr)â€¦",
-    "add": "HozzÃ¡adÃ¡s",
-    "markResolved": "Megoldottnak jelÃ¶lÃ©s",
-    "deleteIncident": "Incidens tÃ¶rlÃ©se",
-    "delete": "TÃ¶rlÃ©s",
-    "deleteIncidentTitle": "Incidens tÃ¶rlÃ©se",
-    "deleteIncidentDesc": "Biztosan tÃ¶rÃ¶lni szeretnÃ©d a {{title}} incidenst Az Ã¶sszes frissÃ­tÃ©s tÃ¶rlÃ©sre kerÃ¼l.",
-    "deleteUpdateTitle": "FrissÃ­tÃ©s tÃ¶rlÃ©se",
-    "deleteUpdateDesc": "Biztosan tÃ¶rÃ¶lni szeretnÃ©d ezt a frissÃ­tÃ©st?"
+    "titleField": "CÃm (sr)",
+    "titlePlaceholder": "Pl. Megnövekedett tárolási szolgáltatás késleltetése",
+    "severity": "SÃºlyosság",
+    "statusLabel": "Státusz",
+    "firstMessage": "ElsÅ‘ frissÃtési üzenet (opcionális)",
+    "firstMessagePlaceholder": "Vizsgálat folyamatban…",
+    "cancel": "Mégse",
+    "create": "Létrehozás",
+    "titleTranslations": "CÃm fordÃtások",
+    "save": "Mentés",
+    "saveTitleTranslations": "CÃm fordÃtások mentése",
+    "updates": "FrissÃtések",
+    "noUpdates": "Nincsenek frissÃtések.",
+    "saveMessageTranslation": "Ãœzenet fordÃtás mentése",
+    "newUpdatePlaceholder": "Ãšj frissÃtési üzenet (sr)…",
+    "add": "Hozzáadás",
+    "markResolved": "Megoldottnak jelölés",
+    "deleteIncident": "Incidens törlése",
+    "delete": "Törlés",
+    "deleteIncidentTitle": "Incidens törlése",
+    "deleteIncidentDesc": "Biztosan törölni szeretnéd a {{title}} incidenst Az összes frissÃtés törlésre kerül.",
+    "deleteUpdateTitle": "FrissÃtés törlése",
+    "deleteUpdateDesc": "Biztosan törölni szeretnéd ezt a frissÃtést?"
   },
   "news": {
     "pageTitle": "Hirek kezelese",

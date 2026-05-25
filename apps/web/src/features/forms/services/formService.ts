@@ -1,4 +1,4 @@
-﻿// API calls for form CRUD, responses, and public form access.
+// API calls for form CRUD, responses, and public form access.
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormResponsesData } from "../models/FormResponsesData";

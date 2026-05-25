@@ -1,4 +1,4 @@
-﻿// LocalStorage-backed version snapshot storage for score sheets.
+// LocalStorage-backed version snapshot storage for score sheets.
 // Versions are created automatically; manual save/delete is not exposed.
 const LS_KEY = (sheetId: number) => `sheet_versions_${sheetId}`;
 const MAX_VERSIONS = 30;
