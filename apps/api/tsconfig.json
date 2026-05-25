@@ -13,15 +13,14 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "ignoreDeprecations": "6.0"
+    "ignoreDeprecations": "6.0",
+    "allowSyntheticDefaultImports": true,
   },
   "include": [
     "src/**/*",
-    "api/**/*",
-    "tsup.config.ts"
+    "api/**/*"
   ],
   "exclude": [
     "node_modules",

@@ -1,10 +1,11 @@
 {
   "name": "tapiz-rest-api",
   "version": "14.2.11",
+  "main": "dist/index.js",
   "scripts": {
+    "start": "node dist/api/index.js",
+    "dev": "nodemon --exec tsx src/index.ts",
     "build": "tsc",
-    "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "eslint": "^9.39.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3"
