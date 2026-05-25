@@ -1,7 +1,6 @@
 {
   "name": "tapiz-rest-api",
   "version": "14.2.11",
-  "type": "module",
   "main": "dist/index.js",
   "engines": {
     "node": "22.x"
