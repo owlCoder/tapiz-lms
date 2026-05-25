@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { Assistant } from "../../models/Assistant";
 import { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import { PageQuery, PageResult } from "../../../shared/pagination";

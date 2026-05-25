@@ -1,4 +1,4 @@
-﻿import type { Result } from "../../../shared/result";
+import type { Result } from "../../../shared/result";
 import type { Post } from "../../models/Post";
 import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
 import type { PostSummaryDto } from "../../dto/posts/PostSummaryDto";

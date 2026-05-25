@@ -1,4 +1,4 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Err, Ok, Result } from "../../../shared/result";
 import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";

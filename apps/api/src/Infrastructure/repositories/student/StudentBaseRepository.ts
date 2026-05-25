@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";

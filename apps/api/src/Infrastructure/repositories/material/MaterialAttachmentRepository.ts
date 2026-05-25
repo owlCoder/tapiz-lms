@@ -1,4 +1,4 @@
-﻿import { eq, and } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materialAttachments } from "../../db/schema";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";

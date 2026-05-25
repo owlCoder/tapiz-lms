@@ -1,4 +1,4 @@
-﻿import { eq, and } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";

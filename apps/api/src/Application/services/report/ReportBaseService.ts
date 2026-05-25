@@ -1,4 +1,4 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Ok, Err, Result } from "../../../shared/result";
 import { ReportData } from "../../../Domain/dto/reports/ReportDataDto";
 import { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";

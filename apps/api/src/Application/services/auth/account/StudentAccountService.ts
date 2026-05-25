@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";

@@ -1,4 +1,4 @@
-﻿import { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";
+import { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { Subject } from "../../../Domain/models/Subject";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";

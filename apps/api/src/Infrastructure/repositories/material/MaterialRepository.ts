@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materials, materialAttachments } from "../../db/schema";
 import { Material } from "../../../Domain/models/Material";

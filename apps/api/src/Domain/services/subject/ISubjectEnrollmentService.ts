@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { Subject } from "../../models/Subject";
 import { StudentSubject } from "../../models/StudentSubject";
 import { PageQuery, PageResult } from "../../../shared/pagination";

@@ -1,4 +1,4 @@
-﻿import type { Result } from "../../../shared/result";
+import type { Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Student } from "../../models/Student";
 

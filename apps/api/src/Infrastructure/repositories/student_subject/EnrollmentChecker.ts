@@ -1,4 +1,4 @@
-﻿import { sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Err, Ok, Result } from "../../../shared/result";

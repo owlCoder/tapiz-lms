@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { FormDetailDto } from "../../dto/forms/FormDetailDto";
 
 export interface IFormPublicRepository {

@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { ScoreSheet } from "../../models/ScoreSheet";
 import { SheetFullView } from "../../dto/scoresheet/ScoreSheetViewDto";
 

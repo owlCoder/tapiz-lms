@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { Result, Err, Ok } from "../../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";

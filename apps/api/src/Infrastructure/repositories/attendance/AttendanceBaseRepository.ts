@@ -1,4 +1,4 @@
-﻿import { eq, and, desc, sql, inArray } from "drizzle-orm";
+import { eq, and, desc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";

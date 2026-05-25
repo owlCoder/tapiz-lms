@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { CreateFormDto } from "../../dto/forms/CreateFormDto";
 import { FormDetailDto } from "../../dto/forms/FormDetailDto";
 import { FormSummaryDto } from "../../dto/forms/FormSummaryDto";

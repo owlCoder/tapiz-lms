@@ -1,4 +1,4 @@
-﻿import { eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { faculties } from "../../db/schema";
 import type { Faculty } from "../../../Domain/models/Faculty";

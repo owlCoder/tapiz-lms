@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { AttendanceStats, AttendanceMatrix } from "../../dto/attendance/AttendanceStats";
 import { StudentStatsRow } from "../../dto/attendance/StudentStatsRow";
 import { PageQuery, PageResult } from "../../../shared/pagination";

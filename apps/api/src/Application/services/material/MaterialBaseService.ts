@@ -1,4 +1,4 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Material } from "../../../Domain/models/Material";
 import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";

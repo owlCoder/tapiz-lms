@@ -1,4 +1,4 @@
-﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
 import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
 import { Err, Ok, type Result } from "../../../../../shared/result";
 import type { IStudentBaseRepository } from "../../../../../Domain/repositories/student/IStudentBaseRepository";

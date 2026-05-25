@@ -1,4 +1,4 @@
-﻿import { eq, asc, ilike, or, and, sql } from "drizzle-orm";
+import { eq, asc, ilike, or, and, sql } from "drizzle-orm";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";

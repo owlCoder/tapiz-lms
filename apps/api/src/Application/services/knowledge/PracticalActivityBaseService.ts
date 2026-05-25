@@ -1,4 +1,4 @@
-﻿import { Ok, Err, type Result } from "../../../shared/result";
+import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
 import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";

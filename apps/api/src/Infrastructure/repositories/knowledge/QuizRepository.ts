@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
+import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   quizzes, quizQuestions, quizAttempts, attemptAnswers,

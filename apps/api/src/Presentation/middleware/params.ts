@@ -1,4 +1,4 @@
-﻿import type { Context } from "hono";
+import type { Context } from "hono";
 import { sendError } from "./errorHandler";
 
 /** Parse a Hono route param (always string) to int. Returns NaN on invalid input. */

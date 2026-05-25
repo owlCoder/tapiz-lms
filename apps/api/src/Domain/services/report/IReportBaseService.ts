@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { ReportData } from "../../dto/reports/ReportDataDto";
 
 export interface IReportBaseService {

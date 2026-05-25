@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, gt, sql } from "drizzle-orm";
+import { eq, and, asc, gt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { sessions, subjects } from "../../db/schema";
 import { Session } from "../../../Domain/models/Session";

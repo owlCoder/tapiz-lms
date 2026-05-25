@@ -1,4 +1,3 @@
-﻿
 import { Result, Ok, Err } from "../../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IScoresheetVersionBaseService } from "../../../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";

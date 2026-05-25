@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { type Result, Err } from "../../../shared/result";

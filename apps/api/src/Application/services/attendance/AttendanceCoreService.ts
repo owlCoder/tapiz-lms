@@ -1,4 +1,4 @@
-﻿import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
+import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";

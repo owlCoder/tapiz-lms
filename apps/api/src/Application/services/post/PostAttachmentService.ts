@@ -1,4 +1,4 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { PostAttachment } from "../../../Domain/models/PostAttachment";

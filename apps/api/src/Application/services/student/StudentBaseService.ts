@@ -1,4 +1,4 @@
-﻿import type { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
+import type { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { Student } from "../../../Domain/models/Student";
 import { Result } from "../../../shared/result";

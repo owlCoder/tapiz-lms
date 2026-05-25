@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { ScoreRow } from "../../models/ScoreRow";
 
 export interface IRowService {

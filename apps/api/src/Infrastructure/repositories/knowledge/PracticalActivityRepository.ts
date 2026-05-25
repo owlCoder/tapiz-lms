@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, count, inArray } from "drizzle-orm";
+import { eq, and, asc, desc, count, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   practicalActivities, activityAttachments, activitySubmissions, submissionFiles, students,

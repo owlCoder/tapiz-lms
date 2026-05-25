@@ -1,4 +1,4 @@
-﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
 import type { FacultyManager } from "../../../../../Domain/models/FacultyManager";
 import type { SuperAdmin } from "../../../../../Domain/models/SuperAdmin";
 import type { Assistant } from "../../../../../Domain/models/Assistant";

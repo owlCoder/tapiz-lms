@@ -1,4 +1,4 @@
-﻿import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
+import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";

@@ -1,4 +1,4 @@
-﻿import type { Result } from "../../../shared/result";
+import type { Result } from "../../../shared/result";
 import type { PostAttachment } from "../../models/PostAttachment";
 import type { PostAttachmentDto } from "../../dto/posts/PostAttachmentDto";
 
