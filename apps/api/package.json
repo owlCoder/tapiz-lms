@@ -1,9 +1,12 @@
 {
   "name": "tapiz-rest-api",
   "version": "14.2.11",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
-    "start": "node dist/api/index.js",
+    "start": "node dist/index.cjs",
     "dev": "nodemon --exec tsx src/index.ts",
     "build": "tsup",
     "vercel-build": "npm run build",
