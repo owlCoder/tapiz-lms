@@ -134,7 +134,29 @@
   "session": {
     "comparisonPage": {
       "title": "Comparaison de s�ances",
-      "subtitle": "Comparez la pr�sence des �tudiants entre deux s�ances"
+      "subtitle": "Comparez la pr�sence des �tudiants entre deux s�ances",
+      "info": "Intersection de presence entre deux seances selectionnees : quels etudiants ont assiste aux deux, a une seule ou a aucune.",
+      "selectorTitle": "Selectionner la matiere et les seances",
+      "selectorSubtitle": "Les etudiants seront groupes selon leur presence aux seances choisies",
+      "subjectLabel": "Matiere",
+      "termA": "Seance A",
+      "termB": "Seance B",
+      "tabBoth": "Les deux seances",
+      "tabOnlyA": "Seulement A",
+      "tabOnlyB": "Seulement B",
+      "tabNeither": "Aucune",
+      "tooltipBoth": "Etudiants presents aux seances A et B",
+      "tooltipOnlyA": "Etudiants presents a la seance A mais absents a la seance B",
+      "tooltipOnlyB": "Etudiants presents a la seance B mais absents a la seance A",
+      "tooltipNeither": "Etudiants absents aux seances A et B",
+      "kpiBoth": "Deux seances",
+      "kpiOnlyA": "Seulement seance A",
+      "kpiOnlyB": "Seulement seance B",
+      "kpiNeither": "Aucune seance",
+      "searchPlaceholder": "Rechercher des etudiants...",
+      "emptySearch": "Aucun resultat pour cette recherche",
+      "emptyGroup": "Aucun etudiant dans ce groupe",
+      "selectBoth": "Selectionnez une matiere et deux seances pour voir la comparaison"
     }
   },
   "todos": {

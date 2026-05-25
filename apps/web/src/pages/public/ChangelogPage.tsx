@@ -3,7 +3,9 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
+import * as Icon from "../../shared/components/icons";
 import { ensureNamespace } from "../../i18n/config";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 
 interface ChangeEntry {
   type: "new" | "improved" | "fix";
@@ -96,16 +98,15 @@ export default function ChangelogPage() {
 
       <div className="max-w-4xl mx-auto px-6 py-12">
 
-        {/* Header */}
-        <div className="mb-12">
-          <div className="kicker text-primary-300 mb-3">{t("misc:changelog.label")}</div>
-          <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] leading-tight text-txt-1 mb-3">
-            {t("misc:changelog.title")}
-          </h1>
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
-            {t("misc:changelog.subtitle")}
-          </p>
-        </div>
+        <PageHeader
+          icon={<Icon.History size={18} />}
+          title={t("misc:changelog.title")}
+          subtitle={t("misc:changelog.label")}
+          className="mb-3"
+        />
+        <p className="text-sm mb-12" style={{ color: "var(--color-txt-3)" }}>
+          {t("misc:changelog.subtitle")}
+        </p>
 
         {loading && (
           <div className="flex flex-col gap-4">

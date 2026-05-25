@@ -304,7 +304,8 @@
         "SLA rendelkezésre állási garancia",
         "Dedikált fiókkezelő"
       ]
-    }
+    },
+    "expiryDate": "Lejarat"
   },
   "fm": {
     "label": "KAR MENEDZSER · TAPIZ LMS",

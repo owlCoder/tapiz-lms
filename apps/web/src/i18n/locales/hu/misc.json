@@ -134,7 +134,29 @@
   "session": {
     "comparisonPage": {
       "title": "Foglalkozások összehasonlítása",
-      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között"
+      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között",
+      "info": "Ket kivalasztott alkalom jelenleti metszete: mely hallgatok voltak mindkettőn, csak az egyiken, vagy egyiken sem.",
+      "selectorTitle": "Targy es alkalmak kivalasztasa",
+      "selectorSubtitle": "A hallgatokat a valasztott alkalmak jelenlete alapjan csoportositjuk",
+      "subjectLabel": "Targy",
+      "termA": "A alkalom",
+      "termB": "B alkalom",
+      "tabBoth": "Mindket alkalom",
+      "tabOnlyA": "Csak A",
+      "tabOnlyB": "Csak B",
+      "tabNeither": "Egyik sem",
+      "tooltipBoth": "Hallgatok, akik az A es B alkalmon is jelen voltak",
+      "tooltipOnlyA": "Hallgatok, akik A alkalmon jelen voltak, B alkalmon nem",
+      "tooltipOnlyB": "Hallgatok, akik B alkalmon jelen voltak, A alkalmon nem",
+      "tooltipNeither": "Hallgatok, akik sem A, sem B alkalmon nem voltak jelen",
+      "kpiBoth": "Mindket alkalom",
+      "kpiOnlyA": "Csak A alkalom",
+      "kpiOnlyB": "Csak B alkalom",
+      "kpiNeither": "Egyik alkalom sem",
+      "searchPlaceholder": "Hallgatok keresese...",
+      "emptySearch": "Nincs talalat a keresesi feltetelre",
+      "emptyGroup": "Nincs hallgato ebben a csoportban",
+      "selectBoth": "Valasszon targyat es ket alkalmat az osszehasonlitashoz"
     }
   },
   "todos": {

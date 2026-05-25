@@ -152,5 +152,15 @@
       "noActiveQRs": "Aucun code QR actif",
       "noActiveQRsHint": "Créez un nouveau code"
     }
+  },
+  "attendanceTable": {
+    "colStudent": "Etudiant",
+    "colSession": "Seance",
+    "colType": "Type de seance",
+    "colRecorded": "Enregistre",
+    "colActions": "Actions",
+    "markAbsent": "Absence",
+    "deleting": "Suppression...",
+    "empty": "Aucune presence enregistree."
   }
 }

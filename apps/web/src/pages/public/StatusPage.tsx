@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { env } from "../../lib/env";
 import { Link } from "react-router-dom";
 import { LogoMark } from "../../shared/components/icons";
+import * as Icon from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
 import { UptimeGraph } from "../../features/dashboard/components/uptime/UptimeGraph";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 
 /* ─── Types ──────────────────────────────────────────────── */
 type ServiceStatus    = "operational" | "degraded" | "outage";
@@ -121,23 +123,13 @@ export default function StatusPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
-        {/* ── Today header ── */}
         <div className="mb-8">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-2" style={{ color: "var(--color-txt-4)" }}>
-            {t("status.label")}
-          </div>
-          <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div>
-              <h1 className="font-display font-bold tracking-tight" style={{ fontSize: "clamp(1.5rem,4vw,2.25rem)", color: "var(--color-txt-1)", lineHeight: 1.1 }}>
-                {overallMsg}
-              </h1>
-              <p className="font-mono text-[11px] mt-1.5" style={{ color: "var(--color-txt-4)" }}>
-                {new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-              </p>
-            </div>
-
-            {/* Incident pill */}
-            {!loading && !error && (
+          <PageHeader
+            icon={<Icon.Activity size={18} />}
+            title={overallMsg}
+            subtitle={t("status.label")}
+            className="mb-2"
+            action={!loading && !error ? (
               <div className="flex items-center gap-2 px-3 py-2 shrink-0"
                 style={{ background: data?.has_active_incident ? "rgba(186,117,23,0.08)" : "rgba(29,158,117,0.08)", border: `1px solid ${data?.has_active_incident ? "rgba(186,117,23,0.3)" : "rgba(29,158,117,0.3)"}` }}>
                 <span className="w-2 h-2 rounded-full shrink-0"
@@ -147,11 +139,14 @@ export default function StatusPage() {
                   {data?.has_active_incident ? t("status.activeIncident") : t("status.noIncidents")}
                 </span>
               </div>
-            )}
-          </div>
+            ) : undefined}
+          />
+          <p className="font-mono text-[11px] mt-1.5" style={{ color: "var(--color-txt-4)" }}>
+            {new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+          </p>
         </div>
 
-        {/* ── Overall banner ── */}
+        {/* Overall banner */}
         {!loading && !error && (
           <div className="mb-8 px-4 sm:px-5 py-4 relative overflow-hidden"
             style={{ background: overallBg, border: `1px solid ${overallBorder}` }}>

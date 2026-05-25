@@ -268,22 +268,44 @@
       "period": "",
       "badge": "UVEK BESPLATNO",
       "desc": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-      "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"]
+      "features": [
+        "Do 2 predmeta",
+        "QR evidencija prisustva",
+        "Bodovne tabele",
+        "PDF izvoz",
+        "2FA zaštita"
+      ]
     },
     "pro": {
       "price": "Besplatno",
       "period": "tokom beta faze",
       "badge": "NAJPOPULARNIJI",
       "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
-      "features": ["Neograničen broj predmeta", "Napredna analitika i trendovi", "Upravljanje studentima i grupama", "CSV + PDF izvoz", "Kvizovi i provera znanja", "Izveštaji o izostancima", "Prioritetna podrška"]
+      "features": [
+        "Neograničen broj predmeta",
+        "Napredna analitika i trendovi",
+        "Upravljanje studentima i grupama",
+        "CSV + PDF izvoz",
+        "Kvizovi i provera znanja",
+        "Izveštaji o izostancima",
+        "Prioritetna podrška"
+      ]
     },
     "institution": {
       "price": "Po dogovoru",
       "period": "",
       "badge": "",
       "desc": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
-      "features": ["Sve iz Pro plana", "Višekorisnički admin panel", "SSO integracija", "Prilagođen onboarding", "SLA garancija dostupnosti", "Dedicirani account manager"]
-    }
+      "features": [
+        "Sve iz Pro plana",
+        "Višekorisnički admin panel",
+        "SSO integracija",
+        "Prilagođen onboarding",
+        "SLA garancija dostupnosti",
+        "Dedicirani account manager"
+      ]
+    },
+    "expiryDate": "Istice"
   },
   "fm": {
     "label": "FACULTY MANAGER · TAPIZ LMS",
@@ -311,4 +333,3 @@
     }
   }
 }
-

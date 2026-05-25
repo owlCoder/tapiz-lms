@@ -38,7 +38,8 @@
       "students": "hallgatók",
       "analytics": "analitika",
       "forms": "űrlapok"
-    }
+    },
+    "news": "Hirek"
   },
   "roles": {
     "student": "Hallgató",

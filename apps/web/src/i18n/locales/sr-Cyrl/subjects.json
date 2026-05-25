@@ -264,7 +264,9 @@
     "selectSubject": "Изаберите предмет за више детаља",
     "selectInactive": "Изаберите неактиван предмет за више детаља",
     "inactiveMsg": "Предмет <strong>{{name}}</strong> је неактиван.",
-    "activateBtn": "Активирање предмета"
+    "activateBtn": "Активирање предмета",
+    "inactiveMsgBefore": "Предмет ",
+    "inactiveMsgAfter": " је неактиван."
   },
   "selector": {
     "emptyStudent": "Нисте уписани ни на један предмет",

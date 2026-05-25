@@ -4,6 +4,8 @@ import { Navbar } from "../../features/landing/components/navbar/Navbar";
 import { newsService } from "../../features/news/services/newsService";
 import type { NewsPost, NewsPostType } from "../../features/news/models/NewsPost";
 import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
+import * as Icon from "../../shared/components/icons";
+import { PageHeader } from "../../shared/components/shared/PageHeader";
 
 const TYPE_LABEL: Record<NewsPostType, string> = {
   maintenance: "Odrzavanje",
@@ -75,11 +77,13 @@ export default function NewsPage() {
       <div className="landing-shell min-h-screen bg-ink-100">
         <Navbar />
         <div className="mx-auto max-w-7xl px-4 py-10 pt-24">
-          <div className="mb-8 border-b border-border pb-4">
-            <p className="text-xs font-mono tracking-[.18em] text-primary-300 uppercase">Tapiz newsroom</p>
-            <h1 className="text-3xl font-display font-bold text-txt-1 mt-2">Vesti i obavestenja</h1>
-            <p className="text-sm text-txt-3 mt-2">Kratak pregled vesti. Klik na karticu otvara celu objavu.</p>
-          </div>
+          <PageHeader
+            icon={<Icon.FileText size={18} />}
+            title="Vesti i obavestenja"
+            subtitle="Tapiz newsroom"
+            className="mb-3"
+          />
+          <p className="text-sm text-txt-3 mt-2 mb-8">Kratak pregled vesti. Klik na karticu otvara celu objavu.</p>
 
           {loading && <div className="text-sm text-txt-3">Ucitavanje...</div>}
           {!loading && cards.length === 0 && (

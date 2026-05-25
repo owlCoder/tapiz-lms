@@ -152,5 +152,15 @@
       "noActiveQRs": "Nincs aktív QR kód",
       "noActiveQRsHint": "Hozzon létre új kódot"
     }
+  },
+  "attendanceTable": {
+    "colStudent": "Hallgato",
+    "colSession": "Alkalom",
+    "colType": "Alkalom tipusa",
+    "colRecorded": "Rogzitve",
+    "colActions": "Muveletek",
+    "markAbsent": "Hianyzas",
+    "deleting": "Torles...",
+    "empty": "Nincs rogzitett jelenlet."
   }
 }

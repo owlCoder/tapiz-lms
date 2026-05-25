@@ -357,7 +357,9 @@
     "selectSubject": "Válasszon tárgyat a részletekért",
     "selectInactive": "Válasszon inaktív tárgyat a részletekért",
     "inactiveMsg": "A(z) <strong>{{name}}</strong> tárgy inaktív.",
-    "activateBtn": "Tárgy aktiválása"
+    "activateBtn": "Tárgy aktiválása",
+    "inactiveMsgBefore": "A(z) ",
+    "inactiveMsgAfter": " tantargy inaktiv."
   },
   "selector": {
     "emptyStudent": "Nincs felvett tantárgya",
