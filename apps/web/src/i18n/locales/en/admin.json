@@ -347,6 +347,22 @@
       "maintenance": "Maintenance",
       "news": "News",
       "info": "Info"
-    }
+    },
+    "editPost": "Edit post",
+    "updatePost": "Update post",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "requiredError": "Title, summary and content are required.",
+    "toastCreated": "Post saved.",
+    "toastUpdated": "Post updated.",
+    "toastDeleted": "Post deleted.",
+    "toastDeleteError": "Failed to delete post.",
+    "toastPublished": "Post published.",
+    "toastUnpublished": "Post removed from public news.",
+    "toastPublishError": "Failed to update publish state.",
+    "toastCreateError": "Failed to save post.",
+    "toastUpdateError": "Failed to update post.",
+    "toastLoadError": "Failed to load posts.",
+    "create": "Create"
   }
 }

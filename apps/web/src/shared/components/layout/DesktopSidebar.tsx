@@ -127,11 +127,13 @@ export function DesktopSidebar({
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] no-underline transition-[background,color] duration-100 border-l-2 ${
                     active
                       ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1"
-                      : "border-l-transparent font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                      : "border-l-transparent font-medium text-txt-2 hover:bg-ink-300 hover:text-txt-1"
                   } ${collapsed ? "justify-center px-0" : ""}`}
                   style={active && !collapsed ? { paddingLeft: "calc(14px - 2px)" } : undefined}
                 >
-                  <span className={active ? "text-primary-300" : "text-inherit"}>
+                  <span 
+                    className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${active ? "text-primary-300" : "text-inherit"}`}
+                  >
                     {item.icon}
                   </span>
                   {!collapsed && <span>{item.label}</span>}
@@ -160,7 +162,9 @@ export function DesktopSidebar({
                         : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
                     }`}
                   >
-                    <span className="shrink-0">{group.icon}</span>
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                      {group.icon}
+                    </span>
                   </Link>
                 ) : (
                 <button
@@ -172,7 +176,9 @@ export function DesktopSidebar({
                       : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
                   }`}
                 >
-                  <span className="shrink-0">{group.icon}</span>
+                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                    {group.icon}
+                  </span>
 
                   <>
                     <span className="flex-1 text-left tracking-[0.01em]">
@@ -223,8 +229,7 @@ export function DesktopSidebar({
                               style={active ? { paddingLeft: "calc(36px - 2px)" } : undefined}
                             >
                               <span
-                                className={`shrink-0 ${active ? "text-primary-300" : "text-txt-4"}`}
-                                style={{ width: 16, display: "flex", alignItems: "center" }}
+                                className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${active ? "text-primary-300" : "text-txt-4"}`}
                               >
                                 {item.icon}
                               </span>
@@ -302,7 +307,9 @@ export function DesktopSidebar({
                   title={t("sidebar.logout")}
                   className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
                 >
-                  {Icons.logOut}
+                  <span className="inline-flex h-4 w-4 items-center justify-center">
+                    {Icons.logOut}
+                  </span>
                 </button>
               </div>
             </div>
@@ -337,7 +344,9 @@ export function DesktopSidebar({
               title={t("sidebar.settings")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
-              {Icons.gear}
+              <span className="inline-flex h-4 w-4 items-center justify-center">
+                {Icons.gear}
+              </span>
             </button>
 
             <LanguageSwitcher variant="compact" collapsed={true} />
@@ -347,23 +356,25 @@ export function DesktopSidebar({
               title={theme === "dark" ? t("sidebar.lightTheme") : t("sidebar.darkTheme")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
             >
-              {theme === "dark" ? (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                  <line x1="1" y1="12" x2="3" y2="12" />
-                  <line x1="21" y1="12" x2="23" y2="12" />
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
+              <span className="inline-flex h-4 w-4 items-center justify-center">
+                {theme === "dark" ? (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                  </svg>
+                ) : (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+              </span>
             </button>
 
             {!isStudent && (
@@ -372,7 +383,9 @@ export function DesktopSidebar({
                 title={t("sidebar.guide")}
                 className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
               >
-                {Icons.info}
+                <span className="inline-flex h-4 w-4 items-center justify-center">
+                  {Icons.info}
+                </span>
               </button>
             )}
 
@@ -381,21 +394,23 @@ export function DesktopSidebar({
               title={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
               className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-1 hover:text-primary-300"
             >
-              <svg
-                className={`h-3.5 w-3.5 transition-transform duration-200 ease-in-out ${
-                  collapsed ? "rotate-180" : ""
-                }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M11 19l-7-7 7-7m8 14l-7-7 7-7"
-                />
-              </svg>
+              <span className="inline-flex h-4 w-4 items-center justify-center">
+                <svg
+                  className={`h-4 w-4 transition-transform duration-200 ease-in-out ${
+                    collapsed ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M11 19l-7-7 7-7m8 14l-7-7 7-7"
+                  />
+                </svg>
+              </span>
             </button>
 
             {collapsed && (
@@ -404,7 +419,9 @@ export function DesktopSidebar({
                 title={t("sidebar.logout")}
                 className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
               >
-                {Icons.logOut}
+                <span className="inline-flex h-4 w-4 items-center justify-center">
+                  {Icons.logOut}
+                </span>
               </button>
             )}
           </div>

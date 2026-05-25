@@ -347,6 +347,22 @@
       "maintenance": "Održavanje",
       "news": "Vest",
       "info": "Informacija"
-    }
+    },
+    "editPost": "Izmena objave",
+    "updatePost": "Sačuvaj izmene",
+    "edit": "Izmeni",
+    "cancel": "Odustani",
+    "requiredError": "Naslov, kratak opis i sadržaj su obavezni.",
+    "toastCreated": "Vest je sačuvana.",
+    "toastUpdated": "Vest je uspešno izmenjena.",
+    "toastDeleted": "Vest je obrisana.",
+    "toastDeleteError": "Greška pri brisanju vesti.",
+    "toastPublished": "Vest je objavljena.",
+    "toastUnpublished": "Vest je uklonjena sa javne stranice.",
+    "toastPublishError": "Greška pri promeni statusa objave.",
+    "toastCreateError": "Greška pri čuvanju vesti.",
+    "toastUpdateError": "Greška pri izmeni vesti.",
+    "toastLoadError": "Greška pri učitavanju vesti.",
+    "create": "Kreiraj"
   }
 }

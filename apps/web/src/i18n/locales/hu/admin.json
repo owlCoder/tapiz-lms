@@ -1,4 +1,4 @@
-﻿{
+{
   "universities": {
     "title": "Egyetemek",
     "subtitle": "{{count}} {{label}} Â· Licenc- Ã©s tervkezelÃ©s",
@@ -347,7 +347,22 @@
       "maintenance": "Karbantartas",
       "news": "Hir",
       "info": "Informacio"
-    }
+    },
+    "editPost": "Bejegyzes szerkesztese",
+    "updatePost": "Valtozasok mentese",
+    "edit": "Szerkesztes",
+    "cancel": "Megse",
+    "requiredError": "A cim, a rovid leiras es a tartalom kotelezo.",
+    "toastCreated": "A bejegyzes mentve.",
+    "toastUpdated": "A bejegyzes frissitve.",
+    "toastDeleted": "A bejegyzes torolve.",
+    "toastDeleteError": "Nem sikerult torolni a bejegyzest.",
+    "toastPublished": "A bejegyzes kozzeteve.",
+    "toastUnpublished": "A bejegyzes eltavolitva a nyilvanos oldalrol.",
+    "toastPublishError": "Nem sikerult frissiteni a kozzeteteli allapotot.",
+    "toastCreateError": "Nem sikerult menteni a bejegyzest.",
+    "toastUpdateError": "Nem sikerult frissiteni a bejegyzest.",
+    "toastLoadError": "Nem sikerult betolteni a bejegyzeseket.",
+    "create": "Letrehozas"
   }
 }
-

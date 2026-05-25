@@ -56,7 +56,7 @@ export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => C
 export const STEPS = [
   { label: "Studije",      desc: "Smer i indeks"        },
   { label: "Institucija",  desc: "Univerzitet i fakultet" },
-  { label: "Li\u010dni podaci", desc: "Ime i kontakt"          },
+  { label: "Lični podaci", desc: "Ime i kontakt"          },
   { label: "Lozinka",      desc: "Pristup nalogu"         },
 ];
 

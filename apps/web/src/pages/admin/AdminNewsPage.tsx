@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { AxiosError } from "axios";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -10,9 +11,28 @@ import { newsService } from "../../features/news/services/newsService";
 import type { NewsPost, NewsPostType } from "../../features/news/models/NewsPost";
 import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 import { compressImageToDataUrl } from "../../features/news/utils/imageCompression";
+import { useToast } from "../../shared/hooks/useToast";
+
+const DATA_IMAGE_REGEX = /(data:image\/[a-z0-9.+-]+;base64,[^)\s]+)/gi;
+
+function toMessage(error: unknown): string | null {
+  const ax = error as AxiosError<{ message?: string }>;
+  return ax?.response?.data?.message ?? null;
+}
+
+function prepareEditorMarkdown(markdown: string) {
+  const imageDataById: Record<string, string> = {};
+  const contentMarkdown = markdown.replace(DATA_IMAGE_REGEX, (dataUrl) => {
+    const imageId = `existing-${Object.keys(imageDataById).length + 1}`;
+    imageDataById[imageId] = dataUrl;
+    return `image://${imageId}`;
+  });
+  return { contentMarkdown, imageDataById };
+}
 
 export default function AdminNewsPage() {
   const { t } = useNamespace("admin");
+  const { showToast } = useToast();
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [contentMarkdown, setContentMarkdown] = useState("");
@@ -23,6 +43,8 @@ export default function AdminNewsPage() {
   const [imageBusy, setImageBusy] = useState(false);
   const [imageDataById, setImageDataById] = useState<Record<string, string>>({});
   const [showComposer, setShowComposer] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const typeOptions: Array<{ value: NewsPostType; label: string }> = useMemo(() => ([
     { value: "maintenance", label: t("news.types.maintenance") },
@@ -39,10 +61,22 @@ export default function AdminNewsPage() {
 
   const previewHtml = useMemo(() => renderMarkdownToHtml(contentForSubmit), [contentForSubmit]);
 
+  const resetForm = () => {
+    setTitle("");
+    setSummary("");
+    setContentMarkdown("");
+    setImageDataById({});
+    setType("news");
+    setEditingId(null);
+    setFormError(null);
+  };
+
   const load = async () => {
     setLoading(true);
     try {
       setPosts(await newsService.listAll());
+    } catch (error) {
+      showToast(toMessage(error) ?? t("news.toastLoadError"), false);
     } finally {
       setLoading(false);
     }
@@ -52,40 +86,82 @@ export default function AdminNewsPage() {
     void load();
   }, []);
 
-  useEffect(() => {
-    if (!loading && posts.length === 0) setShowComposer(true);
-  }, [loading, posts.length]);
+  const openCreate = () => {
+    resetForm();
+    setShowComposer(true);
+  };
 
-  const createPost = async () => {
-    if (!title.trim() || !summary.trim() || !contentMarkdown.trim()) return;
+  const openEdit = (post: NewsPost) => {
+    const prepared = prepareEditorMarkdown(post.contentMarkdown);
+    setEditingId(post.id);
+    setTitle(post.title);
+    setSummary(post.summary);
+    setType(post.type);
+    setContentMarkdown(prepared.contentMarkdown);
+    setImageDataById(prepared.imageDataById);
+    setFormError(null);
+    setShowComposer(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeComposer = () => {
+    resetForm();
+    setShowComposer(false);
+  };
+
+  const submitPost = async () => {
+    if (!title.trim() || !summary.trim() || !contentMarkdown.trim()) {
+      setFormError(t("news.requiredError"));
+      return;
+    }
+
+    setFormError(null);
     setSaving(true);
     try {
-      await newsService.create({
+      const payload = {
         title: title.trim(),
         summary: summary.trim(),
         contentMarkdown: contentForSubmit.trim(),
         type,
-        published: false,
-      });
-      setTitle("");
-      setSummary("");
-      setContentMarkdown("");
-      setImageDataById({});
-      setType("news");
+      };
+
+      if (editingId) {
+        await newsService.update(editingId, payload);
+        showToast(t("news.toastUpdated"), true);
+      } else {
+        await newsService.create({ ...payload, published: false });
+        showToast(t("news.toastCreated"), true);
+      }
+
+      closeComposer();
       await load();
+    } catch (error) {
+      const fallback = editingId ? t("news.toastUpdateError") : t("news.toastCreateError");
+      showToast(toMessage(error) ?? fallback, false);
     } finally {
       setSaving(false);
     }
   };
 
   const togglePublish = async (id: number, next: boolean) => {
-    await newsService.setPublished(id, next);
-    await load();
+    try {
+      await newsService.setPublished(id, next);
+      showToast(next ? t("news.toastPublished") : t("news.toastUnpublished"), true);
+      await load();
+    } catch (error) {
+      showToast(toMessage(error) ?? t("news.toastPublishError"), false);
+    }
   };
 
   const removePost = async (id: number) => {
-    await newsService.remove(id);
-    await load();
+    try {
+      await newsService.remove(id);
+      showToast(t("news.toastDeleted"), true);
+      if (editingId === id) closeComposer();
+      await load();
+    } catch (error) {
+      showToast(toMessage(error) ?? t("news.toastDeleteError"), false);
+    }
   };
 
   const onAddImage = async (file: File) => {
@@ -109,13 +185,8 @@ export default function AdminNewsPage() {
           subtitle={t("news.subtitle")}
           icon={<Icon.FileText size={20} />}
           action={(
-            <Button
-              variant="primary"
-              size="md"
-              icon={showComposer ? <Icon.X size={14} /> : <Icon.Plus size={14} />}
-              onClick={() => setShowComposer((prev) => !prev)}
-            >
-              {showComposer ? t("news.closeComposer") : t("news.openComposer")}
+            <Button variant="primary" size="md" icon={<Icon.Plus size={14} />} onClick={openCreate}>
+              {t("news.openComposer")}
             </Button>
           )}
         />
@@ -129,7 +200,7 @@ export default function AdminNewsPage() {
             <div className="border border-border bg-ink-200 p-4 mb-5 space-y-3 animate-fade-in-up">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-txt-1">
                 <Icon.Edit size={14} />
-                {t("news.newPost")}
+                {editingId ? t("news.editPost") : t("news.newPost")}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <input className="input-field" placeholder={t("news.titlePlaceholder")} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -146,6 +217,11 @@ export default function AdminNewsPage() {
                 value={contentMarkdown}
                 onChange={(e) => setContentMarkdown(e.target.value)}
               />
+              {formError && (
+                <div className="border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">
+                  {formError}
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <label className={`btn-secondary inline-flex items-center gap-2 px-3 py-1.5 text-sm ${imageBusy ? "opacity-70 pointer-events-none" : "cursor-pointer"}`}>
                   <Icon.Image size={14} />
@@ -161,11 +237,16 @@ export default function AdminNewsPage() {
                     }}
                   />
                 </label>
-                <Button icon={<Icon.Plus size={14} />} onClick={() => void createPost()} disabled={saving}>
-                  {saving ? t("news.saving") : t("news.saveDraft")}
-                </Button>
               </div>
               <div className="news-markdown-preview" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+              <div className="flex gap-2 justify-end mt-3">
+                <Button variant="secondary" size="xs" icon={<Icon.X size={12} />} onClick={closeComposer}>
+                  {t("news.cancel")}
+                </Button>
+                <Button variant="primary" size="xs" icon={<Icon.Check size={12} />} onClick={() => void submitPost()} disabled={saving}>
+                  {saving ? t("news.saving") : editingId ? t("news.updatePost") : t("news.create")}
+                </Button>
+              </div>
             </div>
           )}
 
@@ -188,6 +269,9 @@ export default function AdminNewsPage() {
                     <div className="text-xs text-txt-4">{new Date(post.createdAt).toLocaleString()}</div>
                   </div>
                   <div className="flex items-center gap-2">
+                    <Button size="xs" variant="secondary" icon={<Icon.Edit size={12} />} onClick={() => openEdit(post)}>
+                      {t("news.edit")}
+                    </Button>
                     <Button
                       size="xs"
                       variant={post.published ? "outline-secondary" : "success"}

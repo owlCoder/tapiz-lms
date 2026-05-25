@@ -184,18 +184,18 @@
   },
   "news": {
     "metaTitle": "Vesti",
-    "metaDescription": "Tapiz najnovije vesti i najave odr?avanja.",
+    "metaDescription": "Tapiz najnovije vesti i najave održavanja.",
     "label": "// newsroom",
-    "title": "Vesti i obave?tenja",
+    "title": "Vesti i obaveštenja",
     "listIntro": "Kratak pregled vesti. Klik na karticu otvara celu objavu.",
     "detailIntro": "Detaljan prikaz objave.",
-    "loading": "U?itavanje...",
+    "loading": "Učitavanje...",
     "empty": "Trenutno nema objavljenih vesti.",
-    "readMore": "Pro?itaj vest",
-    "notFound": "Vest nije prona?ena.",
+    "readMore": "Pročitaj vest",
+    "notFound": "Vest nije pronađena.",
     "backToList": "Povratak na listu",
     "types": {
-      "maintenance": "Odr?avanje",
+      "maintenance": "Održavanje",
       "news": "Vesti",
       "info": "Informacije"
     }

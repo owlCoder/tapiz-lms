@@ -100,9 +100,7 @@ export default function NewsPage() {
             subtitle={t("news.label")}
             className="mb-3"
           />
-          <p className="text-sm text-txt-3 mt-2 mb-8">
-            {isDetail ? t("news.detailIntro") : t("news.listIntro")}
-          </p>
+          {!isDetail && <p className="text-sm text-txt-3 mt-2 mb-8">{t("news.listIntro")}</p>}
 
           {loading && <div className="text-sm text-txt-3">{t("news.loading")}</div>}
 

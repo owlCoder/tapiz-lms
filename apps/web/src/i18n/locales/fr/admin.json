@@ -347,6 +347,22 @@
       "maintenance": "Maintenance",
       "news": "Actualite",
       "info": "Information"
-    }
+    },
+    "editPost": "Modifier la publication",
+    "updatePost": "Enregistrer les modifications",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "requiredError": "Le titre, le resume et le contenu sont obligatoires.",
+    "toastCreated": "Publication enregistree.",
+    "toastUpdated": "Publication mise a jour.",
+    "toastDeleted": "Publication supprimee.",
+    "toastDeleteError": "Echec de la suppression de la publication.",
+    "toastPublished": "Publication publiee.",
+    "toastUnpublished": "Publication retiree de la page publique.",
+    "toastPublishError": "Echec de la mise a jour du statut de publication.",
+    "toastCreateError": "Echec de l'enregistrement de la publication.",
+    "toastUpdateError": "Echec de la mise a jour de la publication.",
+    "toastLoadError": "Echec du chargement des publications.",
+    "create": "Creer"
   }
 }
