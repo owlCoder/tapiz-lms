@@ -1,16 +1,11 @@
 import "dotenv/config";
-
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
-import { swaggerUI } from "@hono/swagger-ui";
-
 import { db } from "./Infrastructure/db/index";
-import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
-
-import type { RouteDescriptor } from "./Presentation/docs";
-
+import { swaggerUI } from "@hono/swagger-ui";
+import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 
@@ -19,12 +14,7 @@ const API_VERSION =
   process.env.npm_package_version ??
   "1.0.0";
 
-const app = new Hono().basePath("/api");
-
-export function registerRoutes(
-  app: Hono,
-  db: Parameters<typeof buildContainer>[0],
-): void {
+export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
 
   app.route("/auth", routers.auth);
@@ -79,83 +69,16 @@ export function registerRoutes(
   );
 }
 
+const app = new Hono();
+
 app.use("*", secureHeaders());
 
-const allowedOrigins =
-  process.env.CLIENT_URL
-    ?.split(",")
-    .map((url) => url.trim().replace(/\/$/, "")) ?? [];
-
-app.use(
-  "*",
-  cors({
-    origin: (origin) => {
-      if (!origin) {
-        return "*";
-      }
-
-      const normalizedOrigin = origin.replace(/\/$/, "");
-
-      if (
-        allowedOrigins.length === 0 ||
-        allowedOrigins.includes(normalizedOrigin)
-      ) {
-        return origin;
-      }
-
-      return null;
-    },
-
-    credentials: true,
-
-    allowMethods: [
-      "GET",
-      "POST",
-      "PUT",
-      "PATCH",
-      "DELETE",
-      "OPTIONS",
-    ],
-
-    allowHeaders: [
-      "Content-Type",
-      "Authorization",
-      "X-Requested-With",
-      "Accept",
-      "Origin",
-    ],
-  }),
-);
-
-app.options("*", cors());
-
-app.use("*", async (c, next) => {
-  console.log(
-    `[${new Date().toISOString()}]`,
-    c.req.method,
-    c.req.path,
-  );
-
-  await next();
-});
+const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? [];
+app.use("*", cors({
+  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : null),
+  credentials: true,
+}));
 
 registerRoutes(app, db);
-
-app.get("/", (c) =>
-  c.redirect("/api/docs", 302),
-);
-
-app.notFound((c) => {
-  return c.json(
-    {
-      success: false,
-      message: "Route not found",
-      path: c.req.path,
-    },
-    404,
-  );
-});
-
-app.onError(errorHandler);
 
 export { app };

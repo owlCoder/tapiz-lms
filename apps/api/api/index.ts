@@ -1,23 +1,35 @@
 import "dotenv/config";
+
 import type { IncomingMessage, ServerResponse } from "http";
-import { app } from "../src/app";
+import { Hono } from "hono";
+import { cors } from "hono/cors";
+import { db } from "../src/Infrastructure/db/index";
+import { registerRoutes } from "../src/app";
 
-export const config = {
-  runtime: "nodejs"
-};
+export const config = { runtime: "nodejs" };
 
-export default async function handler(
-  req: IncomingMessage,
-  res: ServerResponse,
-): Promise<void> {
+const app = new Hono();
+const allowedOrigins = process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? [];
+app.use("*", cors({
+  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
+  credentials: true,
+}));
+
+registerRoutes(app, db);
+
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  return bridge(req, res);
+}
+
+async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const proto = (req.headers["x-forwarded-proto"] as string) ?? "https";
-  const host  = req.headers.host ?? "localhost";
-  const url   = `${proto}://${host}${req.url}`;
+  const host = req.headers.host ?? "localhost";
+  const url = `${proto}://${host}${req.url}`;
 
   const body = await new Promise<Buffer>((resolve, reject) => {
     const chunks: Buffer[] = [];
-    req.on("data", (chunk: Buffer) => chunks.push(chunk));
-    req.on("end",  () => resolve(Buffer.concat(chunks)));
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => resolve(Buffer.concat(chunks)));
     req.on("error", reject);
   });
 
@@ -29,17 +41,14 @@ export default async function handler(
   }
 
   const method = req.method ?? "GET";
-  console.log("[debug] method:", method, "body size:", body.byteLength, "content-type:", req.headers["content-type"]);
   const webReq = new Request(url, {
     method,
     headers,
     body: method === "GET" || method === "HEAD" ? undefined : new Uint8Array(body),
   });
 
-  const webRes      = await app.fetch(webReq);
-  const outHeaders: Record<string, string> = {};
-  webRes.headers.forEach((value, key) => { outHeaders[key] = value; });
-  res.writeHead(webRes.status, outHeaders);
+  const webRes = await app.fetch(webReq);
+  res.writeHead(webRes.status, Object.fromEntries(webRes.headers.entries()));
   const responseBody = await webRes.arrayBuffer();
-  res.end(Buffer.from(responseBody as ArrayBuffer));
+  res.end(Buffer.from(responseBody));
 }
