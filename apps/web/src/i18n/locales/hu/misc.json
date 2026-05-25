@@ -181,5 +181,23 @@
     "errorDelete": "Nem sikerült törölni a feladatot.",
     "save": "Mentés",
     "cancel": "Mégse"
+  },
+  "news": {
+    "metaTitle": "Hirek",
+    "metaDescription": "Tapiz legfrissebb hirei es karbantartasi bejelentesei.",
+    "label": "// newsroom",
+    "title": "Hirek es tajekoztatok",
+    "listIntro": "Rovid hirek attekintese. Kattintson egy kartyara a teljes bejegyzes megnyitasahoz.",
+    "detailIntro": "Reszletes bejegyzesnezet.",
+    "loading": "Betoltes...",
+    "empty": "Jelenleg nincs kozzetett hir.",
+    "readMore": "Hir megnyitasa",
+    "notFound": "A hir nem talalhato.",
+    "backToList": "Vissza a listahoz",
+    "types": {
+      "maintenance": "Karbantartas",
+      "news": "Hirek",
+      "info": "Informaciok"
+    }
   }
 }

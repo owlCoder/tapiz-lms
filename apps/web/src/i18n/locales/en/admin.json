@@ -95,7 +95,13 @@
     "title": "Assistants",
     "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
     "section": "ASSISTANT LIST",
-    "columns": { "name": "NAME", "email": "EMAIL", "institution": "INSTITUTION", "status": "STATUS", "actions": "ACTIONS" },
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "institution": "INSTITUTION",
+      "status": "STATUS",
+      "actions": "ACTIONS"
+    },
     "empty": "No assistants",
     "info": "Overview of all assistants with search, institution change and account activation. Plan is inherited from the faculty.",
     "searchPlaceholder": "Search by name or email...",
@@ -114,7 +120,13 @@
     "subtitleEmpty": "Select a university to view faculties",
     "sectionUniversity": "UNIVERSITY SELECTION",
     "section": "FACULTY LIST",
-    "columns": { "name": "NAME", "short": "SHORT", "plan": "PLAN", "license": "LICENSE", "actions": "ACTIONS" },
+    "columns": {
+      "name": "NAME",
+      "short": "SHORT",
+      "plan": "PLAN",
+      "license": "LICENSE",
+      "actions": "ACTIONS"
+    },
     "universityLabel": "University",
     "empty": "No faculties",
     "toggleOpen": "New faculty",
@@ -158,7 +170,14 @@
     "title": "Students",
     "subtitle": "Activation and faculty · {{count}} students",
     "section": "STUDENT LIST",
-    "columns": { "name": "NAME", "email": "EMAIL", "index": "INDEX", "status": "STATUS", "institution": "INSTITUTION", "actions": "ACTIONS" },
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "index": "INDEX",
+      "status": "STATUS",
+      "institution": "INSTITUTION",
+      "actions": "ACTIONS"
+    },
     "empty": "No students",
     "info": "Overview of all registered students with search, data editing and account status change.",
     "searchPlaceholder": "Search by name or email...",
@@ -175,7 +194,13 @@
     "title": "Faculty responsible persons",
     "subtitle": "Access management by faculty · {{count}} responsible persons",
     "section": "MANAGER LIST",
-    "columns": { "name": "NAME", "email": "EMAIL", "institution": "INSTITUTION", "status": "STATUS", "actions": "ACTIONS" },
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "institution": "INSTITUTION",
+      "status": "STATUS",
+      "actions": "ACTIONS"
+    },
     "empty": "No managers",
     "toggleOpen": "New manager",
     "toggleClose": "Close",
@@ -209,7 +234,12 @@
     "assistants": {
       "title": "Faculty assistants",
       "section": "ASSISTANT LIST",
-      "columns": { "name": "NAME", "email": "EMAIL", "status": "STATUS", "actions": "ACTIONS" },
+      "columns": {
+        "name": "NAME",
+        "email": "EMAIL",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
       "subtitle": "Teaching staff · {{count}} assistants",
       "info": "Overview and management of assistants — account creation, data editing and access control.",
       "toggleOpen": "New assistant",
@@ -227,7 +257,13 @@
       "title": "Faculty students",
       "subtitle": "Overview and activation · {{count}} students",
       "info": "Overview of all faculty students with search and account status change.",
-      "columns": { "name": "NAME", "email": "EMAIL", "major": "MAJOR / INDEX", "status": "STATUS", "actions": "ACTIONS" },
+      "columns": {
+        "name": "NAME",
+        "email": "EMAIL",
+        "major": "MAJOR / INDEX",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
         "deactivateDesc": "Student will not be able to sign in to the system.",
@@ -239,7 +275,11 @@
     },
     "departments": {
       "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
-      "columns": { "name": "NAME", "short": "SHORT NAME", "actions": "ACTIONS" },
+      "columns": {
+        "name": "NAME",
+        "short": "SHORT NAME",
+        "actions": "ACTIONS"
+      },
       "toggleOpenDept": "New department",
       "toggleCloseDept": "Close",
       "toggleOpenChair": "New chair",
@@ -281,5 +321,32 @@
     "deleteIncidentDesc": "Are you sure you want to delete {{title}} All updates will be deleted.",
     "deleteUpdateTitle": "Delete update",
     "deleteUpdateDesc": "Are you sure you want to delete this update?"
+  },
+  "news": {
+    "pageTitle": "News management",
+    "subtitle": "Create and publish posts for the public /news page.",
+    "sectionKicker": "Public newsroom control",
+    "banner": "Overview of all public posts, scheduled maintenance updates, and service announcements.",
+    "openComposer": "New post",
+    "closeComposer": "Close editor",
+    "newPost": "New post",
+    "titlePlaceholder": "Title",
+    "summaryPlaceholder": "Short summary",
+    "contentPlaceholder": "Markdown content...",
+    "compressing": "Compressing...",
+    "addImage": "Add image",
+    "saving": "Saving...",
+    "saveDraft": "Save draft",
+    "postsTitle": "Posts",
+    "loading": "Loading...",
+    "empty": "No posts.",
+    "publish": "Publish",
+    "unpublish": "Remove from news",
+    "delete": "Delete",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "News",
+      "info": "Info"
+    }
   }
 }

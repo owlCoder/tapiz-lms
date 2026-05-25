@@ -137,6 +137,7 @@ export default function App() {
           <Route path="/status"    element={<StatusPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/news"      element={<NewsPage />} />
+          <Route path="/news/:id"  element={<NewsPage />} />
 
           <Route path="/dashboard" element={<ErrorBoundary><ProtectedRoute requiredRole="student"><StudentDashboard /></ProtectedRoute></ErrorBoundary>} />
           <Route path="/dashboard/scan"     element={<ErrorBoundary><ProtectedRoute requiredRole="student"><ScanPage /></ProtectedRoute></ErrorBoundary>} />

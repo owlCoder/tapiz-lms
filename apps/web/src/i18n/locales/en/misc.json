@@ -181,5 +181,23 @@
     "errorDelete": "Failed to delete task.",
     "save": "Save",
     "cancel": "Cancel"
+  },
+  "news": {
+    "metaTitle": "News",
+    "metaDescription": "Tapiz latest news and maintenance announcements.",
+    "label": "// newsroom",
+    "title": "News and announcements",
+    "listIntro": "A quick overview of recent posts. Click a card to open the full article.",
+    "detailIntro": "Full post view.",
+    "loading": "Loading...",
+    "empty": "No published posts at the moment.",
+    "readMore": "Read post",
+    "notFound": "Post not found.",
+    "backToList": "Back to list",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "News",
+      "info": "Info"
+    }
   }
 }

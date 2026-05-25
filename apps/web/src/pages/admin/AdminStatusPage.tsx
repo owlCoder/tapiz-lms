@@ -536,7 +536,7 @@ export default function AdminStatusPage() {
           title={t("status.pageTitle")}
           subtitle={t("status.subtitle")}
           action={
-            <Button variant="primary" size="sm" icon={<Plus size={14} />} onClick={() => setShowNew(v => !v)}>
+            <Button variant="primary" size="md" icon={<Plus size={14} />} onClick={() => setShowNew(v => !v)}>
               {t("status.newIncident")}
             </Button>
           }

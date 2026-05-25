@@ -181,5 +181,23 @@
     "errorDelete": "�chec de la suppression de la t�che.",
     "save": "Enregistrer",
     "cancel": "Annuler"
+  },
+  "news": {
+    "metaTitle": "Actualites",
+    "metaDescription": "Dernieres actualites Tapiz et annonces de maintenance.",
+    "label": "// newsroom",
+    "title": "Actualites et annonces",
+    "listIntro": "Apercu rapide des actualites. Cliquez sur une carte pour ouvrir la publication complete.",
+    "detailIntro": "Affichage detaille de la publication.",
+    "loading": "Chargement...",
+    "empty": "Aucune actualite publiee pour le moment.",
+    "readMore": "Lire la publication",
+    "notFound": "Publication introuvable.",
+    "backToList": "Retour a la liste",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "Actualites",
+      "info": "Informations"
+    }
   }
 }

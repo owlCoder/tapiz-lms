@@ -181,5 +181,23 @@
     "errorDelete": "Greška pri brisanju zadatka.",
     "save": "Sačuvaj",
     "cancel": "Odustani"
+  },
+  "news": {
+    "metaTitle": "Vesti",
+    "metaDescription": "Tapiz najnovije vesti i najave odr?avanja.",
+    "label": "// newsroom",
+    "title": "Vesti i obave?tenja",
+    "listIntro": "Kratak pregled vesti. Klik na karticu otvara celu objavu.",
+    "detailIntro": "Detaljan prikaz objave.",
+    "loading": "U?itavanje...",
+    "empty": "Trenutno nema objavljenih vesti.",
+    "readMore": "Pro?itaj vest",
+    "notFound": "Vest nije prona?ena.",
+    "backToList": "Povratak na listu",
+    "types": {
+      "maintenance": "Odr?avanje",
+      "news": "Vesti",
+      "info": "Informacije"
+    }
   }
 }
