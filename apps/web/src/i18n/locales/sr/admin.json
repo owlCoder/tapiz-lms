@@ -50,7 +50,7 @@
       "planExpires": "Ističe (opciono)",
       "licenseExpires": "Licenca ističe (opciono)",
       "licenseActive": "Licenca aktivna",
-      "email": "Email",
+      "email": "E-mail",
       "firstName": "Ime",
       "lastName": "Prezime",
       "password": "Lozinka"
@@ -83,12 +83,12 @@
       "createError": "Greška pri kreiranju.",
       "createErrorCheck": "Greška pri kreiranju. Proverite podatke.",
       "deleteDataLost": "Ova akcija je nepovratna. Svi podaci vezani za ovaj zapis biće izgubljeni.",
-      "enrollmentWarn": "Ova akcija briše prethodne enrollment podatke studenta."
+      "enrollmentWarn": "Ova akcija briše prethodne podatke o upisu studenta."
     },
     "forms": {
       "newUniversity": "NOVI UNIVERZITET",
       "newFaculty": "NOVI FAKULTET",
-      "newManager": "NOVI FACULTY MENADŽER"
+      "newManager": "NOVI MENADŽER FAKULTETA"
     }
   },
   "assistants": {
@@ -97,10 +97,10 @@
     "section": "LISTA ASISTENATA",
     "empty": "Nema asistenata",
     "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
-    "searchPlaceholder": "Pretraga po imenu ili email-u...",
+    "searchPlaceholder": "Pretraga po imenu ili e-mail-u...",
     "columns": {
       "name": "IME I PREZIME",
-      "email": "EMAIL",
+      "email": "E-MAIL",
       "institution": "INSTITUCIJA",
       "status": "STATUS",
       "actions": "AKCIJE"
@@ -171,11 +171,11 @@
     "subtitle": "Aktivacija i fakultet · {{count}} studenata",
     "section": "LISTA STUDENATA",
     "empty": "Nema studenata",
-    "info": "Pregled svih registrovanih studenata sa mogućnošcu pretrage, izmene podataka i promene statusa naloga.",
-    "searchPlaceholder": "Pretraga po imenu, email-u ili broju indeksa...",
+    "info": "Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka i promene statusa naloga.",
+    "searchPlaceholder": "Pretraga po imenu, e-mail-u ili broju indeksa...",
     "columns": {
       "name": "IME I PREZIME",
-      "email": "EMAIL",
+      "email": "E-MAIL",
       "index": "INDEKS",
       "status": "STATUS",
       "institution": "INSTITUCIJA",
@@ -191,16 +191,16 @@
     }
   },
   "facultyManagers": {
-    "title": "Odgovorna lica fakulteta",
-    "subtitle": "Upravljanje pristupom po fakultetima · {{count}} odgovornih lica",
+    "title": "Menadžeri fakulteta",
+    "subtitle": "Upravljanje pristupom po fakultetima · {{count}} menadžera",
     "section": "LISTA MENADŽERA",
     "empty": "Nema menadžera",
     "toggleOpen": "Novi menadžer",
     "toggleClose": "Zatvori",
-    "info": "Pregled i upravljanje faculty menadžerima — kreiranje naloga, izmena podataka i kontrola pristupa.",
+    "info": "Pregled i upravljanje menadžerima fakulteta — kreiranje naloga, izmena podataka i kontrola pristupa.",
     "columns": {
       "name": "IME",
-      "email": "EMAIL",
+      "email": "E-MAIL",
       "institution": "INSTITUCIJA",
       "status": "STATUS",
       "actions": "AKCIJE"
@@ -222,7 +222,7 @@
       "sectionTitle": "NOVI ASISTENT",
       "firstName": "Ime",
       "lastName": "Prezime",
-      "email": "Email",
+      "email": "E-mail",
       "password": "Lozinka",
       "department": "Departman (opciono)",
       "chair": "Katedra (opciono)",
@@ -240,7 +240,7 @@
       "toggleClose": "Zatvori",
       "columns": {
         "name": "IME I PREZIME",
-        "email": "EMAIL",
+        "email": "E-MAIL",
         "status": "STATUS",
         "actions": "AKCIJE"
       },
@@ -259,7 +259,7 @@
       "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
       "columns": {
         "name": "IME I PREZIME",
-        "email": "EMAIL",
+        "email": "E-MAIL",
         "major": "SMER / INDEKS",
         "status": "STATUS",
         "actions": "AKCIJE"
@@ -314,17 +314,17 @@
     "saveMessageTranslation": "Sačuvaj prevod poruke",
     "newUpdatePlaceholder": "Nova poruka ažuriranja (sr)…",
     "add": "Dodaj",
-    "markResolved": "Označi kao rešen",
+    "markResolved": "Označi kao rešeno",
     "deleteIncident": "Obriši incident",
     "delete": "Obriši",
     "deleteIncidentTitle": "Obriši incident",
-    "deleteIncidentDesc": "Da li si siguran da želiš da obrišeš {{title}} Sva ažuriranja će biti obrisana.",
+    "deleteIncidentDesc": "Da li ste sigurni da želite da obrišete {{title}}? Sva ažuriranja će biti obrisana.",
     "deleteUpdateTitle": "Obriši ažuriranje",
-    "deleteUpdateDesc": "Da li si siguran da želiš da obrišeš ovo ažuriranje?"
+    "deleteUpdateDesc": "Da li ste sigurni da želite da obrišete ovo ažuriranje?"
   },
   "news": {
     "pageTitle": "Upravljanje vestima",
-    "subtitle": "Kreiraj i objavi vesti za javnu /news stranicu.",
+    "subtitle": "Kreirajte i objavite vesti za javnu /news stranicu.",
     "sectionKicker": "Kontrola javnog newsroom-a",
     "banner": "Pregled svih javnih objava, planiranih održavanja i servisnih obaveštenja.",
     "openComposer": "Nova vest",

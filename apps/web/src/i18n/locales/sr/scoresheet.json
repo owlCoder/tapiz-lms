@@ -2,7 +2,7 @@
   "page": {
     "title": "Tabele poena",
     "subtitle": "Tabelarni vizuelni editor za evidenciju i analizu poena",
-    "info": "Tabelarni editor za unos i pracenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u celije i pratite istoriju izmena po verzijama.",
+    "info": "Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.",
     "empty": "Nema tabela za ovaj predmet",
     "createFirst": "Kreirajte prvu tabelu",
     "transferDone": "Prenos završen"
@@ -30,7 +30,7 @@
   "versionHistory": {
     "restoring": "Vraćanje verzije...",
     "restoreTitle": "Vraćanje verzije",
-    "restoreLabel": "Vraćanje"
+    "restoreLabel": "Vrati"
   },
   "pagination": {
     "prev": "Prethodna",
@@ -48,8 +48,8 @@
     "addCol": "Kolona"
   },
   "colMenu": {
-    "rename": "Promena naziva",
-    "edit": "Izmena kolone",
+    "rename": "Preimenuj",
+    "edit": "Izmeni kolonu",
     "hide": "Sakrij kolonu",
     "delete": "Obriši kolonu"
   },
@@ -127,7 +127,7 @@
     "compareWith": "Uporedi sa ovom verzijom",
     "vsCurrentTitle": "Uporedi sa trenutnom tabelom",
     "restoreTitle": "Vrati",
-    "deleteTitle": "Brisanje"
+    "deleteTitle": "Obriši"
   },
   "autoVersion": {
     "title": "Automatsko čuvanje verzija",

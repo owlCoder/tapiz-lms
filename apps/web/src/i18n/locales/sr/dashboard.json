@@ -1,6 +1,6 @@
 {
   "statusBar": {
-    "uptime": "UPTIME",
+    "uptime": "VREME RADA",
     "api": "API",
     "database": "BAZA",
     "infrastructure": "INFRASTRUKTURA",
@@ -30,12 +30,12 @@
       "attendanceRate": "STOPA PRISUSTVA",
       "present": "PRISUTAN",
       "absent": "IZOSTAO",
-      "streak": "STREAK",
+      "streak": "NIZ",
       "sessions": "termina",
       "consecutive": "uzastopnih",
       "requirementMet": "Uslov ispunjen",
       "remainingAbsences": "Još {{count}} dozvoljenih",
-      "thresholdExceeded": "Prekoracen prag!"
+      "thresholdExceeded": "Prekoračen prag!"
     },
     "sections": {
       "enrollment": "00 · UPIS NA PREDMETE",
@@ -139,7 +139,7 @@
       "students": "Studenata",
       "managers": "Menadžera",
       "registered": "registrovanih",
-      "facultyManagers": "faculty manageri",
+      "facultyManagers": "menadžeri fakulteta",
       "active": "aktivnih"
     },
     "modules": {
@@ -167,13 +167,13 @@
     "issues": "Prisutni problemi",
     "db": "Baza podataka",
     "connected": "Povezano",
-    "uptime": "Uptime",
+    "uptime": "Vreme rada",
     "heapMemory": "Heap memorija",
     "cpuSystem": "CPU / Sistem",
     "free": "slobodno",
     "apiVersion": "API verzija",
     "latency": "ms latencija",
-    "infrastructure": "Tapiz Infrastructure",
+    "infrastructure": "Tapiz infrastruktura",
     "operational": "Operativno",
     "pool": "Pool"
   },
@@ -181,7 +181,7 @@
     "servicesLabel": "Servisi",
     "updated": "Ažurirano:",
     "appName": "Tapiz LMS",
-    "appDesc": "Evidencija prisustva i bodova\nza obrazovne institucije.",
+    "appDesc": "Evidencija prisustva i bodova za obrazovne institucije.",
     "version": "Verzija",
     "environment": "Okruženje",
     "author": "Autor",
@@ -201,7 +201,7 @@
     "remaining": "Preostalo",
     "duration": "Trajanje",
     "stop": "Zaustavi održavanje",
-    "start": "Pokrenite održavanje",
+    "start": "Pokreni održavanje",
     "confirm": "Potvrdi održavanje",
     "confirmQuestion": "Pokrenuti održavanje u trajanju od {{duration}} min? Svi studenti biće odjavljeni.",
     "confirmBtn": "Potvrdi",
@@ -209,7 +209,7 @@
   },
   "attendanceChart": {
     "title": "Prisustvo po terminima",
-    "subtitle": "Sedmicni grafik prisustva",
+    "subtitle": "Sedmični grafik prisustva",
     "allSubjects": "Svi predmeti",
     "allTypes": "SVE",
     "noData": "Nema podataka za ovaj period.",
@@ -226,8 +226,8 @@
     "nextTitle": "Sledeća strana"
   },
   "profileCard": {
-    "account": "Korisnicki nalog",
-    "copyEmail": "Kopiranje email adrese",
+    "account": "Korisnički nalog",
+    "copyEmail": "Kopiranje e-mail adrese",
     "copied": "Kopirano!",
     "lastLogin": "Poslednji pristup:",
     "created": "Nalog kreiran:"
@@ -246,15 +246,15 @@
   },
   "twoFactor": {
     "label": "Dvofaktorska autentifikacija",
-    "totpActive": "Autentifikator aplikacija je aktivna. Kliknite za iskljucivanje.",
-    "emailActive": "Kodovi se šalju na registrovani email. Kliknite za iskljucivanje ili podesite autentifikator aplikaciju.",
-    "disabled": "Ukljucite 2FA za dodatnu zaštitu naloga. Dostupne opcije su email ili autentifikator aplikacija.",
-    "setupAuthenticator": "Podesite autentifikator",
-    "settings": "Podešavanje",
+    "totpActive": "Autentifikator aplikacija je aktivna. Kliknite za isključivanje.",
+    "emailActive": "Kodovi se šalju na registrovani e-mail. Kliknite za isključivanje ili podesite autentifikator aplikaciju.",
+    "disabled": "Uključite 2FA za dodatnu zaštitu naloga. Dostupne opcije: e-mail ili autentifikator aplikacija.",
+    "setupAuthenticator": "Podešavanje autentifikatora",
+    "settings": "Podešavanja",
     "errToggle": "Greška pri promeni podešavanja",
     "errSetup": "Greška pri pokretanju podešavanja autentifikatora",
-    "errCode": "Pogrešan kod! Proverite da li je vreme na uredaju ispravno",
-    "errDisable": "Greška pri iskljucivanju 2FA"
+    "errCode": "Pogrešan kod! Proverite da li je vreme na uređaju ispravno",
+    "errDisable": "Greška pri isključivanju 2FA"
   },
   "plan": {
     "statusTitle": "Status licence",
@@ -263,6 +263,7 @@
     "featuresLabel": "Uključene funkcije",
     "upgradeBtn": "Nadogradite plan",
     "expiry": "Istek: po završetku beta faze",
+    "expiryDate": "Ističe",
     "starter": {
       "price": "Besplatno",
       "period": "",
@@ -304,11 +305,10 @@
         "SLA garancija dostupnosti",
         "Dedicirani account manager"
       ]
-    },
-    "expiryDate": "Istice"
+    }
   },
   "fm": {
-    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "label": "MENADŽER FAKULTETA · TAPIZ LMS",
     "sections": {
       "licenseStatus": "STATUS LICENCE",
       "facultyOverview": "PREGLED FAKULTETA",

@@ -16,7 +16,7 @@
   },
   "confirm": {
     "deleteTitle": "Brisanje prisustva",
-    "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} bice trajno obrisano."
+    "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} biće trajno obrisano."
   },
   "exportPdf": "Izvoz prisustva u PDF",
   "modal": {
@@ -45,7 +45,7 @@
     "allSessions": "Svi termini",
     "sessionNumber": "Termin #{{number}}",
     "searchPlaceholder": "Pretražite studente...",
-    "clearFilters": "Poništavanje filtera"
+    "clearFilters": "Poništi filtere"
   },
   "attendanceTable": {
     "colStudent": "Student",
@@ -100,15 +100,15 @@
   },
   "qrCard": {
     "title": "Rotirajući QR",
-    "revokeBtn": "Poništavanje QR koda",
-    "rotateBtn": "Rotiranje QR koda",
-    "rotateTitle": "Ručno osvježi QR kod",
-    "sessionExpired": "SESIJA JE ISTEKLA",
+    "revokeBtn": "Poništi QR kod",
+    "rotateBtn": "Osveži QR kod",
+    "rotateTitle": "Ručno osveži QR kod",
+    "sessionExpired": "TERMIN JE ISTEKAO",
     "sessionNumber": "Termin #{{number}}",
-    "sessionFallback": "Sesija",
+    "sessionFallback": "Termin",
     "refreshesIn": "osvežava se za",
     "tokenTagline": "Jedinstven · Vremenski ograničen · Vezan za termin i studenta",
-    "rotateError": "Greška pri rotaciji QR koda – pokušajte ručno.",
+    "rotateError": "Greška pri osvežavanju QR koda – pokušajte ručno.",
     "revokeError": "Greška pri poništavanju QR koda."
   },
   "shared": {
@@ -126,7 +126,7 @@
       "subtitle": "{{filtered}} / {{total}} termina",
       "subtitleAll": "{{total}} termina",
       "info": "Lista svih termina za izabrani predmet sa pregledom prisutnih studenata, ručnim unosom, brisanjem i PDF izvozom.",
-      "searchPlaceholder": "Pretražite termin...",
+      "searchPlaceholder": "Pretražite termine...",
       "emptySearch": "Nema termina za \"{{search}}\".",
       "emptyType": "Nema termina tipa \"{{type}}\".",
       "empty": "Nema kreiranih termina za ovaj predmet.",
@@ -148,19 +148,19 @@
   "qr": {
     "page": {
       "title": "Kreiranje QR koda",
-      "subtitle": "QR kod važi {{minutes}} minuta · Token se periodicno menja",
-      "info": "Generišite QR kod za odredeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
+      "subtitle": "QR kod važi {{minutes}} minuta · Token se periodično menja",
+      "info": "Generišite QR kod za određeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
       "subjectLabel": "Predmet",
       "typeLabel": "Tip termina",
       "numberLabel": "Broj termina",
       "numberPlaceholder": "npr. 1, 2, 3...",
       "creating": "Kreiranje...",
-      "createBtn": "Kreiranje QR koda",
+      "createBtn": "Kreiraj QR kod",
       "errInvalidNumber": "Unesite validan broj termina",
       "errGenerate": "Greška pri kreiranju QR koda",
       "activeQRs": "Aktivni QR kodovi ({{count}})",
       "noActiveQRs": "Nema aktivnih QR kodova",
-      "noActiveQRsHint": "Potrebno je kreirati novi kod"
+      "noActiveQRsHint": "Kreirajte novi kod"
     }
   }
 }
