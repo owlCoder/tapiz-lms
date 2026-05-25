@@ -1,26 +1,35 @@
-import bcrypt from "bcryptjs";
-import { LoginResult } from "../../../Domain/dto/auth/LoginResult";
+﻿import bcrypt from "bcryptjs";
+import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
-import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import { ILoginService } from "../../../Domain/services/auth/ILoginService";
-import { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
-import { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
+import { type Result, Err } from "../../../shared/result";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
+import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
 import type { PlanService } from "../plan/PlanService";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
-
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Student } from "../../../Domain/models/Student";
+import type { FacultyManager } from "../../../Domain/models/FacultyManager";
+import type { SuperAdmin } from "../../../Domain/models/SuperAdmin";
 import type { PlanType } from "../../../Domain/types";
+import { AssistantLoginStrategy } from "./login/strategies/AssistantLoginStrategy";
+import { FacultyManagerLoginStrategy } from "./login/strategies/FacultyManagerLoginStrategy";
+import { StudentLoginStrategy } from "./login/strategies/StudentLoginStrategy";
+import { SuperAdminLoginStrategy } from "./login/strategies/SuperAdminLoginStrategy";
+import type { LoginCandidates, LoginRole, LoginRoleStrategy } from "./login/strategies/types";
 
-// Isti bcrypt delay kada korisnik ne postoji — sprečava timing napad koji otkriva validne emailove
+// Same bcrypt delay for non-existing users to mitigate email timing leaks.
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 
 export class LoginService implements ILoginService {
+  private readonly strategies: LoginRoleStrategy[];
+  private readonly strategyByRole: Record<LoginRole, LoginRoleStrategy>;
+
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
@@ -31,7 +40,45 @@ export class LoginService implements ILoginService {
     private readonly facultyRepo: IFacultyRepository,
     private readonly superAdminRepo: ISuperAdminRepository,
     private readonly facultyManagerRepo: IFacultyManagerRepository,
-  ) {}
+  ) {
+    const superAdminStrategy = new SuperAdminLoginStrategy(
+      this.superAdminRepo,
+      this.twoFactorService,
+      this.tokenService,
+      this.comparePasswordOrDummy.bind(this),
+      this.buildSuperAdminToken.bind(this),
+    );
+
+    const facultyManagerStrategy = new FacultyManagerLoginStrategy(
+      this.facultyManagerRepo,
+      this.twoFactorService,
+      this.tokenService,
+      this.comparePasswordOrDummy.bind(this),
+      this.buildFacultyManagerToken.bind(this),
+    );
+
+    const assistantStrategy = new AssistantLoginStrategy(
+      this.assistantRepo,
+      this.twoFactorService,
+      this.comparePasswordOrDummy.bind(this),
+      this.buildAssistantToken.bind(this),
+    );
+
+    const studentStrategy = new StudentLoginStrategy(
+      this.studentRepo,
+      this.twoFactorService,
+      this.comparePasswordOrDummy.bind(this),
+      this.buildStudentToken.bind(this),
+    );
+
+    this.strategies = [superAdminStrategy, facultyManagerStrategy, assistantStrategy, studentStrategy];
+    this.strategyByRole = {
+      super_admin: superAdminStrategy,
+      faculty_manager: facultyManagerStrategy,
+      assistant: assistantStrategy,
+      student: studentStrategy,
+    };
+  }
 
   private async comparePasswordOrDummy(password: string, hash?: string | null): Promise<boolean> {
     if (!hash) {
@@ -49,18 +96,22 @@ export class LoginService implements ILoginService {
     ]);
 
     return this.tokenService.generateToken(
-      assistant.id, assistant.email, "assistant", assistant.firstName, assistant.lastName,
+      assistant.id,
+      assistant.email,
+      "assistant",
+      assistant.firstName,
+      assistant.lastName,
       effectivePlan,
       {
-        universityId:        assistant.universityId,
+        universityId: assistant.universityId,
         universityShortName: univRes?.ok ? (univRes.value?.shortName ?? null) : null,
-        universityName:      univRes?.ok ? (univRes.value?.name      ?? null) : null,
-        facultyId:           assistant.facultyId,
-        facultyShortName:    facRes?.ok  ? (facRes.value?.shortName  ?? null) : null,
-        facultyName:         facRes?.ok  ? (facRes.value?.name       ?? null) : null,
-        departmentId:        assistant.departmentId,
-        chairId:             assistant.chairId,
-        facultyLogoUrl:      facRes?.ok  ? (facRes.value?.logoUrl    ?? null) : null,
+        universityName: univRes?.ok ? (univRes.value?.name ?? null) : null,
+        facultyId: assistant.facultyId,
+        facultyShortName: facRes?.ok ? (facRes.value?.shortName ?? null) : null,
+        facultyName: facRes?.ok ? (facRes.value?.name ?? null) : null,
+        departmentId: assistant.departmentId,
+        chairId: assistant.chairId,
+        facultyLogoUrl: facRes?.ok ? (facRes.value?.logoUrl ?? null) : null,
       },
     );
   }
@@ -72,41 +123,64 @@ export class LoginService implements ILoginService {
     ]);
 
     return this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
-      universityId:        student.universityId ?? null,
+      universityId: student.universityId ?? null,
       universityShortName: univRes?.ok ? (univRes.value?.shortName ?? null) : null,
-      universityName:      univRes?.ok ? (univRes.value?.name      ?? null) : null,
-      facultyId:           student.facultyId ?? null,
-      facultyShortName:    facRes?.ok  ? (facRes.value?.shortName  ?? null) : null,
-      facultyName:         facRes?.ok  ? (facRes.value?.name       ?? null) : null,
-      facultyLogoUrl:      null,
-      departmentId:        null,
-      chairId:             null,
+      universityName: univRes?.ok ? (univRes.value?.name ?? null) : null,
+      facultyId: student.facultyId ?? null,
+      facultyShortName: facRes?.ok ? (facRes.value?.shortName ?? null) : null,
+      facultyName: facRes?.ok ? (facRes.value?.name ?? null) : null,
+      facultyLogoUrl: null,
+      departmentId: null,
+      chairId: null,
     });
   }
 
-  private async buildFacultyManagerToken(fmId: number, fmEmail: string, fmFirstName: string, fmLastName: string, facultyId: number): Promise<string> {
-    const facRes = await this.facultyRepo.findById(facultyId);
+  private buildSuperAdminToken(admin: SuperAdmin): string {
+    return this.tokenService.generateToken(
+      admin.id,
+      admin.email,
+      "super_admin",
+      admin.firstName,
+      admin.lastName,
+      "institution",
+      {
+        universityId: null,
+        universityShortName: null,
+        universityName: null,
+        facultyId: null,
+        facultyShortName: null,
+        facultyName: null,
+        departmentId: null,
+        chairId: null,
+        facultyLogoUrl: null,
+      },
+    );
+  }
+
+  private async buildFacultyManagerToken(manager: FacultyManager): Promise<string> {
+    const facRes = await this.facultyRepo.findById(manager.facultyId);
     const faculty = facRes?.ok ? facRes.value : null;
     const univId = faculty?.universityId ?? null;
-    const univRes = univId
-      ? await this.universityRepo.findById(univId)
-      : null;
+    const univRes = univId ? await this.universityRepo.findById(univId) : null;
     const university = univRes?.ok ? univRes.value : null;
 
-    const fmPlan: PlanType = await this.planService.resolveEffectivePlanByInstitution({ facultyId, universityId: univId });
+    const fmPlan: PlanType = await this.planService.resolveEffectivePlanByInstitution({
+      facultyId: manager.facultyId,
+      universityId: univId,
+    });
 
     return this.tokenService.generateToken(
-      fmId,
-      fmEmail,
+      manager.id,
+      manager.email,
       "faculty_manager",
-      fmFirstName,
-      fmLastName,
+      manager.firstName,
+      manager.lastName,
       fmPlan,
       {
         universityId: univId,
         universityShortName: university?.shortName ?? null,
         universityName: university?.name ?? null,
-        facultyId,
+        facultyId: manager.facultyId,
         facultyShortName: faculty?.shortName ?? null,
         facultyName: faculty?.name ?? null,
         departmentId: null,
@@ -114,10 +188,6 @@ export class LoginService implements ILoginService {
         facultyLogoUrl: faculty?.logoUrl ?? null,
       },
     );
-  }
-
-  private buildAdminTempToken(id: number, role: "super_admin" | "faculty_manager"): string {
-    return this.tokenService.generateTempToken(id, role);
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
@@ -133,69 +203,19 @@ export class LoginService implements ILoginService {
     if (!assistantResult.ok) return assistantResult;
     if (!studentResult.ok) return studentResult;
 
-    const superAdmin = superAdminResult.value;
-    const facultyManager = facultyManagerResult.value;
-    const assistant = assistantResult.value;
-    const student = studentResult.value;
+    const candidates: LoginCandidates = {
+      superAdmin: superAdminResult.value,
+      facultyManager: facultyManagerResult.value,
+      assistant: assistantResult.value,
+      student: studentResult.value,
+    };
 
-    const saMatch = await this.comparePasswordOrDummy(password, superAdmin?.passwordHash);
-    if (superAdmin && saMatch) {
-      if (!superAdmin.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      if (!superAdmin.totpSecret) {
-        const tempToken = this.buildAdminTempToken(superAdmin.id, "super_admin");
-        return Ok({ requiresTotpSetup: true, tempToken, role: "super_admin", email, firstName: superAdmin.firstName, lastName: superAdmin.lastName });
-      }
-      await this.superAdminRepo.updateLastLogin(superAdmin.id, new Date());
-      await this.twoFactorService.storeIdentity(email, { id: superAdmin.id, role: "super_admin" });
-      return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
+    for (const strategy of this.strategies) {
+      const result = await strategy.tryLogin({ email, password, candidates });
+      if (result) return result;
     }
 
-    const fmMatch = await this.comparePasswordOrDummy(password, facultyManager?.passwordHash);
-    if (facultyManager && fmMatch) {
-      if (!facultyManager.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      if (!facultyManager.totpSecret) {
-        const tempToken = this.buildAdminTempToken(facultyManager.id, "faculty_manager");
-        return Ok({ requiresTotpSetup: true, tempToken, role: "faculty_manager", email, firstName: facultyManager.firstName, lastName: facultyManager.lastName });
-      }
-      await this.facultyManagerRepo.updateLastLogin(facultyManager.id, new Date());
-      await this.twoFactorService.storeIdentity(email, { id: facultyManager.id, role: "faculty_manager" });
-      return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email });
-    }
-
-    const assistantMatch = await this.comparePasswordOrDummy(password, assistant?.passwordHash);
-    if (assistant && assistantMatch) {
-      if (!assistant.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      if (assistant.twoFactorEnabled) {
-        const method = (assistant.twoFactorMethod as "email" | "totp") ?? "email";
-        if (method === "email") {
-          await this.twoFactorService.sendCode(email, { id: assistant.id, role: "assistant" });
-        } else {
-          await this.twoFactorService.storeIdentity(email, { id: assistant.id, role: "assistant" });
-        }
-        return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
-      }
-      await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-      const token = await this.buildAssistantToken(assistant);
-      return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
-    }
-
-    const studentMatch = await this.comparePasswordOrDummy(password, student?.passwordHash);
-    if (student && studentMatch) {
-      if (!student.isActive) return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      if (student.twoFactorEnabled) {
-        const method = (student.twoFactorMethod as "email" | "totp") ?? "email";
-        if (method === "email") {
-          await this.twoFactorService.sendCode(email, { id: student.id, role: "student" });
-        } else {
-          await this.twoFactorService.storeIdentity(email, { id: student.id, role: "student" });
-        }
-        return Ok({ twoFactorRequired: true, twoFactorMethod: method, email });
-      }
-      const token = await this.buildStudentToken(student);
-      return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
-    }
-
-    return Err("Pogrešan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return Err("PogreÅ¡an email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
@@ -203,79 +223,23 @@ export class LoginService implements ILoginService {
     if (!verifyResult.ok) return verifyResult;
 
     const identity = verifyResult.value;
+    if (!identity) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    if (identity?.role === "assistant") {
-      const result = await this.assistantRepo.findById(identity.id);
-      if (!result.ok) return result;
-      const assistant = result.value;
-      if (!assistant || !assistant.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-      const token = await this.buildAssistantToken(assistant);
-      return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
-    }
+    const strategy = this.strategyByRole[identity.role as LoginRole];
+    if (!strategy) return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    if (identity?.role === "student") {
-      const result = await this.studentRepo.findByIdFull(identity.id);
-      if (!result.ok) return result;
-      const student = result.value;
-      if (!student || !student.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = await this.buildStudentToken(student);
-      return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
-    }
+    const result = await strategy.verifyIdentity(identity);
+    if (result) return result;
 
-    if (identity?.role === "super_admin") {
-      const result = await this.superAdminRepo.findById(identity.id);
-      if (!result.ok) return result;
-      const sa = result.value;
-      if (!sa || !sa.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const saToken = this.tokenService.generateToken(
-        sa.id,
-        sa.email,
-        "super_admin",
-        sa.firstName,
-        sa.lastName,
-        "institution",
-        {
-          universityId: null,
-          universityShortName: null,
-          universityName: null,
-          facultyId: null,
-          facultyShortName: null,
-          facultyName: null,
-          departmentId: null,
-          chairId: null,
-          facultyLogoUrl: null,
-        },
-      );
-      return Ok({ token: saToken, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName });
-    }
-
-    if (identity?.role === "faculty_manager") {
-      const result = await this.facultyManagerRepo.findById(identity.id);
-      if (!result.ok) return result;
-      const fm = result.value;
-      if (!fm || !fm.isActive) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = await this.buildFacultyManagerToken(fm.id, fm.email, fm.firstName, fm.lastName, fm.facultyId);
-      return Ok({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName });
-    }
-
-    return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return Err("Korisnik nije pronaÄ‘en", StatusByCode[ErrorCode.UNAUTHORIZED]);
   }
 
   async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
-    if (role === "assistant") {
-      const result = await this.assistantRepo.findById(userId);
-      if (!result.ok) return result;
-      const assistant = result.value;
-      if (!assistant || !assistant.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      const token = await this.buildAssistantToken(assistant);
-      return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
+    const strategy = this.strategyByRole[role];
+    if (!strategy.refreshToken) {
+      return Err("NepodrÅ¾ano osveÅ¾avanje tokena", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
-    const result = await this.studentRepo.findByIdFull(userId);
-    if (!result.ok) return result;
-    const student = result.value;
-    if (!student || !student.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    const token = await this.buildStudentToken(student);
-    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
+    return strategy.refreshToken(userId);
   }
 }
+

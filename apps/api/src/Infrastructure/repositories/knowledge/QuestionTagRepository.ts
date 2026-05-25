@@ -1,12 +1,10 @@
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionTags, questionTagAssignments, questions } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { QuestionTag } from "../../../Domain/models/QuestionTag";
-import type { QuestionDrawDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
-
 function toTag(row: typeof questionTags.$inferSelect): QuestionTag {
   return Object.assign(Object.create(null), { id: row.id, bank_id: row.bank_id, name: row.name, color: row.color });
 }

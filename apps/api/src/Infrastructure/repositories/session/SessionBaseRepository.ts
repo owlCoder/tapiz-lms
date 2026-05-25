@@ -1,4 +1,4 @@
-import { eq, and, asc, gt, sql } from "drizzle-orm";
+﻿import { eq, and, asc, gt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { sessions, subjects } from "../../db/schema";
 import { Session } from "../../../Domain/models/Session";
@@ -31,7 +31,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
       return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined)));
     } catch {
-      return Err("Greška pri učitavanju aktivnih termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri uÄitavanju aktivnih termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -45,7 +45,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
       return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined)));
     } catch {
-      return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri uÄitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -59,7 +59,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       if (!rows[0]) return Ok(null);
       return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined));
     } catch {
-      return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri uÄitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -74,7 +74,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       if (!rows[0]) return Ok(null);
       return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined));
     } catch {
-      return Err("Greška pri pretrazi termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri pretrazi termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -84,26 +84,29 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .where(and(eq(sessions.sessionNumber, sessionNumber), eq(sessions.subject_id, subjectId), eq(sessions.sessionType, sessionType)));
       return Ok(undefined);
     } catch {
-      return Err("Greška pri deaktivaciji termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri deaktivaciji termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
   async save(data: Partial<Session>): Promise<Result<Session>> {
+    const subjectId = data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id;
+    if (!subjectId) return Err("Predmet je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const insert: typeof sessions.$inferInsert = {
         sessionNumber: data.sessionNumber!,
         qrToken: data.qrToken!,
         qrExpiresAt: data.qrExpiresAt!,
         isActive: data.isActive ?? true,
-        sessionType: data.sessionType ?? "Računarske vežbe",
-        subject_id: data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id,
+        sessionType: data.sessionType ?? "RaÄunarske veÅ¾be",
+        subject_id: subjectId,
       };
       const [row] = await this.db.insert(sessions).values(insert).returning();
       const result = rowToSession(row);
       if (data.subject) result.subject = data.subject;
       return Ok(result);
     } catch {
-      return Err("Greška pri čuvanju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri Äuvanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -116,7 +119,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       }).where(eq(sessions.id, session.id));
       return Ok(session);
     } catch {
-      return Err("Greška pri ažuriranju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri aÅ¾uriranju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -125,7 +128,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(sessions).where(eq(sessions.subject_id, subjectId));
       return Ok(total);
     } catch {
-      return Err("Greška pri brojanju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri brojanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -134,7 +137,9 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       await this.db.delete(sessions).where(eq(sessions.id, id));
       return Ok(undefined);
     } catch {
-      return Err("Greška pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("GreÅ¡ka pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }
+
+

@@ -7,6 +7,19 @@ import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
 
+function normalizeAnswers(input: unknown): Record<string, string | string[]> {
+  if (!input || typeof input !== "object") return {};
+  const out: Record<string, string | string[]> = {};
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (Array.isArray(value)) {
+      out[key] = value.map(v => String(v));
+      continue;
+    }
+    out[key] = String(value ?? "");
+  }
+  return out;
+}
+
 export class FormResponseRepository implements IFormResponseRepository {
   constructor(private readonly db: Db) {}
 
@@ -27,7 +40,7 @@ export class FormResponseRepository implements IFormResponseRepository {
           options: (q.options as unknown[]) ?? [], position: q.position,
         })),
         responses: responses.map(r => ({
-          id: r.id, answers: r.answers as Record<string, unknown>, submittedAt: r.submittedAt,
+          id: r.id, answers: normalizeAnswers(r.answers), submittedAt: r.submittedAt,
         })),
       });
     } catch {

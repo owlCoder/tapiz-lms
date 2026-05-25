@@ -7,6 +7,16 @@ import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
 
+function toStringSafe(value: unknown): string {
+  return value == null ? "" : String(value);
+}
+
+function toNumberSafe(value: unknown): number {
+  if (typeof value === "number") return value;
+  const parsed = Number.parseInt(String(value ?? "0"), 10);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
 export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepository {
   constructor(private readonly db: Db) {}
 
@@ -41,12 +51,27 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         ),
       ]);
       const t = totals.rows[0] as { students: number; sessions: number; attendances: number } | undefined;
+      const perSessionRows = (perSession.rows as Array<Record<string, unknown>>).map(r => ({
+        sessionId: toStringSafe(r.sessionId),
+        sessionNumber: toStringSafe(r.sessionNumber),
+        sessionType: toStringSafe(r.sessionType),
+        count: toStringSafe(r.count),
+      }));
+      const perStudentRows = (perStudent.rows as Array<Record<string, unknown>>).map(r => ({
+        firstName: toStringSafe(r.firstName),
+        lastName: toStringSafe(r.lastName),
+        indexNumber: toStringSafe(r.indexNumber),
+        smer: toStringSafe(r.smer),
+        enrollmentYear: toStringSafe(r.enrollmentYear),
+        count: toStringSafe(r.count),
+      }));
+
       return Ok({
         totalStudents:    t?.students    ?? 0,
         totalSessions:    t?.sessions    ?? 0,
         totalAttendances: t?.attendances ?? 0,
-        perSession: perSession.rows as unknown as AttendanceStats["perSession"],
-        perStudent: perStudent.rows as unknown as AttendanceStats["perStudent"],
+        perSession: perSessionRows,
+        perStudent: perStudentRows,
       });
     } catch {
       return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);
@@ -108,7 +133,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       );
 
       const data: StudentStatsRow[] = (rows.rows as Array<Record<string, unknown>>).map((r) => {
-        const count = parseInt(r.att_count ?? "0");
+        const count = toNumberSafe(r.att_count);
         const absences = totalSessions - count;
         const ratio = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
         let status: StudentStatsRow["status"];
@@ -117,11 +142,11 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         else status = "Nedovoljno";
 
         return {
-          firstName: r.firstName,
-          lastName: r.lastName,
-          indexNumber: String(r.indexNumber),
-          smer: r.smer,
-          enrollmentYear: r.enrollmentYear,
+          firstName: toStringSafe(r.firstName),
+          lastName: toStringSafe(r.lastName),
+          indexNumber: toStringSafe(r.indexNumber),
+          smer: toStringSafe(r.smer),
+          enrollmentYear: toStringSafe(r.enrollmentYear),
           count,
           absences,
           ratio,
@@ -173,17 +198,17 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       const sessionNumbers = sessionList.map(s => s.sessionNumber);
 
       const rows = (matrixResult.rows as Array<Record<string, unknown>>).map(r => ({
-        studentId:      parseInt(r.studentId),
-        firstName:      r.firstName,
-        lastName:       r.lastName,
-        indexNumber:    r.indexNumber,
-        smer:           r.smer,
-        enrollmentYear: r.enrollmentYear,
+        studentId:      toNumberSafe(r.studentId),
+        firstName:      toStringSafe(r.firstName),
+        lastName:       toStringSafe(r.lastName),
+        indexNumber:    toStringSafe(r.indexNumber),
+        smer:           toStringSafe(r.smer),
+        enrollmentYear: toStringSafe(r.enrollmentYear),
         // DB returns string keys; convert to numeric
         sessions: Object.fromEntries(
-          Object.entries(r.sessions as Record<string, boolean>).map(([k, v]) => [parseInt(k), v]),
+          Object.entries((r.sessions as Record<string, boolean> | null) ?? {}).map(([k, v]) => [toNumberSafe(k), Boolean(v)]),
         ) as Record<number, boolean>,
-        totalCount: r.totalCount ?? 0,
+        totalCount: toNumberSafe(r.totalCount),
       }));
 
       return Ok({ sessionNumbers, rows, totalSessions: sessionList.length, enrolledCount: rows.length });

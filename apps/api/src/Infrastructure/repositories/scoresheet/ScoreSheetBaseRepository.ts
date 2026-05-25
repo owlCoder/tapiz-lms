@@ -5,6 +5,7 @@ import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { ScoreCell } from "../../../Domain/models/ScoreCell";
+import { Subject } from "../../../Domain/models/Subject";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -82,13 +83,18 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   }
 
   async createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>> {
+    const subjectId = data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id;
+    const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
+    if (!subjectId || !assistantId)
+      return Err("Predmet i asistent su obavezni", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreSheets).values({
         name: data.name!,
         academicYear: data.academicYear ?? "",
         isActive: data.isActive ?? true,
-        subject_id: data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id,
-        assistant_id: data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id,
+        subject_id: subjectId,
+        assistant_id: assistantId,
       }).returning();
       return Ok(Object.assign(new ScoreSheet(), row));
     } catch {

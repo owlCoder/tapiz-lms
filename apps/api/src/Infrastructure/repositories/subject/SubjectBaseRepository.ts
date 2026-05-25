@@ -95,6 +95,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   }
 
   async save(data: Partial<Subject>): Promise<Result<Subject>> {
+    const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
+    if (!assistantId) return Err("Asistent je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const insert: typeof subjects.$inferInsert = {
         name: data.name!, code: data.code!,
@@ -104,7 +107,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
-        assistant_id: data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id,
+        assistant_id: assistantId,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
       const result = rowToSubject(row);

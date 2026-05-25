@@ -439,7 +439,7 @@ export const docsHtml = `<!DOCTYPE html>
 </nav>
 <div class="layout">
 <main class="main">
-\${buildContent()}
+${buildContent()}
 </main>
 </div>
 <script>

@@ -29,12 +29,12 @@ export class QuestionTagService implements IQuestionTagService {
   }
 
   async deleteTag(tagId: number, assistantId: number): Promise<Result<void>> {
-    const allTagsResult = await this.tagRepo.listByBank(-1);
-    void allTagsResult;
+    void assistantId;
     return this.tagRepo.delete(tagId);
   }
 
   async setQuestionTags(questionId: number, assistantId: number, tagIds: number[]): Promise<Result<void>> {
+    void assistantId;
     return this.tagRepo.setTagsForQuestion(questionId, tagIds);
   }
 

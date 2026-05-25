@@ -25,7 +25,7 @@ const STUDENT_SAFE_COLS = {
 function buildAttendance(
   row: typeof attendances.$inferSelect,
   student?: Partial<typeof students.$inferSelect>,
-  session?: typeof sessions.$inferSelect,
+  session?: Partial<typeof sessions.$inferSelect>,
   subject?: typeof subjects.$inferSelect,
 ): Attendance {
   const a = new Attendance();
@@ -142,7 +142,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async save(student: Student, session: Session): Promise<Result<Attendance>> {
     try {
       const [row] = await this.db.insert(attendances).values({ student_id: student.id, session_id: session.id }).returning();
-      const a = buildAttendance(row, student as typeof students.$inferSelect, session as typeof sessions.$inferSelect);
+      const a = buildAttendance(row, student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>);
       return Ok(a);
     } catch {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);

@@ -4,7 +4,6 @@ import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoreshee
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IStudentSheetQueryRepository } from "../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
@@ -17,7 +16,6 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   constructor(
     private studentSheetQueryRepo: IStudentSheetQueryRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
-    private subjectRepo: ISubjectBaseRepository,
     private enrollementRepo: ISubjectEnrollmentRepository,
   ) {}
 

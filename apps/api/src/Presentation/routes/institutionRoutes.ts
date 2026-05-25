@@ -103,7 +103,6 @@ export function createInstitutionRouter(institutionService: IInstitutionService)
       licenseUpdatedAt: null,
       isActive: true,
       logoUrl: null,
-      logoFileId: null,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);

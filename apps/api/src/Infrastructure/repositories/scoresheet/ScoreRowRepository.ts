@@ -12,6 +12,9 @@ export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}
 
   async addRow(data: Partial<ScoreRow>): Promise<Result<ScoreRow>> {
+    const sheetId = data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id;
+    if (!sheetId) return Err("ID tabele je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreRows).values({
         position: data.position ?? 0,
@@ -19,7 +22,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
         studentName: data.studentName ?? null,
         indexNumber: data.indexNumber ?? null,
         transferredFromYear: data.transferredFromYear ?? null,
-        sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id,
+        sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreRow(), row));
     } catch {

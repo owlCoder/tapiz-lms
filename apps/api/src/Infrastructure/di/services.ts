@@ -142,7 +142,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const columnSvc       = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper);
   const rowSvc          = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper);
   const cellSvc         = new CellService(r.cellRepo, r.rowRepo, accessHelper, r.sheetBaseRepo);
-  const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectBaseRepo, r.subjectEnrollmentRepo);
+  const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectEnrollmentRepo);
   const enrollmentSvc   = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc     = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);
   const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc);
@@ -170,7 +170,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const reportService       = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo);
   const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo);
   const maintenanceService  = new MaintenanceService();
-  const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo, storageService);
+  const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);
   const adminService        = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
   const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo);
 

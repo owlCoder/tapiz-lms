@@ -3,6 +3,16 @@ import type { Db } from "../../db/index";
 import type { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
 import type { SessionRow, EnrolledRow } from "../../../Domain/dto/reports/ReportInternalDto";
 
+function asString(v: unknown): string {
+  return v == null ? "" : String(v);
+}
+
+function asNumber(v: unknown): number {
+  if (typeof v === "number") return v;
+  const n = Number.parseInt(String(v ?? "0"), 10);
+  return Number.isFinite(n) ? n : 0;
+}
+
 export class AttendanceQueryService implements IReportQueryRepository {
   constructor(private readonly db: Db) {}
 
@@ -19,7 +29,13 @@ export class AttendanceQueryService implements IReportQueryRepository {
           GROUP BY se.id, se."sessionNumber", se."sessionType", se."createdAt"
           ORDER BY se."sessionNumber" ASC`,
     );
-    return result.rows as unknown as SessionRow[];
+    return (result.rows as Array<Record<string, unknown>>).map((r) => ({
+      sessionId: asString(r.sessionId),
+      sessionNumber: asNumber(r.sessionNumber),
+      sessionType: asString(r.sessionType),
+      sessionCreatedAt: new Date(asString(r.sessionCreatedAt)),
+      attendanceCount: asString(r.attendanceCount),
+    }));
   }
 
   async getEnrolledRows(subjectId: number): Promise<EnrolledRow[]> {
@@ -41,7 +57,15 @@ export class AttendanceQueryService implements IReportQueryRepository {
                    st."indexNumber", st."smer", st."enrollmentYear"
           ORDER BY COUNT(a.id) ASC`,
     );
-    return result.rows as unknown as EnrolledRow[];
+    return (result.rows as Array<Record<string, unknown>>).map((r) => ({
+      studentId: asString(r.studentId),
+      firstName: asString(r.firstName),
+      lastName: asString(r.lastName),
+      indexNumber: asString(r.indexNumber),
+      smer: asString(r.smer),
+      enrollmentYear: asString(r.enrollmentYear),
+      attended: asString(r.attended),
+    }));
   }
 
   async getSessionRowsBatch(subjectIds: number[]): Promise<Map<number, SessionRow[]>> {
@@ -62,10 +86,16 @@ export class AttendanceQueryService implements IReportQueryRepository {
     );
     const map = new Map<number, SessionRow[]>();
     for (const r of result.rows as Array<Record<string, unknown>>) {
-      const sid: number = r.subjectId;
+      const sid = asNumber(r.subjectId);
       let arr = map.get(sid);
       if (!arr) { arr = []; map.set(sid, arr); }
-      arr.push(r as SessionRow);
+      arr.push({
+        sessionId: asString(r.sessionId),
+        sessionNumber: asNumber(r.sessionNumber),
+        sessionType: asString(r.sessionType),
+        sessionCreatedAt: new Date(asString(r.sessionCreatedAt)),
+        attendanceCount: asString(r.attendanceCount),
+      });
     }
     return map;
   }
@@ -94,10 +124,18 @@ export class AttendanceQueryService implements IReportQueryRepository {
     );
     const map = new Map<number, EnrolledRow[]>();
     for (const r of result.rows as Array<Record<string, unknown>>) {
-      const sid: number = r.subjectId;
+      const sid = asNumber(r.subjectId);
       let arr = map.get(sid);
       if (!arr) { arr = []; map.set(sid, arr); }
-      arr.push(r as EnrolledRow);
+      arr.push({
+        studentId: asString(r.studentId),
+        firstName: asString(r.firstName),
+        lastName: asString(r.lastName),
+        indexNumber: asString(r.indexNumber),
+        smer: asString(r.smer),
+        enrollmentYear: asString(r.enrollmentYear),
+        attended: asString(r.attended),
+      });
     }
     return map;
   }

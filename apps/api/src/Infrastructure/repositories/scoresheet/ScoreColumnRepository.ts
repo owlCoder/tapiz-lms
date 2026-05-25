@@ -12,12 +12,15 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}
 
   async addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>> {
+    const sheetId = data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id;
+    if (!sheetId) return Err("ID tabele je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreColumns).values({
         name: data.name!, type: (data.type ?? "number") as typeof scoreColumns.$inferInsert["type"],
         formula: data.formula ?? null, position: data.position ?? 0,
         maxPoints: data.maxPoints ?? null, isHidden: data.isHidden ?? false,
-        sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id,
+        sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreColumn(), row));
     } catch {

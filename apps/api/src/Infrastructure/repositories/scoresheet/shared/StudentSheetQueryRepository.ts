@@ -5,6 +5,16 @@ import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { SubjectWithSheets } from "../../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IStudentSheetQueryRepository } from "../../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
 
+function toNumber(value: unknown): number {
+  if (typeof value === "number") return value;
+  const parsed = Number.parseInt(String(value ?? "0"), 10);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function toStringSafe(value: unknown): string {
+  return value == null ? "" : String(value);
+}
+
 export class StudentSheetQueryRepository implements IStudentSheetQueryRepository {
   constructor(private readonly db: Db) {}
 
@@ -22,13 +32,18 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
       );
       const map = new Map<number, SubjectWithSheets>();
       for (const row of result.rows as Array<Record<string, unknown>>) {
-        if (!map.has(row.subject_id)) {
-          map.set(row.subject_id, {
-            subject: { id: row.subject_id, name: row.subject_name, code: row.code, absenceThreshold: row.absenceThreshold },
+        const subjectId = toNumber(row.subject_id);
+        if (!map.has(subjectId)) {
+          map.set(subjectId, {
+            subject: { id: subjectId, name: toStringSafe(row.subject_name), code: toStringSafe(row.code), absenceThreshold: toNumber(row.absenceThreshold) },
             sheets: [],
           });
         }
-        map.get(row.subject_id)?.sheets.push({ id: row.sheet_id, name: row.sheet_name, academicYear: row.academicYear });
+        map.get(subjectId)?.sheets.push({
+          id: toNumber(row.sheet_id),
+          name: toStringSafe(row.sheet_name),
+          academicYear: toStringSafe(row.academicYear),
+        });
       }
       return Ok(Array.from(map.values()));
     } catch {
