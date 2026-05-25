@@ -22,10 +22,12 @@ import {
 import { db } from "../../../Infrastructure/db/index";
 import { attendances } from "../../../Infrastructure/db/schema";
 import { eq, count } from "drizzle-orm";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { cacheKey } from "../../../shared/cacheKey";
 
 import { QR_EXPIRY_SEC } from "../../../shared/config";
 const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Laboratorijske vežbe", "Konsultacije"];
-const qrImageKey = (sessionId: number) => `session:qr:${sessionId}`;
+const qrImageKey = (sessionId: number) => cacheKey("session", "qr", sessionId);
 
 export class SessionBaseService implements ISessionBaseService {
   constructor(
@@ -33,6 +35,7 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
+    private readonly logger: ILogger,
     private readonly assistantRepo?: IAssistantRepository,
     private readonly emailService?: IEmailService,
   ) {}
@@ -51,7 +54,7 @@ export class SessionBaseService implements ISessionBaseService {
     if (existingResult.ok && existingResult.value) {
       const oldId = existingResult.value.id;
       await Promise.all([
-        flushForSession(oldId).catch((e) => console.error("[Buffer] flush before generateQR:", e)),
+        flushForSession(oldId).catch((e) => this.logger.error("[Buffer] flush before generateQR", e)),
         deleteSessionScanCache(oldId),
         getValkeyClient().del(qrImageKey(oldId)).catch(() => {}),
       ]);
@@ -90,7 +93,7 @@ export class SessionBaseService implements ISessionBaseService {
 
     // Warm enrollment cache synchronously — must complete before QR is returned
     // so that all 200+ students hit Valkey instead of the DB on their first scan.
-    await this._ensureEnrollmentWarm(subjectId).catch((e) => console.error("[ScanCache] warm error:", e));
+    await this._ensureEnrollmentWarm(subjectId).catch((e) => this.logger.error("[ScanCache] warm error", e));
 
     return Ok({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: expiresAt.toISOString(), expiresInSeconds: secondsLeft });
   }
@@ -175,7 +178,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, sessionResult.value.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before delete:", e)),
+      flushForSession(sessionId).catch((e) => this.logger.error("[Buffer] flush before delete", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -190,7 +193,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before deactivate:", e)),
+      flushForSession(sessionId).catch((e) => this.logger.error("[Buffer] flush before deactivate", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -235,7 +238,7 @@ export class SessionBaseService implements ISessionBaseService {
       const studentIds = studentsResult.value.map((ss) => ss.student.id);
       await warmEnrollmentCache(subjectId, studentIds);
     } catch (e) {
-      console.error("[ScanCache] _ensureEnrollmentWarm error:", e);
+      this.logger.error("[ScanCache] _ensureEnrollmentWarm error", e);
     }
   }
 }

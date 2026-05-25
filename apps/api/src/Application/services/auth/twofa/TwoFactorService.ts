@@ -13,6 +13,8 @@ import {
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { TwoFaEntry, TwoFaIdentity } from "../../../../Domain/types";
 import { generateCode } from "../../../../Domain/utils/generateCode";
+import type { ILogger } from "../../../../Domain/ports/ILogger";
+import { cacheKey } from "../../../../shared/cacheKey";
 
 const TWO_FA_TTL    = 15 * 60;   // 15 min — email OTP + TOTP identity window
 const TOTP_SETUP_TTL = 10 * 60;  // 10 min — TOTP setup confirmation window
@@ -36,6 +38,7 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
+    private readonly logger: ILogger,
     private readonly superAdminRepo?: ISuperAdminRepository,
     private readonly facultyManagerRepo?: IFacultyManagerRepository,
   ) {}
@@ -46,11 +49,11 @@ export class TwoFactorService implements ITwoFactorService {
     const code = generateCode();
     const entry: TwoFaEntry = { code, id: identity.id, role: identity.role };
     try {
-      await getValkeyClient().setex(`2fa:${email}`, TWO_FA_TTL, JSON.stringify(entry));
+      await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
     } catch {
       return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
-    try { await this.emailService.send2FACode(email, code); } catch (e) { console.error("[2FA] Greška pri slanju email koda:", e); }
+    try { await this.emailService.send2FACode(email, code); } catch (e) { this.logger.error("Greška pri slanju email 2FA koda", e); }
     return Ok(undefined);
   }
 
@@ -64,7 +67,7 @@ export class TwoFactorService implements ITwoFactorService {
     // OTP branch in verifyCode always misses and falls through to TOTP validation.
     const entry: TwoFaEntry = { code: "__totp__", id: identity.id, role: identity.role };
     try {
-      await getValkeyClient().setex(`2fa:${email}`, TWO_FA_TTL, JSON.stringify(entry));
+      await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
     } catch {
       return Err("Greška pri čuvanju identiteta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -76,7 +79,7 @@ export class TwoFactorService implements ITwoFactorService {
   async verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
     let cachedEntry: TwoFaEntry | null = null;
     try {
-      const raw = await getValkeyClient().get(`2fa:${email}`);
+      const raw = await getValkeyClient().get(cacheKey("2fa", email));
       if (raw) cachedEntry = JSON.parse(raw);
     } catch {
       return Err("Greška pri proveri 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
@@ -91,7 +94,7 @@ export class TwoFactorService implements ITwoFactorService {
       const match = expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
       if (!match)
         return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
-      await getValkeyClient().del(`2fa:${email}`);
+      await getValkeyClient().del(cacheKey("2fa", email));
       return Ok({ id: cachedEntry.id, role: cachedEntry.role });
     }
 
@@ -102,7 +105,7 @@ export class TwoFactorService implements ITwoFactorService {
       const identity = { id: cachedEntry.id, role: cachedEntry.role };
       const totpResult = await this._verifyTotpCode(identity, code);
       if (totpResult === "ok") {
-        await getValkeyClient().del(`2fa:${email}`);
+        await getValkeyClient().del(cacheKey("2fa", email));
         return Ok(identity);
       }
       if (totpResult === "invalid")
@@ -280,7 +283,7 @@ export class TwoFactorService implements ITwoFactorService {
       crypto.randomBytes(5).toString("hex").toUpperCase()
     );
     await getValkeyClient().setex(
-      `totp-setup:${role}:${userId}`,
+      cacheKey("totp-setup", role, userId),
       TOTP_SETUP_TTL,
       JSON.stringify({ secret: base32, plainCodes }),
     );
@@ -293,7 +296,7 @@ export class TwoFactorService implements ITwoFactorService {
       crypto.randomBytes(5).toString("hex").toUpperCase()
     );
     await getValkeyClient().setex(
-      `totp-setup:super_admin:${userId}`,
+      cacheKey("totp-setup", "super_admin", userId),
       TOTP_SETUP_TTL,
       JSON.stringify({ secret: base32, plainCodes }),
     );
@@ -301,7 +304,7 @@ export class TwoFactorService implements ITwoFactorService {
   }
 
   async confirmAdminTotpSetup(userId: number, totpCode: string): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>> {
-    const raw = await getValkeyClient().get(`totp-setup:super_admin:${userId}`);
+    const raw = await getValkeyClient().get(cacheKey("totp-setup", "super_admin", userId));
     if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
@@ -315,7 +318,7 @@ export class TwoFactorService implements ITwoFactorService {
   }
 
   async confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>> {
-    const raw = await getValkeyClient().get(`totp-setup:${role}:${userId}`);
+    const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
     if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
@@ -346,7 +349,8 @@ export class TwoFactorService implements ITwoFactorService {
       if (!upd.ok) return upd;
     }
 
-    await getValkeyClient().del(`totp-setup:${role}:${userId}`);
+    await getValkeyClient().del(cacheKey("totp-setup", role, userId));
     return Ok(plainCodes);
   }
 }
+

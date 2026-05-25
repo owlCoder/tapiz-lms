@@ -9,6 +9,7 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 
 const SHEET_TTL = 30; // seconds
 
@@ -25,9 +26,9 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   }
 
   async getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
-    const cacheKey = `sheet:${sheetId}:student:${studentId}`;
+    const sheetCacheKey = cacheKey("sheet", sheetId, "student", studentId);
     try {
-      const view = await getOrSet<StudentSheetView>(cacheKey, SHEET_TTL, () =>
+      const view = await getOrSet<StudentSheetView>(sheetCacheKey, SHEET_TTL, () =>
         this._fetchSheetView(studentId, sheetId),
       );
       return Ok(view);
@@ -43,7 +44,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
 
   /** Called by CellService after a cell write to bust this student's cached view. */
   async invalidateSheetCache(studentId: number, sheetId: number): Promise<void> {
-    await invalidate(`sheet:${sheetId}:student:${studentId}`);
+    await invalidate(cacheKey("sheet", sheetId, "student", studentId));
   }
 
   // ── private helpers ──────────────────────────────────────────────────────────

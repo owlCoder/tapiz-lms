@@ -1,10 +1,12 @@
-import { eq } from "drizzle-orm";
+﻿import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { faculties } from "../../db/schema";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { getAppLogger } from "../../logging/appLogger";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {
@@ -26,7 +28,10 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
 }
 
 export class FacultyRepository implements IFacultyRepository {
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    private readonly logger: ILogger = getAppLogger(),
+  ) {}
 
   async findAll(): Promise<Result<Faculty[]>> {
     try {
@@ -80,8 +85,8 @@ export class FacultyRepository implements IFacultyRepository {
       const [row] = await this.db.update(faculties).set(data).where(eq(faculties.id, id)).returning();
       if (!row) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok(rowToFaculty(row));
-    } catch(err) {
-      console.log(err)
+    } catch (err) {
+      this.logger.error("Greška pri ažuriranju fakulteta", err);
       return Err("Greška pri ažuriranju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

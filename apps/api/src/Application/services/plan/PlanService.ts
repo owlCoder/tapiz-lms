@@ -15,20 +15,27 @@ export class PlanService implements IPlanService {
     private readonly facultyRepo: IFacultyRepository,
   ) {}
 
-  async resolveEffectivePlan(assistant: Assistant): Promise<PlanType> {
-    if (assistant.facultyId) {
-      const result = await this.facultyRepo.findById(assistant.facultyId);
+  async resolveEffectivePlanByInstitution(institution: { facultyId?: number | null; universityId?: number | null }): Promise<PlanType> {
+    if (institution.facultyId) {
+      const result = await this.facultyRepo.findById(institution.facultyId);
       if (result.ok && result.value?.licenseActive && !isExpired(result.value.licenseExpiresAt)) {
         return result.value.plan as PlanType;
       }
     }
-    if (assistant.universityId) {
-      const result = await this.universityRepo.findById(assistant.universityId);
+    if (institution.universityId) {
+      const result = await this.universityRepo.findById(institution.universityId);
       if (result.ok && result.value?.licenseActive && !isExpired(result.value.licenseExpiresAt)) {
         return result.value.plan as PlanType;
       }
     }
     return "starter";
+  }
+
+  async resolveEffectivePlan(assistant: Assistant): Promise<PlanType> {
+    return this.resolveEffectivePlanByInstitution({
+      facultyId: assistant.facultyId,
+      universityId: assistant.universityId,
+    });
   }
 
   hasFeature(plan: PlanType, feature: FeatureKey): boolean {

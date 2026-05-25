@@ -2,8 +2,10 @@ import { Hono } from "hono";
 import os from "os";
 import { db, pool } from "../../Infrastructure/db/index";
 import { sql } from "drizzle-orm";
+import type { ILogger } from "../../Domain/ports/ILogger";
+import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 
-export function createHealthRouter(): Hono {
+export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();
 
   router.get("/", async (c) => {
@@ -21,7 +23,7 @@ export function createHealthRouter(): Hono {
       activeConnections = pool.idleCount !== undefined ? pool.totalCount - pool.idleCount : 0;
     } catch (err) {
       dbStatus = "error";
-      console.error("[Health] DB check failed:", err);
+      logger.error("[Health] DB check failed", err);
     }
 
     return c.json({

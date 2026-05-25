@@ -8,16 +8,37 @@ import { parseBody } from "../middleware/validate";
 import {
   loginSchema, registerStudentSchema, changePasswordSchema,
   requestPasswordResetSchema, confirmPasswordResetSchema,
-  updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema,
+  updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema, verify2faSchema,
 } from "../schemas/authSchemas";
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../../shared/config";
+import { JWT_SECRET, JWT_EXPIRY } from "../../shared/config";
 import { randomUUID } from "crypto";
 import { getValkeyClient } from "../../Infrastructure/cache/valkeyClient";
-type AnyPayload = any;
+import { cacheKey } from "../../shared/cacheKey";
+import type { JwtPayload } from "../../Domain/types";
+
+type AuthPayload = JwtPayload & {
+  temp?: boolean;
+  universityName?: string | null;
+  facultyName?: string | null;
+};
 
 const QR_TTL = 120; // sekundi
-const QR_PREFIX = "qr:";
+const qrKey = (token: string) => cacheKey("qr", token);
+const QR_POLL_POP_SCRIPT = `
+local val = redis.call('GET', KEYS[1])
+if not val then return nil end
+if string.sub(val, 1, 10) == "confirmed:" then
+  redis.call('DEL', KEYS[1])
+end
+return val
+`;
+
+function verifyAuthPayload(token: string): AuthPayload {
+  const payload = jwt.verify(token, JWT_SECRET);
+  if (typeof payload === "string") throw new Error("Invalid payload");
+  return payload as unknown as AuthPayload;
+}
 
 export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
@@ -49,8 +70,9 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.post("/verify-2fa", async (c) => {
-    const { email, code } = await c.req.json();
-    if (!email || !code) return sendError(c, "Email i kod su obavezni", 400);
+    const body = await parseBody(c, verify2faSchema);
+    if (!body) return c.res;
+    const { email, code } = body;
     const result = await svc.verify2FA(email, code);
     if (!result.ok) return sendError(c, result.error, 403);
     return c.json(result.value);
@@ -191,9 +213,9 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
     const authHeader = c.req.header("authorization");
     if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: AnyPayload;
+    let payload: AuthPayload;
     try {
-      payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
+      payload = verifyAuthPayload(authHeader.slice(7));
     } catch {
       return sendError(c, "Nevažeći ili istekao token", 401);
     }
@@ -210,9 +232,9 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
     const authHeader = c.req.header("authorization");
     if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: AnyPayload;
+    let payload: AuthPayload;
     try {
-      payload = jwt.verify(authHeader.slice(7), JWT_SECRET);
+      payload = verifyAuthPayload(authHeader.slice(7));
     } catch {
       return sendError(c, "Nevažeći ili istekao token", 401);
     }
@@ -234,7 +256,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const token = randomUUID();
     const redis = getValkeyClient();
     // status: "pending" | "confirmed:<jwt>"
-    await redis.setex(`${QR_PREFIX}${token}`, QR_TTL, "pending");
+    await redis.setex(qrKey(token), QR_TTL, "pending");
     return c.json({ token, expiresIn: QR_TTL });
   });
 
@@ -244,24 +266,22 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const { token } = await c.req.json();
     if (!token || typeof token !== "string") return sendError(c, "token je obavezan", 400);
     const redis = getValkeyClient();
-    const val = await redis.get(`${QR_PREFIX}${token}`);
+    const val = await redis.get(qrKey(token));
     if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
     if (val !== "pending") return sendError(c, "QR kod je već iskorišćen", 409);
 
-    const user = c.get("user") as AnyPayload;
-    // Čuvamo JWT korisnika koji je potvrdio — desktop ga preuzima
-    const confirmPayload = JSON.stringify({
+    const user = c.get("user") as AuthPayload;
+    const confirmPayload = {
       sub: user.sub, email: user.email, role: user.role,
       firstName: user.firstName, lastName: user.lastName,
       plan: user.plan ?? null,
       universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
       facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
       departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
-    });
-    // Generišemo svež JWT (8h) za desktop sesiju
-    const desktopToken = jwt.sign(JSON.parse(confirmPayload), JWT_SECRET, { expiresIn: "8h" });
+    };
+    const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
     // Čuvamo ga u Valkey; desktop polling ga preuzima (TTL 60s dovoljno)
-    await redis.setex(`${QR_PREFIX}${token}`, 60, `confirmed:${desktopToken}`);
+    await redis.setex(qrKey(token), 60, `confirmed:${desktopToken}`);
     return c.json({ ok: true });
   });
 
@@ -269,15 +289,13 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.get("/qr/poll/:token", async (c) => {
     const token = c.req.param("token");
     const redis = getValkeyClient();
-    const val = await redis.get(`${QR_PREFIX}${token}`);
+    const val = await redis.eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
     if (!val) return c.json({ status: "expired" });
     if (val === "pending") return c.json({ status: "pending" });
     // format: "confirmed:<jwt>"
     const jwtToken = val.slice("confirmed:".length);
-    let payload: AnyPayload;
-    try { payload = jwt.verify(jwtToken, JWT_SECRET); } catch { return c.json({ status: "expired" }); }
-    // Jednokratno preuzimanje — brišemo ključ
-    await redis.del(`${QR_PREFIX}${token}`);
+    let payload: AuthPayload;
+    try { payload = verifyAuthPayload(jwtToken); } catch { return c.json({ status: "expired" }); }
     return c.json({
       status: "confirmed",
       token: jwtToken,

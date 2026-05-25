@@ -3,9 +3,11 @@ import bcrypt from "bcryptjs";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { superAdmins } from "./schema";
+import { ConsoleLoggerService } from "../logging/ConsoleLoggerService";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle(pool);
+const logger = new ConsoleLoggerService("SeedAdmin");
 
 async function main() {
   const email = process.env.SUPER_ADMIN_EMAIL;
@@ -14,7 +16,7 @@ async function main() {
   const lastName = process.env.SUPER_ADMIN_LAST_NAME ?? "Admin";
 
   if (!email || !password) {
-    console.error("SUPER_ADMIN_EMAIL i SUPER_ADMIN_PASSWORD moraju biti postavljeni u .env");
+    logger.error("SUPER_ADMIN_EMAIL i SUPER_ADMIN_PASSWORD moraju biti postavljeni u .env");
     process.exit(1);
   }
 
@@ -30,11 +32,11 @@ async function main() {
       twoFactorMethod: "totp",
       isActive: true,
     });
-    console.log(`Super admin kreiran: ${email}`);
-    console.log("Pri prvom loginu sistem će forsirati TOTP setup.");
+    logger.info(`Super admin kreiran: ${email}`);
+    logger.info("Pri prvom loginu sistem će forsirati TOTP setup.");
   } catch (e: any) {
     if (e.code === "23505") {
-      console.log("Super admin sa ovim emailom već postoji.");
+      logger.info("Super admin sa ovim emailom već postoji.");
     } else {
       throw e;
     }
@@ -43,4 +45,4 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main().catch((err) => logger.error("Seed admin failed", err));

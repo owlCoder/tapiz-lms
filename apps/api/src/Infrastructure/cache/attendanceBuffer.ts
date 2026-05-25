@@ -1,18 +1,39 @@
 import { sql } from "drizzle-orm";
 import type Redis from "ioredis";
-import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
+import type { Db } from "../db/index";
+import type { ILogger } from "../../Domain/ports/ILogger";
+import { ATTENDANCE_FLUSH_INTERVAL_MS, ATTENDANCE_FLUSH_THRESHOLD } from "../../shared/config";
+import { cacheKey } from "../../shared/cacheKey";
+import { getAppLogger } from "../logging/appLogger";
 
-export const FLUSH_INTERVAL_MS = parseInt(process.env.ATTENDANCE_FLUSH_INTERVAL_MS ?? "300000");
-export const FLUSH_THRESHOLD = parseInt(process.env.ATTENDANCE_FLUSH_THRESHOLD ?? "50");
+let attendanceDb: Db | null = null;
+let attendanceLogger: ILogger | null = null;
+
+export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
+export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
 const SESSION_BUFFER_TTL_S = 1800;
 const DEDUP_TTL_S = 6 * 3600;
 
-export const pendingKey = (sessionId: number, studentId: number) => `attendance:pending:${sessionId}:${studentId}`;
-export const sessionsSetKey = () => `attendance:pending:sessions`;
+function logger(): ILogger {
+  return attendanceLogger ?? getAppLogger();
+}
+
+function getDbOrThrow(): Db {
+  if (!attendanceDb) throw new Error("Attendance buffer is not configured");
+  return attendanceDb;
+}
+
+export function configureAttendanceBuffer(deps: { db: Db; logger: ILogger }): void {
+  attendanceDb = deps.db;
+  attendanceLogger = deps.logger;
+}
+
+export const pendingKey = (sessionId: number, studentId: number) => cacheKey("attendance", "pending", sessionId, studentId);
+export const sessionsSetKey = () => cacheKey("attendance", "pending", "sessions");
 // Tracks all pending keys for a session — avoids O(N) SCAN on flush.
-export const sessionPendingSetKey = (sessionId: number) => `attendance:pending:keys:${sessionId}`;
-export const dedupKey = (sessionId: number, studentId: number) => `attendance:dedup:${sessionId}:${studentId}`;
+export const sessionPendingSetKey = (sessionId: number) => cacheKey("attendance", "pending", "keys", sessionId);
+export const dedupKey = (sessionId: number, studentId: number) => cacheKey("attendance", "dedup", sessionId, studentId);
 
 export interface PendingAttendance {
   sessionId: number;
@@ -106,7 +127,7 @@ export async function hasPendingOrCommitted(sessionId: number, studentId: number
   return results[0] !== null || results[1] !== null;
 }
 
-const flushLockKey = (sessionId: number) => `attendance:flush:lock:${sessionId}`;
+const flushLockKey = (sessionId: number) => cacheKey("attendance", "flush", "lock", sessionId);
 const FLUSH_LOCK_TTL_S = 30;
 
 export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
@@ -151,7 +172,7 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   let skipped = 0;
 
   try {
-    const result = await db.execute(
+    const result = await getDbOrThrow().execute(
       sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
           SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
           FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
@@ -209,7 +230,7 @@ export async function flushAll(): Promise<void> {
     else errors++;
   }
   if (totalFlushed > 0 || errors > 0) {
-    console.log(`[AttendanceBuffer] flush: flushed=${totalFlushed} errors=${errors}`);
+    logger().info(`[AttendanceBuffer] flush: flushed=${totalFlushed} errors=${errors}`);
   }
 }
 
@@ -221,15 +242,15 @@ export function startAttendanceFlushWorker(): void {
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushAll(); } catch (err) { console.error("[AttendanceBuffer] error:", err); }
+    try { await flushAll(); } catch (err) { logger().error("[AttendanceBuffer] error", err); }
     finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
-  console.log(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
+  logger().info(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
 }
 
 export async function stopAttendanceFlushWorker(): Promise<void> {
   if (flushTimer) { clearInterval(flushTimer); flushTimer = null; }
-  try { await flushAll(); console.log("[AttendanceBuffer] final flush done"); }
-  catch (err) { console.error("[AttendanceBuffer] final flush error:", err); }
+  try { await flushAll(); logger().info("[AttendanceBuffer] final flush done"); }
+  catch (err) { logger().error("[AttendanceBuffer] final flush error", err); }
 }

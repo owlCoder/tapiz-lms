@@ -1,9 +1,10 @@
 import { getValkeyClient } from "./valkeyClient";
+import { cacheKey } from "../../shared/cacheKey";
 
 const ENROLLMENT_TTL_S = 24 * 3600;
 
-export const sessionScanKey = (sessionId: number) => `session:scan:${sessionId}`;
-export const enrollmentSetKey = (subjectId: number) => `enrollment:${subjectId}`;
+export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
+export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
 
 export interface SessionScanCache {
   token: string;

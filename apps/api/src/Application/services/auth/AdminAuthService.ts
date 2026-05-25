@@ -1,4 +1,3 @@
-import jwt from "jsonwebtoken";
 import type { Result } from "../../../shared/result";
 import { Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -9,7 +8,8 @@ import type { IFacultyRepository } from "../../../Domain/repositories/institutio
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
 import type { IAdminAuthService } from "../../../Domain/services/auth/IAdminAuthService";
-import { JWT_SECRET } from "../../../shared/config";
+import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
+import type { PlanService } from "../plan/PlanService";
 
 export type { IAdminAuthService };
 
@@ -20,6 +20,8 @@ export class AdminAuthService implements IAdminAuthService {
     private readonly facultyManagerRepo: IFacultyManagerRepository,
     private readonly facultyRepo: IFacultyRepository,
     private readonly universityRepo: IUniversityRepository,
+    private readonly tokenService: ITokenService,
+    private readonly planService: PlanService,
   ) {}
 
   async getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>> {
@@ -61,7 +63,7 @@ export class AdminAuthService implements IAdminAuthService {
       const fmResult = await this.facultyManagerRepo.findById(userId);
       if (!fmResult.ok || !fmResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const fm = fmResult.value;
-      let fmPlan = "starter";
+      let fmPlan: "starter" | "pro" | "institution" = "starter";
       let facShortName: string | null = null, facName: string | null = null;
       let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
       let facLogoUrl: string | null = null;
@@ -80,15 +82,29 @@ export class AdminAuthService implements IAdminAuthService {
         if (univ.ok && univ.value) {
           univShortName = univ.value.shortName ?? null;
           univName = univ.value.name ?? null;
-          if (fmPlan === "starter" && univ.value.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
-            fmPlan = univ.value.plan ?? "starter";
-          }
         }
       }
-      const token = jwt.sign(
-        { sub: fm.id, email: fm.email, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, plan: fmPlan, universityId: univId, universityShortName: univShortName, universityName: univName, facultyId: fm.facultyId, facultyShortName: facShortName, facultyName: facName, departmentId: null, chairId: null, facultyLogoUrl: facLogoUrl },
-        JWT_SECRET,
-        { expiresIn: "8h" },
+
+      fmPlan = await this.planService.resolveEffectivePlanByInstitution({ facultyId: fm.facultyId, universityId: univId });
+
+      const token = this.tokenService.generateToken(
+        fm.id,
+        fm.email,
+        "faculty_manager",
+        fm.firstName,
+        fm.lastName,
+        fmPlan,
+        {
+          universityId: univId,
+          universityShortName: univShortName,
+          universityName: univName,
+          facultyId: fm.facultyId,
+          facultyShortName: facShortName,
+          facultyName: facName,
+          departmentId: null,
+          chairId: null,
+          facultyLogoUrl: facLogoUrl,
+        },
       );
       return Ok({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
     }
@@ -97,10 +113,24 @@ export class AdminAuthService implements IAdminAuthService {
     const saResult = await this.superAdminRepo.findById(userId);
     if (!saResult.ok || !saResult.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const sa = saResult.value;
-    const token = jwt.sign(
-      { sub: sa.id, email: sa.email, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, plan: "institution", universityId: null, universityShortName: null, universityName: null, facultyId: null, facultyShortName: null, facultyName: null, departmentId: null, chairId: null },
-      JWT_SECRET,
-      { expiresIn: "8h" },
+    const token = this.tokenService.generateToken(
+      sa.id,
+      sa.email,
+      "super_admin",
+      sa.firstName,
+      sa.lastName,
+      "institution",
+      {
+        universityId: null,
+        universityShortName: null,
+        universityName: null,
+        facultyId: null,
+        facultyShortName: null,
+        facultyName: null,
+        departmentId: null,
+        chairId: null,
+        facultyLogoUrl: null,
+      },
     );
     return Ok({ token, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, recoveryCodes: plainCodes });
   }

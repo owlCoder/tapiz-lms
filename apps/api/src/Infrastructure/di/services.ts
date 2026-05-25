@@ -51,8 +51,13 @@ import { InstitutionService }            from "../../Application/services/instit
 import { AdminService }                  from "../../Application/services/admin/AdminService";
 import { FacultyManagerService }         from "../../Application/services/facultyManager/FacultyManagerService";
 import { TodoService }                   from "../../Application/services/todo/TodoService";
+import { ConsoleLoggerService }          from "../logging/ConsoleLoggerService";
+import { setAppLogger }                  from "../logging/appLogger";
+import { setValkeyLogger }               from "../cache/valkeyClient";
+import type { ILogger }                  from "../../Domain/ports/ILogger";
 
 export interface AppServices {
+  logger:                  ILogger;
   authService:             AuthService;
   todoService:             TodoService;
   twoFactorService:        TwoFactorService;
@@ -80,6 +85,10 @@ export interface AppServices {
 }
 
 export function buildServices(r: AppRepositories): AppServices {
+  const logger = new ConsoleLoggerService("Evident");
+  setAppLogger(logger);
+  setValkeyLogger(logger);
+
   const emailService    = new HttpEmailService({
     baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
     secret:  process.env.MAIL_SERVICE_SECRET ?? "",
@@ -92,11 +101,11 @@ export function buildServices(r: AppRepositories): AppServices {
   // ── Auth ────────────────────────────────────────────────────────────────────
   const planService          = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService         = new TokenService();
-  const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, r.superAdminRepo, r.facultyManagerRepo);
+  const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, r.superAdminRepo, r.facultyManagerRepo);
   const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
   const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo);
-  const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo);
+  const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
   const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService);
 
   // ── Assistant / Student ─────────────────────────────────────────────────────
@@ -116,7 +125,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const attendanceService  = new AttendanceService(attendanceCoreSvc, attendanceStatsSvc);
 
   // ── Session ──────────────────────────────────────────────────────────────────
-  const sessionService = new SessionBaseService(r.sessionRepo, r.subjectBaseRepo, r.subjectAssistantRepo, r.subjectEnrollmentRepo, r.assistantRepo, emailService);
+  const sessionService = new SessionBaseService(r.sessionRepo, r.subjectBaseRepo, r.subjectAssistantRepo, r.subjectEnrollmentRepo, logger, r.assistantRepo, emailService);
 
   // ── Form ─────────────────────────────────────────────────────────────────────
   const formService = new FormService(
@@ -168,6 +177,7 @@ export function buildServices(r: AppRepositories): AppServices {
   const todoService = new TodoService(r.todoRepo);
 
   return {
+    logger,
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
     postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, questionTagService,

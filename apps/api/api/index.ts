@@ -6,6 +6,7 @@ import { cors } from "hono/cors";
 import { db, pool } from "../src/Infrastructure/db/index";
 import { registerRoutes } from "../src/app";
 import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
+import { getAppLogger } from "../src/Infrastructure/logging/appLogger";
 
 export const config = { runtime: "nodejs" };
 
@@ -17,16 +18,17 @@ app.use("*", cors({
 }));
 
 registerRoutes(app, db);
+const logger = getAppLogger();
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return bridge(req, res);
 }
 
 process.on("SIGTERM", async () => {
-  console.log("[SIGTERM] Flushing attendance buffer...");
-  await stopAttendanceFlushWorker().catch(console.error);
-  await pool.end().catch(console.error);
-  console.log("[SIGTERM] Shutdown complete");
+  logger.info("[SIGTERM] Flushing attendance buffer...");
+  await stopAttendanceFlushWorker().catch((err) => logger.error("Attendance flush worker shutdown failed", err));
+  await pool.end().catch((err) => logger.error("DB pool shutdown failed", err));
+  logger.info("[SIGTERM] Shutdown complete");
 });
 
 async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {

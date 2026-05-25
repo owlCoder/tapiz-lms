@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
 import { ITokenService } from "../../../../Domain/services/auth/token/ITokenService";
-import { JWT_SECRET } from "../../../../shared/config";
+import { JWT_SECRET, JWT_EXPIRY } from "../../../../shared/config";
 
 export class TokenService implements ITokenService {
   generateToken(
     userId: number,
     email: string,
-    role: "assistant" | "student",
+    role: "assistant" | "student" | "super_admin" | "faculty_manager",
     firstName: string,
     lastName: string,
     plan: import("../../../../Domain/types").PlanType = "pro",
@@ -29,6 +29,10 @@ export class TokenService implements ITokenService {
       chairId: institutionalContext?.chairId ?? null,
       facultyLogoUrl: institutionalContext?.facultyLogoUrl ?? null,
     };
-    return jwt.sign(payload, JWT_SECRET, { expiresIn: "8h" });
+    return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
+  }
+
+  generateTempToken(userId: number, role: "super_admin" | "faculty_manager"): string {
+    return jwt.sign({ sub: userId, role, temp: true }, JWT_SECRET, { expiresIn: "10m" });
   }
 }

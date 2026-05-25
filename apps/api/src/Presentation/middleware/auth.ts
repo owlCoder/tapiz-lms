@@ -2,6 +2,7 @@ import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
 import type { JwtPayload, UserRole } from "../../Domain/types";
+import { JWT_SECRET } from "../../shared/config";
 
 // Extend Hono's context variable map so user is typed throughout the app
 declare module "hono" {
@@ -17,10 +18,7 @@ export const authenticate = createMiddleware(async (c, next) => {
   }
   const token = header.slice(7);
   try {
-    const payload = jwt.verify(
-      token,
-      process.env.JWT_SECRET ?? "secret",
-    ) as unknown as JwtPayload;
+    const payload = jwt.verify(token, JWT_SECRET) as unknown as JwtPayload;
     c.set("user", payload);
     await next();
   } catch {
@@ -36,4 +34,3 @@ export const authorize = (...roles: UserRole[]) =>
     }
     await next();
   });
-

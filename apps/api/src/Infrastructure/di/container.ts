@@ -2,7 +2,7 @@ import type { Hono } from "hono";
 import type { Db } from "../db/index";
 import { buildRepositories } from "./repositories";
 import { buildServices } from "./services";
-import { startAttendanceFlushWorker } from "../cache/attendanceBuffer";
+import { configureAttendanceBuffer, startAttendanceFlushWorker } from "../cache/attendanceBuffer";
 import { createAuthRouter }           from "../../Presentation/routes/authRoutes";
 import { createAttendanceRouter }     from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter }      from "../../Presentation/routes/assistantRoutes";
@@ -53,6 +53,7 @@ export interface AppRouters {
 export function buildContainer(db: Db): AppRouters {
   const repos    = buildRepositories(db);
   const services = buildServices(repos);
+  configureAttendanceBuffer({ db, logger: services.logger });
 
   return {
     auth:           createAuthRouter(services.authService, services.twoFactorService),
@@ -69,7 +70,7 @@ export function buildContainer(db: Db): AppRouters {
     student:        createStudentRouter(services.studentService),
     subject:        createSubjectRouter(services.subjectService),
     versionHistory: createSheetVersionRouter(services.sheetVersionService),
-    health:         createHealthRouter(),
+    health:         createHealthRouter(services.logger),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService),

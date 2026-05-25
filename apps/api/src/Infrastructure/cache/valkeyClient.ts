@@ -1,7 +1,14 @@
 // src/Infrastructure/cache/valkeyClient.ts
 import Redis from "ioredis";
+import type { ILogger } from "../../Domain/ports/ILogger";
+import { getAppLogger } from "../logging/appLogger";
 
 let client: Redis | null = null;
+let valkeyLogger: ILogger | null = null;
+
+export function setValkeyLogger(logger: ILogger): void {
+  valkeyLogger = logger;
+}
 
 export function getValkeyClient(): Redis {
   if (!client) {
@@ -16,7 +23,7 @@ export function getValkeyClient(): Redis {
     });
 
     client.on("error", (err: Error) => {
-      console.error("[Valkey] connection error:", err.message);
+      (valkeyLogger ?? getAppLogger()).error("[Valkey] connection error", err.message);
     });
   }
   return client;
