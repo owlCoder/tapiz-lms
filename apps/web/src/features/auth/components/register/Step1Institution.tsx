@@ -28,7 +28,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
   const inputCls = "w-full border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100 appearance-none";
 
   return (
-    <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
+    <div className="space-y-4 animate-fade-in-up">
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">Univerzitet</label>
         <SelectWrapper icon={<Book size={16} />}>

@@ -31,8 +31,8 @@ export function NewIncidentForm({ onClose }: NewIncidentFormProps) {
   });
 
   return (
-    <div className="p-4 mb-6" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
-      <div className="font-mono text-[9px] tracking-widest uppercase mb-3" style={{ color: "var(--color-txt-4)" }}>
+    <div className="p-4 mb-6 bg-ink-200 border border-border">
+      <div className="font-mono text-[9px] tracking-widest uppercase mb-3 text-txt-4">
         {t("status.newIncident")}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">

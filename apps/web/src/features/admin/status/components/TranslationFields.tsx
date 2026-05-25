@@ -13,19 +13,12 @@ export function TranslationFields({ original, value, onChange }: TranslationFiel
   const [activeTab, setActiveTab] = useState<keyof Langs>("en");
 
   return (
-    <div className="mt-3" style={{ border: "1px solid var(--color-border)" }}>
-      <div
-        className="px-3 pt-2.5 pb-1.5 font-mono text-[9px] tracking-widest uppercase"
-        style={{
-          color: "var(--color-txt-4)",
-          background: "var(--color-ink-300)",
-          borderBottom: "1px solid var(--color-border)",
-        }}
-      >
-        Original (sr): <span style={{ color: "var(--color-txt-3)" }}>{original}</span>
+    <div className="mt-3 border border-border">
+      <div className="px-3 pt-2.5 pb-1.5 font-mono text-[9px] tracking-widest uppercase text-txt-4 bg-ink-300 border-b border-border">
+        Original (sr): <span className="text-txt-3">{original}</span>
       </div>
 
-      <div className="flex" style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
+      <div className="flex bg-ink-300 border-b border-border">
         {LANGS.map((lang) => (
           <button
             key={lang}
@@ -33,25 +26,19 @@ export function TranslationFields({ original, value, onChange }: TranslationFiel
               e.stopPropagation();
               setActiveTab(lang);
             }}
-            className="px-3 py-1.5 font-mono text-[10px] tracking-wider transition-colors"
-            style={{
-              color: activeTab === lang ? "var(--color-txt-1)" : "var(--color-txt-4)",
-              borderBottom: activeTab === lang ? "2px solid var(--color-primary)" : "2px solid transparent",
-              background: activeTab === lang ? "var(--color-ink-200)" : "transparent",
-            }}
+            className={`px-3 py-1.5 font-mono text-[10px] tracking-wider transition-colors border-b-2 ${
+              activeTab === lang
+                ? "text-txt-1 border-primary-300 bg-ink-200"
+                : "text-txt-4 border-transparent bg-transparent"
+            }`}
           >
             {lang === "sr-Cyrl" ? "СР" : lang.toUpperCase()}
-            {value[lang] ? (
-              <span
-                className="ml-1 inline-block w-1.5 h-1.5 rounded-full align-middle"
-                style={{ background: "var(--color-primary)" }}
-              />
-            ) : null}
+            {value[lang] ? <span className="ml-1 inline-block size-1.5 rounded-full align-middle bg-primary-300" /> : null}
           </button>
         ))}
       </div>
 
-      <div className="p-3" style={{ background: "var(--color-ink-200)" }}>
+      <div className="p-3 bg-ink-200">
         <label className={lS}>{LANG_LABELS[activeTab]}</label>
         <input
           className={iS}

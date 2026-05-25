@@ -42,28 +42,26 @@ export function UpdateRow({
   return (
     <div className="relative pl-6 mb-3">
       <span
-        className="absolute left-0 top-1.75 w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center"
-        style={{ background: "var(--color-ink-200)", borderColor: "var(--color-border)", zIndex: 1 }}
+        className="absolute left-0 top-2 z-1 w-3.5 h-3.5 rounded-full border-2 border-border bg-ink-200 flex items-center justify-center"
       >
-        <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-primary)" }} />
+        <span className="w-1.5 h-1.5 rounded-full bg-primary-300" />
       </span>
 
       <div className="flex items-start gap-2 group">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5 font-mono text-[9px] leading-tight mb-0.5" style={{ color: "var(--color-txt-3)" }}>
+          <div className="flex items-center gap-1.5 font-mono text-[9px] leading-tight mb-0.5 text-txt-3">
             <span>{time}</span>
-            <span style={{ color: "var(--color-txt-4)" }}>·</span>
+            <span className="text-txt-4">·</span>
             <span>{date}</span>
           </div>
-          <p className="text-[12px] leading-snug cursor-pointer select-none" style={{ color: "var(--color-txt-1)" }} onClick={() => setExpanded((o) => !o)}>
+          <p className="text-[12px] leading-snug cursor-pointer select-none text-txt-1" onClick={() => setExpanded((o) => !o)}>
             {editMessage}
           </p>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
-            className="rounded-full p-0.5 transition-colors"
+            className={`rounded-full p-0.5 transition-colors ${expanded ? "text-primary-300" : "text-txt-2"}`}
             title="Detalji i prevodi"
-            style={{ color: expanded ? "var(--color-primary)" : "var(--color-txt-2)" }}
             onClick={() => setExpanded((o) => !o)}
           >
             <Info size={13} />
@@ -74,28 +72,22 @@ export function UpdateRow({
         </div>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateRows: expanded ? "1fr" : "0fr",
-          transition: "grid-template-rows 300ms cubic-bezier(0.4,0,0.2,1)",
-        }}
-      >
-        <div style={{ overflow: "hidden" }}>
+      <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden">
           <div className="mt-2 flex flex-col gap-2">
             {Object.entries(LANG_LABELS).some(([k]) => translations[k as keyof Langs]) && (
-              <div className="p-2.5" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: "var(--color-txt-4)" }}>
+              <div className="p-2.5 border border-border bg-ink-300">
+                <div className="font-mono text-[9px] tracking-widest uppercase mb-2 text-txt-4">
                   Prevodi
                 </div>
                 <div className="flex flex-col gap-1.5">
                   {(Object.entries(LANG_LABELS) as [keyof Langs, string][]).map(([k]) =>
                     translations[k] ? (
                       <div key={k} className="flex gap-2 items-start">
-                        <span className="font-mono text-[9px] tracking-widest uppercase shrink-0 pt-0.5 w-8" style={{ color: "var(--color-txt-4)" }}>
+                        <span className="font-mono text-[9px] tracking-widest uppercase shrink-0 pt-0.5 w-8 text-txt-4">
                           {k === "sr-Cyrl" ? "СР" : k.toUpperCase()}
                         </span>
-                        <span className="text-[11px] leading-snug" style={{ color: "var(--color-txt-2)" }}>
+                        <span className="text-[11px] leading-snug text-txt-2">
                           {translations[k]}
                         </span>
                       </div>
@@ -104,7 +96,7 @@ export function UpdateRow({
                 </div>
               </div>
             )}
-            <div className="p-3 flex flex-col gap-2" style={{ border: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
+            <div className="p-3 flex flex-col gap-2 border border-border bg-ink-300">
               <div className="flex items-start gap-2">
                 <textarea className={`${iS} flex-1 resize-none text-[11px]`} rows={2} value={editMessage} onChange={(e) => onEditMessage(e.target.value)} />
                 <Button

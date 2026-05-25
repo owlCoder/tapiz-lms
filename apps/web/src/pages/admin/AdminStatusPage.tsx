@@ -48,16 +48,13 @@ export default function AdminStatusPage() {
               ))}
             </div>
           ) : incidents.length === 0 ? (
-            <div
-              className="px-5 py-10 text-center font-mono text-sm"
-              style={{ color: "var(--color-txt-4)", background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}
-            >
+            <div className="px-5 py-10 text-center font-mono text-sm text-txt-4 bg-ink-200 border border-border">
               {t("status.noIncidents")}
             </div>
           ) : (
             <div className="flex flex-col gap-3">
               {incidents.map((inc) => (
-                <div key={inc.id} style={{ border: "1px solid var(--color-border)" }}>
+                <div key={inc.id} className="border border-border">
                   <IncidentRow incident={inc} />
                 </div>
               ))}

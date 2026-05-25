@@ -1,13 +1,13 @@
-import { useNamespace } from '../../../../i18n/useNamespace';
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 import { Book, Calendar, Hash } from "../../../../shared/components/icons";
 import { SMERS, YEARS, type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper, SelectWrapper } from "./FieldWrapper";
 
 export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: string) => void }) {
-  const { t } = useNamespace('auth');
+  const { t } = useNamespace("auth");
   return (
-    <div className="space-y-4" style={{ animation: "fade-in-up 0.3s ease both" }}>
+    <div className="space-y-4 animate-fade-in-up">
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.major", "Major")}</label>

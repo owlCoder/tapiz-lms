@@ -89,20 +89,18 @@ export function IncidentRow({ incident }: IncidentRowProps) {
   return (
     <>
       <div
-        className="flex items-center justify-between px-4 py-3 gap-3 flex-wrap cursor-pointer select-none"
-        style={{
-          background: "var(--color-ink-300)",
-          borderBottom: open ? "1px solid var(--color-border)" : "1px solid transparent",
-        }}
+        className={`flex items-center justify-between px-4 py-3 gap-3 flex-wrap cursor-pointer select-none bg-ink-300 ${
+          open ? "border-b border-border" : "border-b border-transparent"
+        }`}
         onClick={() => setOpen((o) => !o)}
       >
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <span className="w-2 h-2 rounded-full shrink-0" style={{ background: SEV_COLOR[incident.severity] }} />
           <div className="min-w-0">
-            <span className="font-semibold text-sm block truncate" style={{ color: "var(--color-txt-1)" }}>
+            <span className="font-semibold text-sm block truncate text-txt-1">
               {localizedText(incident.title, incident.translations, language)}
             </span>
-            <span className="font-mono text-[10px]" style={{ color: "var(--color-txt-4)" }}>
+            <span className="font-mono text-[10px] text-txt-4">
               {incident.displayId}
             </span>
           </div>
@@ -112,28 +110,21 @@ export function IncidentRow({ incident }: IncidentRowProps) {
           <StatusBadge label={incident.status} color={STA_COLOR[incident.status]} />
           <ChevronDown
             size={14}
-            style={{
-              color: "var(--color-txt-4)",
-              transform: open ? "rotate(180deg)" : "rotate(0deg)",
-              transition: "transform 420ms cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
+            className={`text-txt-4 transition-transform duration-300 ease-out ${open ? "rotate-180" : "rotate-0"}`}
           />
         </div>
       </div>
 
       <div
-        style={{
-          display: "grid",
-          gridTemplateRows: open ? "1fr" : "0fr",
-          transition: "grid-template-rows 420ms cubic-bezier(0.4, 0, 0.2, 1)",
-          background: "var(--color-ink-200)",
-        }}
+        className={`grid bg-ink-200 transition-[grid-template-rows] duration-300 ease-out ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
       >
-        <div style={{ overflow: "hidden" }}>
+        <div className="overflow-hidden">
           <div className="px-4 py-4 flex flex-col gap-5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <div className="font-mono text-[9px] tracking-widest uppercase mb-1.5" style={{ color: "var(--color-txt-4)" }}>
+                <div className="font-mono text-[9px] tracking-widest uppercase mb-1.5 text-txt-4">
                   {t("status.severity")}
                 </div>
                 <select className={iS} value={incident.severity} onChange={(e) => updateMeta.mutate({ severity: e.target.value as Severity })}>
@@ -143,7 +134,7 @@ export function IncidentRow({ incident }: IncidentRowProps) {
                 </select>
               </div>
               <div>
-                <div className="font-mono text-[9px] tracking-widest uppercase mb-1.5" style={{ color: "var(--color-txt-4)" }}>
+                <div className="font-mono text-[9px] tracking-widest uppercase mb-1.5 text-txt-4">
                   {t("status.statusLabel")}
                 </div>
                 <select className={iS} value={incident.status} onChange={(e) => updateMeta.mutate({ status: e.target.value as Status })}>
@@ -156,7 +147,7 @@ export function IncidentRow({ incident }: IncidentRowProps) {
             </div>
 
             <div>
-              <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: "var(--color-txt-4)" }}>
+              <div className="font-mono text-[9px] tracking-widest uppercase mb-1 text-txt-4">
                 {t("status.titleField")}
               </div>
               <div className="flex gap-2 mb-2">
@@ -172,7 +163,7 @@ export function IncidentRow({ incident }: IncidentRowProps) {
                   {t("status.save")}
                 </Button>
               </div>
-              <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: "var(--color-txt-4)" }}>
+              <div className="font-mono text-[9px] tracking-widest uppercase mb-1 text-txt-4">
                 {t("status.titleTranslations")}
               </div>
               <TranslationFields original={editTitle || incident.title} value={titleTranslations} onChange={setTitleTranslations} />
@@ -190,18 +181,16 @@ export function IncidentRow({ incident }: IncidentRowProps) {
             </div>
 
             <div>
-              <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: "var(--color-txt-4)" }}>
+              <div className="font-mono text-[9px] tracking-widest uppercase mb-2 text-txt-4">
                 {t("status.updates")}
               </div>
               {incident.updates.length === 0 && (
-                <div className="font-mono text-xs py-2" style={{ color: "var(--color-txt-4)" }}>
+                <div className="font-mono text-xs py-2 text-txt-4">
                   {t("status.noUpdates")}
                 </div>
               )}
               <div className="relative">
-                {incident.updates.length > 0 && (
-                  <div className="absolute left-1.75 top-2 bottom-2" style={{ width: 1, background: "var(--color-border)" }} />
-                )}
+                {incident.updates.length > 0 && <div className="absolute left-2 top-2 bottom-2 w-px bg-border" />}
                 {incident.updates.map((upd) => (
                   <UpdateRow
                     key={upd.id}
