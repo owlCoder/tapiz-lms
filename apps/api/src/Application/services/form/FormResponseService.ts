@@ -1,8 +1,8 @@
-﻿import { Result, Ok } from "@shared/result";
-import { FormQuestionDto } from "@Domain/dto/forms/FormQuestionDto";
-import { FormResponseDto } from "@Domain/dto/forms/FormResponseDto";
-import { IFormResponseRepository } from "@Domain/repositories/form/IFormResponseRepository";
-import { IFormResponseService, FormResponseStatsDto } from "@Domain/services/form/IFormResponseService";
+﻿import { Result, Ok } from "../../../shared/result";
+import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
+import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
+import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
+import { IFormResponseService, FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormResponseService implements IFormResponseService {
   constructor(private formResponseRepo: IFormResponseRepository) {}

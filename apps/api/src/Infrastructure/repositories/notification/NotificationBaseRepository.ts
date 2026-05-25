@@ -1,12 +1,12 @@
 import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { notifications, notificationReads, subjects } from "@Infrastructure/db/schema";
-import { Notification, NotificationType } from "@Domain/models/Notification";
-import { Subject } from "@Domain/models/Subject";
-import { INotificationBaseRepository } from "@Domain/repositories/notification/INotificationBaseRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import { PageQuery, PageResult } from "@shared/pagination";
+import type { Db } from "../../db/index";
+import { notifications, notificationReads, subjects } from "../../db/schema";
+import { Notification, NotificationType } from "../../../Domain/models/Notification";
+import { Subject } from "../../../Domain/models/Subject";
+import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 function rowToNotification(
   row: typeof notifications.$inferSelect,

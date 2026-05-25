@@ -1,4 +1,4 @@
-import { FormQuestionDto } from "@Domain/dto/forms/FormQuestionDto";
+import { FormQuestionDto } from "./FormQuestionDto";
 
 export interface FormDetailDto {
     id: number;

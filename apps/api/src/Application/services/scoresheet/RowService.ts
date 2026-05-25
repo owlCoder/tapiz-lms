@@ -1,10 +1,10 @@
-﻿import { StatusByCode, ErrorCode } from "@shared/errorCode";
-import { Err, Result } from "@shared/result";
-import { IAccessHelper } from "@Domain/services/scoresheet/access_helper/IAccessHelper";
-import { ScoreRow } from "@Domain/models/ScoreRow";
-import { IScoreRowRepository } from "@Domain/repositories/scoresheet/IScoreRowRepository";
-import { IScoreSheetBaseRepository } from "@Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { IRowService } from "@Domain/services/scoresheet/IRowService";
+﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Err, Result } from "../../../shared/result";
+import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
+import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
 
 export class RowService implements IRowService {
   constructor(

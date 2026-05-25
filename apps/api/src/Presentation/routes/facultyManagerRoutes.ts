@@ -1,14 +1,14 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { parseBody } from "@Presentation/middleware/validate";
-import { intParam } from "@Presentation/middleware/params";
-import type { IFacultyManagerService } from "@Domain/services/facultyManager/IFacultyManagerService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import { intParam } from "../middleware/params";
+import type { IFacultyManagerService } from "../../Domain/services/facultyManager/IFacultyManagerService";
 import {
   createDepartmentSchema, updateDepartmentSchema,
   createChairSchema, updateChairSchema,
   createAssistantSchema, updateAssistantSchema, activateSchema,
-} from "@Presentation/schemas/facultyManagerSchemas";
+} from "../schemas/facultyManagerSchemas";
 
 export function createFacultyManagerRouter(fmService: IFacultyManagerService): Hono {
   const r = new Hono();

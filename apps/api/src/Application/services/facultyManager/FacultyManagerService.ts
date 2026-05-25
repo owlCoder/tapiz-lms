@@ -1,17 +1,17 @@
 import bcrypt from "bcryptjs";
-import { SALT_ROUNDS } from "@shared/config";
-import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
-import type { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
-import type { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
-import type { IDepartmentRepository } from "@Domain/repositories/institution/IDepartmentRepository";
-import type { IChairRepository } from "@Domain/repositories/institution/IChairRepository";
-import type { IFacultyRepository } from "@Domain/repositories/institution/IFacultyRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import type { Assistant } from "@Domain/models/Assistant";
-import type { Department } from "@Domain/models/Department";
-import type { Chair } from "@Domain/models/Chair";
-import type { IFacultyManagerService } from "@Domain/services/facultyManager/IFacultyManagerService";
+import { SALT_ROUNDS } from "../../../shared/config";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
+import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import type { Assistant } from "../../../Domain/models/Assistant";
+import type { Department } from "../../../Domain/models/Department";
+import type { Chair } from "../../../Domain/models/Chair";
+import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 
 export class FacultyManagerService implements IFacultyManagerService {
   constructor(

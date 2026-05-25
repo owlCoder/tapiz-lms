@@ -1,5 +1,5 @@
 ﻿import type { Context } from "hono";
-import { sendError } from "@Presentation/middleware/errorHandler";
+import { sendError } from "./errorHandler";
 
 /** Parse a Hono route param (always string) to int. Returns NaN on invalid input. */
 export function intParam(p: string): number {
@@ -55,4 +55,4 @@ export function requireIntQuery(c: Context, name: string): number | null {
  * Parse ?page= and ?limit= from a Hono request query into a validated PageQuery.
  * Clamps and defaults are handled inside parsePageQuery.
  */
-export { parsePageQuery } from "@shared/pagination";
+export { parsePageQuery } from "../../shared/pagination";

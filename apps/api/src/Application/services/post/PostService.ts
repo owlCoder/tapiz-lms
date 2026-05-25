@@ -1,13 +1,13 @@
-import type { IPostService } from "@Domain/services/post/IPostService";
-import type { Result } from "@shared/result";
-import type { Post } from "@Domain/models/Post";
-import type { PostAttachment } from "@Domain/models/PostAttachment";
-import type { PostDetailDto } from "@Domain/dto/posts/PostDetailDto";
-import type { PostPage } from "@Domain/repositories/post/IPostRepository";
-import type { CreatePostDto } from "@Domain/dto/posts/CreatePostDto";
-import type { UpdatePostDto } from "@Domain/dto/posts/UpdatePostDto";
-import type { IPostBaseService } from "@Domain/services/post/IPostBaseService";
-import type { IPostAttachmentService } from "@Domain/services/post/IPostAttachmentService";
+import type { IPostService } from "../../../Domain/services/post/IPostService";
+import type { Result } from "../../../shared/result";
+import type { Post } from "../../../Domain/models/Post";
+import type { PostAttachment } from "../../../Domain/models/PostAttachment";
+import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
+import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";
+import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
+import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
+import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 
 export class PostService implements IPostService {
   constructor(

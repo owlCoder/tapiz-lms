@@ -1,8 +1,8 @@
 import {
   pgTable, serial, varchar, integer, boolean, text, timestamp, index,
 } from "drizzle-orm/pg-core";
-import { assistants } from "@Infrastructure/db/schema/auth.schema";
-import { subjects } from "@Infrastructure/db/schema/subject.schema";
+import { assistants } from "./auth.schema";
+import { subjects } from "./subject.schema";
 
 export const posts = pgTable("posts", {
   id:          serial("id").primaryKey(),

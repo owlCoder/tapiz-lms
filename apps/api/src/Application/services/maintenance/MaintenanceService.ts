@@ -1,5 +1,5 @@
-import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
-import type { IMaintenanceService, MaintenanceState } from "@Domain/services/maintenance/IMaintenanceService";
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import type { IMaintenanceService, MaintenanceState } from "../../../Domain/services/maintenance/IMaintenanceService";
 
 const KEY = "maintenance:state";
 

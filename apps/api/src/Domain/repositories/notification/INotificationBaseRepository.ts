@@ -1,6 +1,6 @@
-import { Result } from "@shared/result";
-import { PageQuery, PageResult } from "@shared/pagination";
-import { Notification, NotificationType } from "@Domain/models/Notification";
+import { Result } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
+import { Notification, NotificationType } from "../../models/Notification";
 
 export interface INotificationBaseRepository {
   // Student-facing: returns notifications visible to this student (broadcast + targeted)

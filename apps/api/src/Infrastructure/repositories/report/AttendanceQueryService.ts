@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import type { IReportQueryRepository } from "@Domain/repositories/report/IReportQueryRepository";
-import type { SessionRow, EnrolledRow } from "@Domain/dto/reports/ReportInternalDto";
+import type { Db } from "../../db/index";
+import type { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
+import type { SessionRow, EnrolledRow } from "../../../Domain/dto/reports/ReportInternalDto";
 
 function asString(v: unknown): string {
   return v == null ? "" : String(v);

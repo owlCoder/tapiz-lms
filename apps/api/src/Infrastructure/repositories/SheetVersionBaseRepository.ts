@@ -1,11 +1,11 @@
 ﻿import { eq, desc, asc, inArray } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { SheetVersion } from "@Domain/models/SheetVersion";
-import { ISheetVersionBaseRepository } from "@Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
-import { sheetVersions, assistants } from "@Infrastructure/db/schema";
-import { computePatch, applyPatch } from "@Infrastructure/utils/jsonPatch";
+import type { Db } from "../db/index";
+import { Result, Ok, Err } from "../../shared/result";
+import { ErrorCode, StatusByCode } from "../../shared/errorCode";
+import { SheetVersion } from "../../Domain/models/SheetVersion";
+import { ISheetVersionBaseRepository } from "../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
+import { sheetVersions, assistants } from "../db/schema";
+import { computePatch, applyPatch } from "../utils/jsonPatch";
 import type { Operation } from "fast-json-patch";
 
 const ASSISTANT_NAME_COLS = {

@@ -1,15 +1,15 @@
-import type { IFormService } from "@Domain/services/form/IFormService";
-import type { IFormBaseService } from "@Domain/services/form/IFormBaseService";
-import type { IFormResponseService } from "@Domain/services/form/IFormResponseService";
-import type { IFormPublicService } from "@Domain/services/form/IFormPublicService";
-import type { Result } from "@shared/result";
-import type { CreateFormDto } from "@Domain/dto/forms/CreateFormDto";
-import type { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
-import type { FormQuestionDto } from "@Domain/dto/forms/FormQuestionDto";
-import type { FormResponseDto } from "@Domain/dto/forms/FormResponseDto";
-import type { FormSummaryDto } from "@Domain/dto/forms/FormSummaryDto";
-import type { UpdateFormDto } from "@Domain/dto/forms/UpdateFormDto";
-import type { FormResponseStatsDto } from "@Domain/services/form/IFormResponseService";
+import type { IFormService } from "../../../Domain/services/form/IFormService";
+import type { IFormBaseService } from "../../../Domain/services/form/IFormBaseService";
+import type { IFormResponseService } from "../../../Domain/services/form/IFormResponseService";
+import type { IFormPublicService } from "../../../Domain/services/form/IFormPublicService";
+import type { Result } from "../../../shared/result";
+import type { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
+import type { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
+import type { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
+import type { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
+import type { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
+import type { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
+import type { FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormService implements IFormService {
   constructor(

@@ -1,15 +1,15 @@
-import type { Result } from "@shared/result";
-import { Err, Ok } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { ITwoFactorService, TotpSetupResult } from "@Domain/services/auth/twofa/ITwoFactorService";
-import type { ISuperAdminRepository } from "@Domain/repositories/admin/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
-import type { IFacultyRepository } from "@Domain/repositories/institution/IFacultyRepository";
-import type { IUniversityRepository } from "@Domain/repositories/institution/IUniversityRepository";
-import type { AdminProfileDto, AdminTotpConfirmResult } from "@Domain/services/auth/IAuthService";
-import type { IAdminAuthService } from "@Domain/services/auth/IAdminAuthService";
-import type { ITokenService } from "@Domain/services/auth/token/ITokenService";
-import type { PlanService } from "@Application/services/plan/PlanService";
+import type { Result } from "../../../shared/result";
+import { Err, Ok } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { ITwoFactorService, TotpSetupResult } from "../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
+import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
+import type { IAdminAuthService } from "../../../Domain/services/auth/IAdminAuthService";
+import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
+import type { PlanService } from "../plan/PlanService";
 
 export type { IAdminAuthService };
 

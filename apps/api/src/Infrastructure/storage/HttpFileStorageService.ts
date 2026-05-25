@@ -1,4 +1,4 @@
-import type { IFileStorageProvider, UploadResult } from "@Domain/ports/IFileStorageProvider";
+import type { IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
 
 export interface FileStorageConfig {
   baseUrl: string;

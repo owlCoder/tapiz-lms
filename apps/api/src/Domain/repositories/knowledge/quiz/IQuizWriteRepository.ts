@@ -1,9 +1,9 @@
-import type { Result } from "@shared/result";
-import type { Quiz } from "@Domain/models/Quiz";
+import type { Result } from "../../../../shared/result";
+import type { Quiz } from "../../../models/Quiz";
 import type {
   CreateQuizDto,
   UpdateQuizDto,
-} from "@Domain/dto/knowledge/QuizDto";
+} from "../../../dto/knowledge/QuizDto";
 
 export interface IQuizWriteRepository {
   create(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>>;

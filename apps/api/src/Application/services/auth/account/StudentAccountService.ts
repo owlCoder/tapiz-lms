@@ -1,14 +1,14 @@
 ﻿import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "@shared/result";
-import { StatusByCode, ErrorCode } from "@shared/errorCode";
-import { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
-import { RegisterStudentDto } from "@Domain/dto/auth/RegisterStudentDto";
-import { StudentProfileDto } from "@Domain/dto/common/StudentProfileDto";
-import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
-import { IStudentAccountService } from "@Domain/services/auth/account/IStudentAccountService";
-import { IEmailService } from "@Domain/ports/IEmailService";
-import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES, DEFAULT_STUDENT_PASSWORD } from "@shared/config";
+import { Result, Err, Ok } from "../../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
+import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
+import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
+import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
+import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
+import { IEmailService } from "../../../../Domain/ports/IEmailService";
+import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES, DEFAULT_STUDENT_PASSWORD } from "../../../../shared/config";
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(

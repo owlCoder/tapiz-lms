@@ -1,6 +1,6 @@
-﻿import { Result } from "@shared/result";
-import { PageQuery, PageResult } from "@shared/pagination";
-import { Notification } from "@Domain/models/Notification";
+﻿import { Result } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
+import { Notification } from "../../models/Notification";
 
 export interface SendNotificationDto {
   subjectId: number;

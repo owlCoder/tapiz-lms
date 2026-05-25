@@ -1,9 +1,9 @@
 import { Hono } from "hono";
-import type { IPostService } from "@Domain/services/post/IPostService";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { requireFeature } from "@Presentation/middleware/planGuard";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { intParam } from "@Presentation/middleware/params";
+import type { IPostService } from "../../Domain/services/post/IPostService";
+import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
+import { sendError } from "../middleware/errorHandler";
+import { intParam } from "../middleware/params";
 
 export function createPostRouter(postService: IPostService): Hono {
   const r = new Hono();

@@ -1,10 +1,10 @@
 import "dotenv/config";
 import { serve } from "@hono/node-server";
-import { app } from "@/app";
-import { pool } from "@Infrastructure/db/index";
-import { stopAttendanceFlushWorker } from "@Infrastructure/cache/attendanceBuffer";
-import { startWorkers } from "@Infrastructure/di/container";
-import { getAppLogger } from "@Infrastructure/logging/appLogger";
+import { app } from "./app";
+import { pool } from "./Infrastructure/db/index";
+import { stopAttendanceFlushWorker } from "./Infrastructure/cache/attendanceBuffer";
+import { startWorkers } from "./Infrastructure/di/container";
+import { getAppLogger } from "./Infrastructure/logging/appLogger";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
 startWorkers();

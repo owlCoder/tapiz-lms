@@ -1,5 +1,5 @@
-import type { Result } from "@shared/result";
-import type { MaterialAttachmentDto } from "@Domain/dto/materials/MaterialAttachmentDto";
+import type { Result } from "../../../shared/result";
+import type { MaterialAttachmentDto } from "../../dto/materials/MaterialAttachmentDto";
 
 export interface PublicTokenDto {
   token: string;

@@ -1,11 +1,11 @@
 ﻿import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { students } from "@Infrastructure/db/schema";
-import { Student } from "@Domain/models/Student";
-import { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import { PageQuery, PageResult } from "@shared/pagination";
+import type { Db } from "../../db/index";
+import { students } from "../../db/schema";
+import { Student } from "../../../Domain/models/Student";
+import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,

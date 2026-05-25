@@ -1,5 +1,5 @@
-﻿import { Result } from "@shared/result";
-import { ScoreColumn } from "@Domain/models/ScoreColumn";
+﻿import { Result } from "../../../shared/result";
+import { ScoreColumn } from "../../models/ScoreColumn";
 
 export interface IScoreColumnRepository {
   addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>>;

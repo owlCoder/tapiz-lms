@@ -1,8 +1,8 @@
-﻿import type { Db } from "@Infrastructure/db/index";
-import { scoreCells } from "@Infrastructure/db/schema";
-import { IScoreCellRepository } from "@Domain/repositories/scoresheet/IScoreCellRepository";
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
+﻿import type { Db } from "../../db/index";
+import { scoreCells } from "../../db/schema";
+import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 export class ScoreCellRepository implements IScoreCellRepository {
   constructor(private readonly db: Db) {}

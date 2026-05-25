@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import type { IMaintenanceService } from "@Domain/services/maintenance/IMaintenanceService";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
+import type { IMaintenanceService } from "../../Domain/services/maintenance/IMaintenanceService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
 
 export function createMaintenanceRouter(maintenanceService: IMaintenanceService): Hono {
   const r = new Hono();

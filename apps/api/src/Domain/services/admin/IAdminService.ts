@@ -1,8 +1,8 @@
-import type { Result } from "@shared/result";
-import type { FacultyManager } from "@Domain/models/FacultyManager";
-import type { Assistant } from "@Domain/models/Assistant";
-import type { Student } from "@Domain/models/Student";
-import type { PageQuery, PageResult } from "@shared/pagination";
+import type { Result } from "../../../shared/result";
+import type { FacultyManager } from "../../models/FacultyManager";
+import type { Assistant } from "../../models/Assistant";
+import type { Student } from "../../models/Student";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 export interface IAdminService {
   getAllFacultyManagers(): Promise<Result<FacultyManager[]>>;

@@ -1,4 +1,4 @@
-import { Subject } from "@Domain/models/Subject";
+import { Subject } from "./Subject";
 
 export type NotificationType = "ABSENCE_WARNING" | "THRESHOLD_EXCEEDED" | "INFO";
 

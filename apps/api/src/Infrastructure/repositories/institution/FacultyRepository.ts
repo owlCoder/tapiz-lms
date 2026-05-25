@@ -1,12 +1,12 @@
 ﻿import { eq } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { faculties } from "@Infrastructure/db/schema";
-import type { Faculty } from "@Domain/models/Faculty";
-import type { IFacultyRepository } from "@Domain/repositories/institution/IFacultyRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import type { ILogger } from "@Domain/ports/ILogger";
-import { getAppLogger } from "@Infrastructure/logging/appLogger";
+import type { Db } from "../../db/index";
+import { faculties } from "../../db/schema";
+import type { Faculty } from "../../../Domain/models/Faculty";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { getAppLogger } from "../../logging/appLogger";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {

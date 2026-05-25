@@ -1,5 +1,5 @@
-import type { Result } from "@shared/result";
-import type { FacultyManager } from "@Domain/models/FacultyManager";
+import type { Result } from "../../../shared/result";
+import type { FacultyManager } from "../../models/FacultyManager";
 
 export interface IFacultyManagerRepository {
   findByEmail(email: string): Promise<Result<FacultyManager | null>>;

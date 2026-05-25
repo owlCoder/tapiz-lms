@@ -1,8 +1,8 @@
-﻿import { Result } from "@shared/result";
-import { FormSummaryDto } from "@Domain/dto/forms/FormSummaryDto";
-import { FormDetailDto } from "@Domain/dto/forms/FormDetailDto";
-import { CreateFormDto } from "@Domain/dto/forms/CreateFormDto";
-import { UpdateFormDto } from "@Domain/dto/forms/UpdateFormDto";
+﻿import { Result } from "../../../shared/result";
+import { FormSummaryDto } from "../../dto/forms/FormSummaryDto";
+import { FormDetailDto } from "../../dto/forms/FormDetailDto";
+import { CreateFormDto } from "../../dto/forms/CreateFormDto";
+import { UpdateFormDto } from "../../dto/forms/UpdateFormDto";
 
 export interface IFormBaseRepository {
   listAll(): Promise<Result<FormSummaryDto[]>>;

@@ -1,5 +1,5 @@
-import type { Result } from "@shared/result";
-import type { TwoFaIdentity } from "@Domain/types";
+import type { Result } from "../../../shared/result";
+import type { TwoFaIdentity } from "../../types";
 
 /**
  * OCP / Strategy pattern — svaka rola implementira ovaj interfejs.

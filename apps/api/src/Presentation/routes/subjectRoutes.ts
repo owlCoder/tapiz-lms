@@ -1,13 +1,13 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { parseBody } from "@Presentation/middleware/validate";
-import { intParam, parsePageQuery } from "@Presentation/middleware/params";
-import { ISubjectService } from "@Domain/services/subject/ISubjectService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import { intParam, parsePageQuery } from "../middleware/params";
+import { ISubjectService } from "../../Domain/services/subject/ISubjectService";
 import {
   createSubjectSchema, updateSubjectSchema, reorderSchema,
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
-} from "@Presentation/schemas/subjectSchemas";
+} from "../schemas/subjectSchemas";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
   const r = new Hono();

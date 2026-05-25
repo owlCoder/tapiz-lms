@@ -1,1 +1,1 @@
-export * from "@Infrastructure/db/schema/index";
+export * from "./schema/index";

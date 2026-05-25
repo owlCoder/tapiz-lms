@@ -2,7 +2,7 @@ import {
   pgTable, serial, varchar, integer, boolean, timestamp,
   index, uniqueIndex,
 } from "drizzle-orm/pg-core";
-import { assistants, students } from "@Infrastructure/db/schema/auth.schema";
+import { assistants, students } from "./auth.schema";
 
 export const subjects = pgTable("subjects", {
   id:                   serial("id").primaryKey(),

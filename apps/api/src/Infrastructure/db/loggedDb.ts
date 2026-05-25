@@ -1,5 +1,5 @@
-import type { Db } from "@Infrastructure/db/index";
-import { getAppLogger } from "@Infrastructure/logging/appLogger";
+import type { Db } from "./index";
+import { getAppLogger } from "../logging/appLogger";
 
 const WRAPPED = Symbol("logged-db-wrapped");
 const proxyCache = new WeakMap<object, object>();

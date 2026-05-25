@@ -1,12 +1,12 @@
-﻿import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Post } from "@Domain/models/Post";
-import type { PostDetailDto } from "@Domain/dto/posts/PostDetailDto";
-import type { PostPage } from "@Domain/repositories/post/IPostRepository";
-import type { CreatePostDto } from "@Domain/dto/posts/CreatePostDto";
-import type { UpdatePostDto } from "@Domain/dto/posts/UpdatePostDto";
-import type { IPostRepository } from "@Domain/repositories/post/IPostRepository";
-import type { IPostBaseService } from "@Domain/services/post/IPostBaseService";
+﻿import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Post } from "../../../Domain/models/Post";
+import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
+import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";
+import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
+import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
+import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
 
 export class PostBaseService implements IPostBaseService {
   constructor(private readonly postRepo: IPostRepository) {}

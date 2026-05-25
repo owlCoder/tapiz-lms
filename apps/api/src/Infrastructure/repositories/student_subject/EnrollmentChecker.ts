@@ -1,8 +1,8 @@
 ﻿import { sql } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Err, Ok, Result } from "@shared/result";
-import { IEnrollmentChecker } from "@Domain/repositories/student_subject/IEnrollmentChecker";
+import type { Db } from "../../db/index";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, Result } from "../../../shared/result";
+import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 
 export class EnrollmentChecker implements IEnrollmentChecker {
   constructor(private readonly db: Db) {}

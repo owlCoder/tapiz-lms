@@ -1,14 +1,14 @@
-import type { IUniversityRepository } from "@Domain/repositories/institution/IUniversityRepository";
-import type { IFacultyRepository } from "@Domain/repositories/institution/IFacultyRepository";
-import type { IDepartmentRepository } from "@Domain/repositories/institution/IDepartmentRepository";
-import type { IChairRepository } from "@Domain/repositories/institution/IChairRepository";
-import type { University } from "@Domain/models/University";
-import type { Faculty } from "@Domain/models/Faculty";
-import type { Department } from "@Domain/models/Department";
-import type { Chair } from "@Domain/models/Chair";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Err } from "@shared/result";
-import type { IInstitutionService } from "@Domain/services/institution/IInstitutionService";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
+import type { University } from "../../../Domain/models/University";
+import type { Faculty } from "../../../Domain/models/Faculty";
+import type { Department } from "../../../Domain/models/Department";
+import type { Chair } from "../../../Domain/models/Chair";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Err } from "../../../shared/result";
+import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 const MAX_LOGO_BASE64_BYTES = 3 * 1024 * 1024; // ~2 MB decoded
 
 export class InstitutionService implements IInstitutionService {

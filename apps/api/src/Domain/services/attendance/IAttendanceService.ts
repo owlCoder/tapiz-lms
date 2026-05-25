@@ -1,5 +1,5 @@
-import { IAttendanceBaseService } from "@Domain/services/attendance/IAttendanceCoreService";
-import { IAttendanceStatisticsService } from "@Domain/services/attendance/IAttendanceStatisticsService";
+import { IAttendanceBaseService } from "./IAttendanceCoreService";
+import { IAttendanceStatisticsService } from "./IAttendanceStatisticsService";
 
 export interface IAttendanceService extends 
   IAttendanceBaseService, 

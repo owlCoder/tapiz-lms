@@ -1,21 +1,21 @@
 import { Hono } from "hono";
-import type { IAuthService } from "@Domain/services/auth/IAuthService";
-import { TwoFactorMethod } from "@Domain/services/auth/twofa/ITwoFactorService";
-import type { ITwoFactorService } from "@Domain/services/auth/twofa/ITwoFactorService";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { parseBody } from "@Presentation/middleware/validate";
+import type { IAuthService } from "../../Domain/services/auth/IAuthService";
+import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
 import {
   loginSchema, registerStudentSchema, changePasswordSchema,
   requestPasswordResetSchema, confirmPasswordResetSchema,
   updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema, verify2faSchema,
-} from "@Presentation/schemas/authSchemas";
+} from "../schemas/authSchemas";
 import jwt from "jsonwebtoken";
-import { JWT_SECRET, JWT_EXPIRY } from "@shared/config";
+import { JWT_SECRET, JWT_EXPIRY } from "../../shared/config";
 import { randomUUID } from "crypto";
-import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
-import { cacheKey } from "@shared/cacheKey";
-import type { JwtPayload } from "@Domain/types";
+import { getValkeyClient } from "../../Infrastructure/cache/valkeyClient";
+import { cacheKey } from "../../shared/cacheKey";
+import type { JwtPayload } from "../../Domain/types";
 
 type AuthPayload = JwtPayload & {
   temp?: boolean;

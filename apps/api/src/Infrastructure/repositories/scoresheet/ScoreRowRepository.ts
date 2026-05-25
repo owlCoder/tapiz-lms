@@ -1,12 +1,12 @@
 ﻿import { eq, and } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { scoreRows, scoreSheets, subjects } from "@Infrastructure/db/schema";
-import { ScoreRow } from "@Domain/models/ScoreRow";
-import { ScoreSheet } from "@Domain/models/ScoreSheet";
-import { Subject } from "@Domain/models/Subject";
-import { IScoreRowRepository } from "@Domain/repositories/scoresheet/IScoreRowRepository";
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import type { Db } from "../../db/index";
+import { scoreRows, scoreSheets, subjects } from "../../db/schema";
+import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { Subject } from "../../../Domain/models/Subject";
+import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}

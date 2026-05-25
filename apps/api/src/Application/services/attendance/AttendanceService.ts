@@ -1,13 +1,13 @@
-import type { IAttendanceService } from "@Domain/services/attendance/IAttendanceService";
-import type { IAttendanceBaseService } from "@Domain/services/attendance/IAttendanceCoreService";
-import type { IAttendanceStatisticsService } from "@Domain/services/attendance/IAttendanceStatisticsService";
-import type { Result } from "@shared/result";
-import type { Attendance } from "@Domain/models/Attendance";
-import type { AttendanceStats, AttendanceMatrix } from "@Domain/dto/attendance/AttendanceStats";
-import type { StudentStatsRow } from "@Domain/dto/attendance/StudentStatsRow";
-import type { ScanQRDto } from "@Domain/dto/attendance/ScanQRDto";
-import type { ScanResult } from "@Domain/dto/attendance/ScanResult";
-import type { PageQuery, PageResult } from "@shared/pagination";
+import type { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
+import type { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
+import type { IAttendanceStatisticsService } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
+import type { Result } from "../../../shared/result";
+import type { Attendance } from "../../../Domain/models/Attendance";
+import type { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
+import type { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+import type { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
+import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class AttendanceService implements IAttendanceService {
   constructor(

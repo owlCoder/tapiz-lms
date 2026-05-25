@@ -1,6 +1,6 @@
-﻿import { Result } from "@shared/result";
-import { ChangePasswordDto } from "@Domain/dto/auth/ChangePasswordDto";
-import { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
+﻿import { Result } from "../../../../shared/result";
+import { ChangePasswordDto } from "../../../dto/auth/ChangePasswordDto";
+import { AssistantProfileDto } from "../../../dto/common/AssistantProfileDto";
 
 export interface IAssistantAccountService {
   changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>>;

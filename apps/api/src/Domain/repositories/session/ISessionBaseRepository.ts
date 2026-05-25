@@ -1,6 +1,6 @@
-import { Result } from "@shared/result";
-import { Session } from "@Domain/models/Session";
-import { SessionType } from "@Domain/types";
+import { Result } from "../../../shared/result";
+import { Session } from "../../models/Session";
+import { SessionType } from "../../types";
 
 export interface ISessionBaseRepository {
   findAllBySubject(subjectId: number): Promise<Result<Session[]>>;

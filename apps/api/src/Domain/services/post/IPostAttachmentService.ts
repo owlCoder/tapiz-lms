@@ -1,5 +1,5 @@
-import type { Result } from "@shared/result";
-import type { PostAttachment } from "@Domain/models/PostAttachment";
+import type { Result } from "../../../shared/result";
+import type { PostAttachment } from "../../models/PostAttachment";
 
 export interface IPostAttachmentService {
   upload(assistantId: number, postId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<PostAttachment>>;

@@ -1,6 +1,6 @@
-﻿import type { Result } from "@shared/result";
-import type { PageQuery, PageResult } from "@shared/pagination";
-import type { Student } from "@Domain/models/Student";
+﻿import type { Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
+import type { Student } from "../../models/Student";
 
 export interface IStudentBaseService {
   getAllStudents(): Promise<Result<Student[]>>;

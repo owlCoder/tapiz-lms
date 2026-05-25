@@ -1,10 +1,10 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import * as crypto from "crypto";
-import { db, pool } from "@Infrastructure/db/index";
-import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "@Infrastructure/db/schema/status.schema";
+import { db, pool } from "../../Infrastructure/db/index";
+import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
 import { desc, eq, gt, lt } from "drizzle-orm";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
+import { authenticate, authorize } from "../middleware/auth";
 
 type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
 const FALLBACK_LANG: SupportedLang = "sr";

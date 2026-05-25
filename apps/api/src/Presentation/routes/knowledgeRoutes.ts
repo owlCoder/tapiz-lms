@@ -1,12 +1,12 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { requireFeature } from "@Presentation/middleware/planGuard";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { intParam } from "@Presentation/middleware/params";
-import type { IQuizService } from "@Domain/services/knowledge/IQuizService";
-import type { IQuestionBankService } from "@Domain/services/knowledge/IQuestionBankService";
-import type { IPracticalActivityService } from "@Domain/services/knowledge/IPracticalActivityService";
-import type { IQuestionTagService } from "@Domain/services/knowledge/IQuestionTagService";
+import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
+import { sendError } from "../middleware/errorHandler";
+import { intParam } from "../middleware/params";
+import type { IQuizService } from "../../Domain/services/knowledge/IQuizService";
+import type { IQuestionBankService } from "../../Domain/services/knowledge/IQuestionBankService";
+import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { IQuestionTagService } from "../../Domain/services/knowledge/IQuestionTagService";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,

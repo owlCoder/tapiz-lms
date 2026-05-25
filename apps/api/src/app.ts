@@ -5,14 +5,14 @@ import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 import { swaggerUI } from "@hono/swagger-ui";
 
-import { db } from "@Infrastructure/db/index";
-import { errorHandler } from "@Presentation/middleware/errorHandler";
-import { buildContainer } from "@Infrastructure/di/container";
+import { db } from "./Infrastructure/db/index";
+import { errorHandler } from "./Presentation/middleware/errorHandler";
+import { buildContainer } from "./Infrastructure/di/container";
 
-import type { RouteDescriptor } from "@Presentation/docs";
+import type { RouteDescriptor } from "./Presentation/docs";
 
-import { buildSwaggerDocsHtml } from "@Presentation/docsSwagger";
-import { buildOpenApiDocument } from "@Presentation/openapi/buildOpenApiDocument";
+import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
+import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 
 const API_VERSION =
   process.env.API_VERSION ??

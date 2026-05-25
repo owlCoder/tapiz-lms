@@ -1,11 +1,11 @@
 ﻿import { eq, and, asc } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { subjects, assistants, subjectAssistants } from "@Infrastructure/db/schema";
-import { Subject } from "@Domain/models/Subject";
-import { Assistant } from "@Domain/models/Assistant";
-import { ISubjectBaseRepository } from "@Domain/repositories/subject/ISubjectBaseRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
+import type { Db } from "../../db/index";
+import { subjects, assistants, subjectAssistants } from "../../db/schema";
+import { Subject } from "../../../Domain/models/Subject";
+import { Assistant } from "../../../Domain/models/Assistant";
+import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 // Safe subset — never read passwordHash / totpSecret for display
 const ASSISTANT_SAFE_COLS = {

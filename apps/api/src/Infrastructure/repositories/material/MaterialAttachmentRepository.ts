@@ -1,11 +1,11 @@
 ﻿import { eq, and } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { materialAttachments } from "@Infrastructure/db/schema";
-import { MaterialAttachment } from "@Domain/models/MaterialAttachment";
-import type { IMaterialAttachmentRepository } from "@Domain/repositories/material/IMaterialAttachmentRepository";
-import type { MaterialAttachmentDto } from "@Domain/dto/materials/MaterialAttachmentDto";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
+import type { Db } from "../../db/index";
+import { materialAttachments } from "../../db/schema";
+import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
+import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
+import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function rowToModel(row: typeof materialAttachments.$inferSelect): MaterialAttachment {
   return Object.assign(new MaterialAttachment(), row);

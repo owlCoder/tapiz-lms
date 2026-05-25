@@ -1,15 +1,15 @@
 ﻿import { eq, and, asc, desc, sql, count } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { materials, materialAttachments } from "@Infrastructure/db/schema";
-import { Material } from "@Domain/models/Material";
-import type { IMaterialRepository, MaterialPage } from "@Domain/repositories/material/IMaterialRepository";
-import type { MaterialDetailDto } from "@Domain/dto/materials/MaterialDetailDto";
-import type { MaterialSummaryDto } from "@Domain/dto/materials/MaterialSummaryDto";
-import type { MaterialAttachmentDto } from "@Domain/dto/materials/MaterialAttachmentDto";
-import type { CreateMaterialDto } from "@Domain/dto/materials/CreateMaterialDto";
-import type { UpdateMaterialDto } from "@Domain/dto/materials/UpdateMaterialDto";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
+import type { Db } from "../../db/index";
+import { materials, materialAttachments } from "../../db/schema";
+import { Material } from "../../../Domain/models/Material";
+import type { IMaterialRepository, MaterialPage } from "../../../Domain/repositories/material/IMaterialRepository";
+import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
+import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialSummaryDto";
+import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
+import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
+import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function rowToMaterial(row: typeof materials.$inferSelect): Material {
   return Object.assign(new Material(), row);

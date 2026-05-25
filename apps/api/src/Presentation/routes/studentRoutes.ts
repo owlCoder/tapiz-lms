@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { intParam, parsePageQuery } from "@Presentation/middleware/params";
-import { IStudentBaseService } from "@Domain/services/student/IStudentBaseService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { intParam, parsePageQuery } from "../middleware/params";
+import { IStudentBaseService } from "../../Domain/services/student/IStudentBaseService";
 
 export function createStudentRouter(studentService: IStudentBaseService): Hono {
   const r = new Hono();

@@ -1,7 +1,7 @@
-﻿import { Result } from "@shared/result";
-import { ScanQRDto } from "@Domain/dto/attendance/ScanQRDto";
-import { ScanResult } from "@Domain/dto/attendance/ScanResult";
-import { Attendance } from "@Domain/models/Attendance";
+﻿import { Result } from "../../../shared/result";
+import { ScanQRDto } from "../../dto/attendance/ScanQRDto";
+import { ScanResult } from "../../dto/attendance/ScanResult";
+import { Attendance } from "../../models/Attendance";
 
 export interface IAttendanceBaseService {
   scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>>;

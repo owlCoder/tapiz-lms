@@ -1,10 +1,10 @@
-import type { IQuizReadRepository } from "@Domain/repositories/knowledge/quiz/IQuizReadRepository";
-import type { IQuizWriteRepository } from "@Domain/repositories/knowledge/quiz/IQuizWriteRepository";
-import type { IQuizAttemptRepository } from "@Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
+import type { IQuizReadRepository } from "./IQuizReadRepository";
+import type { IQuizWriteRepository } from "./IQuizWriteRepository";
+import type { IQuizAttemptRepository } from "./IQuizAttemptRepository";
 
-export type { IQuizReadRepository } from "@Domain/repositories/knowledge/quiz/IQuizReadRepository";
-export type { IQuizWriteRepository } from "@Domain/repositories/knowledge/quiz/IQuizWriteRepository";
-export type { IQuizAttemptRepository } from "@Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
+export type { IQuizReadRepository } from "./IQuizReadRepository";
+export type { IQuizWriteRepository } from "./IQuizWriteRepository";
+export type { IQuizAttemptRepository } from "./IQuizAttemptRepository";
 
 export interface IQuizRepository
   extends IQuizReadRepository,

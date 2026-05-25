@@ -1,8 +1,8 @@
-import type { Result } from "@shared/result";
-import type { University } from "@Domain/models/University";
-import type { Faculty } from "@Domain/models/Faculty";
-import type { Department } from "@Domain/models/Department";
-import type { Chair } from "@Domain/models/Chair";
+import type { Result } from "../../../shared/result";
+import type { University } from "../../models/University";
+import type { Faculty } from "../../models/Faculty";
+import type { Department } from "../../models/Department";
+import type { Chair } from "../../models/Chair";
 
 export interface IInstitutionService {
   getAllUniversities(): Promise<Result<University[]>>;

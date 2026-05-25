@@ -1,13 +1,13 @@
 ﻿import { eq, and, asc, desc, count, inArray } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
+import type { Db } from "../../db/index";
 import {
   practicalActivities, activityAttachments, activitySubmissions, submissionFiles, students,
-} from "@Infrastructure/db/schema";
-import { PracticalActivity } from "@Domain/models/PracticalActivity";
-import { ActivityAttachment } from "@Domain/models/ActivityAttachment";
-import { ActivitySubmission } from "@Domain/models/ActivitySubmission";
-import { SubmissionFile } from "@Domain/models/SubmissionFile";
-import type { IPracticalActivityRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityRepository";
+} from "../../db/schema";
+import { PracticalActivity } from "../../../Domain/models/PracticalActivity";
+import { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
+import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
+import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,
@@ -16,9 +16,9 @@ import type {
   CreatePracticalActivityDto,
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
-} from "@Domain/dto/knowledge/PracticalActivityDto";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Ok, Err, type Result } from "@shared/result";
+} from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
 
 function rowToActivity(row: typeof practicalActivities.$inferSelect): PracticalActivity {
   const a = Object.assign(new PracticalActivity(), row);

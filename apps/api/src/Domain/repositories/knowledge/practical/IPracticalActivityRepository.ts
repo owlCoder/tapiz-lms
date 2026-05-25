@@ -1,12 +1,12 @@
-import type { IPracticalActivityReadRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityReadRepository";
-import type { IPracticalActivityWriteRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityWriteRepository";
-import type { IActivityAttachmentRepository } from "@Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
-import type { IActivitySubmissionRepository } from "@Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
+import type { IPracticalActivityReadRepository } from "./IPracticalActivityReadRepository";
+import type { IPracticalActivityWriteRepository } from "./IPracticalActivityWriteRepository";
+import type { IActivityAttachmentRepository } from "./IActivityAttachmentRepository";
+import type { IActivitySubmissionRepository } from "./IActivitySubmissionRepository";
 
-export type { IPracticalActivityReadRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityReadRepository";
-export type { IPracticalActivityWriteRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityWriteRepository";
-export type { IActivityAttachmentRepository } from "@Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
-export type { IActivitySubmissionRepository } from "@Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
+export type { IPracticalActivityReadRepository } from "./IPracticalActivityReadRepository";
+export type { IPracticalActivityWriteRepository } from "./IPracticalActivityWriteRepository";
+export type { IActivityAttachmentRepository } from "./IActivityAttachmentRepository";
+export type { IActivitySubmissionRepository } from "./IActivitySubmissionRepository";
 
 export interface IPracticalActivityRepository
   extends IPracticalActivityReadRepository,

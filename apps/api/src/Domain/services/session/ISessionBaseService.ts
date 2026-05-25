@@ -1,7 +1,7 @@
-import type { Result } from "@shared/result";
-import type { Session } from "@Domain/models/Session";
-import type { QRGenerateResult } from "@Domain/dto/common/QRGenerateResult";
-import type { SessionType } from "@Domain/types";
+import type { Result } from "../../../shared/result";
+import type { Session } from "../../models/Session";
+import type { QRGenerateResult } from "../../dto/common/QRGenerateResult";
+import type { SessionType } from "../../types";
 
 export interface ISessionBaseService {
   generateQR(assistantId: number, subjectId: number, sessionNumber: number, sessionType?: SessionType): Promise<Result<QRGenerateResult>>;

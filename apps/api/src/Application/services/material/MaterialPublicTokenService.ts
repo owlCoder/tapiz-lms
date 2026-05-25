@@ -1,10 +1,10 @@
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { IMaterialRepository } from "@Domain/repositories/material/IMaterialRepository";
-import type { IMaterialAttachmentRepository } from "@Domain/repositories/material/IMaterialAttachmentRepository";
-import type { IMaterialPublicTokenRepository } from "@Domain/repositories/material/IMaterialPublicTokenRepository";
-import type { IFileStorageProvider } from "@Domain/ports/IFileStorageProvider";
-import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "@Domain/services/material/IMaterialPublicTokenService";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
+import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
+import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "../../../Domain/services/material/IMaterialPublicTokenService";
 
 export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   constructor(

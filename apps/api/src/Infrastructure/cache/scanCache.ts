@@ -1,5 +1,5 @@
-import { getValkeyClient } from "@Infrastructure/cache/valkeyClient";
-import { cacheKey } from "@shared/cacheKey";
+import { getValkeyClient } from "./valkeyClient";
+import { cacheKey } from "../../shared/cacheKey";
 
 const ENROLLMENT_TTL_S = 24 * 3600;
 

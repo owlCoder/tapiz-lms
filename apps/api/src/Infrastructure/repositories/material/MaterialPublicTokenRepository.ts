@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { materialPublicTokens } from "@Infrastructure/db/schema";
-import { Result, Ok, Err } from "@shared/result";
-import { StatusByCode, ErrorCode } from "@shared/errorCode";
-import type { IMaterialPublicTokenRepository } from "@Domain/repositories/material/IMaterialPublicTokenRepository";
-import { MaterialPublicToken } from "@Domain/models/MaterialPublicToken";
+import type { Db } from "../../db/index";
+import { materialPublicTokens } from "../../db/schema";
+import { Result, Ok, Err } from "../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
+import { MaterialPublicToken } from "../../../Domain/models/MaterialPublicToken";
 
 export class MaterialPublicTokenRepository implements IMaterialPublicTokenRepository {
   constructor(private readonly db: Db) {}

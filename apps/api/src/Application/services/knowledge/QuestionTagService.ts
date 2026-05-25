@@ -1,11 +1,11 @@
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { IQuestionBankReadRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
-import type { IQuestionTagRepository } from "@Domain/repositories/knowledge/bank/IQuestionTagRepository";
-import type { IQuestionRepository } from "@Domain/repositories/knowledge/bank/IQuestionRepository";
-import type { IQuestionTagService } from "@Domain/services/knowledge/IQuestionTagService";
-import type { QuestionTag } from "@Domain/models/QuestionTag";
-import type { QuestionDrawDto } from "@Domain/dto/knowledge/QuestionBankDto";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
+import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { IQuestionTagService } from "../../../Domain/services/knowledge/IQuestionTagService";
+import type { QuestionTag } from "../../../Domain/models/QuestionTag";
+import type { QuestionDrawDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 
 export class QuestionTagService implements IQuestionTagService {
   constructor(

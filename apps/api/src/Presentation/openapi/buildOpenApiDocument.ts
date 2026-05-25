@@ -1,26 +1,26 @@
 import { z } from "zod";
 import type { ZodTypeAny } from "zod";
-import * as authSchemas from "@Presentation/schemas/authSchemas";
-import * as subjectSchemas from "@Presentation/schemas/subjectSchemas";
-import * as sessionSchemas from "@Presentation/schemas/sessionSchemas";
-import * as scoreSheetSchemas from "@Presentation/schemas/scoreSheetSchemas";
-import * as formSchemas from "@Presentation/schemas/formSchemas";
-import * as todoSchemas from "@Presentation/schemas/todoSchemas";
-import * as adminSchemas from "@Presentation/schemas/adminSchemas";
-import * as facultyManagerSchemas from "@Presentation/schemas/facultyManagerSchemas";
+import * as authSchemas from "../schemas/authSchemas";
+import * as subjectSchemas from "../schemas/subjectSchemas";
+import * as sessionSchemas from "../schemas/sessionSchemas";
+import * as scoreSheetSchemas from "../schemas/scoreSheetSchemas";
+import * as formSchemas from "../schemas/formSchemas";
+import * as todoSchemas from "../schemas/todoSchemas";
+import * as adminSchemas from "../schemas/adminSchemas";
+import * as facultyManagerSchemas from "../schemas/facultyManagerSchemas";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { RouteDescriptor } from "@Presentation/docs";
+import type { RouteDescriptor } from "../docs";
 
 const SCHEMA_MODULES: Record<string, Record<string, unknown>> = {
-  "@Presentation/schemas/authSchemas": authSchemas,
-  "@Presentation/schemas/subjectSchemas": subjectSchemas,
-  "@Presentation/schemas/sessionSchemas": sessionSchemas,
-  "@Presentation/schemas/scoreSheetSchemas": scoreSheetSchemas,
-  "@Presentation/schemas/formSchemas": formSchemas,
-  "@Presentation/schemas/todoSchemas": todoSchemas,
-  "@Presentation/schemas/adminSchemas": adminSchemas,
-  "@Presentation/schemas/facultyManagerSchemas": facultyManagerSchemas,
+  "../schemas/authSchemas": authSchemas,
+  "../schemas/subjectSchemas": subjectSchemas,
+  "../schemas/sessionSchemas": sessionSchemas,
+  "../schemas/scoreSheetSchemas": scoreSheetSchemas,
+  "../schemas/formSchemas": formSchemas,
+  "../schemas/todoSchemas": todoSchemas,
+  "../schemas/adminSchemas": adminSchemas,
+  "../schemas/facultyManagerSchemas": facultyManagerSchemas,
 };
 
 type SchemaRef = {
@@ -62,7 +62,7 @@ function extractSchemaImports(fileContent: string): Map<string, SchemaRef> {
   for (const match of fileContent.matchAll(importRegex)) {
     const rawSpecifiers = match[1] ?? "";
     const source = match[2] ?? "";
-    if (!source.startsWith("@Presentation/schemas/")) continue;
+    if (!source.includes("/schemas/")) continue;
 
     const specifiers = rawSpecifiers
       .split(",")

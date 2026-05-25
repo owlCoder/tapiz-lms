@@ -1,9 +1,9 @@
-import type { Result } from "@shared/result";
-import type { Post } from "@Domain/models/Post";
-import type { PostDetailDto } from "@Domain/dto/posts/PostDetailDto";
-import type { PostPage } from "@Domain/repositories/post/IPostRepository";
-import type { CreatePostDto } from "@Domain/dto/posts/CreatePostDto";
-import type { UpdatePostDto } from "@Domain/dto/posts/UpdatePostDto";
+import type { Result } from "../../../shared/result";
+import type { Post } from "../../models/Post";
+import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
+import type { PostPage } from "../../repositories/post/IPostRepository";
+import type { CreatePostDto } from "../../dto/posts/CreatePostDto";
+import type { UpdatePostDto } from "../../dto/posts/UpdatePostDto";
 
 export interface IPostBaseService {
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>>;

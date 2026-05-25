@@ -1,9 +1,9 @@
-﻿import { IAttendanceStatisticsService } from "@Domain/services/attendance/IAttendanceStatisticsService";
-import { IAttendanceStatisticsRepository } from "@Domain/repositories/attendance/IAttendanceStatisticsRepository";
-import { AttendanceStats, AttendanceMatrix } from "@Domain/dto/attendance/AttendanceStats";
-import { StudentStatsRow } from "@Domain/dto/attendance/StudentStatsRow";
-import { Result } from "@shared/result";
-import { PageQuery, PageResult } from "@shared/pagination";
+﻿import { IAttendanceStatisticsService } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
+import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
+import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
+import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+import { Result } from "../../../shared/result";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class AttendanceStatisticsService implements IAttendanceStatisticsService {
   constructor(private statsRepo: IAttendanceStatisticsRepository) {}

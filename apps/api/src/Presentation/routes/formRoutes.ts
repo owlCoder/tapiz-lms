@@ -1,11 +1,11 @@
 import { Hono } from "hono";
-import type { IFormService } from "@Domain/services/form/IFormService";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { requireFeature } from "@Presentation/middleware/planGuard";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { parseBody } from "@Presentation/middleware/validate";
-import { intParam } from "@Presentation/middleware/params";
-import { createFormSchema, updateFormSchema, submitResponseSchema, updateResponseSchema } from "@Presentation/schemas/formSchemas";
+import type { IFormService } from "../../Domain/services/form/IFormService";
+import { authenticate, authorize } from "../middleware/auth";
+import { requireFeature } from "../middleware/planGuard";
+import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import { intParam } from "../middleware/params";
+import { createFormSchema, updateFormSchema, submitResponseSchema, updateResponseSchema } from "../schemas/formSchemas";
 
 export function createFormRouter(formService: IFormService): Hono {
   const r = new Hono();

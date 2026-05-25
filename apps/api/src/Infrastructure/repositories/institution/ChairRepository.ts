@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { chairs } from "@Infrastructure/db/schema";
-import type { Chair } from "@Domain/models/Chair";
-import type { IChairRepository } from "@Domain/repositories/institution/IChairRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
+import type { Db } from "../../db/index";
+import { chairs } from "../../db/schema";
+import type { Chair } from "../../../Domain/models/Chair";
+import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
 
 function rowToChair(row: typeof chairs.$inferSelect): Chair {
   return {

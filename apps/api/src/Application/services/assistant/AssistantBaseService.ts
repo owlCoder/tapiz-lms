@@ -1,8 +1,8 @@
-﻿import type { Result } from "@shared/result";
-import type { Assistant } from "@Domain/models/Assistant";
-import type { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
-import type { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
-import type { IAssistantService } from "@Domain/services/assistant/IAssistantService";
+﻿import type { Result } from "../../../shared/result";
+import type { Assistant } from "../../../Domain/models/Assistant";
+import type { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
+import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import type { IAssistantService } from "../../../Domain/services/assistant/IAssistantService";
 
 export class AssistantBaseService implements IAssistantService {
   constructor(private readonly assistantRepo: IAssistantRepository) {}

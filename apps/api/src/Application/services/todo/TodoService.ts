@@ -1,8 +1,8 @@
-import type { ITodoRepository } from "@Domain/repositories/todo/ITodoRepository";
-import type { ITodoService } from "@Domain/services/todo/ITodoService";
-import type { AssistantTodo } from "@Domain/models/AssistantTodo";
-import type { CreateTodoDto, UpdateTodoDto } from "@Domain/dto/todos/TodoDto";
-import type { Result } from "@shared/result";
+import type { ITodoRepository } from "../../../Domain/repositories/todo/ITodoRepository";
+import type { ITodoService } from "../../../Domain/services/todo/ITodoService";
+import type { AssistantTodo } from "../../../Domain/models/AssistantTodo";
+import type { CreateTodoDto, UpdateTodoDto } from "../../../Domain/dto/todos/TodoDto";
+import type { Result } from "../../../shared/result";
 
 export class TodoService implements ITodoService {
   constructor(private readonly repo: ITodoRepository) {}

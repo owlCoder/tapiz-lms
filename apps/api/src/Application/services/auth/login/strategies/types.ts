@@ -1,10 +1,10 @@
-﻿import type { LoginResult } from "@Domain/dto/auth/LoginResult";
-import type { FacultyManager } from "@Domain/models/FacultyManager";
-import type { SuperAdmin } from "@Domain/models/SuperAdmin";
-import type { Assistant } from "@Domain/models/Assistant";
-import type { Student } from "@Domain/models/Student";
-import type { Result } from "@shared/result";
-import type { TwoFaIdentity } from "@Domain/types";
+﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import type { FacultyManager } from "../../../../../Domain/models/FacultyManager";
+import type { SuperAdmin } from "../../../../../Domain/models/SuperAdmin";
+import type { Assistant } from "../../../../../Domain/models/Assistant";
+import type { Student } from "../../../../../Domain/models/Student";
+import type { Result } from "../../../../../shared/result";
+import type { TwoFaIdentity } from "../../../../../Domain/types";
 
 export type LoginRole = "super_admin" | "faculty_manager" | "assistant" | "student";
 

@@ -1,11 +1,11 @@
-﻿import type { LoginResult } from "@Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Err, Ok, type Result } from "@shared/result";
-import type { IStudentBaseRepository } from "@Domain/repositories/student/IStudentBaseRepository";
-import type { ITwoFactorService } from "@Domain/services/auth/twofa/ITwoFactorService";
-import type { Student } from "@Domain/models/Student";
-import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "@Application/services/auth/login/strategies/types";
-import type { TwoFaIdentity } from "@Domain/types";
+﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
+import { Err, Ok, type Result } from "../../../../../shared/result";
+import type { IStudentBaseRepository } from "../../../../../Domain/repositories/student/IStudentBaseRepository";
+import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { Student } from "../../../../../Domain/models/Student";
+import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
+import type { TwoFaIdentity } from "../../../../../Domain/types";
 
 export class StudentLoginStrategy implements LoginRoleStrategy {
   readonly role = "student" as const;

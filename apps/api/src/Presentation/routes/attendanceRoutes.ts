@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "@Presentation/middleware/auth";
-import { sendError } from "@Presentation/middleware/errorHandler";
-import { intParam, requireBody, requireIntQuery, parsePageQuery } from "@Presentation/middleware/params";
-import { IAttendanceService } from "@Domain/services/attendance/IAttendanceService";
+import { authenticate, authorize } from "../middleware/auth";
+import { sendError } from "../middleware/errorHandler";
+import { intParam, requireBody, requireIntQuery, parsePageQuery } from "../middleware/params";
+import { IAttendanceService } from "../../Domain/services/attendance/IAttendanceService";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();

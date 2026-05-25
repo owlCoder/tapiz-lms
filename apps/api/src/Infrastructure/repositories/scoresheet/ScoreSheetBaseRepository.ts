@@ -1,14 +1,14 @@
 ﻿import { eq, desc, asc, sql } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { scoreSheets, scoreColumns, scoreRows, scoreCells, subjects } from "@Infrastructure/db/schema";
-import { ScoreSheet } from "@Domain/models/ScoreSheet";
-import { ScoreColumn } from "@Domain/models/ScoreColumn";
-import { ScoreRow } from "@Domain/models/ScoreRow";
-import { ScoreCell } from "@Domain/models/ScoreCell";
-import { Subject } from "@Domain/models/Subject";
-import { IScoreSheetBaseRepository } from "@Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { Result, Ok, Err } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
+import type { Db } from "../../db/index";
+import { scoreSheets, scoreColumns, scoreRows, scoreCells, subjects } from "../../db/schema";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
+import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { ScoreCell } from "../../../Domain/models/ScoreCell";
+import { Subject } from "../../../Domain/models/Subject";
+import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}

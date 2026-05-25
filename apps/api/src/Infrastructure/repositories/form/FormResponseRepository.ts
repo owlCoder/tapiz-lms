@@ -1,11 +1,11 @@
 ﻿import { eq, and, asc, desc } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { forms, formQuestions, formResponses } from "@Infrastructure/db/schema";
-import { Result, Ok, Err } from "@shared/result";
-import { StatusByCode, ErrorCode } from "@shared/errorCode";
-import { FormQuestionDto } from "@Domain/dto/forms/FormQuestionDto";
-import { FormResponseDto } from "@Domain/dto/forms/FormResponseDto";
-import { IFormResponseRepository } from "@Domain/repositories/form/IFormResponseRepository";
+import type { Db } from "../../db/index";
+import { forms, formQuestions, formResponses } from "../../db/schema";
+import { Result, Ok, Err } from "../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
+import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
+import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
 
 function normalizeAnswers(input: unknown): Record<string, string | string[]> {
   if (!input || typeof input !== "object") return {};

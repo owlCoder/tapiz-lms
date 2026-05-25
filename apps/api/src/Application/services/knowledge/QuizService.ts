@@ -1,19 +1,19 @@
-import { Ok, Err, type Result } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { Quiz } from "@Domain/models/Quiz";
-import type { IQuizReadRepository } from "@Domain/repositories/knowledge/quiz/IQuizReadRepository";
-import type { IQuizWriteRepository } from "@Domain/repositories/knowledge/quiz/IQuizWriteRepository";
-import type { IQuizAttemptRepository } from "@Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
-import type { IQuestionRepository } from "@Domain/repositories/knowledge/bank/IQuestionRepository";
-import type { IScoreColumnRepository } from "@Domain/repositories/scoresheet/IScoreColumnRepository";
-import type { IScoreRowRepository } from "@Domain/repositories/scoresheet/IScoreRowRepository";
-import type { IScoreCellRepository } from "@Domain/repositories/scoresheet/IScoreCellRepository";
+import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { Quiz } from "../../../Domain/models/Quiz";
+import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
+import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
+import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
   AttemptAnswerResultDto,
-} from "@Domain/dto/knowledge/QuizDto";
-import type { IQuizService, QuestionStatsDto, QuestionStatEntry } from "@Domain/services/knowledge/IQuizService";
+} from "../../../Domain/dto/knowledge/QuizDto";
+import type { IQuizService, QuestionStatsDto, QuestionStatEntry } from "../../../Domain/services/knowledge/IQuizService";
 
 export class QuizService implements IQuizService {
   constructor(

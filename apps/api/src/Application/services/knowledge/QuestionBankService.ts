@@ -1,14 +1,14 @@
-import { Ok, Err, type Result } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { QuestionBank } from "@Domain/models/QuestionBank";
-import type { IQuestionBankReadRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
-import type { IQuestionBankWriteRepository } from "@Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
-import type { IQuestionRepository } from "@Domain/repositories/knowledge/bank/IQuestionRepository";
+import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { QuestionBank } from "../../../Domain/models/QuestionBank";
+import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
+import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
-} from "@Domain/dto/knowledge/QuestionBankDto";
-import type { IQuestionBankService } from "@Domain/services/knowledge/IQuestionBankService";
+} from "../../../Domain/dto/knowledge/QuestionBankDto";
+import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
 
 export class QuestionBankService implements IQuestionBankService {
   constructor(

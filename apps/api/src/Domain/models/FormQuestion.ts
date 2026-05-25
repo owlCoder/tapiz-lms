@@ -1,5 +1,5 @@
-import { Form } from "@Domain/models/Form";
-import { QuestionOptions } from "@Domain/dto/forms/FormQuestionDto";
+import { Form } from "./Form";
+import { QuestionOptions } from "../dto/forms/FormQuestionDto";
 
 export class FormQuestion {
   id!: number;

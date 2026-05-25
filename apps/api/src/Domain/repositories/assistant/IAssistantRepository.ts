@@ -1,7 +1,7 @@
-﻿import { Result } from "@shared/result";
-import { Assistant } from "@Domain/models/Assistant";
-import { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
-import { PageQuery, PageResult } from "@shared/pagination";
+﻿import { Result } from "../../../shared/result";
+import { Assistant } from "../../models/Assistant";
+import { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export interface IAssistantRepository {
   findByEmail(email: string): Promise<Result<Assistant | null>>;

@@ -1,11 +1,11 @@
 ﻿import { eq, and } from "drizzle-orm";
-import type { Db } from "@Infrastructure/db/index";
-import { subjects, assistants, subjectAssistants } from "@Infrastructure/db/schema";
-import { Subject } from "@Domain/models/Subject";
-import { ISubjectAssistantBaseRepository } from "@Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import { SubjectAssistantDto } from "@Domain/dto/subject/SubjectAssistantDto";
+import type { Db } from "../../db/index";
+import { subjects, assistants, subjectAssistants } from "../../db/schema";
+import { Subject } from "../../../Domain/models/Subject";
+import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   constructor(private readonly db: Db) {}

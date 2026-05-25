@@ -1,7 +1,7 @@
-import type { Result } from "@shared/result";
-import type { Assistant } from "@Domain/models/Assistant";
-import type { Department } from "@Domain/models/Department";
-import type { Chair } from "@Domain/models/Chair";
+import type { Result } from "../../../shared/result";
+import type { Assistant } from "../../models/Assistant";
+import type { Department } from "../../models/Department";
+import type { Chair } from "../../models/Chair";
 
 export interface IFacultyManagerService {
   getProfile(managerId: number): Promise<Result<any>>;

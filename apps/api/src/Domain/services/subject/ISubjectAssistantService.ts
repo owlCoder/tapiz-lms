@@ -1,6 +1,6 @@
-﻿import { Result } from "@shared/result";
-import { Subject } from "@Domain/models/Subject";
-import { SubjectAssistantDto } from "@Domain/dto/subject/SubjectAssistantDto";
+﻿import { Result } from "../../../shared/result";
+import { Subject } from "../../models/Subject";
+import { SubjectAssistantDto } from "../../dto/subject/SubjectAssistantDto";
 
 export interface ISubjectAssistantService {
   getMySubjects(assistantId: number): Promise<Result<Subject[]>>; // subjects where assistant is assigned (owner or co-assistant)

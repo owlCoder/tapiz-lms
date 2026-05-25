@@ -1,11 +1,11 @@
-﻿import { Ok, Err, type Result } from "@shared/result";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import type { PracticalActivity } from "@Domain/models/PracticalActivity";
-import type { ActivityAttachment } from "@Domain/models/ActivityAttachment";
-import type { SubmissionFile } from "@Domain/models/SubmissionFile";
-import type { IPracticalActivityRepository } from "@Domain/repositories/knowledge/practical/IPracticalActivityRepository";
-import type { IFileStorageProvider } from "@Domain/ports/IFileStorageProvider";
-import { MAX_TASK_FILE_SIZE } from "@shared/fileUpload";
+﻿import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
+import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
+import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import { MAX_TASK_FILE_SIZE } from "../../../shared/fileUpload";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,
@@ -14,8 +14,8 @@ import type {
   CreatePracticalActivityDto,
   UpdatePracticalActivityDto,
   GradeSubmissionDto,
-} from "@Domain/dto/knowledge/PracticalActivityDto";
-import type { IPracticalActivityService } from "@Domain/services/knowledge/IPracticalActivityService";
+} from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(

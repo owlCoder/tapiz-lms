@@ -1,12 +1,12 @@
-﻿import type { LoginResult } from "@Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Err, Ok, type Result } from "@shared/result";
-import type { IFacultyManagerRepository } from "@Domain/repositories/admin/IFacultyManagerRepository";
-import type { ITwoFactorService } from "@Domain/services/auth/twofa/ITwoFactorService";
-import type { ITokenService } from "@Domain/services/auth/token/ITokenService";
-import type { FacultyManager } from "@Domain/models/FacultyManager";
-import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "@Application/services/auth/login/strategies/types";
-import type { TwoFaIdentity } from "@Domain/types";
+﻿import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
+import { Err, Ok, type Result } from "../../../../../shared/result";
+import type { IFacultyManagerRepository } from "../../../../../Domain/repositories/admin/IFacultyManagerRepository";
+import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITokenService } from "../../../../../Domain/services/auth/token/ITokenService";
+import type { FacultyManager } from "../../../../../Domain/models/FacultyManager";
+import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
+import type { TwoFaIdentity } from "../../../../../Domain/types";
 
 export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
   readonly role = "faculty_manager" as const;

@@ -1,14 +1,14 @@
-import type { ISubjectService } from "@Domain/services/subject/ISubjectService";
-import type { ISubjectBaseService } from "@Domain/services/subject/ISubjectBaseService";
-import type { ISubjectAssistantService } from "@Domain/services/subject/ISubjectAssistantService";
-import type { ISubjectEnrollmentService } from "@Domain/services/subject/ISubjectEnrollmentService";
-import type { Result } from "@shared/result";
-import type { Subject } from "@Domain/models/Subject";
-import type { StudentSubject } from "@Domain/models/StudentSubject";
-import type { SubjectAssistantDto } from "@Domain/dto/subject/SubjectAssistantDto";
-import type { CreateSubjectDto } from "@Domain/dto/subject/CreateSubjectDto";
-import type { PageQuery, PageResult } from "@shared/pagination";
-import type { Student } from "@Domain/models/Student";
+import type { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
+import type { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
+import type { ISubjectAssistantService } from "../../../Domain/services/subject/ISubjectAssistantService";
+import type { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";
+import type { Result } from "../../../shared/result";
+import type { Subject } from "../../../Domain/models/Subject";
+import type { StudentSubject } from "../../../Domain/models/StudentSubject";
+import type { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
+import type { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
+import type { Student } from "../../../Domain/models/Student";
 
 export class SubjectService implements ISubjectService {
   constructor(

@@ -1,10 +1,10 @@
-﻿import { StatusByCode, ErrorCode } from "@shared/errorCode";
-import { Err, Ok, Result } from "@shared/result";
-import { IAccessHelper } from "@Domain/services/scoresheet/access_helper/IAccessHelper";
-import { ITransferService } from "@Domain/services/scoresheet/transfer/ITransferService";
-import { IScoreCellRepository } from "@Domain/repositories/scoresheet/IScoreCellRepository";
-import { IScoreRowRepository } from "@Domain/repositories/scoresheet/IScoreRowRepository";
-import { IScoreSheetBaseRepository } from "@Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+﻿import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { Err, Ok, Result } from "../../../../shared/result";
+import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
+import { ITransferService } from "../../../../Domain/services/scoresheet/transfer/ITransferService";
+import { IScoreCellRepository } from "../../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { IScoreRowRepository } from "../../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import { IScoreSheetBaseRepository } from "../../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 
 export class TransferService implements ITransferService {
   constructor(

@@ -1,12 +1,12 @@
 ﻿import { eq, asc, ilike, or, and, sql } from "drizzle-orm";
-import { PageQuery, PageResult } from "@shared/pagination";
-import type { Db } from "@Infrastructure/db/index";
-import { assistants } from "@Infrastructure/db/schema";
-import { Assistant } from "@Domain/models/Assistant";
-import { IAssistantRepository } from "@Domain/repositories/assistant/IAssistantRepository";
-import { ErrorCode, StatusByCode } from "@shared/errorCode";
-import { Result, Ok, Err } from "@shared/result";
-import { AssistantProfileDto } from "@Domain/dto/common/AssistantProfileDto";
+import { PageQuery, PageResult } from "../../../shared/pagination";
+import type { Db } from "../../db/index";
+import { assistants } from "../../db/schema";
+import { Assistant } from "../../../Domain/models/Assistant";
+import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err } from "../../../shared/result";
+import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
   return Object.assign(new Assistant(), row);
