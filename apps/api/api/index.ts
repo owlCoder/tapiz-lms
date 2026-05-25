@@ -1,14 +1,13 @@
 import 'module-alias/register';
 import "dotenv/config";
 import type { IncomingMessage, ServerResponse } from "http";
-import { db, pool } from "../src/Infrastructure/db/index";
-import { registerRoutes, app } from "../src/app";
+import { pool } from "../src/Infrastructure/db/index";
+import { app } from "../src/app";
 import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
 import { getAppLogger } from "../src/Infrastructure/logging/appLogger";
 
 export const config = { runtime: "nodejs" };
 
-registerRoutes(app, db);
 const logger = getAppLogger();
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
