@@ -6,27 +6,22 @@ const ACADEMIC_EMAIL_REGEX = /@(.*\.)?(ac\.rs|edu\.rs)$/i;
 function transliterateSrb(str: string): string {
   return str
     // First: Cyrillic -> Latin.
-    .replace(/[\u0430\u0410]/g, "a").replace(/[\u0431\u0411]/g, "b").replace(/[\u0432\u0412]/g, "v")
-    .replace(/[\u0433\u0413]/g, "g").replace(/[\u0434\u0414]/g, "d").replace(/[\u0435\u0415]/g, "e")
-    .replace(/[\u0436\u0416]/g, "z").replace(/[\u0437\u0417]/g, "z").replace(/[\u0438\u0418]/g, "i")
-    .replace(/[\u0458\u0408]/g, "j").replace(/[\u043a\u041a]/g, "k").replace(/[\u043b\u041b]/g, "l")
-    .replace(/[\u0459\u0409]/g, "lj")
-    .replace(/[\u043c\u041c]/g, "m").replace(/[\u043d\u041d]/g, "n")
-    .replace(/[\u045a\u040a]/g, "nj")
-    .replace(/[\u043e\u041e]/g, "o").replace(/[\u043f\u041f]/g, "p").replace(/[\u0440\u0420]/g, "r")
-    .replace(/[\u0441\u0421]/g, "s").replace(/[\u0442\u0422]/g, "t").replace(/[\u0443\u0423]/g, "u")
-    .replace(/[\u0444\u0424]/g, "f").replace(/[\u0445\u0425]/g, "h").replace(/[\u0446\u0426]/g, "c")
-    .replace(/[\u0447\u0427]/g, "c").replace(/[\u045b\u040b]/g, "c")
-    .replace(/[\u0448\u0428]/g, "s")
-    .replace(/[\u045f\u040f]/g, "dz")
-    .replace(/[\u0452\u0402]/g, "dj")
+    .replace(/[аА]/g, "a").replace(/[бБ]/g, "b").replace(/[вВ]/g, "v")
+    .replace(/[гГ]/g, "g").replace(/[дД]/g, "d").replace(/[еЕ]/g, "e")
+    .replace(/[жЖ]/g, "z").replace(/[зЗ]/g, "z").replace(/[иИ]/g, "i")
+    .replace(/[јЈ]/g, "j").replace(/[кК]/g, "k").replace(/[лЛ]/g, "l")
+    .replace(/[љЉ]/g, "lj").replace(/[мМ]/g, "m").replace(/[нН]/g, "n")
+    .replace(/[њЊ]/g, "nj").replace(/[оО]/g, "o").replace(/[пП]/g, "p")
+    .replace(/[рР]/g, "r").replace(/[сС]/g, "s").replace(/[тТ]/g, "t")
+    .replace(/[уУ]/g, "u").replace(/[фФ]/g, "f").replace(/[хХ]/g, "h")
+    .replace(/[цЦ]/g, "c").replace(/[чЧ]/g, "c").replace(/[ћЋ]/g, "c")
+    .replace(/[шШ]/g, "s").replace(/[џЏ]/g, "dz").replace(/[ђЂ]/g, "dj")
     // Then: Latin diacritics -> ASCII.
-    .replace(/[\u010d\u0107\u0106\u010c]/g, "c")
-    .replace(/[\u0161\u0160]/g, "s")
-    .replace(/[\u017e\u017d]/g, "z")
-    .replace(/[\u0111\u0110]/g, "dj")
-    .replace(/d[\u017e\u017d]/g, "dz")
-    .replace(/D[\u017e\u017d]/g, "dz")
+    .replace(/[čćČĆ]/g, "c")
+    .replace(/[šŠ]/g, "s")
+    .replace(/[žŽ]/g, "z")
+    .replace(/[đĐ]/g, "dj")
+    .replace(/dž/gi, "dz")
     // Finally: keep only a-z and digits.
     .replace(/[^a-z0-9]/gi, "");
 }

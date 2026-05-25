@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
@@ -7,6 +8,8 @@ import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
 import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
+import { matchesQuery } from "../../../utils/search";
+import { useDebounce } from "../../../shared/hooks/useDebounce";
 
 interface AvailableProps {
   pageStudents: Student[];
@@ -32,6 +35,22 @@ export function AvailableStudentList({
   onEnroll, onBatchEnroll, onPageChange, onClearFilter, filterBar, searchValue, onSearchChange,
 }: AvailableProps) {
   const { t } = useTranslation("subjects");
+  const debouncedSearch = useDebounce(searchValue, 1500);
+  const visibleStudents = useMemo(() => {
+    const q = debouncedSearch.trim();
+    if (!q) return pageStudents;
+    return pageStudents.filter((s) =>
+      matchesQuery(
+        q,
+        `${s.lastName} ${s.firstName}`,
+        `${s.firstName} ${s.lastName}`,
+        `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+        `${s.smer}${s.indexNumber}/${s.enrollmentYear}`,
+        String(s.indexNumber),
+        s.smer,
+      )
+    );
+  }, [pageStudents, debouncedSearch]);
   return (
     <div className="card">
       <div className="flex items-center justify-between pb-2">
@@ -65,21 +84,21 @@ export function AvailableStudentList({
       {!loadingEnrolled && filterBar}
       {!loadingEnrolled && (
         <div className="mt-2">
-          <SearchInput value={searchValue} onChange={onSearchChange} placeholder={t("enrollment.searchPlaceholder", "Pretraga")} />
+          <SearchInput value={searchValue} onChange={onSearchChange} placeholder={t("enrollment.searchPlaceholder")} />
         </div>
       )}
 
       {loadingEnrolled ? (
         <SkeletonRows />
-      ) : filteredCount === 0 ? (
+      ) : visibleStudents.length === 0 ? (
         <NoStudentsState
-          message={hasActiveFilter ? t("enrollment.emptyFiltered") : t("enrollment.emptyAvailable")}
+          message={debouncedSearch.trim() ? t("enrollment.emptyFiltered") : hasActiveFilter ? t("enrollment.emptyFiltered") : t("enrollment.emptyAvailable")}
           className="py-6"
         />
       ) : (
         <>
           <div className="">
-            {pageStudents.map((s) => {
+            {visibleStudents.map((s) => {
               const { bg, text } = smerStyle(s.smer);
               return (
                 <>

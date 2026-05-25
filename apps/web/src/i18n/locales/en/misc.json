@@ -198,6 +198,8 @@
       "maintenance": "Maintenance",
       "news": "News",
       "info": "Info"
-    }
+    },
+    "searchPlaceholder": "Search posts...",
+    "noResults": "No posts match your search."
   }
 }

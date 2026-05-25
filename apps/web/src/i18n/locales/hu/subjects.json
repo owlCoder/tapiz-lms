@@ -22,9 +22,9 @@
   },
   "confirm": {
     "archiveTitle": "Tantárgy archiválása",
-    "archiveDesc": "A(z) {{name}} tantárgy deaktiválódik.",
+    "archiveDesc": "A(z) {{name}} tantárgy inaktívvá válik, és el lesz távolítva a tantárgyak listájából az újbóli aktiválásig.",
     "activateTitle": "Tantárgy aktiválása",
-    "activateDesc": "A(z) {{name}} tantárgy újraaktiválódik.",
+    "activateDesc": "A(z) {{name}} tantárgy újra aktiválva lesz, és láthatóvá válik a tantárgy résztvevői számára.",
     "activating": "Aktiválás"
   },
   "tabs": {
@@ -341,7 +341,8 @@
     "enroll": "Felvétel",
     "emptyFiltered": "A kiválasztott szűrőknek nem felel meg egyetlen hallgató sem.",
     "emptyEnrolled": "Nincs felvett hallgató.",
-    "emptyAvailable": "Minden aktív hallgató már fel van véve."
+    "emptyAvailable": "Minden aktív hallgató már fel van véve.",
+    "searchPlaceholder": "Hallgatók keresése..."
   },
   "selfEnrollment": {
     "tabAvailable": "Elérhető",

@@ -21,10 +21,10 @@
     "orderError": "Error saving subject order"
   },
   "confirm": {
-    "archiveTitle": "Archive subject",
-    "archiveDesc": "Subject {{name}} will be deactivated.",
-    "activateTitle": "Activate subject",
-    "activateDesc": "Subject {{name}} will be reactivated.",
+    "archiveTitle": "Archive Course",
+    "archiveDesc": "The course {{name}} will become inactive and removed from the course list until it is reactivated.",
+    "activateTitle": "Activate Course",
+    "activateDesc": "The course {{name}} will be reactivated and visible to course participants again.",
     "activating": "Activating"
   },
   "tabs": {
@@ -362,6 +362,7 @@
     "enroll": "Enroll",
     "emptyFiltered": "No students match the selected filters.",
     "emptyEnrolled": "No enrolled students.",
-    "emptyAvailable": "All active students are already enrolled."
+    "emptyAvailable": "All active students are already enrolled.",
+    "searchPlaceholder": "Search students..."
   }
 }

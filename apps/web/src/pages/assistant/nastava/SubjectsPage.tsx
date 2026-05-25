@@ -20,6 +20,7 @@ import { useAvailableStudents } from "../../../features/subjects/hooks/useSubjec
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import { SubjectDetailPanel } from "../../../features/subjects/components/SubjectDetailPanel";
+import { useDebounce } from "../../../shared/hooks/useDebounce";
 
 type PanelTab = "studenti" | "asistenti";
 type SubjectTab = "aktivni" | "neaktivni";
@@ -55,24 +56,25 @@ export default function SubjectsPage() {
   const form = useSubjectForm();
 
   const [availableFilters, setAvailableFilters] = useState({ smer: "", enrollmentYear: "", search: "" });
+  const debouncedAvailableSearch = useDebounce(availableFilters.search, 1500);
 
   const { data: enrolledStudents = [], isLoading: loadingEnrolled } =
     useSubjectStudents(selectedSubject?.id ?? null);
 
-  const { data: availablePageResult, isLoading: loadingAvailableBase, isFetching: fetchingAvailable } =
+  const { data: availablePageResult, isLoading: loadingAvailableBase } =
     useAvailableStudents(
       selectedSubject?.id ?? null, availablePage, STUDENTS_PER_PAGE,
       {
         smer: availableFilters.smer || undefined,
         enrollmentYear: availableFilters.enrollmentYear ? Number(availableFilters.enrollmentYear) : undefined,
-        search: availableFilters.search || undefined,
+        search: debouncedAvailableSearch || undefined,
       },
     );
 
   const availableStudents = availablePageResult?.data ?? [];
   const availableTotalCount = availablePageResult?.total ?? 0;
   const availableTotalPages = availablePageResult?.totalPages ?? 1;
-  const loadingAvailable = loadingAvailableBase || fetchingAvailable;
+  const loadingAvailable = loadingAvailableBase;
 
   const invalidateAvailableStudents = () => {
     if (!selectedSubject) return;
@@ -80,7 +82,7 @@ export default function SubjectsPage() {
       queryKey: qk.availableStudents(selectedSubject.id, availablePage, STUDENTS_PER_PAGE, {
         smer: availableFilters.smer || undefined,
         enrollmentYear: availableFilters.enrollmentYear ? Number(availableFilters.enrollmentYear) : undefined,
-        search: availableFilters.search || undefined,
+        search: debouncedAvailableSearch || undefined,
       }),
     });
   };

@@ -363,6 +363,8 @@
     "toastCreateError": "Echec de l'enregistrement de la publication.",
     "toastUpdateError": "Echec de la mise a jour de la publication.",
     "toastLoadError": "Echec du chargement des publications.",
-    "create": "Creer"
+    "create": "Creer",
+    "searchPlaceholder": "Rechercher des publications...",
+    "noResults": "Aucune publication ne correspond a la recherche."
   }
 }

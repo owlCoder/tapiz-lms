@@ -12,6 +12,7 @@ import type { NewsPost, NewsPostType } from "../../features/news/models/NewsPost
 import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 import { compressImageToDataUrl } from "../../features/news/utils/imageCompression";
 import { useToast } from "../../shared/hooks/useToast";
+import { matchesQuery } from "../../utils/search";
 
 const DATA_IMAGE_REGEX = /(data:image\/[a-z0-9.+-]+;base64,[^)\s]+)/gi;
 
@@ -45,6 +46,7 @@ export default function AdminNewsPage() {
   const [showComposer, setShowComposer] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   const typeOptions: Array<{ value: NewsPostType; label: string }> = useMemo(() => ([
     { value: "maintenance", label: t("news.types.maintenance") },
@@ -60,6 +62,13 @@ export default function AdminNewsPage() {
   }, [contentMarkdown, imageDataById]);
 
   const previewHtml = useMemo(() => renderMarkdownToHtml(contentForSubmit), [contentForSubmit]);
+  const filteredPosts = useMemo(() => {
+    const value = query.trim();
+    if (!value) return posts;
+    return posts.filter((post) =>
+      matchesQuery(value, post.title, post.summary, post.contentMarkdown, t(`news.types.${post.type}`))
+    );
+  }, [posts, query, t]);
 
   const resetForm = () => {
     setTitle("");
@@ -255,13 +264,37 @@ export default function AdminNewsPage() {
               <Icon.FileText size={14} />
               {t("news.postsTitle")}
             </h2>
-            {loading && <div className="text-sm text-txt-3">{t("news.loading")}</div>}
+            <div className="relative max-w-xl">
+              <Icon.Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-txt-4" />
+              <input
+                className="input-field pl-9"
+                placeholder={t("news.searchPlaceholder")}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+            {loading && (
+              <div className="space-y-3">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="border border-border bg-ink-200 p-4 space-y-3 animate-pulse">
+                    <div className="h-5 w-56 bg-ink-300" />
+                    <div className="h-4 w-40 bg-ink-300" />
+                    <div className="h-4 w-[80%] bg-ink-300" />
+                  </div>
+                ))}
+              </div>
+            )}
             {!loading && posts.length === 0 && (
               <div className="border border-dashed border-border-hi p-6 text-sm text-txt-3 text-center">
                 {t("news.empty")}
               </div>
             )}
-            {posts.map((post) => (
+            {!loading && posts.length > 0 && filteredPosts.length === 0 && (
+              <div className="border border-dashed border-border-hi p-6 text-sm text-txt-3 text-center">
+                {t("news.noResults")}
+              </div>
+            )}
+            {!loading && filteredPosts.map((post) => (
               <article key={post.id} className="border border-border bg-ink-200 p-4 space-y-2">
                 <div className="flex items-center justify-between gap-3">
                   <div>

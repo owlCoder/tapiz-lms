@@ -198,6 +198,8 @@
       "maintenance": "Maintenance",
       "news": "Actualites",
       "info": "Informations"
-    }
+    },
+    "searchPlaceholder": "Rechercher des publications...",
+    "noResults": "Aucune publication ne correspond a la recherche."
   }
 }

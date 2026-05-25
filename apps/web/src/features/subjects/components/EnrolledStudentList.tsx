@@ -65,7 +65,7 @@ export function EnrolledStudentList({
       {!loadingEnrolled && filterBar}
       {!loadingEnrolled && (
         <div className="mt-2">
-          <SearchInput value={searchValue} onChange={onSearchChange} placeholder={t("enrollment.searchPlaceholder", "Pretraga")} />
+          <SearchInput value={searchValue} onChange={onSearchChange} placeholder={t("enrollment.searchPlaceholder")} />
         </div>
       )}
 

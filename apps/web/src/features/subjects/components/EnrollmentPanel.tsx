@@ -6,6 +6,7 @@ import { SmerFilterBar } from "./SmerFilterBar";
 import { YearFilterBar } from "./YearFilterBar";
 import { AvailableStudentList } from "./AvailableStudentList";
 import { EnrolledStudentList } from "./EnrolledStudentList";
+import { useDebounce } from "../../../shared/hooks/useDebounce";
 
 const STUDENTS_PER_PAGE = 10;
 
@@ -60,6 +61,7 @@ export function EnrollmentPanel({
   const [enrolledFilterSmers, setEnrolledFilterSmers] = useState<Set<string>>(new Set());
   const [enrolledYearFilter, setEnrolledYearFilter] = useState<Set<number>>(new Set());
   const [enrolledSearch, setEnrolledSearch] = useState("");
+  const debouncedEnrolledSearch = useDebounce(enrolledSearch, 1500);
 
   const sortedEnrolled = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.student.indexNumber - b.student.indexNumber),
@@ -79,8 +81,8 @@ export function EnrollmentPanel({
     let f = sortedEnrolled;
     if (enrolledFilterSmers.size > 0) f = f.filter((ss) => enrolledFilterSmers.has(ss.student.smer));
     if (enrolledYearFilter.size > 0) f = f.filter((ss) => enrolledYearFilter.has(ss.student.enrollmentYear));
-    if (enrolledSearch.trim()) {
-      const q = enrolledSearch.trim().toLowerCase();
+    if (debouncedEnrolledSearch.trim()) {
+      const q = debouncedEnrolledSearch.trim().toLowerCase();
       f = f.filter((ss) =>
         `${ss.student.lastName} ${ss.student.firstName}`.toLowerCase().includes(q) ||
         `${ss.student.firstName} ${ss.student.lastName}`.toLowerCase().includes(q) ||
@@ -88,7 +90,7 @@ export function EnrollmentPanel({
       );
     }
     return f;
-  }, [sortedEnrolled, enrolledFilterSmers, enrolledYearFilter, enrolledSearch]);
+  }, [sortedEnrolled, enrolledFilterSmers, enrolledYearFilter, debouncedEnrolledSearch]);
 
   const enrolledTotalPages = Math.max(1, Math.ceil(filteredEnrolled.length / STUDENTS_PER_PAGE));
   const enrolledPageStudents = filteredEnrolled.slice(

@@ -363,6 +363,8 @@
     "toastCreateError": "Nem sikerult menteni a bejegyzest.",
     "toastUpdateError": "Nem sikerult frissiteni a bejegyzest.",
     "toastLoadError": "Nem sikerult betolteni a bejegyzeseket.",
-    "create": "Letrehozas"
+    "create": "Letrehozas",
+    "searchPlaceholder": "Bejegyzesek keresese...",
+    "noResults": "Nincs a keresesnek megfelelo bejegyzes."
   }
 }

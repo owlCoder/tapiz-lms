@@ -21,10 +21,10 @@
     "orderError": "Erreur lors de l'enregistrement de l'ordre des matières"
   },
   "confirm": {
-    "archiveTitle": "Archiver la matière",
-    "archiveDesc": "La matière {{name}} sera désactivée.",
-    "activateTitle": "Activer la matière",
-    "activateDesc": "La matière {{name}} sera réactivée.",
+    "archiveTitle": "Archivage du cours",
+    "archiveDesc": "Le cours {{name}} deviendra inactif et sera retiré de la liste des cours jusqu'à sa réactivation.",
+    "activateTitle": "Activation du cours",
+    "activateDesc": "Le cours {{name}} sera réactivé et visible par les participants du cours.",
     "activating": "Activation"
   },
   "tabs": {
@@ -220,12 +220,12 @@
     "contentLabel": "Contenu",
     "attachmentsLabel": "Pièces jointes",
     "addFile": "Ajouter un fichier",
-    "uploading": "Téléversement...",
+    "uploading": "Envoi en cours...",
     "noAttachments": "Aucun fichier joint.",
     "visibleToStudents": "Visible par les étudiants",
     "draftNotVisible": "Brouillon (non visible par les étudiants)",
     "cancel": "Annuler",
-    "saveChanges": "Enregistrer",
+    "saveChanges": "Enregistrer les modifications",
     "createPost": "Créer",
     "editModalTitle": "Modifier la publication",
     "newModalTitle": "Nouvelle publication",
@@ -234,13 +234,20 @@
     "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Entrez le titre de la publication",
     "preview": "APERÇU",
-    "uploading": "Envoi en cours...",
-    "saveChanges": "Enregistrer les modifications",
     "editor": {
-      "bold": "Gras (Ctrl+B)", "italic": "Italique (Ctrl+I)", "strike": "Barré",
-      "code": "Code en ligne", "heading1": "Titre 1", "heading2": "Titre 2", "heading3": "Titre 3",
-      "bulletList": "Liste à puces", "orderedList": "Liste numérotée", "blockquote": "Citation",
-      "codeBlock": "Bloc de code", "undo": "Annuler (Ctrl+Z)", "redo": "Rétablir (Ctrl+Y)"
+      "bold": "Gras (Ctrl+B)",
+      "italic": "Italique (Ctrl+I)",
+      "strike": "Barré",
+      "code": "Code en ligne",
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "heading3": "Titre 3",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "blockquote": "Citation",
+      "codeBlock": "Bloc de code",
+      "undo": "Annuler (Ctrl+Z)",
+      "redo": "Rétablir (Ctrl+Y)"
     }
   },
   "list": {
@@ -334,7 +341,8 @@
     "enroll": "Inscrire",
     "emptyFiltered": "Aucun étudiant ne correspond aux filtres sélectionnés.",
     "emptyEnrolled": "Aucun étudiant inscrit.",
-    "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits."
+    "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits.",
+    "searchPlaceholder": "Rechercher des étudiants..."
   },
   "selfEnrollment": {
     "tabAvailable": "Disponibles",

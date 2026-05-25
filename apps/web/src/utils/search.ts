@@ -3,7 +3,7 @@ export function normalise(s: string) {
   return s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/\p{M}/gu, "");
 }
 
 export function matchesQuery(query: string, ...fields: string[]) {

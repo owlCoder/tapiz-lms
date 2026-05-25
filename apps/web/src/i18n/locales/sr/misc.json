@@ -198,6 +198,8 @@
       "maintenance": "Održavanje",
       "news": "Vesti",
       "info": "Informacije"
-    }
+    },
+    "searchPlaceholder": "Pretraga vesti...",
+    "noResults": "Nema rezultata za ovu pretragu."
   }
 }

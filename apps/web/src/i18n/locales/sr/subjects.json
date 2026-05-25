@@ -22,9 +22,9 @@
   },
   "confirm": {
     "archiveTitle": "Arhiviranje predmeta",
-    "archiveDesc": "Predmet {{name}} biće deaktiviran.",
+    "archiveDesc": "Predmet {{name}} postaje neaktivan i uklanja se iz prikaza predmeta do njegove ponovne aktivacije.",
     "activateTitle": "Aktiviranje predmeta",
-    "activateDesc": "Predmet {{name}} će biti ponovo aktiviran.",
+    "activateDesc": "Predmet {{name}} će biti ponovo aktiviran i vidljiv učesnicima predmeta.",
     "activating": "Aktiviranje"
   },
   "tabs": {
@@ -362,6 +362,7 @@
     "enroll": "Upiši",
     "emptyFiltered": "Nema studenata za izabrane filtere.",
     "emptyEnrolled": "Nema upisanih studenata.",
-    "emptyAvailable": "Svi aktivni studenti su već upisani."
+    "emptyAvailable": "Svi aktivni studenti su već upisani.",
+    "searchPlaceholder": "Pretražite studente..."
   }
 }

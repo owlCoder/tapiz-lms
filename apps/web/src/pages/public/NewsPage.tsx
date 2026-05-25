@@ -8,6 +8,7 @@ import { renderMarkdownToHtml } from "../../features/news/utils/markdown";
 import * as Icon from "../../shared/components/icons";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { useNamespace } from "../../i18n/useNamespace";
+import { matchesQuery } from "../../utils/search";
 
 const FIRST_IMAGE_REGEX = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/i;
 
@@ -44,6 +45,7 @@ export default function NewsPage() {
   const { id: postId } = useParams<{ id: string }>();
   const [posts, setPosts] = useState<NewsPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const run = async () => {
@@ -83,7 +85,14 @@ export default function NewsPage() {
   const isDetail = Boolean(postId);
   const canonical = isDetail ? `/news/${postId}` : "/news";
   const locale = LOCALE_MAP[i18n.language] ?? "sr-Latn-RS";
-  const isSingle = !isDetail && cards.length === 1;
+  const filteredCards = useMemo(() => {
+    const value = query.trim();
+    if (!value) return cards;
+    return cards.filter((post) =>
+      matchesQuery(value, post.title, post.summary, typeLabel[post.type], post.contentMarkdown)
+    );
+  }, [cards, query, typeLabel]);
+  const isSingle = !isDetail && filteredCards.length === 1;
 
   const formatPostDate = (value: string) =>
     new Date(value).toLocaleDateString(locale, { year: "numeric", month: "numeric", day: "numeric" });
@@ -102,7 +111,32 @@ export default function NewsPage() {
           />
           {!isDetail && <p className="text-sm text-txt-3 mt-2 mb-8">{t("news.listIntro")}</p>}
 
-          {loading && <div className="text-sm text-txt-3">{t("news.loading")}</div>}
+          {!isDetail && (
+            <div className="relative mb-5 max-w-xl">
+              <Icon.Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-txt-4" />
+              <input
+                className="input-field pl-9"
+                placeholder={t("news.searchPlaceholder")}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+          )}
+
+          {loading && !isDetail && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div key={idx} className="border border-border bg-ink-200 animate-pulse">
+                  <div className="h-46 border-b border-border bg-ink-300" />
+                  <div className="p-4 space-y-3">
+                    <div className="h-4 w-40 bg-ink-300" />
+                    <div className="h-6 w-[90%] bg-ink-300" />
+                    <div className="h-4 w-[75%] bg-ink-300" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {!loading && cards.length === 0 && !isDetail && (
             <div className="border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
@@ -110,9 +144,9 @@ export default function NewsPage() {
             </div>
           )}
 
-          {!isDetail && (
+          {!isDetail && !loading && filteredCards.length > 0 && (
             <div className={isSingle ? "grid grid-cols-1 gap-4" : "grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3"}>
-              {cards.map((post) => (
+              {filteredCards.map((post) => (
                 <article
                   key={post.id}
                   className={`border border-border bg-ink-200 cursor-pointer overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-border-hi focus-visible:-translate-y-1 focus-visible:border-border-hi ${isSingle ? "md:grid md:grid-cols-[minmax(280px,38%)_1fr]" : ""}`}
@@ -145,13 +179,32 @@ export default function NewsPage() {
             </div>
           )}
 
+          {!isDetail && !loading && cards.length > 0 && filteredCards.length === 0 && (
+            <div className="border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
+              {t("news.noResults")}
+            </div>
+          )}
+
           {isDetail && !loading && !selectedPost && (
             <div className="border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
               {t("news.notFound")} <Link className="text-primary-300 underline" to="/news">{t("news.backToList")}</Link>
             </div>
           )}
 
-          {isDetail && selectedPost && (
+          {isDetail && loading && (
+            <article className="w-full border border-border-hi bg-ink-200 p-[1.1rem] animate-pulse">
+              <div className="h-4 w-44 bg-ink-300" />
+              <div className="mt-3 h-8 w-[65%] bg-ink-300" />
+              <div className="mt-3 h-5 w-[40%] bg-ink-300" />
+              <div className="mt-5 space-y-2">
+                <div className="h-4 w-full bg-ink-300" />
+                <div className="h-4 w-[94%] bg-ink-300" />
+                <div className="h-4 w-[88%] bg-ink-300" />
+              </div>
+            </article>
+          )}
+
+          {isDetail && !loading && selectedPost && (
             <article className="w-full border border-border-hi bg-ink-200 p-[1.1rem] animate-fade-in-up">
               <div className="flex items-center gap-2">
                 <span className={TAG_CLASS}>{typeLabel[selectedPost.type]}</span>

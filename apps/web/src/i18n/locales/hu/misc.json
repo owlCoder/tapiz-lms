@@ -198,6 +198,8 @@
       "maintenance": "Karbantartas",
       "news": "Hirek",
       "info": "Informaciok"
-    }
+    },
+    "searchPlaceholder": "Bejegyzesek keresese...",
+    "noResults": "Nincs a keresesnek megfelelo bejegyzes."
   }
 }

@@ -363,6 +363,8 @@
     "toastCreateError": "Greška pri čuvanju vesti.",
     "toastUpdateError": "Greška pri izmeni vesti.",
     "toastLoadError": "Greška pri učitavanju vesti.",
-    "create": "Kreiraj"
+    "create": "Kreiraj",
+    "searchPlaceholder": "Pretraga vesti...",
+    "noResults": "Nema rezultata za ovu pretragu."
   }
 }
