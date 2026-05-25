@@ -23,8 +23,15 @@ export default function AdminNewsPage() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [imageBusy, setImageBusy] = useState(false);
+  const [imageDataById, setImageDataById] = useState<Record<string, string>>({});
 
-  const previewHtml = useMemo(() => renderMarkdownToHtml(contentMarkdown), [contentMarkdown]);
+  const contentForSubmit = useMemo(() => {
+    return contentMarkdown.replace(/\(image:\/\/([a-z0-9-]+)\)/gi, (match, imageId: string) => {
+      const dataUrl = imageDataById[imageId];
+      return dataUrl ? `(${dataUrl})` : match;
+    });
+  }, [contentMarkdown, imageDataById]);
+  const previewHtml = useMemo(() => renderMarkdownToHtml(contentForSubmit), [contentForSubmit]);
 
   const load = async () => {
     setLoading(true);
@@ -46,13 +53,14 @@ export default function AdminNewsPage() {
       await newsService.create({
         title: title.trim(),
         summary: summary.trim(),
-        contentMarkdown: contentMarkdown.trim(),
+        contentMarkdown: contentForSubmit.trim(),
         type,
         published: false,
       });
       setTitle("");
       setSummary("");
       setContentMarkdown("");
+      setImageDataById({});
       setType("news");
       await load();
     } finally {
@@ -74,8 +82,10 @@ export default function AdminNewsPage() {
     setImageBusy(true);
     try {
       const dataUrl = await compressImageToDataUrl(file);
+      const imageId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       const safeName = file.name.replace(/\.[^.]+$/, "").replace(/\s+/g, "-").toLowerCase() || "image";
-      setContentMarkdown((prev) => `${prev}${prev ? "\n\n" : ""}![${safeName}](${dataUrl})`);
+      setImageDataById((prev) => ({ ...prev, [imageId]: dataUrl }));
+      setContentMarkdown((prev) => `${prev}${prev ? "\n\n" : ""}![${safeName}](image://${imageId})`);
     } finally {
       setImageBusy(false);
     }
@@ -164,4 +174,3 @@ export default function AdminNewsPage() {
     </Layout>
   );
 }
-

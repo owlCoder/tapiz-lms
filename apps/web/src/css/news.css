@@ -60,3 +60,7 @@
   border: 1px solid var(--color-border);
   margin-top: 0.5rem;
 }
+
+body.news-modal-open {
+  overflow: hidden;
+}

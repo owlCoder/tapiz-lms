@@ -243,7 +243,7 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
       {confirmDeleteQ && (
         <ConfirmDialog
           title={t("banks.deleteQuestionTitle")}
-          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "â€¦" : ""}" Ä‡e biti trajno obrisano.`}
+          description={`Pitanje "${confirmDeleteQ.text.slice(0, 60)}${confirmDeleteQ.text.length > 60 ? "…" : ""}" će biti trajno obrisano.`}
           confirmLabel={t("banks.deleteQuestionConfirm")}
           danger
           icon={<Icon.Trash size={16} />}

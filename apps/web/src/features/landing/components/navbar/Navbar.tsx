@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
-import { LogoMark, ChevronDown, Sun, Moon, Menu, X, CreditCard, HelpCircle, NavQrAttendance, NavScoresheet, NavAnalytics, NavSecurity } from "../../../../shared/components/icons";
+import { LogoMark, ChevronDown, Sun, Moon, Menu, X, CreditCard, HelpCircle, FileText, NavQrAttendance, NavScoresheet, NavAnalytics, NavSecurity } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 
@@ -131,6 +131,10 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <Link to="/news" className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
+              <span className="opacity-60"><FileText size={14} /></span>
+              Newsroom
+            </Link>
           </nav>
 
           {/* Right — desktop */}
@@ -244,6 +248,15 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <Link to="/news" onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
+            style={{ color: "var(--color-txt-2)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+          >
+            <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}><FileText size={14} /></span>
+            Newsroom
+          </Link>
 
           <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
 
