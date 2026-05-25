@@ -69,11 +69,11 @@
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
-    "deleteColDesc": "Ez az akció végleges.",
+    "deleteColDesc": "Ez a művelet végleges.",
     "deleteRowTitle": "Sor törlése",
     "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
     "deleteSheetTitle": "Lap törlése",
-    "deleteSheetDesc": "Az egész lap törlésre kerül. Ez az akció végleges."
+    "deleteSheetDesc": "Az egész lap törlésre kerül. Ez a művelet végleges."
   },
   "transfer": {
     "title": "Pontok átvitele",
@@ -128,9 +128,6 @@
     "vsCurrentTitle": "Összehasonlítás az aktuális lappal",
     "restoreTitle": "Visszaállítás",
     "deleteTitle": "Törlés"
-  },
-  "quiz": {
-    "attemptNumber": "#{{number}}"
   },
   "autoVersion": {
     "title": "Automatikus verziómentés",

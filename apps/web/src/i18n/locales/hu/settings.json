@@ -75,10 +75,10 @@
     "description": "Adja meg jelenlegi jelszavát és válasszon újat.",
     "currentPassword": "Jelenlegi jelszó",
     "newPassword": "Új jelszó",
-    "minChars": "Legal?bb 8 karakter",
+    "minChars": "Legalább 8 karakter",
     "confirmPassword": "Új jelszó megerősítése",
     "errors": {
-      "minLength": "Az ?j jelsz?nak legal?bb 8 karakteresnek kell lennie",
+      "minLength": "Az új jelszónak legalább 8 karakteresnek kell lennie",
       "noMatch": "A jelszavak nem egyeznek",
       "changeError": "Hiba a jelszó módosításakor"
     }

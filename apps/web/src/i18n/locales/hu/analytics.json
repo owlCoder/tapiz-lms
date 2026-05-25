@@ -19,14 +19,14 @@
     "sessionCount": "Megtartott foglalkozások",
     "avgAttendance": "Átlagos jelenlét",
     "total": "összesen",
-    "inNorm": "Normon belül (≤{{threshold}} hiányz.)",
+    "inNorm": "Normán belül (≤{{threshold}} hiányz.)",
     "outOf": "{{count}} hallgatóból"
   },
   "charts": {
     "trend": {
       "title": "Jelenléti trend foglalkozásonként",
       "subtitle": "Az összes rögzített jelenlét trendje foglalkozásonként",
-      "session": "T{{number}}",
+      "session": "F{{number}}",
       "dataset": "Jelen lévő hallgatók",
       "movingAvg": "Mozgóátlag",
       "yAxis": "Rögzített jelenlétek száma",
@@ -87,7 +87,7 @@
   "atRisk": {
     "allOk": "Minden hallgató a normán belül van",
     "allOkSub": "Egyetlen hallgató sem lépte túl a hiányzási küszöböt",
-    "absShort": "jelen.",
+    "absShort": "jelenlét",
     "remaining": "Még {{count}} megengedett"
   },
   "comparePage": {
@@ -179,7 +179,7 @@
     "trendDesc": "Felette = 50% válasz - zöld jelölő, alatta 50% sárga jelölő",
     "noData": "Nincs adat a kiválasztott tárgyhoz",
     "lowestSessions": "Legalacsonyabb válaszú foglalkozások",
-    "sessionLabel": "T{{number}}",
+    "sessionLabel": "F{{number}}",
     "sessionCount": "{{count}} / {{total}} ({{pct}}%)",
     "kpiAvg": "Átlagos jelenlét",
     "kpiEdge": "Küszöbön",

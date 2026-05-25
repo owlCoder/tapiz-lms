@@ -44,7 +44,7 @@
       "monitoring": "Figyelés alatt",
       "resolved": "Megoldva"
     },
-    "uptimeTitle": "Uptime — az utóbbi 30 nap",
+    "uptimeTitle": "Üzemidő — az utóbbi 30 nap",
     "uptimeNoData": "Nincs adat",
     "uptimeToday": "Ma",
     "uptimeDaysAgo": "{{count}} napja"
@@ -56,47 +56,56 @@
       "Nedovoljno": "Elégtelen"
     }
   },
-  "notFound": {
-    "code": "404",
-    "title": "Az oldal nem található",
-    "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
-    "tag": "ERR_ROUTE_NOT_FOUND",
-    "back": "Vissza",
-    "home": "Főoldal"
+  "session": {
+    "comparisonPage": {
+      "title": "Foglalkozások összehasonlítása",
+      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között",
+      "info": "Két kiválasztott alkalom jelenléti metszete: mely hallgatók voltak mindkettőn, csak az egyiken, vagy egyiken sem.",
+      "selectorTitle": "Tárgy és alkalmak kiválasztása",
+      "selectorSubtitle": "A hallgatókat a választott alkalmak jelenléte alapján csoportosítjuk",
+      "subjectLabel": "Tárgy",
+      "termA": "A alkalom",
+      "termB": "B alkalom",
+      "tabBoth": "Mindkét alkalom",
+      "tabOnlyA": "Csak A",
+      "tabOnlyB": "Csak B",
+      "tabNeither": "Egyik sem",
+      "tooltipBoth": "Hallgatók, akik az A és B alkalmon is jelen voltak",
+      "tooltipOnlyA": "Hallgatók, akik A alkalmon jelen voltak, B alkalmon nem",
+      "tooltipOnlyB": "Hallgatók, akik B alkalmon jelen voltak, A alkalmon nem",
+      "tooltipNeither": "Hallgatók, akik sem A, sem B alkalmon nem voltak jelen",
+      "kpiBoth": "Mindkét alkalom",
+      "kpiOnlyA": "Csak A alkalom",
+      "kpiOnlyB": "Csak B alkalom",
+      "kpiNeither": "Egyik alkalom sem",
+      "searchPlaceholder": "Hallgatók keresése...",
+      "emptySearch": "Nincs találat a keresési feltételre",
+      "emptyGroup": "Nincs hallgató ebben a csoportban",
+      "selectBoth": "Válasszon tárgyat és két alkalmat az összehasonlításhoz"
+    }
   },
-  "forbidden": {
-    "code": "403",
-    "title": "Hozzáférés megtagadva",
-    "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
-    "tag": "ERR_ACCESS_DENIED",
-    "back": "Vissza",
-    "home": "Főoldal"
-  },
-  "changelog": {
-    "path": "/changelog",
-    "label": "// változásnapló",
-    "title": "Változásnapló",
-    "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
-    "badges": {
-      "new": "ÚJ",
-      "improved": "FEJLESZTVE",
-      "fix": "JAVÍTÁS"
-    },
-    "tags": {
-      "release": "RELEASE",
-      "beta": "BETA",
-      "hotfix": "HOTFIX"
-    },
-    "empty": "A változásnapló nem elérhető.",
-    "back": "Vissza"
-  },
-  "maintenance": {
-    "title": "Tapiz rendszerfrissítés",
-    "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",
-    "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
-    "estimatedTime": "Becsült hátralévő idő",
-    "min": "perc",
-    "sec": "mp"
+  "todos": {
+    "title": "Teendőim",
+    "subtitle": "Személyes feladatlista",
+    "subtitleProgress": "{{done}} / {{total}} kész",
+    "placeholder": "Új feladat... (Enter a hozzáadáshoz)",
+    "add": "Hozzáad",
+    "empty": "Még nincs feladat. Add hozzá az elsőt!",
+    "pending": "Függőben ({{count}})",
+    "done": "Kész ({{count}})",
+    "ariaToggleOn": "Jelöld befejezetlenként",
+    "ariaToggleOff": "Jelöld befejezettként",
+    "ariaEdit": "Szerkesztés",
+    "ariaDelete": "Törlés",
+    "successCreate": "Feladat hozzáadva.",
+    "successEdit": "Feladat frissítve.",
+    "successDelete": "Feladat törölve.",
+    "errorCreate": "Nem sikerült hozzáadni a feladatot.",
+    "errorUpdate": "Nem sikerült frissíteni a feladatot.",
+    "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
+    "errorDelete": "Nem sikerült törölni a feladatot.",
+    "save": "Mentés",
+    "cancel": "Mégse"
   },
   "shared": {
     "closeTitle": "Bezárás",
@@ -131,75 +140,66 @@
     "timeExpiresInHours": "{{count}} óra múlva jár le",
     "timeExpiresInDays": "{{count}} nap múlva jár le"
   },
-  "session": {
-    "comparisonPage": {
-      "title": "Foglalkozások összehasonlítása",
-      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között",
-      "info": "Ket kivalasztott alkalom jelenleti metszete: mely hallgatok voltak mindkettőn, csak az egyiken, vagy egyiken sem.",
-      "selectorTitle": "Targy es alkalmak kivalasztasa",
-      "selectorSubtitle": "A hallgatokat a valasztott alkalmak jelenlete alapjan csoportositjuk",
-      "subjectLabel": "Targy",
-      "termA": "A alkalom",
-      "termB": "B alkalom",
-      "tabBoth": "Mindket alkalom",
-      "tabOnlyA": "Csak A",
-      "tabOnlyB": "Csak B",
-      "tabNeither": "Egyik sem",
-      "tooltipBoth": "Hallgatok, akik az A es B alkalmon is jelen voltak",
-      "tooltipOnlyA": "Hallgatok, akik A alkalmon jelen voltak, B alkalmon nem",
-      "tooltipOnlyB": "Hallgatok, akik B alkalmon jelen voltak, A alkalmon nem",
-      "tooltipNeither": "Hallgatok, akik sem A, sem B alkalmon nem voltak jelen",
-      "kpiBoth": "Mindket alkalom",
-      "kpiOnlyA": "Csak A alkalom",
-      "kpiOnlyB": "Csak B alkalom",
-      "kpiNeither": "Egyik alkalom sem",
-      "searchPlaceholder": "Hallgatok keresese...",
-      "emptySearch": "Nincs talalat a keresesi feltetelre",
-      "emptyGroup": "Nincs hallgato ebben a csoportban",
-      "selectBoth": "Valasszon targyat es ket alkalmat az osszehasonlitashoz"
-    }
+  "notFound": {
+    "code": "404",
+    "title": "Az oldal nem található",
+    "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Vissza",
+    "home": "Főoldal"
   },
-  "todos": {
-    "title": "Teendőim",
-    "subtitle": "Személyes feladatlista",
-    "subtitleProgress": "{{done}} / {{total}} kész",
-    "placeholder": "Új feladat... (Enter a hozzáadáshoz)",
-    "add": "Hozzáad",
-    "empty": "Még nincs feladat. Add hozzá az elsőt!",
-    "pending": "Függőben ({{count}})",
-    "done": "Kész ({{count}})",
-    "ariaToggleOn": "Jelöld befejezetlenként",
-    "ariaToggleOff": "Jelöld befejezettként",
-    "ariaEdit": "Szerkesztés",
-    "ariaDelete": "Törlés",
-    "successCreate": "Feladat hozzáadva.",
-    "successEdit": "Feladat frissítve.",
-    "successDelete": "Feladat törölve.",
-    "errorCreate": "Nem sikerült hozzáadni a feladatot.",
-    "errorUpdate": "Nem sikerült frissíteni a feladatot.",
-    "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
-    "errorDelete": "Nem sikerült törölni a feladatot.",
-    "save": "Mentés",
-    "cancel": "Mégse"
+  "forbidden": {
+    "code": "403",
+    "title": "Hozzáférés megtagadva",
+    "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Vissza",
+    "home": "Főoldal"
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// változásnapló",
+    "title": "Változásnapló",
+    "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
+    "badges": {
+      "new": "ÚJ",
+      "improved": "FEJLESZTVE",
+      "fix": "JAVÍTÁS"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "BÉTA",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "A változásnapló nem elérhető.",
+    "back": "Vissza"
+  },
+  "maintenance": {
+    "title": "Tapiz rendszerfrissítés",
+    "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",
+    "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
+    "estimatedTime": "Becsült hátralévő idő",
+    "min": "perc",
+    "sec": "mp"
   },
   "news": {
-    "metaTitle": "Hirek",
-    "metaDescription": "Tapiz legfrissebb hirei es karbantartasi bejelentesei.",
-    "label": "// newsroom",
-    "title": "Hirek es tajekoztatok",
-    "listIntro": "Rovid hirek attekintese. Kattintson egy kartyara a teljes bejegyzes megnyitasahoz.",
-    "detailIntro": "Reszletes bejegyzesnezet.",
-    "loading": "Betoltes...",
-    "empty": "Jelenleg nincs kozzetett hir.",
-    "readMore": "Hir megnyitasa",
-    "notFound": "A hir nem talalhato.",
-    "backToList": "Vissza a listahoz",
+    "metaTitle": "Hírek",
+    "metaDescription": "Tapiz legfrissebb hírei és karbantartási bejelentései.",
+    "label": "// hírek",
+    "title": "Hírek és tájékoztatók",
+    "listIntro": "Rövid hírek áttekintése. Kattintson egy kártyára a teljes bejegyzés megnyitásához.",
+    "detailIntro": "Részletes bejegyzésnézet.",
+    "loading": "Betöltés...",
+    "empty": "Jelenleg nincs közzétett hír.",
+    "readMore": "Hír megnyitása",
+    "notFound": "A hír nem található.",
+    "backToList": "Vissza a listához",
     "types": {
-      "maintenance": "Karbantartas",
-      "news": "Hirek",
-      "info": "Informaciok"
+      "maintenance": "Karbantartás",
+      "news": "Hírek",
+      "info": "Információk"
     },
-    "searchPlaceholder": "Bejegyzesek keresese...",
-    "noResults": "Nincs a keresesnek megfelelo bejegyzes."
+    "searchPlaceholder": "Bejegyzések keresése...",
+    "noResults": "Nincs a keresésnek megfelelő bejegyzés."
   }
 }

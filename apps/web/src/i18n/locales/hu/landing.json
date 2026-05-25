@@ -112,7 +112,7 @@
         "body": "TOTP Google Authenticatoron keresztül."
       },
       "qr": {
-        "label": "ROLLING QR",
+        "label": "FORGÓ QR",
         "title": "Visszaélhetetlen QR",
         "body": "30 mp-es frissítés, hallgatóhoz és foglalkozáshoz kötve."
       },
@@ -174,7 +174,7 @@
       }
     },
     "qrSecurity": {
-      "title": "Gördülő QR védelem",
+      "title": "Forgó QR védelem",
       "description": "Biztonságosabb. QR-kód, amelyet nem lehet lemásolni vagy visszaélni vele — 30 másodpercenként frissül.",
       "refreshLabel": "frissül",
       "hint": "Egyedi · Időkorlátos. Munkamenethez és hallgatóhoz kötött"
@@ -183,13 +183,7 @@
       "label": "JELENLÉT · 30 NAP",
       "title": "Jelenléti analitika",
       "description": "Átláthatóbb. Jelenléti trendek, pontszámeloszlások és minden hallgató előrehaladása — azonnal.",
-      "weeks": [
-        "1. hét",
-        "2. hét",
-        "3. hét",
-        "4. hét",
-        "5. hét"
-      ]
+      "weeks": ["1. hét", "2. hét", "3. hét", "4. hét", "5. hét"]
     }
   },
   "pricing": {
@@ -267,7 +261,7 @@
     "rows": [
       {
         "label": "Valós idejű QR jelenlét",
-        "note": "A régióban senkinek nincs gördülő QR-kódja, amely a hallgatóhoz kötődik"
+        "note": "A régióban senkinek nincs forgó QR-kódja, amely a hallgatóhoz kötődik"
       },
       {
         "label": "Pontozólapok automatikus képletekkel",

@@ -47,12 +47,22 @@
     "searchPlaceholder": "Hallgatók keresése...",
     "clearFilters": "Szűrők törlése"
   },
+  "attendanceTable": {
+    "colStudent": "Hallgató",
+    "colSession": "Foglalkozás",
+    "colType": "Foglalkozás típusa",
+    "colRecorded": "Rögzítve",
+    "colActions": "Műveletek",
+    "markAbsent": "Hiányzás",
+    "deleting": "Törlés...",
+    "empty": "Nincs rögzített jelenlét."
+  },
   "sessionTable": {
     "student": "Hallgató",
     "session": "Foglalkozás",
-    "colSession": "Alkalom",
+    "colSession": "Foglalkozás",
     "colType": "Típus",
-    "colStatus": "Állapot",
+    "colStatus": "Státusz",
     "colExpires": "Lejár",
     "colCreated": "Létrehozva",
     "colAttendance": "Jelenlét",
@@ -68,7 +78,7 @@
     "filterLow": "25% alatt",
     "filterAll": "Összes hallgató",
     "filterZeroTooltip": "Hallgatók, akiknek nincs rögzített foglalkozásuk",
-    "filterLowTooltip": "Hallgatók, akiknek a jelenléti aránya 25% alatt van",
+    "filterLowTooltip": "Hallgatók, akiknek a jelenléti aránya 25% alatt van az összes foglalkozáshoz képest",
     "searchPlaceholder": "Keresés név, azonosító alapján...",
     "colStudent": "Hallgató",
     "colIndex": "Azonosító",
@@ -87,6 +97,19 @@
   "donut": {
     "present": "Jelen",
     "absent": "Hiányzó"
+  },
+  "qrCard": {
+    "title": "Forgó QR",
+    "revokeBtn": "QR kód visszavonása",
+    "rotateBtn": "QR kód frissítése",
+    "rotateTitle": "QR kód manuális frissítése",
+    "sessionExpired": "FOGLALKOZÁS LEJÁRT",
+    "sessionNumber": "Foglalkozás #{{number}}",
+    "sessionFallback": "Foglalkozás",
+    "refreshesIn": "frissül",
+    "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
+    "rotateError": "Hiba a QR kód frissítésekor – kérjük próbálja manuálisan.",
+    "revokeError": "Hiba a QR kód visszavonásakor."
   },
   "shared": {
     "present": "Jelen",
@@ -122,24 +145,11 @@
       "deleteDesc": "Ez a művelet véglegesen törli a foglalkozást és az összes rögzített jelenlétet. Ez nem vonható vissza."
     }
   },
-  "qrCard": {
-    "title": "Forgó QR",
-    "revokeBtn": "QR kód visszavonása",
-    "rotateBtn": "QR kód forgatása",
-    "rotateTitle": "QR kód manuális frissítése",
-    "sessionExpired": "FOGLALKOZÁS LEJÁRT",
-    "sessionNumber": "Foglalkozás #{{number}}",
-    "sessionFallback": "Foglalkozás",
-    "refreshesIn": "frissül",
-    "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
-    "rotateError": "Hiba a QR kód forgatásakor – kérjük próbálja manuálisan.",
-    "revokeError": "Hiba a QR kód visszavonásakor."
-  },
   "qr": {
     "page": {
       "title": "QR kód létrehozása",
-      "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen rotál",
-      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz — a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan rotál.",
+      "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen frissül",
+      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz — a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan frissül.",
       "subjectLabel": "Tárgy",
       "typeLabel": "Foglalkozás típusa",
       "numberLabel": "Foglalkozás száma",
@@ -152,15 +162,5 @@
       "noActiveQRs": "Nincs aktív QR kód",
       "noActiveQRsHint": "Hozzon létre új kódot"
     }
-  },
-  "attendanceTable": {
-    "colStudent": "Hallgato",
-    "colSession": "Alkalom",
-    "colType": "Alkalom tipusa",
-    "colRecorded": "Rogzitve",
-    "colActions": "Muveletek",
-    "markAbsent": "Hianyzas",
-    "deleting": "Torles...",
-    "empty": "Nincs rogzitett jelenlet."
   }
 }

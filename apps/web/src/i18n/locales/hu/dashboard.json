@@ -14,6 +14,7 @@
     "morning": "Jó reggelt",
     "afternoon": "Jó napot",
     "evening": "Jó estét",
+    "managerFallback": "Menedzser",
     "days": {
       "0": "VAS",
       "1": "HÉT",
@@ -22,8 +23,7 @@
       "4": "CSÜ",
       "5": "PÉN",
       "6": "SZO"
-    },
-    "managerFallback": "Menedzser"
+    }
   },
   "student": {
     "kpi": {
@@ -34,7 +34,7 @@
       "sessions": "alkalom",
       "consecutive": "egymást követő",
       "requirementMet": "Követelmény teljesítve",
-      "remainingAbsences": "Még {{count}} megengedett",
+      "remainingAbsences": "Még {{count}} hiányzás megengedett",
       "thresholdExceeded": "Küszöb túllépve!"
     },
     "sections": {
@@ -181,7 +181,7 @@
     "servicesLabel": "Szolgáltatások",
     "updated": "Frissítve:",
     "appName": "Tapiz LMS",
-    "appDesc": "Jelenlét és pontszám követés\noktatási intézmények számára.",
+    "appDesc": "Jelenlét és pontszám követés oktatási intézmények számára.",
     "version": "Verzió",
     "environment": "Környezet",
     "author": "Szerző",
@@ -203,7 +203,7 @@
     "stop": "Karbantartás leállítása",
     "start": "Karbantartás indítása",
     "confirm": "Karbantartás megerősítése",
-    "confirmQuestion": "Elindítsa a karbantartást {{duration}} percre Minden hallgató ki lesz jelentkeztetve.",
+    "confirmQuestion": "Elindítja a karbantartást {{duration}} percre? Minden hallgató ki lesz jelentkeztetve.",
     "confirmBtn": "Megerősítés",
     "cancelBtn": "Mégse"
   },
@@ -263,6 +263,7 @@
     "featuresLabel": "Tartalmazza",
     "upgradeBtn": "Csomag frissítése",
     "expiry": "Lejárat: béta fázis után",
+    "expiryDate": "Lejárat",
     "starter": {
       "price": "Ingyenes",
       "period": "",
@@ -304,8 +305,7 @@
         "SLA rendelkezésre állási garancia",
         "Dedikált fiókkezelő"
       ]
-    },
-    "expiryDate": "Lejarat"
+    }
   },
   "fm": {
     "label": "KAR MENEDZSER · TAPIZ LMS",
