@@ -27,7 +27,7 @@ interface MaterialFormProps {
   material?: MaterialDetailDto | null;
   onDone: () => void;
   onCancel: () => void;
-  invalidateKey: unknown[];
+  invalidateKey: readonly unknown[];
   inline?: boolean;
   folderSuggestions?: string[];
 }

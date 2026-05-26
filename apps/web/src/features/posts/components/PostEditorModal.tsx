@@ -226,8 +226,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
                     <button
                       type="button"
                       onClick={() => removePendingFile(i)}
-                      style={{ color: "var(--color-txt-4)" }}
-                      className="ml-2 shrink-0 hover:text-(--color-danger)"
+                      className="ml-2 shrink-0 text-[var(--color-txt-4)] hover:text-[var(--color-danger)]"
                     >
                       <Icon.X size={12} />
                     </button>

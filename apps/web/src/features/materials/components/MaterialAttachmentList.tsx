@@ -25,14 +25,13 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 px-2.5 py-1.5"
-          style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
+          className="flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-ink-300)] px-2.5 py-1.5"
         >
-          <Icon.FileText size={13} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
-          <span className="text-xs flex-1 truncate" style={{ color: "var(--color-txt-2)" }}>
+          <Icon.FileText size={13} className="shrink-0 text-[var(--color-primary-300)]" />
+          <span className="flex-1 truncate text-xs text-[var(--color-txt-2)]">
             {att.fileName}
           </span>
-          <span className="text-[10px] shrink-0" style={{ color: "var(--color-txt-4)" }}>
+          <span className="shrink-0 text-[10px] text-[var(--color-txt-4)]">
             {formatSize(att.size)}
           </span>
           <div className="flex items-center gap-1 shrink-0">

@@ -28,7 +28,7 @@ interface PostFormProps {
   post?: PostDetailDto | null;
   onDone: () => void;
   onCancel: () => void;
-  invalidateKey: unknown[];
+  invalidateKey: readonly unknown[];
   inline?: boolean;
 }
 
@@ -221,8 +221,7 @@ export function PostForm({ subjectId, post, onDone, onCancel, invalidateKey, inl
                   <button
                     type="button"
                     onClick={() => setPendingFiles(prev => prev.filter((_, j) => j !== i))}
-                    className="ml-2 shrink-0 hover:text-(--color-danger)"
-                    style={{ color: "var(--color-txt-4)" }}
+                    className="ml-2 shrink-0 text-[var(--color-txt-4)] hover:text-[var(--color-danger)]"
                   >
                     <Icon.X size={12} />
                   </button>

@@ -8,7 +8,7 @@ import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge/components/theoretical";
-import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
+import { PracticalActivityList } from "../../../features/knowledge/components/practical";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";

@@ -3,7 +3,7 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { AssistantMaterialList } from "../../../features/materials/components/AssistantMaterialList";
+import { AssistantMaterialList } from "../../../features/materials/components";
 import { SkeletonPageHeader, SkeletonMaterialList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
