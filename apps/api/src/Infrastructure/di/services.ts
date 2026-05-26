@@ -52,9 +52,7 @@ import { AdminService }                  from "../../Application/services/admin/
 import { FacultyManagerService }         from "../../Application/services/facultyManager/FacultyManagerService";
 import { TodoService }                   from "../../Application/services/todo/TodoService";
 import { NewsService }                   from "../../Application/services/news/NewsService";
-import { ConsoleLoggerService }          from "../logging/ConsoleLoggerService";
-import { setAppLogger }                  from "../logging/appLogger";
-import { setValkeyLogger }               from "../cache/valkeyClient";
+import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
 
 export interface AppServices {
@@ -86,11 +84,7 @@ export interface AppServices {
   newsService:             NewsService;
 }
 
-export function buildServices(r: AppRepositories): AppServices {
-  const logger = new ConsoleLoggerService();
-  setAppLogger(logger);
-  setValkeyLogger(logger);
-
+export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
   const emailService    = new HttpEmailService({
     baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
     secret:  process.env.MAIL_SERVICE_SECRET ?? "",

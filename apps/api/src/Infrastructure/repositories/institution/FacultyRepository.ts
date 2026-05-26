@@ -6,7 +6,6 @@ import type { IFacultyRepository } from "../../../Domain/repositories/institutio
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { getAppLogger } from "../../logging/appLogger";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {
@@ -30,7 +29,7 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
 export class FacultyRepository implements IFacultyRepository {
   constructor(
     private readonly db: Db,
-    private readonly logger: ILogger = getAppLogger(),
+    private readonly logger: ILogger,
   ) {}
 
   async findAll(): Promise<Result<Faculty[]>> {
@@ -100,3 +99,4 @@ export class FacultyRepository implements IFacultyRepository {
     }
   }
 }
+

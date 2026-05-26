@@ -38,6 +38,8 @@ import { ChairRepository }                from "../repositories/institution/Chai
 import { TodoRepository }                from "../repositories/todo/TodoRepository";
 import { NewsRepository }                from "../repositories/news/NewsRepository";
 import { withRepositoryDbLogger } from "../db/loggedDb";
+import type { ILogger } from "../../Domain/ports/ILogger";
+import { getAppLogger } from "../logging/appLogger";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -80,8 +82,8 @@ export interface AppRepositories {
   newsRepo:               NewsRepository;
 }
 
-export function buildRepositories(db: Db): AppRepositories {
-  const repoDb = (name: string): Db => withRepositoryDbLogger(db, name);
+export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
+  const repoDb = (name: string): Db => withRepositoryDbLogger(db, name, logger);
 
   return {
     attendanceQueryRepo:    new AttendanceQueryService(repoDb("AttendanceQueryService")),
@@ -110,14 +112,14 @@ export function buildRepositories(db: Db): AppRepositories {
     materialRepo:                new MaterialRepository(repoDb("MaterialRepository")),
     materialAttachmentRepo:      new MaterialAttachmentRepository(repoDb("MaterialAttachmentRepository")),
     materialPublicTokenRepo:     new MaterialPublicTokenRepository(repoDb("MaterialPublicTokenRepository")),
-    questionBankRepo:       new QuestionBankRepository(repoDb("QuestionBankRepository")),
-    questionTagRepo:        new QuestionTagRepository(repoDb("QuestionTagRepository")),
-    quizRepo:               new QuizRepository(repoDb("QuizRepository")),
-    practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository")),
+    questionBankRepo:       new QuestionBankRepository(repoDb("QuestionBankRepository"), logger),
+    questionTagRepo:        new QuestionTagRepository(repoDb("QuestionTagRepository"), logger),
+    quizRepo:               new QuizRepository(repoDb("QuizRepository"), logger),
+    practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository"), logger),
     superAdminRepo:         new SuperAdminRepository(repoDb("SuperAdminRepository")),
     facultyManagerRepo:     new FacultyManagerRepository(repoDb("FacultyManagerRepository")),
     universityRepo:         new UniversityRepository(repoDb("UniversityRepository")),
-    facultyRepo:            new FacultyRepository(repoDb("FacultyRepository")),
+    facultyRepo:            new FacultyRepository(repoDb("FacultyRepository"), logger),
     departmentRepo:         new DepartmentRepository(repoDb("DepartmentRepository")),
     chairRepo:              new ChairRepository(repoDb("ChairRepository")),
     todoRepo:               new TodoRepository(repoDb("TodoRepository")),

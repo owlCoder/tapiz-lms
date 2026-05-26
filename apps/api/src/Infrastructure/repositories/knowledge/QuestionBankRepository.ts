@@ -16,14 +16,14 @@ import type {
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import { getAppLogger } from "../../logging/appLogger";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 function rowToBank(row: typeof questionBanks.$inferSelect): QuestionBank {
   return Object.assign(new QuestionBank(), row);
 }
 
 export class QuestionBankRepository implements IQuestionBankRepository {
-  constructor(private readonly db: Db) {}
+  constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
   async findBySubject(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>> {
     try {
@@ -45,7 +45,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
 
       return Ok(rows);
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.findBySubject]", err);
+      this.logger.error("[QuestionBankRepository.findBySubject]", err);
       return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -84,7 +84,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         totalPages: Math.ceil(totalNum / query.limit),
       });
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.findBySubjectPaged]", err);
+      this.logger.error("[QuestionBankRepository.findBySubjectPaged]", err);
       return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -149,7 +149,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         questions:     builtQuestions,
       });
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.findById]", err);
+      this.logger.error("[QuestionBankRepository.findById]", err);
       return Err("Greška pri učitavanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -162,7 +162,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         .returning();
       return Ok(rowToBank(row));
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.create]", err);
+      this.logger.error("[QuestionBankRepository.create]", err);
       return Err("Greška pri kreiranju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -181,7 +181,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
       if (!row) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
       return Ok(rowToBank(row));
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.update]", err);
+      this.logger.error("[QuestionBankRepository.update]", err);
       return Err("Greška pri ažuriranju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -215,7 +215,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
 
       return Ok(true);
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.delete]", err);
+      this.logger.error("[QuestionBankRepository.delete]", err);
       return Err("Greška pri brisanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -229,7 +229,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         .limit(1);
       return Ok(rows.length > 0);
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.isOwner]", err);
+      this.logger.error("[QuestionBankRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -275,7 +275,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         options:     optRows.map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
       });
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.addQuestion]", err);
+      this.logger.error("[QuestionBankRepository.addQuestion]", err);
       return Err("Greška pri dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -341,7 +341,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
 
       return Ok(createdQuestions);
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.addQuestionsBulk]", err);
+      this.logger.error("[QuestionBankRepository.addQuestionsBulk]", err);
       return Err("Greška pri grupnom dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -392,7 +392,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         options:     optRows.map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
       });
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.updateQuestion]", err);
+      this.logger.error("[QuestionBankRepository.updateQuestion]", err);
       return Err("Greška pri ažuriranju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -404,7 +404,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)));
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.deleteQuestion]", err);
+      this.logger.error("[QuestionBankRepository.deleteQuestion]", err);
       return Err("Greška pri brisanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -448,7 +448,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         tags:   tagsByQuestion.get(q.id) ?? [],
       })));
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.drawRandom]", err);
+      this.logger.error("[QuestionBankRepository.drawRandom]", err);
       return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -501,7 +501,7 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         totalPages: Math.ceil(totalNum / query.limit),
       });
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.findQuestionsPaged]", err);
+      this.logger.error("[QuestionBankRepository.findQuestionsPaged]", err);
       return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -535,8 +535,11 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         options:     (optsByQ.get(q.id) ?? []).map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
       })));
     } catch (err) {
-      getAppLogger().error("[QuestionBankRepository.findQuestionsByIds]", err);
+      this.logger.error("[QuestionBankRepository.findQuestionsByIds]", err);
       return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }
+
+
+

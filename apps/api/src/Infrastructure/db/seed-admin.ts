@@ -3,11 +3,11 @@ import bcrypt from "bcryptjs";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { superAdmins } from "./schema";
-import { ConsoleLoggerService } from "../logging/ConsoleLoggerService";
+import { createLogger } from "../logging/logger";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle(pool);
-const logger = new ConsoleLoggerService();
+const logger = createLogger();
 
 async function main() {
   const email = process.env.SUPER_ADMIN_EMAIL;

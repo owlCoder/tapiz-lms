@@ -20,7 +20,7 @@ import type {
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import { getAppLogger } from "../../logging/appLogger";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
@@ -41,7 +41,7 @@ function rowToAttempt(row: typeof quizAttempts.$inferSelect): QuizAttempt {
 }
 
 export class QuizRepository implements IQuizRepository {
-  constructor(private readonly db: Db) {}
+  constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
   async findBySubject(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
     try {
@@ -70,7 +70,7 @@ export class QuizRepository implements IQuizRepository {
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findBySubject]", err);
+      this.logger.error("[QuizRepository.findBySubject]", err);
       return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -116,7 +116,7 @@ export class QuizRepository implements IQuizRepository {
         totalPages: Math.ceil(totalNum / query.limit),
       });
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findBySubjectPaged]", err);
+      this.logger.error("[QuizRepository.findBySubjectPaged]", err);
       return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -160,7 +160,7 @@ export class QuizRepository implements IQuizRepository {
         updatedAt:        q.updatedAt,
       });
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findById]", err);
+      this.logger.error("[QuizRepository.findById]", err);
       return Err("Greška pri učitavanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -197,7 +197,7 @@ export class QuizRepository implements IQuizRepository {
 
       return Ok(rowToQuiz(row));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.create]", err);
+      this.logger.error("[QuizRepository.create]", err);
       return Err("Greška pri kreiranju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -235,7 +235,7 @@ export class QuizRepository implements IQuizRepository {
 
       return Ok(rowToQuiz(row));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.update]", err);
+      this.logger.error("[QuizRepository.update]", err);
       return Err("Greška pri ažuriranju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -247,7 +247,7 @@ export class QuizRepository implements IQuizRepository {
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.delete]", err);
+      this.logger.error("[QuizRepository.delete]", err);
       return Err("Greška pri brisanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -261,7 +261,7 @@ export class QuizRepository implements IQuizRepository {
         .limit(1);
       return Ok(rows.length > 0);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.isOwner]", err);
+      this.logger.error("[QuizRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -278,7 +278,7 @@ export class QuizRepository implements IQuizRepository {
         ));
       return Ok(total);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.countAttempts]", err);
+      this.logger.error("[QuizRepository.countAttempts]", err);
       return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -310,7 +310,7 @@ export class QuizRepository implements IQuizRepository {
       }
       return Ok(undefined);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.autoSubmitExpiredAttempts]", err);
+      this.logger.error("[QuizRepository.autoSubmitExpiredAttempts]", err);
       return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -331,7 +331,7 @@ export class QuizRepository implements IQuizRepository {
         .returning();
       return Ok(rowToAttempt(row));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.createAttempt]", err);
+      this.logger.error("[QuizRepository.createAttempt]", err);
       return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -346,7 +346,7 @@ export class QuizRepository implements IQuizRepository {
       if (!rows[0]) return Ok(null);
       return Ok(rowToAttempt(rows[0]));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findAttempt]", err);
+      this.logger.error("[QuizRepository.findAttempt]", err);
       return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -394,7 +394,7 @@ export class QuizRepository implements IQuizRepository {
         };
       }));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findAttemptQuestions]", err);
+      this.logger.error("[QuizRepository.findAttemptQuestions]", err);
       return Err("Greška pri učitavanju pitanja za pokušaj", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -421,7 +421,7 @@ export class QuizRepository implements IQuizRepository {
 
       return Ok(undefined);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.submitAttempt]", err);
+      this.logger.error("[QuizRepository.submitAttempt]", err);
       return Err("Greška pri predaji kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -480,7 +480,7 @@ export class QuizRepository implements IQuizRepository {
         };
       }));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findAttemptAnswers]", err);
+      this.logger.error("[QuizRepository.findAttemptAnswers]", err);
       return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -531,7 +531,7 @@ export class QuizRepository implements IQuizRepository {
       }
       return Ok(map);
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findAttemptAnswersBatch]", err);
+      this.logger.error("[QuizRepository.findAttemptAnswersBatch]", err);
       return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -570,7 +570,7 @@ export class QuizRepository implements IQuizRepository {
         startedAt:      r.startedAt,
       })));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findSubmissions]", err);
+      this.logger.error("[QuizRepository.findSubmissions]", err);
       return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -584,7 +584,7 @@ export class QuizRepository implements IQuizRepository {
         .orderBy(asc(quizAttempts.startedAt));
       return Ok(rows.map(rowToAttempt));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.findStudentAttempts]", err);
+      this.logger.error("[QuizRepository.findStudentAttempts]", err);
       return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -598,8 +598,11 @@ export class QuizRepository implements IQuizRepository {
         .orderBy(asc(quizQuestions.position));
       return Ok(rows.map(r => r.question_id));
     } catch (err) {
-      getAppLogger().error("[QuizRepository.getQuizQuestionIds]", err);
+      this.logger.error("[QuizRepository.getQuizQuestionIds]", err);
       return Err("Greška pri učitavanju pitanja kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }
+
+
+

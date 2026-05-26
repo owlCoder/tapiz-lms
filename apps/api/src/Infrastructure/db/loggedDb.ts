@@ -1,4 +1,5 @@
 import type { Db } from "./index";
+import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
 
 const WRAPPED = Symbol("logged-db-wrapped");
@@ -8,7 +9,7 @@ function isObjectLike(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-function wrapAny<T>(value: T, repoName: string): T {
+function wrapAny<T>(value: T, repoName: string, logger: ILogger): T {
   if (!isObjectLike(value) && typeof value !== "function") return value;
   const candidate = value as Record<string | symbol, unknown>;
   if (candidate[WRAPPED]) return value;
@@ -19,20 +20,20 @@ function wrapAny<T>(value: T, repoName: string): T {
   const proxy = new Proxy(value as object, {
     get(target, prop, receiver) {
       const raw = Reflect.get(target, prop, receiver);
-      if (typeof raw !== "function") return wrapAny(raw, repoName);
+      if (typeof raw !== "function") return wrapAny(raw, repoName, logger);
 
       return (...args: unknown[]) => {
         try {
           const result = Reflect.apply(raw, target, args);
           if (result && typeof (result as Promise<unknown>).then === "function") {
             return (result as Promise<unknown>).catch((err) => {
-              getAppLogger().error(`[${repoName}] DB operation failed`, err);
+              logger.error(`[${repoName}] DB operation failed`, err);
               throw err;
             });
           }
-          return wrapAny(result, repoName);
+          return wrapAny(result, repoName, logger);
         } catch (err) {
-          getAppLogger().error(`[${repoName}] DB operation failed`, err);
+          logger.error(`[${repoName}] DB operation failed`, err);
           throw err;
         }
       };
@@ -44,6 +45,6 @@ function wrapAny<T>(value: T, repoName: string): T {
   return proxy as T;
 }
 
-export function withRepositoryDbLogger(db: Db, repoName: string): Db {
-  return wrapAny(db, repoName);
+export function withRepositoryDbLogger(db: Db, repoName: string, logger: ILogger = getAppLogger()): Db {
+  return wrapAny(db, repoName, logger);
 }

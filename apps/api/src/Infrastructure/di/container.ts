@@ -3,6 +3,9 @@ import type { Db } from "../db/index";
 import { buildRepositories } from "./repositories";
 import { buildServices } from "./services";
 import { configureAttendanceBuffer, startAttendanceFlushWorker } from "../cache/attendanceBuffer";
+import { createLogger } from "../logging/logger";
+import { setAppLogger } from "../logging/appLogger";
+import { setValkeyLogger } from "../cache/valkeyClient";
 import { createAuthRouter }           from "../../Presentation/routes/authRoutes";
 import { createAttendanceRouter }     from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter }      from "../../Presentation/routes/assistantRoutes";
@@ -53,8 +56,12 @@ export interface AppRouters {
 }
 
 export function buildContainer(db: Db): AppRouters {
-  const repos    = buildRepositories(db);
-  const services = buildServices(repos);
+  const logger = createLogger();
+  setAppLogger(logger);
+  setValkeyLogger(logger);
+
+  const repos    = buildRepositories(db, logger);
+  const services = buildServices(repos, logger);
   configureAttendanceBuffer({ db, logger: services.logger });
 
   return {
