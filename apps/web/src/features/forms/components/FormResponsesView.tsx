@@ -16,7 +16,7 @@ import { FormResponsesHeaderActions } from "./responses/FormResponsesHeaderActio
 import { ResponsesLoadingSkeleton } from "./responses/LoadingSkeleton";
 import { ResponsesStats } from "./responses/ResponsesStats";
 import { ResponsesTable } from "./responses/ResponsesTable";
-import { FormResponseStatsView } from "./responses/FormResponseStatsView";
+import { FormResponseStatsView } from "./responses";
 
 interface Props {
   form: Form;

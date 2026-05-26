@@ -3,7 +3,7 @@ export { DetailModal } from "./DetailModal";
 export { EmptyResponses } from "./EmptyResponses";
 export { ErrorState } from "./ErrorState";
 export { FormResponsesHeaderActions } from "./FormResponsesHeaderActions";
-export { FormResponseStatsView } from "./FormResponseStatsView";
+export { FormResponseStatsView } from "./form-response-stats-view";
 export { ResponsesLoadingSkeleton } from "./LoadingSkeleton";
 export { ResponsesStats } from "./ResponsesStats";
 export { ResponsesTable } from "./ResponsesTable";
