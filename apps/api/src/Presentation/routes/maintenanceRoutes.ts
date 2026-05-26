@@ -1,7 +1,8 @@
 import { Hono } from "hono";
 import type { IMaintenanceService } from "../../Domain/services/maintenance/IMaintenanceService";
 import { authenticate, authorize } from "../middleware/auth";
-import { sendError } from "../middleware/errorHandler";
+import { parseBody } from "../middleware/validate";
+import { maintenanceStartBodySchema } from "../schemas/maintenanceSchemas";
 
 export function createMaintenanceRouter(maintenanceService: IMaintenanceService): Hono {
   const r = new Hono();
@@ -22,11 +23,8 @@ export function createMaintenanceRouter(maintenanceService: IMaintenanceService)
   // POST /api/maintenance/start — assistant only
   r.post("/start", authenticate, authorize("super_admin"), async (c) => {
     const user = c.get("user");
-    const body = await c.req.json().catch(() => ({}));
-    const durationMinutes = Number(body.durationMinutes);
-    if (!durationMinutes || isNaN(durationMinutes) || durationMinutes < 1 || durationMinutes > 60) {
-      return sendError(c, "durationMinutes mora biti između 1 i 60", 400);
-    }
+    const body = await parseBody(c, maintenanceStartBodySchema);
+    const durationMinutes = body.durationMinutes;
     const state = await maintenanceService.start(durationMinutes, user.sub);
     return c.json({ isActive: true, expiresAt: state.expiresAt, activatedBy: state.activatedBy }, 201);
   });

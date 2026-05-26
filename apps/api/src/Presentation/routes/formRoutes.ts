@@ -3,9 +3,11 @@ import type { IFormService } from "../../Domain/services/form/IFormService";
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam } from "../middleware/params";
-import { createFormSchema, updateFormSchema, submitResponseSchema, updateResponseSchema } from "../schemas/formSchemas";
+import { parseBody, parseParams } from "../middleware/validate";
+import {
+  createFormSchema, formIdParamSchema, responseIdParamSchema, submitResponseSchema,
+  tokenParamSchema, updateFormSchema, updateResponseSchema,
+} from "../schemas/formSchemas";
 
 export function createFormRouter(formService: IFormService): Hono {
   const r = new Hono();
@@ -27,23 +29,26 @@ export function createFormRouter(formService: IFormService): Hono {
 
   // Public routes before authenticated /:id routes
   r.get("/public/:token", async (c) => {
-    const result = await svc.findPublicByToken(c.req.param("token"));
+    const { token } = parseParams(c, tokenParamSchema);
+    const result = await svc.findPublicByToken(token);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.post("/public/:token/submit", async (c) => {
+    const { token } = parseParams(c, tokenParamSchema);
     const body = await parseBody(c, submitResponseSchema);
     if (!body) return c.res;
     const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
-    const result = await svc.submitResponse(c.req.param("token"), body.answers as Record<string, string | string[]>, ip);
+    const result = await svc.submitResponse(token, body.answers, ip);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Odgovor je sačuvan" }, 201);
   });
 
   // Get form by ID (details)
   r.get("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.findById(intParam(c.req.param("id")));
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.findById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -51,40 +56,48 @@ export function createFormRouter(formService: IFormService): Hono {
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateFormSchema);
     if (!body) return c.res;
-    const result = await svc.update(intParam(c.req.param("id")), body);
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.update(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma ažurirana" });
   });
 
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.delete(intParam(c.req.param("id")), c.get("user").sub);
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.delete(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma obrisana" });
   });
 
   r.get("/:id/responses", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getResponses(intParam(c.req.param("id")));
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.getResponses(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.get("/:id/response-stats", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getResponseStats(intParam(c.req.param("id")));
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.getResponseStats(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
+    parseParams(c, formIdParamSchema);
     const body = await parseBody(c, updateResponseSchema);
     if (!body) return c.res;
-    const result = await svc.updateResponse(intParam(c.req.param("responseId")), c.get("user").sub, body.answers as Record<string, string | string[]>);
+    const { responseId } = parseParams(c, responseIdParamSchema);
+    const result = await svc.updateResponse(responseId, c.get("user").sub, body.answers);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
     return c.json({ message: "Odgovor ažuriran" });
   });
 
   r.delete("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.deleteResponse(intParam(c.req.param("responseId")), c.get("user").sub);
+    parseParams(c, formIdParamSchema);
+    const { responseId } = parseParams(c, responseIdParamSchema);
+    const result = await svc.deleteResponse(responseId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
     return c.json({ message: "Odgovor obrisan" });

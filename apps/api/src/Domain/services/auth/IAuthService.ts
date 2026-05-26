@@ -2,6 +2,8 @@ import type { Result } from "../../../shared/result";
 import type { LoginResult } from "../../dto/auth/LoginResult";
 import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../dto/auth/ChangePasswordDto";
+import type { UpdateStudentProfileDto } from "../../dto/auth/UpdateStudentProfileDto";
+import type { UpdateAssistantProfileDto } from "../../dto/auth/UpdateAssistantProfileDto";
 import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
@@ -27,12 +29,12 @@ export interface IAuthService {
   resetStudentPassword(studentId: number): Promise<Result<string>>;
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>>;
-  updateStudentProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>>;
+  updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>>;
   deactivateStudent(studentId: number, password: string): Promise<Result<void>>;
 
   changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>>;
-  updateAssistantProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>>;
+  updateAssistantProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>>;
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>>;
 
   login(email: string, password: string): Promise<Result<LoginResult>>;

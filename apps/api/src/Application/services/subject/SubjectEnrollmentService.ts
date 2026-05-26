@@ -9,6 +9,7 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../../Domain/models/Student";
+import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
@@ -27,7 +28,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     return this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
   }
 
-  async getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> {
+  async getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> {
     return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters);
   }
 

@@ -56,3 +56,24 @@ export const updateStudentProfileSchema = z.object({
 export const deactivateSchema = z.object({
   password: z.string().min(1),
 });
+
+export const toggle2faSchema = z.object({
+  enabled: z.boolean(),
+  method: z.enum(["email", "totp"]).optional(),
+});
+
+export const totpConfirmSchema = z.object({
+  totpCode: z.string().trim().min(6).max(20),
+});
+
+export const resetStudentPasswordSchema = z.object({
+  studentId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+});
+
+export const qrTokenSchema = z.object({
+  token: z.string().min(1),
+});
+
+export const qrPollTokenParamSchema = z.object({
+  token: z.string().trim().min(1),
+});

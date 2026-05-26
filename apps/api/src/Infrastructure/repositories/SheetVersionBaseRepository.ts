@@ -4,6 +4,7 @@ import { Result, Ok, Err } from "../../shared/result";
 import { ErrorCode, StatusByCode } from "../../shared/errorCode";
 import { SheetVersion } from "../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
+import { CreateSheetVersionDto } from "../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import { sheetVersions, assistants } from "../db/schema";
 import { computePatch, applyPatch } from "../utils/jsonPatch";
 import type { Operation } from "fast-json-patch";
@@ -41,7 +42,7 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
     return applyPatch(parentFull, version.snapshot as Operation[]);
   }
 
-  async save(data: { sheetId: number; assistantId: number; label: string; snapshot: object }): Promise<Result<SheetVersion>> {
+  async save(data: CreateSheetVersionDto): Promise<Result<SheetVersion>> {
     try {
       const latest = await this.getLatestVersionEntity(data.sheetId);
       let parentVersionId: number | undefined;

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const id = z.coerce.number().int().positive();
+
 export const createSubjectSchema = z.object({
   name: z.string().min(1).max(100),
   code: z.string().min(1).max(20),
@@ -32,4 +34,30 @@ export const enrollStudentsBulkSchema = z.object({
 
 export const addAssistantSchema = z.object({
   assistantId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+});
+
+export const subjectIdParamSchema = z.object({
+  subjectId: id,
+});
+
+export const idParamSchema = z.object({
+  id,
+});
+
+export const subjectStudentParamSchema = z.object({
+  id,
+  studentId: id,
+});
+
+export const subjectAssistantParamSchema = z.object({
+  id,
+  assistantId: id,
+});
+
+export const availableStudentsQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional().default(1),
+  limit: z.coerce.number().int().positive().max(100).optional().default(10),
+  smer: z.string().trim().optional(),
+  enrollmentYear: z.coerce.number().int().positive().optional(),
+  search: z.string().trim().optional(),
 });

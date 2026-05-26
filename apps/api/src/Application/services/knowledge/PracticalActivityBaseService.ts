@@ -35,7 +35,6 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   }
 
   async createActivity(assistantId: number, subjectId: number, dto: CreatePracticalActivityDto): Promise<Result<PracticalActivity>> {
-    if (!dto.title?.trim()) return Err("Naziv aktivnosti je obavezan", StatusByCode[ErrorCode.VALIDATION]);
     return this.repo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
   }
 

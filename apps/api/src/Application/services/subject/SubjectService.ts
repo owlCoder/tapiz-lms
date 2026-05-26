@@ -7,6 +7,7 @@ import type { Subject } from "../../../Domain/models/Subject";
 import type { StudentSubject } from "../../../Domain/models/StudentSubject";
 import type { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 import type { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";
+import type { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Student } from "../../../Domain/models/Student";
 
@@ -34,7 +35,7 @@ export class SubjectService implements ISubjectService {
 
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getStudentSubjects(studentId); }
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentSvc.getSubjectStudents(subjectId); }
-  getAvailableStudents(subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string }): Promise<Result<PageResult<Student>>> { return this.enrollmentSvc.getAvailableStudents(subjectId, query, filters); }
+  getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> { return this.enrollmentSvc.getAvailableStudents(subjectId, query, filters); }
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getBrowsableSubjects(studentId); }
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentSvc.enrollStudent(assistantId, subjectId, studentId); }
   enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> { return this.enrollmentSvc.enrollStudentsBulk(assistantId, subjectId, studentIds); }

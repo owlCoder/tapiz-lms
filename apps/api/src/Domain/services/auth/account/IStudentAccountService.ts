@@ -1,6 +1,7 @@
 import { Result } from "../../../../shared/result";
 import { ChangePasswordDto } from "../../../dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../dto/auth/RegisterStudentDto";
+import { UpdateStudentProfileDto } from "../../../dto/auth/UpdateStudentProfileDto";
 import { StudentProfileDto } from "../../../dto/common/StudentProfileDto";
 
 export interface IStudentAccountService {
@@ -8,7 +9,7 @@ export interface IStudentAccountService {
   resetPassword(studentId: number): Promise<Result<string>>;
   changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getProfile(studentId: number): Promise<Result<StudentProfileDto>>;
-  updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>>;
+  updateProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>>;
   deactivate(studentId: number, password: string): Promise<Result<void>>;
   requestPasswordReset(email: string): Promise<Result<void>>;
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;

@@ -2,9 +2,8 @@ import { Hono } from "hono";
 import type { INewsService } from "../../Domain/services/news/INewsService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam } from "../middleware/params";
-import { createNewsSchema, updateNewsSchema } from "../schemas/newsSchemas";
+import { parseBody, parseParams } from "../middleware/validate";
+import { createNewsSchema, updateNewsSchema, newsIdParamSchema } from "../schemas/newsSchemas";
 
 export function createNewsRouter(newsService: INewsService): Hono {
   const r = new Hono();
@@ -30,8 +29,7 @@ export function createNewsRouter(newsService: INewsService): Hono {
   });
 
   r.patch("/:id", authenticate, authorize("super_admin"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, newsIdParamSchema);
     const body = await parseBody(c, updateNewsSchema);
     if (!body) return c.res;
     const result = await newsService.update(id, body);
@@ -40,8 +38,7 @@ export function createNewsRouter(newsService: INewsService): Hono {
   });
 
   r.delete("/:id", authenticate, authorize("super_admin"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, newsIdParamSchema);
     const result = await newsService.delete(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true });
@@ -49,4 +46,3 @@ export function createNewsRouter(newsService: INewsService): Hono {
 
   return r;
 }
-

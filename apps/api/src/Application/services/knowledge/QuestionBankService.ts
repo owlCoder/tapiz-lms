@@ -29,7 +29,6 @@ export class QuestionBankService implements IQuestionBankService {
   }
 
   async createBank(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>> {
-    if (!dto.name?.trim()) return Err("Naziv banke je obavezan", StatusByCode[ErrorCode.VALIDATION]);
     return this.bankWriteRepo.create(assistantId, subjectId, { name: dto.name.trim() });
   }
 
@@ -48,7 +47,6 @@ export class QuestionBankService implements IQuestionBankService {
   }
 
   async drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
-    if (count < 1 || count > 100) return Err("Broj pitanja mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
     return this.questionRepo.drawRandom(bankId, count);
   }
 
@@ -56,9 +54,6 @@ export class QuestionBankService implements IQuestionBankService {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (!dto.text?.trim()) return Err("Tekst pitanja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.options || dto.options.length < 2) return Err("Pitanje mora imati najmanje 2 opcije", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
     return this.questionRepo.addQuestion(bankId, dto);
   }
 
@@ -66,16 +61,8 @@ export class QuestionBankService implements IQuestionBankService {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (!Array.isArray(questions) || questions.length === 0) {
-      return Err("Lista pitanja je obavezna", StatusByCode[ErrorCode.VALIDATION]);
-    }
     if (questions.length > 500) {
       return Err("Maksimalno 500 pitanja po zahtevu", StatusByCode[ErrorCode.VALIDATION]);
-    }
-    for (const dto of questions) {
-      if (!dto.text?.trim()) return Err("Tekst pitanja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-      if (!dto.options || dto.options.length < 2) return Err("Pitanje mora imati najmanje 2 opcije", StatusByCode[ErrorCode.VALIDATION]);
-      if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
     }
     return this.questionRepo.addQuestionsBulk(bankId, questions);
   }
@@ -84,10 +71,6 @@ export class QuestionBankService implements IQuestionBankService {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (dto.options !== undefined) {
-      if (dto.options.length < 2) return Err("Pitanje mora imati najmanje 2 opcije", StatusByCode[ErrorCode.VALIDATION]);
-      if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
-    }
     return this.questionRepo.updateQuestion(questionId, bankId, dto);
   }
 

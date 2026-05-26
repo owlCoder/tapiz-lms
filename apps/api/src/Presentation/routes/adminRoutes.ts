@@ -1,14 +1,16 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam, parsePageQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import type { IAdminService } from "../../Domain/services/admin/IAdminService";
 import type { IInstitutionService } from "../../Domain/services/institution/IInstitutionService";
 import {
   createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
   updateInstitutionSchema, updateStudentFacultySchema,
   createUniversitySchema, updateUniversitySchema,
+  uploadFacultyLogoSchema,
+  idParamSchema, facultyIdParamSchema, pagedEntityQuerySchema,
+  studentPagedQuerySchema, facultiesByUniversityQuerySchema,
 } from "../schemas/adminSchemas";
 
 export function createAdminRouter(adminService: IAdminService, institutionService: IInstitutionService): Hono {
@@ -26,7 +28,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.get("/faculties/:facId/managers", async (c) => {
-    const facId = intParam(c.req.param("facId"));
+    const { facId } = parseParams(c, facultyIdParamSchema);
     const result = await adminService.getFacultyManagersByFaculty(facId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -42,7 +44,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.patch("/faculty-managers/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, updateFacultyManagerSchema);
     if (!body) return c.res;
     const result = await adminService.updateFacultyManager(id, body);
@@ -51,7 +53,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.patch("/faculty-managers/:id/activate", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, activateSchema);
     if (!body) return c.res;
     const result = await adminService.updateFacultyManager(id, { isActive: body.isActive });
@@ -60,7 +62,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.delete("/faculty-managers/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const result = await adminService.deleteFacultyManager(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Menadžer obrisan" });
@@ -69,24 +71,21 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   // ── Assistants ──────────────────────────────────────────────────────────────
 
   r.get("/assistants", async (c) => {
-    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const search = c.req.query("search");
-    const universityId = c.req.query("universityId") ? Number(c.req.query("universityId")) : undefined;
-    const facultyId = c.req.query("facultyId") ? Number(c.req.query("facultyId")) : undefined;
-    const result = await adminService.getAllAssistantsPaged(query, search, universityId, facultyId);
+    const query = parseQuery(c, pagedEntityQuerySchema);
+    const result = await adminService.getAllAssistantsPaged({ page: query.page, limit: query.limit }, query.search, query.universityId, query.facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.get("/assistants/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const result = await adminService.getAssistantById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.patch("/assistants/:id/institution", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, updateInstitutionSchema);
     if (!body) return c.res;
     const result = await adminService.updateAssistantInstitution(id, {
@@ -100,7 +99,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.patch("/assistants/:id/activate", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, activateSchema);
     if (!body) return c.res;
     const result = await adminService.activateAssistant(id, body.isActive);
@@ -111,18 +110,20 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   // ── Students ────────────────────────────────────────────────────────────────
 
   r.get("/students", async (c) => {
-    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const search = c.req.query("search");
-    const universityId = c.req.query("universityId") ? Number(c.req.query("universityId")) : undefined;
-    const facultyId = c.req.query("facultyId") ? Number(c.req.query("facultyId")) : undefined;
-    const smer = c.req.query("smer") ?? undefined;
-    const result = await adminService.getAllStudentsPaged(query, search, universityId, facultyId, smer);
+    const query = parseQuery(c, studentPagedQuerySchema);
+    const result = await adminService.getAllStudentsPaged(
+      { page: query.page, limit: query.limit },
+      query.search,
+      query.universityId,
+      query.facultyId,
+      query.smer,
+    );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.patch("/students/:id/activate", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, activateSchema);
     if (!body) return c.res;
     const result = await adminService.activateStudent(id, body.isActive);
@@ -131,7 +132,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.patch("/students/:id/faculty", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, updateStudentFacultySchema);
     if (!body) return c.res;
     const result = await adminService.updateStudentFaculty(id, body.universityId ?? null, body.facultyId ?? null);
@@ -148,7 +149,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.get("/universities/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const result = await institutionService.getUniversityById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -163,7 +164,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.patch("/universities/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const body = await parseBody(c, updateUniversitySchema);
     if (!body) return c.res;
     const result = await institutionService.updateUniversity(id, body);
@@ -172,36 +173,29 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
   });
 
   r.delete("/universities/:id", async (c) => {
-    const id = intParam(c.req.param("id"));
+    const { id } = parseParams(c, idParamSchema);
     const result = await institutionService.deleteUniversity(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Univerzitet obrisan" });
   });
 
   r.get("/faculties", async (c) => {
-    const univId = c.req.query("universityId");
-    if (univId) {
-      const result = await institutionService.getFacultiesByUniversity(parseInt(univId));
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value);
-    }
-    return sendError(c, "universityId je obavezan", 400);
+    const { universityId } = parseQuery(c, facultiesByUniversityQuerySchema);
+    const result = await institutionService.getFacultiesByUniversity(universityId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
   });
 
   r.post("/faculties/:id/logo", async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
-    let body: { logoBase64?: string };
-    try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON zahtev", 400); }
-    if (!body.logoBase64) return sendError(c, "Polje 'logoBase64' je obavezno", 400);
+    const { id } = parseParams(c, idParamSchema);
+    const body = await parseBody(c, uploadFacultyLogoSchema);
     const result = await institutionService.uploadFacultyLogo(id, body.logoBase64);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.delete("/faculties/:id/logo", async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, idParamSchema);
     const result = await institutionService.deleteFacultyLogo(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

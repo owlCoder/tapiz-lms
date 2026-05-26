@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const id = z.coerce.number().int().positive();
+
 export const createFacultyManagerSchema = z.object({
   facultyId: z.number().int().positive(),
   email: z.string().email(),
@@ -42,4 +44,32 @@ export const updateUniversitySchema = z.object({
   shortName: z.string().min(1).max(20).optional(),
   city: z.string().max(100).nullable().optional(),
   isActive: z.boolean().optional(),
+});
+
+export const uploadFacultyLogoSchema = z.object({
+  logoBase64: z.string().min(1),
+});
+
+export const idParamSchema = z.object({
+  id,
+});
+
+export const facultyIdParamSchema = z.object({
+  facId: id,
+});
+
+export const pagedEntityQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional().default(1),
+  limit: z.coerce.number().int().positive().max(100).optional().default(10),
+  search: z.string().trim().optional(),
+  universityId: z.coerce.number().int().positive().optional(),
+  facultyId: z.coerce.number().int().positive().optional(),
+});
+
+export const studentPagedQuerySchema = pagedEntityQuerySchema.extend({
+  smer: z.string().trim().optional(),
+});
+
+export const facultiesByUniversityQuerySchema = z.object({
+  universityId: z.coerce.number().int().positive(),
 });

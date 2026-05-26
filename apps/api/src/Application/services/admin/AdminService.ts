@@ -6,6 +6,8 @@ import type { IStudentBaseRepository } from "../../../Domain/repositories/studen
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { IAdminService } from "../../../Domain/services/admin/IAdminService";
+import type { CreateFacultyManagerDto } from "../../../Domain/dto/admin/CreateFacultyManagerDto";
+import type { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery } from "../../../shared/pagination";
@@ -28,13 +30,7 @@ export class AdminService implements IAdminService {
     return this.facultyManagerRepo.findByFaculty(facultyId);
   }
 
-  async createFacultyManager(data: {
-    facultyId: number;
-    email: string;
-    firstName: string;
-    lastName: string;
-    password: string;
-  }): Promise<Result<FacultyManager>> {
+  async createFacultyManager(data: CreateFacultyManagerDto): Promise<Result<FacultyManager>> {
     const facultyResult = await this.facultyRepo.findById(data.facultyId);
     if (!facultyResult.ok) return facultyResult;
     if (!facultyResult.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -70,7 +66,7 @@ export class AdminService implements IAdminService {
     return this.assistantRepo.findById(id);
   }
 
-  async updateAssistantInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
+  async updateAssistantInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
     return this.assistantRepo.updateInstitution(id, data);
   }
 

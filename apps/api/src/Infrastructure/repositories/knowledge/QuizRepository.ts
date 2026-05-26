@@ -15,6 +15,7 @@ import type {
   AttemptQuestionDto,
   StudentAttemptRowDto,
   AttemptAnswerResultDto,
+  SubmitAnswerDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -341,7 +342,7 @@ export class QuizRepository implements IQuizRepository {
 
   async submitAttempt(
     attemptId: number, score: number, maxScore: number,
-    answers: { questionId: number; selectedOptions: number[] }[],
+    answers: SubmitAnswerDto[],
   ): Promise<Result<void>> {
     try {
       await this.db

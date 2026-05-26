@@ -9,6 +9,7 @@ import type { ITransferService } from "../../../Domain/services/scoresheet/trans
 import type { Result } from "../../../shared/result";
 import type { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import type { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
+import type { ScoreTransferColumnMappingDto, ScoreTransferResultDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import type { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import type { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import type { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -47,5 +48,5 @@ export class ScoreSheetService implements IScoreSheetService {
   setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> { return this.cell.setCellValue(assistantId, rowId, columnId, value); }
 
   importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
-  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]): Promise<Result<{ transferred: number }>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping); }
+  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping); }
 }

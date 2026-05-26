@@ -12,6 +12,7 @@ import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
+import type { ChairUpdateDto, CreateFacultyAssistantDto, DepartmentUpdateDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
 
 export class FacultyManagerService implements IFacultyManagerService {
   constructor(
@@ -39,7 +40,7 @@ export class FacultyManagerService implements IFacultyManagerService {
     return this.departmentRepo.create({ facultyId, name, shortName: shortName ?? null, isActive: true });
   }
 
-  async updateDepartment(id: number, facultyId: number, data: { name?: string; shortName?: string }): Promise<Result<Department>> {
+  async updateDepartment(id: number, facultyId: number, data: DepartmentUpdateDto): Promise<Result<Department>> {
     const dept = await this.departmentRepo.findById(id);
     if (!dept.ok) return dept;
     if (!dept.value || dept.value.facultyId !== facultyId) {
@@ -77,7 +78,7 @@ export class FacultyManagerService implements IFacultyManagerService {
     return this.chairRepo.create({ departmentId, name, shortName: shortName ?? null, isActive: true });
   }
 
-  async updateChair(id: number, facultyId: number, data: { name?: string; shortName?: string }): Promise<Result<Chair>> {
+  async updateChair(id: number, facultyId: number, data: ChairUpdateDto): Promise<Result<Chair>> {
     const chair = await this.chairRepo.findById(id);
     if (!chair.ok) return chair;
     if (!chair.value) return Err("Katedra nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -136,7 +137,7 @@ export class FacultyManagerService implements IFacultyManagerService {
     return Ok(undefined);
   }
 
-  async createAssistant(facultyId: number, data: { firstName: string; lastName: string; email: string; departmentId?: number | null; chairId?: number | null; password: string }): Promise<Result<Assistant>> {
+  async createAssistant(facultyId: number, data: CreateFacultyAssistantDto): Promise<Result<Assistant>> {
     const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
     let universityId: number | null = null;
     if (this.facultyRepo) {

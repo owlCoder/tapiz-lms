@@ -27,8 +27,6 @@ export class MaterialBaseService implements IMaterialBaseService {
   }
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
-    if (!dto.title?.trim()) return Err("Naslov je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-
     return this.materialRepo.create(assistantId, subjectId, {
       title:       dto.title.trim(),
       description: dto.description?.trim() ?? "",

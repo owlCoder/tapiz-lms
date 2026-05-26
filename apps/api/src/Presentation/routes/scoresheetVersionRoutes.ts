@@ -1,27 +1,25 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam, requireBody, requireIntQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import { IScoresheetVersionService } from "../../Domain/services/scoresheet/version/IScoresheetVersionService";
+import {
+  createScoresheetVersionBodySchema, scoresheetVersionIdParamSchema, scoresheetVersionQuerySchema,
+} from "../schemas/scoresheetVersionSchemas";
 
 export function createSheetVersionRouter(versionService: IScoresheetVersionService): Hono {
   const r = new Hono();
 
   // POST / – create a new version snapshot
   r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const body = await requireBody(c, "sheetId", "label", "snapshot");
-    if (!body) return c.res;
-
-    if (typeof body.snapshot !== "object" || body.snapshot === null || Array.isArray(body.snapshot)) {
-      return sendError(c, "snapshot mora biti važeći JSON objekat", 400);
-    }
+    const body = await parseBody(c, createScoresheetVersionBodySchema);
 
     const assistantId = c.get("user").sub;
     const result = await versionService.createVersion({
-      sheetId: parseInt(String(body.sheetId)),
+      sheetId: body.sheetId,
       assistantId,
-      label: String(body.label),
-      snapshot: body.snapshot as object,
+      label: body.label,
+      snapshot: body.snapshot,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -29,9 +27,7 @@ export function createSheetVersionRouter(versionService: IScoresheetVersionServi
 
   // GET /?sheetId=N – list all versions of a sheet (newest first)
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const sheetId = requireIntQuery(c, "sheetId");
-    if (sheetId === null) return c.res;
-
+    const { sheetId } = parseQuery(c, scoresheetVersionQuerySchema);
     const result = await versionService.getVersionsBySheet(sheetId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -39,11 +35,7 @@ export function createSheetVersionRouter(versionService: IScoresheetVersionServi
 
   // GET /:id – get a single version by ID
   r.get("/:id", authenticate, authorize("assistant"), async (c) => {
-    const versionId = intParam(c.req.param("id"));
-    if (versionId === null) {
-      return sendError(c, "ID verzije mora biti broj", 400);
-    }
-
+    const { id: versionId } = parseParams(c, scoresheetVersionIdParamSchema);
     const result = await versionService.getVersionById(versionId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (result.value === null) {

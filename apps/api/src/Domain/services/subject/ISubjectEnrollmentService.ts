@@ -3,11 +3,12 @@ import { Subject } from "../../models/Subject";
 import { StudentSubject } from "../../models/StudentSubject";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../models/Student";
+import { StudentAvailabilityFiltersDto } from "../../dto/subject/StudentAvailabilityFiltersDto";
 
 export interface ISubjectEnrollmentService {
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>>;
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;
-  getAvailableStudents( subjectId: number, query: PageQuery, filters: { smer?: string; enrollmentYear?: number; search?: string } ): Promise<Result<PageResult<Student>>>;
+  getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>>;
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>>;
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
   enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>>;

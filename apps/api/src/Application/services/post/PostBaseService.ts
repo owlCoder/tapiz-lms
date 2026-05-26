@@ -23,9 +23,6 @@ export class PostBaseService implements IPostBaseService {
   }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
-    if (!dto.title?.trim())   return Err("Naslov je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.content?.trim()) return Err("Sadržaj je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-
     return this.postRepo.create(assistantId, subjectId, {
       title:       dto.title.trim(),
       content:     dto.content.trim(),

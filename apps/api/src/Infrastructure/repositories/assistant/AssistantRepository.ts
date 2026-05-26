@@ -7,6 +7,7 @@ import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAs
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
+import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
   return Object.assign(new Assistant(), row);
@@ -148,7 +149,7 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
+  async updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
     try {
       await this.db.update(assistants).set(data).where(eq(assistants.id, id));
       return Ok(undefined);

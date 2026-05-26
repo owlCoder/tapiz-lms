@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
+import { UpdateAssistantProfileDto } from "../../../../Domain/dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
@@ -36,7 +37,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(result.value);
   }
 
-  async updateProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> {
+  async updateProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;
     const assistant = result.value;

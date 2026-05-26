@@ -3,6 +3,7 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
+import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStudentProfileDto";
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
@@ -85,7 +86,7 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, grupa: s.grupa, createdAt: s.createdAt });
   }
 
-  async updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> {
+  async updateProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;
     const student = result.value;

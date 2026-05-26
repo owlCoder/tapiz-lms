@@ -11,7 +11,7 @@ import type { IScoreCellRepository } from "../../../Domain/repositories/scoreshe
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
-  AttemptAnswerResultDto,
+  AttemptAnswerResultDto, SubmitAnswerDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizService, QuestionStatsDto, QuestionStatEntry } from "../../../Domain/services/knowledge/IQuizService";
 
@@ -38,10 +38,6 @@ export class QuizService implements IQuizService {
   }
 
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
-    if (!dto.title?.trim()) return Err("Naziv kviza je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.opensAt) return Err("Datum otvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.closesAt) return Err("Datum zatvaranja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.questionIds || dto.questionIds.length === 0) return Err("Kviz mora imati najmanje jedno pitanje", StatusByCode[ErrorCode.VALIDATION]);
     return this.quizWriteRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
   }
 
@@ -114,7 +110,7 @@ export class QuizService implements IQuizService {
 
     let totalScore = 0;
     let maxScore = 0;
-    const answers: { questionId: number; selectedOptions: number[] }[] = [];
+    const answers: SubmitAnswerDto[] = [];
 
     for (const q of bankResult.value) {
       maxScore += q.points;

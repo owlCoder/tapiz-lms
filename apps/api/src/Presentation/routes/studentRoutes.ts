@@ -1,8 +1,9 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { intParam, parsePageQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import { IStudentBaseService } from "../../Domain/services/student/IStudentBaseService";
+import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../schemas/studentSchemas";
 
 export function createStudentRouter(studentService: IStudentBaseService): Hono {
   const r = new Hono();
@@ -10,12 +11,13 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
 
   // GET /api/students?page=1&limit=50&search=&smer=PR&enrollmentYear=2022
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const search = c.req.query("search")?.trim() || undefined;
-    const smer = c.req.query("smer")?.trim().toUpperCase() || undefined;
-    const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!, 10) : undefined;
-    const sortField = c.req.query("sortField") || undefined;
-    const sortDir = (c.req.query("sortDir") === "desc" ? "desc" : "asc") as "asc" | "desc";
+    const queryData = parseQuery(c, studentListQuerySchema);
+    const query = { page: queryData.page, limit: queryData.limit };
+    const search = queryData.search || undefined;
+    const smer = queryData.smer?.toUpperCase() || undefined;
+    const enrollmentYear = queryData.enrollmentYear;
+    const sortField = queryData.sortField;
+    const sortDir = queryData.sortDir;
     const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear, sortField, sortDir);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -28,7 +30,9 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
   });
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.updateStudent(intParam(c.req.param("id")), await c.req.json());
+    const { id } = parseParams(c, studentIdParamSchema);
+    const body = await parseBody(c, updateStudentBodySchema);
+    const result = await svc.updateStudent(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

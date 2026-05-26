@@ -6,6 +6,7 @@ import type { IQuestionRepository } from "../../../Domain/repositories/knowledge
 import type { IQuestionTagService } from "../../../Domain/services/knowledge/IQuestionTagService";
 import type { QuestionTag } from "../../../Domain/models/QuestionTag";
 import type { QuestionDrawDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
+import type { TagDistributionEntryDto } from "../../../Domain/dto/knowledge/QuestionTagPayloadDto";
 
 export class QuestionTagService implements IQuestionTagService {
   constructor(
@@ -41,7 +42,7 @@ export class QuestionTagService implements IQuestionTagService {
   async drawByDistribution(
     bankId: number,
     assistantId: number,
-    distribution: { tagId: number; count: number }[],
+    distribution: TagDistributionEntryDto[],
   ): Promise<Result<QuestionDrawDto[]>> {
     const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
@@ -58,23 +59,19 @@ export class QuestionTagService implements IQuestionTagService {
     const questionsResult = await this.questionRepo.findQuestionsByIds(Array.from(idSet));
     if (!questionsResult.ok) return questionsResult;
 
-    const taggedQuestions: QuestionDrawDto[] = [];
-    for (const question of questionsResult.value) {
-      const tagsResult = await this.tagRepo.getTagsForQuestion(question.id);
-      if (!tagsResult.ok) return tagsResult;
-      taggedQuestions.push({
-        id: question.id,
-        text: question.text,
-        type: question.type,
-        points: question.points,
-        tags: tagsResult.value.map((tag) => ({
-          id: tag.id,
-          name: tag.name,
-          color: tag.color,
-        })),
-      });
-    }
+    const tagsResult = await this.tagRepo.getTagsForQuestions(questionsResult.value.map((question) => question.id));
+    if (!tagsResult.ok) return tagsResult;
 
-    return Ok(taggedQuestions);
+    return Ok(questionsResult.value.map((question) => ({
+      id: question.id,
+      text: question.text,
+      type: question.type,
+      points: question.points,
+      tags: (tagsResult.value.get(question.id) ?? []).map((tag) => ({
+        id: tag.id,
+        name: tag.name,
+        color: tag.color,
+      })),
+    })));
   }
 }

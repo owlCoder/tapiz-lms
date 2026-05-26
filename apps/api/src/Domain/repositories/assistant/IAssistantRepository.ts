@@ -2,6 +2,7 @@ import { Result } from "../../../shared/result";
 import { Assistant } from "../../models/Assistant";
 import { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import { PageQuery, PageResult } from "../../../shared/pagination";
+import { InstitutionLinkDto } from "../../dto/common/InstitutionLinkDto";
 
 export interface IAssistantRepository {
   findByEmail(email: string): Promise<Result<Assistant | null>>;
@@ -14,6 +15,6 @@ export interface IAssistantRepository {
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
   deactivate(id: number): Promise<Result<void>>;
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
-  updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>>;
+  updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>>;
   findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>>;
 }

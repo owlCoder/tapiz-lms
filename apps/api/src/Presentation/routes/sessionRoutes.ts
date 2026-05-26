@@ -1,19 +1,17 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import { ISessionBaseService } from "../../Domain/services/session/ISessionBaseService";
 import { SessionType } from "../../Domain/types";
-import { generateSessionSchema, invalidateSessionSchema } from "../schemas/sessionSchemas";
+import { generateSessionSchema, invalidateSessionSchema, sessionIdParamSchema, subjectIdQuerySchema } from "../schemas/sessionSchemas";
 
 export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   const r = new Hono();
   const svc = sessionService;
 
   r.post("/rotate/:id", authenticate, authorize("assistant"), async (c) => {
-    const sessionId = parseInt(c.req.param("id"));
-    if (isNaN(sessionId)) return sendError(c, "Neispravan ID termina", 400);
+    const { id: sessionId } = parseParams(c, sessionIdParamSchema);
     const result = await svc.rotateQR(c.get("user").sub, sessionId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -33,16 +31,14 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   });
 
   r.get("/active", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await svc.getActiveBySubject(c.get("user").sub, subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.get("/student", authenticate, authorize("student"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await svc.getSessionsForStudent(c.get("user").sub, subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value.map(s => ({
@@ -55,16 +51,14 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   });
 
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intQuery(c.req.query("subjectId"));
-    if (!subjectId) return sendError(c, "subjectId je obavezan", 400);
+    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await svc.getAllBySubject(c.get("user").sub, subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const sessionId = parseInt(c.req.param("id"));
-    if (isNaN(sessionId)) return sendError(c, "Neispravan ID termina", 400);
+    const { id: sessionId } = parseParams(c, sessionIdParamSchema);
     const result = await svc.deleteSession(c.get("user").sub, sessionId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Termin je uspešno obrisan" });

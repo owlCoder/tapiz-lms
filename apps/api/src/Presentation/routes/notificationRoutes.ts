@@ -3,7 +3,8 @@ import type { INotificationBaseService } from "../../Domain/services/notificatio
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
-import { intParam, parsePageQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
+import { notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema } from "../schemas/notificationSchemas";
 
 export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();
@@ -11,8 +12,8 @@ export function createNotificationRouter(notificationService: INotificationBaseS
 
   // GET /api/notifications?page=1&limit=50
   r.get("/", authenticate, authorize("student"), async (c) => {
-    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const result = await svc.getAllPaged(c.get("user").sub, query);
+    const query = parseQuery(c, notificationListQuerySchema);
+    const result = await svc.getAllPaged(c.get("user").sub, { page: query.page, limit: query.limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -30,20 +31,18 @@ export function createNotificationRouter(notificationService: INotificationBaseS
   });
 
   r.patch("/:id/read", authenticate, authorize("student"), async (c) => {
-    const result = await svc.markOneRead(intParam(c.req.param("id")), c.get("user").sub);
+    const { id } = parseParams(c, notificationIdParamSchema);
+    const result = await svc.markOneRead(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Notifikacija pročitana" });
   });
 
   // POST /api/notifications/send — assistant sends notification to subject (or single student)
   r.post("/send", authenticate, authorize("assistant"), requireFeature("notifications"), async (c) => {
-    const body = await c.req.json<{ subjectId: number; message: string; targetStudentId?: number }>();
-    if (!body.subjectId || !body.message?.trim()) {
-      return sendError(c, "subjectId i message su obavezni", 400);
-    }
+    const body = await parseBody(c, sendNotificationBodySchema);
     const result = await svc.send(c.get("user").sub, {
       subjectId: body.subjectId,
-      message: body.message.trim(),
+      message: body.message,
       targetStudentId: body.targetStudentId,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);

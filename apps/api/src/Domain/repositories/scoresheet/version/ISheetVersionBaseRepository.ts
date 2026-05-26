@@ -1,8 +1,9 @@
 import { Result } from "../../../../shared/result";
 import { SheetVersion } from "../../../models/SheetVersion";
+import { CreateSheetVersionDto } from "../../../dto/scoresheet/ScoreSheetPayloadDto";
 
 export interface ISheetVersionBaseRepository {
-  save(data: {sheetId: number; assistantId: number; label: string; snapshot: object; }): Promise<Result<SheetVersion>>;
+  save(data: CreateSheetVersionDto): Promise<Result<SheetVersion>>;
   listBySheet(sheetId: number): Promise<Result<SheetVersion[]>>;
   findById(versionId: number): Promise<Result<SheetVersion | null>>;
   countBySheet(sheetId: number): Promise<number>;

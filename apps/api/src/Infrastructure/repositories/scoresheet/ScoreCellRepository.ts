@@ -1,6 +1,7 @@
 import type { Db } from "../../db/index";
 import { scoreCells } from "../../db/schema";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { ScoreCellValueDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
@@ -21,7 +22,7 @@ export class ScoreCellRepository implements IScoreCellRepository {
     }
   }
 
-  async upsertCells(cells: { rowId: number; columnId: number; value: string }[]): Promise<Result<void>> {
+  async upsertCells(cells: ScoreCellValueDto[]): Promise<Result<void>> {
     if (cells.length === 0) return Ok(undefined);
     try {
       await this.db.insert(scoreCells)

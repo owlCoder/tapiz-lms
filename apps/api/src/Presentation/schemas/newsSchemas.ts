@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const id = z.coerce.number().int().positive();
+
 const newsTypeSchema = z.enum(["maintenance", "news", "info"]);
 
 export const createNewsSchema = z.object({
@@ -20,3 +22,6 @@ export const updateNewsSchema = z.object({
   message: "Body ne sme biti prazan",
 });
 
+export const newsIdParamSchema = z.object({
+  id,
+});

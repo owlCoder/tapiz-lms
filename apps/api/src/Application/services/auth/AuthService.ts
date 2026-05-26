@@ -2,6 +2,8 @@ import type { IAuthService, AdminProfileDto, AdminTotpConfirmResult } from "../.
 import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
 import type { RegisterStudentDto } from "../../../Domain/dto/auth/RegisterStudentDto";
 import type { ChangePasswordDto } from "../../../Domain/dto/auth/ChangePasswordDto";
+import type { UpdateAssistantProfileDto } from "../../../Domain/dto/auth/UpdateAssistantProfileDto";
+import type { UpdateStudentProfileDto } from "../../../Domain/dto/auth/UpdateStudentProfileDto";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import type { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import type { StudentProfileDto } from "../../../Domain/dto/common/StudentProfileDto";
@@ -41,12 +43,12 @@ export class AuthService implements IAuthService {
   resetStudentPassword(studentId: number): Promise<Result<string>> { return this.studentAccountService.resetPassword(studentId); }
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
-  updateStudentProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }
+  updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }
   deactivateStudent(studentId: number, password: string): Promise<Result<void>> { return this.studentAccountService.deactivate(studentId, password); }
 
   changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.assistantAccountService.changePassword(assistantId, dto); }
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> { return this.assistantAccountService.getProfile(assistantId); }
-  updateAssistantProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
+  updateAssistantProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
 
   async requestPasswordReset(email: string): Promise<Result<void>> {

@@ -5,6 +5,17 @@ import { db, pool } from "../../Infrastructure/db/index";
 import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
 import { desc, eq, gt, lt } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
+import {
+  createIncidentBodySchema,
+  createIncidentUpdateBodySchema,
+  incidentIdParamSchema,
+  statusLangQuerySchema,
+  updateIdParamSchema,
+  updateIncidentBodySchema,
+  updateIncidentUpdateBodySchema,
+  uptimeQuerySchema,
+} from "../schemas/statusSchemas";
 
 type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
 const FALLBACK_LANG: SupportedLang = "sr";
@@ -62,7 +73,8 @@ export function createStatusRouter(): Hono {
   // ── Public status endpoint ──────────────────────────────────────────────────
 
   router.get("/", async (c) => {
-    const lang = (c.req.query("lang") ?? FALLBACK_LANG) as SupportedLang;
+    const { lang: langQuery } = parseQuery(c, statusLangQuerySchema);
+    const lang = (langQuery ?? FALLBACK_LANG) as SupportedLang;
 
     const STORAGE_URL = process.env.STORAGE_SERVICE_URL ?? "";
     const MAIL_URL    = process.env.MAIL_SERVICE_URL    ?? "";
@@ -188,7 +200,7 @@ export function createStatusRouter(): Hono {
 
   // ── Public uptime stats ───────────────────────────────────────────────────
   router.get("/uptime", async (c) => {
-    const days = Math.min(parseInt(c.req.query("days") ?? "30"), 90);
+    const { days } = parseQuery(c, uptimeQuerySchema);
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
     const rows = await db
@@ -253,11 +265,7 @@ export function createStatusRouter(): Hono {
 
   // POST /api/status/admin/incidents
   router.post("/admin/incidents", async (c) => {
-    const body = await c.req.json() as {
-      title: string; severity?: string; status?: string;
-      updates?: { message: string }[];
-    };
-    if (!body.title?.trim()) return c.json({ error: "title required" }, 400);
+    const body = await parseBody(c, createIncidentBodySchema);
 
     const [inc] = await db.insert(incidents).values({
       title:    body.title.trim(),
@@ -276,11 +284,8 @@ export function createStatusRouter(): Hono {
 
   // PATCH /api/status/admin/incidents/:id — update incident fields + translations
   router.patch("/admin/incidents/:id", async (c) => {
-    const id = parseInt(c.req.param("id"));
-    const body = await c.req.json() as {
-      title?: string; severity?: string; status?: string;
-      resolvedAt?: string | null; translations?: IncidentTranslations;
-    };
+    const { id } = parseParams(c, incidentIdParamSchema);
+    const body = await parseBody(c, updateIncidentBodySchema);
 
     await db.update(incidents).set({
       ...(body.title        !== undefined && { title:       body.title }),
@@ -295,16 +300,15 @@ export function createStatusRouter(): Hono {
 
   // DELETE /api/status/admin/incidents/:id
   router.delete("/admin/incidents/:id", async (c) => {
-    const id = parseInt(c.req.param("id"));
+    const { id } = parseParams(c, incidentIdParamSchema);
     await db.delete(incidents).where(eq(incidents.id, id));
     return c.json({ ok: true });
   });
 
   // POST /api/status/admin/incidents/:id/updates
   router.post("/admin/incidents/:id/updates", async (c) => {
-    const incidentId = parseInt(c.req.param("id"));
-    const body = await c.req.json() as { message: string };
-    if (!body.message?.trim()) return c.json({ error: "message required" }, 400);
+    const { id: incidentId } = parseParams(c, incidentIdParamSchema);
+    const body = await parseBody(c, createIncidentUpdateBodySchema);
 
     const [upd] = await db.insert(incident_updates).values({
       incident_id: incidentId,
@@ -316,8 +320,8 @@ export function createStatusRouter(): Hono {
 
   // PATCH /api/status/admin/updates/:id — update message or translations
   router.patch("/admin/updates/:id", async (c) => {
-    const id = parseInt(c.req.param("id"));
-    const body = await c.req.json() as { message?: string; translations?: IncidentTranslations };
+    const { id } = parseParams(c, updateIdParamSchema);
+    const body = await parseBody(c, updateIncidentUpdateBodySchema);
 
     await db.update(incident_updates).set({
       ...(body.message      !== undefined && { message:      body.message }),
@@ -329,7 +333,7 @@ export function createStatusRouter(): Hono {
 
   // DELETE /api/status/admin/updates/:id
   router.delete("/admin/updates/:id", async (c) => {
-    const id = parseInt(c.req.param("id"));
+    const { id } = parseParams(c, updateIdParamSchema);
     await db.delete(incident_updates).where(eq(incident_updates.id, id));
     return c.json({ ok: true });
   });

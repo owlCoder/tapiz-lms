@@ -1,6 +1,7 @@
 import type { Result } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
+import type { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IAssistantService } from "../../../Domain/services/assistant/IAssistantService";
 
@@ -15,7 +16,7 @@ export class AssistantBaseService implements IAssistantService {
     return this.assistantRepo.getProfile(id);
   }
 
-  async updateInstitution(id: number, data: { universityId: number | null; facultyId: number | null; departmentId: number | null; chairId: number | null }): Promise<Result<void>> {
+  async updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
     return this.assistantRepo.updateInstitution(id, data);
   }
 }

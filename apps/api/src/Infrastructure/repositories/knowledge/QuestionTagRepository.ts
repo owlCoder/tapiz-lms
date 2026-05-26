@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionTags, questionTagAssignments, questions } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -59,6 +59,38 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
         .where(eq(questionTagAssignments.question_id, questionId));
       return Ok(rows.map(r => Object.assign(Object.create(null), r) as QuestionTag));
+    } catch {
+      return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getTagsForQuestions(questionIds: number[]): Promise<Result<Map<number, QuestionTag[]>>> {
+    if (questionIds.length === 0) return Ok(new Map());
+    try {
+      const rows = await this.db
+        .select({
+          question_id: questionTagAssignments.question_id,
+          id: questionTags.id,
+          bank_id: questionTags.bank_id,
+          name: questionTags.name,
+          color: questionTags.color,
+        })
+        .from(questionTagAssignments)
+        .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
+        .where(inArray(questionTagAssignments.question_id, questionIds));
+
+      const grouped = new Map<number, QuestionTag[]>();
+      for (const row of rows) {
+        const list = grouped.get(row.question_id) ?? [];
+        list.push(Object.assign(Object.create(null), {
+          id: row.id,
+          bank_id: row.bank_id,
+          name: row.name,
+          color: row.color,
+        }) as QuestionTag);
+        grouped.set(row.question_id, list);
+      }
+      return Ok(grouped);
     } catch {
       return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
     }

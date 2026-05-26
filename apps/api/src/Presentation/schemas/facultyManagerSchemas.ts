@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const id = z.coerce.number().int().positive();
+
 export const createDepartmentSchema = z.object({
   name: z.string().min(1).max(100),
   shortName: z.string().max(20).optional(),
@@ -40,4 +42,12 @@ export const updateAssistantSchema = z.object({
 
 export const activateSchema = z.object({
   isActive: z.boolean(),
+});
+
+export const idParamSchema = z.object({
+  id,
+});
+
+export const departmentIdParamSchema = z.object({
+  deptId: id,
 });

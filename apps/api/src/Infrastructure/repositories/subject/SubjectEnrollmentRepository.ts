@@ -5,6 +5,7 @@ import { Subject } from "../../../Domain/models/Subject";
 import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
+import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
@@ -72,7 +73,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
   async findAvailableStudentsPaged(
     subjectId: number,
     query: PageQuery,
-    { smer, enrollmentYear, search }: { smer?: string; enrollmentYear?: number; search?: string },
+    { smer, enrollmentYear, search }: StudentAvailabilityFiltersDto,
   ): Promise<Result<PageResult<Student>>> {
     try {
       const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)

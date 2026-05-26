@@ -1,12 +1,13 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
-import { intParam, parsePageQuery } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import { ISubjectService } from "../../Domain/services/subject/ISubjectService";
 import {
   createSubjectSchema, updateSubjectSchema, reorderSchema,
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
+  subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
+  subjectAssistantParamSchema, availableStudentsQuerySchema,
 } from "../schemas/subjectSchemas";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
@@ -20,12 +21,13 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.get("/:subjectId/available-students", authenticate, authorize("assistant"), async (c) => {
-    const subjectId = intParam(c.req.param("subjectId"));
-    const query = parsePageQuery(c.req.query("page"), c.req.query("limit"));
-    const smer = c.req.query("smer");
-    const enrollmentYear = c.req.query("enrollmentYear") ? parseInt(c.req.query("enrollmentYear")!) : undefined;
-    const search = c.req.query("search")?.trim();
-    const result = await subjectService.getAvailableStudents(subjectId, query, { smer, enrollmentYear, search });
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const query = parseQuery(c, availableStudentsQuerySchema);
+    const result = await subjectService.getAvailableStudents(
+      subjectId,
+      { page: query.page, limit: query.limit },
+      { smer: query.smer, enrollmentYear: query.enrollmentYear, search: query.search },
+    );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -55,13 +57,15 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
-    const result = await svc.selfEnrollStudent(c.get("user").sub, intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.selfEnrollStudent(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Uspešno ste se upisali na predmet" });
   });
 
   r.delete("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
-    const result = await svc.selfUnenrollStudent(c.get("user").sub, intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.selfUnenrollStudent(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Uspešno ste se odjavili sa predmeta" });
   });
@@ -83,7 +87,8 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.activate(c.get("user").sub, intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.activate(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Predmet aktiviran" });
   });
@@ -91,19 +96,22 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateSubjectSchema);
     if (!body) return c.res;
-    const result = await svc.update(c.get("user").sub, intParam(c.req.param("id")), body);
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.update(c.get("user").sub, id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.deactivate(c.get("user").sub, intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.deactivate(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Predmet deaktiviran" });
   });
 
   r.get("/:id/students", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getSubjectStudents(intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.getSubjectStudents(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -111,7 +119,8 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   r.post("/:id/enroll", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, enrollStudentSchema);
     if (!body) return c.res;
-    const result = await svc.enrollStudent(c.get("user").sub, intParam(c.req.param("id")), parseInt(String(body.studentId)));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.enrollStudent(c.get("user").sub, id, parseInt(String(body.studentId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Student upisan na predmet" });
   });
@@ -119,7 +128,7 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   r.post("/:id/enroll-bulk", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, enrollStudentsBulkSchema);
     if (!body) return c.res;
-    const subjectId = intParam(c.req.param("id"));
+    const { id: subjectId } = parseParams(c, idParamSchema);
     const ids = body.studentIds.map(id => parseInt(String(id)));
     const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -128,13 +137,15 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.delete("/:id/enroll/:studentId", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.unenrollStudent(c.get("user").sub, intParam(c.req.param("id")), intParam(c.req.param("studentId")));
+    const { id, studentId } = parseParams(c, subjectStudentParamSchema);
+    const result = await svc.unenrollStudent(c.get("user").sub, id, studentId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Student otpisan sa predmeta" });
   });
 
   r.get("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getSubjectAssistants(c.get("user").sub, intParam(c.req.param("id")));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.getSubjectAssistants(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -142,13 +153,15 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   r.post("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, addAssistantSchema);
     if (!body) return c.res;
-    const result = await svc.addAssistant(c.get("user").sub, intParam(c.req.param("id")), parseInt(String(body.assistantId)));
+    const { id } = parseParams(c, idParamSchema);
+    const result = await svc.addAssistant(c.get("user").sub, id, parseInt(String(body.assistantId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent dodat na predmet" }, 201);
   });
 
   r.delete("/:id/assistants/:assistantId", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.removeAssistant(c.get("user").sub, intParam(c.req.param("id")), intParam(c.req.param("assistantId")));
+    const { id, assistantId } = parseParams(c, subjectAssistantParamSchema);
+    const result = await svc.removeAssistant(c.get("user").sub, id, assistantId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Asistent uklonjen sa predmeta" });
   });

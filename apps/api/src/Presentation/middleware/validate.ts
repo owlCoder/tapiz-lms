@@ -15,3 +15,29 @@ export async function parseBody<T extends ZodTypeAny>(
   }
   return result.data;
 }
+
+/** Parse and validate path params against a Zod schema.
+ *  Throws HTTPException(400) on invalid params. */
+export function parseParams<T extends ZodTypeAny>(
+  c: Context,
+  schema: T,
+): z.infer<T> {
+  const result = schema.safeParse(c.req.param());
+  if (!result.success) {
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni parametri" });
+  }
+  return result.data;
+}
+
+/** Parse and validate query params against a Zod schema.
+ *  Throws HTTPException(400) on invalid query. */
+export function parseQuery<T extends ZodTypeAny>(
+  c: Context,
+  schema: T,
+): z.infer<T> {
+  const result = schema.safeParse(c.req.query());
+  if (!result.success) {
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan query" });
+  }
+  return result.data;
+}

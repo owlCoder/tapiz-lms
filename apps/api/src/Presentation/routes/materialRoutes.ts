@@ -4,13 +4,26 @@ import type { IMaterialPublicTokenService } from "../../Domain/services/material
 import { authenticate, authorize } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
-import { intParam } from "../middleware/params";
+import { parseBody, parseParams, parseQuery } from "../middleware/validate";
+import {
+  attachmentIdParamSchema,
+  createMaterialBodySchema,
+  createMaterialPublicTokenBodySchema,
+  materialAttachmentParamsSchema,
+  materialIdParamSchema,
+  materialListQuerySchema,
+  materialPublicTokenParamSchema,
+  reorderMaterialsBodySchema,
+  subjectIdParamSchema,
+  updateMaterialBodySchema,
+} from "../schemas/materialSchemas";
 
 export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenService): Hono {
   const r = new Hono();
 
   r.get("/:token", async (c) => {
-    const result = await tokenService.getPublicMaterial(c.req.param("token"));
+    const { token } = parseParams(c, materialPublicTokenParamSchema);
+    const result = await tokenService.getPublicMaterial(token);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -24,8 +37,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
   // ── GET /subject/:subjectId/grouped — sve grupe za predmet (po folderima) ─────
   // Dostupno i asistentima i studentima
   r.get("/subject/:subjectId/grouped", authenticate, async (c) => {
-    const subjectId = intParam(c.req.param("subjectId"));
-    if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
 
     const result = await materialService.getBySubjectGrouped(subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -34,11 +46,8 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── GET /subject/:subjectId — lista materijala (paginated) ─────────────────
   r.get("/subject/:subjectId", authenticate, async (c) => {
-    const subjectId = intParam(c.req.param("subjectId"));
-    if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
-
-    const page  = Math.max(1, parseInt(c.req.query("page")  ?? "1",  10) || 1);
-    const limit = Math.min(50, Math.max(1, parseInt(c.req.query("limit") ?? "10", 10) || 10));
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const { page, limit } = parseQuery(c, materialListQuerySchema);
 
     const result = await materialService.getBySubject(subjectId, page, limit);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -47,8 +56,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── GET /attachments/:attachmentId/download — download URL ─────────────────
   r.get("/attachments/:attachmentId/download", authenticate, async (c) => {
-    const attachmentId = intParam(c.req.param("attachmentId"));
-    if (isNaN(attachmentId)) return sendError(c, "Neispravan ID", 400);
+    const { attachmentId } = parseParams(c, attachmentIdParamSchema);
 
     const result = await materialService.getAttachmentDownloadUrl(attachmentId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -57,8 +65,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── GET /:id — detalji materijala ──────────────────────────────────────────
   r.get("/:id", authenticate, async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, materialIdParamSchema);
 
     const result = await materialService.getById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -67,17 +74,8 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── POST /subject/:subjectId — kreiraj materijal (asistent) ───────────────
   r.post("/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("materials"), async (c) => {
-    const subjectId = intParam(c.req.param("subjectId"));
-    if (isNaN(subjectId)) return sendError(c, "subjectId mora biti broj", 400);
-
-    let body: { title?: string; description?: string; folder?: string };
-    try {
-      body = await c.req.json();
-    } catch {
-      return sendError(c, "Neispravan JSON", 400);
-    }
-
-    if (!body.title?.trim()) return sendError(c, "Naslov je obavezan", 400);
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const body = await parseBody(c, createMaterialBodySchema);
 
     const result = await materialService.create(c.get("user").sub, subjectId, {
       title:       body.title,
@@ -90,15 +88,8 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── PATCH /:id — izmeni materijal (asistent) ───────────────────────────────
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
-
-    let body: { title?: string; description?: string; folder?: string };
-    try {
-      body = await c.req.json();
-    } catch {
-      return sendError(c, "Neispravan JSON", 400);
-    }
+    const { id } = parseParams(c, materialIdParamSchema);
+    const body = await parseBody(c, updateMaterialBodySchema);
 
     const result = await materialService.update(c.get("user").sub, id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -107,26 +98,16 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── POST /reorder — promeni redosled materijala unutar foldera (asistent) ──
   r.post("/reorder", authenticate, authorize("assistant"), async (c) => {
-    let body: { orderedIds?: unknown };
-    try {
-      body = await c.req.json();
-    } catch {
-      return sendError(c, "Neispravan JSON", 400);
-    }
+    const body = await parseBody(c, reorderMaterialsBodySchema);
 
-    if (!Array.isArray(body.orderedIds) || body.orderedIds.some(id => typeof id !== "number")) {
-      return sendError(c, "orderedIds mora biti niz brojeva", 400);
-    }
-
-    const result = await materialService.reorderInFolder(c.get("user").sub, body.orderedIds as number[]);
+    const result = await materialService.reorderInFolder(c.get("user").sub, body.orderedIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Redosled ažuriran" });
   });
 
   // ── DELETE /:id — obriši materijal (asistent) ─────────────────────────────
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, materialIdParamSchema);
 
     const result = await materialService.delete(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -135,8 +116,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── POST /:id/attachments — upload fajla (asistent, multipart) ────────────
   r.post("/:id/attachments", authenticate, authorize("assistant"), async (c) => {
-    const materialId = intParam(c.req.param("id"));
-    if (isNaN(materialId)) return sendError(c, "id mora biti broj", 400);
+    const { id: materialId } = parseParams(c, materialIdParamSchema);
 
     let form: FormData;
     try {
@@ -163,9 +143,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
 
   // ── DELETE /:id/attachments/:attachmentId — obriši fajl (asistent) ────────
   r.delete("/:id/attachments/:attachmentId", authenticate, authorize("assistant"), async (c) => {
-    const materialId   = intParam(c.req.param("id"));
-    const attachmentId = intParam(c.req.param("attachmentId"));
-    if (isNaN(materialId) || isNaN(attachmentId)) return sendError(c, "Neispravan ID", 400);
+    const { id: materialId, attachmentId } = parseParams(c, materialAttachmentParamsSchema);
 
     const result = await materialService.deleteAttachment(c.get("user").sub, materialId, attachmentId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -175,9 +153,8 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
   // ── Public token routes ───────────────────────────────────────────────────────
 
   r.post("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
-    const body = await c.req.json().catch(() => ({})) as { expiresAt?: string | null };
+    const { id } = parseParams(c, materialIdParamSchema);
+    const body = await parseBody(c, createMaterialPublicTokenBodySchema);
     const expiresAt = body.expiresAt ? new Date(body.expiresAt) : null;
     const result = await tokenService.createToken(c.get("user").sub, id, expiresAt);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -185,16 +162,14 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
   });
 
   r.get("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, materialIdParamSchema);
     const result = await tokenService.getToken(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.delete("/:id/public-token", authenticate, authorize("assistant"), async (c) => {
-    const id = intParam(c.req.param("id"));
-    if (isNaN(id)) return sendError(c, "id mora biti broj", 400);
+    const { id } = parseParams(c, materialIdParamSchema);
     const result = await tokenService.revokeToken(c.get("user").sub, id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Token opozvan" });

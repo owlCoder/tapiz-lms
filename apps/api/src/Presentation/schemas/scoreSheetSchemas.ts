@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const id = z.coerce.number().int().positive();
+
 export const createSheetSchema = z.object({
   subjectId: z.number().int().positive(),
   name: z.string().min(1).max(100),
@@ -48,4 +50,24 @@ export const transferSchema = z.object({
   sourceSheetId: z.number().int().positive(),
   targetSheetId: z.number().int().positive(),
   columnMapping: z.array(z.any()),
+});
+
+export const sheetIdParamSchema = z.object({
+  id,
+});
+
+export const studentSheetIdParamSchema = z.object({
+  sheetId: id,
+});
+
+export const rowIdParamSchema = z.object({
+  rowId: id,
+});
+
+export const columnIdParamSchema = z.object({
+  colId: id,
+});
+
+export const scoreSheetListQuerySchema = z.object({
+  subjectId: id,
 });

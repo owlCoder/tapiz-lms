@@ -4,11 +4,12 @@ import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorServ
 import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody } from "../middleware/validate";
+import { parseBody, parseParams } from "../middleware/validate";
 import {
   loginSchema, registerStudentSchema, changePasswordSchema,
   requestPasswordResetSchema, confirmPasswordResetSchema,
   updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema, verify2faSchema,
+  toggle2faSchema, totpConfirmSchema, resetStudentPasswordSchema, qrTokenSchema, qrPollTokenParamSchema,
 } from "../schemas/authSchemas";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET, JWT_EXPIRY } from "../../shared/config";
@@ -86,8 +87,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.post("/toggle-2fa", authenticate, async (c) => {
-    const { enabled, method } = await c.req.json();
-    if (typeof enabled !== "boolean") return sendError(c, "enabled mora biti boolean", 400);
+    const { enabled, method } = await parseBody(c, toggle2faSchema);
     const user = c.get("user");
     const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled, method as TwoFactorMethod | undefined);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -104,8 +104,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   // TOTP setup — step 2: verify first code and persist secret + recovery codes
   r.post("/2fa/totp/confirm", authenticate, async (c) => {
-    const { totpCode } = await c.req.json();
-    if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
+    const { totpCode } = await parseBody(c, totpConfirmSchema);
     const user = c.get("user");
     const result = await svc.confirmTotpSetup(user.sub, user.role as "assistant" | "student", totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -113,9 +112,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   });
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
-    const { studentId } = await c.req.json();
-    if (!studentId) return sendError(c, "studentId je obavezan", 400);
-    const result = await svc.resetStudentPassword(parseInt(studentId));
+    const { studentId } = await parseBody(c, resetStudentPasswordSchema);
+    const result = await svc.resetStudentPassword(Number(studentId));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: result.value });
   });
@@ -242,8 +240,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       return sendError(c, "Nevažeći token", 403);
     }
 
-    const { totpCode } = await c.req.json();
-    if (!totpCode) return sendError(c, "totpCode je obavezan", 400);
+    const { totpCode } = await parseBody(c, totpConfirmSchema);
 
     const result = await svc.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -263,8 +260,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   // QR login — potvrda (mobilni, mora biti ulogovan)
   r.post("/qr/confirm", authenticate, async (c) => {
     if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, "Nevažeći zahtev", 403);
-    const { token } = await c.req.json();
-    if (!token || typeof token !== "string") return sendError(c, "token je obavezan", 400);
+    const { token } = await parseBody(c, qrTokenSchema);
     const redis = getValkeyClient();
     const val = await redis.get(qrKey(token));
     if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
@@ -288,7 +284,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   // QR login — polling (desktop)
   r.get("/qr/poll/:token", async (c) => {
-    const token = c.req.param("token");
+    const { token } = parseParams(c, qrPollTokenParamSchema);
     const redis = getValkeyClient();
     const val = await redis.eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
     if (!val) return c.json({ status: "expired" });

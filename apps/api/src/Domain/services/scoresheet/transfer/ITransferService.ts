@@ -1,5 +1,6 @@
 import { Result } from "../../../../shared/result";
+import { ScoreTransferColumnMappingDto, ScoreTransferResultDto } from "../../../dto/scoresheet/ScoreSheetPayloadDto";
 
 export interface ITransferService {
-    transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]): Promise<Result<{ transferred: number }>>;
+  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>>;
 }
