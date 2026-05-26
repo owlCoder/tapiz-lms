@@ -62,6 +62,24 @@ export class QuestionBankService implements IQuestionBankService {
     return this.questionRepo.addQuestion(bankId, dto);
   }
 
+  async addQuestionsBulk(assistantId: number, bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>> {
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return Err("Lista pitanja je obavezna", StatusByCode[ErrorCode.VALIDATION]);
+    }
+    if (questions.length > 500) {
+      return Err("Maksimalno 500 pitanja po zahtevu", StatusByCode[ErrorCode.VALIDATION]);
+    }
+    for (const dto of questions) {
+      if (!dto.text?.trim()) return Err("Tekst pitanja je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+      if (!dto.options || dto.options.length < 2) return Err("Pitanje mora imati najmanje 2 opcije", StatusByCode[ErrorCode.VALIDATION]);
+      if (!dto.options.some(o => o.is_correct)) return Err("Najmanje jedna opcija mora biti tačna", StatusByCode[ErrorCode.VALIDATION]);
+    }
+    return this.questionRepo.addQuestionsBulk(bankId, questions);
+  }
+
   async updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;

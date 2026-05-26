@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, questionOptions } from "../../db/schema";
+import { questionBanks, questions, questionOptions, questionTagAssignments, questionTags } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankRepository";
 import type {
@@ -210,6 +210,71 @@ export class QuestionBankRepository implements IQuestionBankRepository {
     }
   }
 
+  async addQuestionsBulk(bankId: number, inputQuestions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>> {
+    if (inputQuestions.length === 0) return Ok([]);
+    try {
+      const createdQuestions = await this.db.transaction(async (tx) => {
+        const [{ maxPos }] = await tx
+          .select({ maxPos: count(questions.id) })
+          .from(questions)
+          .where(eq(questions.bank_id, bankId));
+
+        const insertedQuestions = await tx
+          .insert(questions)
+          .values(
+            inputQuestions.map((dto, index) => ({
+              bank_id: bankId,
+              text: dto.text,
+              type: dto.type,
+              points: dto.points,
+              explanation: dto.explanation ?? null,
+              position: maxPos + index,
+            }))
+          )
+          .returning();
+
+        const optionInserts = insertedQuestions.flatMap((questionRow, questionIndex) =>
+          inputQuestions[questionIndex].options.map((option, optionIndex) => ({
+            question_id: questionRow.id,
+            text: option.text,
+            is_correct: option.is_correct,
+            position: optionIndex,
+          }))
+        );
+
+        const insertedOptions = optionInserts.length > 0
+          ? await tx.insert(questionOptions).values(optionInserts).returning()
+          : [];
+
+        const optionsByQuestion = new Map<number, typeof insertedOptions>();
+        for (const optionRow of insertedOptions) {
+          const currentRows = optionsByQuestion.get(optionRow.question_id) ?? [];
+          currentRows.push(optionRow);
+          optionsByQuestion.set(optionRow.question_id, currentRows);
+        }
+
+        return insertedQuestions.map((questionRow) => ({
+          id: questionRow.id,
+          text: questionRow.text,
+          type: questionRow.type as "single" | "multiple" | "truefalse",
+          points: questionRow.points,
+          explanation: questionRow.explanation,
+          position: questionRow.position,
+          options: (optionsByQuestion.get(questionRow.id) ?? []).map((optionRow) => ({
+            id: optionRow.id,
+            text: optionRow.text,
+            is_correct: optionRow.is_correct,
+            position: optionRow.position,
+          })),
+        }));
+      });
+
+      return Ok(createdQuestions);
+    } catch {
+      return Err("Greška pri grupnom dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
       const values: Partial<typeof questions.$inferInsert> = {};
@@ -280,11 +345,34 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         .orderBy(sql`RANDOM()`)
         .limit(count);
 
+      if (drawn.length === 0) return Ok([]);
+
+      const questionIds = drawn.map((question) => question.id);
+      const tagRows = await this.db
+        .select({
+          questionId: questionTagAssignments.question_id,
+          id: questionTags.id,
+          name: questionTags.name,
+          color: questionTags.color,
+        })
+        .from(questionTagAssignments)
+        .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
+        .where(inArray(questionTagAssignments.question_id, questionIds))
+        .orderBy(asc(questionTags.name));
+
+      const tagsByQuestion = new Map<number, Array<{ id: number; name: string; color: string }>>();
+      for (const row of tagRows) {
+        const existing = tagsByQuestion.get(row.questionId) ?? [];
+        existing.push({ id: row.id, name: row.name, color: row.color });
+        tagsByQuestion.set(row.questionId, existing);
+      }
+
       return Ok(drawn.map(q => ({
         id:     q.id,
         text:   q.text,
         type:   q.type as "single" | "multiple" | "truefalse",
         points: q.points,
+        tags:   tagsByQuestion.get(q.id) ?? [],
       })));
     } catch {
       return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);

@@ -58,8 +58,23 @@ export class QuestionTagService implements IQuestionTagService {
     const questionsResult = await this.questionRepo.findQuestionsByIds(Array.from(idSet));
     if (!questionsResult.ok) return questionsResult;
 
-    return Ok(questionsResult.value.map(q => ({
-      id: q.id, text: q.text, type: q.type, points: q.points,
-    })));
+    const taggedQuestions: QuestionDrawDto[] = [];
+    for (const question of questionsResult.value) {
+      const tagsResult = await this.tagRepo.getTagsForQuestion(question.id);
+      if (!tagsResult.ok) return tagsResult;
+      taggedQuestions.push({
+        id: question.id,
+        text: question.text,
+        type: question.type,
+        points: question.points,
+        tags: tagsResult.value.map((tag) => ({
+          id: tag.id,
+          name: tag.name,
+          color: tag.color,
+        })),
+      });
+    }
+
+    return Ok(taggedQuestions);
   }
 }

@@ -103,6 +103,22 @@ export function createKnowledgeRouter(
     return c.json(result.value, 201);
   });
 
+  // POST /knowledge/banks/:bankId/questions/bulk
+  r.post("/banks/:bankId/questions/bulk", authenticate, authorize("assistant"), async (c) => {
+    const bankId = intParam(c.req.param("bankId"));
+    if (isNaN(bankId)) return sendError(c, "bankId mora biti broj", 400);
+
+    let body: { questions?: unknown[] };
+    try { body = await c.req.json(); } catch { return sendError(c, "Neispravan JSON", 400); }
+    if (!Array.isArray(body.questions) || body.questions.length === 0) {
+      return sendError(c, "questions mora biti neprazan niz", 400);
+    }
+
+    const result = await bankService.addQuestionsBulk(c.get("user").sub, bankId, body.questions as any[]);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
   // PATCH /knowledge/banks/:bankId/questions/:questionId
   r.patch("/banks/:bankId/questions/:questionId", authenticate, authorize("assistant"), async (c) => {
     const bankId     = intParam(c.req.param("bankId"));

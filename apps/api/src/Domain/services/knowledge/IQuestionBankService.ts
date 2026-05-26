@@ -13,6 +13,7 @@ export interface IQuestionBankService {
   deleteBank(assistantId: number, bankId: number): Promise<Result<void>>;
   drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
   addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;
+  addQuestionsBulk(assistantId: number, bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>>;
   updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
   deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>>;
 }

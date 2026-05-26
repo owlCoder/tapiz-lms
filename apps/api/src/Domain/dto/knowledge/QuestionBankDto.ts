@@ -50,6 +50,10 @@ export interface CreateQuestionDto {
   options: { text: string; is_correct: boolean }[];
 }
 
+export interface CreateBulkQuestionsDto {
+  questions: CreateQuestionDto[];
+}
+
 export interface UpdateQuestionDto {
   text?: string;
   type?: "single" | "multiple" | "truefalse";
@@ -63,4 +67,9 @@ export interface QuestionDrawDto {
   text: string;
   type: "single" | "multiple" | "truefalse";
   points: number;
+  tags?: Array<{
+    id: number;
+    name: string;
+    color: string;
+  }>;
 }
