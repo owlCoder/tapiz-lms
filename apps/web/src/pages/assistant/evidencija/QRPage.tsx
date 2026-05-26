@@ -14,7 +14,7 @@ import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
 import { QrCode } from "../../../shared/components/icons";
 import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { RollingQRCard } from "../../../features/attendance/components/qr/RollingQRCard";
+import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 

@@ -1,29 +1,21 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "../../services/sessionService";
-import type { QRGenerateResponse } from "../../../../shared/models/QRGenerateResponse";
-import type { SessionType } from "../../../../shared/models/Session";
-import { Ban, ArrowRight } from "../../../../shared/components/icons";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
-
-const ROLL_INTERVAL_MS = 30_000;  // rotate token every 30 s
-const PREFETCH_MS = 3_000;  // start preparing new token 3 s before rotation
-
-interface Props {
-  initial: QRGenerateResponse & { expiresAt: string };
-  subjectId: number;
-  sessionType: SessionType;
-  onRotated?: (next: QRGenerateResponse) => void;
-  onInvalidated?: (sessionId: number) => void;
-}
+import {
+  QRImagePanel,
+  RollingQRActions,
+  RollingQRHeader,
+  RollingTokenStrip,
+  PREFETCH_MS,
+  ROLL_INTERVAL_MS,
+  type RollingQRCardProps,
+} from "./rolling-qr-card";
 
 export const RollingQRCard = memo(function RollingQRCard({
   initial,
   onRotated,
   onInvalidated,
-}: Props) {
+}: RollingQRCardProps) {
   const { t } = useTranslation("attendance");
   // Freeze the initial value — we never want prop changes (e.g. from React Query
   // refetch) to reset the countdown. All updates flow through `rotate()` instead.
@@ -203,83 +195,36 @@ export const RollingQRCard = memo(function RollingQRCard({
 
       <div className={`p-5 space-y-4 ${!isExpired ? "" : "mt-4"}`}>
         {/* Header: Session info + timer */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="space-y-0.5">
-            <h3 className="text-lg font-bold text-gray-900">
-              {t("qrCard.sessionNumber", { number: current.sessionNumber })}
-            </h3>
-            <p className="text-xs text-primary-500 -mt-0.5 font-mono">{current.sessionType ?? t("qrCard.sessionFallback")}
-            </p>
-          </div>
-          <div className="text-right px-3 py-1.5">
-            <p ref={headerTimerRef} className="text-2xl font-bold font-mono text-primary-600" />
-          </div>
-        </div>
+        <RollingQRHeader
+          sessionNumberLabel={t("qrCard.sessionNumber", { number: current.sessionNumber })}
+          sessionType={current.sessionType}
+          fallbackLabel={t("qrCard.sessionFallback")}
+          headerTimerRef={headerTimerRef}
+        />
 
         {/* QR Code container */}
-        <div ref={wrapperRef} className="relative flex justify-center">
-          {rotating && (
-            <div className="absolute inset-0 flex items-center justify-center z-10 backdrop-blur-sm">
-              <Spinner size="w-8 h-8" color="text-primary-500"/>
-            </div>
-          )}
-          <div className="relative p-2 bg-white shadow-md">
-            <img
-              src={current.qrDataUrl}
-              alt="QR kod"
-              className={`w-56 h-56 sm:w-64 sm:h-64 mx-auto transition-opacity duration-300 ${rotating ? "opacity-30" : "opacity-100"}`}
-            />
-          </div>
-        </div>
+        <QRImagePanel qrDataUrl={current.qrDataUrl} rotating={rotating} wrapperRef={wrapperRef} />
 
         {/* Rolling token strip */}
-        <div className="space-y-1">
-          <div className="flex justify-between items-center font-mono text-xs text-gray-400">
-            <span>{t("qrCard.refreshesIn")}</span>
-            <span ref={rollCounterRef} className="text-primary-500 font-bold">15s</span>
-          </div>
-          <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-            <div
-              ref={rollProgressRef}
-              className="h-full rounded-full bg-primary-400 transition-all duration-1000"
-              style={{ width: "100%" }}
-            />
-          </div>
-          <p className="text-center font-mono text-[10px] text-gray-400 pt-0.5">
-            {t("qrCard.tokenTagline")}
-          </p>
-        </div>
+        <RollingTokenStrip
+          counterRef={rollCounterRef}
+          progressRef={rollProgressRef}
+          label={t("qrCard.refreshesIn")}
+          tagline={t("qrCard.tokenTagline")}
+        />
 
         {/* Action buttons */}
-        <div className="flex flex-row gap-3 pt-2">
-          <Button
-            onClick={handleInvalidate}
-            disabled={invalidating || isExpired}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-               border border-red-300 text-red-600 bg-white hover:bg-red-50 hover:border-red-400
-               disabled:opacity-40 disabled:cursor-not-allowed"
-            loading={invalidating}
-            icon={<Ban size={16} />}
-          >
-            <span className="hidden md:block">{t("qrCard.revokeBtn")}</span>
-            <span className="md:hidden">Invalidacija&nbsp;koda</span>
-          </Button>
-          <Button
-            onClick={rotate}
-            disabled={rotating || isExpired}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all
-               border border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 hover:border-gray-400
-               disabled:opacity-40 disabled:cursor-not-allowed"
-            title={t("qrCard.rotateTitle")}
-            loading={rotating}
-            icon={<ArrowRight size={16} />}
-          >
-            <span className="hidden md:block">{t("qrCard.rotateBtn")}</span>
-            <span className="md:hidden">Rotacija&nbsp;koda</span>
-          </Button>
-        </div>
-
-        <FormError message={error ?? ""} />
+        <RollingQRActions
+          error={error}
+          invalidating={invalidating}
+          isExpired={isExpired}
+          rotating={rotating}
+          revokeLabel={t("qrCard.revokeBtn")}
+          rotateLabel={t("qrCard.rotateBtn")}
+          rotateTitle={t("qrCard.rotateTitle")}
+          onInvalidate={handleInvalidate}
+          onRotate={rotate}
+        />
       </div>
     </div>
   );
