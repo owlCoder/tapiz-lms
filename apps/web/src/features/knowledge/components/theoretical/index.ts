@@ -5,7 +5,7 @@ export { QuestionBankDetail } from "./QuestionBankDetail";
 export { QuestionBankList } from "./QuestionBankList";
 export { QuestionTagSelector } from "./QuestionTagSelector";
 export { QuizInlineForm } from "./QuizInlineForm";
-export type { FormMode, QuizFormState } from "./QuizInlineForm";
+export type { FormMode, QuizFormState } from "./quiz-inline-form";
 export { QuizList } from "./QuizList";
 export { QuizQuestionStats } from "./QuizQuestionStats";
 export { QuizResults } from "./QuizResults";

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { bankService, quizService } from "../../../services/knowledgeService";
 import type { QuizDetailDto, QuizSummaryDto } from "../../../models/Quiz";
-import type { FormMode, QuizFormState } from "../QuizInlineForm";
+import type { FormMode, QuizFormState } from "../quiz-inline-form";
 
 function isoLocal(value: string | null) {
   if (!value) return "";

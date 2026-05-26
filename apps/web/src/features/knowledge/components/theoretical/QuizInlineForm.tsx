@@ -1,414 +1,95 @@
-import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { qk } from "../../../../shared/queryKeys";
-import { quizService, bankService } from "../../services/knowledgeService";
-import { scoreSheetService } from "../../../../features/scoresheet/services/scoreSheetService";
 import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Checkbox } from "../../../../shared/components/ui/forms/Checkbox";
-import { RadioButton } from "../../../../shared/components/ui/forms/RadioButton";
-import * as Icon from "../../../../shared/components/icons";
-import type { QuizDetailDto } from "../../models/Quiz";
-import type { QuestionBankSummaryDto, QuestionTagDto } from "../../models/QuestionBank";
-import { NewScoreColumnForm } from "./NewScoreColumnForm";
+import { Check, CheckSquare, X } from "../../../../shared/components/icons";
+import {
+  QuizGeneralSection,
+  QuizQuestionSelectionSection,
+  QuizScoreColumnSection,
+  useQuizInlineFormManager,
+  type FormMode,
+  type QuizFormState,
+  type QuizInlineFormProps,
+} from "./quiz-inline-form";
 
-const INPUT_STYLE = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
-const LABEL_STYLE = { color: "var(--color-txt-3)" };
+export type { FormMode, QuizFormState };
 
-export type FormMode = "create" | "edit" | "duplicate";
-
-export interface QuizFormState {
-  title: string;
-  opensAt: string;
-  closesAt: string;
-  durationMinutes: string;
-  maxAttempts: string;
-  shuffleQuestions: boolean;
-  shuffleOptions: boolean;
-  showResultsAfter: "submission" | "closing";
-  selectedQuestionIds: number[];
-  randomCount: string;
-  scoreColumnId: number | null;
-  penaltyPercent: string;
-}
-
-interface Props {
-  mode: FormMode;
-  subjectId: number;
-  banks: QuestionBankSummaryDto[];
-  form: QuizFormState;
-  setForm: React.Dispatch<React.SetStateAction<QuizFormState>>;
-  editingQuiz: QuizDetailDto | null;
-  onCreated: () => void;
-  onCancel: () => void;
-}
-
-export function QuizInlineForm({ mode, subjectId, banks, form, setForm, editingQuiz, onCreated, onCancel }: Props) {
+export function QuizInlineForm({
+  mode,
+  subjectId,
+  banks,
+  form,
+  setForm,
+  editingQuiz,
+  onCreated,
+  onCancel,
+}: QuizInlineFormProps) {
   const { t } = useTranslation("knowledge");
-  const [selectedBankId, setSelectedBankId] = useState<number | null>(banks[0]?.id ?? null);
-  const [showNewColForm, setShowNewColForm] = useState(false);
-
-  const { data: bankDetail } = useQuery({
-    queryKey: qk.questionBank(selectedBankId ?? 0),
-    queryFn: () => bankService.get(selectedBankId!).then(r => r.data),
-    enabled: !!selectedBankId,
+  const manager = useQuizInlineFormManager({
+    mode,
+    subjectId,
+    banks,
+    form,
+    setForm,
+    editingQuiz,
+    onCreated,
   });
 
-  const { data: bankTags = [] } = useQuery<QuestionTagDto[]>({
-    queryKey: qk.bankTags(selectedBankId ?? 0),
-    queryFn: () => bankService.listTags(selectedBankId!).then(r => r.data),
-    enabled: !!selectedBankId,
-  });
-
-  const [tagDistribution, setTagDistribution] = useState<Record<number, string>>({});
-  const [showTagDistrib, setShowTagDistrib] = useState(false);
-
-  const drawByTagDistribution = async () => {
-    if (!selectedBankId) return;
-    const distribution = bankTags
-      .map(tag => ({ tagId: tag.id, count: parseInt(tagDistribution[tag.id] ?? "0") || 0 }))
-      .filter(d => d.count > 0);
-    if (distribution.length === 0) return;
-    const res = await bankService.drawByDistribution(selectedBankId, distribution);
-    setForm(f => ({ ...f, selectedQuestionIds: res.data.map(q => q.id) }));
-  };
-
-  const { data: sheets = [] } = useQuery({
-    queryKey: ["scoreSheets", subjectId],
-    queryFn: () => scoreSheetService.list(subjectId).then(r => r.data),
-  });
-
-  const allColumns = useMemo(
-    () => sheets.flatMap(s => (s.columns ?? []).filter(c => c.type === "number").map(c => ({ ...c, sheetName: s.name, sheetId: s.id }))),
-    [sheets],
-  );
-
-  const createMutation = useMutation({
-    mutationFn: () => quizService.create(subjectId, {
-      title: form.title,
-      questionIds: form.selectedQuestionIds,
-      opensAt: form.opensAt,
-      closesAt: form.closesAt,
-      durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes) : undefined,
-      maxAttempts: parseInt(form.maxAttempts),
-      shuffleQuestions: form.shuffleQuestions,
-      shuffleOptions: form.shuffleOptions,
-      showResultsAfter: form.showResultsAfter,
-      scoreColumnId: form.scoreColumnId ?? undefined,
-      penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : undefined,
-    }),
-    onSuccess: onCreated,
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: () => quizService.update(editingQuiz!.id, {
-      title: form.title,
-      opensAt: form.opensAt || null,
-      closesAt: form.closesAt || null,
-      durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes) : null,
-      maxAttempts: parseInt(form.maxAttempts),
-      shuffleQuestions: form.shuffleQuestions,
-      shuffleOptions: form.shuffleOptions,
-      showResultsAfter: form.showResultsAfter,
-      questionIds: form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
-      scoreColumnId: form.scoreColumnId,
-      penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : null,
-    }),
-    onSuccess: onCreated,
-  });
-
-  const allQuestionsInBank = bankDetail?.questions ?? [];
-
-  const toggleQuestion = (id: number) => {
-    setForm(f => ({
-      ...f,
-      selectedQuestionIds: f.selectedQuestionIds.includes(id)
-        ? f.selectedQuestionIds.filter(q => q !== id)
-        : [...f.selectedQuestionIds, id],
-    }));
-  };
-
-  const selectRandom = () => {
-    const n = parseInt(form.randomCount);
-    if (!n || n <= 0 || !allQuestionsInBank.length) return;
-    const shuffled = [...allQuestionsInBank].sort(() => Math.random() - 0.5);
-    setForm(f => ({ ...f, selectedQuestionIds: shuffled.slice(0, n).map(q => q.id) }));
-  };
-
-  const canSubmit = form.title.trim() && form.opensAt && form.closesAt && (mode === "edit" || form.selectedQuestionIds.length > 0);
-  const isPending = createMutation.isPending || updateMutation.isPending;
-  const titleLabel = mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
+  const titleLabel =
+    mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
 
   return (
-    <div
-      className="p-4 space-y-4 animate-fade-in-up"
-      style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border-hi)", borderTop: "2px solid var(--color-primary-300)" }}
-    >
+    <div className="animate-fade-in-up space-y-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
       <div className="flex items-center gap-3">
-        <div
-          className="flex items-center justify-center w-8 h-8 shrink-0"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
-        >
-          <Icon.CheckSquare size={14} style={{ color: "var(--color-primary-300)" }} />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/20 bg-primary-300/10">
+          <CheckSquare size={14} className="text-primary-300" />
         </div>
-        <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{titleLabel}</p>
+        <p className="text-sm font-semibold text-txt-1">{titleLabel}</p>
       </div>
 
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.titleLabel")}</label>
-        <input
-          autoFocus
-          value={form.title}
-          onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-          className="w-full px-3 py-2 text-sm outline-none"
-          style={INPUT_STYLE}
-          placeholder={t("quiz.titlePlaceholder")}
-        />
-      </div>
+      <QuizGeneralSection t={t} form={form} setForm={setForm} mode={mode} />
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            {t("quiz.opensAt")} <span style={{ color: "var(--color-danger)" }}>*</span>
-          </label>
-          <input type="datetime-local" value={form.opensAt} onChange={e => setForm(f => ({ ...f, opensAt: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none" style={{ ...INPUT_STYLE, borderColor: !form.opensAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            {t("quiz.closesAt")} <span style={{ color: "var(--color-danger)" }}>*</span>
-          </label>
-          <input type="datetime-local" value={form.closesAt} onChange={e => setForm(f => ({ ...f, closesAt: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none" style={{ ...INPUT_STYLE, borderColor: !form.closesAt ? "var(--color-danger)" : "var(--color-border-hi)" }} />
-        </div>
-      </div>
+      <QuizQuestionSelectionSection
+        t={t}
+        mode={mode}
+        banks={banks}
+        form={form}
+        setForm={setForm}
+        selectedBankId={manager.selectedBankId}
+        onSelectBank={manager.setSelectedBankId}
+        bankTags={manager.bankTags}
+        allQuestionsInBank={manager.allQuestionsInBank}
+        showTagDistribution={manager.showTagDistribution}
+        setShowTagDistribution={manager.setShowTagDistribution}
+        tagDistribution={manager.tagDistribution}
+        setTagDistribution={manager.setTagDistribution}
+        onToggleQuestion={manager.toggleQuestion}
+        onSelectRandom={manager.selectRandom}
+        onSelectAllQuestions={manager.selectAllQuestions}
+        onClearSelectedQuestions={manager.clearSelectedQuestions}
+        onDrawByTagDistribution={manager.drawByTagDistribution}
+      />
 
-      <div className="grid grid-cols-3 gap-3">
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.durationLabel")}</label>
-          <input type="number" min={1} value={form.durationMinutes}
-            onChange={e => setForm(f => ({ ...f, durationMinutes: e.target.value }))}
-            placeholder={t("quiz.durationPlaceholder")}
-            className="w-full px-3 py-2 text-sm outline-none" style={INPUT_STYLE} />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.maxAttemptsLabel")}</label>
-          <input type="number" min={1} value={form.maxAttempts}
-            onChange={e => setForm(f => ({ ...f, maxAttempts: e.target.value }))}
-            className="w-full px-3 py-2 text-sm outline-none" style={INPUT_STYLE} />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-            {t("quiz.penaltyLabel")} <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>(%)</span>
-          </label>
-          <input
-            type="number" min={0} max={100} step={5}
-            value={form.penaltyPercent}
-            onChange={e => setForm(f => ({ ...f, penaltyPercent: e.target.value }))}
-            placeholder={t("quiz.penaltyPlaceholder")}
-            className="w-full px-3 py-2 text-sm outline-none"
-            style={INPUT_STYLE}
-          />
-        </div>
-      </div>
+      <QuizScoreColumnSection
+        t={t}
+        form={form}
+        setForm={setForm}
+        sheets={manager.sheets}
+        scoreColumns={manager.scoreColumns}
+        showNewColumnForm={manager.showNewColumnForm}
+        setShowNewColumnForm={manager.setShowNewColumnForm}
+      />
 
-      <div className="flex gap-4">
-        <Checkbox label={t("quiz.shuffleQuestions")} checked={form.shuffleQuestions} onChange={e => setForm(f => ({ ...f, shuffleQuestions: e.target.checked }))} />
-        <Checkbox label={t("quiz.shuffleOptions")} checked={form.shuffleOptions} onChange={e => setForm(f => ({ ...f, shuffleOptions: e.target.checked }))} />
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>{t("quiz.resultsVisible")}</label>
-        <div className="flex gap-2">
-          {(["submission", "closing"] as const).map(v => (
-            <button
-              key={v}
-              type="button"
-              onClick={() => setForm(f => ({ ...f, showResultsAfter: v }))}
-              className="px-3 py-1.5 text-xs"
-              style={{
-                background: form.showResultsAfter === v ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                border: `1px solid ${form.showResultsAfter === v ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                color: form.showResultsAfter === v ? "var(--color-primary-300)" : "var(--color-txt-3)",
-              }}
-            >
-              {v === "submission" ? t("quiz.afterSubmission") : t("quiz.afterClosing")}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-2" style={LABEL_STYLE}>
-          {t("quiz.bankQuestions")}{" "}
-          {mode === "edit" && (
-            <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>
-              {t("quiz.editedSelected", { count: form.selectedQuestionIds.length })}
-            </span>
-          )}
-        </label>
-
-        {banks.length > 1 && (
-          <div className="flex gap-2 flex-wrap mb-3">
-            {banks.map(b => (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setSelectedBankId(b.id)}
-                className="px-2 py-1 text-xs"
-                style={{
-                  background: selectedBankId === b.id ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-                  border: `1px solid ${selectedBankId === b.id ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                  color: selectedBankId === b.id ? "var(--color-primary-300)" : "var(--color-txt-3)",
-                }}
-              >
-                {b.name}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {banks.length === 0 && (
-          <p className="text-xs py-3 text-center" style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}>
-            {t("quiz.noBanks")}
-          </p>
-        )}
-
-        {allQuestionsInBank.length > 0 && (
-          <>
-            <div className="flex gap-2 items-center mb-2">
-              <input
-                type="number" min={1} max={allQuestionsInBank.length}
-                value={form.randomCount}
-                onChange={e => setForm(f => ({ ...f, randomCount: e.target.value }))}
-                placeholder="N"
-                className="w-16 px-2 py-1 text-xs outline-none"
-                style={INPUT_STYLE}
-              />
-              <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={selectRandom}>{t("quiz.randomDraw")}</Button>
-              <Button size="xs" variant="ghost" icon={<Icon.Check size={11} />}
-                onClick={() => setForm(f => ({ ...f, selectedQuestionIds: allQuestionsInBank.map(q => q.id) }))}>
-                {t("quiz.selectAll")}
-              </Button>
-              <Button size="xs" variant="ghost" icon={<Icon.X size={11} />}
-                onClick={() => setForm(f => ({ ...f, selectedQuestionIds: [] }))}>
-                {t("quiz.clearAll")}
-              </Button>
-              {bankTags.length > 0 && (
-                <Button size="xs" variant="ghost" onClick={() => setShowTagDistrib(v => !v)}>
-                  {t("quiz.byTags")}
-                </Button>
-              )}
-            </div>
-
-            {showTagDistrib && bankTags.length > 0 && (
-              <div style={{ border: "1px solid var(--color-border-hi)", padding: "0.5rem 0.75rem", marginBottom: "0.5rem" }}>
-                <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-txt-3)" }}>{t("quiz.tagDistribTitle")}</p>
-                {bankTags.map(tag => (
-                  <div key={tag.id} className="flex items-center gap-2 mb-1">
-                    <span className="text-xs min-w-20" style={{ color: tag.color, fontWeight: 600 }}>{tag.name}</span>
-                    <input
-                      type="number" min={0} style={{ width: 56, ...INPUT_STYLE, padding: "2px 6px", fontSize: "0.75rem" }}
-                      value={tagDistribution[tag.id] ?? ""}
-                      onChange={e => setTagDistribution(d => ({ ...d, [tag.id]: e.target.value }))}
-                      placeholder="0"
-                    />
-                  </div>
-                ))}
-                <Button size="xs" variant="ghost" icon={<Icon.Refresh size={11} />} onClick={drawByTagDistribution}>
-                  {t("quiz.tagDistribApply")}
-                </Button>
-              </div>
-            )}
-            <div className="space-y-1 max-h-48 overflow-y-auto">
-              {allQuestionsInBank.map(q => {
-                const selected = form.selectedQuestionIds.includes(q.id);
-                return (
-                  <label
-                    key={q.id}
-                    className="flex items-start gap-2 px-3 py-2 cursor-pointer"
-                    style={{
-                      background: selected ? "rgba(94,231,255,0.06)" : "var(--color-ink-400)",
-                      border: `1px solid ${selected ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-                    }}
-                  >
-                    <Checkbox checked={selected} onChange={() => toggleQuestion(q.id)} />
-                    <span className="text-xs" style={{ color: "var(--color-txt-2)" }}>
-                      {q.text.length > 80 ? q.text.slice(0, 80) + "…" : q.text}
-                      <span className="ml-1" style={{ color: "var(--color-txt-4)" }}>({q.points} bod.)</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            <p className="text-xs mt-1" style={{ color: "var(--color-txt-4)" }}>
-              {t("quiz.selectedCount", { selected: form.selectedQuestionIds.length, total: allQuestionsInBank.length })}
-            </p>
-          </>
-        )}
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={LABEL_STYLE}>
-          {t("quiz.scoreColumn")} <span style={{ color: "var(--color-txt-4)", fontWeight: "normal", textTransform: "none" }}>{t("quiz.scoreColumnOptional")}</span>
-        </label>
-        {sheets.length === 0 ? (
-          <p className="text-xs py-2" style={{ color: "var(--color-txt-4)" }}>{t("quiz.noSheets")}</p>
-        ) : (
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            <RadioButton
-              name="scoreCol"
-              label={t("quiz.noScoreColumn")}
-              checked={form.scoreColumnId === null}
-              onChange={() => { setForm(f => ({ ...f, scoreColumnId: null })); setShowNewColForm(false); }}
-              size="sm"
-            />
-            {allColumns.map(c => {
-              const name = c.name.length > 12 ? c.name.slice(0, 12) + "…" : c.name;
-              const sheet = c.sheetName.length > 10 ? c.sheetName.slice(0, 10) + "…" : c.sheetName;
-              const maxPts = c.maxPoints != null ? ` (${c.maxPoints})` : "";
-              return (
-                <RadioButton
-                  key={c.id}
-                  name="scoreCol"
-                  checked={form.scoreColumnId === c.id}
-                  onChange={() => { setForm(f => ({ ...f, scoreColumnId: c.id })); setShowNewColForm(false); }}
-                  size="sm"
-                  label={`${name} — ${sheet}${maxPts}`}
-                />
-              );
-            })}
-            {!showNewColForm ? (
-              <button
-                type="button"
-                className="flex items-center gap-1.5 text-xs"
-                style={{ color: "var(--color-primary-300)" }}
-                onClick={() => setShowNewColForm(true)}
-              >
-                <Icon.Plus size={11} /> {t("quiz.newColumn")}
-              </button>
-            ) : (
-              <NewScoreColumnForm
-                sheets={sheets}
-                onCreated={columnId => { setForm(f => ({ ...f, scoreColumnId: columnId })); setShowNewColForm(false); }}
-                onCancel={() => setShowNewColForm(false)}
-              />
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className="flex items-center gap-2 pt-1" style={{ borderTop: "1px solid var(--color-border)" }}>
+      <div className="flex items-center gap-2 border-t border-border pt-1">
         <Button
           size="sm"
-          icon={<Icon.Check size={13} />}
-          disabled={!canSubmit}
-          loading={isPending}
-          onClick={() => mode === "edit" ? updateMutation.mutate() : createMutation.mutate()}
+          icon={<Check size={13} />}
+          disabled={!manager.canSubmit}
+          loading={manager.isPending}
+          onClick={manager.submit}
         >
           {mode === "edit" ? t("quiz.saveChanges") : t("quiz.createQuiz")}
         </Button>
-        <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onCancel} disabled={isPending}>
+        <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={manager.isPending}>
           {t("quiz.cancel")}
         </Button>
       </div>
