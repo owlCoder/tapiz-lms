@@ -18,10 +18,16 @@
     "questionsCount": "{{count}} pit.",
     "draw": "Izvuci pitanja",
     "drawAgain": "Izvuci ponovo",
+    "resetInputs": "Počni ispočetka",
     "drawnTitle": "Izvučena pitanja — {{count}}",
     "noBanks": "Nema banki pitanja za ovaj predmet. Kreirajte banku u tabu Banke pitanja.",
     "notEnough": "Banka nema dovoljno pitanja.",
-    "errorDraw": "Greška pri izvlačenju pitanja."
+    "errorDraw": "Greška pri izvlačenju pitanja.",
+    "sections": {
+      "basicDraw": "Izvlačenje pitanja",
+      "byTags": "Izvlačenje po tagovima",
+      "drawn": "Rezultat izvlačenja"
+    }
   },
   "banks": {
     "allBanks": "Sve banke",
@@ -141,7 +147,7 @@
     "colReview": "Pregled odgovora",
     "byTags": "Po tagovima",
     "tagDistribTitle": "Balansirani izbor po tagovima",
-    "tagDistribApply": "Primeni distribuciju"
+    "tagDistribApply": "Izvlačenje pitanja"
   },
   "practical": {
     "allActivities": "Sve aktivnosti",

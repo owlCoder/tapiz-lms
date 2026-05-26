@@ -18,10 +18,16 @@
     "questionsCount": "{{count}} q.",
     "draw": "Draw questions",
     "drawAgain": "Draw again",
+    "resetInputs": "Start over",
     "drawnTitle": "Drawn questions — {{count}}",
     "noBanks": "No question banks for this subject. Create a bank in the Question banks tab.",
     "notEnough": "The bank does not have enough questions.",
-    "errorDraw": "Error drawing questions."
+    "errorDraw": "Error drawing questions.",
+    "sections": {
+      "basicDraw": "Question draw",
+      "byTags": "Draw by tags",
+      "drawn": "Draw result"
+    }
   },
   "banks": {
     "allBanks": "All banks",
@@ -141,7 +147,7 @@
     "colReview": "Answer review",
     "byTags": "By tags",
     "tagDistribTitle": "Balanced selection by tags",
-    "tagDistribApply": "Apply distribution"
+    "tagDistribApply": "Draw questions"
   },
   "practical": {
     "allActivities": "All activities",

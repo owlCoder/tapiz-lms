@@ -18,10 +18,16 @@
     "questionsCount": "{{count}} k.",
     "draw": "Kérdések húzása",
     "drawAgain": "Újra húz",
+    "resetInputs": "Kezdés elölről",
     "drawnTitle": "Húzott kérdések — {{count}}",
     "noBanks": "Nincsenek kérdésbankok ehhez a tárgyhoz. Hozzon létre egyet a Kérdésbankok fülön.",
     "notEnough": "A bankban nincs elég kérdés.",
-    "errorDraw": "Hiba a kérdések húzásakor."
+    "errorDraw": "Hiba a kérdések húzásakor.",
+    "sections": {
+      "basicDraw": "Kérdések húzása",
+      "byTags": "Húzás címkék szerint",
+      "drawn": "Húzás eredménye"
+    }
   },
   "banks": {
     "allBanks": "Összes bank",
@@ -141,7 +147,7 @@
     "colReview": "Válaszok áttekintése",
     "byTags": "Címkék szerint",
     "tagDistribTitle": "Kiegyensúlyozott kiválasztás címkék szerint",
-    "tagDistribApply": "Elosztás alkalmazása"
+    "tagDistribApply": "Kérdések húzása"
   },
   "practical": {
     "allActivities": "Összes tevékenység",

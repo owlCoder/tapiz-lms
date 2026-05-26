@@ -15,7 +15,6 @@ export function useExamDrawManager({ subjectId, errorMessage }: UseExamDrawManag
   const [drawn, setDrawn] = useState<QuestionDrawDto[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showTagDistribution, setShowTagDistribution] = useState(false);
   const [tagDistribution, setTagDistribution] = useState<Record<number, string>>({});
 
   const { data: banks = [], isLoading: banksLoading } = useQuery({
@@ -40,6 +39,8 @@ export function useExamDrawManager({ subjectId, errorMessage }: UseExamDrawManag
       return Math.min(previousCount, newMax);
     });
     setDrawn(null);
+    setTagDistribution({});
+    setError(null);
   };
 
   const setSafeCount = (value: number) => {
@@ -84,13 +85,20 @@ export function useExamDrawManager({ subjectId, errorMessage }: UseExamDrawManag
     }
   };
 
+  const resetInputs = () => {
+    setSelectedBankId(null);
+    setCount(1);
+    setDrawn(null);
+    setError(null);
+    setTagDistribution({});
+  };
+
   return {
     selectedBankId,
     count,
     drawn,
     loading,
     error,
-    showTagDistribution,
     tagDistribution,
     banks,
     banksLoading,
@@ -98,11 +106,11 @@ export function useExamDrawManager({ subjectId, errorMessage }: UseExamDrawManag
     activeBank,
     maxCount,
     bankTags,
-    setShowTagDistribution,
     setTagDistribution,
     selectBank,
     setSafeCount,
     drawRandomQuestions,
     drawByTagDistribution,
+    resetInputs,
   };
 }

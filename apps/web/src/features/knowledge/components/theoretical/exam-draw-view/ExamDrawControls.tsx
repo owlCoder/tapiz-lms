@@ -1,6 +1,6 @@
 import { Button } from "../../../../../shared/components/ui/forms/Button";
 import { Refresh } from "../../../../../shared/components/icons";
-import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
+import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface ExamDrawControlsProps {
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -10,11 +10,9 @@ interface ExamDrawControlsProps {
   count: number;
   loading: boolean;
   hasDrawn: boolean;
-  bankTags: QuestionTagDto[];
   onSelectBank: (bankId: number) => void;
   onCountChange: (value: number) => void;
   onDraw: () => void;
-  onToggleTagDistribution: () => void;
 }
 
 export function ExamDrawControls({
@@ -25,14 +23,12 @@ export function ExamDrawControls({
   count,
   loading,
   hasDrawn,
-  bankTags,
   onSelectBank,
   onCountChange,
   onDraw,
-  onToggleTagDistribution,
 }: ExamDrawControlsProps) {
   return (
-    <div className="flex flex-wrap items-end gap-4 border border-border-hi bg-ink-300 p-4">
+    <div className="grid grid-cols-1 gap-4 border border-border-hi bg-ink-300 p-4 md:grid-cols-[minmax(220px,1fr)_auto_auto] md:items-end">
       <div className="flex min-w-44 flex-col gap-1">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.bankLabel")}
@@ -67,16 +63,15 @@ export function ExamDrawControls({
         />
       </div>
 
-      <Button onClick={onDraw} disabled={loading || !activeBankId || activeBankQuestionCount === 0} className="flex items-center gap-2">
+      <Button
+        size="sm"
+        onClick={onDraw}
+        disabled={loading || !activeBankId || activeBankQuestionCount === 0}
+        className="flex items-center gap-2"
+      >
         <Refresh size={14} spinning={loading} />
         {hasDrawn ? t("examDraw.drawAgain") : t("examDraw.draw")}
       </Button>
-
-      {bankTags.length > 0 && (
-        <Button variant="secondary" size="sm" onClick={onToggleTagDistribution}>
-          {t("quiz.byTags")}
-        </Button>
-      )}
     </div>
   );
 }

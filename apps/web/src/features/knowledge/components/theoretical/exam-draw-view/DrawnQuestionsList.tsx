@@ -22,7 +22,26 @@ export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
             <span className="mt-0.5 w-6 shrink-0 text-right font-mono text-sm font-bold text-primary-300">
               {index + 1}.
             </span>
-            <p className="flex-1 text-sm font-medium text-txt-1">{question.text}</p>
+            <div className="flex-1 space-y-2">
+              <p className="text-sm font-medium text-txt-1">{question.text}</p>
+              {question.tags && question.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {question.tags.map((tag) => (
+                    <span
+                      key={tag.id}
+                      className="inline-flex items-center border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
+                      style={{
+                        color: tag.color,
+                        borderColor: `${tag.color}66`,
+                        backgroundColor: `${tag.color}1A`,
+                      }}
+                    >
+                      {tag.name}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         ))
       )}

@@ -18,10 +18,16 @@
     "questionsCount": "{{count}} q.",
     "draw": "Tirer les questions",
     "drawAgain": "Tirer à nouveau",
+    "resetInputs": "Recommencer",
     "drawnTitle": "Questions tirées — {{count}}",
     "noBanks": "Aucune banque de questions pour ce cours. Créez une banque dans l'onglet Banques.",
     "notEnough": "La banque n'a pas assez de questions.",
-    "errorDraw": "Erreur lors du tirage des questions."
+    "errorDraw": "Erreur lors du tirage des questions.",
+    "sections": {
+      "basicDraw": "Tirage des questions",
+      "byTags": "Tirage par étiquettes",
+      "drawn": "Résultat du tirage"
+    }
   },
   "banks": {
     "allBanks": "Toutes les banques",
@@ -141,7 +147,7 @@
     "colReview": "Révision des réponses",
     "byTags": "Par étiquettes",
     "tagDistribTitle": "Sélection équilibrée par étiquettes",
-    "tagDistribApply": "Appliquer la distribution"
+    "tagDistribApply": "Tirer les questions"
   },
   "practical": {
     "allActivities": "Toutes les activités",
