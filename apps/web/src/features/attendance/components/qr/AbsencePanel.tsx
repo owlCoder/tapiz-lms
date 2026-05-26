@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAbsences } from "../../hooks/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
-import { AbsenceTable } from "./AbsenceTable";
+import { AbsenceTable } from "./absence-table";
 import { EmptyState } from "../../../../shared/components/shared/EmptyState";
 import { SkeletonTable } from "../../../../shared/components/ui/skeleton/TableSkeletons";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";

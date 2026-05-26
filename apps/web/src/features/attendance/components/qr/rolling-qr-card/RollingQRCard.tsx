@@ -1,15 +1,12 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { sessionService } from "../../services/sessionService";
-import {
-  QRImagePanel,
-  RollingQRActions,
-  RollingQRHeader,
-  RollingTokenStrip,
-  PREFETCH_MS,
-  ROLL_INTERVAL_MS,
-  type RollingQRCardProps,
-} from "./rolling-qr-card";
+import { sessionService } from "../../../services/sessionService";
+import { QRImagePanel } from "./QRImagePanel";
+import { RollingQRActions } from "./RollingQRActions";
+import { RollingQRHeader } from "./RollingQRHeader";
+import { RollingTokenStrip } from "./RollingTokenStrip";
+import { PREFETCH_MS, ROLL_INTERVAL_MS } from "./constants";
+import type { RollingQRCardProps } from "./types";
 
 export const RollingQRCard = memo(function RollingQRCard({
   initial,
@@ -229,3 +226,4 @@ export const RollingQRCard = memo(function RollingQRCard({
     </div>
   );
 });
+

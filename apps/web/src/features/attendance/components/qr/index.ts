@@ -2,5 +2,5 @@
 export { AbsenceFilterBar } from "./AbsenceFilterBar";
 export { AbsencePanel } from "./AbsencePanel";
 export { AbsenceStatsBar } from "./AbsenceStatsBar";
-export { AbsenceTable } from "./AbsenceTable";
-export { RollingQRCard } from "./RollingQRCard";
+export { AbsenceTable } from "./absence-table";
+export { RollingQRCard } from "./rolling-qr-card";
