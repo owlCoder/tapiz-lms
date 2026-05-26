@@ -101,33 +101,7 @@ function ensureValidOptions(type: QuestionType, options: ImportedOptionDraft[]):
   return next;
 }
 
-function normalizeRawTag(raw: unknown, tagColorByName: Map<string, string>): ImportedTagDraft | null {
-  if (typeof raw === "string") {
-    const name = raw.trim();
-    if (!name) return null;
-
-    const color = tagColorByName.get(name.toLowerCase());
-    return color ? { name, color } : { name };
-  }
-
-  if (!raw || typeof raw !== "object") return null;
-
-  const name = String((raw as { name?: unknown }).name ?? "").trim();
-  if (!name) return null;
-
-  const colorValue = (raw as { color?: unknown }).color;
-  const color =
-    typeof colorValue === "string" && colorValue.trim()
-      ? colorValue.trim()
-      : tagColorByName.get(name.toLowerCase());
-
-  return color ? { name, color } : { name };
-}
-
-function normalizeRawQuestion(
-  raw: unknown,
-  tagColorByName: Map<string, string> = new Map(),
-): ImportedQuestionDraft | null {
+function normalizeRawQuestion(raw: unknown): ImportedQuestionDraft | null {
   if (!raw || typeof raw !== "object") return null;
 
   const candidate = raw as {
@@ -144,22 +118,17 @@ function normalizeRawQuestion(
 
   const type: QuestionType =
     candidate.type === "multiple" || candidate.type === "truefalse" ? candidate.type : "single";
-
-  const points =
-    typeof candidate.points === "number" && Number.isFinite(candidate.points)
-      ? candidate.points
-      : 1;
-
+  const points = typeof candidate.points === "number" && Number.isFinite(candidate.points)
+    ? candidate.points
+    : 1;
   const explanation = typeof candidate.explanation === "string" ? candidate.explanation : "";
 
   const rawOptions = Array.isArray(candidate.options) ? candidate.options : [];
   const options = rawOptions
     .map((option) => {
       if (!option || typeof option !== "object") return null;
-
       const textValue = String((option as { text?: unknown }).text ?? "").trim();
       if (!textValue) return null;
-
       return {
         text: textValue,
         is_correct: Boolean((option as { is_correct?: unknown }).is_correct),
@@ -169,8 +138,15 @@ function normalizeRawQuestion(
 
   const rawTags = Array.isArray(candidate.tags) ? candidate.tags : [];
   const tags = rawTags
-    .map((tag) => normalizeRawTag(tag, tagColorByName))
-    .filter((tag): tag is ImportedTagDraft => tag !== null);
+    .map((tag) => {
+      if (!tag || typeof tag !== "object") return null;
+      const name = String((tag as { name?: unknown }).name ?? "").trim();
+      if (!name) return null;
+      const colorValue = (tag as { color?: unknown }).color;
+      const color = typeof colorValue === "string" && colorValue.trim() ? colorValue : undefined;
+      return color ? { name, color } : { name };
+    })
+    .filter((tag): tag is ImportedTagDraft => Boolean(tag));
 
   const normalizedOptions = ensureValidOptions(type, options);
   if (type !== "truefalse" && normalizedOptions.length < 2) return null;
@@ -187,28 +163,7 @@ function normalizeRawQuestion(
 
 function parseImportPayload(rawText: string): ParsedImportPayload {
   const parsed = JSON.parse(rawText) as unknown;
-
-  const payload = parsed as {
-    bank?: { name?: unknown };
-    questions?: unknown[];
-    tags?: unknown[];
-  };
-
-  const tagColorByName = new Map<string, string>();
-
-  if (!Array.isArray(parsed) && Array.isArray(payload.tags)) {
-    payload.tags.forEach((tag) => {
-      if (!tag || typeof tag !== "object") return;
-
-      const name = String((tag as { name?: unknown }).name ?? "").trim();
-      const color = String((tag as { color?: unknown }).color ?? "").trim();
-
-      if (!name || !color) return;
-
-      tagColorByName.set(name.toLowerCase(), color);
-    });
-  }
-
+  const payload = parsed as { bank?: { name?: unknown }; questions?: unknown[] };
   const rawQuestions = Array.isArray(parsed)
     ? parsed
     : Array.isArray(payload.questions)
@@ -216,11 +171,10 @@ function parseImportPayload(rawText: string): ParsedImportPayload {
       : [];
 
   const questions = rawQuestions
-    .map((entry) => normalizeRawQuestion(entry, tagColorByName))
+    .map((entry) => normalizeRawQuestion(entry))
     .filter((entry): entry is ImportedQuestionDraft => entry !== null);
 
   const bankName = typeof payload.bank?.name === "string" ? payload.bank.name.trim() : "";
-
   return { bankName, questions };
 }
 

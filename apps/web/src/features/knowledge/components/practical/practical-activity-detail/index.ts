@@ -1,3 +1,4 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { PracticalActivityDetailSkeleton } from "./PracticalActivityDetailSkeleton";
 export { SubmissionRow } from "./SubmissionRow";
-export { formatBytes, formatDate, isJsonContent } from "./utils";
+export { isJsonContent, formatBytes, formatDate } from "./utils";
