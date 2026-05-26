@@ -5,6 +5,7 @@ import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { SectionHeader } from "../../../features/dashboard/components/SectionHeader";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge/components/theoretical";
@@ -31,6 +32,8 @@ export default function KnowledgePage() {
   const [activeTab, setActiveTab] = useState<KnowledgeTab>("banks");
   const resolvedId = selectedId ?? defaultId;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
+  const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
+  const activeTabNumber = String(activeTabIndex + 1).padStart(2, "0");
 
   return (
     <Layout wide>
@@ -110,7 +113,8 @@ export default function KnowledgePage() {
                   })}
                 </div>
 
-                <div>
+                <div className="space-y-3">
+                  <SectionHeader num={activeTabNumber} title={TABS[activeTabIndex]?.label ?? ""} />
                   {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
                   {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
                   {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}

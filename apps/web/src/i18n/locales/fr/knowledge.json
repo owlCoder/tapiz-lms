@@ -76,7 +76,13 @@
       "namePlaceholder": "Nom de l'étiquette",
       "add": "Ajouter",
       "addTagTitle": "Ajouter une étiquette"
-    }
+    },
+    "export": "Exporter la banque",
+    "import": "Importer la banque",
+    "exportSuccess": "Banque de questions exportée avec succès.",
+    "importSuccess": "{{count}} questions importées avec succès.",
+    "importInvalid": "Format de fichier d’import invalide.",
+    "importError": "Erreur lors de l’import de la banque de questions."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",

@@ -76,7 +76,13 @@
       "namePlaceholder": "Naziv taga",
       "add": "Dodaj",
       "addTagTitle": "Dodaj tag"
-    }
+    },
+    "export": "Izvoz banke",
+    "import": "Uvoz banke",
+    "exportSuccess": "Banka pitanja je uspešno izvezena.",
+    "importSuccess": "Uspešno uvezeno {{count}} pitanja.",
+    "importInvalid": "Neispravan format fajla za uvoz.",
+    "importError": "Greška pri uvozu banke pitanja."
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",

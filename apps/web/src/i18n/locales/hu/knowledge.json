@@ -76,7 +76,13 @@
       "namePlaceholder": "Címke neve",
       "add": "Hozzáad",
       "addTagTitle": "Címke hozzáadása"
-    }
+    },
+    "export": "Bank exportálása",
+    "import": "Bank importálása",
+    "exportSuccess": "A kérdésbank exportálása sikeres.",
+    "importSuccess": "{{count}} kérdés sikeresen importálva.",
+    "importInvalid": "Érvénytelen import fájlformátum.",
+    "importError": "Hiba a kérdésbank importálásakor."
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",

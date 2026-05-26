@@ -52,11 +52,18 @@ export function TagDistributionPanel({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-        <Button size="sm" variant="primary" icon={<Refresh size={12} />} onClick={onApply} disabled={loading || bankTags.length === 0}>
+      <div className="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:flex sm:flex-wrap sm:items-center">
+        <Button
+          size="sm"
+          variant="primary"
+          icon={<Refresh size={12} />}
+          onClick={onApply}
+          disabled={loading || bankTags.length === 0}
+          className="w-full"
+        >
           {t("quiz.tagDistribApply")}
         </Button>
-        <Button size="sm" variant="ghost" onClick={onReset}>
+        <Button size="sm" variant="ghost" onClick={onReset} className="w-full">
           {t("examDraw.resetInputs")}
         </Button>
       </div>

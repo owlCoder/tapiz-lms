@@ -28,8 +28,8 @@ export function ExamDrawControls({
   onDraw,
 }: ExamDrawControlsProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 border border-border-hi bg-ink-300 p-4 md:grid-cols-[minmax(220px,1fr)_auto_auto] md:items-end">
-      <div className="flex min-w-44 flex-col gap-1">
+    <div className="grid grid-cols-1 gap-4 border border-border-hi bg-ink-300 p-4 lg:grid-cols-12 lg:items-end">
+      <div className="flex min-w-44 flex-col gap-1 lg:col-span-8">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.bankLabel")}
         </label>
@@ -46,7 +46,7 @@ export function ExamDrawControls({
         </select>
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 lg:col-span-2">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.countLabel")}{" "}
           <span className="normal-case font-normal text-txt-4">
@@ -67,7 +67,7 @@ export function ExamDrawControls({
         size="sm"
         onClick={onDraw}
         disabled={loading || !activeBankId || activeBankQuestionCount === 0}
-        className="flex items-center gap-2"
+        className="flex w-full items-center justify-center gap-2 lg:col-span-2"
       >
         <Refresh size={14} spinning={loading} />
         {hasDrawn ? t("examDraw.drawAgain") : t("examDraw.draw")}

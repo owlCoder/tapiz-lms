@@ -76,7 +76,13 @@
       "namePlaceholder": "Tag name",
       "add": "Add",
       "addTagTitle": "Add tag"
-    }
+    },
+    "export": "Export bank",
+    "import": "Import bank",
+    "exportSuccess": "Question bank exported successfully.",
+    "importSuccess": "Successfully imported {{count}} questions.",
+    "importInvalid": "Invalid import file format.",
+    "importError": "Error importing question bank."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
