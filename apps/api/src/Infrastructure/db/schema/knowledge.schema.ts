@@ -64,7 +64,7 @@ export const quizzes = pgTable("quizzes", {
 export const quizQuestions = pgTable("quiz_questions", {
   id:          serial("id").primaryKey(),
   quiz_id:     integer("quiz_id").notNull().references(() => quizzes.id, { onDelete: "cascade" }),
-  question_id: integer("question_id").notNull().references(() => questions.id, { onDelete: "restrict" }),
+  question_id: integer("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
   position:    integer("position").notNull().default(0),
 }, (t) => [
   index("idx_quiz_questions_quiz").on(t.quiz_id),

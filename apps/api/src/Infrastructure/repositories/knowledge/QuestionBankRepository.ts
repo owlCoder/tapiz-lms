@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, questionOptions, questionTagAssignments, questionTags } from "../../db/schema";
+import { questionBanks, questions, questionOptions, questionTagAssignments, questionTags, quizQuestions, quizzes } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankRepository";
 import type {
@@ -143,10 +143,32 @@ export class QuestionBankRepository implements IQuestionBankRepository {
 
   async delete(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const result = await this.db
-        .delete(questionBanks)
-        .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
+      const bankRows = await this.db
+        .select({ id: questionBanks.id })
+        .from(questionBanks)
+        .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)))
+        .limit(1);
+      if (bankRows.length === 0) return Ok(false);
+
+      await this.db.transaction(async (tx) => {
+        // single subquery: DELETE quizzes WHERE id IN (SELECT quiz_id FROM quiz_questions WHERE question_id IN (SELECT id FROM questions WHERE bank_id = ?))
+        await tx.delete(quizzes).where(
+          inArray(
+            quizzes.id,
+            tx.select({ quiz_id: quizQuestions.quiz_id })
+              .from(quizQuestions)
+              .where(
+                inArray(
+                  quizQuestions.question_id,
+                  tx.select({ id: questions.id }).from(questions).where(eq(questions.bank_id, id)),
+                )
+              ),
+          )
+        );
+        await tx.delete(questionBanks).where(eq(questionBanks.id, id));
+      });
+
+      return Ok(true);
     } catch {
       return Err("Greška pri brisanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }

@@ -399,3 +399,8 @@ CREATE TABLE IF NOT EXISTS news_posts (
 
 CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts(is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts(created_at);
+
+-- Change quiz_questions.question_id FK from RESTRICT to CASCADE
+ALTER TABLE quiz_questions DROP CONSTRAINT IF EXISTS quiz_questions_question_id_fkey;
+ALTER TABLE quiz_questions ADD CONSTRAINT quiz_questions_question_id_fkey
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
