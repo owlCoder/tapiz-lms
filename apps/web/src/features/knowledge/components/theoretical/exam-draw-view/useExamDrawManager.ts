@@ -19,7 +19,7 @@ export function useExamDrawManager({ subjectId, errorMessage }: UseExamDrawManag
 
   const { data: banks = [], isLoading: banksLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
-    queryFn: () => bankService.list(subjectId).then((response) => response.data),
+    queryFn: () => bankService.list(subjectId).then((response) => response.data.data),
   });
 
   const activeBankId = selectedBankId ?? banks[0]?.id ?? null;

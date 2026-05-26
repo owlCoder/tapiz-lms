@@ -7,6 +7,7 @@ import { useToast } from "../../../../shared/hooks/useToast";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 import * as Icon from "../../../../shared/components/icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
 import { QuestionBankImportSection } from "./question-bank-list";
@@ -27,10 +28,18 @@ export function QuestionBankList({ subjectId }: Props) {
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
   const [renameValue, setRenameValue] = useState("");
-  const { data: banks = [], isLoading } = useQuery({
-    queryKey: qk.questionBanks(subjectId),
-    queryFn: () => bankService.list(subjectId).then(r => r.data),
+  const PAGE_SIZE = 10;
+  const [pageState, setPageState] = useState<{ subjectId: number; page: number }>({ subjectId, page: 1 });
+  const page = pageState.subjectId === subjectId ? pageState.page : 1;
+  const setPage = (p: number) => setPageState({ subjectId, page: p });
+
+  const { data: bankPage, isLoading } = useQuery({
+    queryKey: [...qk.questionBanks(subjectId), page],
+    queryFn: () => bankService.list(subjectId, page, PAGE_SIZE).then(r => r.data),
   });
+
+  const banks = bankPage?.data ?? [];
+  const totalPages = bankPage?.totalPages ?? 1;
 
   const createMutation = useMutation({
     mutationFn: () => bankService.create(subjectId, newName.trim()),
@@ -221,12 +230,13 @@ export function QuestionBankList({ subjectId }: Props) {
         </div>
       )}
 
-      {banks.length === 0 && !showCreate ? (
+      {(bankPage?.total ?? 0) === 0 && !showCreate ? (
         <div className="py-10 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
           <Icon.Book size={24} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
           <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("banks.empty")}</p>
         </div>
       ) : (
+        <>
         <div className="space-y-2">
           {banks.map(bank => {
             const isRenaming = renamingBankId === bank.id;
@@ -318,6 +328,8 @@ export function QuestionBankList({ subjectId }: Props) {
             );
           })}
         </div>
+        <Pagination page={page} totalPages={totalPages} onChange={setPage} totalItems={bankPage?.total} pageSize={PAGE_SIZE} />
+        </>
       )}
 
       {deletingBankId !== null && (

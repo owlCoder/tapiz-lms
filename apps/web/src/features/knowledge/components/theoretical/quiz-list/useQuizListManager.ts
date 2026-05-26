@@ -48,6 +48,8 @@ function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState 
   };
 }
 
+const PAGE_SIZE = 10;
+
 interface Params {
   subjectId: number;
   duplicatePrefix: string;
@@ -62,15 +64,18 @@ export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
   const [loadingDupId, setLoadingDupId] = useState<number | null>(null);
   const [viewResultsId, setViewResultsId] = useState<number | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<QuizSummaryDto | null>(null);
+  const [pageState, setPageState] = useState<{ subjectId: number; page: number }>({ subjectId, page: 1 });
+  const page = pageState.subjectId === subjectId ? pageState.page : 1;
+  const setPage = (p: number) => setPageState({ subjectId, page: p });
 
-  const { data: quizzes = [], isLoading } = useQuery({
-    queryKey: qk.quizzes(subjectId),
-    queryFn: () => quizService.list(subjectId).then((response) => response.data),
+  const { data: quizPage, isLoading } = useQuery({
+    queryKey: [...qk.quizzes(subjectId), page],
+    queryFn: () => quizService.list(subjectId, page, PAGE_SIZE).then((r) => r.data),
   });
 
   const { data: banks = [] } = useQuery({
     queryKey: qk.questionBanks(subjectId),
-    queryFn: () => bankService.list(subjectId).then((response) => response.data),
+    queryFn: () => bankService.list(subjectId, 1, 100).then((r) => r.data.data),
   });
 
   const deleteMutation = useMutation({
@@ -122,7 +127,12 @@ export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
   };
 
   return {
-    quizzes,
+    quizzes: quizPage?.data ?? [],
+    totalQuizzes: quizPage?.total ?? 0,
+    page,
+    totalPages: quizPage?.totalPages ?? 1,
+    PAGE_SIZE,
+    setPage,
     banks,
     isLoading,
     formMode,

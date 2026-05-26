@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { CheckSquare, ChevronLeft, Plus, Trash } from "../../../../shared/components/icons";
 import { QuizResults } from "./QuizResults";
 import { SkeletonQuizList } from "./SkeletonQuizList";
@@ -63,21 +64,24 @@ export function QuizList({ subjectId }: Props) {
           <p className="text-sm text-txt-3">{t("quiz.emptyAssistant")}</p>
         </div>
       ) : (
-        <div className="space-y-2">
-          {manager.quizzes.map((quiz) => (
-            <QuizListItem
-              key={quiz.id}
-              quiz={quiz}
-              t={t}
-              loadingEdit={manager.loadingEditId === quiz.id}
-              loadingDuplicate={manager.loadingDupId === quiz.id}
-              onViewResults={(id) => manager.setViewResultsId(id)}
-              onEdit={manager.openEdit}
-              onDuplicate={manager.openDuplicate}
-              onDelete={manager.setConfirmDelete}
-            />
-          ))}
-        </div>
+        <>
+          <div className="space-y-2">
+            {manager.quizzes.map((quiz) => (
+              <QuizListItem
+                key={quiz.id}
+                quiz={quiz}
+                t={t}
+                loadingEdit={manager.loadingEditId === quiz.id}
+                loadingDuplicate={manager.loadingDupId === quiz.id}
+                onViewResults={(id) => manager.setViewResultsId(id)}
+                onEdit={manager.openEdit}
+                onDuplicate={manager.openDuplicate}
+                onDelete={manager.setConfirmDelete}
+              />
+            ))}
+          </div>
+          <Pagination page={manager.page} totalPages={manager.totalPages} onChange={manager.setPage} totalItems={manager.totalQuizzes} pageSize={manager.PAGE_SIZE} />
+        </>
       )}
 
       {manager.confirmDelete && (

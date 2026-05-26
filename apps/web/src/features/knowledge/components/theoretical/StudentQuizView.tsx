@@ -13,7 +13,7 @@ export function StudentQuizView({ subjectId }: StudentQuizViewProps) {
 
   const { data: quizzes = [], isLoading } = useQuery({
     queryKey: qk.quizzes(subjectId),
-    queryFn: () => quizService.list(subjectId).then((response) => response.data),
+    queryFn: () => quizService.list(subjectId).then((response) => response.data.data),
   });
 
   if (isLoading) return <StudentQuizViewSkeleton />;

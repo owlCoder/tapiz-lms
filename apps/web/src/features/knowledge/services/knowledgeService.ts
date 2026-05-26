@@ -1,4 +1,5 @@
 import apiClient from "../../../services/apiClient";
+import type { PageResult } from "../../../shared/types/pagination";
 import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
@@ -10,8 +11,8 @@ import type {
 
 // ── Question Banks ─────────────────────────────────────────────────────────────
 export const bankService = {
-  list: (subjectId: number) =>
-    apiClient.get<QuestionBankSummaryDto[]>(`/knowledge/banks/subject/${subjectId}`),
+  list: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuestionBankSummaryDto>>(`/knowledge/banks/subject/${subjectId}?page=${page}&limit=${limit}`),
 
   get: (bankId: number) =>
     apiClient.get<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`),
@@ -73,8 +74,8 @@ export const bankService = {
 
 // ── Quizzes ────────────────────────────────────────────────────────────────────
 export const quizService = {
-  list: (subjectId: number) =>
-    apiClient.get<QuizSummaryDto[]>(`/knowledge/quizzes/subject/${subjectId}`),
+  list: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuizSummaryDto>>(`/knowledge/quizzes/subject/${subjectId}?page=${page}&limit=${limit}`),
 
   get: (quizId: number) =>
     apiClient.get<QuizDetailDto>(`/knowledge/quizzes/${quizId}`),
