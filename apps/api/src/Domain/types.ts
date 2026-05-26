@@ -51,6 +51,10 @@ export interface JwtPayload {
   exp?: number;
 }
 
+export type AuthPayload = JwtPayload & {
+  temp?: boolean;
+};
+
 export interface TwoFaEntry {
   code: string;
   id: number;

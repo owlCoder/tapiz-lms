@@ -7,6 +7,7 @@ const incidentStatusSchema = z.enum(["investigating", "identified", "monitoring"
 export const statusLangQuerySchema = z.object({
   lang: z.enum(["sr", "en", "fr", "hu", "sr-Cyrl"]).optional(),
 });
+export type SupportedLang = NonNullable<z.infer<typeof statusLangQuerySchema>["lang"]>;
 
 export const uptimeQuerySchema = z.object({
   days: z.coerce.number().int().min(1).max(90).default(30),

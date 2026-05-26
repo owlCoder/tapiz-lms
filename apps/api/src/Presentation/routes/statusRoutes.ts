@@ -15,9 +15,8 @@ import {
   updateIncidentBodySchema,
   updateIncidentUpdateBodySchema,
   uptimeQuerySchema,
+  type SupportedLang,
 } from "../schemas/statusSchemas";
-
-type SupportedLang = "sr" | "en" | "fr" | "hu" | "sr-Cyrl";
 const FALLBACK_LANG: SupportedLang = "sr";
 
 async function probeHttp(url: string, degradedMs = 3000): Promise<{ ok: boolean; latency: number | null; status: "operational" | "degraded" | "outage" }> {

@@ -16,13 +16,7 @@ import { JWT_SECRET, JWT_EXPIRY } from "../../shared/config";
 import { randomUUID } from "crypto";
 import { getValkeyClient } from "../../Infrastructure/cache/valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
-import type { JwtPayload } from "../../Domain/types";
-
-type AuthPayload = JwtPayload & {
-  temp?: boolean;
-  universityName?: string | null;
-  facultyName?: string | null;
-};
+import type { AuthPayload } from "../../Domain/types";
 
 const QR_TTL = 120; // sekundi
 const qrKey = (token: string) => cacheKey("qr", token);
