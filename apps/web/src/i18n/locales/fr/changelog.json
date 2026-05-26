@@ -1,4 +1,8 @@
 {
+  "v26_5_25_faculty_logo_dashboard": "Le logo de la faculté s'affiche correctement sur le tableau de bord — correction du flux de connexion et de rafraîchissement du token",
+  "v26_5_25_logo_kpi_card": "Logo et nom de l'institution affichés dans la première carte KPI des tableaux de bord assistant et étudiant",
+  "v26_5_25_logo_responsive_text": "Sur les petits écrans, le nom de l'institution est abrégé en shortName ou initiales",
+  "v26_5_25_auth_missing_translations": "Ajout des traductions pour 'Retour à la connexion', 'Enregistrer' et 'Copier' dans toutes les langues",
   "v26_5_23_public_material_link": "Lien public pour les supports — partagez un dossier avec les étudiants sans connexion, avec expiration optionnelle",
   "v26_5_23_form_response_stats": "Statistiques visuelles des réponses — graphiques circulaires pour les questions à choix, nuage de mots pour les réponses texte",
   "v26_5_23_sheet_lock": "Verrouillage de la feuille de notes — empêche les modifications pendant que la feuille est verrouillée",

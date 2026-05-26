@@ -1,5 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useMemo, useState, useCallback } from "react";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
@@ -36,6 +37,7 @@ function pad(n: number) {
 
 export default function StudentDashboard() {
   const { t } = useNamespace("dashboard");
+  const { user } = useAuth();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
@@ -147,6 +149,11 @@ export default function StudentDashboard() {
           enrollmentLabel={t("student.blocks.enrollment")}
           attendanceLabel={t("student.blocks.attendance")}
           forSubjectLabel={t("student.blocks.forSubject")}
+          facultyLogoUrl={user?.facultyLogoUrl}
+          facultyName={user?.facultyName}
+          facultyShortName={user?.facultyShortName}
+          universityName={user?.universityName}
+          universityShortName={user?.universityShortName}
         />
 
         <div className="flex flex-col gap-7 py-7">

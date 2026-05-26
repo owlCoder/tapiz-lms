@@ -62,7 +62,7 @@ export function ExamDrawControls({
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-2 lg:flex lg:gap-2">
+      <div className="grid grid-cols-2 gap-2 lg:flex lg:gap-2 text-nowrap">
         <Button
           size="sm"
           icon={<Refresh size={13} spinning={loading} />}

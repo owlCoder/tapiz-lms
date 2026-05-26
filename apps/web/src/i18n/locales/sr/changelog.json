@@ -1,4 +1,8 @@
 {
+  "v26_5_25_faculty_logo_dashboard": "Logo fakulteta sada se ispravno prikazuje na dashboardu — ispravka prijave i osvežavanja tokena",
+  "v26_5_25_logo_kpi_card": "Logo i naziv institucije prikazani u prvoj KPI kartici na dashboardu asistenta i studenta",
+  "v26_5_25_logo_responsive_text": "Na manjim ekranima naziv institucije skraćuje se na shortName ili inicijale",
+  "v26_5_25_auth_missing_translations": "Dodati prevodi za 'Nazad na prijavu', 'Sačuvaj' i 'Kopiraj' na svim jezicima",
   "v26_5_23_public_material_link": "Javni link za materijale — delite folder sa studentima bez logovanja, sa opcionalnim isticanjem",
   "v26_5_23_form_response_stats": "Vizuelni pregled odgovora forme — pie grafovi za pitanja sa izborom, word cloud za tekstualne odgovore",
   "v26_5_23_sheet_lock": "Zaključavanje bodovne tabele — sprečava izmene dok je tabela zaključana",

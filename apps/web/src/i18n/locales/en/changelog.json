@@ -1,4 +1,8 @@
 {
+  "v26_5_25_faculty_logo_dashboard": "Faculty logo now correctly appears on the dashboard — fixed login and token refresh flow",
+  "v26_5_25_logo_kpi_card": "Institution logo and name displayed in the first KPI card on assistant and student dashboards",
+  "v26_5_25_logo_responsive_text": "On smaller screens, institution name shortens to shortName or initials",
+  "v26_5_25_auth_missing_translations": "Added translations for 'Back to login', 'Save' and 'Copy' across all languages",
   "v26_5_23_public_material_link": "Public material link — share a material folder with students without login, with optional expiry",
   "v26_5_23_form_response_stats": "Form response statistics — pie charts for choice questions, word cloud for text answers",
   "v26_5_23_sheet_lock": "Score sheet locking — prevent edits while a sheet is locked",

@@ -1,4 +1,8 @@
 {
+  "v26_5_25_faculty_logo_dashboard": "A kar logója most helyesen jelenik meg az irányítópulton — javított bejelentkezési és token-frissítési folyamat",
+  "v26_5_25_logo_kpi_card": "Az intézmény logója és neve megjelenik az első KPI kártyán az asszisztensi és hallgatói irányítópulton",
+  "v26_5_25_logo_responsive_text": "Kisebb képernyőkön az intézmény neve shortName-re vagy kezdőbetűkre rövidül",
+  "v26_5_25_auth_missing_translations": "Fordítások hozzáadva a 'Vissza a bejelentkezéshez', 'Mentés' és 'Másolás' feliratokhoz minden nyelven",
   "v26_5_23_public_material_link": "Nyilvános anyaglink — osszon meg mappát hallgatókkal bejelentkezés nélkül, opcionális lejárattal",
   "v26_5_23_form_response_stats": "Vizuális válaszstatisztika — kördiagramok választásos kérdésekhez, szófelhő szöveges válaszokhoz",
   "v26_5_23_sheet_lock": "Pontlap zárolása — megakadályozza a szerkesztést, amíg a lap zárolva van",

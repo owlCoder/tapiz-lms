@@ -135,6 +135,11 @@ export default function AssistantDashboard() {
             weeklyTotalSessions={weeklyTotalSessions}
             uniqueAtRiskCount={uniqueAtRisk.length}
             pillData={pillData}
+            facultyLogoUrl={user?.facultyLogoUrl}
+            facultyName={user?.facultyName}
+            facultyShortName={user?.facultyShortName}
+            universityName={user?.universityName}
+            universityShortName={user?.universityShortName}
           />
 
           <StatusBar />

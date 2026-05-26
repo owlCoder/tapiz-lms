@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
+import { latinToCyrillic, nameInitials } from "../../../../utils/latinToCyrillic";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -18,6 +19,11 @@ interface DashboardHeroProps {
   weeklyTotalSessions: number;
   uniqueAtRiskCount: number;
   pillData: PillItem[];
+  facultyLogoUrl?: string | null;
+  facultyName?: string | null;
+  facultyShortName?: string | null;
+  universityName?: string | null;
+  universityShortName?: string | null;
 }
 
 export function DashboardHero({
@@ -27,8 +33,20 @@ export function DashboardHero({
   weeklyTotalSessions,
   uniqueAtRiskCount,
   pillData,
+  facultyLogoUrl,
+  facultyName,
+  facultyShortName,
+  universityName,
+  universityShortName,
 }: DashboardHeroProps) {
-  const { t } = useTranslation("dashboard");
+  const { t, i18n } = useTranslation("dashboard");
+  const isCyrl = i18n.language === "sr-Cyrl";
+  const label = (text: string | null | undefined) =>
+    text ? (isCyrl ? latinToCyrillic(text) : text) : null;
+  const shortLabel = (short: string | null | undefined, full: string | null | undefined) => {
+    const s = short ?? (full ? nameInitials(full) : null);
+    return label(s);
+  };
 
   function greeting(h: number) {
     if (h >= 6 && h < 12) return t("greetings.morning");
@@ -76,12 +94,50 @@ export function DashboardHero({
       </div>
 
       <div className="flex self-end border border-border bg-ink-200">
-        {pillData.map(({ label, value, cls }, index) => (
+        {facultyLogoUrl ? (
+          <div className="flex flex-1 items-center gap-2 border-r border-border p-3.5 px-4">
+            <img
+              src={facultyLogoUrl}
+              alt={facultyName ?? "Faculty logo"}
+              className="faculty-logo h-8 w-auto max-w-16 shrink-0 object-contain"
+            />
+            <div className="flex min-w-0 flex-col justify-center">
+              {(universityName || universityShortName) && (
+                <>
+                  <span className="hidden font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:block">
+                    {label(universityName)}
+                  </span>
+                  <span className="font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:hidden">
+                    {shortLabel(universityShortName, universityName)}
+                  </span>
+                </>
+              )}
+              {(facultyName || facultyShortName) && (
+                <>
+                  <span className="hidden font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:block">
+                    {label(facultyName)}
+                  </span>
+                  <span className="font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:hidden">
+                    {shortLabel(facultyShortName, facultyName)}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        ) : (
+          pillData.slice(0, 1).map(({ label: lbl, value, cls }) => (
+            <div key={0} className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 ${cls}`}>
+              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
+              <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
+            </div>
+          ))
+        )}
+        {pillData.slice(1).map(({ label: lbl, value, cls }, index) => (
           <div
-            key={index}
+            key={index + 1}
             className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 last:border-r-0 ${cls}`}
           >
-            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{label}</div>
+            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
             <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
           </div>
         ))}

@@ -34,7 +34,7 @@ async function tryRefreshToken(): Promise<string | null> {
 
   if (!refreshInFlight) {
     refreshInFlight = axios
-      .post<{ token: string; role: string; firstName: string; lastName: string }>(
+      .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
         `${env.VITE_API_URL}/auth/refresh`,
         {},
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
@@ -42,6 +42,9 @@ async function tryRefreshToken(): Promise<string | null> {
       .then((res) => {
         const newToken = res.data.token;
         localStorage.setItem("token", newToken);
+        if (res.data.facultyLogoUrl != null) {
+          localStorage.setItem("facultyLogoUrl", res.data.facultyLogoUrl);
+        }
         const stored = localStorage.getItem("user");
         if (stored) {
           const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));

@@ -65,15 +65,6 @@ export function DesktopSidebarFooter({
                   {institutionLabel}
                 </div>
               )}
-              {user?.facultyLogoUrl && (
-                <div className="mt-2">
-                  <img
-                    src={user.facultyLogoUrl}
-                    alt="Faculty logo"
-                    className="faculty-logo h-10 w-auto max-w-40 object-contain"
-                  />
-                </div>
-              )}
             </div>
           </div>
           <div className="my-auto flex shrink-0 items-center gap-0.5">

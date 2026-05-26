@@ -39,7 +39,7 @@ export default function LoginPage() {
     setTimeout(() => setShake(false), 450);
   };
 
-  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string }) => {
+  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null }) => {
     if (!payload.token || !payload.role || !payload.firstName || !payload.lastName) {
       triggerShake(t("login.errors.loginError"));
       return false;
@@ -48,7 +48,7 @@ export default function LoginPage() {
       triggerShake(t("login.errors.loginError"));
       return false;
     }
-    login(payload.token, payload.role as UserRole, payload.firstName, payload.lastName);
+    login(payload.token, payload.role as UserRole, payload.firstName, payload.lastName, payload.facultyLogoUrl);
     navigate(roleHome(payload.role), { replace: true });
     return true;
   };
@@ -144,7 +144,7 @@ export default function LoginPage() {
             <p className="text-sm font-semibold text-gray-900">Tapiz LMS</p>
           </div>
         )}
-        <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
+        <div className="w-full max-w-90 animate-fade-in-up animate-delay-100">
           {view === "2fa" && (
             <TwoFactorForm
               email={twoFactorEmail}
