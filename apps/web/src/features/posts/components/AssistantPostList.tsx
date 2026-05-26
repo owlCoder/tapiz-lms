@@ -6,12 +6,12 @@ import { SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSke
 import * as Icon from "../../../shared/components/icons";
 import {
   AssistantPostRow,
+  PAGE_SIZE,
   PostsEmptyState,
   PostsHeader,
   type AssistantPostListProps,
   useAssistantPostListManager,
 } from "./assistant-post-list";
-import { PAGE_SIZE } from "./assistant-post-list/utils";
 
 export function AssistantPostList({ subjectId }: AssistantPostListProps) {
   const { t } = useTranslation("subjects");

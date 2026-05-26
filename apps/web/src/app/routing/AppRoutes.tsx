@@ -1,8 +1,7 @@
 ﻿import type { ReactNode } from "react";
 import { Route, Routes } from "react-router-dom";
-import { ErrorBoundary } from "../../shared/components/ui/feedback/ErrorBoundary";
-import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
 import { HomeRedirect } from "./HomeRedirect";
+import { ProtectedPageRoute } from "./ProtectedPageRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
 import {
   AbsencesReportPage,
@@ -59,9 +58,7 @@ import {
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
   return (
-    <ErrorBoundary>
-      <ProtectedRoute requiredRole={requiredRole}>{element}</ProtectedRoute>
-    </ErrorBoundary>
+    <ProtectedPageRoute requiredRole={requiredRole}>{element}</ProtectedPageRoute>
   );
 }
 
@@ -156,4 +153,3 @@ export function AppRoutes() {
     </Routes>
   );
 }
-

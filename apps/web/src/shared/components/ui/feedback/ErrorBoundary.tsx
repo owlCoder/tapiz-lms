@@ -35,69 +35,46 @@ function DefaultErrorFallback() {
 
   return (
     <div
-      className="fixed inset-0 flex flex-col items-center justify-center px-6 overflow-hidden"
-      style={{ background: "var(--color-ink-100)" }}
+      className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden bg-ink-100 px-6"
     >
       {/* Grid bg */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          opacity: 0.5,
-        }}
+        className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)] [background-size:32px_32px]"
       />
 
       {/* Spotlight */}
       <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "20%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 480,
-          height: 240,
-          background: "radial-gradient(ellipse at center, rgba(255,100,100,0.06) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute left-1/2 top-1/5 h-60 w-[480px] -translate-x-1/2 [background:radial-gradient(ellipse_at_center,rgba(255,100,100,0.06)_0%,transparent_70%)]"
       />
 
       <div
-        className="relative z-10 flex flex-col items-center text-center gap-6 max-w-sm w-full"
-        style={{ animation: "var(--animate-fade-in-up)" }}
+        className="relative z-10 flex w-full max-w-sm animate-fade-in-up flex-col items-center gap-6 text-center"
       >
         {/* Code */}
         <div>
           <div
-            className="font-mono font-bold leading-none"
-            style={{ fontSize: "clamp(72px, 16vw, 120px)", color: "var(--color-border-hi)", letterSpacing: "-0.04em" }}
+            className="font-mono text-[clamp(72px,16vw,120px)] font-bold leading-none tracking-[-0.04em] text-border-hi"
           >
             500
           </div>
           <div
-            className="h-0.5 w-full mt-1"
-            style={{ background: "linear-gradient(90deg, transparent, var(--color-warn), transparent)", opacity: 0.35 }}
+            className="mt-1 h-0.5 w-full opacity-35 [background:linear-gradient(90deg,transparent,var(--color-warn),transparent)]"
           />
         </div>
 
         {/* Message */}
         <div className="flex flex-col gap-1.5">
-          <p className="text-base font-semibold" style={{ color: "var(--color-txt-1)" }}>
+          <p className="text-base font-semibold text-txt-1">
             {t("common.errorBoundary.title")}
           </p>
-          <p className="font-mono text-[11px] leading-relaxed" style={{ color: "var(--color-txt-3)" }}>
+          <p className="font-mono text-[11px] leading-relaxed text-txt-3">
             {t("common.errorBoundary.description")}
           </p>
         </div>
 
         {/* Kicker tag */}
         <div
-          className="font-mono text-[9px] tracking-[.2em] uppercase px-2 py-1"
-          style={{
-            color: "var(--color-warn)",
-            border: "1px solid rgba(255,180,0,0.2)",
-            background: "rgba(255,180,0,0.04)",
-          }}
+          className="bg-[rgba(255,180,0,0.04)] px-2 py-1 font-mono text-[9px] uppercase tracking-[.2em] text-warn [border:1px_solid_rgba(255,180,0,0.2)]"
         >
           TAPIZ LMS · {t("common.errorBoundary.label")}
         </div>
@@ -116,4 +93,3 @@ function DefaultErrorFallback() {
     </div>
   );
 }
-
