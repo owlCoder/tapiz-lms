@@ -9,18 +9,11 @@ import { CheckCircle, Info } from "../../../shared/components/icons";
 import type { Subject } from "../../../shared/models/Subject";
 import type { Student } from "../../../shared/models/Student";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
-
-type PanelTab = "studenti" | "asistenti";
-
-interface AvailableFilters {
-  smer: string;
-  enrollmentYear: string;
-  search: string;
-}
+import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
 
 interface SubjectDetailPanelProps {
   selectedSubject: Subject | null;
-  subjectTab: "aktivni" | "neaktivni";
+  subjectTab: SubjectTab;
   panelTab: PanelTab;
   onPanelTabChange: (tab: PanelTab) => void;
 

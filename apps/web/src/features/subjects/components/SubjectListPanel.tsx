@@ -5,53 +5,20 @@ import {
   DragEndEvent, DragStartEvent, DragOverlay,
 } from "@dnd-kit/core";
 import {
-  SortableContext, useSortable, verticalListSortingStrategy, arrayMove,
+  SortableContext, verticalListSortingStrategy, arrayMove,
 } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { Info } from "../../../shared/components/icons";
-
-type SubjectTab = "aktivni" | "neaktivni";
-
-interface Props {
-  subjects: Subject[];
-  inactiveSubjects: Subject[];
-  tab: SubjectTab;
-  selectedSubjectId: number | null;
-  onTabChange: (t: SubjectTab) => void;
-  onSelect: (s: Subject) => void;
-  onEdit?: (s: Subject) => void;
-  onDeactivate?: (s: Subject) => void;
-  onActivate?: (s: Subject) => void;
-  onToggleSelfEnrollment?: (s: Subject, enabled: boolean) => void;
-  onHover: (id: number) => void;
-  onReorder?: (orderedIds: number[]) => void;
-}
-
-function SortableSubjectCard({ subject, isSelected, onSelect, onEdit, onDeactivate, onToggleSelfEnrollment, onHover }: {
-  subject: Subject; isSelected: boolean;
-  onSelect: () => void; onEdit?: () => void; onDeactivate?: () => void;
-  onToggleSelfEnrollment?: (enabled: boolean) => void; onHover: () => void;
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: subject.id });
-  return (
-    <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}>
-      <SubjectCard
-        subject={subject} isSelected={isSelected} isDragging={isDragging}
-        dragHandleProps={{ ...attributes, ...listeners }}
-        onSelect={onSelect} onEdit={onEdit} onDeactivate={onDeactivate}
-        onToggleSelfEnrollment={onToggleSelfEnrollment} onMouseEnter={onHover}
-      />
-    </div>
-  );
-}
+import { SortableSubjectCard } from "./SortableSubjectCard";
+import type { SubjectListPanelProps } from "./SubjectListPanel.types";
+import type { SubjectTab } from "../types";
 
 export function SubjectListPanel({
   subjects, inactiveSubjects, tab, selectedSubjectId,
   onTabChange, onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
-}: Props) {
+}: SubjectListPanelProps) {
   const { t } = useTranslation("subjects");
   const [localOrder, setLocalOrder] = useState<number[]>(() => subjects.map((s) => s.id));
   const [activeId, setActiveId] = useState<number | null>(null);

@@ -1,284 +1,70 @@
-import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { useNamespace } from '../../../../i18n/useNamespace';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { useAuth } from "../../../../features/auth/hooks/useAuth";
-import { LogoMark, ChevronDown, Sun, Moon, Menu, X, CreditCard, HelpCircle, FileText, NavQrAttendance, NavScoresheet, NavAnalytics, NavSecurity } from "../../../../shared/components/icons";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
-
-const PRODUCT_ICONS = [<NavQrAttendance />, <NavScoresheet />, <NavAnalytics />, <NavSecurity />];
-
+import { DesktopNav, MobileDrawer, NavbarActions, NavbarBrand } from "./components";
+import { createNavigationItems, createProductItems } from "./navbarItems";
 
 export function Navbar() {
-  const { t } = useNamespace('landing');
+  const { t } = useNamespace("landing");
   const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
-  const [, setScrolled] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const PRODUCT_ITEMS = [
-    { icon: PRODUCT_ICONS[0], label: t("navbar.features.qrAttendance"), desc: t("navbar.features.qrAttendanceDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[1], label: t("navbar.features.scoresheets"), desc: t("navbar.features.scoresheetsDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[2], label: t("navbar.features.analytics"), desc: t("navbar.features.analyticsDesc"), href: "#features" },
-    { icon: PRODUCT_ICONS[3], label: t("navbar.features.security"), desc: t("navbar.features.securityDesc"), href: "#features" },
-  ];
+  const productItems = useMemo(() => createProductItems(t), [t]);
+  const navigationItems = useMemo(() => createNavigationItems(t), [t]);
+  const dashboardHref = user?.role === "assistant" ? "/assistant" : "/dashboard";
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
-
-  useEffect(() => {
-    const fn = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setProductOpen(false);
+    const handlePointerDown = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setProductOpen(false);
     };
-    document.addEventListener("mousedown", fn);
-    return () => document.removeEventListener("mousedown", fn);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
   return (
     <>
-      <header
-        className="landing-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white backdrop-blur-4xl opacity-95"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <LogoMark size={28} className="bg-primary-900 light-logo" />
-            <span className="font-display font-bold text-base tracking-tight" style={{ color: "var(--color-txt-1)" }}>Tapiz LMS</span>
-          </Link>
-
-          {/* Center nav — desktop */}
-          <nav className="hidden md:flex items-center gap-0.5">
-            {/* Product dropdown */}
-            <div
-              className="relative"
-              ref={dropdownRef}
-              onMouseEnter={() => setProductOpen(true)}
-              onMouseLeave={() => setProductOpen(false)}
-            >
-              <button
-                className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150"
-                style={{ color: productOpen ? "var(--color-txt-1)" : "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
-              >
-                {t("navbar.product")} <ChevronDown size={11} style={{ transform: productOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
-              </button>
-
-              <div
-                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72"
-                style={{ pointerEvents: productOpen ? "auto" : "none" }}
-              >
-                <div
-                  className="overflow-hidden transition-all duration-200 origin-top"
-                  style={{
-                    background: "var(--color-ink-200)",
-                    border: "1px solid var(--color-border)",
-                    boxShadow: "0 16px 48px -8px rgba(0,0,0,0.45)",
-                    opacity: productOpen ? 1 : 0,
-                    transform: productOpen ? "scaleY(1) translateY(0)" : "scaleY(0.92) translateY(-6px)",
-                    transition: "opacity 0.18s ease, transform 0.18s ease",
-                  }}
-                >
-                  <div className="h-px w-full" style={{ background: "linear-gradient(90deg, transparent, var(--color-primary-300), transparent)" }} />
-                  <div className="p-2">
-                    {PRODUCT_ITEMS.map((item) => (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        onClick={() => setProductOpen(false)}
-                        className="flex items-start gap-3 px-3 py-2.5 group"
-                        style={{ color: "var(--color-txt-2)", transition: "background 0.12s" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
-                        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                      >
-                        <span className="mt-0.5 shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" style={{ color: "var(--color-primary-300)" }}>{item.icon}</span>
-                        <div>
-                          <div className="text-sm font-semibold leading-none mb-1" style={{ color: "var(--color-txt-1)" }}>{item.label}</div>
-                          <div className="text-[11px]" style={{ color: "var(--color-txt-4)" }}>{item.desc}</div>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                  <div className="px-5 py-2.5 flex items-center justify-between" style={{ borderTop: "1px solid var(--color-border)", background: "var(--color-ink-300)" }}>
-                    <span className="flex items-center gap-1.5 text-[10px] font-mono" style={{ color: "var(--color-txt-4)" }}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />{t("common.beta")}
-                    </span>
-                    <a href="#pricing" onClick={() => setProductOpen(false)} className="text-[11px] font-semibold hover:underline" style={{ color: "var(--color-primary-300)" }}>{t("navbar.viewPlans")}</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {[
-              { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard /> },
-              { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle /> },
-            ].map((item) => (
-              <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
-                <span className="opacity-60">{item.icon}</span>
-                {item.label}
-              </a>
-            ))}
-            <Link to="/news" className="flex items-center gap-1.5 px-3.5 py-2 text-sm transition-colors duration-150 hover:text-txt-1" style={{ color: "var(--color-txt-3)" }}>
-              <span className="opacity-60"><FileText size={14} /></span>
-              Newsroom
-            </Link>
-          </nav>
-
-          {/* Right — desktop */}
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher variant="full" />
-
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 transition-colors duration-150"
-              style={{ color: "var(--color-txt-4)", background: "transparent", border: "none", cursor: "pointer" }}
-            >
-              {theme === "dark" ? <Sun /> : <Moon />}
-            </button>
-
-            {!isLoading && !isAuthenticated && (
-              <>
-                <Link to="/login" className="hidden md:flex items-center px-3.5 py-1.5 text-sm transition-all duration-150"
-                  style={{ color: "var(--color-txt-3)", border: "1px solid var(--color-border)" }}
-                  onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border-hi)"; el.style.color = "var(--color-txt-1)"; }}
-                  onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--color-border)"; el.style.color = "var(--color-txt-3)"; }}
-                >
-                  {t("navbar.login")}
-                </Link>
-                <Link to="/register" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">{t("navbar.register")}</Link>
-              </>
-            )}
-
-            {!isLoading && isAuthenticated && (
-              <Link to="/login" className="btn-primary text-sm px-4 py-1.5 hidden md:inline-flex">
-                {t("navbar.dashboard")}
-              </Link>
-            )}
-
-            {/* Mobile hamburger */}
-            <button
-              className="md:hidden p-2 transition-colors"
-              style={{ color: "var(--color-txt-3)", background: "transparent", border: "none", cursor: "pointer" }}
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={t("navbar.menu")}
-            >
-              <span
-                style={{
-                  display: "inline-block",
-                  transition: "transform 0.25s ease, opacity 0.2s ease",
-                  transform: mobileOpen ? "rotate(90deg)" : "rotate(0deg)",
-                }}
-              >
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-              </span>
-            </button>
-          </div>
+      <header className="landing-nav fixed left-0 right-0 top-0 z-50 bg-white opacity-95 backdrop-blur-4xl transition-all duration-300">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <NavbarBrand />
+          <DesktopNav
+            productItems={productItems}
+            navigationItems={navigationItems}
+            productOpen={productOpen}
+            t={t}
+            dropdownRef={dropdownRef}
+            onProductOpenChange={setProductOpen}
+          />
+          <NavbarActions
+            dashboardHref={dashboardHref}
+            isAuthenticated={isAuthenticated}
+            isLoading={isLoading}
+            mobileOpen={mobileOpen}
+            theme={theme}
+            t={t}
+            onMobileToggle={() => setMobileOpen((open) => !open)}
+            onThemeChange={setTheme}
+          />
         </div>
       </header>
 
-      {/* Mobile backdrop */}
-      <div
-        className="md:hidden fixed inset-0 z-40"
-        style={{
-          pointerEvents: mobileOpen ? "auto" : "none",
-          background: "rgba(0,0,0,0.55)",
-          backdropFilter: "blur(2px)",
-          opacity: mobileOpen ? 1 : 0,
-          transition: "opacity 0.3s ease",
-        }}
-        onClick={() => setMobileOpen(false)}
+      <MobileDrawer
+        dashboardHref={dashboardHref}
+        isAuthenticated={isAuthenticated}
+        isLoading={isLoading}
+        navigationItems={navigationItems}
+        open={mobileOpen}
+        productItems={productItems}
+        t={t}
+        onClose={() => setMobileOpen(false)}
       />
-
-      {/* Mobile drawer */}
-      <div
-        className="md:hidden fixed top-14 left-0 right-0 z-50"
-        style={{
-          background: "var(--color-ink-200)",
-          borderBottom: "1px solid var(--color-border)",
-          boxShadow: "0 20px 40px -8px rgba(0,0,0,0.5)",
-          transform: mobileOpen ? "translateY(0)" : "translateY(-8px)",
-          opacity: mobileOpen ? 1 : 0,
-          pointerEvents: mobileOpen ? "auto" : "none",
-          transition: "transform 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease",
-        }}
-      >
-        <div className="px-4 py-4 flex flex-col gap-1">
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("navbar.sections.product")}</div>
-          {PRODUCT_ITEMS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5 transition-colors"
-              style={{ color: "var(--color-txt-2)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-            >
-              <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}>{item.icon}</span>
-              <span className="text-sm font-medium">{item.label}</span>
-            </a>
-          ))}
-
-          <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
-          <div className="text-[10px] font-mono font-bold tracking-widest px-3 py-2" style={{ color: "var(--color-txt-4)" }}>{t("navbar.sections.navigation")}</div>
-          {[
-            { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard /> },
-            { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle /> },
-          ].map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
-              style={{ color: "var(--color-txt-2)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-            >
-              <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}>{item.icon}</span>
-              {item.label}
-            </a>
-          ))}
-          <Link to="/news" onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 text-sm transition-colors"
-            style={{ color: "var(--color-txt-2)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-ink-300)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-          >
-            <span style={{ color: "var(--color-primary-300)", opacity: 0.8 }}><FileText size={14} /></span>
-            Newsroom
-          </Link>
-
-          <div className="my-2" style={{ borderTop: "1px solid var(--color-border)" }} />
-
-          {!isLoading && !isAuthenticated && (
-            <div className="flex flex-col gap-2 pt-1 pb-2">
-              <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-2.5 text-sm font-medium transition-colors"
-                style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border)" }}>
-                {t("navbar.login")}
-              </Link>
-              <Link to="/register" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5">
-                {t("navbar.register")}
-              </Link>
-            </div>
-          )}
-
-          {!isLoading && isAuthenticated && (
-            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center py-2.5 mt-1 mb-2">
-              {t("navbar.dashboard")}
-            </Link>
-          )}
-        </div>
-      </div>
     </>
   );
 }
