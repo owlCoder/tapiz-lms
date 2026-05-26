@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as Icon from "../../../../shared/components/icons";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
-import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { postService } from "../../services/postService";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { PostEditor } from "../PostEditor";

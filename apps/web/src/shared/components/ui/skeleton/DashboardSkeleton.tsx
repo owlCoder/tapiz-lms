@@ -1,7 +1,7 @@
 import Layout from "../../layout/UILayout";
 import { Skeleton } from "./Skeleton";
 import { SkeletonKpiCard } from "./CardSkeletons";
-import { SkeletonChart } from "./PageSkeletons";
+import { SkeletonChart } from "./page-skeletons";
 
 export function DashboardSkeleton() {
   return (

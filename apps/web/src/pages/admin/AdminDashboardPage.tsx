@@ -9,7 +9,7 @@ import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { adminService } from "../../features/admin/services/adminService";
 import { MaintenanceCard } from "../../features/dashboard/components/admin/MaintenanceCard";
 import { Layers, Clipboard, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { AdminKpiCard } from "../../features/admin/components";
 
@@ -170,3 +170,4 @@ export default function AdminDashboardPage() {
     </Layout>
   );
 }
+

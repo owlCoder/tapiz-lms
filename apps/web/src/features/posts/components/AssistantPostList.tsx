@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { PostForm } from "./post-form";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "../../../shared/components/icons";
 import {
   AssistantPostRow,

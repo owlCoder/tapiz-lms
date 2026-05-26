@@ -12,7 +12,7 @@ import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { SendNotificationModal } from "../../features/notifications";
 import { QrCode, FileText, Calendar } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { AppInfoCard } from "../../features/dashboard";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 import { QuickActionsSection, SubjectOverviewCard } from "./dashboard/components";
 import { useAssistantDashboardData } from "./dashboard/hooks";
@@ -248,3 +248,4 @@ export default function AssistantDashboard() {
     </>
   );
 }
+

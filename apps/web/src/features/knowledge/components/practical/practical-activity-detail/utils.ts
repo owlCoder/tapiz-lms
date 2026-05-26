@@ -1,7 +1,10 @@
+import { z } from "zod";
+
+const jsonObjectSchema = z.record(z.string(), z.unknown()).or(z.array(z.unknown()));
+
 export function isJsonContent(value: string) {
   try {
-    const parsed = JSON.parse(value);
-    return parsed && typeof parsed === "object";
+    return jsonObjectSchema.safeParse(JSON.parse(value)).success;
   } catch {
     return false;
   }

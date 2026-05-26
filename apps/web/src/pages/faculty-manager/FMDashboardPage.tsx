@@ -8,7 +8,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { Users, Grid, UserCheck } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 
@@ -188,3 +188,4 @@ export default function FMDashboardPage() {
     </Layout>
   );
 }
+

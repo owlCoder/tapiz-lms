@@ -5,7 +5,7 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 import {
   SubjectDetailPanel,
   SubjectForm,

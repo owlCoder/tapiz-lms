@@ -6,7 +6,7 @@ import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
 import { FormIcon, Plus } from "../../../shared/components/icons";
 import { SkeletonCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 
 interface FormListProps {
   forms: Form[];

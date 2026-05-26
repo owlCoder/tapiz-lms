@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { AssistantPostList } from "../../../features/posts/components";
-import { SkeletonPageHeader, SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader, SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";

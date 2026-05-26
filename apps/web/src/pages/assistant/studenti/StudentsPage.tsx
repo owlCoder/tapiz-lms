@@ -15,7 +15,7 @@ import { Student } from "../../../shared/models/Student";
 import { Refresh, Users, UserPlus } from "../../../shared/components/icons";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 
 const LIMIT = 12;

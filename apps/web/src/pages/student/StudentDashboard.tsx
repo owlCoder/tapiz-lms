@@ -13,7 +13,7 @@ import { useStudentSessions } from "../../features/attendance/hooks/useSessionQu
 import { useStudentMe } from "../../features/students/hooks/useStudentQueries";
 import { useEnrolledSubjects } from "../../features/subjects/hooks/useSubjectQueries";
 import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
@@ -235,3 +235,4 @@ export default function StudentDashboard() {
     </Layout>
   );
 }
+

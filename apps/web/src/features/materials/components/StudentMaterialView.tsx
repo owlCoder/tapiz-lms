@@ -1,4 +1,4 @@
-import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import {
   FolderSection,
   StudentMaterialsEmptyState,

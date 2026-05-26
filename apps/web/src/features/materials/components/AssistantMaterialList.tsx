@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "../../../shared/components/icons";
 import { MaterialForm } from "./material-form";
 import {

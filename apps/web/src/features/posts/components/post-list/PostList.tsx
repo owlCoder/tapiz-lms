@@ -3,7 +3,7 @@ import * as Icon from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { PostCard } from "../post-card";
 import { PostDetailModal } from "../PostDetailModal";
 import { PostEditorModal } from "../post-editor-modal";

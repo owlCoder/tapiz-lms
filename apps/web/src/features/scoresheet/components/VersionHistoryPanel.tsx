@@ -7,7 +7,7 @@ import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
 import { History, RotateCcw } from "../../../shared/components/icons";
 import { sheetVersionService } from "../services/scoresheetVersionService";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
 import { VersionPagination } from "./versioning/VersionPagination";

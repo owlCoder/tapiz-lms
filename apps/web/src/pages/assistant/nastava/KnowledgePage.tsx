@@ -3,7 +3,7 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useNamespace } from "../../../i18n/useNamespace";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { SectionHeader } from "../../../features/dashboard/components/SectionHeader";
 import * as Icon from "../../../shared/components/icons";
