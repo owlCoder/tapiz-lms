@@ -1,5 +1,6 @@
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
@@ -19,6 +20,10 @@ export class QuestionBankService implements IQuestionBankService {
 
   getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>> {
     return this.bankReadRepo.findBySubject(subjectId);
+  }
+
+  getBanksPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>> {
+    return this.bankReadRepo.findBySubjectPaged(subjectId, query);
   }
 
   async getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>> {

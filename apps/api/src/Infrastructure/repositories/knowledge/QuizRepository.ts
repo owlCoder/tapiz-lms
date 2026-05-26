@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count, isNull, isNotNull, inArray } from "drizzle-orm";
+import { eq, and, asc, desc, count, isNull, isNotNull, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   quizzes, quizQuestions, quizAttempts, attemptAnswers,
@@ -19,6 +19,7 @@ import type {
 } from "../../../Domain/dto/knowledge/QuizDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
@@ -67,6 +68,51 @@ export class QuizRepository implements IQuizRepository {
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
+    } catch {
+      return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findBySubjectPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> {
+    try {
+      const [{ total }] = await this.db
+        .select({ total: sql<number>`count(distinct ${quizzes.id})` })
+        .from(quizzes)
+        .where(eq(quizzes.subject_id, subjectId));
+
+      const rows = await this.db
+        .select({
+          id:               quizzes.id,
+          title:            quizzes.title,
+          subject_id:       quizzes.subject_id,
+          opensAt:          quizzes.opensAt,
+          closesAt:         quizzes.closesAt,
+          durationMinutes:  quizzes.durationMinutes,
+          maxAttempts:      quizzes.maxAttempts,
+          showResultsAfter: quizzes.showResultsAfter,
+          createdAt:        quizzes.createdAt,
+          questionCount:    count(quizQuestions.id),
+        })
+        .from(quizzes)
+        .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
+        .where(eq(quizzes.subject_id, subjectId))
+        .groupBy(quizzes.id)
+        .orderBy(desc(quizzes.createdAt))
+        .limit(query.limit)
+        .offset((query.page - 1) * query.limit);
+
+      const totalNum = Number(total);
+      return Ok({
+        data: rows.map(r => ({
+          ...r,
+          showResultsAfter: r.showResultsAfter as "submission" | "closing",
+          status: getQuizStatus(r.opensAt, r.closesAt),
+        })),
+        total: totalNum,
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.ceil(totalNum / query.limit),
+      });
     } catch {
       return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
     }

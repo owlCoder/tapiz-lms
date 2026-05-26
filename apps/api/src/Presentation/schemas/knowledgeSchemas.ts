@@ -28,6 +28,12 @@ export const drawRandomQuerySchema = z.object({
   count: z.coerce.number().int().min(1).max(100).default(10),
 });
 
+export const pagedSubjectQuerySchema = z.object({
+  subjectId: z.coerce.number().int().positive(),
+  page:  z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
+});
+
 export const createQuestionBodySchema = z.object({
   text: nonEmptyString,
   type: questionTypeSchema.default("single"),

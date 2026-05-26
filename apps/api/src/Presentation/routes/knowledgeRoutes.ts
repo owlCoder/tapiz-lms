@@ -22,6 +22,7 @@ import {
   drawRandomQuerySchema,
   fileIdParamSchema,
   gradeSubmissionBodySchema,
+  pagedSubjectQuerySchema,
   questionIdParamSchema,
   quizIdParamSchema,
   quizSubmitBodySchema,
@@ -48,8 +49,8 @@ export function createKnowledgeRouter(
 
   // GET /knowledge/banks/subject/:subjectId
   r.get("/banks/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const result = await bankService.getBanks(subjectId);
+    const { subjectId, page, limit } = parseQuery(c, pagedSubjectQuerySchema);
+    const result = await bankService.getBanksPaged(subjectId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -151,15 +152,19 @@ export function createKnowledgeRouter(
 
   // GET /knowledge/quizzes/subject/:subjectId
   r.get("/quizzes/subject/:subjectId", authenticate, async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-
     const user = c.get("user");
-    const result = await quizService.getQuizzes(subjectId);
+
+    if (user.role === "student") {
+      const { subjectId } = parseParams(c, subjectIdParamSchema);
+      const result = await quizService.getQuizzes(subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value.filter(q => q.status === "open" || q.status === "closed"));
+    }
+
+    const { subjectId, page, limit } = parseQuery(c, pagedSubjectQuerySchema);
+    const result = await quizService.getQuizzesPaged(subjectId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const quizzes = user.role === "student"
-      ? result.value.filter(q => q.status === "open" || q.status === "closed")
-      : result.value;
-    return c.json(quizzes);
+    return c.json(result.value);
   });
 
   // GET /knowledge/quizzes/:quizId

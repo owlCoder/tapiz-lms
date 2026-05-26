@@ -15,6 +15,7 @@ import type {
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 function rowToBank(row: typeof questionBanks.$inferSelect): QuestionBank {
   return Object.assign(new QuestionBank(), row);
@@ -42,6 +43,44 @@ export class QuestionBankRepository implements IQuestionBankRepository {
         .orderBy(asc(questionBanks.createdAt));
 
       return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findBySubjectPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>> {
+    try {
+      const [{ total }] = await this.db
+        .select({ total: sql<number>`count(distinct ${questionBanks.id})` })
+        .from(questionBanks)
+        .where(eq(questionBanks.subject_id, subjectId));
+
+      const rows = await this.db
+        .select({
+          id:            questionBanks.id,
+          name:          questionBanks.name,
+          subject_id:    questionBanks.subject_id,
+          assistant_id:  questionBanks.assistant_id,
+          questionCount: count(questions.id),
+          createdAt:     questionBanks.createdAt,
+          updatedAt:     questionBanks.updatedAt,
+        })
+        .from(questionBanks)
+        .leftJoin(questions, eq(questions.bank_id, questionBanks.id))
+        .where(eq(questionBanks.subject_id, subjectId))
+        .groupBy(questionBanks.id)
+        .orderBy(asc(questionBanks.createdAt))
+        .limit(query.limit)
+        .offset((query.page - 1) * query.limit);
+
+      const totalNum = Number(total);
+      return Ok({
+        data: rows,
+        total: totalNum,
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.ceil(totalNum / query.limit),
+      });
     } catch {
       return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }

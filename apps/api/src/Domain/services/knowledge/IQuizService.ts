@@ -1,4 +1,5 @@
 import type { Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../models/Quiz";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
@@ -23,6 +24,7 @@ export interface QuestionStatsDto {
 
 export interface IQuizService {
   getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>>;
+  getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>>;
   getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>>;
   createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>>;
   updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>>;

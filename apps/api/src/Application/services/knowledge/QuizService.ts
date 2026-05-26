@@ -1,5 +1,6 @@
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
@@ -28,6 +29,10 @@ export class QuizService implements IQuizService {
 
   getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
     return this.quizReadRepo.findBySubject(subjectId);
+  }
+
+  getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> {
+    return this.quizReadRepo.findBySubjectPaged(subjectId, query);
   }
 
   async getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> {
