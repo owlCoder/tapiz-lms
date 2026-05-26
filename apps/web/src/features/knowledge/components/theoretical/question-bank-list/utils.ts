@@ -33,9 +33,9 @@ export function ensureValidOptions(type: QuestionType, options: ImportedOptionDr
   const next = compact.length >= 2
     ? compact
     : [
-        { text: "", is_correct: true },
-        { text: "", is_correct: false },
-      ];
+      { text: "", is_correct: true },
+      { text: "", is_correct: false },
+    ];
 
   if (!next.some((option) => option.is_correct)) {
     next[0] = { ...next[0], is_correct: true };
@@ -56,22 +56,38 @@ export function ensureValidOptions(type: QuestionType, options: ImportedOptionDr
   return next;
 }
 
-export function normalizeRawQuestion(raw: unknown): ImportedQuestionDraft | null {
+function normalizeRawTag(raw: unknown, tagColorByName: Map<string, string>): ImportedTagDraft | null {
+  const parsedTag = importedTagSchema.safeParse(raw);
+  if (!parsedTag.success) return null;
+
+  const name = parsedTag.data.name.trim();
+  if (!name) return null;
+
+  const color = parsedTag.data.color?.trim() || tagColorByName.get(name.toLowerCase());
+
+  return color ? { name, color } : { name };
+}
+
+export function normalizeRawQuestion(
+  raw: unknown,
+  tagColorByName: Map<string, string> = new Map(),
+): ImportedQuestionDraft | null {
   const parsedQuestion = importedQuestionSchema.safeParse(raw);
   if (!parsedQuestion.success) return null;
 
   const rawOptions = parsedQuestion.data.options;
+
   const options = rawOptions
     .map((option) => importedOptionSchema.safeParse(option))
     .filter((result): result is ReturnType<typeof importedOptionSchema.safeParse> & { success: true } => result.success)
     .map((result) => result.data);
 
   const tags = parsedQuestion.data.tags
-    .map((tag) => importedTagSchema.safeParse(tag))
-    .filter((result): result is ReturnType<typeof importedTagSchema.safeParse> & { success: true } => result.success)
-    .map((result) => result.data);
+    .map((tag) => normalizeRawTag(tag, tagColorByName))
+    .filter((tag): tag is ImportedTagDraft => tag !== null);
 
   const normalizedOptions = ensureValidOptions(parsedQuestion.data.type, options);
+
   if (parsedQuestion.data.type !== "truefalse" && normalizedOptions.length < 2) return null;
 
   return {
@@ -87,10 +103,29 @@ export function normalizeRawQuestion(raw: unknown): ImportedQuestionDraft | null
 export function parseImportPayload(rawText: string): ParsedImportPayload {
   const parsedJson = JSON.parse(rawText) as unknown;
   const payload = importPayloadSchema.parse(parsedJson);
+
+  const tagColorByName = new Map<string, string>();
+
+  if (!Array.isArray(payload) && Array.isArray(payload.tags)) {
+    payload.tags.forEach((tag) => {
+      const parsedTag = importedTagSchema.safeParse(tag);
+      if (!parsedTag.success) return;
+
+      const name = parsedTag.data.name.trim();
+      const color = parsedTag.data.color?.trim();
+
+      if (!name || !color) return;
+
+      tagColorByName.set(name.toLowerCase(), color);
+    });
+  }
+
   const rawQuestions = Array.isArray(payload) ? payload : payload.questions;
+
   const questions = rawQuestions
-    .map((entry) => normalizeRawQuestion(entry))
+    .map((entry) => normalizeRawQuestion(entry, tagColorByName))
     .filter((entry): entry is ImportedQuestionDraft => entry !== null);
+
   const bankName = Array.isArray(payload) ? "" : payload.bank?.name?.trim() ?? "";
 
   return { bankName, questions };

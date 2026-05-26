@@ -2,10 +2,21 @@ import { z } from "zod";
 
 export const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
 
-export const importedTagSchema = z.object({
-  name: z.string().trim().min(1),
-  color: z.string().trim().min(1).optional(),
-});
+export const importedTagSchema = z.preprocess(
+  (value) => {
+    if (typeof value === "string") {
+      return {
+        name: value,
+      };
+    }
+
+    return value;
+  },
+  z.object({
+    name: z.string().trim().min(1),
+    color: z.string().trim().min(1).optional(),
+  }),
+);
 
 export const importedOptionSchema = z.object({
   text: z.string().trim().min(1),
@@ -26,5 +37,5 @@ export const importPayloadSchema = z.union([
   z.object({
     bank: z.object({ name: z.string().trim().optional() }).optional(),
     questions: z.array(z.unknown()).catch([]),
-  }).passthrough(),
+  }).loose(),
 ]);
