@@ -10,7 +10,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { DashboardHero } from "../../features/dashboard/components/hero/DashboardHero";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
-import { SendNotificationModal } from "../../features/notifications/SendNotificationModal";
+import { SendNotificationModal } from "../../features/notifications";
 import { QrCode, FileText, Calendar } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";

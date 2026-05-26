@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MaterialForm } from "../MaterialForm";
+import { MaterialForm } from "../material-form";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
 import { Button } from "../../../../shared/components/ui/forms/Button";

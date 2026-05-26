@@ -1,0 +1,37 @@
+import type { ChangeEvent, RefObject } from "react";
+import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
+import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
+
+export interface MaterialFormProps {
+  subjectId: number;
+  material?: MaterialDetailDto | null;
+  onDone: () => void;
+  onCancel: () => void;
+  invalidateKey: readonly unknown[];
+  inline?: boolean;
+  folderSuggestions?: string[];
+}
+
+export interface MaterialFormManager {
+  isEdit: boolean;
+  title: string;
+  setTitle: (value: string) => void;
+  description: string;
+  setDescription: (value: string) => void;
+  folder: string;
+  setFolder: (value: string) => void;
+  attachments: MaterialAttachmentDto[];
+  pendingFiles: File[];
+  uploadingFile: boolean;
+  deletingId: number | null;
+  error: string | null;
+  setError: (value: string | null) => void;
+  fileInputRef: RefObject<HTMLInputElement | null>;
+  savePending: boolean;
+  handleFileSelect: (e: ChangeEvent<HTMLInputElement>) => Promise<void>;
+  handleDeleteAttachment: (attachmentId: number) => Promise<void>;
+  handleDownload: (attachmentId: number) => Promise<void>;
+  removePendingFile: (index: number) => void;
+  openFilePicker: () => void;
+  handleSave: () => void;
+}
