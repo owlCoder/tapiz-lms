@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PostForm } from "../PostForm";
+import { PostForm } from "../post-form";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../shared/components/icons";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { PostForm } from "./PostForm";
+import { PostForm } from "./post-form";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/PageSkeletons";
