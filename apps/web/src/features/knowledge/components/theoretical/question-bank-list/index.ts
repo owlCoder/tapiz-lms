@@ -1,2 +1,4 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+// Feature-local public API.
 export { QuestionBankImportSection } from "./QuestionBankImportSection";
+export type { ImportedQuestionDraft, ImportedOptionDraft, ImportedTagDraft, QuestionType } from "./types";
+export { parseImportPayload } from "./utils";

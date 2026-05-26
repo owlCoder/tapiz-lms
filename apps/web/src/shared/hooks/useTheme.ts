@@ -1,6 +1,6 @@
 // Context hook that exposes the current theme and a setter.
 import { createContext, useContext } from "react";
-import { ThemeContextType } from "../../contexts/ThemeContext";
+import type { ThemeContextType } from "../../contexts/ThemeContext.types";
 
 export const ThemeContext = createContext<ThemeContextType>({ theme: "light", setTheme: () => {} });
 

@@ -5,7 +5,6 @@ export { Sparkline } from "./Sparkline";
 export { SubjectRow } from "./SubjectRow";
 export { AdminDrawer, MaintenanceCard } from "./admin";
 export { AtRiskCard, SystemStatusCard } from "./card";
-export type { HealthData } from "./card";
 export { AttendanceChart } from "./charts";
 export { DashboardHero, StatusBar } from "./hero";
 export { DashboardKpiCard } from "./kpi";

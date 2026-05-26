@@ -4,4 +4,4 @@ export { CalendarHeader } from "./CalendarHeader";
 export { DayCell } from "./DayCell";
 export type { DayCellSession, DayCellProps } from "./DayCell";
 export { SessionCalendar } from "./SessionCalendar";
-export type { MinimalSession } from "./SessionCalendar";
+export type { CalendarDay, CalendarDayDetailProps, MinimalSession, SessionCalendarProps } from "./types";

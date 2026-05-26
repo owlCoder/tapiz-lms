@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import apiClient from "../../../services/apiClient";
-import type { HealthData } from "../components/card/SystemStatusCard";
+import type { HealthData } from "../models";
 import { qk } from "../../../shared/queryKeys";
 
 export function useHealthQuery() {

@@ -1,7 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
-
-export type Lang = 'sr' | 'sr-Cyrl' | 'en' | 'hu' | 'fr';
+import { languageSchema, type Lang } from './languageSchema'
 
 export type Namespace =
   | 'common'
@@ -122,7 +121,7 @@ fr: {
 },
 }
 
-const initialLang = (localStorage.getItem('ev-lang') as Lang) ?? 'sr'
+const initialLang = languageSchema.catch('sr').parse(localStorage.getItem('ev-lang'))
 
 async function loadNamespace(lang: Lang, ns: Namespace) {
   if (i18n.hasResourceBundle(lang, ns)) return

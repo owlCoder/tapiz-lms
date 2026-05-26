@@ -2,6 +2,7 @@
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { env } from "../lib/env";
+import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
 interface JwtClaims {
   exp: number;
@@ -43,9 +44,10 @@ async function tryRefreshToken(): Promise<string | null> {
         localStorage.setItem("token", newToken);
         const stored = localStorage.getItem("user");
         if (stored) {
-          const user = JSON.parse(stored) as Record<string, unknown>;
-          user.token = newToken;
-          localStorage.setItem("user", JSON.stringify(user));
+          const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
+          if (parsedUser.success) {
+            localStorage.setItem("user", JSON.stringify({ ...parsedUser.data, token: newToken }));
+          }
         }
         window.dispatchEvent(new Event("auth-updated"));
         return newToken;
