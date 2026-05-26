@@ -77,6 +77,11 @@
       "add": "Dodaj",
       "addTagTitle": "Dodaj tag"
     },
+    "deleteBank": "Obriši banku",
+    "deleteBankTitle": "Obrisati banku pitanja?",
+    "deleteBankWarning": "Ova akcija će trajno obrisati banku, sva pitanja i sve kvizove koji koriste ova pitanja. Poeni iz predatih pokušaja ostaju sačuvani. Operacija je nepovratna.",
+    "deleteBankSuccess": "Banka pitanja je obrisana.",
+    "deleteBankError": "Greška pri brisanju banke pitanja.",
     "export": "Izvoz banke",
     "import": "Uvoz banke",
     "exportSuccess": "Banka pitanja je uspešno izvezena.",
@@ -88,14 +93,18 @@
     "previewTitle": "Učitana pitanja ({{count}})",
     "importCreate": "Kreiraj banku i uvezi pitanja",
     "importSectionTitle": "Uvoz banke pitanja",
-    "importSectionHint": "Odaberite JSON, po potrebi izmenite pitanja, pa kreirajte novu banku i uvezite sve odjednom."
+    "importSectionHint": "Odaberite JSON, po potrebi izmenite pitanja, pa kreirajte novu banku i uvezite sve odjednom.",
+    "rename": "Preimenuj",
+    "renameSave": "Sačuvaj naziv",
+    "renameSuccess": "Naziv banke je ažuriran.",
+    "renameError": "Greška pri preimenovanju banke."
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",
     "bestScore": "Najbolji rezultat:",
     "attempts_one": "{{count}} pokušaj",
     "attempts_other": "{{count}} pokušaja",
-    "attemptNumber": "#{{number}}",
+    "attemptNumber": "Pokušaj {{n}}",
     "noAnswers": "Odgovori nisu dostupni (kviz još nije zatvoren ili rezultati nisu javni).",
     "pointsEarned": "+{{points}} bod.",
     "pointsMissed": "0/{{points}} bod.",
@@ -159,7 +168,19 @@
     "colReview": "Pregled odgovora",
     "byTags": "Po tagovima",
     "tagDistribTitle": "Balansirani izbor po tagovima",
-    "tagDistribApply": "Izvlačenje pitanja"
+    "tagDistribApply": "Izvlačenje pitanja",
+    "resultsSubtitle": "Rezultati kviza",
+    "tabSubmissions": "Predaje",
+    "tabQuestionStats": "Statistike pitanja",
+    "statsStudents": "Studenata",
+    "statsAvg": "Prosek",
+    "statsMaxPoints": "Maks. bodova",
+    "distributionTitle": "Raspodela poena",
+    "submissionsTitle": "Predaje studenata",
+    "goToBanks": "Banke pitanja",
+    "noSubmissions": "Nema predaja.",
+    "attemptsCount": "{{count}} pokušaja",
+    "answersUnavailable": "Detalji odgovora nisu dostupni jer su pitanja obrisana."
   },
   "practical": {
     "allActivities": "Sve aktivnosti",

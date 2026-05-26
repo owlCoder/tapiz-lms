@@ -39,6 +39,7 @@ export function ExamDrawView({ subjectId }: ExamDrawViewProps) {
           onSelectBank={manager.selectBank}
           onCountChange={manager.setSafeCount}
           onDraw={() => void manager.drawRandomQuestions()}
+          onReset={manager.resetInputs}
         />
       </div>
 

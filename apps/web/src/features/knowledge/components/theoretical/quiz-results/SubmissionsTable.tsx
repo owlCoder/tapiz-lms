@@ -9,7 +9,7 @@ interface SubmissionsTableProps {
   viewAttemptId: number | null;
   onToggleStudent: (studentId: number) => void;
   onToggleAttempt: (attemptId: number) => void;
-  t: (key: string) => string;
+  t: (key: string, options?: Record<string, unknown>) => string;
 }
 
 export function SubmissionsTable({
@@ -21,7 +21,7 @@ export function SubmissionsTable({
   t,
 }: SubmissionsTableProps) {
   if (groups.length === 0) {
-    return <p className="py-6 text-center text-sm text-txt-4">Nema predaja.</p>;
+    return <p className="py-6 text-center text-sm text-txt-4">{t("quiz.noSubmissions")}</p>;
   }
 
   return (
@@ -67,7 +67,7 @@ export function SubmissionsTable({
                 {formatScorePercent(group.best.score, group.best.maxScore)}
               </span>
               <span className={hasMultipleAttempts ? "text-primary-300" : "text-txt-3"}>
-                {hasMultipleAttempts ? `${group.attempts.length} pokušaja` : formatAttemptDate(group.best.submittedAt)}
+                {hasMultipleAttempts ? t("quiz.attemptsCount", { count: group.attempts.length }) : formatAttemptDate(group.best.submittedAt)}
               </span>
 
               {!hasMultipleAttempts && group.best.submittedAt ? (
@@ -100,7 +100,7 @@ export function SubmissionsTable({
                       }`}
                     >
                       <span className="block h-full border-l-2 border-primary-300/35" />
-                      <span className="pl-2 text-txt-3">Pokušaj {attemptIndex + 1}</span>
+                      <span className="pl-2 text-txt-3">{t("quiz.attemptNumber", { n: attemptIndex + 1 })}</span>
                       <span />
                       <span className="font-mono text-txt-2">
                         {attempt.submittedAt ? `${attempt.score ?? 0} / ${attempt.maxScore ?? 0}` : "-"}

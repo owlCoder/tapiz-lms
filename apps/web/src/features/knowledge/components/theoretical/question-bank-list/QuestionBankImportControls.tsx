@@ -22,7 +22,7 @@ export function QuestionBankImportControls({
         <input
           value={bankName}
           onChange={(event) => onBankNameChange(event.target.value)}
-          className="w-full border border-border-hi bg-ink-200 px-3 py-2 text-sm text-txt-1 outline-none"
+          className="h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
           placeholder={t("banks.namePlaceholder")}
         />
       </div>
@@ -36,7 +36,7 @@ export function QuestionBankImportControls({
           onChange={onFileChange}
         />
         <Button
-          variant="secondary"
+          variant="primary"
           size="sm"
           icon={<FileUpload size={13} />}
           className="w-full sm:w-1/2 lg:w-auto"

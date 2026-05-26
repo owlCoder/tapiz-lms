@@ -1,5 +1,5 @@
 import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Refresh } from "../../../../../shared/components/icons";
+import { Refresh, X } from "../../../../../shared/components/icons";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 
 interface TagDistributionPanelProps {
@@ -63,7 +63,7 @@ export function TagDistributionPanel({
         >
           {t("quiz.tagDistribApply")}
         </Button>
-        <Button size="sm" variant="secondary" onClick={onReset} className="w-full lg:w-auto">
+        <Button size="sm" variant="secondary" icon={<X size={13} />} onClick={onReset} className="w-full lg:w-auto">
           {t("examDraw.resetInputs")}
         </Button>
       </div>

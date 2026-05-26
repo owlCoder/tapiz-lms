@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { bankService } from "../../../services/knowledgeService";
+import * as Icon from "../../../../../shared/components/icons";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 import { QuestionBankImportControls } from "./QuestionBankImportControls";
 import { QuestionImportPreview } from "./QuestionImportPreview";
@@ -128,12 +129,27 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
   };
 
   return (
-    <div className="space-y-3 border border-border-hi bg-ink-300 p-4">
-      <div className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">
-          {t("banks.importSectionTitle")}
-        </p>
-        <p className="text-xs text-txt-4">{t("banks.importSectionHint")}</p>
+    <div
+      className="space-y-3 p-4"
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border-hi)",
+        borderTop: "2px solid var(--color-primary-300)",
+      }}
+    >
+      <div className="flex items-center gap-3 mb-1">
+        <div
+          className="flex items-center justify-center w-8 h-8 shrink-0"
+          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+        >
+          <Icon.FileUpload size={14} style={{ color: "var(--color-primary-300)" }} />
+        </div>
+        <div>
+          <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+            {t("banks.importSectionTitle")}
+          </p>
+          <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("banks.importSectionHint")}</p>
+        </div>
       </div>
 
       <QuestionBankImportControls

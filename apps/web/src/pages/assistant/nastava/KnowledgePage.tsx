@@ -93,7 +93,7 @@ export default function KnowledgePage() {
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl w-full">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (

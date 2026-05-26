@@ -77,6 +77,11 @@
       "add": "Ajouter",
       "addTagTitle": "Ajouter une étiquette"
     },
+    "deleteBank": "Supprimer la banque",
+    "deleteBankTitle": "Supprimer la banque de questions ?",
+    "deleteBankWarning": "Cette action supprimera définitivement la banque, toutes ses questions et les quiz qui les utilisent. Les scores des tentatives soumises sont conservés. Irréversible.",
+    "deleteBankSuccess": "Banque de questions supprimée.",
+    "deleteBankError": "Erreur lors de la suppression de la banque de questions.",
     "export": "Exporter la banque",
     "import": "Importer la banque",
     "exportSuccess": "Banque de questions exportée avec succès.",
@@ -88,14 +93,18 @@
     "previewTitle": "Questions chargées ({{count}})",
     "importCreate": "Créer la banque et importer les questions",
     "importSectionTitle": "Import de banque de questions",
-    "importSectionHint": "Chargez un fichier JSON, modifiez les questions si besoin, puis créez une nouvelle banque et importez tout en une fois."
+    "importSectionHint": "Chargez un fichier JSON, modifiez les questions si besoin, puis créez une nouvelle banque et importez tout en une fois.",
+    "rename": "Renommer",
+    "renameSave": "Sauvegarder",
+    "renameSuccess": "Nom de la banque mis à jour.",
+    "renameError": "Erreur lors du renommage."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",
     "bestScore": "Meilleur score :",
     "attempts_one": "{{count}} tentative",
     "attempts_other": "{{count}} tentatives",
-    "attemptNumber": "n°{{number}}",
+    "attemptNumber": "Tentative {{n}}",
     "noAnswers": "Réponses indisponibles (quiz non encore clôturé ou résultats non publics).",
     "pointsEarned": "+{{points}} pts",
     "pointsMissed": "0/{{points}} pts",
@@ -159,7 +168,19 @@
     "colReview": "Révision des réponses",
     "byTags": "Par étiquettes",
     "tagDistribTitle": "Sélection équilibrée par étiquettes",
-    "tagDistribApply": "Tirer les questions"
+    "tagDistribApply": "Tirer les questions",
+    "resultsSubtitle": "Résultats du quiz",
+    "tabSubmissions": "Soumissions",
+    "tabQuestionStats": "Stats des questions",
+    "statsStudents": "Étudiants",
+    "statsAvg": "Moyenne",
+    "statsMaxPoints": "Max. points",
+    "distributionTitle": "Distribution des scores",
+    "submissionsTitle": "Soumissions étudiantes",
+    "goToBanks": "Banques de questions",
+    "noSubmissions": "Aucune soumission.",
+    "attemptsCount": "{{count}} tentatives",
+    "answersUnavailable": "Détails des réponses indisponibles — les questions ont été supprimées."
   },
   "practical": {
     "allActivities": "Toutes les activités",

@@ -77,6 +77,11 @@
       "add": "Add",
       "addTagTitle": "Add tag"
     },
+    "deleteBank": "Delete bank",
+    "deleteBankTitle": "Delete question bank?",
+    "deleteBankWarning": "This will permanently delete the bank, all its questions, and any quizzes that use those questions. Scores from submitted attempts are preserved. This action is irreversible.",
+    "deleteBankSuccess": "Question bank deleted.",
+    "deleteBankError": "Failed to delete question bank.",
     "export": "Export bank",
     "import": "Import bank",
     "exportSuccess": "Question bank exported successfully.",
@@ -88,14 +93,18 @@
     "previewTitle": "Loaded questions ({{count}})",
     "importCreate": "Create bank and import questions",
     "importSectionTitle": "Question bank import",
-    "importSectionHint": "Upload a JSON file, review questions, then create a new bank with bulk import."
+    "importSectionHint": "Upload a JSON file, review questions, then create a new bank with bulk import.",
+    "rename": "Rename",
+    "renameSave": "Save name",
+    "renameSuccess": "Bank name updated.",
+    "renameError": "Error renaming bank."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
     "bestScore": "Best score:",
     "attempts_one": "{{count}} attempt",
     "attempts_other": "{{count}} attempts",
-    "attemptNumber": "#{{number}}",
+    "attemptNumber": "Attempt {{n}}",
     "noAnswers": "Answers unavailable (quiz not closed yet or results not public).",
     "pointsEarned": "+{{points}} pts.",
     "pointsMissed": "0/{{points}} pts.",
@@ -159,7 +168,19 @@
     "colReview": "Answer review",
     "byTags": "By tags",
     "tagDistribTitle": "Balanced selection by tags",
-    "tagDistribApply": "Draw questions"
+    "tagDistribApply": "Draw questions",
+    "resultsSubtitle": "Quiz results",
+    "tabSubmissions": "Submissions",
+    "tabQuestionStats": "Question stats",
+    "statsStudents": "Students",
+    "statsAvg": "Average",
+    "statsMaxPoints": "Max. points",
+    "distributionTitle": "Score distribution",
+    "submissionsTitle": "Student submissions",
+    "goToBanks": "Question banks",
+    "noSubmissions": "No submissions.",
+    "attemptsCount": "{{count}} attempts",
+    "answersUnavailable": "Answer details unavailable — questions have been deleted."
   },
   "practical": {
     "allActivities": "All activities",

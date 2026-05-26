@@ -39,13 +39,13 @@ export function QuizResults({ quizId, quizTitle }: QuizResultsProps) {
     <div className="space-y-6">
       <div>
         <h3 className="mb-1 text-sm font-semibold text-txt-1">{quizTitle}</h3>
-        <p className="text-xs text-txt-4">Rezultati kviza</p>
+        <p className="text-xs text-txt-4">{t("quiz.resultsSubtitle")}</p>
       </div>
 
       <div className="w-fit rounded-xl bg-gray-100 p-1">
         {([
-          { id: "submissions" as const, label: "Predaje", icon: <FileText size={13} /> },
-          { id: "question-stats" as const, label: "Statistike pitanja", icon: <BarChart size={13} /> },
+          { id: "submissions" as const, label: t("quiz.tabSubmissions"), icon: <FileText size={13} /> },
+          { id: "question-stats" as const, label: t("quiz.tabQuestionStats"), icon: <BarChart size={13} /> },
         ]).map((tab) => (
           <button
             key={tab.id}
@@ -66,9 +66,9 @@ export function QuizResults({ quizId, quizTitle }: QuizResultsProps) {
         <>
           <div className="grid grid-cols-3 gap-3">
             {[
-              { label: "Studenata", value: groups.length },
-              { label: "Prosek", value: data.avgScore !== null ? data.avgScore.toFixed(1) : "-" },
-              { label: "Maks. bodova", value: data.maxPossible },
+              { label: t("quiz.statsStudents"), value: groups.length },
+              { label: t("quiz.statsAvg"), value: data.avgScore !== null ? data.avgScore.toFixed(1) : "-" },
+              { label: t("quiz.statsMaxPoints"), value: data.maxPossible },
             ].map((stat) => (
               <div key={stat.label} className="border border-border-hi bg-ink-300 px-4 py-3 text-center">
                 <p className="text-2xl font-bold text-primary-300">{stat.value}</p>
@@ -78,12 +78,12 @@ export function QuizResults({ quizId, quizTitle }: QuizResultsProps) {
           </div>
 
           {data.totalSubmissions > 0 && (
-            <DistributionChart distribution={data.distribution} title="Raspodela poena" />
+            <DistributionChart distribution={data.distribution} title={t("quiz.distributionTitle")} />
           )}
 
           <div>
             <p className="mb-2 text-xs font-semibold text-txt-3">
-              Predaje studenata ({data.totalSubmissions})
+              {t("quiz.submissionsTitle")} ({data.totalSubmissions})
             </p>
 
             <SubmissionsTable

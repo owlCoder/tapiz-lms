@@ -44,8 +44,8 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
         </div>
       )}
 
-      {data && !data.answers && (
-        <p className="py-4 text-center text-xs text-txt-4">Odgovori nisu sačuvani za ovaj pokušaj.</p>
+      {data && (!data.answers || data.answers.length === 0) && (
+        <p className="py-4 text-center text-xs text-txt-4">{t("quiz.answersUnavailable")}</p>
       )}
 
       {data?.answers && (

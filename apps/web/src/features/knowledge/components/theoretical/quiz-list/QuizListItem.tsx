@@ -41,58 +41,54 @@ export function QuizListItem({
   onDelete,
 }: QuizListItemProps) {
   return (
-    <div className="border border-border-hi bg-ink-300 px-4 py-3">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="mb-1 flex items-center gap-2">
-            <p className="text-sm font-semibold text-txt-1">{quiz.title}</p>
-            <span
-              className={`border px-1.5 py-0.5 font-mono text-[10px] ${QUIZ_STATUS_CLASSES[quiz.status]}`}
-            >
-              {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-4 text-xs text-txt-4">
-            <span>{t("quiz.questions", { count: quiz.questionCount })}</span>
-            <span>{t("quiz.maxAttempts", { count: quiz.maxAttempts })}</span>
-            {quiz.durationMinutes && <span>{t("quiz.duration", { minutes: quiz.durationMinutes })}</span>}
-            <span>Od: {formatQuizDate(quiz.opensAt)}</span>
-            <span>Do: {formatQuizDate(quiz.closesAt)}</span>
-          </div>
+    <div className="flex items-center gap-3 border border-border-hi bg-ink-300 px-4 py-3">
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          <p className="text-sm font-semibold text-txt-1">{quiz.title}</p>
+          <span className={`border px-1.5 py-0.5 font-mono text-[10px] ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
+            {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
+          </span>
         </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-txt-4">
+          <span>{t("quiz.questions", { count: quiz.questionCount })}</span>
+          <span>{t("quiz.maxAttempts", { count: quiz.maxAttempts })}</span>
+          {quiz.durationMinutes && <span>{t("quiz.duration", { minutes: quiz.durationMinutes })}</span>}
+          <span>{t("quiz.opensAt")}: {formatQuizDate(quiz.opensAt)}</span>
+          <span>{t("quiz.closesAt")}: {formatQuizDate(quiz.closesAt)}</span>
+        </div>
+      </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <Button
-            size="xs"
-            variant="info"
-            icon={<BarChart size={12} />}
-            onClick={() => onViewResults(quiz.id)}
-            title={t("quiz.results")}
-          />
-          <Button
-            size="xs"
-            variant="ghost"
-            icon={<Edit size={12} />}
-            loading={loadingEdit}
-            onClick={() => onEdit(quiz)}
-            title={t("quiz.edit")}
-          />
-          <Button
-            size="xs"
-            variant="ghost"
-            icon={<Copy size={12} />}
-            loading={loadingDuplicate}
-            onClick={() => onDuplicate(quiz)}
-            title={t("quiz.duplicate")}
-          />
-          <Button
-            size="xs"
-            variant="outline-danger"
-            icon={<Trash size={12} />}
-            onClick={() => onDelete(quiz)}
-            title={t("quiz.delete")}
-          />
-        </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<BarChart size={12} />}
+          onClick={() => onViewResults(quiz.id)}
+        >
+          <span className="hidden sm:inline">{t("quiz.results")}</span>
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<Edit size={12} />}
+          loading={loadingEdit}
+          onClick={() => onEdit(quiz)}
+        >
+          <span className="hidden lg:inline">{t("quiz.edit")}</span>
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<Copy size={12} />}
+          loading={loadingDuplicate}
+          onClick={() => onDuplicate(quiz)}
+        />
+        <Button
+          size="sm"
+          variant="danger"
+          icon={<Trash size={12} />}
+          onClick={() => onDelete(quiz)}
+        />
       </div>
     </div>
   );

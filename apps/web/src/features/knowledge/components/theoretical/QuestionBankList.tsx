@@ -6,6 +6,7 @@ import { bankService } from "../../services/knowledgeService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
 import * as Icon from "../../../../shared/components/icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
 import { QuestionBankImportSection } from "./question-bank-list";
@@ -23,6 +24,9 @@ export function QuestionBankList({ subjectId }: Props) {
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
   const [exportingBankId, setExportingBankId] = useState<number | null>(null);
+  const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
+  const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
+  const [renameValue, setRenameValue] = useState("");
   const { data: banks = [], isLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
     queryFn: () => bankService.list(subjectId).then(r => r.data),
@@ -34,6 +38,30 @@ export function QuestionBankList({ subjectId }: Props) {
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       setShowCreate(false);
       setNewName("");
+    },
+  });
+
+  const renameMutation = useMutation({
+    mutationFn: ({ bankId, name }: { bankId: number; name: string }) => bankService.update(bankId, name),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
+      showToast(t("banks.renameSuccess"), true);
+      setRenamingBankId(null);
+      setRenameValue("");
+    },
+    onError: () => showToast(t("banks.renameError"), false),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (bankId: number) => bankService.delete(bankId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
+      showToast(t("banks.deleteBankSuccess"), true);
+      setDeletingBankId(null);
+    },
+    onError: () => {
+      showToast(t("banks.deleteBankError"), false);
+      setDeletingBankId(null);
     },
   });
 
@@ -200,53 +228,109 @@ export function QuestionBankList({ subjectId }: Props) {
         </div>
       ) : (
         <div className="space-y-2">
-          {banks.map(bank => (
-            <div
-              key={bank.id}
-              className="flex items-center gap-3 px-4 py-3"
-              style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
-            >
-              {/* Decorative icon */}
+          {banks.map(bank => {
+            const isRenaming = renamingBankId === bank.id;
+            return (
               <div
-                className="flex items-center justify-center w-9 h-9 shrink-0"
-                style={{ background: "rgba(94,231,255,0.06)", border: "1px solid rgba(94,231,255,0.12)" }}
+                key={bank.id}
+                className="flex items-center gap-3 px-4 py-3"
+                style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
               >
-                <Icon.Book size={15} style={{ color: "var(--color-primary-300)" }} />
-              </div>
-
-              <button
-                className="flex-1 text-left min-w-0"
-                onClick={() => { setOpenWithForm(false); setSelectedBankId(bank.id); }}
-              >
-                <p className="text-sm font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>{bank.name}</p>
-                <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-                  {t("banks.questions_other", { count: bank.questionCount })}
-                </p>
-              </button>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  icon={<Icon.Download size={12} />}
-                  loading={exportingBankId === bank.id}
-                  onClick={() => void handleExport(bank.id, bank.name)}
+                <div
+                  className="flex items-center justify-center w-9 h-9 shrink-0"
+                  style={{ background: "rgba(94,231,255,0.06)", border: "1px solid rgba(94,231,255,0.12)" }}
                 >
-                  {t("banks.export")}
-                </Button>
-                <Button
-                  size="sm"
-                  icon={<Icon.Plus size={12} />}
-                  onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
-                >
-                  {t("banks.newQuestion")}
-                </Button>
+                  <Icon.Book size={15} style={{ color: "var(--color-primary-300)" }} />
+                </div>
+
+                {isRenaming ? (
+                  <form
+                    className="flex flex-1 min-w-0 items-center gap-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (renameValue.trim()) renameMutation.mutate({ bankId: bank.id, name: renameValue.trim() });
+                    }}
+                  >
+                    <input
+                      autoFocus
+                      value={renameValue}
+                      onChange={(e) => setRenameValue(e.target.value)}
+                      className="h-8 flex-1 min-w-0 border border-border-hi bg-ink-200 px-2 text-sm text-txt-1 outline-none"
+                      onKeyDown={(e) => { if (e.key === "Escape") { setRenamingBankId(null); setRenameValue(""); } }}
+                    />
+                    <Button size="sm" type="submit" icon={<Icon.Check size={12} />} disabled={!renameValue.trim()} loading={renameMutation.isPending}>
+                      <span className="hidden sm:inline">{t("banks.renameSave")}</span>
+                    </Button>
+                    <Button size="sm" variant="secondary" type="button" icon={<Icon.X size={12} />} onClick={() => { setRenamingBankId(null); setRenameValue(""); }}>
+                      <span className="hidden sm:inline">{t("banks.cancel")}</span>
+                    </Button>
+                  </form>
+                ) : (
+                  <button
+                    className="flex-1 text-left min-w-0"
+                    onClick={() => { setOpenWithForm(false); setSelectedBankId(bank.id); }}
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-sm font-semibold truncate" style={{ color: "var(--color-txt-1)" }}>{bank.name}</span>
+                      <button
+                        className="shrink-0 p-0.5 opacity-60 hover:opacity-100 transition-opacity"
+                        title={t("banks.rename")}
+                        onClick={(e) => { e.stopPropagation(); setRenamingBankId(bank.id); setRenameValue(bank.name); }}
+                      >
+                        <Icon.Edit size={11} style={{ color: "var(--color-txt-3)" }} />
+                      </button>
+                    </span>
+                    <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                      {t("banks.questions_other", { count: bank.questionCount })}
+                    </p>
+                  </button>
+                )}
+
+                {!isRenaming && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={<Icon.Download size={12} />}
+                      loading={exportingBankId === bank.id}
+                      onClick={() => void handleExport(bank.id, bank.name)}
+                    >
+                      <span className="hidden lg:inline">{t("banks.export")}</span>
+                    </Button>
+                    <Button
+                      size="sm"
+                      icon={<Icon.Plus size={12} />}
+                      onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
+                    >
+                      <span className="hidden sm:inline">{t("banks.newQuestion")}</span>
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      icon={<Icon.Trash size={12} />}
+                      onClick={() => setDeletingBankId(bank.id)}
+                    >
+                      <span className="hidden sm:inline">{t("banks.deleteBank")}</span>
+                    </Button>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
+      {deletingBankId !== null && (
+        <ConfirmDialog
+          title={t("banks.deleteBankTitle")}
+          description={t("banks.deleteBankWarning")}
+          confirmLabel={t("banks.deleteBank")}
+          onConfirm={() => deleteMutation.mutate(deletingBankId)}
+          onCancel={() => setDeletingBankId(null)}
+          loading={deleteMutation.isPending}
+          danger
+        />
+      )}
     </div>
   );
 }
