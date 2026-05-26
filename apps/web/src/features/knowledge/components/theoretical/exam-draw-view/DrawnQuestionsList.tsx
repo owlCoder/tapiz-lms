@@ -8,10 +8,6 @@ interface DrawnQuestionsListProps {
 export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-txt-4">
-        {t("examDraw.drawnTitle", { count: drawn.length })}
-      </p>
-
       {drawn.length === 0 ? (
         <div className="border border-dashed border-border-hi py-8 text-center">
           <p className="text-sm text-txt-3">{t("examDraw.notEnough")}</p>

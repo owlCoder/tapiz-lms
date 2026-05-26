@@ -246,7 +246,7 @@ export function QuestionInlineForm({
         >
           {t("banks.saveQuestion")}
         </Button>
-        <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={isPending}>
+        <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={isPending}>
           {t("banks.cancel")}
         </Button>
       </div>

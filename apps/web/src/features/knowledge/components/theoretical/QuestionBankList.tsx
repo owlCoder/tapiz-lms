@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { bankService } from "../../services/knowledgeService";
+import { useToast } from "../../../../shared/hooks/useToast";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../../shared/components/icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
+import { QuestionBankImportSection } from "./question-bank-list";
 
 interface Props {
   subjectId: number;
@@ -15,10 +17,12 @@ interface Props {
 export function QuestionBankList({ subjectId }: Props) {
   const { t } = useTranslation("knowledge");
   const qc = useQueryClient();
+  const { showToast } = useToast();
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [openWithForm, setOpenWithForm] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
+  const [exportingBankId, setExportingBankId] = useState<number | null>(null);
   const { data: banks = [], isLoading } = useQuery({
     queryKey: qk.questionBanks(subjectId),
     queryFn: () => bankService.list(subjectId).then(r => r.data),
@@ -32,6 +36,67 @@ export function QuestionBankList({ subjectId }: Props) {
       setNewName("");
     },
   });
+
+  const toSafeFileName = (value: string) =>
+    value
+      .trim()
+      .toLowerCase()
+      .replace(/[^\w\u0400-\u04ff-]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+
+  const handleExport = async (bankId: number, bankName: string) => {
+    try {
+      setExportingBankId(bankId);
+      const [bankResponse, tagsResponse] = await Promise.all([
+        bankService.get(bankId),
+        bankService.listTags(bankId),
+      ]);
+
+      const exportPayload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        bank: {
+          id: bankResponse.data.id,
+          name: bankResponse.data.name,
+          subjectId: bankResponse.data.subject_id,
+        },
+        tags: tagsResponse.data.map((tag) => ({
+          name: tag.name,
+          color: tag.color,
+        })),
+        questions: bankResponse.data.questions.map((question) => ({
+          text: question.text,
+          type: question.type,
+          points: question.points,
+          explanation: question.explanation,
+          options: question.options.map((option) => ({
+            text: option.text,
+            is_correct: option.is_correct,
+          })),
+          tags: ((question as typeof question & { tags?: { name: string; color: string }[] }).tags ?? []).map((tag) => ({
+            name: tag.name,
+            color: tag.color,
+          })),
+        })),
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${toSafeFileName(bankName || "question-bank")}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      showToast(t("banks.exportSuccess"), true);
+    } catch {
+      showToast(t("banks.exportError"), false);
+    } finally {
+      setExportingBankId(null);
+    }
+  };
 
   if (isLoading) return (
     <div className="space-y-4 animate-pulse">
@@ -65,16 +130,21 @@ export function QuestionBankList({ subjectId }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold" style={{ color: "var(--color-txt-2)" }}>
-          {t("banks.title", { count: banks.length })}
-        </h3>
+      <div className="flex items-center justify-end">
         {!showCreate && (
-          <Button icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
+          <Button size="sm" icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
             {t("banks.new")}
           </Button>
         )}
       </div>
+
+      <QuestionBankImportSection
+        subjectId={subjectId}
+        onImported={(bankId) => {
+          setOpenWithForm(false);
+          setSelectedBankId(bankId);
+        }}
+      />
 
       {showCreate && (
         <div
@@ -116,7 +186,7 @@ export function QuestionBankList({ subjectId }: Props) {
             >
               {t("banks.create")}
             </Button>
-            <Button variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={() => { setShowCreate(false); setNewName(""); }}>
+            <Button variant="secondary" size="sm" icon={<Icon.X size={13} />} onClick={() => { setShowCreate(false); setNewName(""); }}>
               {t("banks.cancel")}
             </Button>
           </div>
@@ -156,8 +226,16 @@ export function QuestionBankList({ subjectId }: Props) {
 
               <div className="flex items-center gap-2 shrink-0">
                 <Button
-                  size="xs"
-                  variant="ghost"
+                  size="sm"
+                  variant="secondary"
+                  icon={<Icon.Download size={12} />}
+                  loading={exportingBankId === bank.id}
+                  onClick={() => void handleExport(bank.id, bank.name)}
+                >
+                  {t("banks.export")}
+                </Button>
+                <Button
+                  size="sm"
                   icon={<Icon.Plus size={12} />}
                   onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
                 >

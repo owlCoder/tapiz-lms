@@ -33,6 +33,14 @@ export const bankService = {
     options: { text: string; is_correct: boolean }[];
   }) => apiClient.post<QuestionDetailDto>(`/knowledge/banks/${bankId}/questions`, data),
 
+  addQuestionsBulk: (bankId: number, questions: Array<{
+    text: string;
+    type: "single" | "multiple" | "truefalse";
+    points: number;
+    explanation?: string;
+    options: { text: string; is_correct: boolean }[];
+  }>) => apiClient.post<QuestionDetailDto[]>(`/knowledge/banks/${bankId}/questions/bulk`, { questions }),
+
   updateQuestion: (bankId: number, questionId: number, data: Partial<{
     text: string;
     type: "single" | "multiple" | "truefalse";

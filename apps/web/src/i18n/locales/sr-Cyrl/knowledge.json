@@ -13,7 +13,7 @@
   },
   "examDraw": {
     "bankLabel": "Банка питања",
-    "countLabel": "Број питања",
+    "countLabel": "Питања",
     "maxCount": "макс {{count}}",
     "questionsCount": "{{count}} пит.",
     "draw": "Извуци питања",
@@ -80,9 +80,15 @@
     "export": "Извоз банке",
     "import": "Увоз банке",
     "exportSuccess": "Банка питања је успешно извезена.",
+    "exportError": "Грешка при извозу банке питања.",
     "importSuccess": "Успешно увезено {{count}} питања.",
     "importInvalid": "Неисправан формат фајла за увоз.",
-    "importError": "Грешка при увозу банке питања."
+    "importError": "Грешка при увозу банке питања.",
+    "nameRequired": "Назив банке је обавезан.",
+    "previewTitle": "Учитана питања ({{count}})",
+    "importCreate": "Креирај банку и увези питања",
+    "importSectionTitle": "Увоз банке питања",
+    "importSectionHint": "Одаберите JSON, по потреби измените питања, па креирајте нову банку и увезите све одједном."
   },
   "quiz": {
     "noAttempts": "Нисте решавали овај квиз.",

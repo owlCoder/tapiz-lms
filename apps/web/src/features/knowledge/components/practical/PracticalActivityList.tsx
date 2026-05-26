@@ -37,12 +37,9 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--color-txt-2)]">
-          {t("practical.title", { count: manager.activities.length })}
-        </h3>
+      <div className="flex items-center justify-end">
         {!manager.formMode && (
-          <Button icon={<Icon.Plus size={15} />} onClick={manager.openCreate}>
+          <Button size="sm" icon={<Icon.Plus size={15} />} onClick={manager.openCreate}>
             {t("practical.new")}
           </Button>
         )}

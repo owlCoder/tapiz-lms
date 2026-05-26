@@ -33,7 +33,6 @@ export default function KnowledgePage() {
   const resolvedId = selectedId ?? defaultId;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
   const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
-  const activeTabNumber = String(activeTabIndex + 1).padStart(2, "0");
 
   return (
     <Layout wide>
@@ -114,11 +113,16 @@ export default function KnowledgePage() {
                 </div>
 
                 <div className="space-y-3">
-                  <SectionHeader num={activeTabNumber} title={TABS[activeTabIndex]?.label ?? ""} />
-                  {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
-                  {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
-                  {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
-                  {activeTab === "examDraw"  && <ExamDrawView subjectId={resolvedId} />}
+                  {activeTab === "examDraw" ? (
+                    <ExamDrawView subjectId={resolvedId} />
+                  ) : (
+                    <>
+                      <SectionHeader num="01" title={TABS[activeTabIndex]?.label ?? ""} />
+                      {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
+                      {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
+                      {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
+                    </>
+                  )}
                 </div>
               </div>
             )}

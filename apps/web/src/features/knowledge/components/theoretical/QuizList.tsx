@@ -36,12 +36,9 @@ export function QuizList({ subjectId }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-txt-2">
-          {t("quiz.allQuizzes")} ({manager.quizzes.length})
-        </h3>
+      <div className="flex items-center justify-end">
         {!manager.formMode && (
-          <Button icon={<Plus size={15} />} onClick={manager.openCreate}>
+          <Button size="sm" icon={<Plus size={15} />} onClick={manager.openCreate}>
             {t("quiz.new")}
           </Button>
         )}

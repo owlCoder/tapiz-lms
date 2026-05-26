@@ -28,8 +28,8 @@ export function ExamDrawControls({
   onDraw,
 }: ExamDrawControlsProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 border border-border-hi bg-ink-300 p-4 lg:grid-cols-12 lg:items-end">
-      <div className="flex min-w-44 flex-col gap-1 lg:col-span-8">
+    <div className="grid grid-cols-1 gap-4 border border-border-hi bg-ink-300 p-4 lg:grid-cols-3 lg:items-end">
+      <div className="flex min-w-44 flex-col gap-1">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.bankLabel")}
         </label>
@@ -46,12 +46,9 @@ export function ExamDrawControls({
         </select>
       </div>
 
-      <div className="flex flex-col gap-1 lg:col-span-2">
+      <div className="flex flex-col gap-1">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
-          {t("examDraw.countLabel")}{" "}
-          <span className="normal-case font-normal text-txt-4">
-            ({t("examDraw.maxCount", { count: activeBankQuestionCount })})
-          </span>
+          {t("examDraw.countLabel")}
         </label>
         <input
           type="number"
@@ -59,7 +56,7 @@ export function ExamDrawControls({
           max={activeBankQuestionCount}
           value={count}
           onChange={(event) => onCountChange(Number(event.target.value))}
-          className="w-24 border border-border-hi bg-ink-200 px-3 py-2 text-sm text-txt-1"
+          className="w-full border border-border-hi bg-ink-200 px-3 py-2 text-sm text-txt-1 lg:w-28"
         />
       </div>
 
@@ -67,7 +64,7 @@ export function ExamDrawControls({
         size="sm"
         onClick={onDraw}
         disabled={loading || !activeBankId || activeBankQuestionCount === 0}
-        className="flex w-full items-center justify-center gap-2 lg:col-span-2"
+        className="flex w-full items-center justify-center gap-2 sm:w-1/2 lg:w-auto lg:justify-self-start"
       >
         <Refresh size={14} spinning={loading} />
         {hasDrawn ? t("examDraw.drawAgain") : t("examDraw.draw")}

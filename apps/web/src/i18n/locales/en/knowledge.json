@@ -13,7 +13,7 @@
   },
   "examDraw": {
     "bankLabel": "Question bank",
-    "countLabel": "Number of questions",
+    "countLabel": "Questions",
     "maxCount": "max {{count}}",
     "questionsCount": "{{count}} q.",
     "draw": "Draw questions",
@@ -80,9 +80,15 @@
     "export": "Export bank",
     "import": "Import bank",
     "exportSuccess": "Question bank exported successfully.",
+    "exportError": "Failed to export question bank.",
     "importSuccess": "Successfully imported {{count}} questions.",
     "importInvalid": "Invalid import file format.",
-    "importError": "Error importing question bank."
+    "importError": "Error importing question bank.",
+    "nameRequired": "Bank name is required.",
+    "previewTitle": "Loaded questions ({{count}})",
+    "importCreate": "Create bank and import questions",
+    "importSectionTitle": "Question bank import",
+    "importSectionHint": "Upload a JSON file, review questions, then create a new bank with bulk import."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",

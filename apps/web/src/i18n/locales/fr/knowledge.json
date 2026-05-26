@@ -13,7 +13,7 @@
   },
   "examDraw": {
     "bankLabel": "Banque de questions",
-    "countLabel": "Nombre de questions",
+    "countLabel": "Questions",
     "maxCount": "max {{count}}",
     "questionsCount": "{{count}} q.",
     "draw": "Tirer les questions",
@@ -80,9 +80,15 @@
     "export": "Exporter la banque",
     "import": "Importer la banque",
     "exportSuccess": "Banque de questions exportée avec succès.",
+    "exportError": "Erreur lors de l’export de la banque de questions.",
     "importSuccess": "{{count}} questions importées avec succès.",
     "importInvalid": "Format de fichier d’import invalide.",
-    "importError": "Erreur lors de l’import de la banque de questions."
+    "importError": "Erreur lors de l’import de la banque de questions.",
+    "nameRequired": "Le nom de la banque est obligatoire.",
+    "previewTitle": "Questions chargées ({{count}})",
+    "importCreate": "Créer la banque et importer les questions",
+    "importSectionTitle": "Import de banque de questions",
+    "importSectionHint": "Chargez un fichier JSON, modifiez les questions si besoin, puis créez une nouvelle banque et importez tout en une fois."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",

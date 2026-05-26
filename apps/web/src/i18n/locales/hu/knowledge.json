@@ -13,7 +13,7 @@
   },
   "examDraw": {
     "bankLabel": "Kérdésbank",
-    "countLabel": "Kérdések száma",
+    "countLabel": "Kérdések",
     "maxCount": "max {{count}}",
     "questionsCount": "{{count}} k.",
     "draw": "Kérdések húzása",
@@ -80,9 +80,15 @@
     "export": "Bank exportálása",
     "import": "Bank importálása",
     "exportSuccess": "A kérdésbank exportálása sikeres.",
+    "exportError": "Hiba történt a kérdésbank exportálásakor.",
     "importSuccess": "{{count}} kérdés sikeresen importálva.",
     "importInvalid": "Érvénytelen import fájlformátum.",
-    "importError": "Hiba a kérdésbank importálásakor."
+    "importError": "Hiba a kérdésbank importálásakor.",
+    "nameRequired": "A bank neve kötelező.",
+    "previewTitle": "Betöltött kérdések ({{count}})",
+    "importCreate": "Bank létrehozása és kérdések importálása",
+    "importSectionTitle": "Kérdésbank import",
+    "importSectionHint": "Tölts fel egy JSON fájlt, szükség esetén szerkeszd a kérdéseket, majd hozd létre az új bankot és importáld őket egyszerre."
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",
