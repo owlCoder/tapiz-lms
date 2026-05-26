@@ -9,4 +9,5 @@ export interface LoginResult {
   twoFactorMethod?: "email" | "totp";
   requiresTotpSetup?: boolean;
   tempToken?: string;
+  facultyLogoUrl?: string | null;
 }

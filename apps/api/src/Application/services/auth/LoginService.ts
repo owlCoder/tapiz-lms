@@ -101,7 +101,7 @@ export class LoginService implements ILoginService {
     return null;
   }
 
-  private async buildAssistantToken(assistant: Assistant): Promise<string> {
+  private async buildAssistantToken(assistant: Assistant): Promise<{ token: string; facultyLogoUrl: string | null }> {
     const [effectivePlan, univRes, facRes] = await Promise.all([
       this.planService.resolveEffectivePlan(assistant),
       assistant.universityId ? this.universityRepo.findById(assistant.universityId) : Promise.resolve(null),
@@ -111,7 +111,7 @@ export class LoginService implements ILoginService {
     const faculty = facRes?.ok ? (facRes.value ?? null) : null;
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
-    return this.tokenService.generateToken(
+    const token = this.tokenService.generateToken(
       assistant.id,
       assistant.email,
       "assistant",
@@ -130,9 +130,10 @@ export class LoginService implements ILoginService {
         planExpiresAt,
       },
     );
+    return { token, facultyLogoUrl: faculty?.logoUrl ?? null };
   }
 
-  private async buildStudentToken(student: Student): Promise<string> {
+  private async buildStudentToken(student: Student): Promise<{ token: string; facultyLogoUrl: string | null }> {
     const [univRes, facRes] = await Promise.all([
       student.universityId ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
       student.facultyId ? this.facultyRepo.findById(student.facultyId) : Promise.resolve(null),
@@ -141,7 +142,7 @@ export class LoginService implements ILoginService {
     const faculty = facRes?.ok ? (facRes.value ?? null) : null;
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
-    return this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
+    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
       universityId: student.universityId ?? null,
       universityShortName: university?.shortName ?? null,
       universityName: university?.name ?? null,
@@ -152,6 +153,7 @@ export class LoginService implements ILoginService {
       chairId: null,
       planExpiresAt,
     });
+    return { token, facultyLogoUrl: faculty?.logoUrl ?? null };
   }
 
   private buildSuperAdminToken(admin: SuperAdmin): string {

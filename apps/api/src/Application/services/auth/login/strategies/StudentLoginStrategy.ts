@@ -7,6 +7,8 @@ import type { Student } from "../../../../../Domain/models/Student";
 import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
 import type { TwoFaIdentity } from "../../../../../Domain/types";
 
+type BuildStudentTokenFn = (student: Student) => Promise<{ token: string; facultyLogoUrl: string | null }>;
+
 export class StudentLoginStrategy implements LoginRoleStrategy {
   readonly role = "student" as const;
 
@@ -14,7 +16,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly twoFactorService: ITwoFactorService,
     private readonly comparePasswordOrDummy: ComparePasswordFn,
-    private readonly buildStudentToken: (student: Student) => Promise<string>,
+    private readonly buildStudentToken: BuildStudentTokenFn,
   ) {}
 
   async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
@@ -36,8 +38,8 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
     }
 
-    const token = await this.buildStudentToken(student);
-    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
+    const { token, facultyLogoUrl } = await this.buildStudentToken(student);
+    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt, facultyLogoUrl });
   }
 
   async verifyIdentity(identity: TwoFaIdentity): Promise<Result<LoginResult> | null> {
@@ -48,8 +50,8 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     const student = result.value;
     if (!student || !student.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const token = await this.buildStudentToken(student);
-    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt });
+    const { token, facultyLogoUrl } = await this.buildStudentToken(student);
+    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt, facultyLogoUrl });
   }
 
   async refreshToken(userId: number): Promise<Result<LoginResult>> {
@@ -58,7 +60,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     const student = result.value;
     if (!student || !student.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const token = await this.buildStudentToken(student);
-    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName });
+    const { token, facultyLogoUrl } = await this.buildStudentToken(student);
+    return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, facultyLogoUrl });
   }
 }

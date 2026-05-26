@@ -7,6 +7,8 @@ import type { Assistant } from "../../../../../Domain/models/Assistant";
 import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
 import type { TwoFaIdentity } from "../../../../../Domain/types";
 
+type BuildAssistantTokenFn = (assistant: Assistant) => Promise<{ token: string; facultyLogoUrl: string | null }>;
+
 export class AssistantLoginStrategy implements LoginRoleStrategy {
   readonly role = "assistant" as const;
 
@@ -14,7 +16,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     private readonly assistantRepo: IAssistantRepository,
     private readonly twoFactorService: ITwoFactorService,
     private readonly comparePasswordOrDummy: ComparePasswordFn,
-    private readonly buildAssistantToken: (assistant: Assistant) => Promise<string>,
+    private readonly buildAssistantToken: BuildAssistantTokenFn,
   ) {}
 
   async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
@@ -37,8 +39,8 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     }
 
     await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-    const token = await this.buildAssistantToken(assistant);
-    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
+    const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
+    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });
   }
 
   async verifyIdentity(identity: TwoFaIdentity): Promise<Result<LoginResult> | null> {
@@ -50,8 +52,8 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     if (!assistant || !assistant.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     await this.assistantRepo.updateLastLogin(assistant.id, new Date());
-    const token = await this.buildAssistantToken(assistant);
-    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
+    const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
+    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });
   }
 
   async refreshToken(userId: number): Promise<Result<LoginResult>> {
@@ -60,7 +62,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const assistant = result.value;
     if (!assistant || !assistant.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    const token = await this.buildAssistantToken(assistant);
-    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName });
+    const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
+    return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });
   }
 }
