@@ -39,12 +39,12 @@ function DefaultErrorFallback() {
     >
       {/* Grid bg */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)] [background-size:32px_32px]"
+        className="pointer-events-none absolute inset-0 opacity-50 bg-[linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)] bg-size-[32px_32px]"
       />
 
       {/* Spotlight */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/5 h-60 w-[480px] -translate-x-1/2 [background:radial-gradient(ellipse_at_center,rgba(255,100,100,0.06)_0%,transparent_70%)]"
+        className="pointer-events-none absolute left-1/2 top-1/5 h-60 w-120 -translate-x-1/2 [background:radial-gradient(ellipse_at_center,rgba(255,100,100,0.06)_0%,transparent_70%)]"
       />
 
       <div
