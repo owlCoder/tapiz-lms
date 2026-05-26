@@ -94,6 +94,7 @@
     "importCreate": "Kreiraj banku i uvezi pitanja",
     "importSectionTitle": "Uvoz banke pitanja",
     "importSectionHint": "Odaberite JSON, po potrebi izmenite pitanja, pa kreirajte novu banku i uvezite sve odjednom.",
+    "viewQuestions": "Pregled pitanja",
     "rename": "Preimenuj",
     "renameSave": "Sačuvaj naziv",
     "renameSuccess": "Naziv banke je ažuriran.",

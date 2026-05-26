@@ -17,6 +17,9 @@ export const bankService = {
   get: (bankId: number) =>
     apiClient.get<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`),
 
+  getQuestions: (bankId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuestionDetailDto>>(`/knowledge/banks/${bankId}/questions?page=${page}&limit=${limit}`),
+
   create: (subjectId: number, name: string) =>
     apiClient.post<QuestionBankDetailDto>(`/knowledge/banks/subject/${subjectId}`, { name }),
 

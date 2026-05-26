@@ -33,6 +33,7 @@ export const qk = {
   // Knowledge — theoretical
   questionBanks:     (subjectId: number) => ["knowledge", "banks", subjectId]           as const,
   questionBank:      (bankId: number)    => ["knowledge", "banks", "detail", bankId]    as const,
+  bankQuestions:     (bankId: number)    => ["knowledge", "banks", bankId, "questions"]  as const,
   bankTags:          (bankId: number)    => ["knowledge", "banks", bankId, "tags"]       as const,
   quizzes:           (subjectId: number) => ["knowledge", "quizzes", subjectId]         as const,
   quiz:              (quizId: number)    => ["knowledge", "quizzes", "detail", quizId]  as const,

@@ -301,6 +301,14 @@ export function QuestionBankList({ subjectId }: Props) {
                     <Button
                       size="sm"
                       variant="secondary"
+                      icon={<Icon.Eye size={12} />}
+                      onClick={() => { setOpenWithForm(false); setSelectedBankId(bank.id); }}
+                    >
+                      <span className="hidden sm:inline">{t("banks.viewQuestions")}</span>
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
                       icon={<Icon.Download size={12} />}
                       loading={exportingBankId === bank.id}
                       onClick={() => void handleExport(bank.id, bank.name)}

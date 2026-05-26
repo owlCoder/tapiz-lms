@@ -94,6 +94,7 @@
     "importCreate": "Create bank and import questions",
     "importSectionTitle": "Question bank import",
     "importSectionHint": "Upload a JSON file, review questions, then create a new bank with bulk import.",
+    "viewQuestions": "View questions",
     "rename": "Rename",
     "renameSave": "Save name",
     "renameSuccess": "Bank name updated.",

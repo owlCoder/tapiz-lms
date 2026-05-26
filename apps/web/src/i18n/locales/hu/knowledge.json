@@ -94,6 +94,7 @@
     "importCreate": "Bank létrehozása és kérdések importálása",
     "importSectionTitle": "Kérdésbank import",
     "importSectionHint": "Tölts fel egy JSON fájlt, szükség esetén szerkeszd a kérdéseket, majd hozd létre az új bankot és importáld őket egyszerre.",
+    "viewQuestions": "Kérdések megtekintése",
     "rename": "Átnevezés",
     "renameSave": "Név mentése",
     "renameSuccess": "A bank neve frissítve.",

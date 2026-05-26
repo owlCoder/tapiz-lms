@@ -94,6 +94,7 @@
     "importCreate": "Créer la banque et importer les questions",
     "importSectionTitle": "Import de banque de questions",
     "importSectionHint": "Chargez un fichier JSON, modifiez les questions si besoin, puis créez une nouvelle banque et importez tout en une fois.",
+    "viewQuestions": "Voir les questions",
     "rename": "Renommer",
     "renameSave": "Sauvegarder",
     "renameSuccess": "Nom de la banque mis à jour.",

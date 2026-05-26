@@ -11,6 +11,8 @@ import {
   type QuestionWithTags,
 } from "./types";
 
+const PAGE_SIZE = 5;
+
 interface Params {
   bankId: number;
   subjectId: number;
@@ -24,10 +26,18 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
   const [form, setForm] = useState<QuestionFormState>(createEmptyQuestionForm());
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
   const [confirmDeleteQuestion, setConfirmDeleteQuestion] = useState<QuestionDetailDto | null>(null);
+  const [pageState, setPageState] = useState<{ bankId: number; page: number }>({ bankId, page: 1 });
+  const page = pageState.bankId === bankId ? pageState.page : 1;
+  const setPage = (p: number) => setPageState({ bankId, page: p });
 
-  const { data: bank, isLoading } = useQuery({
+  const { data: bank, isLoading: bankLoading } = useQuery({
     queryKey: qk.questionBank(bankId),
     queryFn: () => bankService.get(bankId).then((response) => response.data),
+  });
+
+  const { data: questionPage, isLoading: questionsLoading } = useQuery({
+    queryKey: [...qk.bankQuestions(bankId), page],
+    queryFn: () => bankService.getQuestions(bankId, page, PAGE_SIZE).then((r) => r.data),
   });
 
   const { data: bankTags = [] } = useQuery({
@@ -51,6 +61,7 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
       if (selectedTagIds.length > 0) {
         await bankService.setQuestionTags(response.data.id, selectedTagIds);
       }
+      qc.invalidateQueries({ queryKey: qk.bankQuestions(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       setShowForm(false);
@@ -75,6 +86,7 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
       if (editingQuestion) {
         await bankService.setQuestionTags(editingQuestion.id, selectedTagIds);
       }
+      qc.invalidateQueries({ queryKey: qk.bankQuestions(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       setEditingQuestion(null);
     },
@@ -83,6 +95,7 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
   const deleteMutation = useMutation({
     mutationFn: (questionId: number) => bankService.deleteQuestion(bankId, questionId),
     onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.bankQuestions(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
       setConfirmDeleteQuestion(null);
@@ -134,14 +147,20 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
     addMutation.mutate();
   };
 
-  const questions = (bank?.questions ?? []) as QuestionWithTags[];
+  const questions = (questionPage?.data ?? []) as QuestionWithTags[];
   const isFormOpen = showForm || editingQuestion !== null;
+  const isLoading = bankLoading || questionsLoading;
 
   return {
     bank,
     isLoading,
     bankTags,
     questions,
+    totalQuestions: questionPage?.total ?? bank?.questionCount ?? 0,
+    page,
+    totalPages: questionPage?.totalPages ?? 1,
+    PAGE_SIZE,
+    setPage,
     isFormOpen,
     showForm,
     editingQuestion,
