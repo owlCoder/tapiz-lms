@@ -22,7 +22,7 @@ import {
   drawRandomQuerySchema,
   fileIdParamSchema,
   gradeSubmissionBodySchema,
-  pagedSubjectQuerySchema,
+  pageQuerySchema,
   questionIdParamSchema,
   quizIdParamSchema,
   quizSubmitBodySchema,
@@ -49,7 +49,8 @@ export function createKnowledgeRouter(
 
   // GET /knowledge/banks/subject/:subjectId
   r.get("/banks/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId, page, limit } = parseQuery(c, pagedSubjectQuerySchema);
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const { page, limit } = parseQuery(c, pageQuerySchema);
     const result = await bankService.getBanksPaged(subjectId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -59,6 +60,15 @@ export function createKnowledgeRouter(
   r.get("/banks/:bankId", authenticate, authorize("assistant"), async (c) => {
     const { bankId } = parseParams(c, bankIdParamSchema);
     const result = await bankService.getBankDetail(bankId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // GET /knowledge/banks/:bankId/questions?page=1&limit=10
+  r.get("/banks/:bankId/questions", authenticate, authorize("assistant"), async (c) => {
+    const { bankId } = parseParams(c, bankIdParamSchema);
+    const { page, limit } = parseQuery(c, pageQuerySchema);
+    const result = await bankService.getQuestionsPaged(bankId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -161,7 +171,8 @@ export function createKnowledgeRouter(
       return c.json(result.value.filter(q => q.status === "open" || q.status === "closed"));
     }
 
-    const { subjectId, page, limit } = parseQuery(c, pagedSubjectQuerySchema);
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const { page, limit } = parseQuery(c, pageQuerySchema);
     const result = await quizService.getQuizzesPaged(subjectId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

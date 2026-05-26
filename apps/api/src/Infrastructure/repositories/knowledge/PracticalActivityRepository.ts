@@ -19,6 +19,7 @@ import type {
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 
 function rowToActivity(row: typeof practicalActivities.$inferSelect): PracticalActivity {
   const a = Object.assign(new PracticalActivity(), row);
@@ -80,7 +81,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
           submissionCount: submMap.get(r.id) ?? 0,
         }))
       );
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findBySubject]", err);
       return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -129,7 +131,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
           uploadedAt: att.uploadedAt,
         })),
       });
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findById]", err);
       return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -153,7 +156,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         })
         .returning();
       return Ok(rowToActivity(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.create]", err);
       return Err("Greška pri kreiranju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -179,7 +183,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
       if (!row) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
       return Ok(rowToActivity(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.update]", err);
       return Err("Greška pri ažuriranju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -190,7 +195,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .delete(practicalActivities)
         .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId)));
       return Ok((result.rowCount ?? 0) > 0);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.delete]", err);
       return Err("Greška pri brisanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -203,7 +209,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId)))
         .limit(1);
       return Ok(rows.length > 0);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -215,7 +222,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .values({ activity_id: activityId, fileId, fileName, mimeType, size })
         .returning();
       return Ok(rowToAttachment(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.addAttachment]", err);
       return Err("Greška pri dodavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -229,7 +237,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .limit(1);
       if (!rows[0]) return Ok(null);
       return Ok(rowToAttachment(rows[0]));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findAttachment]", err);
       return Err("Greška pri učitavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -238,7 +247,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     try {
       await this.db.delete(activityAttachments).where(eq(activityAttachments.id, attachmentId));
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.deleteAttachment]", err);
       return Err("Greška pri brisanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -250,7 +260,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .from(activityAttachments)
         .where(eq(activityAttachments.activity_id, activityId));
       return Ok(rows.map(rowToAttachment));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findAttachmentsByActivity]", err);
       return Err("Greška pri učitavanju fajlova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -270,7 +281,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .values({ activity_id: activityId, student_id: studentId })
         .returning();
       return Ok(rowToSubmission(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findOrCreateSubmission]", err);
       return Err("Greška pri kreiranju predaje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -283,7 +295,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .where(and(eq(activitySubmissions.activity_id, activityId), eq(activitySubmissions.student_id, studentId)))
         .limit(1);
       return Ok(rows[0] ? rowToSubmission(rows[0]) : null);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findSubmission]", err);
       return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -296,7 +309,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .where(eq(activitySubmissions.id, submissionId))
         .limit(1);
       return Ok(rows[0] ? rowToSubmission(rows[0]) : null);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findSubmissionById]", err);
       return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -308,7 +322,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .values({ submission_id: submissionId, fileId, fileName, mimeType, size })
         .returning();
       return Ok(rowToFile(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.addSubmissionFile]", err);
       return Err("Greška pri dodavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -319,7 +334,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .delete(submissionFiles)
         .where(and(eq(submissionFiles.id, fileId), eq(submissionFiles.submission_id, submissionId)));
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.deleteSubmissionFile]", err);
       return Err("Greška pri brisanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -332,7 +348,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .where(eq(submissionFiles.id, fileId))
         .limit(1);
       return Ok(rows[0] ? rowToFile(rows[0]) : null);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findSubmissionFile]", err);
       return Err("Greška pri učitavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -345,7 +362,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .where(eq(submissionFiles.submission_id, submissionId))
         .orderBy(asc(submissionFiles.uploadedAt));
       return Ok(rows.map(rowToFile));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findSubmissionFiles]", err);
       return Err("Greška pri učitavanju fajlova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -361,7 +379,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
         .set(values)
         .where(eq(activitySubmissions.id, submissionId));
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.gradeSubmission]", err);
       return Err("Greška pri ocenjivanju predaje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -418,7 +437,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
           uploadedAt: f.uploadedAt,
         })),
       })));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findAllSubmissions]", err);
       return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -453,7 +473,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
           uploadedAt: f.uploadedAt,
         })),
       });
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[PracticalActivityRepository.findMySubmission]", err);
       return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

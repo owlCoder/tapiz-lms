@@ -20,6 +20,7 @@ import type {
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
+import { getAppLogger } from "../../logging/appLogger";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
@@ -68,7 +69,8 @@ export class QuizRepository implements IQuizRepository {
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findBySubject]", err);
       return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -113,7 +115,8 @@ export class QuizRepository implements IQuizRepository {
         limit: query.limit,
         totalPages: Math.ceil(totalNum / query.limit),
       });
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findBySubjectPaged]", err);
       return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -156,7 +159,8 @@ export class QuizRepository implements IQuizRepository {
         createdAt:        q.createdAt,
         updatedAt:        q.updatedAt,
       });
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findById]", err);
       return Err("Greška pri učitavanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -192,7 +196,8 @@ export class QuizRepository implements IQuizRepository {
       }
 
       return Ok(rowToQuiz(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.create]", err);
       return Err("Greška pri kreiranju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -229,7 +234,8 @@ export class QuizRepository implements IQuizRepository {
       }
 
       return Ok(rowToQuiz(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.update]", err);
       return Err("Greška pri ažuriranju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -240,7 +246,8 @@ export class QuizRepository implements IQuizRepository {
         .delete(quizzes)
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
       return Ok((result.rowCount ?? 0) > 0);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.delete]", err);
       return Err("Greška pri brisanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -253,7 +260,8 @@ export class QuizRepository implements IQuizRepository {
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)))
         .limit(1);
       return Ok(rows.length > 0);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -269,7 +277,8 @@ export class QuizRepository implements IQuizRepository {
           isNotNull(quizAttempts.submittedAt),
         ));
       return Ok(total);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.countAttempts]", err);
       return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -300,7 +309,8 @@ export class QuizRepository implements IQuizRepository {
           .where(eq(quizAttempts.id, attempt.id));
       }
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.autoSubmitExpiredAttempts]", err);
       return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -320,7 +330,8 @@ export class QuizRepository implements IQuizRepository {
         })
         .returning();
       return Ok(rowToAttempt(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.createAttempt]", err);
       return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -334,7 +345,8 @@ export class QuizRepository implements IQuizRepository {
         .limit(1);
       if (!rows[0]) return Ok(null);
       return Ok(rowToAttempt(rows[0]));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findAttempt]", err);
       return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -381,7 +393,8 @@ export class QuizRepository implements IQuizRepository {
           options: orderedOpts.map(o => ({ id: o.id, text: o.text, position: o.position })),
         };
       }));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findAttemptQuestions]", err);
       return Err("Greška pri učitavanju pitanja za pokušaj", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -407,7 +420,8 @@ export class QuizRepository implements IQuizRepository {
       }
 
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.submitAttempt]", err);
       return Err("Greška pri predaji kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -465,7 +479,8 @@ export class QuizRepository implements IQuizRepository {
           explanation:     q.explanation,
         };
       }));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findAttemptAnswers]", err);
       return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -515,7 +530,8 @@ export class QuizRepository implements IQuizRepository {
         else map.set(a.attempt_id, [dto]);
       }
       return Ok(map);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findAttemptAnswersBatch]", err);
       return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -553,7 +569,8 @@ export class QuizRepository implements IQuizRepository {
         submittedAt:    r.submittedAt,
         startedAt:      r.startedAt,
       })));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findSubmissions]", err);
       return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -566,7 +583,8 @@ export class QuizRepository implements IQuizRepository {
         .where(and(eq(quizAttempts.quiz_id, quizId), eq(quizAttempts.student_id, studentId)))
         .orderBy(asc(quizAttempts.startedAt));
       return Ok(rows.map(rowToAttempt));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.findStudentAttempts]", err);
       return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -579,7 +597,8 @@ export class QuizRepository implements IQuizRepository {
         .where(eq(quizQuestions.quiz_id, quizId))
         .orderBy(asc(quizQuestions.position));
       return Ok(rows.map(r => r.question_id));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuizRepository.getQuizQuestionIds]", err);
       return Err("Greška pri učitavanju pitanja kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

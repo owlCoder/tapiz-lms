@@ -26,6 +26,10 @@ export class QuestionBankService implements IQuestionBankService {
     return this.bankReadRepo.findBySubjectPaged(subjectId, query);
   }
 
+  getQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>> {
+    return this.questionRepo.findQuestionsPaged(bankId, query);
+  }
+
   async getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>> {
     const result = await this.bankReadRepo.findById(bankId);
     if (!result.ok) return result;

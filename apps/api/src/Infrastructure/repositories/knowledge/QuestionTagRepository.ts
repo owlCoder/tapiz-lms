@@ -5,6 +5,7 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { QuestionTag } from "../../../Domain/models/QuestionTag";
+import { getAppLogger } from "../../logging/appLogger";
 function toTag(row: typeof questionTags.$inferSelect): QuestionTag {
   return Object.assign(Object.create(null), { id: row.id, bank_id: row.bank_id, name: row.name, color: row.color });
 }
@@ -16,7 +17,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     try {
       const rows = await this.db.select().from(questionTags).where(eq(questionTags.bank_id, bankId));
       return Ok(rows.map(toTag));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.listByBank]", err);
       return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -25,7 +27,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     try {
       const [row] = await this.db.insert(questionTags).values({ bank_id: bankId, name, color }).returning();
       return Ok(toTag(row));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.create]", err);
       return Err("Tag sa tim imenom već postoji", StatusByCode[ErrorCode.VALIDATION]);
     }
   }
@@ -34,7 +37,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     try {
       await this.db.delete(questionTags).where(eq(questionTags.id, tagId));
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.delete]", err);
       return Err("Greška pri brisanju taga", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -46,7 +50,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         await this.db.insert(questionTagAssignments).values(tagIds.map(tag_id => ({ question_id: questionId, tag_id })));
       }
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.setTagsForQuestion]", err);
       return Err("Greška pri postavljanju tagova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -59,7 +64,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
         .where(eq(questionTagAssignments.question_id, questionId));
       return Ok(rows.map(r => Object.assign(Object.create(null), r) as QuestionTag));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.getTagsForQuestion]", err);
       return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -91,7 +97,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         grouped.set(row.question_id, list);
       }
       return Ok(grouped);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.getTagsForQuestions]", err);
       return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -106,7 +113,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         .orderBy(sql`RANDOM()`)
         .limit(count);
       return Ok(rows.map(r => r.id));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[QuestionTagRepository.drawRandomByTag]", err);
       return Err("Greška pri izvlačenju pitanja po tagu", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
