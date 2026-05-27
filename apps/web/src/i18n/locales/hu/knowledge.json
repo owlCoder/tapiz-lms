@@ -103,6 +103,7 @@
     "pdfExportDialogTitle": "Kérdések exportálása PDF-be",
     "pdfExportTitleLabel": "PDF cím",
     "pdfExportSelectAll": "Összes kijelölése",
+    "pdfExportIncludeAnswers": "Válaszok megjelenítése",
     "pdfExportConfirm": "PDF exportálása",
     "pdfExportSuccess": "PDF sikeresen exportálva.",
     "pdfExportError": "Hiba a PDF exportálása során."

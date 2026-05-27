@@ -103,6 +103,7 @@
     "pdfExportDialogTitle": "Export questions to PDF",
     "pdfExportTitleLabel": "PDF title",
     "pdfExportSelectAll": "Select all",
+    "pdfExportIncludeAnswers": "Include answers",
     "pdfExportConfirm": "Export PDF",
     "pdfExportSuccess": "PDF exported successfully.",
     "pdfExportError": "Failed to export PDF."

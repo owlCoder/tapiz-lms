@@ -103,6 +103,7 @@
     "pdfExportDialogTitle": "Извоз питања у PDF",
     "pdfExportTitleLabel": "Наслов PDF-а",
     "pdfExportSelectAll": "Изабери сва",
+    "pdfExportIncludeAnswers": "Укључи одговоре",
     "pdfExportConfirm": "Извези PDF",
     "pdfExportSuccess": "PDF је успешно извезен.",
     "pdfExportError": "Грешка при изозу PDF-а."
