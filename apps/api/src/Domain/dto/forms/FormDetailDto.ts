@@ -7,6 +7,7 @@ export interface FormDetailDto {
     description: string | null;
     publicToken: string;
     isActive: boolean;
+    isResultsPublic: boolean;
     openAt: Date | null;
     closeAt: Date | null;
     createdAt: Date;

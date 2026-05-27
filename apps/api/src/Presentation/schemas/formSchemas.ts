@@ -17,6 +17,7 @@ export const updateFormSchema = z.object({
   description: z.string().optional(),
   questions: z.array(z.any()).optional(),
   isActive: z.boolean().optional(),
+  isResultsPublic: z.boolean().optional(),
   openAt: z.string().datetime().nullable().optional(),
   closeAt: z.string().datetime().nullable().optional(),
 });

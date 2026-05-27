@@ -51,8 +51,15 @@ export class FormResponseService implements IFormResponseService {
     return Ok({ questions: stats });
   }
 
+  async getPublicResponsesData(token: string): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
+    const formResult = await this.formPublicRepo.findByTokenForResults(token);
+    if (!formResult.ok) return formResult;
+    if (!formResult.value) return Ok(null);
+    return this.formResponseRepo.getResponses(formResult.value.id);
+  }
+
   async getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>> {
-    const formResult = await this.formPublicRepo.findPublicByToken(token);
+    const formResult = await this.formPublicRepo.findByTokenForResults(token);
     if (!formResult.ok) return formResult;
     if (!formResult.value) return Ok(null);
     return this.getResponseStats(formResult.value.id);

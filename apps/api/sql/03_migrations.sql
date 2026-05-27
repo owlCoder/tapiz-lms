@@ -404,3 +404,8 @@ CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts(created_at);
 ALTER TABLE quiz_questions DROP CONSTRAINT IF EXISTS quiz_questions_question_id_fkey;
 ALTER TABLE quiz_questions ADD CONSTRAINT quiz_questions_question_id_fkey
   FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature — Javno deljenje rezultata forme
+-- ══════════════════════════════════════════════════════════════
+ALTER TABLE forms ADD COLUMN IF NOT EXISTS "isResultsPublic" BOOLEAN NOT NULL DEFAULT FALSE;

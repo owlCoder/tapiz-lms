@@ -17,6 +17,7 @@ export interface IFormResponseService {
   getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;
   getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>>;
   getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>>;
+  getPublicResponsesData(token: string): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;
   submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>>;
   deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>>;
   updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>>;

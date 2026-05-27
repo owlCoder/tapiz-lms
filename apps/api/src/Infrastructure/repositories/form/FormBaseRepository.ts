@@ -19,7 +19,8 @@ export class FormBaseRepository implements IFormBaseRepository {
         .select({
           id: forms.id, assistantId: forms.assistantId, title: forms.title,
           description: forms.description, publicToken: forms.publicToken,
-          isActive: forms.isActive, openAt: forms.openAt, closeAt: forms.closeAt,
+          isActive: forms.isActive, isResultsPublic: forms.isResultsPublic,
+          openAt: forms.openAt, closeAt: forms.closeAt,
           createdAt: forms.createdAt,
           responses: sql<number>`count(${formResponses.id})::int`,
         })
@@ -74,7 +75,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         .where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
       return Ok({
         id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
-        publicToken: form.publicToken, isActive: form.isActive,
+        publicToken: form.publicToken, isActive: form.isActive, isResultsPublic: form.isResultsPublic,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
@@ -97,6 +98,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         if (dto.title !== undefined) updateData.title = dto.title;
         if (dto.description !== undefined) updateData.description = dto.description;
         if (dto.isActive !== undefined) updateData.isActive = dto.isActive;
+        if (dto.isResultsPublic !== undefined) updateData.isResultsPublic = dto.isResultsPublic;
         if (dto.openAt !== undefined) updateData.openAt = dto.openAt ? new Date(dto.openAt) : null;
         if (dto.closeAt !== undefined) updateData.closeAt = dto.closeAt ? new Date(dto.closeAt) : null;
         if (Object.keys(updateData).length > 0) {
