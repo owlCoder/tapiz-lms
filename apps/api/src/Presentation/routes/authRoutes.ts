@@ -4,36 +4,14 @@ import { TwoFactorMethod } from "../../Domain/services/auth/twofa/ITwoFactorServ
 import type { ITwoFactorService } from "../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
-import { parseBody, parseParams } from "../middleware/validate";
+import { parseBody } from "../middleware/validate";
 import {
   loginSchema, registerStudentSchema, changePasswordSchema,
   requestPasswordResetSchema, confirmPasswordResetSchema,
   updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema, verify2faSchema,
-  toggle2faSchema, totpConfirmSchema, resetStudentPasswordSchema, qrTokenSchema, qrPollTokenParamSchema,
+  toggle2faSchema, resetStudentPasswordSchema,
 } from "../schemas/authSchemas";
-import jwt from "jsonwebtoken";
-import { JWT_SECRET, JWT_EXPIRY } from "../../shared/config";
-import { randomUUID } from "crypto";
-import { getValkeyClient } from "../../Infrastructure/cache/valkeyClient";
-import { cacheKey } from "../../shared/cacheKey";
-import type { AuthPayload } from "../../Domain/types";
-
-const QR_TTL = 120; // sekundi
-const qrKey = (token: string) => cacheKey("qr", token);
-const QR_POLL_POP_SCRIPT = `
-local val = redis.call('GET', KEYS[1])
-if not val then return nil end
-if string.sub(val, 1, 10) == "confirmed:" then
-  redis.call('DEL', KEYS[1])
-end
-return val
-`;
-
-function verifyAuthPayload(token: string): AuthPayload {
-  const payload = jwt.verify(token, JWT_SECRET);
-  if (typeof payload === "string") throw new Error("Invalid payload");
-  return payload as unknown as AuthPayload;
-}
+import { createAuthTotpRouter } from "./authTotpRoutes";
 
 export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
@@ -64,8 +42,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/verify-2fa", async (c) => {
     const body = await parseBody(c, verify2faSchema);
-    const { email, code } = body;
-    const result = await svc.verify2FA(email, code);
+    const result = await svc.verify2FA(body.email, body.code);
     if (!result.ok) return sendError(c, result.error, 403);
     return c.json(result.value);
   });
@@ -83,23 +60,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled, method as TwoFactorMethod | undefined);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
-  });
-
-  // TOTP setup — step 1: get QR code + secret
-  r.post("/2fa/totp/init", authenticate, async (c) => {
-    const user = c.get("user");
-    const result = await svc.initTotpSetup(user.sub, user.role as "assistant" | "student");
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // TOTP setup — step 2: verify first code and persist secret + recovery codes
-  r.post("/2fa/totp/confirm", authenticate, async (c) => {
-    const { totpCode } = await parseBody(c, totpConfirmSchema);
-    const user = c.get("user");
-    const result = await svc.confirmTotpSetup(user.sub, user.role as "assistant" | "student", totpCode);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
   });
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
@@ -189,101 +149,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     return c.json({ message: "Lozinka je uspešno resetovana" });
   });
 
-  // Admin TOTP setup — uses tempToken from login (requiresTotpSetup flow)
-  r.post("/admin/totp/init", async (c) => {
-    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
-    const authHeader = c.req.header("authorization");
-    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: AuthPayload;
-    try {
-      payload = verifyAuthPayload(authHeader.slice(7));
-    } catch {
-      return sendError(c, "Nevažeći ili istekao token", 401);
-    }
-    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
-      return sendError(c, "Nevažeći token", 403);
-    }
-
-    const result = await svc.initAdminTotpSetup(payload.sub, payload.role);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.post("/admin/totp/confirm", async (c) => {
-    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
-    const authHeader = c.req.header("authorization");
-    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
-    let payload: AuthPayload;
-    try {
-      payload = verifyAuthPayload(authHeader.slice(7));
-    } catch {
-      return sendError(c, "Nevažeći ili istekao token", 401);
-    }
-    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
-      return sendError(c, "Nevažeći token", 403);
-    }
-
-    const { totpCode } = await parseBody(c, totpConfirmSchema);
-
-    const result = await svc.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const { token, role, firstName, lastName, recoveryCodes } = result.value;
-    return c.json({ token, role, firstName, lastName, recoveryCodes });
-  });
-
-  // QR login — generisanje tokena (desktop)
-  r.post("/qr/generate", async (c) => {
-    const token = randomUUID();
-    const redis = getValkeyClient();
-    // status: "pending" | "confirmed:<jwt>"
-    await redis.setex(qrKey(token), QR_TTL, "pending");
-    return c.json({ token, expiresIn: QR_TTL });
-  });
-
-  // QR login — potvrda (mobilni, mora biti ulogovan)
-  r.post("/qr/confirm", authenticate, async (c) => {
-    if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, "Nevažeći zahtev", 403);
-    const { token } = await parseBody(c, qrTokenSchema);
-    const redis = getValkeyClient();
-    const val = await redis.get(qrKey(token));
-    if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
-    if (val !== "pending") return sendError(c, "QR kod je već iskorišćen", 409);
-
-    const user = c.get("user") as AuthPayload;
-    const confirmPayload = {
-      sub: user.sub, email: user.email, role: user.role,
-      firstName: user.firstName, lastName: user.lastName,
-      plan: user.plan ?? null,
-      universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
-      facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
-      departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
-      planExpiresAt: user.planExpiresAt ?? null,
-    };
-    const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
-    // Čuvamo ga u Valkey; desktop polling ga preuzima (TTL 60s dovoljno)
-    await redis.setex(qrKey(token), 60, `confirmed:${desktopToken}`);
-    return c.json({ ok: true });
-  });
-
-  // QR login — polling (desktop)
-  r.get("/qr/poll/:token", async (c) => {
-    const { token } = parseParams(c, qrPollTokenParamSchema);
-    const redis = getValkeyClient();
-    const val = await redis.eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
-    if (!val) return c.json({ status: "expired" });
-    if (val === "pending") return c.json({ status: "pending" });
-    // format: "confirmed:<jwt>"
-    const jwtToken = val.slice("confirmed:".length);
-    let payload: AuthPayload;
-    try { payload = verifyAuthPayload(jwtToken); } catch { return c.json({ status: "expired" }); }
-    return c.json({
-      status: "confirmed",
-      token: jwtToken,
-      role: payload.role,
-      firstName: payload.firstName,
-      lastName: payload.lastName,
-    });
-  });
+  // Mount TOTP + QR sub-router
+  r.route("/", createAuthTotpRouter(svc, twoFactorService));
 
   return r;
 }

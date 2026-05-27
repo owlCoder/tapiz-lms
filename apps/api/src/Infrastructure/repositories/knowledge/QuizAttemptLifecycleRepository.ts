@@ -1,0 +1,182 @@
+import { eq, and, asc, isNull, isNotNull, inArray, count, sql } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { quizAttempts, attemptAnswers, questions, questionOptions } from "../../db/schema";
+import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { rowToAttempt } from "./quizAttemptHelpers";
+
+export class QuizAttemptLifecycleRepository {
+  constructor(private readonly db: Db, private readonly logger: ILogger) {}
+
+  async countAttempts(quizId: number, studentId: number): Promise<Result<number>> {
+    try {
+      const [{ total }] = await this.db
+        .select({ total: count() })
+        .from(quizAttempts)
+        .where(and(
+          eq(quizAttempts.quiz_id, quizId),
+          eq(quizAttempts.student_id, studentId),
+          isNotNull(quizAttempts.submittedAt),
+        ));
+      return Ok(total);
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.countAttempts]", err);
+      return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
+    try {
+      const now = new Date();
+      await this.db.execute(sql`
+        UPDATE ${quizAttempts}
+        SET
+          "submittedAt" = ${now},
+          score = 0,
+          "maxScore" = (
+            SELECT COALESCE(SUM(q.points), 0)
+            FROM jsonb_array_elements_text(${quizAttempts.questionOrder}) AS elem
+            JOIN ${questions} q ON q.id = elem::int
+          )
+        WHERE
+          ${quizAttempts.quiz_id} = ${quizId}
+          AND ${quizAttempts.student_id} = ${studentId}
+          AND ${quizAttempts.submittedAt} IS NULL
+      `);
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.autoSubmitExpiredAttempts]", err);
+      return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async createAttempt(
+    quizId: number, studentId: number,
+    questionOrder: number[], optionOrders: Record<number, number[]>,
+  ): Promise<Result<QuizAttempt>> {
+    try {
+      const [row] = await this.db
+        .insert(quizAttempts)
+        .values({
+          quiz_id:       quizId,
+          student_id:    studentId,
+          questionOrder: questionOrder as unknown as typeof quizAttempts.$inferInsert["questionOrder"],
+          optionOrders:  optionOrders  as unknown as typeof quizAttempts.$inferInsert["optionOrders"],
+        })
+        .returning();
+      return Ok(rowToAttempt(row));
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.createAttempt]", err);
+      return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>> {
+    try {
+      const rows = await this.db.select().from(quizAttempts).where(eq(quizAttempts.id, attemptId)).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToAttempt(rows[0]));
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.findAttempt]", err);
+      return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>> {
+    try {
+      const [attempt] = await this.db.select().from(quizAttempts).where(eq(quizAttempts.id, attemptId)).limit(1);
+      if (!attempt) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+      const questionOrder = (attempt.questionOrder as number[]) ?? [];
+      const optionOrders  = (attempt.optionOrders  as Record<number, number[]>) ?? {};
+      if (questionOrder.length === 0) return Ok([]);
+
+      const [qRows, optRows] = await Promise.all([
+        this.db.select().from(questions).where(inArray(questions.id, questionOrder)).orderBy(asc(questions.position)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionOrder)).orderBy(asc(questionOptions.position)),
+      ]);
+
+      const qMap = new Map(qRows.map(q => [q.id, q]));
+      const optsByQ = new Map<number, typeof optRows>();
+      for (const o of optRows) {
+        const list = optsByQ.get(o.question_id) ?? [];
+        list.push(o);
+        optsByQ.set(o.question_id, list);
+      }
+
+      return Ok(questionOrder.map(id => {
+        const q = qMap.get(id)!;
+        const opts = optsByQ.get(id) ?? [];
+        const optOrder = optionOrders[id] ?? [];
+        const orderedOpts = optOrder.length > 0
+          ? optOrder.map(oid => opts.find(o => o.id === oid)).filter(Boolean) as typeof opts
+          : opts;
+
+        return {
+          id:      q.id,
+          text:    q.text,
+          type:    q.type as "single" | "multiple" | "truefalse",
+          points:  q.points,
+          options: orderedOpts.map(o => ({ id: o.id, text: o.text, position: o.position })),
+        };
+      }));
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.findAttemptQuestions]", err);
+      return Err("Greška pri učitavanju pitanja za pokušaj", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
+    try {
+      const result = await this.db
+        .update(quizAttempts)
+        .set({ draftAnswers: answers as unknown as typeof quizAttempts.$inferInsert["draftAnswers"] })
+        .where(and(eq(quizAttempts.id, attemptId), eq(quizAttempts.student_id, studentId), isNull(quizAttempts.submittedAt)));
+      if ((result.rowCount ?? 0) === 0) {
+        return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.FORBIDDEN]);
+      }
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", err);
+      return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async submitAttempt(attemptId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+    try {
+      await this.db.transaction(async (tx) => {
+        await tx.update(quizAttempts).set({ submittedAt: new Date(), score, maxScore }).where(eq(quizAttempts.id, attemptId));
+        if (answers.length > 0) {
+          await tx.insert(attemptAnswers).values(
+            answers.map(a => ({
+              attempt_id:      attemptId,
+              question_id:     a.questionId,
+              selectedOptions: a.selectedOptions as unknown as typeof attemptAnswers.$inferInsert["selectedOptions"],
+            }))
+          ).onConflictDoNothing();
+        }
+      });
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.submitAttempt]", err);
+      return Err("Greška pri predaji kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>> {
+    try {
+      const rows = await this.db
+        .select()
+        .from(quizAttempts)
+        .where(and(eq(quizAttempts.quiz_id, quizId), eq(quizAttempts.student_id, studentId)))
+        .orderBy(asc(quizAttempts.startedAt));
+      return Ok(rows.map(rowToAttempt));
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.findStudentAttempts]", err);
+      return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+}

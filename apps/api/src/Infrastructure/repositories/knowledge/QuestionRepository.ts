@@ -12,6 +12,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { mapQuestionDetailDto } from "./questionRowMapper";
 
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -47,15 +48,7 @@ export class QuestionRepository implements IQuestionRepository {
             .returning()
         : [];
 
-      return Ok({
-        id:          qRow.id,
-        text:        qRow.text,
-        type:        qRow.type as "single" | "multiple" | "truefalse",
-        points:      qRow.points,
-        explanation: qRow.explanation,
-        position:    qRow.position,
-        options:     optRows.map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
-      });
+      return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.addQuestion]", err);
       return Err("Greška pri dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
@@ -105,20 +98,9 @@ export class QuestionRepository implements IQuestionRepository {
           optionsByQuestion.set(optionRow.question_id, currentRows);
         }
 
-        return insertedQuestions.map((questionRow) => ({
-          id: questionRow.id,
-          text: questionRow.text,
-          type: questionRow.type as "single" | "multiple" | "truefalse",
-          points: questionRow.points,
-          explanation: questionRow.explanation,
-          position: questionRow.position,
-          options: (optionsByQuestion.get(questionRow.id) ?? []).map((optionRow) => ({
-            id: optionRow.id,
-            text: optionRow.text,
-            is_correct: optionRow.is_correct,
-            position: optionRow.position,
-          })),
-        }));
+        return insertedQuestions.map((questionRow) =>
+          mapQuestionDetailDto(questionRow, optionsByQuestion.get(questionRow.id) ?? [])
+        );
       });
 
       return Ok(createdQuestions);
@@ -164,15 +146,7 @@ export class QuestionRepository implements IQuestionRepository {
         .where(eq(questionOptions.question_id, questionId))
         .orderBy(asc(questionOptions.position));
 
-      return Ok({
-        id:          qRow.id,
-        text:        qRow.text,
-        type:        qRow.type as "single" | "multiple" | "truefalse",
-        points:      qRow.points,
-        explanation: qRow.explanation,
-        position:    qRow.position,
-        options:     optRows.map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
-      });
+      return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.updateQuestion]", err);
       return Err("Greška pri ažuriranju pitanja", StatusByCode[ErrorCode.INTERNAL]);
@@ -268,15 +242,7 @@ export class QuestionRepository implements IQuestionRepository {
 
       const totalNum = Number(total);
       return Ok({
-        data: questionRows.map(q => ({
-          id:          q.id,
-          text:        q.text,
-          type:        q.type as "single" | "multiple" | "truefalse",
-          points:      q.points,
-          explanation: q.explanation,
-          position:    q.position,
-          options:     (optsByQ.get(q.id) ?? []).map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
-        })),
+        data: questionRows.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])),
         total: totalNum,
         page: query.page,
         limit: query.limit,
@@ -307,15 +273,7 @@ export class QuestionRepository implements IQuestionRepository {
         optsByQ.set(o.question_id, list);
       }
 
-      return Ok(filtered.map(q => ({
-        id:          q.id,
-        text:        q.text,
-        type:        q.type as "single" | "multiple" | "truefalse",
-        points:      q.points,
-        explanation: q.explanation,
-        position:    q.position,
-        options:     (optsByQ.get(q.id) ?? []).map(o => ({ id: o.id, text: o.text, is_correct: o.is_correct, position: o.position })),
-      })));
+      return Ok(filtered.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])));
     } catch (err) {
       this.logger.error("[QuestionRepository.findQuestionsByIds]", err);
       return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);

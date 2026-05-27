@@ -28,7 +28,8 @@ import { MaterialPublicTokenRepository }  from "../repositories/material/Materia
 import { QuestionBankRepository }         from "../repositories/knowledge/QuestionBankRepository";
 import { QuestionRepository }             from "../repositories/knowledge/QuestionRepository";
 import { QuestionTagRepository }          from "../repositories/knowledge/QuestionTagRepository";
-import { QuizSetupRepository }            from "../repositories/knowledge/QuizSetupRepository";
+import { QuizReadRepository }             from "../repositories/knowledge/QuizReadRepository";
+import { QuizWriteRepository }            from "../repositories/knowledge/QuizWriteRepository";
 import { QuizAttemptRepository }          from "../repositories/knowledge/QuizAttemptRepository";
 import { PracticalActivityRepository }    from "../repositories/knowledge/PracticalActivityRepository";
 import { SuperAdminRepository }           from "../repositories/SuperAdminRepository";
@@ -73,7 +74,8 @@ export interface AppRepositories {
   questionBankRepo:       QuestionBankRepository;
   questionRepo:           QuestionRepository;
   questionTagRepo:        QuestionTagRepository;
-  quizSetupRepo:          QuizSetupRepository;
+  quizReadRepo:           QuizReadRepository;
+  quizWriteRepo:          QuizWriteRepository;
   quizAttemptRepo:        QuizAttemptRepository;
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
@@ -119,7 +121,8 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     questionBankRepo:       new QuestionBankRepository(repoDb("QuestionBankRepository"), logger),
     questionRepo:           new QuestionRepository(repoDb("QuestionRepository"), logger),
     questionTagRepo:        new QuestionTagRepository(repoDb("QuestionTagRepository"), logger),
-    quizSetupRepo:          new QuizSetupRepository(repoDb("QuizSetupRepository"), logger),
+    quizReadRepo:           new QuizReadRepository(repoDb("QuizReadRepository"), logger),
+    quizWriteRepo:          new QuizWriteRepository(repoDb("QuizWriteRepository"), logger),
     quizAttemptRepo:        new QuizAttemptRepository(repoDb("QuizAttemptRepository"), logger),
     practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository"), logger),
     superAdminRepo:         new SuperAdminRepository(repoDb("SuperAdminRepository")),
