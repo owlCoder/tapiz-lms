@@ -98,7 +98,14 @@
     "rename": "Preimenuj",
     "renameSave": "Sačuvaj naziv",
     "renameSuccess": "Naziv banke je ažuriran.",
-    "renameError": "Greška pri preimenovanju banke."
+    "renameError": "Greška pri preimenovanju banke.",
+    "pdfExport": "Izvoz PDF",
+    "pdfExportDialogTitle": "Izvoz pitanja u PDF",
+    "pdfExportTitleLabel": "Naslov PDF-a",
+    "pdfExportSelectAll": "Izaberi sva",
+    "pdfExportConfirm": "Izvezi PDF",
+    "pdfExportSuccess": "PDF je uspešno izvezen.",
+    "pdfExportError": "Greška pri izvozu PDF-a."
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",

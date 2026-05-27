@@ -98,7 +98,14 @@
     "rename": "Átnevezés",
     "renameSave": "Név mentése",
     "renameSuccess": "A bank neve frissítve.",
-    "renameError": "Hiba az átnevezés során."
+    "renameError": "Hiba az átnevezés során.",
+    "pdfExport": "PDF exportálása",
+    "pdfExportDialogTitle": "Kérdések exportálása PDF-be",
+    "pdfExportTitleLabel": "PDF cím",
+    "pdfExportSelectAll": "Összes kijelölése",
+    "pdfExportConfirm": "PDF exportálása",
+    "pdfExportSuccess": "PDF sikeresen exportálva.",
+    "pdfExportError": "Hiba a PDF exportálása során."
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",

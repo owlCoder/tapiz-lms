@@ -98,7 +98,14 @@
     "rename": "Rename",
     "renameSave": "Save name",
     "renameSuccess": "Bank name updated.",
-    "renameError": "Error renaming bank."
+    "renameError": "Error renaming bank.",
+    "pdfExport": "Export PDF",
+    "pdfExportDialogTitle": "Export questions to PDF",
+    "pdfExportTitleLabel": "PDF title",
+    "pdfExportSelectAll": "Select all",
+    "pdfExportConfirm": "Export PDF",
+    "pdfExportSuccess": "PDF exported successfully.",
+    "pdfExportError": "Failed to export PDF."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",

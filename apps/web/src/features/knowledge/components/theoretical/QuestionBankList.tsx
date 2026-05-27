@@ -10,7 +10,9 @@ import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDi
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import * as Icon from "../../../../shared/components/icons";
 import { QuestionBankDetail } from "./QuestionBankDetail";
-import { QuestionBankImportSection } from "./question-bank-list";
+import { QuestionBankImportSection, ExportQuestionBankPdfDialog } from "./question-bank-list";
+import { env } from "../../../../lib/env";
+import type { QuestionDetailDto } from "../../models/QuestionBank";
 
 interface Props {
   subjectId: number;
@@ -25,6 +27,9 @@ export function QuestionBankList({ subjectId }: Props) {
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
   const [exportingBankId, setExportingBankId] = useState<number | null>(null);
+  const [pdfDialogBank, setPdfDialogBank] = useState<{ id: number; name: string; questions: QuestionDetailDto[] } | null>(null);
+  const [loadingPdfBankId, setLoadingPdfBankId] = useState<number | null>(null);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
   const [renameValue, setRenameValue] = useState("");
@@ -132,6 +137,58 @@ export function QuestionBankList({ subjectId }: Props) {
       showToast(t("banks.exportError"), false);
     } finally {
       setExportingBankId(null);
+    }
+  };
+
+  const handleOpenPdfDialog = async (bankId: number, bankName: string) => {
+    try {
+      setLoadingPdfBankId(bankId);
+      const bankResponse = await bankService.get(bankId);
+      setPdfDialogBank({ id: bankId, name: bankName, questions: bankResponse.data.questions });
+    } catch {
+      showToast(t("banks.exportError"), false);
+    } finally {
+      setLoadingPdfBankId(null);
+    }
+  };
+
+  const handlePdfExportConfirm = async (selectedIds: number[], title: string) => {
+    if (!pdfDialogBank) return;
+    setExportingPdf(true);
+    try {
+      const selectedQuestions = pdfDialogBank.questions.filter((q) => selectedIds.includes(q.id));
+      const response = await fetch(`${env.VITE_PDF_API_URL}/api/pdf/question-bank`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          exportedAt: new Date().toISOString(),
+          questions: selectedQuestions.map((q) => ({
+            id: q.id,
+            text: q.text,
+            type: q.type,
+            points: q.points,
+            explanation: q.explanation,
+            options: q.options.map((o) => ({ text: o.text, is_correct: o.is_correct })),
+          })),
+        }),
+      });
+      if (!response.ok) throw new Error("PDF generation failed");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${toSafeFileName(title || pdfDialogBank.name)}.pdf`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      showToast(t("banks.pdfExportSuccess"), true);
+      setPdfDialogBank(null);
+    } catch {
+      showToast(t("banks.pdfExportError"), false);
+    } finally {
+      setExportingPdf(false);
     }
   };
 
@@ -317,6 +374,15 @@ export function QuestionBankList({ subjectId }: Props) {
                     </Button>
                     <Button
                       size="sm"
+                      variant="secondary"
+                      icon={<Icon.Pdf size={12} />}
+                      loading={loadingPdfBankId === bank.id}
+                      onClick={() => void handleOpenPdfDialog(bank.id, bank.name)}
+                    >
+                      <span className="hidden lg:inline">{t("banks.pdfExport")}</span>
+                    </Button>
+                    <Button
+                      size="sm"
                       icon={<Icon.Plus size={12} />}
                       onClick={() => { setOpenWithForm(true); setSelectedBankId(bank.id); }}
                     >
@@ -349,6 +415,16 @@ export function QuestionBankList({ subjectId }: Props) {
           onCancel={() => setDeletingBankId(null)}
           loading={deleteMutation.isPending}
           danger
+        />
+      )}
+
+      {pdfDialogBank && (
+        <ExportQuestionBankPdfDialog
+          bankName={pdfDialogBank.name}
+          questions={pdfDialogBank.questions}
+          loading={exportingPdf}
+          onConfirm={(ids, title) => void handlePdfExportConfirm(ids, title)}
+          onCancel={() => setPdfDialogBank(null)}
         />
       )}
     </div>

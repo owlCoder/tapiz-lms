@@ -98,7 +98,14 @@
     "rename": "Renommer",
     "renameSave": "Sauvegarder",
     "renameSuccess": "Nom de la banque mis à jour.",
-    "renameError": "Erreur lors du renommage."
+    "renameError": "Erreur lors du renommage.",
+    "pdfExport": "Exporter PDF",
+    "pdfExportDialogTitle": "Exporter les questions en PDF",
+    "pdfExportTitleLabel": "Titre du PDF",
+    "pdfExportSelectAll": "Tout sélectionner",
+    "pdfExportConfirm": "Exporter PDF",
+    "pdfExportSuccess": "PDF exporté avec succès.",
+    "pdfExportError": "Échec de l'export PDF."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",
