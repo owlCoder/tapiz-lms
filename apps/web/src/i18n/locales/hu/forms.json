@@ -140,6 +140,14 @@
     "notFound": "Az eredmények nem elérhetők",
     "notFoundMsg": "Ez a felmérés nem létezik, vagy az eredmények nem nyilvánosak.",
     "shareResults": "Eredmények megosztása",
-    "linkCopied": "Eredmény-hivatkozás másolva."
+    "copyLink": "Eredmény-hivatkozás másolása",
+    "unshare": "Megosztás visszavonása",
+    "linkCopied": "Eredmény-hivatkozás másolva.",
+    "shareToast": "Az eredmények nyilvánosan elérhetők.",
+    "unshareToast": "Az eredmények megosztása visszavonva.",
+    "toggleError": "Hiba az eredmények láthatóságának módosításakor.",
+    "noResponses": "Még nincs válasz.",
+    "tabTable": "Táblázat",
+    "tabStats": "Statisztika"
   }
 }

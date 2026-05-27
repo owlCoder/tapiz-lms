@@ -6,7 +6,7 @@ import { FormResponse } from "../../models/FormResponse";
 interface ResponsesTableProps {
   responses: FormResponse[];
   questions: { id: number; label: string; type: string; position: number }[];
-  onViewDetails: (index: number) => void;
+  onViewDetails?: (index: number) => void;
   onEditResponse?: (index: number) => void;
   onDeleteResponse?: (responseId: number) => void;
 }
@@ -118,13 +118,15 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                 )}
                 <td className="px-4 py-3 text-right">
                   <div className="flex items-center justify-end gap-1.5">
-                    <button
-                      onClick={() => onViewDetails(i)}
-                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                      style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-                    >
-                      <Icon.Eye size={12} /> {t("table.details")}
-                    </button>
+                    {onViewDetails && (
+                      <button
+                        onClick={() => onViewDetails(i)}
+                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
+                        style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                      >
+                        <Icon.Eye size={12} /> {t("table.details")}
+                      </button>
+                    )}
                     {onEditResponse && (
                       <button
                         onClick={() => onEditResponse(i)}
@@ -175,13 +177,15 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>{formatDate(r.submittedAt)}</p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => onViewDetails(i)}
-                    className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                    style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-                  >
-                    <Icon.Eye size={12} /> {t("table.details")}
-                  </button>
+                  {onViewDetails && (
+                    <button
+                      onClick={() => onViewDetails(i)}
+                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
+                      style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                    >
+                      <Icon.Eye size={12} /> {t("table.details")}
+                    </button>
+                  )}
                   {onEditResponse && (
                     <button
                       onClick={() => onEditResponse(i)}

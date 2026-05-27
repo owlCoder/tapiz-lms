@@ -140,6 +140,14 @@
     "notFound": "Résultats non disponibles",
     "notFoundMsg": "Ce sondage n'existe pas ou les résultats ne sont pas partagés publiquement.",
     "shareResults": "Partager les résultats",
-    "linkCopied": "Lien des résultats copié."
+    "copyLink": "Copier le lien des résultats",
+    "unshare": "Retirer le partage",
+    "linkCopied": "Lien des résultats copié.",
+    "shareToast": "Les résultats sont maintenant accessibles publiquement.",
+    "unshareToast": "Le partage des résultats a été révoqué.",
+    "toggleError": "Erreur lors du changement de visibilité des résultats.",
+    "noResponses": "Aucune réponse pour l'instant.",
+    "tabTable": "Tableau",
+    "tabStats": "Statistiques"
   }
 }

@@ -4,9 +4,10 @@ import { formService } from "../../../services/formService";
 
 export function useFormResponseStats(formId: number) {
   const [stats, setStats] = useState<FormResponseStatsDto | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(formId > 0);
 
   useEffect(() => {
+    if (formId <= 0) return;
     let active = true;
 
     formService.getResponseStats(formId)

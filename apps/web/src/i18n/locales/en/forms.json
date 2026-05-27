@@ -140,6 +140,14 @@
     "notFound": "Results not available",
     "notFoundMsg": "This survey does not exist or the results are not publicly shared.",
     "shareResults": "Share Results",
-    "linkCopied": "Results link copied."
+    "copyLink": "Copy Results Link",
+    "unshare": "Unshare Results",
+    "linkCopied": "Results link copied.",
+    "shareToast": "Results are now publicly accessible.",
+    "unshareToast": "Results sharing has been revoked.",
+    "toggleError": "Failed to change results visibility.",
+    "noResponses": "No responses yet.",
+    "tabTable": "Table",
+    "tabStats": "Statistics"
   }
 }

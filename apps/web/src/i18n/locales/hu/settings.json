@@ -91,6 +91,10 @@
     "tagUpToDate": "// RENDSZER · NAPRAKÉSZ",
     "descIdle": "A rendszeres frissítések biztosítják a legújabb biztonsági javításokat, teljesítményoptimalizálásokat és fejlesztéseket. Kattintson az új verzió ellenőrzéséhez.",
     "descChecking": "A szerver ellenőrzése a legújabb verzióért...",
-    "descUpToDate": "Már a Tapiz rendszer legújabb elérhető verzióját használja."
+    "descUpToDate": "Már a Tapiz rendszer legújabb elérhető verzióját használja.",
+    "latestRelease": "Verzió",
+    "whatsNew": "ÚJDONSÁGOK",
+    "loadingRelease": "Verzióinformációk betöltése...",
+    "releaseUnavailable": "A verzióinformációk nem elérhetők."
   }
 }
