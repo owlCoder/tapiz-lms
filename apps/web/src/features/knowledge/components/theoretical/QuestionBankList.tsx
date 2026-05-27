@@ -152,7 +152,7 @@ export function QuestionBankList({ subjectId }: Props) {
     }
   };
 
-  const handlePdfExportConfirm = async (selectedIds: number[], title: string) => {
+  const handlePdfExportConfirm = async (selectedIds: number[], title: string, includeAnswers: boolean) => {
     if (!pdfDialogBank) return;
     setExportingPdf(true);
     try {
@@ -163,6 +163,7 @@ export function QuestionBankList({ subjectId }: Props) {
         body: JSON.stringify({
           title,
           exportedAt: new Date().toISOString(),
+          includeAnswers,
           questions: selectedQuestions.map((q) => ({
             id: q.id,
             text: q.text,
@@ -423,7 +424,7 @@ export function QuestionBankList({ subjectId }: Props) {
           bankName={pdfDialogBank.name}
           questions={pdfDialogBank.questions}
           loading={exportingPdf}
-          onConfirm={(ids, title) => void handlePdfExportConfirm(ids, title)}
+          onConfirm={(ids, title, includeAnswers) => void handlePdfExportConfirm(ids, title, includeAnswers)}
           onCancel={() => setPdfDialogBank(null)}
         />
       )}

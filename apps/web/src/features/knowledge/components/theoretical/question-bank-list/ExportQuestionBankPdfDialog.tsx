@@ -9,7 +9,7 @@ interface Props {
   bankName: string;
   questions: QuestionDetailDto[];
   loading: boolean;
-  onConfirm: (selectedIds: number[], title: string) => void;
+  onConfirm: (selectedIds: number[], title: string, includeAnswers: boolean) => void;
   onCancel: () => void;
 }
 
@@ -19,6 +19,7 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
   const allIds = questions.map((q) => q.id);
   const [selected, setSelected] = useState<Set<number>>(new Set(allIds));
   const [title, setTitle] = useState(bankName);
+  const [includeAnswers, setIncludeAnswers] = useState(true);
 
   const toggle = (id: number) =>
     setSelected((prev) => {
@@ -86,6 +87,19 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
             />
           </div>
 
+          {/* Include answers toggle */}
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={includeAnswers}
+              onChange={(e) => setIncludeAnswers(e.target.checked)}
+              className="accent-primary-400"
+            />
+            <span className="text-xs font-semibold" style={{ color: "var(--color-txt-2)" }}>
+              {t("banks.pdfExportIncludeAnswers")}
+            </span>
+          </label>
+
           {/* Select all toggle */}
           <label
             className="flex items-center gap-2 cursor-pointer select-none pb-1"
@@ -143,7 +157,7 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
                 icon={<Download size={13} />}
                 loading={loading}
                 disabled={selected.size === 0 || !title.trim()}
-                onClick={() => onConfirm([...selected], title.trim())}
+                onClick={() => onConfirm([...selected], title.trim(), includeAnswers)}
               >
                 {t("banks.pdfExportConfirm")}
               </Button>
