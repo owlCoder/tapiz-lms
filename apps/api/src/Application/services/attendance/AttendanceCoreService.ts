@@ -10,6 +10,7 @@ import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { atomicScan, hasPendingOrCommitted, flushForSession, pendingCountForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
 import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
   constructor(
@@ -17,6 +18,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     private enrollmentChecker: IEnrollmentChecker,
     private sessionRepo: ISessionBaseRepository,
     private studentRepo: IStudentBaseRepository,
+    private readonly logger: ILogger,
   ) {}
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
@@ -48,7 +50,9 @@ export class AttendanceBaseService implements IAttendanceBaseService {
         // session key expired between GET and Lua eval (very rare) — fall through
         cachedSession = null;
       }
-    } catch { /* Valkey unavailable — fall through to full DB path */ }
+    } catch (e) {
+      this.logger.warn("[AttendanceBaseService.scan] Valkey unavailable, falling back to DB path", { sessionId: dto.sessionId, studentId, error: e });
+    }
 
     // --- Cold path: session cache miss or Valkey down.
     //     Happens only on first scan after server restart or Valkey eviction. ---
@@ -88,7 +92,9 @@ export class AttendanceBaseService implements IAttendanceBaseService {
         if (result !== "no_session") {
           return this._handleAtomicResult(result, dto.sessionId, sessionNumber);
         }
-      } catch { /* fall through */ }
+      } catch (e) {
+        this.logger.warn("[AttendanceBaseService.scan] atomicScan retry failed, falling through to DB enrollment check", { sessionId: dto.sessionId, studentId, error: e });
+      }
 
       // Enrollment check via DB only when enrollment cache is also cold.
       const cachedEnrolled = await isEnrolledCached(studentId, subjectId);
@@ -105,7 +111,8 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     let alreadyExists: boolean;
     try {
       alreadyExists = await hasPendingOrCommitted(dto.sessionId, studentId);
-    } catch {
+    } catch (e) {
+      this.logger.warn("[AttendanceBaseService.scan] hasPendingOrCommitted failed, falling back to DB", { sessionId: dto.sessionId, studentId, error: e });
       const existingResult = await this.attendanceBaseRepo.findByStudentAndSession(studentId, dto.sessionId);
       if (!existingResult.ok) return existingResult;
       alreadyExists = !!existingResult.value;
@@ -138,8 +145,8 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       case "duplicate":   return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
       case "ok":
         pendingCountForSession(sessionId).then((n) => {
-          if (n >= FLUSH_THRESHOLD) flushForSession(sessionId).catch(() => {});
-        }).catch(() => {});
+          if (n >= FLUSH_THRESHOLD) flushForSession(sessionId).catch((e) => this.logger.error("[AttendanceBaseService] flushForSession failed", { sessionId, error: e }));
+        }).catch((e) => this.logger.warn("[AttendanceBaseService] pendingCountForSession failed", { sessionId, error: e }));
         return Ok({
           message: "Prisustvo je uspešno evidentirano!",
           sessionNumber,

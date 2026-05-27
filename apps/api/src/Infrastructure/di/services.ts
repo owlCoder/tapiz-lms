@@ -100,7 +100,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, r.superAdminRepo, r.facultyManagerRepo);
   const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
-  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo);
+  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo, logger);
   const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
   const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService);
 
@@ -116,7 +116,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const subjectService       = new SubjectService(subjectBaseSvc, subjectAssistantSvc, subjectEnrollmentSvc);
 
   // ── Attendance ───────────────────────────────────────────────────────────────
-  const attendanceCoreSvc  = new AttendanceBaseService(r.attendanceBaseRepo, r.enrollmentChecker, r.sessionRepo, r.studentRepo);
+  const attendanceCoreSvc  = new AttendanceBaseService(r.attendanceBaseRepo, r.enrollmentChecker, r.sessionRepo, r.studentRepo, logger);
   const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo);
   const attendanceService  = new AttendanceService(attendanceCoreSvc, attendanceStatsSvc);
 
@@ -126,7 +126,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   // ── Form ─────────────────────────────────────────────────────────────────────
   const formService = new FormService(
     new FormBaseService(r.formBaseRepo),
-    new FormResponseService(r.formResponseRepo),
+    new FormResponseService(r.formResponseRepo, r.formPublicRepo),
     new FormPublicService(r.formPublicRepo),
   );
 
@@ -146,24 +146,24 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   // ── Post ──────────────────────────────────────────────────────────────────────
   const postService = new PostService(
     new PostBaseService(r.postRepo),
-    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService),
+    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger),
   );
 
   // ── Material ──────────────────────────────────────────────────────────────────
   const materialService = new MaterialService(
     new MaterialBaseService(r.materialRepo),
-    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService),
+    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger),
   );
-  const materialPublicTokenService = new MaterialPublicTokenService(r.materialRepo, r.materialAttachmentRepo, r.materialPublicTokenRepo, storageService);
+  const materialPublicTokenService = new MaterialPublicTokenService(r.materialRepo, r.materialAttachmentRepo, r.materialPublicTokenRepo, storageService, logger);
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
-  const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionBankRepo);
-  const quizService        = new QuizService(r.quizRepo, r.quizRepo, r.quizRepo, r.questionBankRepo, r.columnRepo, r.rowRepo, r.cellRepo);
-  const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService);
-  const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionBankRepo);
+  const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
+  const quizService        = new QuizService(r.quizSetupRepo, r.quizSetupRepo, r.quizAttemptRepo, r.questionRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
+  const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
 
   // ── Other ─────────────────────────────────────────────────────────────────────
-  const reportService       = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo);
+  const reportService       = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo, logger);
   const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo);
   const maintenanceService  = new MaintenanceService();
   const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);

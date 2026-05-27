@@ -26,8 +26,10 @@ import { MaterialRepository }             from "../repositories/material/Materia
 import { MaterialAttachmentRepository }   from "../repositories/material/MaterialAttachmentRepository";
 import { MaterialPublicTokenRepository }  from "../repositories/material/MaterialPublicTokenRepository";
 import { QuestionBankRepository }         from "../repositories/knowledge/QuestionBankRepository";
+import { QuestionRepository }             from "../repositories/knowledge/QuestionRepository";
 import { QuestionTagRepository }          from "../repositories/knowledge/QuestionTagRepository";
-import { QuizRepository }                 from "../repositories/knowledge/QuizRepository";
+import { QuizSetupRepository }            from "../repositories/knowledge/QuizSetupRepository";
+import { QuizAttemptRepository }          from "../repositories/knowledge/QuizAttemptRepository";
 import { PracticalActivityRepository }    from "../repositories/knowledge/PracticalActivityRepository";
 import { SuperAdminRepository }           from "../repositories/SuperAdminRepository";
 import { FacultyManagerRepository }       from "../repositories/FacultyManagerRepository";
@@ -69,8 +71,10 @@ export interface AppRepositories {
   materialAttachmentRepo:      MaterialAttachmentRepository;
   materialPublicTokenRepo:     MaterialPublicTokenRepository;
   questionBankRepo:       QuestionBankRepository;
+  questionRepo:           QuestionRepository;
   questionTagRepo:        QuestionTagRepository;
-  quizRepo:               QuizRepository;
+  quizSetupRepo:          QuizSetupRepository;
+  quizAttemptRepo:        QuizAttemptRepository;
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;
@@ -113,8 +117,10 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     materialAttachmentRepo:      new MaterialAttachmentRepository(repoDb("MaterialAttachmentRepository")),
     materialPublicTokenRepo:     new MaterialPublicTokenRepository(repoDb("MaterialPublicTokenRepository")),
     questionBankRepo:       new QuestionBankRepository(repoDb("QuestionBankRepository"), logger),
+    questionRepo:           new QuestionRepository(repoDb("QuestionRepository"), logger),
     questionTagRepo:        new QuestionTagRepository(repoDb("QuestionTagRepository"), logger),
-    quizRepo:               new QuizRepository(repoDb("QuizRepository"), logger),
+    quizSetupRepo:          new QuizSetupRepository(repoDb("QuizSetupRepository"), logger),
+    quizAttemptRepo:        new QuizAttemptRepository(repoDb("QuizAttemptRepository"), logger),
     practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository"), logger),
     superAdminRepo:         new SuperAdminRepository(repoDb("SuperAdminRepository")),
     facultyManagerRepo:     new FacultyManagerRepository(repoDb("FacultyManagerRepository")),

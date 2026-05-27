@@ -6,12 +6,14 @@ import type { IMaterialRepository } from "../../../Domain/repositories/material/
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
     private readonly materialRepo: IMaterialRepository,
     private readonly attachmentRepo: IMaterialAttachmentRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   async upload(
@@ -37,6 +39,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`);
     } catch (e) {
+      this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -62,8 +65,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
 
     try {
       await this.storage.delete(attachResult.value.fileId);
-    } catch {
-      // best-effort
+    } catch (e) {
+      this.logger.warn("[MaterialAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
 
     const deleteResult = await this.attachmentRepo.delete(attachmentId, materialId);
@@ -80,6 +83,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
       return Ok(url);
     } catch (e) {
+      this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }

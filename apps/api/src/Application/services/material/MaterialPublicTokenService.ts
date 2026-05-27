@@ -5,6 +5,7 @@ import type { IMaterialAttachmentRepository } from "../../../Domain/repositories
 import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "../../../Domain/services/material/IMaterialPublicTokenService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   constructor(
@@ -12,6 +13,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     private readonly attachmentRepo: IMaterialAttachmentRepository,
     private readonly tokenRepo: IMaterialPublicTokenRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   async createToken(assistantId: number, materialId: number, expiresAt: Date | null): Promise<Result<PublicTokenDto>> {
@@ -64,7 +66,8 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
         try {
           const url = await this.storage.getDownloadUrl(att.fileId);
           return { ...att, downloadUrl: url };
-        } catch {
+        } catch (e) {
+          this.logger.warn("[MaterialPublicTokenService] getDownloadUrl failed for attachment", { fileId: att.fileId, error: e });
           return { ...att, downloadUrl: null };
         }
       })

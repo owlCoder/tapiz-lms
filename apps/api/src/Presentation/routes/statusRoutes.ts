@@ -1,9 +1,8 @@
 import { Hono } from "hono";
-import { sql } from "drizzle-orm";
 import * as crypto from "crypto";
 import { db, pool } from "../../Infrastructure/db/index";
-import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../Infrastructure/db/schema/status.schema";
-import { desc, eq, gt, lt } from "drizzle-orm";
+import { incidents, incident_updates, uptime_checks } from "../../Infrastructure/db/schema/status.schema";
+import { desc, eq, gt, lt, sql } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
 import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import {
@@ -17,54 +16,15 @@ import {
   uptimeQuerySchema,
   type SupportedLang,
 } from "../schemas/statusSchemas";
+import {
+  probeHttp,
+  probeDb,
+  pickTranslation,
+  fetchIncidents,
+  recordUptimeCheck,
+} from "../../Application/services/status/StatusService";
+
 const FALLBACK_LANG: SupportedLang = "sr";
-
-async function probeHttp(url: string, degradedMs = 3000): Promise<{ ok: boolean; latency: number | null; status: "operational" | "degraded" | "outage" }> {
-  const start = Date.now();
-  try {
-    const res = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(5000) });
-    const latency = Date.now() - start;
-    const ok = res.ok || res.status < 500;
-    return { ok, latency, status: !ok ? "outage" : latency > degradedMs ? "degraded" : "operational" };
-  } catch {
-    return { ok: false, latency: null, status: "outage" };
-  }
-}
-
-async function probeDb(): Promise<{ ok: boolean; latency: number | null; status: "operational" | "degraded" | "outage" }> {
-  const start = Date.now();
-  try {
-    await db.execute(sql`SELECT 1`);
-    const latency = Date.now() - start;
-    return { ok: true, latency, status: latency > 2000 ? "degraded" : "operational" };
-  } catch {
-    return { ok: false, latency: null, status: "outage" };
-  }
-}
-
-function pickTranslation(original: string, translations: IncidentTranslations | null | undefined, lang: SupportedLang): string {
-  if (lang === FALLBACK_LANG || !translations) return original;
-  return (translations as Record<string, string>)[lang] ?? original;
-}
-
-async function fetchIncidents() {
-  const incidentRows = await db
-    .select()
-    .from(incidents)
-    .orderBy(desc(incidents.created_at))
-    .limit(20);
-
-  const incidentIds = incidentRows.map(i => i.id);
-  const updateRows = incidentIds.length > 0
-    ? await db
-        .select()
-        .from(incident_updates)
-        .where(sql`incident_id = ANY(ARRAY[${sql.raw(incidentIds.join(","))}]::int[])`)
-        .orderBy(desc(incident_updates.created_at))
-    : [];
-
-  return { incidentRows, updateRows };
-}
 
 export function createStatusRouter(): Hono {
   const router = new Hono();
@@ -121,26 +81,17 @@ export function createStatusRouter(): Hono {
     }));
 
     // Fire-and-forget uptime record (max one per hour per service)
-    const now = new Date();
-    const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
     db.select({ checked_at: uptime_checks.checked_at })
       .from(uptime_checks)
       .where(gt(uptime_checks.checked_at, oneHourAgo))
       .limit(1)
       .then(recent => {
         if (recent.length > 0) return;
-        const rows = [
-          { service_name: "Tapiz REST API",  status: "up" as const, response_time_ms: dbProbe.latency ?? null },
-          { service_name: "PostgreSQL",       status: dbProbe.ok ? "up" as const : "down" as const, response_time_ms: dbProbe.latency ?? null },
-          ...(STORAGE_URL ? [{ service_name: "Tapiz Storage Service", status: storageProbe!.ok ? "up" as const : "down" as const, response_time_ms: storageProbe!.latency ?? null }] : []),
-          ...(MAIL_URL    ? [{ service_name: "Tapiz Email Service",   status: mailProbe!.ok   ? "up" as const : "down" as const, response_time_ms: mailProbe!.latency   ?? null }] : []),
-          ...(PDF_URL     ? [{ service_name: "Tapiz PDF Service",     status: pdfProbe!.ok    ? "up" as const : "down" as const, response_time_ms: pdfProbe!.latency    ?? null }] : []),
-          ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok  ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency  ?? null }] : []),
-        ];
-        const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        db.delete(uptime_checks).where(lt(uptime_checks.checked_at, thirtyDaysAgo))
-          .then(() => db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now }))))
-          .catch(() => {});
+        recordUptimeCheck(
+          { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe },
+          { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL },
+        ).catch(() => {});
       })
       .catch(() => {});
 
@@ -180,21 +131,13 @@ export function createStatusRouter(): Hono {
       EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health") : null,
     ]);
 
-    const now = new Date();
-    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-    await db.delete(uptime_checks).where(lt(uptime_checks.checked_at, thirtyDaysAgo));
+    await recordUptimeCheck(
+      { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe },
+      { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL },
+    );
 
-    const rows = [
-      { service_name: "Tapiz REST API",        status: "up" as const, response_time_ms: dbProbe.latency ?? null },
-      { service_name: "PostgreSQL",            status: dbProbe.ok ? "up" as const : "down" as const, response_time_ms: dbProbe.latency ?? null },
-      ...(STORAGE_URL ? [{ service_name: "Tapiz Storage Service", status: storageProbe!.ok ? "up" as const : "down" as const, response_time_ms: storageProbe!.latency ?? null }] : []),
-      ...(MAIL_URL    ? [{ service_name: "Tapiz Email Service",   status: mailProbe!.ok   ? "up" as const : "down" as const, response_time_ms: mailProbe!.latency   ?? null }] : []),
-      ...(PDF_URL     ? [{ service_name: "Tapiz PDF Service",     status: pdfProbe!.ok    ? "up" as const : "down" as const, response_time_ms: pdfProbe!.latency    ?? null }] : []),
-      ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok  ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency  ?? null }] : []),
-    ];
-
-    await db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now })));
-    return c.json({ ok: true, checked: rows.length });
+    const rowCount = [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe].filter(Boolean).length + 1;
+    return c.json({ ok: true, checked: rowCount });
   });
 
   // ── Public uptime stats ───────────────────────────────────────────────────
@@ -281,7 +224,7 @@ export function createStatusRouter(): Hono {
     return c.json({ id: inc.id }, 201);
   });
 
-  // PATCH /api/status/admin/incidents/:id — update incident fields + translations
+  // PATCH /api/status/admin/incidents/:id
   router.patch("/admin/incidents/:id", async (c) => {
     const { id } = parseParams(c, incidentIdParamSchema);
     const body = await parseBody(c, updateIncidentBodySchema);
@@ -317,7 +260,7 @@ export function createStatusRouter(): Hono {
     return c.json({ id: upd.id }, 201);
   });
 
-  // PATCH /api/status/admin/updates/:id — update message or translations
+  // PATCH /api/status/admin/updates/:id
   router.patch("/admin/updates/:id", async (c) => {
     const { id } = parseParams(c, updateIdParamSchema);
     const body = await parseBody(c, updateIncidentUpdateBodySchema);

@@ -6,12 +6,14 @@ import type { IPostRepository } from "../../../Domain/repositories/post/IPostRep
 import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(
     private readonly postRepo: IPostRepository,
     private readonly attachmentRepo: IPostAttachmentRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   async upload(
@@ -37,6 +39,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`);
     } catch (e) {
+      this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -62,8 +65,8 @@ export class PostAttachmentService implements IPostAttachmentService {
 
     try {
       await this.storage.delete(attachResult.value.fileId);
-    } catch {
-      // best-effort: storage delete failed, still clean up the DB record
+    } catch (e) {
+      this.logger.warn("[PostAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
 
     const deleteResult = await this.attachmentRepo.delete(attachmentId, postId);
@@ -80,6 +83,7 @@ export class PostAttachmentService implements IPostAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
       return Ok(url);
     } catch (e) {
+      this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }

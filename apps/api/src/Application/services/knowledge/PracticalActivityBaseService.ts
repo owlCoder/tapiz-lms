@@ -16,11 +16,13 @@ import type {
   GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
     private readonly repo: IPracticalActivityRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   getActivities(subjectId: number, visibleOnly: boolean): Promise<Result<PracticalActivitySummaryDto[]>> {
@@ -74,6 +76,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `practical-activities/${activityId}`);
     } catch (e) {
+      this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -91,7 +94,9 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (attachResult.value.activity_id !== activityId) return Err("Fajl ne pripada ovoj aktivnosti", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    try { await this.storage.delete(attachResult.value.fileId); } catch { /* best-effort */ }
+    try { await this.storage.delete(attachResult.value.fileId); } catch (e) {
+      this.logger.warn("[PracticalActivityBaseService.deleteAttachment] storage delete failed (best-effort)", { attachmentId, error: e });
+    }
 
     return this.repo.deleteAttachment(attachmentId);
   }
@@ -105,6 +110,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
       return Ok(url);
     } catch (e) {
+      this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -144,6 +150,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `submissions/${activityId}/${studentId}`);
     } catch (e) {
+      this.logger.error("[PracticalActivityBaseService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -173,7 +180,9 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       return Err("Fajl ne pripada vašoj predaji", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
-    try { await this.storage.delete(fileResult.value.fileId); } catch { /* best-effort */ }
+    try { await this.storage.delete(fileResult.value.fileId); } catch (e) {
+      this.logger.warn("[PracticalActivityBaseService.deleteSubmissionFile] storage delete failed (best-effort)", { fileId, error: e });
+    }
 
     return this.repo.deleteSubmissionFile(fileId, submissionResult.value.id);
   }
@@ -197,6 +206,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       const url = await this.storage.getDownloadUrl(fileResult.value.fileId);
       return Ok(url);
     } catch (e) {
+      this.logger.error("[PracticalActivityBaseService.getSubmissionFileDownloadUrl] storage error", { fileId, error: e });
       const msg = e instanceof Error ? e.message : String(e);
       return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
     }

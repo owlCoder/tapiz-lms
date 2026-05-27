@@ -2,10 +2,14 @@ import { Result, Ok } from "../../../shared/result";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
+import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
 import { IFormResponseService, FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormResponseService implements IFormResponseService {
-  constructor(private formResponseRepo: IFormResponseRepository) {}
+  constructor(
+    private formResponseRepo: IFormResponseRepository,
+    private formPublicRepo: IFormPublicRepository,
+  ) {}
 
   async getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
     return this.formResponseRepo.getResponses(formId);
@@ -45,6 +49,13 @@ export class FormResponseService implements IFormResponseService {
     });
 
     return Ok({ questions: stats });
+  }
+
+  async getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>> {
+    const formResult = await this.formPublicRepo.findPublicByToken(token);
+    if (!formResult.ok) return formResult;
+    if (!formResult.value) return Ok(null);
+    return this.getResponseStats(formResult.value.id);
   }
 
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {

@@ -35,6 +35,14 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/public/:token/results", async (c) => {
+    const { token } = parseParams(c, tokenParamSchema);
+    const result = await svc.getResponseStatsByToken(token);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return c.json({ error: "Forma nije pronađena" }, 404);
+    return c.json(result.value);
+  });
+
   r.post("/public/:token/submit", async (c) => {
     const { token } = parseParams(c, tokenParamSchema);
     const body = await parseBody(c, submitResponseSchema);

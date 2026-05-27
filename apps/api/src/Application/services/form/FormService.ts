@@ -26,6 +26,7 @@ export class FormService implements IFormService {
 
   getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId); }
   getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStats(formId); }
+  getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStatsByToken(token); }
   submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> { return this.response.submitResponse(token, answers, ip); }
   deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> { return this.response.deleteResponse(responseId, assistantId); }
   updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> { return this.response.updateResponse(responseId, assistantId, answers); }

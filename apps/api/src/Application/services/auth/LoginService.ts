@@ -12,6 +12,7 @@ import type { IUniversityRepository } from "../../../Domain/repositories/institu
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Student } from "../../../Domain/models/Student";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
@@ -42,6 +43,7 @@ export class LoginService implements ILoginService {
     private readonly facultyRepo: IFacultyRepository,
     private readonly superAdminRepo: ISuperAdminRepository,
     private readonly facultyManagerRepo: IFacultyManagerRepository,
+    private readonly logger: ILogger,
   ) {
     const superAdminStrategy = new SuperAdminLoginStrategy(
       this.superAdminRepo,
@@ -237,6 +239,7 @@ export class LoginService implements ILoginService {
       if (result) return result;
     }
 
+    this.logger.warn("[LoginService] failed login attempt", { email });
     return Err("Pogresan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
   }
 

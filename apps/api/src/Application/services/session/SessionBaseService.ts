@@ -226,7 +226,9 @@ export class SessionBaseService implements ISessionBaseService {
         absentCount: Math.max(0, totalEnrolled - presentCount),
         totalEnrolled,
       });
-    } catch { /* fire-and-forget */ }
+    } catch (e) {
+      this.logger.warn("[SessionBaseService._sendSummaryEmail] failed (fire-and-forget)", { assistantId, sessionId: session.id, error: e });
+    }
   }
 
   private async _ensureEnrollmentWarm(subjectId: number): Promise<void> {
