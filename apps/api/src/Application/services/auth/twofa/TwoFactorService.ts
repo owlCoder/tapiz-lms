@@ -35,7 +35,7 @@ export class TwoFactorService implements ITwoFactorService {
     private readonly superAdminRepo?: ISuperAdminRepository,
     private readonly facultyManagerRepo?: IFacultyManagerRepository,
   ) {
-    this.totpSetup = new TotpSetupService(studentRepo, assistantRepo, superAdminRepo, facultyManagerRepo);
+    this.totpSetup = new TotpSetupService(studentRepo, assistantRepo);
   }
 
   // ── Email OTP ────────────────────────────────────────────────────────────

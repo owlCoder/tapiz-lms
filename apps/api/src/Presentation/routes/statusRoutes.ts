@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import * as crypto from "crypto";
 import { db, pool } from "../../Infrastructure/db/index";
 import { incidents, incident_updates, uptime_checks } from "../../Infrastructure/db/schema/status.schema";
-import { desc, eq, gt, lt, sql } from "drizzle-orm";
+import { eq, gt, sql } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
 import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import {

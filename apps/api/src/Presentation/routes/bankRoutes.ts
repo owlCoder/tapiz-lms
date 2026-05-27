@@ -15,9 +15,7 @@ import {
   drawRandomQuerySchema,
   pageQuerySchema,
   questionIdParamSchema,
-  setQuestionTagsBodySchema,
   subjectIdParamSchema,
-  tagIdParamSchema,
   updateQuestionBodySchema,
 } from "../schemas/knowledgeSchemas";
 

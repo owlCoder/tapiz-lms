@@ -1,9 +1,8 @@
-import { sql, desc, gt, lt } from "drizzle-orm";
+import { sql, desc, lt } from "drizzle-orm";
 import { db } from "../../../Infrastructure/db/index";
 import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../../Infrastructure/db/schema/status.schema";
 
 export type ServiceStatus = "operational" | "degraded" | "outage";
-export type SupportedLang = "sr" | "en" | "sr-Cyrl";
 
 export type ProbeResult = {
   ok: boolean;
@@ -14,7 +13,7 @@ export type ProbeResult = {
 export type IncidentRow = typeof incidents.$inferSelect;
 export type IncidentUpdateRow = typeof incident_updates.$inferSelect;
 
-const FALLBACK_LANG: SupportedLang = "sr";
+const FALLBACK_LANG = "sr";
 
 export async function probeHttp(url: string, degradedMs = 3000): Promise<ProbeResult> {
   const start = Date.now();
@@ -42,7 +41,7 @@ export async function probeDb(): Promise<ProbeResult> {
 export function pickTranslation(
   original: string,
   translations: IncidentTranslations | null | undefined,
-  lang: SupportedLang,
+  lang: string,
 ): string {
   if (lang === FALLBACK_LANG || !translations) return original;
   return (translations as Record<string, string>)[lang] ?? original;

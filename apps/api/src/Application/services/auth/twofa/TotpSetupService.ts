@@ -4,8 +4,6 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import type { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
-import type { ISuperAdminRepository } from "../../../../Domain/repositories/admin/ISuperAdminRepository";
-import type { IFacultyManagerRepository } from "../../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { TotpSetupResult } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { cacheKey } from "../../../../shared/cacheKey";
@@ -30,8 +28,6 @@ export class TotpSetupService {
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
-    private readonly superAdminRepo?: ISuperAdminRepository,
-    private readonly facultyManagerRepo?: IFacultyManagerRepository,
   ) {}
 
   async initTotpSetup(userId: number, role: "assistant" | "student", appName = "Tapiz"): Promise<Result<TotpSetupResult>> {
