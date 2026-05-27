@@ -16,7 +16,6 @@ export function createTodoRouter(todoService: ITodoService): Hono {
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, createTodoSchema);
-    if (!body) return c.res;
     const result = await todoService.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -24,7 +23,6 @@ export function createTodoRouter(todoService: ITodoService): Hono {
 
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateTodoSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, todoIdParamSchema);
     const result = await todoService.update(id, c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

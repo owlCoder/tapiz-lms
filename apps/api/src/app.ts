@@ -4,6 +4,7 @@ import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 import { db } from "./Infrastructure/db/index";
 import { buildContainer } from "./Infrastructure/di/container";
+import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { swaggerUI } from "@hono/swagger-ui";
 import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
@@ -81,5 +82,6 @@ app.use("*", cors({
 }));
 
 registerRoutes(app, db);
+app.onError(errorHandler);
 
 export { app };

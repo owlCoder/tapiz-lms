@@ -72,7 +72,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, createSubjectSchema);
-    if (!body) return c.res;
     const result = await svc.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -80,7 +79,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.patch("/reorder", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, reorderSchema);
-    if (!body) return c.res;
     const result = await svc.reorder(c.get("user").sub, body.orderedIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Redosled predmeta sačuvan" });
@@ -95,7 +93,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateSubjectSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, idParamSchema);
     const result = await svc.update(c.get("user").sub, id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -118,7 +115,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.post("/:id/enroll", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, enrollStudentSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, idParamSchema);
     const result = await svc.enrollStudent(c.get("user").sub, id, parseInt(String(body.studentId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -127,7 +123,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.post("/:id/enroll-bulk", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, enrollStudentsBulkSchema);
-    if (!body) return c.res;
     const { id: subjectId } = parseParams(c, idParamSchema);
     const ids = body.studentIds.map(id => parseInt(String(id)));
     const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
@@ -152,7 +147,6 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
 
   r.post("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, addAssistantSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, idParamSchema);
     const result = await svc.addAssistant(c.get("user").sub, id, parseInt(String(body.assistantId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);

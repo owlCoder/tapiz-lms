@@ -41,7 +41,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/register", async (c) => {
     const body = await parseBody(c, registerStudentSchema);
-    if (!body) return c.res;
     const result = await svc.registerStudent({
       smer: body.smer,
       indexNumber: parseInt(String(body.indexNumber)),
@@ -58,7 +57,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/login", async (c) => {
     const body = await parseBody(c, loginSchema);
-    if (!body) return c.res;
     const result = await svc.login(body.email, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -66,7 +64,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/verify-2fa", async (c) => {
     const body = await parseBody(c, verify2faSchema);
-    if (!body) return c.res;
     const { email, code } = body;
     const result = await svc.verify2FA(email, code);
     if (!result.ok) return sendError(c, result.error, 403);
@@ -114,7 +111,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/change-password", authenticate, authorize("student"), async (c) => {
     const body = await parseBody(c, changePasswordSchema);
-    if (!body) return c.res;
     const result = await svc.changeStudentPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno promenjena" });
@@ -122,7 +118,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/change-password-assistant", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, changePasswordSchema);
-    if (!body) return c.res;
     const result = await svc.changeAssistantPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno promenjena" });
@@ -136,7 +131,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.patch("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateAssistantProfileSchema);
-    if (!body) return c.res;
     const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, email: body.email, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
@@ -144,7 +138,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/deactivate-account", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, deactivateSchema);
-    if (!body) return c.res;
     const result = await svc.deactivateAssistant(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Nalog je deaktiviran" });
@@ -158,7 +151,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.patch("/student-profile", authenticate, authorize("student"), async (c) => {
     const body = await parseBody(c, updateStudentProfileSchema);
-    if (!body) return c.res;
     const result = await svc.updateStudentProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, grupa: body.grupa ?? null, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Podaci su uspešno ažurirani" });
@@ -166,7 +158,6 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/deactivate-student-account", authenticate, authorize("student"), async (c) => {
     const body = await parseBody(c, deactivateSchema);
-    if (!body) return c.res;
     const result = await svc.deactivateStudent(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Nalog je deaktiviran" });
@@ -187,14 +178,12 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/request-password-reset", async (c) => {
     const body = await parseBody(c, requestPasswordResetSchema);
-    if (!body) return c.res;
     await svc.requestPasswordReset(body.email);
     return c.json({ message: "Ako email postoji, link za reset je poslat" });
   });
 
   r.post("/confirm-password-reset", async (c) => {
     const body = await parseBody(c, confirmPasswordResetSchema);
-    if (!body) return c.res;
     const result = await svc.confirmPasswordReset(body.token, body.newPassword);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je uspešno resetovana" });

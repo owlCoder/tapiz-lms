@@ -19,7 +19,6 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
 
   r.post("/generate", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, generateSessionSchema);
-    if (!body) return c.res;
     const result = await svc.generateQR(
       c.get("user").sub,
       parseInt(String(body.subjectId)),
@@ -66,7 +65,6 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
 
   r.post("/invalidate", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, invalidateSessionSchema);
-    if (!body) return c.res;
     const result = await svc.deactivateSession(c.get("user").sub, parseInt(String(body.sessionId)));
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });

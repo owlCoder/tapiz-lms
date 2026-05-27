@@ -22,7 +22,6 @@ export function createNewsRouter(newsService: INewsService): Hono {
 
   r.post("/", authenticate, authorize("super_admin"), async (c) => {
     const body = await parseBody(c, createNewsSchema);
-    if (!body) return c.res;
     const result = await newsService.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -31,7 +30,6 @@ export function createNewsRouter(newsService: INewsService): Hono {
   r.patch("/:id", authenticate, authorize("super_admin"), async (c) => {
     const { id } = parseParams(c, newsIdParamSchema);
     const body = await parseBody(c, updateNewsSchema);
-    if (!body) return c.res;
     const result = await newsService.update(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

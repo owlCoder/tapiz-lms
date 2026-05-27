@@ -17,7 +17,6 @@ export function createAssistantRouter(assistantService: IAssistantService): Hono
 
   r.patch("/me/institution", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateInstitutionSchema);
-    if (!body) return c.res;
     const data = {
       universityId: body.universityId ?? null,
       facultyId: body.facultyId ?? null,

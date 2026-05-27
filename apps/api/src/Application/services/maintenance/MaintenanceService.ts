@@ -1,7 +1,8 @@
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import type { IMaintenanceService, MaintenanceState } from "../../../Domain/services/maintenance/IMaintenanceService";
+import { cacheKey } from "../../../shared/cacheKey";
 
-const KEY = "maintenance:state";
+const KEY = cacheKey("maintenance", "state");
 
 export class MaintenanceService implements IMaintenanceService {
   private redis() {

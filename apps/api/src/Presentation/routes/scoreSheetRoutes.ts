@@ -38,7 +38,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
   // Named routes before wildcard /:id
   r.post("/transfer", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, transferSchema);
-    if (!body) return c.res;
     const result = await svc.transferPoints(c.get("user").sub, body.sourceSheetId, body.targetSheetId, body.columnMapping);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -46,7 +45,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.put("/cells", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, setCellSchema);
-    if (!body) return c.res;
     const result = await svc.setCellValue(c.get("user").sub, body.rowId, body.columnId, body.value ?? "");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true });
@@ -54,7 +52,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.patch("/columns/:colId", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateColumnSchema);
-    if (!body) return c.res;
     const { colId } = parseParams(c, columnIdParamSchema);
     const result = await svc.updateColumn(c.get("user").sub, colId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -84,7 +81,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, createSheetSchema);
-    if (!body) return c.res;
     const result = await svc.createSheet(c.get("user").sub, body.subjectId, body.name, body.academicYear);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -92,7 +88,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.patch("/:id/rename", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, renameSheetSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, sheetIdParamSchema);
     const result = await svc.renameSheet(c.get("user").sub, id, body.name);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -101,7 +96,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.post("/:id/restore-snapshot", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, restoreSnapshotSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, sheetIdParamSchema);
     const result = await svc.restoreSnapshot(c.get("user").sub, id, body.snapshot);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -117,7 +111,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.post("/:id/columns", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, addColumnSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, sheetIdParamSchema);
     const result = await svc.addColumn(c.get("user").sub, id, body.name, body.type, body.maxPoints ?? null, body.formula ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -126,7 +119,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.post("/:id/columns/reorder", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, reorderColumnsSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, sheetIdParamSchema);
     const result = await svc.reorderColumns(c.get("user").sub, id, body.orderedIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -135,7 +127,6 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
 
   r.post("/:id/rows", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, addRowSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, sheetIdParamSchema);
     const result = await svc.addRow(c.get("user").sub, id, body.studentId ?? null, body.studentName ?? null, body.indexNumber ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

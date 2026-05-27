@@ -21,7 +21,6 @@ export function createFormRouter(formService: IFormService): Hono {
 
   r.post("/", authenticate, authorize("assistant"), requireFeature("forms"), async (c) => {
     const body = await parseBody(c, createFormSchema);
-    if (!body) return c.res;
     const result = await svc.create(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -49,7 +48,6 @@ export function createFormRouter(formService: IFormService): Hono {
   r.post("/public/:token/submit", async (c) => {
     const { token } = parseParams(c, tokenParamSchema);
     const body = await parseBody(c, submitResponseSchema);
-    if (!body) return c.res;
     const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const result = await svc.submitResponse(token, body.answers, ip);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -66,7 +64,6 @@ export function createFormRouter(formService: IFormService): Hono {
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateFormSchema);
-    if (!body) return c.res;
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.update(id, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -97,7 +94,6 @@ export function createFormRouter(formService: IFormService): Hono {
   r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
     parseParams(c, formIdParamSchema);
     const body = await parseBody(c, updateResponseSchema);
-    if (!body) return c.res;
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.updateResponse(responseId, c.get("user").sub, body.answers);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

@@ -31,7 +31,7 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
       service: "tapiz-rest-api",
-      version: process.env.NPM_PACKAGE_VERSION ?? "1.0.0",
+      version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
       environment: process.env.NODE_ENV ?? "development",
       node: { version: process.version, platform: os.platform(), arch: os.arch() },
       database: {

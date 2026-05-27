@@ -21,5 +21,5 @@ async function shutdown() {
   await pool.end().catch((err) => logger.error("DB pool shutdown failed", err));
 }
 
-process.on("SIGTERM", shutdown);
+process.on("SIGTERM", () => shutdown().then(() => process.exit(0)));
 process.on("SIGINT",  () => shutdown().then(() => process.exit(0)));

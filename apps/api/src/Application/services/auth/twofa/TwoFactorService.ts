@@ -16,13 +16,9 @@ import { generateCode } from "../../../../Domain/utils/generateCode";
 import type { ILogger } from "../../../../Domain/ports/ILogger";
 import { cacheKey } from "../../../../shared/cacheKey";
 import { TotpSetupService } from "./TotpSetupService";
+import { buildTotp } from "../../../../Infrastructure/utils/totpHelper";
 
 const TWO_FA_TTL = 15 * 60;  // 15 min
-
-async function getTOTP(secret: string): Promise<{ validate: (opts: { token: string; window: number }) => number | null }> {
-  const OTPAuth = await import("otpauth") as any;
-  return new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secret), digits: 6, period: 30 });
-}
 
 export class TwoFactorService implements ITwoFactorService {
   private readonly totpSetup: TotpSetupService;
@@ -185,7 +181,7 @@ export class TwoFactorService implements ITwoFactorService {
 
     if (totpSecret) {
       try {
-        const totp = await getTOTP(totpSecret);
+        const totp = buildTotp(totpSecret);
         const delta = totp.validate({ token: code, window: 1 });
         if (delta !== null) return "ok";
       } catch { /* otpauth not available */ }
