@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Враћање верзије...",
     "restoreTitle": "Враћање верзије",
-    "restoreLabel": "Врати"
+    "restoreLabel": "Врати",
+    "savedCount": "Сачуване верзије: {{count}}/30"
   },
   "pagination": {
     "prev": "Претходна",
@@ -146,5 +147,11 @@
     "confirmBtn": "Потврди",
     "cancelBtn": "Откажи",
     "addBtn": "Додај"
+  },
+  "exportDialog": {
+    "title": "Извоз у PDF",
+    "description": "Одаберите колоне које желите да укључите у PDF.",
+    "selectAll": "Све колоне",
+    "confirm": "Извези PDF"
   }
 }

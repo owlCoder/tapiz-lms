@@ -133,5 +133,13 @@
     "addOption": "Add option",
     "required": "Required field",
     "remove": "Remove question"
+  },
+  "publicResults": {
+    "title": "Survey Results",
+    "subtitle": "Overview of collected responses",
+    "notFound": "Results not available",
+    "notFoundMsg": "This survey does not exist or the results are not publicly shared.",
+    "shareResults": "Share Results",
+    "linkCopied": "Results link copied."
   }
 }

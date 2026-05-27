@@ -134,5 +134,13 @@
     "addOption": "Dodaj opciju",
     "required": "Obavezno polje",
     "remove": "Ukloni pitanje"
+  },
+  "publicResults": {
+    "title": "Rezultati ankete",
+    "subtitle": "Pregled prikupljenih odgovora",
+    "notFound": "Rezultati nisu dostupni",
+    "notFoundMsg": "Ova anketa ne postoji ili rezultati nisu javno objavljeni.",
+    "shareResults": "Podeli rezultate",
+    "linkCopied": "Link za rezultate je kopiran."
   }
 }

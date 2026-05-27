@@ -33,6 +33,7 @@ export const FormsPage = lazyWithNs(() => import("../../pages/assistant/forme/Fo
 export const TodosPage = lazyWithNs(() => import("../../pages/assistant/TodosPage"), ["common"]);
 
 export const PublicFormPage = lazyWithNs(() => import("../../pages/public/PublicFormPage"), ["forms"]);
+export const PublicFormResultsPage = lazyWithNs(() => import("../../pages/public/PublicFormResultsPage"), ["forms"]);
 export const PublicMaterialPage = lazyWithNs(() => import("../../pages/public/PublicMaterialPage"), ["common"]);
 export const LandingPage = lazyWithNs(() => import("../../pages/public/LandingPage"), ["landing"]);
 export const StatusPage = lazyWithNs(() => import("../../pages/public/StatusPage"), ["misc"]);

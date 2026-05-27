@@ -2,3 +2,4 @@
 export { exportFormResponsesExcel, exportFormResponsesPdf } from "./useFormExport";
 export { useForms } from "./useFormQueries";
 export { usePublicFormPage } from "./usePublicFormPage";
+export { usePublicFormStats } from "./usePublicFormStats";

@@ -73,6 +73,12 @@ export function FormResponsesView({ form, onBack }: Props) {
     showToast(t("responses.toastLinkCopied"), true);
   };
 
+  const copyResultsLink = () => {
+    const url = `${window.location.origin}/forms/${form.publicToken}/results`;
+    navigator.clipboard.writeText(url);
+    showToast(t("publicResults.linkCopied"), true);
+  };
+
   const handleExportExcel = async () => {
     if (!data) return;
     setExportingExcel(true);
@@ -127,6 +133,7 @@ export function FormResponsesView({ form, onBack }: Props) {
           action={
             <FormResponsesHeaderActions
               onCopyLink={copyLink}
+              onCopyResultsLink={copyResultsLink}
               onExportExcel={handleExportExcel}
               onExportPdf={handleExportPdf}
               onBack={onBack}

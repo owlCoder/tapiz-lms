@@ -133,5 +133,13 @@
     "addOption": "Ajouter une option",
     "required": "Champ obligatoire",
     "remove": "Supprimer la question"
+  },
+  "publicResults": {
+    "title": "Résultats du sondage",
+    "subtitle": "Aperçu des réponses collectées",
+    "notFound": "Résultats non disponibles",
+    "notFoundMsg": "Ce sondage n'existe pas ou les résultats ne sont pas partagés publiquement.",
+    "shareResults": "Partager les résultats",
+    "linkCopied": "Lien des résultats copié."
   }
 }

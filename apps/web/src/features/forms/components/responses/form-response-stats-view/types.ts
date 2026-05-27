@@ -1,7 +1,11 @@
 import type { FormQuestionStat } from "../../../models/FormResponseStats";
 
+import type { FormResponseStatsDto } from "../../../models/FormResponseStats";
+
 export interface FormResponseStatsViewProps {
-  formId: number;
+  formId?: number;
+  stats?: FormResponseStatsDto;
+  loading?: boolean;
 }
 
 export interface BarOptionProps {

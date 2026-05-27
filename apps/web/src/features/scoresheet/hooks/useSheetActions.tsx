@@ -43,20 +43,6 @@ export function useSheetActions(
   const [showTransfer, setShowTransfer] = useState(false);
   const [showHistory, setShowHistory]   = useState(false);
 
-  const handleRestoreVersion = useCallback(async (snapshot: SheetFull): Promise<void> => {
-    if (!activeSheetId) return;
-    try {
-      await scoreSheetService.restoreSnapshot(activeSheetId, snapshot);
-      // Invalidate so the grid re-fetches the fully restored state from the server.
-      await qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
-      showToast("Tabela je vracena na izabranu verziju.", true);
-    } catch {
-      // Fallback: update local cache so the user sees the result immediately.
-      qc.setQueryData(qk.sheet(activeSheetId), snapshot);
-      showToast("Tabela je vracena (lokalno). Osvježite stranicu radi sinhronizacije.", true);
-    }
-  }, [qc, activeSheetId, showToast]);
-
   const handleRenameCol = useCallback(async (id: number, name: string) => {
     await scoreSheetService.updateColumn(id, { name });
     qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
@@ -184,14 +170,24 @@ export function useSheetActions(
     finally { setExportingExcel(false); }
   }, [sheet, showToast, t]);
 
-  const handlePdfExport = useCallback(async () => {
+  const [showExportDialog, setShowExportDialog] = useState(false);
+
+  const handlePdfExport = useCallback(() => {
+    if (!sheet) return;
+    setShowExportDialog(true);
+  }, [sheet]);
+
+  const handlePdfExportConfirm = useCallback(async (exportColumns: string[]) => {
     if (!sheet) return;
     setExportingPdf(true);
     try {
-      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API);
+      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API, exportColumns);
       showToast(t("toasts.pdfCreated"), true);
     } catch { showToast(t("toasts.pdfError"), false); }
-    finally { setExportingPdf(false); }
+    finally {
+      setExportingPdf(false);
+      setShowExportDialog(false);
+    }
   }, [sheet, showToast, t]);
 
   const handleRefetchSheet = useCallback(async () => {
@@ -225,10 +221,11 @@ export function useSheetActions(
     showNewSheet, setShowNewSheet,
     showTransfer, setShowTransfer,
     showHistory, setShowHistory,
-    handleRestoreVersion, handleRenameCol, handleToggleHide,
+    handleRenameCol, handleToggleHide,
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
     handleAddRow, handleDeleteSheet, handleCreateSheet,
-    handleExcelExport, handlePdfExport, handleRefetchSheet, handleLockToggle,
+    handleExcelExport, handlePdfExport, handlePdfExportConfirm, handleRefetchSheet, handleLockToggle,
+    showExportDialog, setShowExportDialog,
   };
 }

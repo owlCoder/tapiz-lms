@@ -47,4 +47,7 @@ export const formService = {
 
   submitPublic: (token: string, answers: Record<string, string | string[]>) =>
     apiClient.post<{ message: string }>(`/forms/public/${token}/submit`, { answers }),
+
+  getPublicStats: (token: string) =>
+    apiClient.get<FormResponseStatsDto>(`/forms/public/${token}/results`),
 };

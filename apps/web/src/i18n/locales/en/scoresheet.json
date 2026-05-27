@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Restoring version...",
     "restoreTitle": "Restore version",
-    "restoreLabel": "Restore"
+    "restoreLabel": "Restore",
+    "savedCount": "Saved versions: {{count}}/30"
   },
   "pagination": {
     "prev": "Previous",
@@ -146,5 +147,11 @@
     "confirmBtn": "Confirm",
     "cancelBtn": "Cancel",
     "addBtn": "Add"
+  },
+  "exportDialog": {
+    "title": "Export to PDF",
+    "description": "Select the columns you want to include in the PDF.",
+    "selectAll": "All columns",
+    "confirm": "Export PDF"
   }
 }

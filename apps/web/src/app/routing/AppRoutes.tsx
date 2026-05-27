@@ -35,6 +35,7 @@ import {
   NotFoundPage,
   PostsPage,
   PublicFormPage,
+  PublicFormResultsPage,
   PublicMaterialPage,
   QrConfirmPage,
   QRPage,
@@ -101,6 +102,7 @@ export function AppRoutes() {
       />
       <Route path="/qr-confirm" element={<QrConfirmPage />} />
       <Route path="/forms/:token" element={<PublicFormPage />} />
+      <Route path="/forms/:token/results" element={<PublicFormResultsPage />} />
       <Route path="/public/materials/:token" element={<PublicMaterialPage />} />
       <Route path="/status" element={<StatusPage />} />
       <Route path="/changelog" element={<ChangelogPage />} />

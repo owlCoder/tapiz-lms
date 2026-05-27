@@ -133,5 +133,13 @@
     "addOption": "Lehetőség hozzáadása",
     "required": "Kötelező mező",
     "remove": "Kérdés eltávolítása"
+  },
+  "publicResults": {
+    "title": "Felmérés eredményei",
+    "subtitle": "Az összegyűjtött válaszok áttekintése",
+    "notFound": "Az eredmények nem elérhetők",
+    "notFoundMsg": "Ez a felmérés nem létezik, vagy az eredmények nem nyilvánosak.",
+    "shareResults": "Eredmények megosztása",
+    "linkCopied": "Eredmény-hivatkozás másolva."
   }
 }

@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Verzió visszaállítása...",
     "restoreTitle": "Verzió visszaállítása",
-    "restoreLabel": "Visszaállítás"
+    "restoreLabel": "Visszaállítás",
+    "savedCount": "Mentett verziók: {{count}}/30"
   },
   "pagination": {
     "prev": "Előző",
@@ -146,5 +147,11 @@
     "confirmBtn": "Megerősít",
     "cancelBtn": "Mégsem",
     "addBtn": "Hozzáad"
+  },
+  "exportDialog": {
+    "title": "Exportálás PDF-be",
+    "description": "Válassza ki a PDF-be felvenni kívánt oszlopokat.",
+    "selectAll": "Minden oszlop",
+    "confirm": "PDF exportálása"
   }
 }

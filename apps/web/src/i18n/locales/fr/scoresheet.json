@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Restauration en cours...",
     "restoreTitle": "Restaurer la version",
-    "restoreLabel": "Restaurer"
+    "restoreLabel": "Restaurer",
+    "savedCount": "Versions sauvegardées: {{count}}/30"
   },
   "pagination": {
     "prev": "Précédent",
@@ -146,5 +147,11 @@
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler",
     "addBtn": "Ajouter"
+  },
+  "exportDialog": {
+    "title": "Exporter en PDF",
+    "description": "Sélectionnez les colonnes à inclure dans le PDF.",
+    "selectAll": "Toutes les colonnes",
+    "confirm": "Exporter PDF"
   }
 }
