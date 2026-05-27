@@ -153,11 +153,10 @@ export class FacultyManagerService implements IFacultyManagerService {
       universityId,
       departmentId: data.departmentId ?? null,
       chairId: data.chairId ?? null,
-      plan: "pro",
       isActive: true,
       twoFactorEnabled: false,
       twoFactorMethod: "email",
-    } as any);
+    });
   }
 
   // ── Students ────────────────────────────────────────────────────────────────

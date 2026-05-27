@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, or, ilike, sql, count, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
@@ -40,7 +40,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
 
-      let searchCondition: any = undefined;
+      let searchCondition: SQL | undefined = undefined;
       if (search?.trim()) {
         const trimmed = search.trim().toLowerCase();
         const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
@@ -48,7 +48,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const searchSmer = fullMatch[1]?.toUpperCase();
           const indexNum = parseInt(fullMatch[2], 10);
           const searchYear = parseInt(fullMatch[3], 10);
-          const parts: any[] = [eq(students.indexNumber, indexNum), eq(students.enrollmentYear, searchYear)];
+          const parts: SQL[] = [eq(students.indexNumber, indexNum), eq(students.enrollmentYear, searchYear)];
           if (searchSmer) parts.push(eq(students.smer, searchSmer));
           searchCondition = and(...parts);
         } else if (/^\w*\s*\d+$/.test(trimmed)) {
@@ -56,7 +56,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const searchSmer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
           const prefix = parts.length === 2 ? parts[1] : parts[0];
           const castCond = sql`CAST(${students.indexNumber} AS TEXT) LIKE ${prefix + "%"}`;
-          searchCondition = searchSmer ? and(castCond as any, eq(students.smer, searchSmer)) : castCond;
+          searchCondition = searchSmer ? and(castCond, eq(students.smer, searchSmer)) : castCond;
         } else {
           const term = `%${trimmed}%`;
           searchCondition = or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
@@ -73,7 +73,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         : orderFn(students.lastName);
       const secondaryOrder = sortField === "indexNumber" ? asc(students.lastName) : asc(students.firstName);
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
+      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where);
       const rows = await this.db.select(PUBLIC_COLS).from(students).where(where)
         .orderBy(primaryOrder, secondaryOrder)
         .limit(query.limit).offset((query.page - 1) * query.limit);

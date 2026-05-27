@@ -2,8 +2,8 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import { superAdmins } from "./schema";
-import { createLogger } from "../logging/logger";
+import { superAdmins } from "../src/Infrastructure/db/schema";
+import { createLogger } from "../src/Infrastructure/logging/logger";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const db = drizzle(pool);

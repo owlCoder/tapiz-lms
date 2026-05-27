@@ -1,4 +1,4 @@
-import { eq, asc, ilike, or, and, sql } from "drizzle-orm";
+import { eq, asc, ilike, or, and, sql, SQL } from "drizzle-orm";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
@@ -99,14 +99,14 @@ export class AssistantRepository implements IAssistantRepository {
 
   async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>> {
     try {
-      const conditions: any[] = [];
+      const conditions: SQL[] = [];
       if (universityId) conditions.push(eq(assistants.universityId, universityId));
       if (facultyId) conditions.push(eq(assistants.facultyId, facultyId));
       if (search) conditions.push(or(
         ilike(assistants.firstName, `%${search}%`),
         ilike(assistants.lastName, `%${search}%`),
         ilike(assistants.email, `%${search}%`),
-      ));
+      )!);
       const where = conditions.length > 0 ? and(...conditions) : undefined;
 
       const [{ total }] = await this.db

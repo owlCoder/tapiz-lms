@@ -68,9 +68,9 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
       sheet.rows = rows.map(r => {
         const row = Object.assign(new ScoreRow(), r);
-        row.cells = (cellsByRow.get(r.id) ?? []).map((c: any) => {
+        row.cells = (cellsByRow.get(r.id) ?? []).map((c) => {
           const cell = Object.assign(new ScoreCell(), c);
-          const col = colMap.get(c.column_id);
+          const col = colMap.get((c as { column_id?: number }).column_id!);
           if (col) cell.column = col;
           return cell;
         });

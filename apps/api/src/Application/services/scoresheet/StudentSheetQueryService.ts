@@ -8,6 +8,7 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { cacheKey } from "../../../shared/cacheKey";
 
 const SHEET_TTL = 30; // seconds
@@ -30,10 +31,10 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
         this._fetchSheetView(studentId, sheetId),
       );
       return Ok(view);
-    } catch (err: any) {
-      if (err?.message === "NOT_FOUND")
+    } catch (err: unknown) {
+      if (err instanceof Error && err.message === "NOT_FOUND")
         return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-      if (err?.message === "FORBIDDEN")
+      if (err instanceof Error && err.message === "FORBIDDEN")
         return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
       // Valkey down — fall back directly to DB
       return this._fetchSheetViewAsResult(studentId, sheetId);
@@ -75,12 +76,12 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     return Ok(this._buildView(studentId, sheet));
   }
 
-  private _buildView(studentId: number, sheet: any): StudentSheetView {
-    sheet.columns.sort((a: any, b: any) => a.position - b.position);
-    const studentRow = sheet.rows.find((r: any) => r.studentId === studentId) ?? null;
+  private _buildView(studentId: number, sheet: ScoreSheet): StudentSheetView {
+    sheet.columns.sort((a, b) => a.position - b.position);
+    const studentRow = sheet.rows.find((r) => r.studentId === studentId) ?? null;
     const visibleColumns: SheetColumnView[] = sheet.columns
-      .filter((c: any) => !c.isHidden)
-      .map((c: any) => ({
+      .filter((c) => !c.isHidden)
+      .map((c) => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints,
         position: c.position, formula: c.formula,
       }));

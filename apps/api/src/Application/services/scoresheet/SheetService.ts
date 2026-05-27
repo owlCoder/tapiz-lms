@@ -3,6 +3,7 @@ import { Err, Ok, Result } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -139,8 +140,8 @@ export class SheetService implements ISheetService {
     // New columns: create in parallel
     const createResults = await Promise.all(
       newCols.map(c => this.columnRepo.addColumn({
-        name: c.name, type: c.type as any, maxPoints: c.maxPoints,
-        formula: c.formula, position: c.position, sheet: { id: sheetId } as any,
+        name: c.name, type: c.type, maxPoints: c.maxPoints,
+        formula: c.formula, position: c.position, sheet: { id: sheetId } as ScoreSheet,
       })),
     );
     for (let i = 0; i < newCols.length; i++) {
@@ -151,7 +152,7 @@ export class SheetService implements ISheetService {
 
     // ── 2. Rows: delete rows not in snapshot, add rows missing from live ──
     const snapRowKey  = (r: SheetRowView) => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
-    const liveRowKey  = (r: any)          => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
+    const liveRowKey  = (r: ScoreRow)     => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
 
     const snapRowByKey = new Map(snapshot.rows.map(r => [snapRowKey(r), r]));
     const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
@@ -180,7 +181,7 @@ export class SheetService implements ISheetService {
           studentName: snapRow.studentName,
           indexNumber: snapRow.indexNumber,
           position:    snapRow.position,
-          sheet:       { id: sheetId } as any,
+          sheet:       { id: sheetId } as ScoreSheet,
         });
         if (!created.ok) return created;
         targetRowId = created.value.id;

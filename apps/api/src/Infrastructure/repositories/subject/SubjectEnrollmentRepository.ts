@@ -1,4 +1,4 @@
-import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
+import { eq, and, or, asc, ilike, count, not, inArray, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -79,14 +79,14 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)
         .where(eq(studentSubjects.subject_id, subjectId));
 
-      const conditions: any[] = [eq(students.isActive, true), not(inArray(students.id, enrolled))];
+      const conditions: SQL[] = [eq(students.isActive, true), not(inArray(students.id, enrolled))];
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
         const term = `%${search.toLowerCase()}%`;
-        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term)));
+        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term))!);
       }
-      const where = and(...conditions);
+      const where = and(...conditions)!;
 
       const [{ total }] = await this.db.select({ total: count() }).from(students).where(where);
       const rows = await this.db.select({
