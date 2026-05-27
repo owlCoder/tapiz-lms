@@ -81,6 +81,7 @@ export const quizAttempts = pgTable("quiz_attempts", {
   submittedAt:   timestamp("submittedAt", { withTimezone: true }),
   score:         doublePrecision("score"),
   maxScore:      doublePrecision("maxScore"),
+  draftAnswers:  jsonb("draftAnswers").default({}),
 }, (t) => [
   index("idx_quiz_attempts_quiz_student").on(t.quiz_id, t.student_id),
   index("idx_quiz_attempts_student").on(t.student_id),

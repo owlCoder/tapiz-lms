@@ -405,7 +405,7 @@ CREATE TABLE quizzes (
 CREATE TABLE quiz_questions (
   id          SERIAL  PRIMARY KEY,
   quiz_id     INTEGER NOT NULL REFERENCES quizzes(id)   ON DELETE CASCADE,
-  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE RESTRICT,
+  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
   position    INTEGER NOT NULL DEFAULT 0,
   UNIQUE (quiz_id, question_id)
 );
@@ -420,7 +420,8 @@ CREATE TABLE quiz_attempts (
   "startedAt"     TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
   "submittedAt"   TIMESTAMPTZ,
   score           DOUBLE PRECISION,
-  "maxScore"      DOUBLE PRECISION
+  "maxScore"      DOUBLE PRECISION,
+  "draftAnswers"  JSONB            DEFAULT '{}'
 );
 
 -- ── attempt_answers ──────────────────────────────────────────
@@ -572,3 +573,6 @@ CREATE TABLE news_posts (
   updated_at        TIMESTAMPTZ    NOT NULL DEFAULT NOW(),
   published_at      TIMESTAMPTZ
 );
+
+CREATE INDEX IF NOT EXISTS idx_news_posts_published   ON news_posts(is_published, published_at);
+CREATE INDEX IF NOT EXISTS idx_news_posts_created_at  ON news_posts(created_at);

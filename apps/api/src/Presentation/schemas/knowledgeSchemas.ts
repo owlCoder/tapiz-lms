@@ -88,6 +88,10 @@ export const quizSubmitBodySchema = z.object({
   })),
 });
 
+export const saveDraftBodySchema = z.object({
+  answers: z.record(z.string(), z.array(id)),
+});
+
 export const createPracticalBodySchema = z.object({
   title: nonEmptyString.max(300),
   activityType: z.string().max(100).optional(),

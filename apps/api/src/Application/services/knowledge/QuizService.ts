@@ -73,10 +73,7 @@ export class QuizService implements IQuizService {
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const questionIdsResult = await this.quizReadRepo.getQuizQuestionIds(quizId);
-    if (!questionIdsResult.ok) return questionIdsResult;
-
-    const bankResult = await this.questionRepo.findQuestionsByIds(questionIdsResult.value);
+    const bankResult = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
     if (!bankResult.ok) return bankResult;
     const allQuestions = bankResult.value;
 
@@ -95,7 +92,11 @@ export class QuizService implements IQuizService {
 
     const expiresAt = quiz.durationMinutes ? new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
 
-    return Ok({ attemptId: attempt.id, quizId, title: quiz.title, durationMinutes: quiz.durationMinutes, questions: questionsResult.value, startedAt: attempt.startedAt, expiresAt });
+    return Ok({ attemptId: attempt.id, quizId, title: quiz.title, durationMinutes: quiz.durationMinutes, questions: questionsResult.value, startedAt: attempt.startedAt, expiresAt, draftAnswers: attempt.draftAnswers ?? {} });
+  }
+
+  async saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
+    return this.quizAttemptRepo.saveDraft(attemptId, studentId, answers);
   }
 
   async submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {

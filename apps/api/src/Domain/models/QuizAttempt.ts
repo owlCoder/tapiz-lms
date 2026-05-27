@@ -8,4 +8,5 @@ export class QuizAttempt {
   submittedAt!: Date | null;
   score!: number | null;
   maxScore!: number | null;
+  draftAnswers!: Record<number, number[]>;
 }

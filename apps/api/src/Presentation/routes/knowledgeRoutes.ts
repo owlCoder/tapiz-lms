@@ -10,7 +10,7 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { parseParams } from "../middleware/validate";
 import { parseBody } from "../middleware/validate";
-import { attemptIdParamSchema, quizSubmitBodySchema } from "../schemas/knowledgeSchemas";
+import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../schemas/knowledgeSchemas";
 import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema } from "../schemas/knowledgeSchemas";
 
 export function createKnowledgeRouter(
@@ -26,6 +26,19 @@ export function createKnowledgeRouter(
   r.route("/practical", createPracticalRouter(practicalService));
 
   // Attempt routes sit at /knowledge/attempts (not under /quizzes)
+  r.patch("/attempts/:attemptId/draft", authenticate, authorize("student"), async (c) => {
+    const { attemptId } = parseParams(c, attemptIdParamSchema);
+    const body = await parseBody(c, saveDraftBodySchema);
+    const answers: Record<number, number[]> = {};
+    for (const [k, v] of Object.entries(body.answers)) {
+      const qId = parseInt(k, 10);
+      if (!isNaN(qId)) answers[qId] = v;
+    }
+    const result = await quizService.saveDraft(attemptId, c.get("user").sub, answers);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ ok: true }, 200);
+  });
+
   r.post("/attempts/:attemptId/submit", authenticate, authorize("student"), async (c) => {
     const { attemptId } = parseParams(c, attemptIdParamSchema);
     const body = await parseBody(c, quizSubmitBodySchema);

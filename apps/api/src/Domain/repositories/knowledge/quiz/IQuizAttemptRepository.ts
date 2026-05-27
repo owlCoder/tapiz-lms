@@ -13,6 +13,7 @@ export interface IQuizAttemptRepository {
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
+  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>>;
   submitAttempt(attemptId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
   findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>>;
   findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>>;

@@ -409,3 +409,9 @@ ALTER TABLE quiz_questions ADD CONSTRAINT quiz_questions_question_id_fkey
 -- Feature — Javno deljenje rezultata forme
 -- ══════════════════════════════════════════════════════════════
 ALTER TABLE forms ADD COLUMN IF NOT EXISTS "isResultsPublic" BOOLEAN NOT NULL DEFAULT FALSE;
+
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature — Draft odgovori za kviz pokušaj (offline fallback)
+-- ══════════════════════════════════════════════════════════════
+ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS "draftAnswers" JSONB DEFAULT '{}';

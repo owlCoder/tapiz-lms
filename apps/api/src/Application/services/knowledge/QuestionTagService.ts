@@ -62,7 +62,7 @@ export class QuestionTagService implements IQuestionTagService {
     const tagsResult = await this.tagRepo.getTagsForQuestions(questionsResult.value.map((question) => question.id));
     if (!tagsResult.ok) return tagsResult;
 
-    return Ok(questionsResult.value.map((question) => ({
+    const drawn: QuestionDrawDto[] = questionsResult.value.map((question) => ({
       id: question.id,
       text: question.text,
       type: question.type,
@@ -72,6 +72,13 @@ export class QuestionTagService implements IQuestionTagService {
         name: tag.name,
         color: tag.color,
       })),
-    })));
+    }));
+
+    for (let i = drawn.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [drawn[i], drawn[j]] = [drawn[j], drawn[i]];
+    }
+
+    return Ok(drawn);
   }
 }
