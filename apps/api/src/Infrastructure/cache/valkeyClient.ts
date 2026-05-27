@@ -1,4 +1,3 @@
-// src/Infrastructure/cache/valkeyClient.ts
 import Redis from "ioredis";
 import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
@@ -16,9 +15,20 @@ export function getValkeyClient(): Redis {
       tls: {},
       lazyConnect: false,
       enableReadyCheck: false,
-      maxRetriesPerRequest: 3,
+      // Fail fast on burst instead of queuing commands indefinitely.
+      // The attendance scan hot-path has its own DB fallback — a queued
+      // Valkey command that resolves 30s later is worse than an immediate miss.
+      enableOfflineQueue: false,
+      maxRetriesPerRequest: 2,
       connectTimeout: 4000,
-      commandTimeout: 3000,
+      // Tighter command timeout: under burst a 3s wait blocks the event loop.
+      // Callers that need resilience (flushAll, cron) catch and retry at a higher level.
+      commandTimeout: 1500,
+      retryStrategy: (times: number) => {
+        // Exponential backoff capped at 5s; stop retrying after 8 attempts (~30s total).
+        if (times > 8) return null;
+        return Math.min(100 * 2 ** times, 5000);
+      },
       reconnectOnError: (err) => err.message.includes("READONLY") || err.message.includes("NR_CLOSED"),
     });
 

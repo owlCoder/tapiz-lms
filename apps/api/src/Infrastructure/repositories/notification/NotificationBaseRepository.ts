@@ -1,6 +1,6 @@
 import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { notifications, notificationReads, subjects } from "../../db/schema";
+import { notifications, notificationReads, subjects, studentSubjects } from "../../db/schema";
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
@@ -27,20 +27,27 @@ function rowToNotification(
 
 // A student can see a notification if:
 //  - it is targeted at them (target_student_id = studentId), OR
-//  - it is a broadcast (target_student_id IS NULL) and they are enrolled in the subject
+//  - it is a broadcast (target_student_id IS NULL) and they are enrolled in the subject.
+//
+// Implemented as a LEFT JOIN on student_subjects instead of a correlated EXISTS subquery
+// so the planner can use the index on (student_id, subject_id) as a hash join rather
+// than evaluating a subquery per row.
 function visibleToStudent(studentId: number) {
   return or(
     eq(notifications.target_student_id, studentId),
     and(
       isNull(notifications.target_student_id),
-      sql`EXISTS (
-        SELECT 1 FROM student_subjects ss
-        WHERE ss.student_id = ${studentId}
-          AND ss.subject_id = ${notifications.subject_id}
-      )`,
+      sql`${studentSubjects.student_id} IS NOT NULL`,
     ),
   );
 }
+
+// JOIN condition used alongside visibleToStudent — must be applied as a leftJoin.
+const enrollmentJoin = (studentId: number) =>
+  and(
+    eq(studentSubjects.subject_id, notifications.subject_id),
+    eq(studentSubjects.student_id, studentId),
+  );
 
 export class NotificationBaseRepository implements INotificationBaseRepository {
   constructor(private readonly db: Db) {}
@@ -49,8 +56,9 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     try {
       const visible = visibleToStudent(studentId);
       const [{ total }] = await this.db
-        .select({ total: sql<number>`count(*)::int` })
+        .select({ total: sql<number>`count(distinct ${notifications.id})::int` })
         .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .where(visible);
 
       const rows = await this.db
@@ -60,6 +68,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           readAt: notificationReads.readAt,
         })
         .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .leftJoin(subjects, eq(notifications.subject_id, subjects.id))
         .leftJoin(
           notificationReads,
@@ -89,8 +98,9 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     try {
       const visible = visibleToStudent(studentId);
       const [{ count }] = await this.db
-        .select({ count: sql<number>`count(*)::int` })
+        .select({ count: sql<number>`count(distinct ${notifications.id})::int` })
         .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .leftJoin(
           notificationReads,
           and(
@@ -112,6 +122,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       const unread = await this.db
         .select({ id: notifications.id })
         .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .leftJoin(
           notificationReads,
           and(

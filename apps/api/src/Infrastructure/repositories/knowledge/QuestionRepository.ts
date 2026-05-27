@@ -14,6 +14,17 @@ import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
 
+function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
+  const map = new Map<number, T[]>();
+  for (const item of items) {
+    const key = keyFn(item);
+    const list = map.get(key) ?? [];
+    list.push(item);
+    map.set(key, list);
+  }
+  return map;
+}
+
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
@@ -91,15 +102,10 @@ export class QuestionRepository implements IQuestionRepository {
           ? await tx.insert(questionOptions).values(optionInserts).returning()
           : [];
 
-        const optionsByQuestion = new Map<number, typeof insertedOptions>();
-        for (const optionRow of insertedOptions) {
-          const list = optionsByQuestion.get(optionRow.question_id) ?? [];
-          list.push(optionRow);
-          optionsByQuestion.set(optionRow.question_id, list);
-        }
+        const optsByQuestion = groupById(insertedOptions, o => o.question_id);
 
         return insertedQuestions.map((questionRow) =>
-          mapQuestionDetailDto(questionRow, optionsByQuestion.get(questionRow.id) ?? [])
+          mapQuestionDetailDto(questionRow, optsByQuestion.get(questionRow.id) ?? [])
         );
       });
 

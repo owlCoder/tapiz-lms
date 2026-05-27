@@ -44,6 +44,7 @@ import { QuizService }                   from "../../Application/services/knowle
 import { QuestionBankService }           from "../../Application/services/knowledge/QuestionBankService";
 import { QuestionTagService }            from "../../Application/services/knowledge/QuestionTagService";
 import { PracticalActivityBaseService }  from "../../Application/services/knowledge/PracticalActivityBaseService";
+import { SubmissionGradingService }      from "../../Application/services/knowledge/SubmissionGradingService";
 import { ReportBaseService }             from "../../Application/services/report/ReportBaseService";
 import { ScoresheetVersionBaseService }  from "../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
 import { MaintenanceService }            from "../../Application/services/maintenance/MaintenanceService";
@@ -75,6 +76,7 @@ export interface AppServices {
   bankService:             QuestionBankService;
   questionTagService:      QuestionTagService;
   practicalService:        PracticalActivityBaseService;
+  submissionService:       SubmissionGradingService;
   reportService:           ReportBaseService;
   sheetVersionService:     ScoresheetVersionBaseService;
   maintenanceService:      MaintenanceService;
@@ -160,6 +162,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
   const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.questionRepo, r.columnRepo, r.rowRepo, r.cellRepo);
   const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
+  const submissionService  = new SubmissionGradingService(r.practicalRepo, storageService, logger);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
 
   // ── Other ─────────────────────────────────────────────────────────────────────
@@ -177,7 +180,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     logger,
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
-    postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, questionTagService,
+    postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, submissionService, questionTagService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
     todoService,
     newsService,

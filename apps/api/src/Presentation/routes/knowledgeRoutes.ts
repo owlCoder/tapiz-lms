@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { IQuizService } from "../../Domain/services/knowledge/IQuizService";
 import type { IQuestionBankService } from "../../Domain/services/knowledge/IQuestionBankService";
 import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import type { IQuestionTagService } from "../../Domain/services/knowledge/IQuestionTagService";
 import { createQuizRouter } from "./quizRoutes";
 import { createBankRouter } from "./bankRoutes";
@@ -17,13 +18,14 @@ export function createKnowledgeRouter(
   quizService: IQuizService,
   bankService: IQuestionBankService,
   practicalService: IPracticalActivityService,
+  submissionService: ISubmissionGradingService,
   tagService?: IQuestionTagService,
 ): Hono {
   const r = new Hono();
 
   r.route("/quizzes",   createQuizRouter(quizService));
   r.route("/banks",     createBankRouter(bankService, tagService));
-  r.route("/practical", createPracticalRouter(practicalService));
+  r.route("/practical", createPracticalRouter(practicalService, submissionService));
 
   // Attempt routes sit at /knowledge/attempts (not under /quizzes)
   r.patch("/attempts/:attemptId/draft", authenticate, authorize("student"), async (c) => {

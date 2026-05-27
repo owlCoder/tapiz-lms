@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { parseBody, parseParams } from "../middleware/validate";
-import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import {
   activityIdParamSchema,
   fileIdParamSchema,
@@ -10,13 +10,13 @@ import {
   submissionIdParamSchema,
 } from "../schemas/practicalSchemas";
 
-export function createPracticalSubmissionRouter(practicalService: IPracticalActivityService): Hono {
+export function createPracticalSubmissionRouter(submissionService: ISubmissionGradingService): Hono {
   const r = new Hono();
 
   // GET /knowledge/practical/:activityId/submissions
   r.get("/:activityId/submissions", authenticate, authorize("assistant"), async (c) => {
     const { activityId } = parseParams(c, activityIdParamSchema);
-    const result = await practicalService.getAllSubmissions(c.get("user").sub, activityId);
+    const result = await submissionService.getAllSubmissions(c.get("user").sub, activityId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -24,7 +24,7 @@ export function createPracticalSubmissionRouter(practicalService: IPracticalActi
   // GET /knowledge/practical/:activityId/my-submission
   r.get("/:activityId/my-submission", authenticate, authorize("student"), async (c) => {
     const { activityId } = parseParams(c, activityIdParamSchema);
-    const result = await practicalService.getMySubmission(activityId, c.get("user").sub);
+    const result = await submissionService.getMySubmission(activityId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value ?? null);
   });
@@ -42,7 +42,7 @@ export function createPracticalSubmissionRouter(practicalService: IPracticalActi
     const file   = fileField as File;
     const buffer = Buffer.from(await file.arrayBuffer());
 
-    const result = await practicalService.uploadSubmissionFile(
+    const result = await submissionService.uploadSubmissionFile(
       c.get("user").sub, activityId, file.name, file.type || "application/octet-stream", buffer,
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -54,7 +54,7 @@ export function createPracticalSubmissionRouter(practicalService: IPracticalActi
     const { activityId } = parseParams(c, activityIdParamSchema);
     const { fileId } = parseParams(c, fileIdParamSchema);
 
-    const result = await practicalService.deleteSubmissionFile(c.get("user").sub, activityId, fileId);
+    const result = await submissionService.deleteSubmissionFile(c.get("user").sub, activityId, fileId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Fajl obrisan" });
   });
@@ -63,7 +63,7 @@ export function createPracticalSubmissionRouter(practicalService: IPracticalActi
   r.get("/submission-files/:fileId/download", authenticate, async (c) => {
     const { fileId } = parseParams(c, fileIdParamSchema);
     const user = c.get("user");
-    const result = await practicalService.getSubmissionFileDownloadUrl(fileId, user.sub, user.role as "student" | "assistant");
+    const result = await submissionService.getSubmissionFileDownloadUrl(fileId, user.sub, user.role as "student" | "assistant");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ url: result.value });
   });
@@ -73,7 +73,7 @@ export function createPracticalSubmissionRouter(practicalService: IPracticalActi
     const { submissionId } = parseParams(c, submissionIdParamSchema);
     const body = await parseBody(c, gradeSubmissionBodySchema);
 
-    const result = await practicalService.gradeSubmission(c.get("user").sub, submissionId, body);
+    const result = await submissionService.gradeSubmission(c.get("user").sub, submissionId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Ocena sačuvana" });
   });

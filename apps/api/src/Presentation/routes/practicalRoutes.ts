@@ -4,6 +4,7 @@ import { requireFeature } from "../middleware/planGuard";
 import { sendError } from "../middleware/errorHandler";
 import { parseBody, parseParams } from "../middleware/validate";
 import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import {
   activityIdParamSchema,
   attachmentIdParamSchema,
@@ -13,10 +14,10 @@ import {
 } from "../schemas/practicalSchemas";
 import { createPracticalSubmissionRouter } from "./practicalSubmissionRoutes";
 
-export function createPracticalRouter(practicalService: IPracticalActivityService): Hono {
+export function createPracticalRouter(practicalService: IPracticalActivityService, submissionService: ISubmissionGradingService): Hono {
   const r = new Hono();
 
-  r.route("/", createPracticalSubmissionRouter(practicalService));
+  r.route("/", createPracticalSubmissionRouter(submissionService));
 
   // GET /knowledge/practical/subject/:subjectId
   r.get("/subject/:subjectId", authenticate, async (c) => {
